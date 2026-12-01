@@ -617,3 +617,5 @@ export const PROMPTS: Prompt[] = [
 export const FREE_PROMPTS: Prompt[] = PROMPTS.filter(
   (p) => Number(p.id.split("-").pop()) <= FREE_PROMPTS_PER_CATEGORY
 );
+
+// Rebuilt 1 Dec 2026 to refresh the /prompts prerender after wave 5 (numbers fix).
