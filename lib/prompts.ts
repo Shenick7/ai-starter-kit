@@ -1,6 +1,6 @@
-// Prompt library (Phase 5). All 66,625 prompts are original, written for
-// Indian beginners in plain English. 1,625 are free on the site (25 per
-// category); 65,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
+// Prompt library (Phase 5). All 92,250 prompts are original, written for
+// Indian beginners in plain English. 2,250 are free on the site (25 per
+// category); 90,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
 // any AI chat tool (ChatGPT, Claude, Gemini, Copilot and others). Nothing
 // here was copied from any other prompt site.
 
@@ -73,6 +73,31 @@ export const PROMPT_CATEGORIES: PromptCategory[] = [
   { slug: "chess", label: "Chess & Board Games", emoji: "♟️", blurb: "Chess, carrom and board games for family game nights.", caption: "Your move, made smarter." },
   { slug: "jokes", label: "Jokes & Fun", emoji: "😄", blurb: "Clean jokes, riddles and fun for family and friends.", caption: "A laugh for every day." },
   { slug: "shayari", label: "Shayari & Poetry", emoji: "✍️", blurb: "Shayari, poems and lines for every mood and occasion.", caption: "Words that touch the heart." },
+  { slug: "tax-filing", label: "Tax Filing in India", emoji: "🧾", blurb: "Income tax, ITR filing and saving tax, explained simply.", caption: "File your taxes, without the fear." },
+  { slug: "investing", label: "Investing & Stocks", emoji: "📈", blurb: "Shares, mutual funds and investing basics for beginners.", caption: "Grow your money, step by step." },
+  { slug: "saving-money", label: "Saving Money Daily", emoji: "💰", blurb: "Small daily habits to save money at home and while shopping.", caption: "Small savings, big difference." },
+  { slug: "insurance", label: "Insurance Explained", emoji: "🛡️", blurb: "Health, life, vehicle and home insurance, simply explained.", caption: "Covered for life's surprises." },
+  { slug: "loans", label: "Loans & Credit", emoji: "💳", blurb: "Personal, home and vehicle loans, EMIs and credit scores.", caption: "Borrow smart, repay on time." },
+  { slug: "upi-payments", label: "UPI & Digital Payments", emoji: "📱", blurb: "UPI, wallets and paying safely online.", caption: "Pay in seconds, safely." },
+  { slug: "retirement", label: "Retirement Planning", emoji: "🌄", blurb: "Planning money and life for a calm retirement.", caption: "Plan today, relax tomorrow." },
+  { slug: "ecommerce", label: "Selling Online", emoji: "🛒", blurb: "Selling on Amazon, Meesho and WhatsApp, step by step.", caption: "Sell online, from your own home." },
+  { slug: "gold", label: "Gold & Jewellery Buying", emoji: "🪙", blurb: "Buying gold, checking purity and caring for jewellery.", caption: "Buy gold with confidence." },
+  { slug: "crypto", label: "Cryptocurrency Basics", emoji: "₿", blurb: "Bitcoin and crypto explained simply, with the risks.", caption: "Crypto, clearly explained — risks included." },
+  { slug: "accounting", label: "Bookkeeping for Small Shops", emoji: "🧮", blurb: "Accounts, bills and GST basics for a small shop.", caption: "Your shop's accounts, sorted." },
+  { slug: "gst", label: "GST for Small Business", emoji: "🏷️", blurb: "GST registration, filing and billing, simply explained.", caption: "GST, without the confusion." },
+  { slug: "negotiation", label: "Negotiation & Persuasion", emoji: "🎯", blurb: "Getting better deals and agreements, at work and at home.", caption: "Ask better, get more." },
+  { slug: "fitness", label: "Fitness & Exercise", emoji: "🏋️", blurb: "Workouts, walking plans and staying active at home.", caption: "Stronger every day." },
+  { slug: "diet", label: "Diet & Healthy Eating", emoji: "🥗", blurb: "Meal plans, balanced diets and eating well on a budget.", caption: "Eat well, feel well." },
+  { slug: "weight-loss", label: "Weight Loss & Management", emoji: "⚖️", blurb: "Losing weight safely and keeping it off.", caption: "Lighter, one step at a time." },
+  { slug: "sleep", label: "Better Sleep", emoji: "😴", blurb: "Sleeping well, fixing sleep routines and waking fresh.", caption: "Sleep better, wake brighter." },
+  { slug: "diabetes", label: "Living with Diabetes", emoji: "🩺", blurb: "Food, sugar checks and daily life with diabetes.", caption: "Living well with diabetes." },
+  { slug: "pregnancy", label: "Pregnancy & New Mothers", emoji: "🤰", blurb: "Pregnancy care, food and preparing for a baby.", caption: "Nine months, step by step." },
+  { slug: "baby-care", label: "Baby Care (0–1 Year)", emoji: "👶", blurb: "Feeding, sleep and care for a newborn baby.", caption: "Your baby's first year, gently guided." },
+  { slug: "child-health", label: "Children's Health", emoji: "🧒", blurb: "Common childhood illness, food and doctor visits.", caption: "Healthy kids, happy home." },
+  { slug: "eye-care", label: "Eye Care & Vision", emoji: "👓", blurb: "Eye strain, glasses and protecting your eyes.", caption: "See clearly, for longer." },
+  { slug: "dental", label: "Dental Care", emoji: "🦷", blurb: "Teeth, brushing, dentist visits and braces.", caption: "A healthy smile, every day." },
+  { slug: "interior-design", label: "Interior Design", emoji: "🛋️", blurb: "Colours, furniture and making a home look good.", caption: "A home that feels like you." },
+  { slug: "vastu", label: "Vastu for Homes", emoji: "🧭", blurb: "Vastu tips for rooms, entrances and furniture placement.", caption: "A home in harmony." },
 ];
 
 export function getPromptCategory(slug: string): PromptCategory | undefined {
@@ -168,6 +193,31 @@ import { GAMING_PROMPTS } from "./prompts-data/gaming";
 import { CHESS_PROMPTS } from "./prompts-data/chess";
 import { JOKES_PROMPTS } from "./prompts-data/jokes";
 import { SHAYARI_PROMPTS } from "./prompts-data/shayari";
+import { TAX_FILING_PROMPTS } from "./prompts-data/tax-filing";
+import { INVESTING_PROMPTS } from "./prompts-data/investing";
+import { SAVING_MONEY_PROMPTS } from "./prompts-data/saving-money";
+import { INSURANCE_PROMPTS } from "./prompts-data/insurance";
+import { LOANS_PROMPTS } from "./prompts-data/loans";
+import { UPI_PAYMENTS_PROMPTS } from "./prompts-data/upi-payments";
+import { RETIREMENT_PROMPTS } from "./prompts-data/retirement";
+import { ECOMMERCE_PROMPTS } from "./prompts-data/ecommerce";
+import { GOLD_PROMPTS } from "./prompts-data/gold";
+import { CRYPTO_PROMPTS } from "./prompts-data/crypto";
+import { ACCOUNTING_PROMPTS } from "./prompts-data/accounting";
+import { GST_PROMPTS } from "./prompts-data/gst";
+import { NEGOTIATION_PROMPTS } from "./prompts-data/negotiation";
+import { FITNESS_PROMPTS } from "./prompts-data/fitness";
+import { DIET_PROMPTS } from "./prompts-data/diet";
+import { WEIGHT_LOSS_PROMPTS } from "./prompts-data/weight-loss";
+import { SLEEP_PROMPTS } from "./prompts-data/sleep";
+import { DIABETES_PROMPTS } from "./prompts-data/diabetes";
+import { PREGNANCY_PROMPTS } from "./prompts-data/pregnancy";
+import { BABY_CARE_PROMPTS } from "./prompts-data/baby-care";
+import { CHILD_HEALTH_PROMPTS } from "./prompts-data/child-health";
+import { EYE_CARE_PROMPTS } from "./prompts-data/eye-care";
+import { DENTAL_PROMPTS } from "./prompts-data/dental";
+import { INTERIOR_DESIGN_PROMPTS } from "./prompts-data/interior-design";
+import { VASTU_PROMPTS } from "./prompts-data/vastu";
 
 export const PROMPTS: Prompt[] = [
   ...ART_PROMPTS,
@@ -235,6 +285,31 @@ export const PROMPTS: Prompt[] = [
   ...CHESS_PROMPTS,
   ...JOKES_PROMPTS,
   ...SHAYARI_PROMPTS,
+  ...TAX_FILING_PROMPTS,
+  ...INVESTING_PROMPTS,
+  ...SAVING_MONEY_PROMPTS,
+  ...INSURANCE_PROMPTS,
+  ...LOANS_PROMPTS,
+  ...UPI_PAYMENTS_PROMPTS,
+  ...RETIREMENT_PROMPTS,
+  ...ECOMMERCE_PROMPTS,
+  ...GOLD_PROMPTS,
+  ...CRYPTO_PROMPTS,
+  ...ACCOUNTING_PROMPTS,
+  ...GST_PROMPTS,
+  ...NEGOTIATION_PROMPTS,
+  ...FITNESS_PROMPTS,
+  ...DIET_PROMPTS,
+  ...WEIGHT_LOSS_PROMPTS,
+  ...SLEEP_PROMPTS,
+  ...DIABETES_PROMPTS,
+  ...PREGNANCY_PROMPTS,
+  ...BABY_CARE_PROMPTS,
+  ...CHILD_HEALTH_PROMPTS,
+  ...EYE_CARE_PROMPTS,
+  ...DENTAL_PROMPTS,
+  ...INTERIOR_DESIGN_PROMPTS,
+  ...VASTU_PROMPTS,
 ];
 
 // Free prompts only (25 per category, IDs 1-25). Defined after PROMPTS so the
