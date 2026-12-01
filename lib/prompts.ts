@@ -1,6 +1,6 @@
-// Prompt library (Phase 5). All 169,125 prompts are original, written for
-// Indian beginners in plain English. 4,125 are free on the site (25 per
-// category); 165,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
+// Prompt library (Phase 5). All 194,750 prompts are original, written for
+// Indian beginners in plain English. 4,750 are free on the site (25 per
+// category); 190,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
 // any AI chat tool (ChatGPT, Claude, Gemini, Copilot and others). Nothing
 // here was copied from any other prompt site.
 
@@ -173,6 +173,31 @@ export const PROMPT_CATEGORIES: PromptCategory[] = [
   { slug: "hindi", label: "Hindi Basics", emoji: "🇮🇳", blurb: "Learning Hindi, speaking and writing simply.", caption: "Hindi, spoken and written simply." },
   { slug: "tamil", label: "Tamil Basics", emoji: "🗨️", blurb: "Learning Tamil, speaking and writing simply.", caption: "Tamil, spoken and written simply." },
   { slug: "sanskrit", label: "Sanskrit Basics", emoji: "📜", blurb: "Learning Sanskrit, shlokas and meanings.", caption: "Sanskrit, shlokas and meanings." },
+  { slug: "sign-language", label: "Sign Language", emoji: "🤟", blurb: "Learning Indian Sign Language basics.", caption: "Sign it, say it, connect." },
+  { slug: "maths", label: "Maths Made Simple", emoji: "🔢", blurb: "Maths for school, exams and daily life.", caption: "Numbers, finally making sense." },
+  { slug: "geography", label: "Geography of India", emoji: "🗺️", blurb: "States, rivers, mountains and maps of India.", caption: "India, mapped and easy." },
+  { slug: "civics", label: "Civics & Constitution", emoji: "🧑‍⚖️", blurb: "Indian Constitution, rights and duties, simply explained.", caption: "Know your rights, simply." },
+  { slug: "economics", label: "Economics Basics", emoji: "📊", blurb: "Money, markets and the Indian economy, simply explained.", caption: "Money and markets, explained." },
+  { slug: "typing", label: "Typing & Keyboard Skills", emoji: "⌨️", blurb: "Learning to type fast in English and Hindi.", caption: "Faster fingers, fewer mistakes." },
+  { slug: "handwriting", label: "Handwriting Improvement", emoji: "✏️", blurb: "Improving handwriting for school and exams.", caption: "Neater handwriting, one page at a time." },
+  { slug: "memory", label: "Memory & Focus", emoji: "🧠", blurb: "Remembering better, revision and concentration.", caption: "Remember more, forget less." },
+  { slug: "debate", label: "Debating Skills", emoji: "🗯️", blurb: "Debating, arguing a point and thinking on your feet.", caption: "Make your point, win the room." },
+  { slug: "quiz", label: "GK Quiz & Trivia", emoji: "❓", blurb: "GK questions, quizzes and trivia for fun and exams.", caption: "Test yourself, learn something new." },
+  { slug: "calligraphy", label: "Calligraphy & Lettering", emoji: "🖋️", blurb: "Beautiful lettering, calligraphy and hand-lettered cards.", caption: "Beautiful letters, by hand." },
+  { slug: "embroidery", label: "Embroidery & Stitching", emoji: "🪡", blurb: "Embroidery stitches, patterns and projects.", caption: "Stitch something beautiful." },
+  { slug: "knitting", label: "Knitting & Crochet", emoji: "🧶", blurb: "Knitting, crochet and making warm things by hand.", caption: "Warm knits, made by you." },
+  { slug: "pottery", label: "Pottery & Clay", emoji: "🏺", blurb: "Clay pots, pottery wheel and glazing basics.", caption: "Clay in your hands, art in the making." },
+  { slug: "candle-making", label: "Candle Making", emoji: "🕯️", blurb: "Making candles at home, scents and gifting.", caption: "Light up a room, handmade." },
+  { slug: "soap-making", label: "Soap Making", emoji: "🧼", blurb: "Handmade soaps, ingredients and gifting.", caption: "Handmade soap, naturally good." },
+  { slug: "origami", label: "Origami & Paper Craft", emoji: "🗞️", blurb: "Paper folding, cards and paper craft.", caption: "Fold paper into art." },
+  { slug: "mehndi", label: "Mehndi & Henna", emoji: "🖐️", blurb: "Henna designs for hands, weddings and festivals.", caption: "Henna, beautiful and simple." },
+  { slug: "rangoli", label: "Rangoli Designs", emoji: "🌼", blurb: "Rangoli patterns for Diwali and festivals.", caption: "Colourful rangoli, step by step." },
+  { slug: "flower-arrangement", label: "Flower Arrangement", emoji: "💐", blurb: "Bouquets, garlands and flower decoration.", caption: "Flowers, arranged beautifully." },
+  { slug: "guitar", label: "Guitar Basics", emoji: "🎸", blurb: "Learning guitar, chords and songs.", caption: "Strum your first song." },
+  { slug: "piano", label: "Piano Basics", emoji: "🎹", blurb: "Learning piano, notes and songs.", caption: "Your first notes, played right." },
+  { slug: "tabla", label: "Tabla & Indian Instruments", emoji: "🥁", blurb: "Tabla, harmonium and Indian instruments.", caption: "Feel the beat, learn the tabla." },
+  { slug: "blogging", label: "Blogging Basics", emoji: "🌐", blurb: "Starting a blog, writing posts and growing readers.", caption: "Your blog, your voice." },
+  { slug: "storytelling", label: "Storytelling", emoji: "📚", blurb: "Telling stories, bedtime stories and story ideas.", caption: "Stories worth telling." },
 ];
 
 export function getPromptCategory(slug: string): PromptCategory | undefined {
@@ -368,6 +393,31 @@ import { ENGLISH_PROMPTS } from "./prompts-data/english";
 import { HINDI_PROMPTS } from "./prompts-data/hindi";
 import { TAMIL_PROMPTS } from "./prompts-data/tamil";
 import { SANSKRIT_PROMPTS } from "./prompts-data/sanskrit";
+import { SIGN_LANGUAGE_PROMPTS } from "./prompts-data/sign-language";
+import { MATHS_PROMPTS } from "./prompts-data/maths";
+import { GEOGRAPHY_PROMPTS } from "./prompts-data/geography";
+import { CIVICS_PROMPTS } from "./prompts-data/civics";
+import { ECONOMICS_PROMPTS } from "./prompts-data/economics";
+import { TYPING_PROMPTS } from "./prompts-data/typing";
+import { HANDWRITING_PROMPTS } from "./prompts-data/handwriting";
+import { MEMORY_PROMPTS } from "./prompts-data/memory";
+import { DEBATE_PROMPTS } from "./prompts-data/debate";
+import { QUIZ_PROMPTS } from "./prompts-data/quiz";
+import { CALLIGRAPHY_PROMPTS } from "./prompts-data/calligraphy";
+import { EMBROIDERY_PROMPTS } from "./prompts-data/embroidery";
+import { KNITTING_PROMPTS } from "./prompts-data/knitting";
+import { POTTERY_PROMPTS } from "./prompts-data/pottery";
+import { CANDLE_MAKING_PROMPTS } from "./prompts-data/candle-making";
+import { SOAP_MAKING_PROMPTS } from "./prompts-data/soap-making";
+import { ORIGAMI_PROMPTS } from "./prompts-data/origami";
+import { MEHNDI_PROMPTS } from "./prompts-data/mehndi";
+import { RANGOLI_PROMPTS } from "./prompts-data/rangoli";
+import { FLOWER_ARRANGEMENT_PROMPTS } from "./prompts-data/flower-arrangement";
+import { GUITAR_PROMPTS } from "./prompts-data/guitar";
+import { PIANO_PROMPTS } from "./prompts-data/piano";
+import { TABLA_PROMPTS } from "./prompts-data/tabla";
+import { BLOGGING_PROMPTS } from "./prompts-data/blogging";
+import { STORYTELLING_PROMPTS } from "./prompts-data/storytelling";
 
 export const PROMPTS: Prompt[] = [
   ...ART_PROMPTS,
@@ -535,6 +585,31 @@ export const PROMPTS: Prompt[] = [
   ...HINDI_PROMPTS,
   ...TAMIL_PROMPTS,
   ...SANSKRIT_PROMPTS,
+  ...SIGN_LANGUAGE_PROMPTS,
+  ...MATHS_PROMPTS,
+  ...GEOGRAPHY_PROMPTS,
+  ...CIVICS_PROMPTS,
+  ...ECONOMICS_PROMPTS,
+  ...TYPING_PROMPTS,
+  ...HANDWRITING_PROMPTS,
+  ...MEMORY_PROMPTS,
+  ...DEBATE_PROMPTS,
+  ...QUIZ_PROMPTS,
+  ...CALLIGRAPHY_PROMPTS,
+  ...EMBROIDERY_PROMPTS,
+  ...KNITTING_PROMPTS,
+  ...POTTERY_PROMPTS,
+  ...CANDLE_MAKING_PROMPTS,
+  ...SOAP_MAKING_PROMPTS,
+  ...ORIGAMI_PROMPTS,
+  ...MEHNDI_PROMPTS,
+  ...RANGOLI_PROMPTS,
+  ...FLOWER_ARRANGEMENT_PROMPTS,
+  ...GUITAR_PROMPTS,
+  ...PIANO_PROMPTS,
+  ...TABLA_PROMPTS,
+  ...BLOGGING_PROMPTS,
+  ...STORYTELLING_PROMPTS,
 ];
 
 // Free prompts only (25 per category, IDs 1-25). Defined after PROMPTS so the
