@@ -1,6 +1,6 @@
-// Prompt library (Phase 5). All 117,875 prompts are original, written for
-// Indian beginners in plain English. 2,875 are free on the site (25 per
-// category); 115,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
+// Prompt library (Phase 5). All 143,500 prompts are original, written for
+// Indian beginners in plain English. 3,500 are free on the site (25 per
+// category); 140,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
 // any AI chat tool (ChatGPT, Claude, Gemini, Copilot and others). Nothing
 // here was copied from any other prompt site.
 
@@ -123,6 +123,31 @@ export const PROMPT_CATEGORIES: PromptCategory[] = [
   { slug: "tea-coffee", label: "Tea & Coffee", emoji: "☕", blurb: "Chai, filter coffee and making the perfect cup.", caption: "The perfect cup, every morning." },
   { slug: "juices", label: "Juices & Drinks", emoji: "🧃", blurb: "Fresh juices, lassi, buttermilk and summer drinks.", caption: "Fresh, cool and healthy." },
   { slug: "fasting-food", label: "Fasting Recipes", emoji: "🍽️", blurb: "Vrat recipes, fasting rules and foods for fast days.", caption: "Vrat meals, made simple." },
+  { slug: "restaurant-food", label: "Eating Out", emoji: "🍴", blurb: "Choosing restaurants, ordering well and eating out on a budget.", caption: "Eat out well, spend less." },
+  { slug: "food-storage", label: "Storing Food Right", emoji: "🧊", blurb: "Fridge storage, leftovers and keeping food fresh.", caption: "Keep food fresh, waste less." },
+  { slug: "tirumala", label: "Tirumala & Tirupati", emoji: "🙏", blurb: "Tirumala darshan, tickets, rooms and planning the trip.", caption: "Darshan, planned without the rush." },
+  { slug: "char-dham", label: "Char Dham Yatra", emoji: "🏔️", blurb: "Kedarnath, Badrinath, Gangotri and Yamunotri yatra planning.", caption: "Four dhams, one smooth yatra." },
+  { slug: "kerala-travel", label: "Kerala Travel", emoji: "🌴", blurb: "Backwaters, hill stations and Kerala trip plans.", caption: "God's own country, planned right." },
+  { slug: "goa-travel", label: "Goa Travel", emoji: "🏖️", blurb: "Beaches, stays and Goa trip plans.", caption: "Sun, sand and a plan that works." },
+  { slug: "dubai-travel", label: "Dubai Travel", emoji: "🌆", blurb: "Dubai trip plans, visas, stays and Jain food.", caption: "Dubai, with Jain food sorted." },
+  { slug: "singapore-travel", label: "Singapore Travel", emoji: "🇸🇬", blurb: "Singapore trip plans, Sentosa and family travel.", caption: "Singapore, family-ready." },
+  { slug: "thailand-travel", label: "Thailand Travel", emoji: "🇹🇭", blurb: "Bangkok, Pattaya and Thailand trip plans.", caption: "Thailand, without the guesswork." },
+  { slug: "europe-travel", label: "Europe Travel", emoji: "🇪🇺", blurb: "Europe trip plans, Schengen visa and city guides.", caption: "Europe, from visa to city walks." },
+  { slug: "usa-travel", label: "USA Travel", emoji: "🇺🇸", blurb: "USA trip plans, visas and city guides.", caption: "America, planned end to end." },
+  { slug: "hill-stations", label: "Hill Stations of India", emoji: "⛰️", blurb: "Ooty, Munnar, Shimla and mountain trip plans.", caption: "Cool air, clear plans." },
+  { slug: "beaches", label: "Beaches of India", emoji: "🏝️", blurb: "Beach destinations, stays and beach trip plans.", caption: "Beaches, stays and sunsets." },
+  { slug: "road-trips", label: "Road Trips in India", emoji: "🛣️", blurb: "Driving routes, stops and planning a road trip.", caption: "Hit the road, with a plan." },
+  { slug: "train-travel", label: "Train Travel in India", emoji: "🚆", blurb: "Booking trains, Tatkal, food and sleeper tips.", caption: "Tatkal to sleeper, sorted." },
+  { slug: "flight-travel", label: "Flying in India", emoji: "🛫", blurb: "Booking flights, check-in, baggage and airport tips.", caption: "Fly easy, from booking to baggage." },
+  { slug: "honeymoon", label: "Honeymoon Planning", emoji: "🌹", blurb: "Honeymoon destinations and planning a first trip together.", caption: "A first trip to remember." },
+  { slug: "solo-travel", label: "Solo Travel", emoji: "🎒", blurb: "Travelling alone safely, planning and packing.", caption: "Alone, but never unprepared." },
+  { slug: "family-travel", label: "Family Travel with Kids", emoji: "🧳", blurb: "Trips with children, packing and keeping kids happy.", caption: "Kids happy, parents relaxed." },
+  { slug: "senior-travel", label: "Senior Citizen Travel", emoji: "👵", blurb: "Travel for elderly parents, comfort and slow itineraries.", caption: "Slow trips, full comfort." },
+  { slug: "budget-travel", label: "Budget Travel", emoji: "💵", blurb: "Travelling India on a small budget, stays and food.", caption: "Small budget, big trip." },
+  { slug: "passport", label: "Passport in India", emoji: "📘", blurb: "Applying, renewing and correcting a passport.", caption: "Passport, without the running around." },
+  { slug: "aadhaar", label: "Aadhaar & PAN", emoji: "🪪", blurb: "Aadhaar, PAN and linking documents, simply explained.", caption: "Documents, linked and done." },
+  { slug: "diwali", label: "Diwali", emoji: "✨", blurb: "Diwali cleaning, gifts, puja and celebrations.", caption: "Diwali, bright and organised." },
+  { slug: "holi", label: "Holi", emoji: "🌈", blurb: "Holi colours, safety, food and celebrations.", caption: "Holi, colourful and safe." },
 ];
 
 export function getPromptCategory(slug: string): PromptCategory | undefined {
@@ -268,6 +293,31 @@ import { SPICES_PROMPTS } from "./prompts-data/spices";
 import { TEA_COFFEE_PROMPTS } from "./prompts-data/tea-coffee";
 import { JUICES_PROMPTS } from "./prompts-data/juices";
 import { FASTING_FOOD_PROMPTS } from "./prompts-data/fasting-food";
+import { RESTAURANT_FOOD_PROMPTS } from "./prompts-data/restaurant-food";
+import { FOOD_STORAGE_PROMPTS } from "./prompts-data/food-storage";
+import { TIRUMALA_PROMPTS } from "./prompts-data/tirumala";
+import { CHAR_DHAM_PROMPTS } from "./prompts-data/char-dham";
+import { KERALA_TRAVEL_PROMPTS } from "./prompts-data/kerala-travel";
+import { GOA_TRAVEL_PROMPTS } from "./prompts-data/goa-travel";
+import { DUBAI_TRAVEL_PROMPTS } from "./prompts-data/dubai-travel";
+import { SINGAPORE_TRAVEL_PROMPTS } from "./prompts-data/singapore-travel";
+import { THAILAND_TRAVEL_PROMPTS } from "./prompts-data/thailand-travel";
+import { EUROPE_TRAVEL_PROMPTS } from "./prompts-data/europe-travel";
+import { USA_TRAVEL_PROMPTS } from "./prompts-data/usa-travel";
+import { HILL_STATIONS_PROMPTS } from "./prompts-data/hill-stations";
+import { BEACHES_PROMPTS } from "./prompts-data/beaches";
+import { ROAD_TRIPS_PROMPTS } from "./prompts-data/road-trips";
+import { TRAIN_TRAVEL_PROMPTS } from "./prompts-data/train-travel";
+import { FLIGHT_TRAVEL_PROMPTS } from "./prompts-data/flight-travel";
+import { HONEYMOON_PROMPTS } from "./prompts-data/honeymoon";
+import { SOLO_TRAVEL_PROMPTS } from "./prompts-data/solo-travel";
+import { FAMILY_TRAVEL_PROMPTS } from "./prompts-data/family-travel";
+import { SENIOR_TRAVEL_PROMPTS } from "./prompts-data/senior-travel";
+import { BUDGET_TRAVEL_PROMPTS } from "./prompts-data/budget-travel";
+import { PASSPORT_PROMPTS } from "./prompts-data/passport";
+import { AADHAAR_PROMPTS } from "./prompts-data/aadhaar";
+import { DIWALI_PROMPTS } from "./prompts-data/diwali";
+import { HOLI_PROMPTS } from "./prompts-data/holi";
 
 export const PROMPTS: Prompt[] = [
   ...ART_PROMPTS,
@@ -385,6 +435,31 @@ export const PROMPTS: Prompt[] = [
   ...TEA_COFFEE_PROMPTS,
   ...JUICES_PROMPTS,
   ...FASTING_FOOD_PROMPTS,
+  ...RESTAURANT_FOOD_PROMPTS,
+  ...FOOD_STORAGE_PROMPTS,
+  ...TIRUMALA_PROMPTS,
+  ...CHAR_DHAM_PROMPTS,
+  ...KERALA_TRAVEL_PROMPTS,
+  ...GOA_TRAVEL_PROMPTS,
+  ...DUBAI_TRAVEL_PROMPTS,
+  ...SINGAPORE_TRAVEL_PROMPTS,
+  ...THAILAND_TRAVEL_PROMPTS,
+  ...EUROPE_TRAVEL_PROMPTS,
+  ...USA_TRAVEL_PROMPTS,
+  ...HILL_STATIONS_PROMPTS,
+  ...BEACHES_PROMPTS,
+  ...ROAD_TRIPS_PROMPTS,
+  ...TRAIN_TRAVEL_PROMPTS,
+  ...FLIGHT_TRAVEL_PROMPTS,
+  ...HONEYMOON_PROMPTS,
+  ...SOLO_TRAVEL_PROMPTS,
+  ...FAMILY_TRAVEL_PROMPTS,
+  ...SENIOR_TRAVEL_PROMPTS,
+  ...BUDGET_TRAVEL_PROMPTS,
+  ...PASSPORT_PROMPTS,
+  ...AADHAAR_PROMPTS,
+  ...DIWALI_PROMPTS,
+  ...HOLI_PROMPTS,
 ];
 
 // Free prompts only (25 per category, IDs 1-25). Defined after PROMPTS so the
