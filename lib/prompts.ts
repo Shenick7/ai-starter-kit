@@ -1,6 +1,6 @@
-// Prompt library (Phase 5). All 92,250 prompts are original, written for
-// Indian beginners in plain English. 2,250 are free on the site (25 per
-// category); 90,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
+// Prompt library (Phase 5). All 117,875 prompts are original, written for
+// Indian beginners in plain English. 2,875 are free on the site (25 per
+// category); 115,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
 // any AI chat tool (ChatGPT, Claude, Gemini, Copilot and others). Nothing
 // here was copied from any other prompt site.
 
@@ -98,6 +98,31 @@ export const PROMPT_CATEGORIES: PromptCategory[] = [
   { slug: "dental", label: "Dental Care", emoji: "🦷", blurb: "Teeth, brushing, dentist visits and braces.", caption: "A healthy smile, every day." },
   { slug: "interior-design", label: "Interior Design", emoji: "🛋️", blurb: "Colours, furniture and making a home look good.", caption: "A home that feels like you." },
   { slug: "vastu", label: "Vastu for Homes", emoji: "🧭", blurb: "Vastu tips for rooms, entrances and furniture placement.", caption: "A home in harmony." },
+  { slug: "feng-shui", label: "Feng Shui", emoji: "☯️", blurb: "Feng shui for home, wealth and calm.", caption: "Balance your home, calm your mind." },
+  { slug: "pest-control", label: "Pest Control at Home", emoji: "🐜", blurb: "Ants, cockroaches, mosquitoes and keeping them out.", caption: "Keep the bugs out, for good." },
+  { slug: "plumbing", label: "Home Plumbing", emoji: "🚰", blurb: "Taps, leaks, drains and finding a plumber.", caption: "Fix the leak, find the plumber." },
+  { slug: "electrical-work", label: "Home Electricals", emoji: "💡", blurb: "Switches, fans, wiring safety and finding an electrician.", caption: "Safe wiring, bright rooms." },
+  { slug: "carpentry", label: "Carpentry & Woodwork", emoji: "🪵", blurb: "Woodwork, furniture repair and finding a carpenter.", caption: "Wood, done right." },
+  { slug: "house-painting", label: "Painting Walls", emoji: "🖌️", blurb: "Painting rooms, choosing colours and hiring painters.", caption: "Fresh paint, fresh home." },
+  { slug: "appliances", label: "Home Appliances", emoji: "🔌", blurb: "Buying, using and repairing fridges, washing machines and fans.", caption: "Buy smart, use them well." },
+  { slug: "water", label: "Water at Home", emoji: "💧", blurb: "Water purifiers, storage, saving water and borewells.", caption: "Clean water, every day." },
+  { slug: "solar", label: "Solar Power at Home", emoji: "☀️", blurb: "Solar panels, savings and subsidies for homes.", caption: "Sunlight into savings." },
+  { slug: "security", label: "Home Security", emoji: "🔒", blurb: "Locks, cameras and keeping a home safe.", caption: "A safe home, day and night." },
+  { slug: "moving-house", label: "Moving House", emoji: "📦", blurb: "Packing, movers and settling into a new home.", caption: "Move in, settle in." },
+  { slug: "housewarming", label: "Housewarming & Griha Pravesh", emoji: "🎉", blurb: "Housewarming plans, pujas and hosting guests.", caption: "A warm start in a new home." },
+  { slug: "street-food", label: "Street Food of India", emoji: "🌮", blurb: "Street food dishes, where to try them and making them at home.", caption: "India's best street flavours." },
+  { slug: "south-indian-food", label: "South Indian Cooking", emoji: "🍛", blurb: "Dosas, idlis, sambar and South Indian meals.", caption: "Dosas, idlis and more." },
+  { slug: "north-indian-food", label: "North Indian Cooking", emoji: "🍲", blurb: "Curries, rotis and North Indian meals.", caption: "Curries and comfort food." },
+  { slug: "jain-food", label: "Jain Cooking", emoji: "🥬", blurb: "Jain recipes without root vegetables, for daily meals and festivals.", caption: "Jain meals, made with care." },
+  { slug: "vegan-food", label: "Vegan Cooking", emoji: "🥦", blurb: "Plant-based meals without dairy or eggs.", caption: "Plant-based and delicious." },
+  { slug: "tiffin", label: "Tiffin & Lunchbox Ideas", emoji: "🍱", blurb: "School and office lunchbox ideas, packed quickly.", caption: "Lunchboxes, packed with love." },
+  { slug: "snacks", label: "Snacks & Tea-Time", emoji: "🍿", blurb: "Evening snacks, namkeen and tea-time treats.", caption: "Tea-time, sorted." },
+  { slug: "sweets", label: "Indian Sweets & Desserts", emoji: "🍬", blurb: "Ladoos, barfis, kheer and festival sweets.", caption: "Sweet moments, homemade." },
+  { slug: "pickles", label: "Pickles & Preserves", emoji: "🫙", blurb: "Mango pickle, lemon pickle and preserving food at home.", caption: "Grandma's pickle jar, at home." },
+  { slug: "spices", label: "Spices & Masalas", emoji: "🌶️", blurb: "Indian spices, masala mixes and using them right.", caption: "The right masala, every time." },
+  { slug: "tea-coffee", label: "Tea & Coffee", emoji: "☕", blurb: "Chai, filter coffee and making the perfect cup.", caption: "The perfect cup, every morning." },
+  { slug: "juices", label: "Juices & Drinks", emoji: "🧃", blurb: "Fresh juices, lassi, buttermilk and summer drinks.", caption: "Fresh, cool and healthy." },
+  { slug: "fasting-food", label: "Fasting Recipes", emoji: "🍽️", blurb: "Vrat recipes, fasting rules and foods for fast days.", caption: "Vrat meals, made simple." },
 ];
 
 export function getPromptCategory(slug: string): PromptCategory | undefined {
@@ -218,6 +243,31 @@ import { EYE_CARE_PROMPTS } from "./prompts-data/eye-care";
 import { DENTAL_PROMPTS } from "./prompts-data/dental";
 import { INTERIOR_DESIGN_PROMPTS } from "./prompts-data/interior-design";
 import { VASTU_PROMPTS } from "./prompts-data/vastu";
+import { FENG_SHUI_PROMPTS } from "./prompts-data/feng-shui";
+import { PEST_CONTROL_PROMPTS } from "./prompts-data/pest-control";
+import { PLUMBING_PROMPTS } from "./prompts-data/plumbing";
+import { ELECTRICAL_WORK_PROMPTS } from "./prompts-data/electrical-work";
+import { CARPENTRY_PROMPTS } from "./prompts-data/carpentry";
+import { HOUSE_PAINTING_PROMPTS } from "./prompts-data/house-painting";
+import { APPLIANCES_PROMPTS } from "./prompts-data/appliances";
+import { WATER_PROMPTS } from "./prompts-data/water";
+import { SOLAR_PROMPTS } from "./prompts-data/solar";
+import { SECURITY_PROMPTS } from "./prompts-data/security";
+import { MOVING_HOUSE_PROMPTS } from "./prompts-data/moving-house";
+import { HOUSEWARMING_PROMPTS } from "./prompts-data/housewarming";
+import { STREET_FOOD_PROMPTS } from "./prompts-data/street-food";
+import { SOUTH_INDIAN_FOOD_PROMPTS } from "./prompts-data/south-indian-food";
+import { NORTH_INDIAN_FOOD_PROMPTS } from "./prompts-data/north-indian-food";
+import { JAIN_FOOD_PROMPTS } from "./prompts-data/jain-food";
+import { VEGAN_FOOD_PROMPTS } from "./prompts-data/vegan-food";
+import { TIFFIN_PROMPTS } from "./prompts-data/tiffin";
+import { SNACKS_PROMPTS } from "./prompts-data/snacks";
+import { SWEETS_PROMPTS } from "./prompts-data/sweets";
+import { PICKLES_PROMPTS } from "./prompts-data/pickles";
+import { SPICES_PROMPTS } from "./prompts-data/spices";
+import { TEA_COFFEE_PROMPTS } from "./prompts-data/tea-coffee";
+import { JUICES_PROMPTS } from "./prompts-data/juices";
+import { FASTING_FOOD_PROMPTS } from "./prompts-data/fasting-food";
 
 export const PROMPTS: Prompt[] = [
   ...ART_PROMPTS,
@@ -310,6 +360,31 @@ export const PROMPTS: Prompt[] = [
   ...DENTAL_PROMPTS,
   ...INTERIOR_DESIGN_PROMPTS,
   ...VASTU_PROMPTS,
+  ...FENG_SHUI_PROMPTS,
+  ...PEST_CONTROL_PROMPTS,
+  ...PLUMBING_PROMPTS,
+  ...ELECTRICAL_WORK_PROMPTS,
+  ...CARPENTRY_PROMPTS,
+  ...HOUSE_PAINTING_PROMPTS,
+  ...APPLIANCES_PROMPTS,
+  ...WATER_PROMPTS,
+  ...SOLAR_PROMPTS,
+  ...SECURITY_PROMPTS,
+  ...MOVING_HOUSE_PROMPTS,
+  ...HOUSEWARMING_PROMPTS,
+  ...STREET_FOOD_PROMPTS,
+  ...SOUTH_INDIAN_FOOD_PROMPTS,
+  ...NORTH_INDIAN_FOOD_PROMPTS,
+  ...JAIN_FOOD_PROMPTS,
+  ...VEGAN_FOOD_PROMPTS,
+  ...TIFFIN_PROMPTS,
+  ...SNACKS_PROMPTS,
+  ...SWEETS_PROMPTS,
+  ...PICKLES_PROMPTS,
+  ...SPICES_PROMPTS,
+  ...TEA_COFFEE_PROMPTS,
+  ...JUICES_PROMPTS,
+  ...FASTING_FOOD_PROMPTS,
 ];
 
 // Free prompts only (25 per category, IDs 1-25). Defined after PROMPTS so the
