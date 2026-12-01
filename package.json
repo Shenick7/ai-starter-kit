@@ -4,8 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "predev": "tsx scripts/export-public-prompts.ts",
+    "build": "tsx scripts/export-public-prompts.ts && next build",
+    "start": "next start",
+    "prompts:export": "tsx scripts/export-public-prompts.ts",
+    "prompts:import": "tsx scripts/import-prompts.ts",
+    "prompts:bench": "tsx scripts/bench-prompts.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -13,12 +17,14 @@
     "next": "^16.4.6",
     "postgres": "^3.4.7",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "tsx": "^4.23.15",
     "typescript": "^5.9"
   }
 }

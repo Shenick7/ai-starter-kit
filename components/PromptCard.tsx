@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import type { Prompt } from "@/lib/prompts";
+import type { Prompt } from "@/lib/prompt-types";
 
 // One prompt with a Copy button. Copies the full prompt text so the
 // visitor can paste it into any AI chat tool. Works without sign-up.

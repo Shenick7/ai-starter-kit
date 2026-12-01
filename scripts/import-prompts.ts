@@ -1,0 +1,286 @@
+// Bulk-load prompts into Postgres.
+//
+//   npm run prompts:import -- --from-source
+//   npm run prompts:import -- --file prompts.jsonl
+//   npm run prompts:import -- --file prompts.csv --fast
+//
+// Use the unpooled Neon URL (DATABASE_URL_UNPOOLED or POSTGRES_URL_NON_POOLING).
+// COPY does not run through the transaction-mode pooler. The site itself keeps
+// using the pooled DATABASE_URL.
+//
+// Input is JSONL (one JSON object per line) or CSV with a header row.
+// JSONL fields: id, category, title, text, free, sort, useCase.
+// "body" is accepted as an alias of text, "is_free" of free, "sort_key" of sort.
+// free defaults to true when sort is 1–25. Unknown category slugs are stored
+// and reported; a public category page also needs an entry in lib/prompt-categories.ts.
+//
+// --fast drops the search and listing indexes during the load and rebuilds
+// them at the end. Use it for the first multi-million-row import.
+// --limit N stops after N accepted rows (for a smoke test).
+// --dry-run parses and counts, and does not connect.
+
+import { createReadStream } from "node:fs";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
+import readline from "node:readline";
+import postgres from "postgres";
+import { applyPromptSchema, refreshPromptStats } from "../lib/prompt-schema";
+import { loadAllSourcePrompts, readRegisteredCategories, sortKeyOf } from "./source-catalog";
+
+type InRow = {
+  id: string;
+  category: string;
+  title: string;
+  text: string;
+  useCase: string | null;
+  free: boolean;
+  sort: number;
+};
+
+const ID_RE = /^[a-z0-9-]{1,120}$/;
+const CAT_RE = /^[a-z0-9-]{1,80}$/;
+const KNOWN = new Set(readRegisteredCategories().categories.map((c) => c.slug));
+const BATCH = 5_000;
+
+function arg(name: string): string | undefined {
+  const i = process.argv.indexOf(name);
+  return i >= 0 ? process.argv[i + 1] : undefined;
+}
+function flag(name: string): boolean {
+  return process.argv.includes(name);
+}
+
+function copyField(value: string): string {
+  return value.replace(/\\/g, "\\\\").replace(/\t/g, "\\t").replace(/\n/g, "\\n").replace(/\r/g, "\\r");
+}
+
+function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = "";
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cell += '"'; i++; }
+        else quoted = false;
+      } else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (ch !== "\r") cell += ch;
+  }
+  if (cell.length || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter((r) => r.some((c) => c.length > 0));
+}
+
+function asBool(value: unknown, sort: number): boolean {
+  if (typeof value === "boolean") return value;
+  if (typeof value === "string") {
+    const v = value.trim().toLowerCase();
+    if (v === "true" || v === "1" || v === "yes") return true;
+    if (v === "false" || v === "0" || v === "no") return false;
+  }
+  return sort > 0 && sort <= 25;
+}
+
+function normalize(raw: Record<string, unknown>, line: number): InRow {
+  const id = String(raw.id ?? raw.public_id ?? "").trim();
+  const category = String(raw.category ?? "").trim();
+  const title = String(raw.title ?? "").trim();
+  const text = String(raw.text ?? raw.body ?? "");
+  const useRaw = raw.useCase ?? raw.use_case;
+  const sortRaw = raw.sort ?? raw.sort_key ?? id.split("-").pop();
+  const sort = Number(sortRaw);
+  if (!ID_RE.test(id)) throw new Error(`line ${line}: id must be 1–120 characters of a-z, 0-9 and hyphen`);
+  if (!CAT_RE.test(category)) throw new Error(`line ${line}: category must be a slug`);
+  if (!title || title.length > 500) throw new Error(`line ${line}: title is required and must be under 500 characters`);
+  if (!text.trim() || text.length > 100_000) throw new Error(`line ${line}: text is required and must be under 100,000 characters`);
+  if (!Number.isInteger(sort) || sort < 0 || sort > 2_000_000_000) throw new Error(`line ${line}: sort must be an integer`);
+  const useCase = useRaw == null || useRaw === "" ? null : String(useRaw).slice(0, 500);
+  return { id, category, title, text, useCase, free: asBool(raw.free ?? raw.is_free, sort), sort };
+}
+
+async function* fromSource(limit: number): AsyncGenerator<InRow> {
+  const { freePerCategory } = readRegisteredCategories();
+  const prompts = await loadAllSourcePrompts();
+  let n = 0;
+  for (const prompt of prompts) {
+    if (limit && n >= limit) return;
+    n++;
+    const sort = sortKeyOf(prompt.id);
+    yield {
+      id: prompt.id,
+      category: prompt.category,
+      title: prompt.title,
+      text: prompt.text,
+      useCase: prompt.useCase ?? null,
+      free: sort > 0 && sort <= freePerCategory,
+      sort,
+    };
+  }
+}
+
+async function* fromFile(file: string, limit: number): AsyncGenerator<InRow> {
+  const jsonl = file.endsWith(".jsonl") || file.endsWith(".ndjson");
+  if (jsonl) {
+    const rl = readline.createInterface({ input: createReadStream(file), crlfDelay: Infinity });
+    let lineNo = 0;
+    let n = 0;
+    for await (const line of rl) {
+      lineNo++;
+      if (!line.trim()) continue;
+      if (limit && n >= limit) return;
+      try {
+        yield normalize(JSON.parse(line) as Record<string, unknown>, lineNo);
+        n++;
+      } catch (e) {
+        yield { error: (e as Error).message } as unknown as InRow;
+      }
+    }
+    return;
+  }
+  const text = await new Promise<string>((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    const stream = createReadStream(file);
+    stream.on("data", (c) => chunks.push(c as Buffer));
+    stream.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
+    stream.on("error", reject);
+  });
+  const rows = parseCsv(text);
+  if (!rows.length) return;
+  const header = rows[0].map((h) => h.trim());
+  for (let i = 1; i < rows.length; i++) {
+    if (limit && i > limit) return;
+    const rec: Record<string, unknown> = {};
+    header.forEach((key, idx) => { rec[key] = rows[i][idx] ?? ""; });
+    yield normalize(rec, i + 1);
+  }
+}
+
+function databaseUrl(): string {
+  return process.env.DATABASE_URL_UNPOOLED
+    || process.env.POSTGRES_URL_NON_POOLING
+    || process.env.DATABASE_URL
+    || process.env.POSTGRES_URL
+    || "";
+}
+
+async function flush(sql: ReturnType<typeof postgres>, batch: InRow[]) {
+  const seen = new Map<string, InRow>();
+  for (const row of batch) seen.set(row.id, row);
+  const lines = [...seen.values()].map((row) => [
+    copyField(row.id),
+    copyField(row.category),
+    copyField(row.title),
+    copyField(row.text),
+    row.useCase == null ? "\\N" : copyField(row.useCase),
+    row.free ? "true" : "false",
+    String(row.sort),
+  ].join("\t") + "\n");
+  await sql`truncate prompt_import`;
+  const query = await sql`copy prompt_import (public_id, category, title, body, use_case, is_free, sort_key) from stdin`.writable();
+  await pipeline(Readable.from(lines), query);
+  await sql`
+    insert into prompts (public_id, category, title, body, use_case, is_free, sort_key)
+    select public_id, category, title, body, use_case, is_free, sort_key from prompt_import
+    on conflict (public_id) do update set
+      category = excluded.category,
+      title = excluded.title,
+      body = excluded.body,
+      use_case = excluded.use_case,
+      is_free = excluded.is_free,
+      sort_key = excluded.sort_key
+  `;
+}
+
+async function main() {
+  const file = arg("--file");
+  const fromSourceFlag = flag("--from-source");
+  const limit = Number(arg("--limit") || 0);
+  const dry = flag("--dry-run");
+  const fast = flag("--fast");
+  if (!file && !fromSourceFlag) {
+    console.error("Usage: npm run prompts:import -- --from-source | --file <prompts.jsonl|prompts.csv> [--fast] [--limit N] [--dry-run]");
+    process.exit(1);
+  }
+  if (file && fromSourceFlag) {
+    console.error("Pass either --from-source or --file, not both.");
+    process.exit(1);
+  }
+
+  const unknown = new Set<string>();
+  let accepted = 0;
+  let skipped = 0;
+  const samples: string[] = [];
+  const rows = fromSourceFlag ? fromSource(limit) : fromFile(file!, limit);
+
+  if (dry) {
+    for await (const row of rows) {
+      accepted++;
+      if (!KNOWN.has(row.category)) unknown.add(row.category);
+    }
+    console.log(`dry-run accepted=${accepted} unknown_categories=${[...unknown].join(",") || "none"}`);
+    return;
+  }
+
+  const url = databaseUrl();
+  if (!url) {
+    console.error("Set DATABASE_URL_UNPOOLED or POSTGRES_URL_NON_POOLING (or DATABASE_URL) before importing.");
+    process.exit(1);
+  }
+  if (url.includes("-pooler.")) {
+    console.warn("This URL looks like a pooled Neon host. COPY needs the unpooled URL (DATABASE_URL_UNPOOLED or POSTGRES_URL_NON_POOLING).");
+  }
+  const local = url.includes("localhost") || url.includes("127.0.0.1") || url.includes("/var/run/postgresql");
+  const sql = postgres(url, {
+    max: 1,
+    prepare: false,
+    ssl: local ? false : "require",
+    onnotice: () => {},
+  });
+  try {
+    await applyPromptSchema(sql);
+    if (fast) {
+      await sql.unsafe("drop index if exists prompts_category_sort_idx");
+      await sql.unsafe("drop index if exists prompts_search_idx");
+      await sql.unsafe("drop index if exists prompts_title_trgm_idx");
+    }
+    await sql.unsafe(`create temp table if not exists prompt_import (
+      public_id text, category text, title text, body text, use_case text, is_free boolean, sort_key integer
+    )`);
+    let batch: InRow[] = [];
+    const source = fromSourceFlag ? fromSource(limit) : fromFile(file!, limit);
+    for await (const row of source) {
+      if ("error" in row && typeof (row as { error?: string }).error === "string" && !row.id) {
+        skipped++;
+        if (samples.length < 20) samples.push((row as { error: string }).error);
+        continue;
+      }
+      if (!KNOWN.has(row.category)) unknown.add(row.category);
+      batch.push(row);
+      accepted++;
+      if (batch.length >= BATCH) {
+        await flush(sql, batch);
+        batch = [];
+        console.log(`imported ${accepted}`);
+      }
+    }
+    if (batch.length) await flush(sql, batch);
+    if (fast) await applyPromptSchema(sql);
+    await sql.unsafe("analyze prompts");
+    const stats = await refreshPromptStats(sql);
+    console.log(`done accepted=${accepted} skipped=${skipped} total=${stats.total} free=${stats.free}`);
+    if (unknown.size) console.log(`categories not on the site yet: ${[...unknown].join(", ")}`);
+    if (samples.length) console.log(samples.join("\n"));
+    if (skipped) process.exitCode = 1;
+  } finally {
+    await sql.end({ timeout: 10 });
+  }
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
