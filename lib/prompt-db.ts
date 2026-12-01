@@ -202,3 +202,102 @@ export async function readPromptStats(sql: Sql): Promise<{ total: number; free: 
   if (!rows.length) return null;
   return { total: Number(rows[0].total), free: Number(rows[0].free) };
 }
+
+export type DbGroup = { slug: string; name: string; emoji: string; blurb: string; categories: number; prompts: number };
+export type DbCategory = {
+  slug: string; name: string; emoji: string; blurb: string; caption: string | null;
+  promptCount: number; freeCount: number; groupSlug: string; groupName: string;
+};
+
+const CATEGORY_PAGE = 24;
+
+export async function countChildCategories(sql: Sql): Promise<number> {
+  const [row] = await sql<{ n: number }[]>`select count(*)::int as n from prompt_categories where parent_slug is not null`;
+  return Number(row?.n || 0);
+}
+
+export async function listGroups(sql: Sql): Promise<DbGroup[]> {
+  const rows = await sql<{ slug: string; name: string; emoji: string; blurb: string; categories: number; prompts: string }[]>`
+    select g.slug, g.name, g.emoji, g.blurb,
+      count(c.slug)::int as categories,
+      coalesce(sum(c.prompt_count), 0)::text as prompts
+    from prompt_categories g
+    left join prompt_categories c on c.parent_slug = g.slug
+    where g.parent_slug is null
+    group by g.slug, g.name, g.emoji, g.blurb, g.sort_order
+    order by g.sort_order, g.name
+  `;
+  return rows.map((r) => ({ ...r, prompts: Number(r.prompts) }));
+}
+
+export async function listChildCategories(sql: Sql, group: string, cursor: string | null, limit = CATEGORY_PAGE): Promise<{ categories: DbCategory[]; nextCursor: string | null }> {
+  const after = cursor && /^[a-z0-9-]{1,80}$/.test(cursor) ? cursor : null;
+  const rows = after
+    ? await sql<DbCategory[]>`
+        select c.slug, c.name, c.emoji, c.blurb, c.caption,
+          c.prompt_count as "promptCount", c.free_count as "freeCount",
+          c.parent_slug as "groupSlug", g.name as "groupName"
+        from prompt_categories c
+        join prompt_categories g on g.slug = c.parent_slug
+        where c.parent_slug = ${group} and c.slug > ${after}
+        order by c.slug
+        limit ${limit + 1}
+      `
+    : await sql<DbCategory[]>`
+        select c.slug, c.name, c.emoji, c.blurb, c.caption,
+          c.prompt_count as "promptCount", c.free_count as "freeCount",
+          c.parent_slug as "groupSlug", g.name as "groupName"
+        from prompt_categories c
+        join prompt_categories g on g.slug = c.parent_slug
+        where c.parent_slug = ${group}
+        order by c.slug
+        limit ${limit + 1}
+      `;
+  const hasNext = rows.length > limit;
+  const page = hasNext ? rows.slice(0, limit) : rows;
+  return { categories: page, nextCursor: hasNext ? page[page.length - 1].slug : null };
+}
+
+export async function searchCategories(sql: Sql, query: string, limit = 12): Promise<DbCategory[]> {
+  const q = query.trim().slice(0, 80);
+  const ts = toPrefixTsquery(q);
+  if (!ts) return [];
+  return sql<DbCategory[]>`
+    select c.slug, c.name, c.emoji, c.blurb, c.caption,
+      c.prompt_count as "promptCount", c.free_count as "freeCount",
+      c.parent_slug as "groupSlug", coalesce(g.name, '') as "groupName"
+    from prompt_categories c
+    left join prompt_categories g on g.slug = c.parent_slug
+    where c.parent_slug is not null
+      and (
+        c.search_vector @@ to_tsquery('simple', ${ts})
+        or c.name ilike ${likeContains(q)} escape '\\'
+      )
+    order by c.name
+    limit ${limit}
+  `;
+}
+
+export async function readCategory(sql: Sql, slug: string): Promise<DbCategory | null> {
+  const rows = await sql<DbCategory[]>`
+    select c.slug, c.name, c.emoji, c.blurb, c.caption,
+      c.prompt_count as "promptCount", c.free_count as "freeCount",
+      c.parent_slug as "groupSlug", coalesce(g.name, '') as "groupName"
+    from prompt_categories c
+    left join prompt_categories g on g.slug = c.parent_slug
+    where c.slug = ${slug} and c.parent_slug is not null
+    limit 1
+  `;
+  return rows[0] || null;
+}
+
+export async function categorySitemapSlugs(sql: Sql, offset: number, limit: number): Promise<string[]> {
+  const rows = await sql<{ slug: string }[]>`
+    select slug from prompt_categories
+    where parent_slug is not null
+    order by slug
+    offset ${offset}
+    limit ${limit}
+  `;
+  return rows.map((r) => r.slug);
+}
