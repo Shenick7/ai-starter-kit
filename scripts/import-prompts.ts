@@ -24,7 +24,8 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import readline from "node:readline";
 import postgres from "postgres";
-import { applyPromptSchema, refreshPromptStats } from "../lib/prompt-schema";
+import { applyPromptSchema, refreshCategoryCounts, refreshPromptStats } from "../lib/prompt-schema";
+import { groupBySlug, groupForSlug } from "../lib/prompt-groups";
 import { loadAllSourcePrompts, readRegisteredCategories, sortKeyOf } from "./source-catalog";
 
 type InRow = {
@@ -35,6 +36,11 @@ type InRow = {
   useCase: string | null;
   free: boolean;
   sort: number;
+  categoryName?: string;
+  groupSlug?: string;
+  groupName?: string;
+  emoji?: string;
+  blurb?: string;
 };
 
 const ID_RE = /^[a-z0-9-]{1,120}$/;
@@ -99,17 +105,33 @@ function normalize(raw: Record<string, unknown>, line: number): InRow {
   if (!text.trim() || text.length > 100_000) throw new Error(`line ${line}: text is required and must be under 100,000 characters`);
   if (!Number.isInteger(sort) || sort < 0 || sort > 2_000_000_000) throw new Error(`line ${line}: sort must be an integer`);
   const useCase = useRaw == null || useRaw === "" ? null : String(useRaw).slice(0, 500);
-  return { id, category, title, text, useCase, free: asBool(raw.free ?? raw.is_free, sort), sort };
+  const groupSlug = String(raw.group ?? raw.groupSlug ?? "").trim();
+  const groupName = String(raw.groupName ?? raw.group_name ?? "").trim();
+  const categoryName = String(raw.categoryName ?? raw.category_name ?? "").trim();
+  const emoji = String(raw.emoji ?? "").trim();
+  const blurb = String(raw.blurb ?? "").trim();
+  return {
+    id, category, title, text, useCase, free: asBool(raw.free ?? raw.is_free, sort), sort,
+    ...(categoryName ? { categoryName } : {}),
+    ...(groupSlug ? { groupSlug } : {}),
+    ...(groupName ? { groupName } : {}),
+    ...(emoji ? { emoji } : {}),
+    ...(blurb ? { blurb } : {}),
+  };
 }
 
 async function* fromSource(limit: number): AsyncGenerator<InRow> {
-  const { freePerCategory } = readRegisteredCategories();
+  const registered = readRegisteredCategories();
+  const knownBySlug = new Map(registered.categories.map((c) => [c.slug, c]));
+  const freePerCategory = registered.freePerCategory;
   const prompts = await loadAllSourcePrompts();
   let n = 0;
   for (const prompt of prompts) {
     if (limit && n >= limit) return;
     n++;
     const sort = sortKeyOf(prompt.id);
+    const known = knownBySlug.get(prompt.category);
+    const group = groupForSlug(prompt.category);
     yield {
       id: prompt.id,
       category: prompt.category,
@@ -118,6 +140,11 @@ async function* fromSource(limit: number): AsyncGenerator<InRow> {
       useCase: prompt.useCase ?? null,
       free: sort > 0 && sort <= freePerCategory,
       sort,
+      categoryName: known?.label,
+      emoji: known?.emoji,
+      blurb: known?.blurb,
+      groupSlug: group.slug,
+      groupName: group.name,
     };
   }
 }
@@ -195,6 +222,41 @@ async function flush(sql: ReturnType<typeof postgres>, batch: InRow[]) {
   `;
 }
 
+async function ensureCategories(sql: ReturnType<typeof postgres>, rows: InRow[]) {
+  const metas = new Map<string, InRow>();
+  for (const row of rows) if (!metas.has(row.category)) metas.set(row.category, row);
+  const groups = new Map<string, { slug: string; name: string; emoji: string; blurb: string; sort: number }>();
+  for (const row of metas.values()) {
+    const slug = row.groupSlug || groupForSlug(row.category).slug;
+    const known = groupBySlug(slug) || groupForSlug(row.category);
+    groups.set(slug, { slug, name: row.groupName || known.name, emoji: known.emoji, blurb: known.blurb, sort: known.sort });
+  }
+  for (const group of groups.values()) {
+    await sql`
+      insert into prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order)
+      values (${group.slug}, ${group.name}, ${null}, ${group.emoji}, ${group.blurb}, ${group.sort})
+      on conflict (slug) do update set
+        name = excluded.name,
+        emoji = excluded.emoji,
+        blurb = excluded.blurb,
+        sort_order = excluded.sort_order
+    `;
+  }
+  for (const row of metas.values()) {
+    const group = row.groupSlug || groupForSlug(row.category).slug;
+    const name = row.categoryName || row.category;
+    await sql`
+      insert into prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order)
+      values (${row.category}, ${name}, ${group}, ${row.emoji || ""}, ${row.blurb || ""}, 0)
+      on conflict (slug) do update set
+        name = excluded.name,
+        parent_slug = excluded.parent_slug,
+        emoji = case when excluded.emoji = '' then prompt_categories.emoji else excluded.emoji end,
+        blurb = case when excluded.blurb = '' then prompt_categories.blurb else excluded.blurb end
+    `;
+  }
+}
+
 async function main() {
   const file = arg("--file");
   const fromSourceFlag = flag("--from-source");
@@ -251,6 +313,8 @@ async function main() {
       public_id text, category text, title text, body text, use_case text, is_free boolean, sort_key integer
     )`);
     let batch: InRow[] = [];
+    const seenCategories: InRow[] = [];
+    const seenSlugs = new Set<string>();
     const source = fromSourceFlag ? fromSource(limit) : fromFile(file!, limit);
     for await (const row of source) {
       if ("error" in row && typeof (row as { error?: string }).error === "string" && !row.id) {
@@ -259,6 +323,10 @@ async function main() {
         continue;
       }
       if (!KNOWN.has(row.category)) unknown.add(row.category);
+      if (!seenSlugs.has(row.category)) {
+        seenSlugs.add(row.category);
+        seenCategories.push(row);
+      }
       batch.push(row);
       accepted++;
       if (batch.length >= BATCH) {
@@ -268,6 +336,8 @@ async function main() {
       }
     }
     if (batch.length) await flush(sql, batch);
+    await ensureCategories(sql, seenCategories);
+    await refreshCategoryCounts(sql);
     if (fast) await applyPromptSchema(sql);
     await sql.unsafe("analyze prompts");
     const stats = await refreshPromptStats(sql);

@@ -39,7 +39,7 @@ Existing category files can stay. New bulk prompts go in a JSONL file that you d
 One JSON object per line. UTF-8. No surrounding array.
 
 ```json
-{"id":"art-26","category":"art","title":"Shading a sphere","text":"Teach me how to shade a sphere with a pencil.","free":false,"sort":26}
+{"id":"art-26","category":"art","categoryName":"Art","group":"create","groupName":"Create","title":"Shading a sphere","text":"Teach me how to shade a sphere with a pencil.","free":false,"sort":26,"emoji":"🎨","blurb":"Ideas, styles and inspiration for drawings, paintings and crafts."}
 ```
 
 | Field | Required | Rules |
@@ -51,28 +51,29 @@ One JSON object per line. UTF-8. No surrounding array.
 | `free` | no | `true` or `false`. If omitted, sort 1–25 is free and the rest is paid. `is_free` is an alias. |
 | `sort` | no | Integer order inside the category. If omitted, the number at the end of `id` is used. `sort_key` is an alias. |
 | `useCase` | no | Short label, optional. `use_case` is an alias. |
+| `categoryName` | no | Name shown on the site. Defaults to the slug. `category_name` is an alias. |
+| `group` | no | Group slug, such as `create` or `food`. If omitted, the importer picks a group from the category slug, or `more`. |
+| `groupName` | no | Group label, such as `Create`. Used when the group is new. |
+| `emoji` | no | One emoji for the category card. |
+| `blurb` | no | One sentence under the category name. |
 
 CSV with that header is accepted for a small file. For a large file, use JSONL. The importer streams JSONL and writes in batches of 5,000 rows. One big JSONL file is fine. You do not need to split it yourself.
 
 Paid prompt text is stored in the database and is not shown on the public pages. The site lists free prompts, 25 per page.
 
-## Valid category slugs
+## Categories and groups
 
-A public category page exists only when the slug is in `PROMPT_CATEGORIES` inside `lib/prompts.ts`.
+The import creates a category row, and its group, from the JSONL. You do not edit `lib/prompts.ts` for that. Run the import again and the same slug is updated.
 
-That list is the source of the name, emoji, blurb, and caption. `npm run build` and `npm run dev` read it and refresh `data/prompt-categories.json` and `data/prompts-public.json`. Do not hand-edit those JSON files.
+Groups are the top of the browse page (Create, Food, Travel, and so on). A category sits inside one group. Visitors open a group, then a page of categories, then the prompts. They never see thousands of categories at once.
 
-If you import a slug that is not in `PROMPT_CATEGORIES`, the row is stored and the script prints the slug. `/prompts/<slug>` stays a 404 until you add the category.
+`group` should be a short slug. Built-in groups: `create`, `food`, `travel`, `money`, `health`, `home`, `learn`, `work`, `family`, `faith`, `life`, `more`. A new group slug is created if you also send `groupName`.
 
-## Add a category
+`lib/prompts.ts` is only the fallback catalog for when the database has no category rows yet. `npm run build` refreshes `data/prompt-categories.json` from it. Do not hand-edit the JSON files.
 
-1. Add one object to `PROMPT_CATEGORIES` in `lib/prompts.ts`, on its own line, in the same shape as the others: `slug`, `label`, `emoji`, `blurb`, `caption`.
-2. Optional, matching the current buy panel: add three preview samples for that slug in `components/PackBuyPanel.tsx`.
-3. Put the prompts in a JSONL file and import them. A file `lib/prompts-data/<slug>.ts` is only needed if you are still using `--from-source`. Prefer JSONL.
-4. Run `npm run prompts:export` or `npm run build` so the public catalog JSON matches.
-5. Verify with the steps below.
+Optional: add three preview samples for a slug in `components/PackBuyPanel.tsx` if you want them in the buy panel. The category page works without that.
 
-Do not add the prompt bodies to a page component. Pages read the database, or the free-prompt JSON, one page at a time.
+Do not add prompt bodies to a page component. Pages read the database, one page at a time.
 
 ## Batch size
 

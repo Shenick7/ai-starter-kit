@@ -28,6 +28,23 @@ const STATEMENTS = [
     free_count bigint not null,
     updated_at timestamptz not null default now()
   )`,
+  `create table if not exists prompt_categories (
+    slug text primary key,
+    name text not null,
+    parent_slug text,
+    emoji text not null default '',
+    blurb text not null default '',
+    caption text,
+    prompt_count integer not null default 0,
+    free_count integer not null default 0,
+    sort_order integer not null default 0,
+    search_vector tsvector generated always as (
+      to_tsvector('simple', name || ' ' || coalesce(blurb, ''))
+    ) stored
+  )`,
+  `create index if not exists prompt_categories_parent_name_idx on prompt_categories (parent_slug, name, slug)`,
+  `create index if not exists prompt_categories_parent_slug_idx on prompt_categories (parent_slug, slug)`,
+  `create index if not exists prompt_categories_search_idx on prompt_categories using gin (search_vector)`,
 ];
 
 export async function applyPromptSchema(sql: Sql): Promise<{ trigram: boolean }> {
@@ -36,6 +53,7 @@ export async function applyPromptSchema(sql: Sql): Promise<{ trigram: boolean }>
   try {
     await sql.unsafe("create extension if not exists pg_trgm");
     await sql.unsafe("create index if not exists prompts_title_trgm_idx on prompts using gin (title gin_trgm_ops) where is_free");
+    await sql.unsafe("create index if not exists prompt_categories_name_trgm_idx on prompt_categories using gin (name gin_trgm_ops)");
     trigram = true;
   } catch (e) {
     console.error("pg_trgm unavailable; title substring search will use full-text only", e);
@@ -54,4 +72,18 @@ export async function refreshPromptStats(sql: Sql): Promise<{ total: number; fre
     returning total_count::text as total, free_count::text as free
   `;
   return { total: Number(row?.total || 0), free: Number(row?.free || 0) };
+}
+
+// One grouped update. Not run on page views.
+export async function refreshCategoryCounts(sql: Sql): Promise<void> {
+  await sql`
+    update prompt_categories c set
+      prompt_count = coalesce(s.n, 0),
+      free_count = coalesce(s.f, 0)
+    from (
+      select category, count(*)::int as n, count(*) filter (where is_free)::int as f
+      from prompts group by category
+    ) s
+    where c.parent_slug is not null and c.slug = s.category
+  `;
 }

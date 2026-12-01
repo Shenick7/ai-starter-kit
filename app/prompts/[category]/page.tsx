@@ -2,8 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
-import { PROMPT_CATEGORIES, getPromptCategory } from "@/lib/prompt-categories";
-import { categoryPreviewTitles, listCategoryPrompts } from "@/lib/prompt-store";
+import { getBrowseCategory, categoryPreviewTitles, listCategoryPrompts } from "@/lib/prompt-store";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
@@ -23,10 +22,6 @@ const cachedPreview = unstable_cache(
   { revalidate: 3600 },
 );
 
-export function generateStaticParams() {
-  return PROMPT_CATEGORIES.map((c) => ({ category: c.slug }));
-}
-
 export async function generateMetadata({
   params,
   searchParams,
@@ -36,14 +31,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { category } = await params;
   const cursor = (await searchParams).cursor;
-  const c = getPromptCategory(category);
+  const c = await getBrowseCategory(category);
   if (!c) return {};
   return {
-    title: `25 free ${c.label} prompts that work in any AI`,
-    description: `25 free original ${c.label.toLowerCase()} prompts for beginners. ${c.blurb} Copy one and paste it into ChatGPT, Claude, Gemini or any AI tool. Free, no sign-up. The full 1,000-prompt pack is ₹999.`,
+    title: `25 free ${c.name} prompts that work in any AI`,
+    description: `25 free original ${c.name.toLowerCase()} prompts for beginners. ${c.blurb} Copy one and paste it into ChatGPT, Claude, Gemini or any AI tool. Free, no sign-up. The full 1,000-prompt pack is ₹999.`,
     alternates: { canonical: `/prompts/${c.slug}` },
     robots: cursor ? { index: false, follow: true } : undefined,
-    openGraph: { title: `25 free ${c.label} prompts`, description: c.blurb },
+        openGraph: { title: `25 free ${c.name} prompts`, description: c.blurb },
   };
 }
 
@@ -65,29 +60,32 @@ export default async function PromptCategoryPage({
 }) {
   const { category } = await params;
   const cursor = (await searchParams).cursor || "";
-  const c = getPromptCategory(category);
+  const c = await getBrowseCategory(category);
   if (!c) notFound();
   const [page, previewTitles] = await Promise.all([cachedList(c.slug, cursor), cachedPreview(c.slug)]);
   const crumbs = [
     { name: "Home", url: SITE_URL },
     { name: "Prompts", url: `${SITE_URL}/prompts` },
-    { name: c.label, url: `${SITE_URL}/prompts/${c.slug}` },
+    { name: c.name, url: `${SITE_URL}/prompts/${c.slug}` },
   ];
   return (
     <div>
       <JsonLd data={itemListJsonLd(page.prompts.map((p) => ({ name: p.title, url: `${SITE_URL}/prompts/${c.slug}` })))} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
-      <p className="crumbs"><Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link> / {c.label}</p>
+      <p className="crumbs"><Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link> / {c.name}</p>
       <div className="prose">
-        <h1>{c.emoji} {c.label} prompts</h1>
+        <h1>{c.emoji} {c.name} prompts</h1>
         <p className="muted" style={{ fontSize: 19 }}>{c.blurb}</p>
         <p>
           These prompts work in any AI — ChatGPT, Claude, Gemini and others. Copy one, paste it into your favourite AI tool, and replace the [bracketed] parts with your own details.
         </p>
         <p>
-          The 25 prompts below are free. Want all 1,000 {c.label.toLowerCase()} prompts? The full pack is ₹999 — see below.
+          The 25 prompts below are free. Want all 1,000 {c.name.toLowerCase()} prompts? The full pack is ₹999 — see below.
         </p>
         {CATEGORY_NOTES[c.slug] && <p className="note ok">{CATEGORY_NOTES[c.slug]}</p>}
+      </div>
+      <div className="chips" aria-label="Prompt filter">
+        <span className="chip on" aria-current="true">Free</span>
       </div>
       {page.failed ? (
         <p className="note err">These prompts are taking too long to load. Please try again.</p>
@@ -105,11 +103,11 @@ export default async function PromptCategoryPage({
           {page.nextCursor ? <Link href={pageHref(c.slug, page.nextCursor)}>Next 25 free prompts →</Link> : null}
         </p>
       )}
-      <PackBuyPanel label={c.label} slug={c.slug} previewTitles={previewTitles} />
+      <PackBuyPanel label={c.name} slug={c.slug} previewTitles={previewTitles} />
       <div className="prose">
         <h2>More prompts</h2>
         <p>
-          <Link href="/prompts">Browse all {PROMPT_CATEGORIES.length} categories →</Link> · <Link href="/prompts/generator">Make your own prompt →</Link>
+          <Link href="/prompts">Browse categories →</Link> · <Link href="/prompts/generator">Make your own prompt →</Link>
         </p>
       </div>
     </div>

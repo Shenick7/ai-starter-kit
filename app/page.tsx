@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { CATEGORIES, TOOLS } from "@/lib/tools";
-import { PROMPT_CATEGORIES } from "@/lib/prompt-categories";
 import { getPromptStats } from "@/lib/prompt-store";
 import { JOBS } from "@/lib/jobs";
 import { GUIDES } from "@/lib/guides";
@@ -25,7 +24,7 @@ export default async function Home() {
         <h1>What do you want AI to help with?</h1>
         <p>Pick a task. We'll show you the easiest AI tool for it, how to start in 5 minutes, and whether the free plan is enough.</p>
         <div className="stats" aria-label="Prompt library size">
-          <div className="stat"><b>{PROMPT_CATEGORIES.length}</b><span>categories</span></div>
+          <div className="stat"><b>{prompts.categoryCount.toLocaleString("en-IN")}</b><span>categories</span></div>
           <div className="stat"><b>{prompts.totalCount.toLocaleString("en-IN")}</b><span>prompts in total</span></div>
           <div className="stat"><b>{prompts.freeCount.toLocaleString("en-IN")}</b><span>free to copy now</span></div>
           <div className="stat"><b>₹999</b><span>per 1,000-prompt pack</span></div>

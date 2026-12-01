@@ -82,6 +82,16 @@ footer.ft a{color:#fafafa}
 .tbl th{color:var(--muted);font-size:13px}
 .tbl tr:last-child td{border-bottom:0}
 .tbl td{overflow-wrap:anywhere}
+.typewrap{position:relative}
+.typeahead{list-style:none;margin:0 0 12px;padding:8px;border:2px solid var(--hard);border-radius:var(--radius);box-shadow:var(--shadow);background:#fff}
+.typeahead a{display:flex;gap:8px;align-items:baseline;padding:8px;border-radius:6px}
+.typeahead a:hover{background:#f5f3ff;text-decoration:none}
+.group-row{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.skel{background:linear-gradient(90deg,#f3f4f6,#e5e7eb,#f3f4f6);background-size:200% 100%;animation:skel 1.2s ease infinite;border-radius:var(--radius)}
+.skel-title{height:42px;max-width:460px;margin:24px 0 12px}
+.skel-line{height:16px;max-width:680px;margin:0 0 10px}
+.skel-card{height:128px;border:2px solid var(--line)}
+@keyframes skel{0%{background-position:100% 0}100%{background-position:-100% 0}}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}

@@ -9,7 +9,8 @@
     "start": "next start",
     "prompts:export": "tsx scripts/export-public-prompts.ts",
     "prompts:import": "tsx scripts/import-prompts.ts",
-    "prompts:bench": "tsx scripts/bench-prompts.ts"
+    "prompts:bench": "tsx scripts/bench-prompts.ts",
+    "prompts:bench:categories": "tsx scripts/bench-categories.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
