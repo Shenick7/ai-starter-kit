@@ -1,6 +1,6 @@
-// Prompt library (Phase 5). All 143,500 prompts are original, written for
-// Indian beginners in plain English. 3,500 are free on the site (25 per
-// category); 140,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
+// Prompt library (Phase 5). All 169,125 prompts are original, written for
+// Indian beginners in plain English. 4,125 are free on the site (25 per
+// category); 165,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
 // any AI chat tool (ChatGPT, Claude, Gemini, Copilot and others). Nothing
 // here was copied from any other prompt site.
 
@@ -148,6 +148,31 @@ export const PROMPT_CATEGORIES: PromptCategory[] = [
   { slug: "aadhaar", label: "Aadhaar & PAN", emoji: "🪪", blurb: "Aadhaar, PAN and linking documents, simply explained.", caption: "Documents, linked and done." },
   { slug: "diwali", label: "Diwali", emoji: "✨", blurb: "Diwali cleaning, gifts, puja and celebrations.", caption: "Diwali, bright and organised." },
   { slug: "holi", label: "Holi", emoji: "🌈", blurb: "Holi colours, safety, food and celebrations.", caption: "Holi, colourful and safe." },
+  { slug: "christmas", label: "Christmas", emoji: "🎄", blurb: "Christmas trees, gifts, food and celebrations.", caption: "Christmas, wrapped up and ready." },
+  { slug: "eid", label: "Eid", emoji: "🌙", blurb: "Eid prayers, food, gifts and celebrations.", caption: "Eid, celebrated with joy." },
+  { slug: "navratri", label: "Navratri", emoji: "🎊", blurb: "Navratri fasting, garba and celebrations.", caption: "Nine nights, one celebration." },
+  { slug: "ramadan", label: "Ramadan", emoji: "🤲", blurb: "Fasting, prayers and iftar during Ramadan.", caption: "Ramadan, with patience and prayer." },
+  { slug: "pongal", label: "Pongal", emoji: "🍚", blurb: "Pongal festival, food and celebrations.", caption: "Pongal, sweet and simple." },
+  { slug: "onam", label: "Onam", emoji: "🌺", blurb: "Onam sadhya, pookkalam and celebrations.", caption: "Onam, flowers, food and family." },
+  { slug: "raksha-bandhan", label: "Raksha Bandhan", emoji: "🎀", blurb: "Rakhi, gifts and celebrating siblings.", caption: "A thread that ties siblings together." },
+  { slug: "karva-chauth", label: "Karva Chauth", emoji: "🌕", blurb: "Fasting, puja and celebrating Karva Chauth.", caption: "Karva Chauth, with love and patience." },
+  { slug: "ganesh-chaturthi", label: "Ganesh Chaturthi", emoji: "🐘", blurb: "Ganesh idols, puja and visarjan.", caption: "Ganesh, welcomed home with joy." },
+  { slug: "janmashtami", label: "Janmashtami", emoji: "🦚", blurb: "Krishna Janmashtami, puja and celebrations.", caption: "Krishna's birthday, celebrated simply." },
+  { slug: "mahashivratri", label: "Mahashivratri", emoji: "🔱", blurb: "Shiva puja, fasting and temple visits.", caption: "A night for Shiva, kept simply." },
+  { slug: "bhajans", label: "Bhajans & Devotional Songs", emoji: "🎶", blurb: "Bhajans, aartis and devotional singing.", caption: "Sing it, feel it, share it." },
+  { slug: "mantras", label: "Mantras & Chanting", emoji: "📿", blurb: "Daily mantras, chanting and their meanings.", caption: "Chant it right, mean it truly." },
+  { slug: "meditation", label: "Meditation & Mindfulness", emoji: "🧘‍♀️", blurb: "Meditation, breathing and finding calm.", caption: "Breathe in, calm down, begin." },
+  { slug: "spirituality", label: "Spirituality Basics", emoji: "🌅", blurb: "Faith, prayer and simple spiritual practice.", caption: "Faith, made simple and everyday." },
+  { slug: "jainism", label: "Jainism Basics", emoji: "🕊️", blurb: "Jain principles, festivals and daily practice.", caption: "Jain living, simple and kind." },
+  { slug: "hinduism", label: "Hinduism Basics", emoji: "🕉️", blurb: "Hindu gods, festivals and daily practice.", caption: "Hindu life, explained simply." },
+  { slug: "islam", label: "Islam Basics", emoji: "☪️", blurb: "Islamic beliefs, prayers and festivals.", caption: "Islam, beliefs and practice, simply." },
+  { slug: "christianity", label: "Christianity Basics", emoji: "✝️", blurb: "Christian beliefs, prayers and festivals.", caption: "Christian faith, explained simply." },
+  { slug: "sikhism", label: "Sikhism Basics", emoji: "☬", blurb: "Sikh beliefs, prayers and festivals.", caption: "Sikh life, explained simply." },
+  { slug: "buddhism", label: "Buddhism Basics", emoji: "☸️", blurb: "Buddhist beliefs, meditation and practice.", caption: "Buddhist calm, explained simply." },
+  { slug: "english", label: "Spoken English", emoji: "🇬🇧", blurb: "Speaking English confidently, daily practice.", caption: "Speak English, confidently." },
+  { slug: "hindi", label: "Hindi Basics", emoji: "🇮🇳", blurb: "Learning Hindi, speaking and writing simply.", caption: "Hindi, spoken and written simply." },
+  { slug: "tamil", label: "Tamil Basics", emoji: "🗨️", blurb: "Learning Tamil, speaking and writing simply.", caption: "Tamil, spoken and written simply." },
+  { slug: "sanskrit", label: "Sanskrit Basics", emoji: "📜", blurb: "Learning Sanskrit, shlokas and meanings.", caption: "Sanskrit, shlokas and meanings." },
 ];
 
 export function getPromptCategory(slug: string): PromptCategory | undefined {
@@ -318,6 +343,31 @@ import { PASSPORT_PROMPTS } from "./prompts-data/passport";
 import { AADHAAR_PROMPTS } from "./prompts-data/aadhaar";
 import { DIWALI_PROMPTS } from "./prompts-data/diwali";
 import { HOLI_PROMPTS } from "./prompts-data/holi";
+import { CHRISTMAS_PROMPTS } from "./prompts-data/christmas";
+import { EID_PROMPTS } from "./prompts-data/eid";
+import { NAVRATRI_PROMPTS } from "./prompts-data/navratri";
+import { RAMADAN_PROMPTS } from "./prompts-data/ramadan";
+import { PONGAL_PROMPTS } from "./prompts-data/pongal";
+import { ONAM_PROMPTS } from "./prompts-data/onam";
+import { RAKSHA_BANDHAN_PROMPTS } from "./prompts-data/raksha-bandhan";
+import { KARVA_CHAUTH_PROMPTS } from "./prompts-data/karva-chauth";
+import { GANESH_CHATURTHI_PROMPTS } from "./prompts-data/ganesh-chaturthi";
+import { JANMASHTAMI_PROMPTS } from "./prompts-data/janmashtami";
+import { MAHASHIVRATRI_PROMPTS } from "./prompts-data/mahashivratri";
+import { BHAJANS_PROMPTS } from "./prompts-data/bhajans";
+import { MANTRAS_PROMPTS } from "./prompts-data/mantras";
+import { MEDITATION_PROMPTS } from "./prompts-data/meditation";
+import { SPIRITUALITY_PROMPTS } from "./prompts-data/spirituality";
+import { JAINISM_PROMPTS } from "./prompts-data/jainism";
+import { HINDUISM_PROMPTS } from "./prompts-data/hinduism";
+import { ISLAM_PROMPTS } from "./prompts-data/islam";
+import { CHRISTIANITY_PROMPTS } from "./prompts-data/christianity";
+import { SIKHISM_PROMPTS } from "./prompts-data/sikhism";
+import { BUDDHISM_PROMPTS } from "./prompts-data/buddhism";
+import { ENGLISH_PROMPTS } from "./prompts-data/english";
+import { HINDI_PROMPTS } from "./prompts-data/hindi";
+import { TAMIL_PROMPTS } from "./prompts-data/tamil";
+import { SANSKRIT_PROMPTS } from "./prompts-data/sanskrit";
 
 export const PROMPTS: Prompt[] = [
   ...ART_PROMPTS,
@@ -460,6 +510,31 @@ export const PROMPTS: Prompt[] = [
   ...AADHAAR_PROMPTS,
   ...DIWALI_PROMPTS,
   ...HOLI_PROMPTS,
+  ...CHRISTMAS_PROMPTS,
+  ...EID_PROMPTS,
+  ...NAVRATRI_PROMPTS,
+  ...RAMADAN_PROMPTS,
+  ...PONGAL_PROMPTS,
+  ...ONAM_PROMPTS,
+  ...RAKSHA_BANDHAN_PROMPTS,
+  ...KARVA_CHAUTH_PROMPTS,
+  ...GANESH_CHATURTHI_PROMPTS,
+  ...JANMASHTAMI_PROMPTS,
+  ...MAHASHIVRATRI_PROMPTS,
+  ...BHAJANS_PROMPTS,
+  ...MANTRAS_PROMPTS,
+  ...MEDITATION_PROMPTS,
+  ...SPIRITUALITY_PROMPTS,
+  ...JAINISM_PROMPTS,
+  ...HINDUISM_PROMPTS,
+  ...ISLAM_PROMPTS,
+  ...CHRISTIANITY_PROMPTS,
+  ...SIKHISM_PROMPTS,
+  ...BUDDHISM_PROMPTS,
+  ...ENGLISH_PROMPTS,
+  ...HINDI_PROMPTS,
+  ...TAMIL_PROMPTS,
+  ...SANSKRIT_PROMPTS,
 ];
 
 // Free prompts only (25 per category, IDs 1-25). Defined after PROMPTS so the
