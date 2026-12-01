@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CATEGORIES, TOOLS } from "@/lib/tools";
-import { FREE_PROMPTS } from "@/lib/prompts";
+import { FREE_PROMPTS, PROMPTS, PROMPT_CATEGORIES } from "@/lib/prompts";
 import { JOBS } from "@/lib/jobs";
 import { GUIDES } from "@/lib/guides";
 import { getEntries, activeSponsor } from "@/lib/db";
@@ -23,6 +23,12 @@ export default async function Home() {
       <section className="hero">
         <h1>What do you want AI to help with?</h1>
         <p>Pick a task. We'll show you the easiest AI tool for it, how to start in 5 minutes, and whether the free plan is enough.</p>
+        <div className="stats" aria-label="Prompt library size">
+          <div className="stat"><b>{PROMPT_CATEGORIES.length}</b><span>categories</span></div>
+          <div className="stat"><b>{PROMPTS.length.toLocaleString("en-IN")}</b><span>prompts in total</span></div>
+          <div className="stat"><b>{FREE_PROMPTS.length.toLocaleString("en-IN")}</b><span>free to copy now</span></div>
+          <div className="stat"><b>₹999</b><span>per 1,000-prompt pack</span></div>
+        </div>
         <nav className="tasks" aria-label="Tasks">
           {CATEGORIES.map((c) => (
             <Link key={c.slug} href={`/category/${c.slug}`} className="task"><span className="e" aria-hidden>{c.emoji}</span><b>{c.label}</b><small>{c.blurb}</small></Link>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { FREE_PROMPTS, PROMPT_CATEGORIES } from "@/lib/prompts";
+import { FREE_PROMPTS, PROMPTS, PROMPT_CATEGORIES } from "@/lib/prompts";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
@@ -10,6 +10,7 @@ import PromptsSearch from "@/components/PromptsSearch";
 // everywhere on this page automatically.
 const FREE_COUNT = FREE_PROMPTS.length;
 const CATEGORY_COUNT = PROMPT_CATEGORIES.length;
+const TOTAL_COUNT = PROMPTS.length;
 const CATEGORY_NAMES = PROMPT_CATEGORIES.map((c) => c.label).join(", ").replace(/, ([^,]*)$/, " and $1");
 
 export const metadata: Metadata = {
@@ -38,6 +39,12 @@ export default function PromptsPage() {
         <p className="muted" style={{ fontSize: 19 }}>
           Copy a prompt, paste it into ChatGPT, Claude, Gemini or any other AI tool, and replace the [bracketed] parts with your own details. No sign-up, no payment — just useful words. Want more? Every category has a 1,000-prompt pack for ₹999.
         </p>
+      </div>
+      <div className="stats" aria-label="Prompt library size">
+        <div className="stat"><b>{CATEGORY_COUNT}</b><span>categories</span></div>
+        <div className="stat"><b>{TOTAL_COUNT.toLocaleString("en-IN")}</b><span>prompts in total</span></div>
+        <div className="stat"><b>{FREE_COUNT.toLocaleString("en-IN")}</b><span>free to copy now</span></div>
+        <div className="stat"><b>₹999</b><span>per 1,000-prompt pack</span></div>
       </div>
       <PromptsSearch prompts={FREE_PROMPTS} />
       <h2 className="sec">Browse by category</h2>
