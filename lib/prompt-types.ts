@@ -4,7 +4,7 @@ export type PromptCategory = {
   emoji: string;
   blurb: string;
   // One catchy caption under the category title on the prompts page.
-  // All 38 captions are set (13 by Shenick's answers, 25 written by Muse).
+  // All 65 captions are set (13 by Shenick's answers, 50 written by Muse).
   caption?: string;
 };
 

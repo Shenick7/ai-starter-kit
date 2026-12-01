@@ -1,6 +1,6 @@
-// Prompt library (Phase 5). All 41,000 prompts are original, written for
-// Indian beginners in plain English. 1,000 are free on the site (25 per
-// category); 40,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
+// Prompt library (Phase 5). All 66,625 prompts are original, written for
+// Indian beginners in plain English. 1,625 are free on the site (25 per
+// category); 65,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
 // any AI chat tool (ChatGPT, Claude, Gemini, Copilot and others). Nothing
 // here was copied from any other prompt site.
 
@@ -48,6 +48,31 @@ export const PROMPT_CATEGORIES: PromptCategory[] = [
   { slug: "elder-care", label: "Elder Care", emoji: "👴", blurb: "Caring for elderly parents and grandparents at home.", caption: "Care that shows love." },
   { slug: "productivity", label: "Productivity & Habits", emoji: "⏰", blurb: "Focus, routines and getting things done without stress.", caption: "Get more done, with less stress." },
   { slug: "relationships", label: "Relationships & Communication", emoji: "💬", blurb: "Talking, listening and keeping relationships strong.", caption: "Talking, listening and keeping relationships strong." },
+  { slug: "public-speaking", label: "Public Speaking", emoji: "🎤", blurb: "Speeches, stage confidence and speaking clearly.", caption: "Speak up, and be heard." },
+  { slug: "coding", label: "Coding for Beginners", emoji: "⌨️", blurb: "First steps in coding, explained without jargon.", caption: "Your first line of code, explained simply." },
+  { slug: "safety", label: "Safety & First Aid", emoji: "🛟", blurb: "Staying safe at home and outside, and what to do in an emergency.", caption: "Be ready before trouble comes." },
+  { slug: "government-schemes", label: "Government Schemes & Documents", emoji: "📋", blurb: "Government schemes, certificates and paperwork, explained simply.", caption: "Schemes and paperwork, finally simple." },
+  { slug: "home-repair", label: "Home Repair & DIY", emoji: "🔧", blurb: "Small fixes around the house, tools and finding the right help.", caption: "Fix it yourself, safely." },
+  { slug: "beauty", label: "Beauty & Grooming", emoji: "💅", blurb: "Skin care, hair care and looking good on a budget.", caption: "Look good, spend less." },
+  { slug: "exams", label: "Exams & Competitive Tests", emoji: "📝", blurb: "Preparing for school exams and competitive tests in India.", caption: "Study smart, score better." },
+  { slug: "volunteering", label: "Volunteering & Community", emoji: "🤝", blurb: "Helping neighbours, blood donation and community service.", caption: "Small help, big difference." },
+  { slug: "astrology", label: "Astrology & Horoscopes", emoji: "🔮", blurb: "Daily horoscopes, kundli basics and astrology explained simply.", caption: "Stars, signs and simple answers." },
+  { slug: "ayurveda", label: "Ayurveda & Natural Wellness", emoji: "🪷", blurb: "Ayurvedic routines, home remedies and natural wellness.", caption: "Old wisdom for everyday wellness." },
+  { slug: "yoga", label: "Yoga & Breathing", emoji: "🧘", blurb: "Yoga poses, breathing exercises and daily practice for beginners.", caption: "Breathe in, stretch out, feel calm." },
+  { slug: "temples", label: "Temples & Darshan", emoji: "🛕", blurb: "Temple visits, darshan planning, pujas and traditions.", caption: "Plan your darshan, without the rush." },
+  { slug: "career", label: "Career & Jobs", emoji: "💼", blurb: "Job search, interviews, CVs and growing at work.", caption: "Your next job, step by step." },
+  { slug: "freelancing", label: "Freelancing & Gig Work", emoji: "🧑‍💻", blurb: "Earning as a freelancer, finding clients and managing gig work.", caption: "Work for yourself, on your terms." },
+  { slug: "youtube", label: "YouTube & Content Creation", emoji: "▶️", blurb: "Starting a channel, video ideas and growing an audience.", caption: "Your channel, from first video to fans." },
+  { slug: "podcasting", label: "Podcasting", emoji: "🎙️", blurb: "Starting a podcast, episode ideas and recording simply.", caption: "Your voice, on air." },
+  { slug: "visa", label: "Visa & Travel Documents", emoji: "🛂", blurb: "Visa forms, documents and interview prep for travelling abroad.", caption: "Papers ready, trip ready." },
+  { slug: "mental-health", label: "Mental Health & Calm", emoji: "🌸", blurb: "Coping with stress, anxiety and low days, in simple words.", caption: "Calm days start with small steps." },
+  { slug: "baking", label: "Baking & Desserts", emoji: "🍰", blurb: "Cakes, breads and desserts, baked at home step by step.", caption: "Fresh from your own oven." },
+  { slug: "dance", label: "Dance & Movement", emoji: "💃", blurb: "Learning dance, classical and folk steps, and practising at home.", caption: "Find your rhythm." },
+  { slug: "videography", label: "Videography & Reels", emoji: "🎥", blurb: "Shooting videos, reels and family films with a phone.", caption: "Shoot it like a pro, on your phone." },
+  { slug: "gaming", label: "Gaming & Esports", emoji: "🎮", blurb: "Games, gaming tips and esports explained for beginners.", caption: "Play better, have more fun." },
+  { slug: "chess", label: "Chess & Board Games", emoji: "♟️", blurb: "Chess, carrom and board games for family game nights.", caption: "Your move, made smarter." },
+  { slug: "jokes", label: "Jokes & Fun", emoji: "😄", blurb: "Clean jokes, riddles and fun for family and friends.", caption: "A laugh for every day." },
+  { slug: "shayari", label: "Shayari & Poetry", emoji: "✍️", blurb: "Shayari, poems and lines for every mood and occasion.", caption: "Words that touch the heart." },
 ];
 
 export function getPromptCategory(slug: string): PromptCategory | undefined {
@@ -118,6 +143,31 @@ import { WEDDINGS_PROMPTS } from "./prompts-data/weddings";
 import { ELDER_CARE_PROMPTS } from "./prompts-data/elder-care";
 import { PRODUCTIVITY_PROMPTS } from "./prompts-data/productivity";
 import { RELATIONSHIPS_PROMPTS } from "./prompts-data/relationships";
+import { PUBLIC_SPEAKING_PROMPTS } from "./prompts-data/public-speaking";
+import { CODING_PROMPTS } from "./prompts-data/coding";
+import { SAFETY_PROMPTS } from "./prompts-data/safety";
+import { GOVERNMENT_SCHEMES_PROMPTS } from "./prompts-data/government-schemes";
+import { HOME_REPAIR_PROMPTS } from "./prompts-data/home-repair";
+import { BEAUTY_PROMPTS } from "./prompts-data/beauty";
+import { EXAMS_PROMPTS } from "./prompts-data/exams";
+import { VOLUNTEERING_PROMPTS } from "./prompts-data/volunteering";
+import { ASTROLOGY_PROMPTS } from "./prompts-data/astrology";
+import { AYURVEDA_PROMPTS } from "./prompts-data/ayurveda";
+import { YOGA_PROMPTS } from "./prompts-data/yoga";
+import { TEMPLES_PROMPTS } from "./prompts-data/temples";
+import { CAREER_PROMPTS } from "./prompts-data/career";
+import { FREELANCING_PROMPTS } from "./prompts-data/freelancing";
+import { YOUTUBE_PROMPTS } from "./prompts-data/youtube";
+import { PODCASTING_PROMPTS } from "./prompts-data/podcasting";
+import { VISA_PROMPTS } from "./prompts-data/visa";
+import { MENTAL_HEALTH_PROMPTS } from "./prompts-data/mental-health";
+import { BAKING_PROMPTS } from "./prompts-data/baking";
+import { DANCE_PROMPTS } from "./prompts-data/dance";
+import { VIDEOGRAPHY_PROMPTS } from "./prompts-data/videography";
+import { GAMING_PROMPTS } from "./prompts-data/gaming";
+import { CHESS_PROMPTS } from "./prompts-data/chess";
+import { JOKES_PROMPTS } from "./prompts-data/jokes";
+import { SHAYARI_PROMPTS } from "./prompts-data/shayari";
 
 export const PROMPTS: Prompt[] = [
   ...ART_PROMPTS,
@@ -160,6 +210,31 @@ export const PROMPTS: Prompt[] = [
   ...ELDER_CARE_PROMPTS,
   ...PRODUCTIVITY_PROMPTS,
   ...RELATIONSHIPS_PROMPTS,
+  ...PUBLIC_SPEAKING_PROMPTS,
+  ...CODING_PROMPTS,
+  ...SAFETY_PROMPTS,
+  ...GOVERNMENT_SCHEMES_PROMPTS,
+  ...HOME_REPAIR_PROMPTS,
+  ...BEAUTY_PROMPTS,
+  ...EXAMS_PROMPTS,
+  ...VOLUNTEERING_PROMPTS,
+  ...ASTROLOGY_PROMPTS,
+  ...AYURVEDA_PROMPTS,
+  ...YOGA_PROMPTS,
+  ...TEMPLES_PROMPTS,
+  ...CAREER_PROMPTS,
+  ...FREELANCING_PROMPTS,
+  ...YOUTUBE_PROMPTS,
+  ...PODCASTING_PROMPTS,
+  ...VISA_PROMPTS,
+  ...MENTAL_HEALTH_PROMPTS,
+  ...BAKING_PROMPTS,
+  ...DANCE_PROMPTS,
+  ...VIDEOGRAPHY_PROMPTS,
+  ...GAMING_PROMPTS,
+  ...CHESS_PROMPTS,
+  ...JOKES_PROMPTS,
+  ...SHAYARI_PROMPTS,
 ];
 
 // Free prompts only (25 per category, IDs 1-25). Defined after PROMPTS so the
