@@ -210,6 +210,11 @@ const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> = {
     { title: "A list for a homemaker's full day at home", text: "Make a task list for a homemaker in [your city] for a full day at home. Cover cooking, cleaning, children's school work, and one hour of rest. Put the tasks in time order, keep them short, and leave one free hour in the afternoon." },
     { title: "A task list for a farmer's market day", text: "Make a task list for a farmer going to the mandi in [your town] tomorrow. Include loading the produce, checking prices, carrying cash and bags, selling, and buying seeds on the way back. Order the tasks by time and keep the list short and clear." },
   ],
+  "relationships": [
+    { title: "Plan a simple date night at home", text: "Help me plan a simple date night at home with my [partner] on [Saturday]. Suggest a cosy dinner idea, a fun activity we can enjoy together, and 3 sweet conversation starters to make the evening feel special and relaxed." },
+    { title: "Talk about feeling tired after work every day", text: "Help me tell my [partner] that I feel tired and stressed after work every day. Write simple words to explain my feelings honestly, ask for their understanding, and suggest small changes that can help us both feel better." },
+    { title: "Say thank you for small daily support", text: "Help me thank my [partner] for the small things they do every day, like [cooking and looking after the children]. Write a short, warm thank-you message in simple words that shows I notice and truly appreciate their efforts." },
+  ],
 };
 
 // Buyer reviews. The "What buyers say" section stays hidden until at least

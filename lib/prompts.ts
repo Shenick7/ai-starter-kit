@@ -1,6 +1,6 @@
-// Prompt library (Phase 5). All 39,975 prompts are original, written for
-// Indian beginners in plain English. 975 are free on the site (25 per
-// category); 39,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
+// Prompt library (Phase 5). All 41,000 prompts are original, written for
+// Indian beginners in plain English. 1,000 are free on the site (25 per
+// category); 40,000 more are in the paid packs (1,000 per category). They are NEUTRAL: each one works in
 // any AI chat tool (ChatGPT, Claude, Gemini, Copilot and others). Nothing
 // here was copied from any other prompt site.
 
@@ -47,6 +47,7 @@ export const PROMPT_CATEGORIES: PromptCategory[] = [
   { slug: "weddings", label: "Weddings & Events", emoji: "💍", blurb: "Planning weddings and family functions, step by step.", caption: "Your big day, planned calmly." },
   { slug: "elder-care", label: "Elder Care", emoji: "👴", blurb: "Caring for elderly parents and grandparents at home.", caption: "Care that shows love." },
   { slug: "productivity", label: "Productivity & Habits", emoji: "⏰", blurb: "Focus, routines and getting things done without stress.", caption: "Get more done, with less stress." },
+  { slug: "relationships", label: "Relationships & Communication", emoji: "💬", blurb: "Talking, listening and keeping relationships strong.", caption: "Talking, listening and keeping relationships strong." },
 ];
 
 export function getPromptCategory(slug: string): PromptCategory | undefined {
@@ -116,6 +117,7 @@ import { VEHICLES_PROMPTS } from "./prompts-data/vehicles";
 import { WEDDINGS_PROMPTS } from "./prompts-data/weddings";
 import { ELDER_CARE_PROMPTS } from "./prompts-data/elder-care";
 import { PRODUCTIVITY_PROMPTS } from "./prompts-data/productivity";
+import { RELATIONSHIPS_PROMPTS } from "./prompts-data/relationships";
 
 export const PROMPTS: Prompt[] = [
   ...ART_PROMPTS,
@@ -157,6 +159,7 @@ export const PROMPTS: Prompt[] = [
   ...WEDDINGS_PROMPTS,
   ...ELDER_CARE_PROMPTS,
   ...PRODUCTIVITY_PROMPTS,
+  ...RELATIONSHIPS_PROMPTS,
 ];
 
 // Free prompts only (25 per category, IDs 1-25). Defined after PROMPTS so the
