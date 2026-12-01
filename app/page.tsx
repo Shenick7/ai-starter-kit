@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CATEGORIES, TOOLS } from "@/lib/tools";
-import { FREE_PROMPTS, PROMPTS, PROMPT_CATEGORIES } from "@/lib/prompts";
+import { PROMPT_CATEGORIES } from "@/lib/prompt-categories";
+import { getPromptStats } from "@/lib/prompt-store";
 import { JOBS } from "@/lib/jobs";
 import { GUIDES } from "@/lib/guides";
 import { getEntries, activeSponsor } from "@/lib/db";
@@ -13,7 +14,7 @@ import { FEATURED_PRICE_LABEL, SITE_URL } from "@/lib/util";
 export const revalidate = 300;
 
 export default async function Home() {
-  const [entries, featured] = await Promise.all([getEntries(), activeSponsor("featured")]);
+  const [entries, featured, prompts] = await Promise.all([getEntries(), activeSponsor("featured"), getPromptStats()]);
   const picks = CATEGORIES.map((c) => entries.find((e) => e.categories[0] === c.slug && e.pick) || entries.find((e) => e.categories.includes(c.slug))).filter(Boolean) as typeof entries;
   const featuredEntry = featured?.entry_slug ? entries.find((e) => e.slug === featured.entry_slug) : undefined;
   return (
@@ -25,8 +26,8 @@ export default async function Home() {
         <p>Pick a task. We'll show you the easiest AI tool for it, how to start in 5 minutes, and whether the free plan is enough.</p>
         <div className="stats" aria-label="Prompt library size">
           <div className="stat"><b>{PROMPT_CATEGORIES.length}</b><span>categories</span></div>
-          <div className="stat"><b>{PROMPTS.length.toLocaleString("en-IN")}</b><span>prompts in total</span></div>
-          <div className="stat"><b>{FREE_PROMPTS.length.toLocaleString("en-IN")}</b><span>free to copy now</span></div>
+          <div className="stat"><b>{prompts.totalCount.toLocaleString("en-IN")}</b><span>prompts in total</span></div>
+          <div className="stat"><b>{prompts.freeCount.toLocaleString("en-IN")}</b><span>free to copy now</span></div>
           <div className="stat"><b>₹999</b><span>per 1,000-prompt pack</span></div>
         </div>
         <nav className="tasks" aria-label="Tasks">
@@ -34,7 +35,7 @@ export default async function Home() {
             <Link key={c.slug} href={`/category/${c.slug}`} className="task"><span className="e" aria-hidden>{c.emoji}</span><b>{c.label}</b><small>{c.blurb}</small></Link>
           ))}
           <Link href="/learn" className="task"><span className="e" aria-hidden>💡</span><b>New to AI?</b><small>Start with our 5-minute beginner guides.</small></Link>
-          <Link href="/prompts" className="task"><span className="e" aria-hidden>✍️</span><b>Copy-ready prompts</b><small>{FREE_PROMPTS.length} free prompts that work in any AI. Copy, paste, done.</small></Link>
+          <Link href="/prompts" className="task"><span className="e" aria-hidden>✍️</span><b>Copy-ready prompts</b><small>{prompts.freeCount.toLocaleString("en-IN")} free prompts that work in any AI. Copy, paste, done.</small></Link>
         </nav>
         <h2 className="sec">I want to…</h2>
         <nav className="tasks jobs" aria-label="I want to">

@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 import { CATEGORIES } from "@/lib/tools";
 import { COMPARISONS } from "@/lib/compare";
 import { GUIDES } from "@/lib/guides";
-import { PROMPT_CATEGORIES } from "@/lib/prompts";
+import { PROMPT_CATEGORIES } from "@/lib/prompt-categories";
 import { getEntries } from "@/lib/db";
 import { SITE_URL } from "@/lib/util";
+import { SITEMAP_URL_LIMIT } from "@/lib/sitemap-chunks";
 
 export const revalidate = 3600;
 
@@ -35,7 +36,12 @@ const FIXED: [string, Date][] = [
   ["/prompts/generator", PHASE_5],
 ];
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+// Prompt text is not a page of its own. The canonical URL is /prompts/[category],
+// so this file stays in the hundreds of URLs, not the millions. Google's limit
+// is 50,000 URLs per file; sitemapIdsForCount() is the splitter to use if a
+// future list crosses 45,000. Do not append one URL per prompt row: building
+// a 10M-row sitemap in memory is the failure this page is designed to avoid.
+async function collectUrls(): Promise<MetadataRoute.Sitemap> {
   const fixed = FIXED.map(([p, lastModified]) => ({ url: SITE_URL + p, lastModified }));
   const cats = CATEGORIES.map((c) => ({ url: `${SITE_URL}/category/${c.slug}`, lastModified: PHASE_3 }));
   const guides = GUIDES.map((g) => ({ url: `${SITE_URL}/learn/${g.slug}`, lastModified: g.updated ? new Date(g.updated) : LAUNCH }));
@@ -43,4 +49,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const compares = COMPARISONS.map((c) => ({ url: `${SITE_URL}/compare/${c.slug}`, lastModified: PHASE_3 }));
   const promptCats = PROMPT_CATEGORIES.map((c) => ({ url: `${SITE_URL}/prompts/${c.slug}`, lastModified: PHASE_5 }));
   return [...fixed, ...cats, ...guides, ...tools, ...compares, ...promptCats];
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const all = await collectUrls();
+  if (all.length > SITEMAP_URL_LIMIT) {
+    throw new Error(`Sitemap has ${all.length} URLs, over the ${SITEMAP_URL_LIMIT} per-file limit. Split the list with sitemapIdsForCount before rendering.`);
+  }
+  return all;
 }

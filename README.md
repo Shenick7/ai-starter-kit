@@ -18,6 +18,36 @@ Next.js (App Router) + Postgres (Neon free tier via Vercel Marketplace) + Resend
 ## Database
 Tables are created automatically on first request (`lib/db.ts`) and `entries` is seeded from `lib/tools.ts` (32 tools, each with a `sourceUrl` to the tool's own pricing page). Without `DATABASE_URL` the site still renders from the seed file, and forms return 503.
 
+### Prompt library
+
+`/prompts` and `/prompts/[category]` never ship the prompt library to the browser. They read one page of 25 free prompts from Postgres (keyset pagination on `category, is_free, sort_key, id`, full-text search on a GIN index). Category pages are cached for an hour. Individual prompts are not separate URLs: the category page is the canonical URL, and the sitemap index splits into files of 45,000 URLs if the normal page list ever grows past that. A 10-million-row sitemap is not generated.
+
+Until the `prompts` table has rows, the site serves the current free prompts from `data/prompts-public.json` (counts, five preview titles per category, and the free prompt text only). Paid prompt text stays in `lib/prompts-data/` for the import script and is not part of the web bundle.
+
+The prompts table is created on the existing Neon database (`DATABASE_URL` / `POSTGRES_URL`). No new database is required. To load it, from a machine that has the unpooled connection string (COPY cannot use the Neon transaction pooler):
+
+```bash
+vercel env pull .env.local
+# Prefer the unpooled URL for this command. Either name works:
+#   DATABASE_URL_UNPOOLED or POSTGRES_URL_NON_POOLING
+set -a && source .env.local && set +a
+npm run prompts:import -- --from-source
+```
+
+`--from-source` loads the prompts already in this repo. To add a large file (the path that can take 10 million rows), use JSONL, one object per line:
+
+```json
+{"id":"art-26","category":"art","title":"Shading a sphere","text":"Teach me how to shade a sphere.","free":false,"sort":26}
+```
+
+`id` is a slug (`a-z`, `0-9`, hyphen). `category` should match a slug in `lib/prompt-categories.ts` or the prompt is stored but has no category page yet. `free` defaults to true for `sort` 1–25. `useCase` is optional. CSV with that header is also accepted for smaller files. For the first multi-million-row load, add `--fast` so indexes are built after the copy:
+
+```bash
+npm run prompts:import -- --file prompts.jsonl --fast
+```
+
+Re-running the import updates rows with the same `id`. After it finishes, the pages use the database on the next cache refresh (within an hour) and the JSON file is only a fallback.
+
 ## Admin API (header `Authorization: Bearer $ADMIN_TOKEN`)
 - `GET /api/admin/queue[?status=pending]`
 - `POST /api/admin/approve` `{ "id": 1, "action": "approve" | "reject", "overrides": { "slug", "tagline", "what", "start": [], "free_plan", "verdict", "verdict_note", "source_url", "categories": [] } }`

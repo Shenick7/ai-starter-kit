@@ -1,0 +1,122 @@
+import "server-only";
+import { hasDb, sql as db } from "./db";
+import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
+import { listCategoryPage, previewTitles as dbPreviewTitles, readPromptStats, searchPromptPage, type PromptPage } from "./prompt-db";
+import { fallbackCategoryPage, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
+import { PROMPT_CATEGORIES } from "./prompt-categories";
+
+export type { PromptPage } from "./prompt-db";
+export { PROMPT_PAGE_SIZE } from "./prompt-db";
+
+export type PromptStats = {
+  totalCount: number;
+  freeCount: number;
+  categoryCount: number;
+  source: "database" | "fallback";
+};
+
+let schemaPromise: Promise<{ ok: boolean; trigram: boolean }> | null = null;
+
+function schema(): Promise<{ ok: boolean; trigram: boolean }> {
+  if (!hasDb()) return Promise.resolve({ ok: false, trigram: false });
+  if (!schemaPromise) {
+    schemaPromise = (async () => {
+      const trigram = (await applyPromptSchema(db())).trigram;
+      return { ok: true, trigram };
+    })().catch((e) => {
+      schemaPromise = null;
+      console.error("prompt schema", e);
+      return { ok: false, trigram: false };
+    });
+  }
+  return schemaPromise;
+}
+
+let statsMemo: { at: number; value: PromptStats } | null = null;
+
+async function databaseIsLoaded(): Promise<{ loaded: boolean; trigram: boolean }> {
+  const ready = await schema();
+  if (!ready.ok) return { loaded: false, trigram: false };
+  try {
+    const stats = await readPromptStats(db());
+    if (stats && stats.total > 0) return { loaded: true, trigram: ready.trigram };
+    const [row] = await db()`select id from prompts limit 1`;
+    if (!row) return { loaded: false, trigram: ready.trigram };
+    await refreshPromptStats(db());
+    return { loaded: true, trigram: ready.trigram };
+  } catch (e) {
+    console.error("prompt stats", e);
+    return { loaded: false, trigram: false };
+  }
+}
+
+export async function getPromptStats(): Promise<PromptStats> {
+  if (statsMemo && Date.now() - statsMemo.at < 60_000) return statsMemo.value;
+  const dbState = await databaseIsLoaded();
+  const fallback = fallbackStats();
+  let value: PromptStats;
+  if (!dbState.loaded) {
+    value = { totalCount: fallback.total, freeCount: fallback.free, categoryCount: PROMPT_CATEGORIES.length, source: "fallback" };
+  } else {
+    const stats = await readPromptStats(db());
+    value = {
+      totalCount: stats?.total ?? fallback.total,
+      freeCount: stats?.free ?? fallback.free,
+      categoryCount: PROMPT_CATEGORIES.length,
+      source: "database",
+    };
+  }
+  statsMemo = { at: Date.now(), value };
+  return value;
+}
+
+function isTimeout(e: unknown): boolean {
+  return typeof e === "object" && e !== null && "code" in e && (e as { code?: string }).code === "57014";
+}
+
+async function timed<T>(run: (tx: ReturnType<typeof db>) => Promise<T>): Promise<T> {
+  const result = await db().begin(async (tx) => {
+    await tx.unsafe("set local statement_timeout = '2500ms'");
+    return run(tx as unknown as ReturnType<typeof db>);
+  });
+  return result as T;
+}
+
+const failedPage = (): PromptPage => ({ prompts: [], nextCursor: null, hasPrev: false, prevCursor: null, failed: true });
+
+export async function listCategoryPrompts(category: string, cursor: string | null): Promise<PromptPage> {
+  const state = await databaseIsLoaded();
+  if (!state.loaded) return fallbackCategoryPage(category, cursor);
+  try {
+    return await timed((tx) => listCategoryPage(tx, category, cursor));
+  } catch (e) {
+    if (isTimeout(e)) return failedPage();
+    console.error("listCategoryPrompts", e);
+    return fallbackCategoryPage(category, cursor);
+  }
+}
+
+export async function searchPrompts(query: string, cursor: string | null): Promise<PromptPage> {
+  const q = query.trim();
+  if (q.length < 2) return { prompts: [], nextCursor: null, hasPrev: false, prevCursor: null };
+  const state = await databaseIsLoaded();
+  if (!state.loaded) return fallbackSearchPage(q, cursor);
+  try {
+    return await timed((tx) => searchPromptPage(tx, q, cursor, { trigram: state.trigram }));
+  } catch (e) {
+    if (isTimeout(e)) return failedPage();
+    console.error("searchPrompts", e);
+    return fallbackSearchPage(q, cursor);
+  }
+}
+
+export async function categoryPreviewTitles(category: string, n = 5): Promise<string[]> {
+  const state = await databaseIsLoaded();
+  if (!state.loaded) return fallbackPreviewTitles(category, n);
+  try {
+    return await timed((tx) => dbPreviewTitles(tx, category, n));
+  } catch (e) {
+    console.error("categoryPreviewTitles", e);
+    return fallbackPreviewTitles(category, n);
+  }
+}

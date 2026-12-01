@@ -1,30 +1,61 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { FREE_PROMPTS, PROMPTS, PROMPT_CATEGORIES } from "@/lib/prompts";
+import { unstable_cache } from "next/cache";
+import { PROMPT_CATEGORIES, getPromptCategory } from "@/lib/prompt-categories";
+import { searchPrompts } from "@/lib/prompt-store";
+import { getPromptStats } from "@/lib/prompt-store";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
 import PromptsSearch from "@/components/PromptsSearch";
+import PromptCard from "@/components/PromptCard";
 
-// Counts are derived from the data, so adding a category updates them
-// everywhere on this page automatically.
-const FREE_COUNT = FREE_PROMPTS.length;
-const CATEGORY_COUNT = PROMPT_CATEGORIES.length;
-const TOTAL_COUNT = PROMPTS.length;
-const CATEGORY_NAMES = PROMPT_CATEGORIES.map((c) => c.label).join(", ").replace(/, ([^,]*)$/, " and $1");
+export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: `${FREE_COUNT} free copy-ready AI prompts for beginners`,
-  description: `${FREE_COUNT} free original prompts in ${CATEGORY_COUNT} categories — ${CATEGORY_NAMES}. Copy one, paste it into any AI tool, and get a useful answer. Free, no sign-up. Each category also has a 1,000-prompt pack for ₹999.`,
-  alternates: { canonical: "/prompts" },
-  openGraph: {
-    title: `${FREE_COUNT} free copy-ready AI prompts for beginners`,
-    description: `${FREE_COUNT} free original prompts in ${CATEGORY_COUNT} categories. Copy one into any AI tool and go — plus 1,000-prompt packs for ₹999.`,
-    images: [{ url: "/opengraph-image", alt: `${FREE_COUNT} free AI prompts for beginners — copy one into any AI tool` }],
-  },
-};
+const cachedStats = unstable_cache(() => getPromptStats(), ["prompt-stats-v1"], { revalidate: 3600 });
+const cachedSearch = unstable_cache(
+  (q: string, cursor: string) => searchPrompts(q, cursor || null),
+  ["prompt-search-v1"],
+  { revalidate: 300 },
+);
 
-export default function PromptsPage() {
+function categoryNames(): string {
+  return PROMPT_CATEGORIES.map((c) => c.label).join(", ").replace(/, ([^,]*)$/, " and $1");
+}
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ q?: string; cursor?: string }> }): Promise<Metadata> {
+  const sp = await searchParams;
+  const stats = await cachedStats();
+  const free = stats.freeCount.toLocaleString("en-IN");
+  const count = PROMPT_CATEGORIES.length;
+  const querying = Boolean((sp.q || "").trim() || sp.cursor);
+  return {
+    title: `${free} free copy-ready AI prompts for beginners`,
+    description: `${free} free original prompts in ${count} categories — ${categoryNames()}. Copy one, paste it into any AI tool, and get a useful answer. Free, no sign-up. Each category also has a 1,000-prompt pack for ₹999.`,
+    alternates: { canonical: "/prompts" },
+    robots: querying ? { index: false, follow: true } : undefined,
+    openGraph: {
+      title: `${free} free copy-ready AI prompts for beginners`,
+      description: `${free} free original prompts in ${count} categories. Copy one into any AI tool and go — plus 1,000-prompt packs for ₹999.`,
+      images: [{ url: "/opengraph-image", alt: `${free} free AI prompts for beginners — copy one into any AI tool` }],
+    },
+  };
+}
+
+function href(q: string, cursor: string | null): string {
+  const params = new URLSearchParams();
+  if (q) params.set("q", q);
+  if (cursor) params.set("cursor", cursor);
+  const s = params.toString();
+  return s ? `/prompts?${s}` : "/prompts";
+}
+
+export default async function PromptsPage({ searchParams }: { searchParams: Promise<{ q?: string; cursor?: string }> }) {
+  const sp = await searchParams;
+  const q = (sp.q || "").trim().slice(0, 80);
+  const cursor = sp.cursor || "";
+  const stats = await cachedStats();
+  const results = q.length >= 2 ? await cachedSearch(q, cursor) : null;
   const crumbs = [
     { name: "Home", url: SITE_URL },
     { name: "Prompts", url: `${SITE_URL}/prompts` },
@@ -35,18 +66,52 @@ export default function PromptsPage() {
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <p className="crumbs"><Link href="/">Home</Link> / Prompts</p>
       <div className="prose">
-        <h1>{FREE_COUNT} free prompts that work in any AI</h1>
+        <h1>{stats.freeCount.toLocaleString("en-IN")} free prompts that work in any AI</h1>
         <p className="muted" style={{ fontSize: 19 }}>
           Copy a prompt, paste it into ChatGPT, Claude, Gemini or any other AI tool, and replace the [bracketed] parts with your own details. No sign-up, no payment — just useful words. Want more? Every category has a 1,000-prompt pack for ₹999.
         </p>
       </div>
       <div className="stats" aria-label="Prompt library size">
-        <div className="stat"><b>{CATEGORY_COUNT}</b><span>categories</span></div>
-        <div className="stat"><b>{TOTAL_COUNT.toLocaleString("en-IN")}</b><span>prompts in total</span></div>
-        <div className="stat"><b>{FREE_COUNT.toLocaleString("en-IN")}</b><span>free to copy now</span></div>
+        <div className="stat"><b>{PROMPT_CATEGORIES.length}</b><span>categories</span></div>
+        <div className="stat"><b>{stats.totalCount.toLocaleString("en-IN")}</b><span>prompts in total</span></div>
+        <div className="stat"><b>{stats.freeCount.toLocaleString("en-IN")}</b><span>free to copy now</span></div>
         <div className="stat"><b>₹999</b><span>per 1,000-prompt pack</span></div>
       </div>
-      <PromptsSearch prompts={FREE_PROMPTS} />
+      <PromptsSearch freeCount={stats.freeCount} query={q} />
+      {q.length >= 2 && (
+        <div aria-live="polite">
+          {results?.failed ? (
+            <p className="note err">That search took too long. Try a more specific word.</p>
+          ) : (
+            <>
+              <p className="muted" style={{ fontSize: 14 }}>
+                Showing {results?.prompts.length ?? 0} matching prompts
+              </p>
+              {results && results.prompts.length === 0 ? (
+                <p>No prompts match that yet. Try another word, or browse a category below.</p>
+              ) : (
+                <div className="grid">
+                  {results?.prompts.map((p) => (
+                    <div key={p.id}>
+                      <PromptCard prompt={p} />
+                      <p style={{ fontSize: 13, margin: "6px 0 0" }}>
+                        <Link href={`/prompts/${p.category}`}>{getPromptCategory(p.category)?.label}</Link>
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {(results?.hasPrev || results?.nextCursor) && (
+                <p className="row">
+                  {results.hasPrev ? <Link href={href(q, results.prevCursor)}>← Previous</Link> : null}
+                  {results.hasPrev && results.nextCursor ? <span aria-hidden="true">·</span> : null}
+                  {results.nextCursor ? <Link href={href(q, results.nextCursor)}>More matching prompts →</Link> : null}
+                </p>
+              )}
+            </>
+          )}
+        </div>
+      )}
       <h2 className="sec">Browse by category</h2>
       <div className="grid">
         {PROMPT_CATEGORIES.map((c) => (

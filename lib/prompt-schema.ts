@@ -1,0 +1,57 @@
+import type postgres from "postgres";
+
+type Sql = ReturnType<typeof postgres>;
+
+// Tables and indexes for the prompt library. Safe to run more than once.
+// Search uses a generated tsvector (word and prefix match) plus an optional
+// pg_trgm index on the title for short substrings. Listing uses a keyset
+// on (category, is_free, sort_key, id), so a page does not scan the table.
+const STATEMENTS = [
+  `create table if not exists prompts (
+    id bigint generated always as identity primary key,
+    public_id text not null unique,
+    category text not null,
+    title text not null,
+    body text not null,
+    use_case text,
+    is_free boolean not null default false,
+    sort_key integer not null,
+    search_vector tsvector generated always as (
+      to_tsvector('simple', coalesce(title, '') || ' ' || coalesce(body, ''))
+    ) stored
+  )`,
+  `create index if not exists prompts_category_sort_idx on prompts (category, is_free, sort_key, id)`,
+  `create index if not exists prompts_search_idx on prompts using gin (search_vector)`,
+  `create table if not exists prompt_stats (
+    id smallint primary key default 1 check (id = 1),
+    total_count bigint not null,
+    free_count bigint not null,
+    updated_at timestamptz not null default now()
+  )`,
+];
+
+export async function applyPromptSchema(sql: Sql): Promise<{ trigram: boolean }> {
+  for (const statement of STATEMENTS) await sql.unsafe(statement);
+  let trigram = false;
+  try {
+    await sql.unsafe("create extension if not exists pg_trgm");
+    await sql.unsafe("create index if not exists prompts_title_trgm_idx on prompts using gin (title gin_trgm_ops) where is_free");
+    trigram = true;
+  } catch (e) {
+    console.error("pg_trgm unavailable; title substring search will use full-text only", e);
+  }
+  return { trigram };
+}
+
+export async function refreshPromptStats(sql: Sql): Promise<{ total: number; free: number }> {
+  const [row] = await sql<{ total: string; free: string }[]>`
+    insert into prompt_stats (id, total_count, free_count)
+    select 1, count(*), count(*) filter (where is_free) from prompts
+    on conflict (id) do update set
+      total_count = excluded.total_count,
+      free_count = excluded.free_count,
+      updated_at = now()
+    returning total_count::text as total, free_count::text as free
+  `;
+  return { total: Number(row?.total || 0), free: Number(row?.free || 0) };
+}
