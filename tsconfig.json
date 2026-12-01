@@ -38,6 +38,7 @@
   "exclude": [
     "node_modules",
     "scripts",
-    "lib/prompts-data"
+    "lib/prompts-data",
+    "lib/prompts.ts"
   ]
 }

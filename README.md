@@ -20,33 +20,27 @@ Tables are created automatically on first request (`lib/db.ts`) and `entries` is
 
 ### Prompt library
 
-`/prompts` and `/prompts/[category]` never ship the prompt library to the browser. They read one page of 25 free prompts from Postgres (keyset pagination on `category, is_free, sort_key, id`, full-text search on a GIN index). Category pages are cached for an hour. Individual prompts are not separate URLs: the category page is the canonical URL, and the sitemap index splits into files of 45,000 URLs if the normal page list ever grows past that. A 10-million-row sitemap is not generated.
+`/prompts` and `/prompts/[category]` never ship the prompt library to the browser. They read one page of 25 free prompts from Postgres (keyset pagination, full-text search). The query result is cached for an hour. Search is cached for five minutes and limited to 40 lookups a minute per IP on each running server. Individual prompts are not separate URLs. The sitemap is one file and refuses to grow past 45,000 URLs. A 10-million-row sitemap is not generated.
 
-Until the `prompts` table has rows, the site serves the current free prompts from `data/prompts-public.json` (counts, five preview titles per category, and the free prompt text only). Paid prompt text stays in `lib/prompts-data/` for the import script and is not part of the web bundle.
+Until the `prompts` table has rows, the site serves the free prompts from `data/prompts-public.json`, which `npm run build` regenerates from `lib/prompts.ts` and `lib/prompts-data/`. Paid prompt text is not part of the web bundle.
 
-The prompts table is created on the existing Neon database (`DATABASE_URL` / `POSTGRES_URL`). No new database is required. To load it, from a machine that has the unpooled connection string (COPY cannot use the Neon transaction pooler):
+How to add prompts, including the JSONL format and the rule against committing millions of prompts, is in `UPLOADING.md`.
 
-```bash
-vercel env pull .env.local
-# Prefer the unpooled URL for this command. Either name works:
-#   DATABASE_URL_UNPOOLED or POSTGRES_URL_NON_POOLING
-set -a && source .env.local && set +a
-npm run prompts:import -- --from-source
-```
+The prompts table is created on the existing Neon database. The website prefers a pooled URL (the host contains `pooler`) from `DATABASE_URL`, `POSTGRES_URL`, or `POSTGRES_PRISMA_URL`. The import command prefers the unpooled URL. No new database is required.
 
-`--from-source` loads the prompts already in this repo. To add a large file (the path that can take 10 million rows), use JSONL, one object per line:
+## Operations
 
-```json
-{"id":"art-26","category":"art","title":"Shading a sphere","text":"Teach me how to shade a sphere.","free":false,"sort":26}
-```
+Figures below are from Neon and Vercel’s published prices as of November 2026. Check the current plan in the Neon and Vercel dashboards before relying on them.
 
-`id` is a slug (`a-z`, `0-9`, hyphen). `category` should match a slug in `lib/prompt-categories.ts` or the prompt is stored but has no category page yet. `free` defaults to true for `sort` 1–25. `useCase` is optional. CSV with that header is also accepted for smaller files. For the first multi-million-row load, add `--fast` so indexes are built after the copy:
+**Database size.** The free prompts in the fallback file are about 380 bytes each. A stored row with its title and body is roughly 0.6 KB, and the search indexes add about as much again. 10 million prompts is on the order of **10–16 GB** including the full-text and title indexes. Neon’s Free plan includes **1 GB per project**. That fits the current library (well under 1 GB) and does not fit 10 million rows. Launch and Scale bill storage at **$0.35 per GB-month**, so 15 GB is about **$5 a month** in storage before compute. Free includes **100 CU-hours per project per month** (a 0.25 CU database can run about 400 hours). Launch compute is **$0.106 per CU-hour** and can scale to zero after 5 minutes. Keep the app on the pooled connection string so visitors share a small number of connections.
 
-```bash
-npm run prompts:import -- --file prompts.jsonl --fast
-```
+**Backups.** Neon instant restore is the point-in-time recovery. Free keeps **6 hours** of history, capped at 1 GB of changes. Launch keeps up to **7 days** (default 1 day) and Scale up to **30 days**, billed at **$0.20 per GB-month** of history. Set the history window in the Neon console under Settings → Postgres before the large import. Take a manual snapshot as well (Launch includes 100 snapshots at $0.09 per GB-month). Restoring replaces the branch’s current data with the chosen time, so snapshot before a risky import.
 
-Re-running the import updates rows with the same `id`. After it finishes, the pages use the database on the next cache refresh (within an hour) and the JSON file is only a fallback.
+**Vercel.** Hobby includes 100 GB of fast data transfer, 1 million function invocations, 4 CPU-hours, and 200,000 ISR writes a month. Past those, Hobby pauses until the month resets. Pro is **$20 per month** and includes 1 TB of transfer and 10 million CDN requests, then usage billing. This site does not use Image Optimization for the prompt pages. `/prompts` is rendered on demand because search uses the query string. The database read is cached, so a busy page does not query Neon on every view. Search and the page-view beacon are rate limited in the running server. Vercel Analytics and Speed Insights are already on the layout. `GET /api/health` is the uptime check (`ok`, database, and prompt counts, no secrets).
+
+**Domain and TLS.** `aikitstart.com` is served by Vercel. The certificate renews by itself while the domain stays on the project. The domain name itself renews at the registrar, not in Vercel. Confirm the expiry and auto-renew in the registrar account. Nothing in the repo stores the certificate.
+
+**Secrets.** `DATABASE_URL`, `POSTGRES_URL`, `ADMIN_TOKEN`, `CRON_SECRET`, `RESEND_API_KEY`, and `IP_HASH_SALT` belong in Vercel project settings, not in git. `.env*` is gitignored. Do not print them in logs. The website runtime should be the pooled URL. The import script should be the unpooled URL.
 
 ## Admin API (header `Authorization: Bearer $ADMIN_TOKEN`)
 - `GET /api/admin/queue[?status=pending]`

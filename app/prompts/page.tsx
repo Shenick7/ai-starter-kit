@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { unstable_cache } from "next/cache";
+import { tooManyHits } from "@/lib/memory-limit";
 import { PROMPT_CATEGORIES, getPromptCategory } from "@/lib/prompt-categories";
 import { searchPrompts } from "@/lib/prompt-store";
 import { getPromptStats } from "@/lib/prompt-store";
@@ -55,7 +57,9 @@ export default async function PromptsPage({ searchParams }: { searchParams: Prom
   const q = (sp.q || "").trim().slice(0, 80);
   const cursor = sp.cursor || "";
   const stats = await cachedStats();
-  const results = q.length >= 2 ? await cachedSearch(q, cursor) : null;
+  const ip = ((await headers()).get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
+  const limited = q.length >= 2 && tooManyHits(`prompts:${ip}`, 40, 60_000);
+  const results = q.length >= 2 && !limited ? await cachedSearch(q, cursor) : null;
   const crumbs = [
     { name: "Home", url: SITE_URL },
     { name: "Prompts", url: `${SITE_URL}/prompts` },
@@ -80,7 +84,9 @@ export default async function PromptsPage({ searchParams }: { searchParams: Prom
       <PromptsSearch freeCount={stats.freeCount} query={q} />
       {q.length >= 2 && (
         <div aria-live="polite">
-          {results?.failed ? (
+          {limited ? (
+            <p className="note err">Too many searches. Wait a minute and try again.</p>
+          ) : results?.failed ? (
             <p className="note err">That search took too long. Try a more specific word.</p>
           ) : (
             <>

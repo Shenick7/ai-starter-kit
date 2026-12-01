@@ -24,8 +24,8 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import readline from "node:readline";
 import postgres from "postgres";
-import { PROMPT_CATEGORIES } from "../lib/prompt-categories";
 import { applyPromptSchema, refreshPromptStats } from "../lib/prompt-schema";
+import { loadAllSourcePrompts, readRegisteredCategories, sortKeyOf } from "./source-catalog";
 
 type InRow = {
   id: string;
@@ -39,7 +39,7 @@ type InRow = {
 
 const ID_RE = /^[a-z0-9-]{1,120}$/;
 const CAT_RE = /^[a-z0-9-]{1,80}$/;
-const KNOWN = new Set(PROMPT_CATEGORIES.map((c) => c.slug));
+const KNOWN = new Set(readRegisteredCategories().categories.map((c) => c.slug));
 const BATCH = 5_000;
 
 function arg(name: string): string | undefined {
@@ -103,9 +103,10 @@ function normalize(raw: Record<string, unknown>, line: number): InRow {
 }
 
 async function* fromSource(limit: number): AsyncGenerator<InRow> {
-  const { PROMPTS, sortKeyOf } = await import("./prompts-seed");
+  const { freePerCategory } = readRegisteredCategories();
+  const prompts = await loadAllSourcePrompts();
   let n = 0;
-  for (const prompt of PROMPTS as Array<{ id: string; category: string; title: string; text: string; useCase?: string }>) {
+  for (const prompt of prompts) {
     if (limit && n >= limit) return;
     n++;
     const sort = sortKeyOf(prompt.id);
@@ -115,7 +116,7 @@ async function* fromSource(limit: number): AsyncGenerator<InRow> {
       title: prompt.title,
       text: prompt.text,
       useCase: prompt.useCase ?? null,
-      free: sort > 0 && sort <= 25,
+      free: sort > 0 && sort <= freePerCategory,
       sort,
     };
   }

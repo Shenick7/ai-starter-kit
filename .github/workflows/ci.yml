@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Prompt files stay small enough to build
+        run: node scripts/check-prompt-data-size.mjs
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Build
+        run: npm run build
+      - name: Prompt pages and sitemap logic
+        run: npx tsx scripts/check-prompt-logic.ts
+      - name: Client bundle does not contain the prompt library
+        run: node scripts/check-prompt-bundle.mjs

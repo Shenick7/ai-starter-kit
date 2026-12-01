@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "predev": "tsx scripts/export-public-prompts.ts",
+    "build": "tsx scripts/export-public-prompts.ts && next build",
     "start": "next start",
     "prompts:export": "tsx scripts/export-public-prompts.ts",
     "prompts:import": "tsx scripts/import-prompts.ts",

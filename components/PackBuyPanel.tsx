@@ -715,6 +715,131 @@ const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> = {
     { title: "Use aloe vera care after Holi for kids", text: "Help me use aloe vera care after Holi at home with my family of [number of people] for Holi. Give me a simple step-by-step plan, a short list of things I need, and easy tips for a beginner. Note: this is general information only, not medical advice — seek professional help for serious problems." },
     { title: "Use gentle colour removal balm for kids", text: "Explain gentle colour removal balm to me in plain words for Holi. Tell me what to do, what to avoid, and how to use it safely for [kids and elders]. Keep it simple and practical. Note: this is general information only, not medical advice — seek professional help for serious problems." },
   ],
+  "christmas": [
+    { title: "Buy Christmas gift for mother for kids", text: "Help me buy Christmas gift for mother at home with my family of [number of people] for Christmas. Give me a simple step-by-step plan, a short list of things I will need, and easy tips for a beginner. Keep the words plain and the steps short enough to follow without stress." },
+    { title: "Buy Christmas gift for father for kids", text: "Explain Christmas gift for father to me like I am new to Christmas. Tell me what it is, why people love it, and how to buy it safely for [kids and elders at home]. Include common mistakes to avoid, a quick checklist, and one simple tip I can remember easily on the day." },
+    { title: "Buy Christmas gift for siblings for kids", text: "Give me a budget-friendly plan to buy Christmas gift for siblings for Christmas this year. My budget is [amount] and I have [number of days] to prepare. Compare two simple options, tell me which one is easiest for a beginner, and add a short shopping list." },
+  ],
+  "eid": [
+    { title: "Arrange henna for Eid", text: "Show me how to arrange henna designs for Eid in [my city] without spending too much. Cover simple floral patterns for hands, a realistic budget, and a simple timetable for the day so nothing feels rushed or confusing for a first-timer." },
+    { title: "Arrange Eid clothes shopping", text: "Show me how to arrange new Eid clothes for the family in [my city] without spending too much. Cover kurta sets, shoes and accessories, a realistic budget, and a simple timetable for the day so nothing feels rushed or confusing for a first-timer." },
+    { title: "Arrange home decoration for Eid", text: "Show me how to arrange Eid decorations at home in [my city] without spending too much. Cover lights, lanterns and banners, a realistic budget, and a simple timetable for the day so nothing feels rushed or confusing for a first-timer." },
+  ],
+  "navratri": [
+    { title: "Arrange nine forms of Durga", text: "Show me how to arrange the nine forms of Durga in [my city] without spending too much. Cover one goddess for each day, a realistic budget, and a simple timetable so the days feel organised and peaceful for a first-timer." },
+    { title: "Arrange colour of the day", text: "Show me how to arrange Navratri colours for each day in [my city] without spending too much. Cover nine colours and outfit ideas, a realistic budget, and a simple timetable so the days feel organised and peaceful for a first-timer." },
+    { title: "Arrange home rangoli", text: "Show me how to arrange a Navratri rangoli at home in [my city] without spending too much. Cover flowers, colours and patterns, a realistic budget, and a simple timetable so the days feel organised and peaceful for a first-timer." },
+  ],
+  "ramadan": [
+    { title: "Fasting while pregnant for a busy week", text: "Help me with fasting while pregnant for a busy week. Rest often, eat iron-rich foods, and watch for dizziness or very low energy. Keep it simple, give me three easy steps, and one tip to get started today. Note: this is general information only, not medical advice. Please check with a doctor for personal guidance." },
+    { title: "Healthy fasting tips with simple ingredients", text: "Help me with healthy fasting with simple ingredients. Eat balanced meals, avoid too much fried food, and drink water slowly after sunset. Keep it simple, give me three easy steps, and one tip to get started today. Note: this is general information only, not medical advice. Please check with a doctor for personal guidance." },
+    { title: "Intention for fasting for beginners", text: "Write a friendly beginner's guide to the intention for fasting for a beginner. Learn the niyyah, say it before dawn, and teach children its simple meaning. Cover the basics first, then add three practical tips, and finish with a short list of common mistakes to avoid." },
+  ],
+  "pongal": [
+    { title: "Bhogi festival for a small family", text: "Help me with the Bhogi festival for a small family. Clean the house, burn old unwanted things safely, and light a small bonfire at dawn. Keep it simple, give me three easy steps, and one tip to get started today. If anyone is seriously hurt or unwell, seek professional help right away." },
+    { title: "Pongal home decorations step by step", text: "Write a friendly beginner's guide to Pongal home decorations step by step. Hang mango leaves, marigolds and sugarcane at the door and in the puja room. Cover the basics first, then add three practical tips, and finish with a short list of common mistakes to avoid." },
+    { title: "Pongal music playlist for beginners", text: "Write a friendly beginner's guide to a Pongal music playlist for a beginner. Make a list of folk and film songs about harvest, sun and village life. Cover the basics first, then add three practical tips, and finish with a short list of common mistakes to avoid." },
+  ],
+  "onam": [
+    { title: "Onam sadhya menu planning — messages to share", text: "Write 5 warm and simple messages about Onam sadhya menu planning that I can send to [my family] on WhatsApp. Mention a grand vegetarian feast served on a banana leaf with many small dishes, rice and payasam, keep each message short and kind, and make them suitable for elders, friends and children alike." },
+    { title: "Onam sadhya menu planning — a plan on a small budget", text: "Help me enjoy Onam sadhya menu planning on a small budget of [₹amount]. Suggest low-cost ways to cover a grand vegetarian feast served on a banana leaf with many small dishes, rice and payasam, what to skip without losing the joy, and how to share costs fairly with [my family] so everyone feels included." },
+    { title: "Onam sadhya menu planning — common mistakes to avoid", text: "Tell me the common mistakes beginners make with Onam sadhya menu planning and how to avoid them. Explain a grand vegetarian feast served on a banana leaf with many small dishes, rice and payasam, give a better way for each mistake, and end with a short reminder I can check on [the day]." },
+  ],
+  "raksha-bandhan": [
+    { title: "Decorating a rakhi thali — messages to share", text: "Write 5 warm and simple messages about decorating a rakhi thali that I can send to [my family] on WhatsApp. Mention a decorated plate with rakhi, kumkum, rice, diya, sweets and flowers for the ceremony, keep each message short and kind, and make them suitable for elders, friends and children alike." },
+    { title: "Decorating a rakhi thali — a plan on a small budget", text: "Help me enjoy decorating a rakhi thali on a small budget of [₹amount]. Suggest low-cost ways to cover a decorated plate with rakhi, kumkum, rice, diya, sweets and flowers for the ceremony, what to skip without losing the joy, and how to share costs fairly with [my family] so everyone feels included." },
+    { title: "Decorating a rakhi thali — common mistakes to avoid", text: "Tell me the common mistakes beginners make with decorating a rakhi thali and how to avoid them. Explain a decorated plate with rakhi, kumkum, rice, diya, sweets and flowers for the ceremony, give a better way for each mistake, and end with a short reminder I can check on [the day]." },
+  ],
+  "karva-chauth": [
+    { title: "Pick from six gifts for my wife on Karva Chauth with my grandmother", text: "Help me pick a thoughtful Karva Chauth gift for my wife with help from my grandmother. Suggest six ideas across budgets, from jewellery and sarees to a handwritten letter. Add tips to wrap it nicely and present it after the fast is broken." },
+    { title: "Make my first Karva Chauth special for myself", text: "Give me ideas to make myself first Karva Chauth feel special. Suggest a small surprise, a thoughtful gift and a sweet note, plus a simple plan for the evening together. Keep everything warm, personal and easy to arrange at home." },
+    { title: "Plan Karva Chauth with my sister with my grandmother", text: "Help me plan a Karva Chauth celebration with my sister and my grandmother. Suggest how to do the puja together, share the katha, and enjoy the evening as a family. Add ideas for a small gift exchange after the fast is broken." },
+  ],
+  "ganesh-chaturthi": [
+    { title: "Visit a Ganesh pandal in Chennai with my school friends", text: "Help me plan a visit to a famous Ganesh pandal in Chennai with my school friends. Suggest the best time to go, what to carry, and how to enjoy the darshan peacefully in a crowd. Add tips to keep children close and stay hydrated." },
+    { title: "Choose from four Ganesh Chaturthi gifts with my friends", text: "Help me choose thoughtful Ganesh Chaturthi gifts with my friends. Suggest four ideas, from small idols and sweets to useful home gifts, across budgets. Add tips to wrap them nicely and give them with a warm wish." },
+    { title: "Make a toran with six designs for Ganesh Chaturthi with my society", text: "Teach me to make a pretty toran for Ganesh Chaturthi with my society. Suggest six easy designs using mango leaves, marigold and ribbon, and explain each step for a beginner. Add tips to hang it safely at the front door." },
+  ],
+  "janmashtami": [
+    { title: "Capture memories of a dahi handi celebration", text: "Help me save the memories of a dahi handi celebration in a simple, lovely way. Suggest five photo ideas, one short video to record, and a fun way to display the pictures at home. Add tips for natural light, and a quick idea for a small album I can make with [my family]." },
+    { title: "The deeper meaning of a dahi handi celebration", text: "Help me understand the deeper meaning behind a dahi handi celebration and how it can guide my daily life. Explain the values it teaches in simple words, give two small ways I can practise them this week, and end with a short thought I can reflect on quietly." },
+    { title: "Plan a Krishna bhajan playlist", text: "Help me plan a Krishna bhajan playlist step by step. Give me a simple timeline, a short list of things I need, and easy instructions I can follow without any prior experience. Keep it beginner-friendly and end with a small checklist I can tick off as I go." },
+  ],
+  "mahashivratri": [
+    { title: "Capture memories of the four prahars of Mahashivratri night", text: "Help me save the memories of the four prahars of Mahashivratri night in a simple, lovely way. Suggest five photo ideas, one short video to record, and a fun way to display the pictures at home. Add tips for natural light, and a quick idea for a small album I can make with [my family]." },
+    { title: "The deeper meaning of the four prahars of Mahashivratri night", text: "Help me understand the deeper meaning behind the four prahars of Mahashivratri night and how it can guide my daily life. Explain the values it teaches in simple words, give two small ways I can practise them this week, and end with a short thought I can reflect on quietly." },
+    { title: "Plan Mahashivratri fasting rules", text: "Help me plan Mahashivratri fasting rules step by step. Give me a simple timeline, a short list of things I need, and easy instructions I can follow without any prior experience. Please note this is general information only, not medical advice; check with your doctor before fasting." },
+  ],
+  "bhajans": [
+    { title: "Ask the AI to explain bhajan words", text: "Ask the AI to explain the hard words in a Ayyappa bhajan I love. Tell it to give simple meanings, the story behind the words, and an easy English version of the chorus, so I can sing with full understanding at [occasion]." },
+    { title: "Practise bhajan singing every day", text: "Make me a simple seven-day plan to practise singing Sai Baba bhajans for fifteen minutes a day. Include warm-ups, one song per day, a rhythm exercise with a [instrument], and a small test on day seven before I sing at an anniversary celebration." },
+    { title: "Learn the meaning of a Vitthal bhajan", text: "Explain the meaning of a well-known Vitthal bhajan in simple English, line by line, so I can understand every word before I sing it. Include the story behind the song, the feeling it carries, and one easy way to remember its main message for [occasion]." },
+  ],
+  "mantras": [
+    { title: "Chant Om Sri Ram Jai Ram Jai Jai Ram for a new beginning", text: "Help me begin a new chapter of life by chanting the Om Sri Ram Jai Ram Jai Jai Ram every [time of day]. Suggest a simple thirty-day plan, how many rounds to start with, and a small ritual, like lighting a lamp, to mark the start of the practice." },
+    { title: "Combine Om Shani Devaya Namah with meditation", text: "Show me how to combine chanting the Om Shani Devaya Namah with five minutes of quiet meditation at [time of day]. Give me the order of steps, how to breathe, how to move from chanting to silence, and a simple way to end the session peacefully." },
+    { title: "Chant Om Tat Sat for letting go of stress", text: "Give me a simple evening routine using the Om Tat Sat to let go of the day's stress, chanting at [time of day]. Suggest slow chanting, deep breaths, and a quiet moment after the last round. This is general information only, not medical advice." },
+  ],
+  "meditation": [
+    { title: "Loving-kindness meditation explained simply", text: "Explain loving-kindness meditation in simple words for a complete beginner in India. Tell me what it is, why people practise it, and how to start today with [time available] and [place]. Give me three easy first steps and one simple sign that I am doing it right." },
+    { title: "Sending kind thoughts explained simply", text: "Explain sending kind thoughts to others in simple words for a complete beginner in India. Tell me what it is, why people practise it, and how to start today with [time available] and [place]. Give me three easy first steps and one simple sign that I am doing it right." },
+    { title: "Forgiveness meditation explained simply", text: "Explain a forgiveness meditation in simple words for a complete beginner in India. Tell me what it is, why people practise it, and how to start today with [time available] and [place]. Give me three easy first steps and one simple sign that I am doing it right." },
+  ],
+  "spirituality": [
+    { title: "Daily spiritual routine explained simply", text: "Explain a daily spiritual routine in simple words for a complete beginner in India. Tell me what it is, why people practise it, and how to start today with [time available] and [place]. Give me three easy first steps and one simple sign that I am doing it right." },
+    { title: "Weekly spiritual routine explained simply", text: "Explain a weekly spiritual routine in simple words for a complete beginner in India. Tell me what it is, why people practise it, and how to start today with [time available] and [place]. Give me three easy first steps and one simple sign that I am doing it right." },
+    { title: "Spiritual practice for beginners explained simply", text: "Explain spiritual practice for beginners in simple words for a complete beginner in India. Tell me what it is, why people practise it, and how to start today with [time available] and [place]. Give me three easy first steps and one simple sign that I am doing it right." },
+  ],
+  "jainism": [
+    { title: "Pratikraman: Meaning and practice", text: "Help me celebrate pratikraman, the Jain practice of reflection and repentance with [my family] this year in a simple and meaningful way. Suggest decorations, food ideas, a short story to share, and one kind act we can do together for someone in need." },
+    { title: "Parsvanatha: A simple plan", text: "Write ten short affirmations based on Lord Parsvanatha, the twenty-third Tirthankara that I can read each morning before [work]. Keep each one to a single line, use simple hopeful words, and make them easy to remember without a book." },
+    { title: "Dilwara Temples: A beginner guide", text: "Give me seven small habits based on the Dilwara temples of Mount Abu that I can build into my day without changing my routine much. For each habit, tell me when to do it, how long it takes, and how it helps me and [my family]." },
+  ],
+  "hinduism": [
+    { title: "Hindu Symbols: Explained simply", text: "Help me plan a small family activity around Hindu symbols and their meanings for [Sunday afternoon]. Include what we need, how long it takes, a short story to share, and a simple discussion question for everyone at the table." },
+    { title: "Guru Tradition: A beginner guide", text: "Write ten short affirmations based on the guru tradition in Hinduism that I can read each morning before [work]. Keep each one to a single line, use simple hopeful words, and make them easy to remember without a book." },
+    { title: "Hindu Art: Daily practice for beginners", text: "Explain the history behind Hindu art and temple sculpture in simple words, from how it began to how people practise it today in [India]. Add three interesting facts, one common misunderstanding, and a short timeline I can remember." },
+  ],
+  "islam": [
+    { title: "Talk to my child about Morning and evening Adhkar (remembrances)", text: "Help me talk to [my child] about morning and evening Adhkar (remembrances) in a simple, honest way. Give me easy words to use, three questions they might ask with kind answers, and a way to end the talk warmly." },
+    { title: "Build a daily routine around Eid al-Adha celebrations", text: "Give me a simple daily routine for Eid al-Adha celebrations that fits into [my busy schedule]. Include morning and evening steps, how much time each step takes, and a gentle reminder to keep it going." },
+    { title: "Explain Islamic etiquette and manners (Adab) to a friend", text: "Write a short note I can send to [a friend] explaining Islamic etiquette and manners (Adab) and why it matters to me. Keep the tone warm and respectful, use simple words, and invite them to ask questions if they are curious." },
+  ],
+  "christianity": [
+    { title: "Tell a simple story about The Holy Spirit", text: "Tell me a short, easy story about the Holy Spirit that I can share with [my 8-year-old child]. Use simple words, add one kind lesson at the end, and suggest two questions to ask after the story." },
+    { title: "Talk to my child about The importance of the church", text: "Help me talk to [my child] about the importance of the church in a simple, honest way. Give me easy words to use, three questions they might ask with kind answers, and a way to end the talk warmly." },
+    { title: "Explain Palm Sunday to a friend", text: "Write a short note I can send to [a friend] explaining Palm Sunday and why it matters to me. Keep the tone warm and respectful, use simple words, and invite them to ask questions if they are curious." },
+  ],
+  "sikhism": [
+    { title: "Guru Gobind Singh its festivals and celebrations", text: "Explain how the life of Guru Gobind Singh is celebrated, for a beginner in India. Describe what happens, what people eat and wear, how families prepare at home, and one respectful way a beginner can join in or observe." },
+    { title: "Guru Gobind Singh visiting a place of worship", text: "Guide me on visiting a place connected with the life of Guru Gobind Singh for the first time. Tell me what to wear, what to expect inside, the basic etiquette to follow, and what to do if I feel unsure." },
+    { title: "Guru Gobind Singh a morning practice to try", text: "Give me a calm ten-minute morning practice based on the life of Guru Gobind Singh that a beginner can do at home. Include what to sit or stand like, what to focus on, and how to end the practice peacefully." },
+  ],
+  "buddhism": [
+    { title: "Four Noble Truths its festivals and celebrations", text: "Explain how the Four Noble Truths is celebrated, for a beginner in India. Describe what happens, what people eat and wear, how families prepare at home, and one respectful way a beginner can join in or observe." },
+    { title: "Four Noble Truths visiting a place of worship", text: "Guide me on visiting a place connected with the Four Noble Truths for the first time. Tell me what to wear, what to expect inside, the basic etiquette to follow, and what to do if I feel unsure." },
+    { title: "Four Noble Truths a morning practice to try", text: "Give me a calm ten-minute morning practice based on the Four Noble Truths that a beginner can do at home. Include what to sit or stand like, what to focus on, and how to end the practice peacefully." },
+  ],
+  "english": [
+    { title: "Prepare a 1-minute talk on Self-introduction", text: "Help me prepare a simple 1-minute talk on introducing myself confidently while travelling. Give me an opening line, 3 main points in easy words, and a closing line. Keep the language simple enough for a beginner to speak slowly and clearly." },
+    { title: "Ask and answer questions about Self-introduction", text: "Give me 8 questions and short sample answers about introducing myself confidently at a wedding. Make the questions easy, the answers 1 or 2 sentences long, and add one follow-up question for each answer so the conversation keeps going naturally." },
+    { title: "Learn polite phrases for Self-introduction", text: "Give me 10 polite English phrases for introducing myself confidently with a friend. For each phrase, show one real situation where I can use it, and one rude or awkward version I should avoid. Keep the tone warm and respectful." },
+  ],
+  "hindi": [
+    { title: "Prepare a 1-minute Hindi talk on Hindi greetings", text: "Help me prepare a simple 1-minute talk in Hindi on greeting people in Hindi while travelling. Give me an opening line, 3 main points in easy Hindi, and a closing line. Show everything in Devanagari and Roman letters so I can read it aloud." },
+    { title: "Ask and answer questions in Hindi about Hindi greetings", text: "Give me 8 easy questions and short sample answers in Hindi about greeting people in Hindi at a wedding. Show each one in Devanagari and Roman letters with the English meaning, and keep every answer to 1 or 2 short sentences." },
+    { title: "Learn polite Hindi phrases for Hindi greetings", text: "Give me 10 polite Hindi phrases for greeting people in Hindi with a friend. For each phrase, show the Devanagari and Roman spelling, the English meaning, and one real situation where I can use it. Keep the tone warm and respectful." },
+  ],
+  "tamil": [
+    { title: "Learn introducing myself in Tamil the simple way", text: "Explain introducing myself in Tamil to me in very simple English, as if I am a complete beginner. Give me 7 easy examples I can use with [my family] at home, explain what each one means in plain words, and add one small memory trick so I never forget it. Keep the answer short and friendly." },
+    { title: "Practise introducing myself in Tamil with a 7-day plan", text: "Make me a simple 7-day practice plan to learn introducing myself in Tamil step by step. Give me one small task for each day, using [my daily routine] as the setting, and add a quick 5-minute revision at the end of every day. Keep the tasks easy, fun and possible for a busy beginner." },
+    { title: "Ask and answer about introducing myself in Tamil", text: "Write a short and simple question-and-answer practice set about introducing myself in Tamil for a beginner like me. Include 5 easy questions I might hear from [a friend], give a simple answer for each one, and add a tip on how to reply politely. Use plain words throughout." },
+  ],
+  "sanskrit": [
+    { title: "Learn Sanskrit numbers 1 to 10 the simple way", text: "Explain Sanskrit numbers from 1 to 10 to me in very simple English, as if I am a complete beginner. Give me 7 easy examples I can use with [my family] at home, explain what each one means in plain words, and add one small memory trick so I never forget it. Keep the answer short and friendly." },
+    { title: "Practise Sanskrit numbers 1 to 10 with a 7-day plan", text: "Make me a simple 7-day practice plan to learn Sanskrit numbers from 1 to 10 step by step. Give me one small task for each day, using [my daily routine] as the setting, and add a quick 5-minute revision at the end of every day. Keep the tasks easy, fun and possible for a busy beginner." },
+    { title: "Ask and answer about Sanskrit numbers 1 to 10", text: "Write a short and simple question-and-answer practice set about Sanskrit numbers from 1 to 10 for a beginner like me. Include 5 easy questions I might hear from [a friend], give a simple answer for each one, and add a tip on how to reply politely. Use plain words throughout." },
+  ],
 };
 
 // Buyer reviews. The "What buyers say" section stays hidden until at least

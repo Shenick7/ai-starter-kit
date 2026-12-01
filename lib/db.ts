@@ -1,7 +1,13 @@
 import postgres from "postgres";
 import { TOOLS, AFFILIATE_URLS, type Tool, type Verdict } from "./tools";
 
-const url = process.env.DATABASE_URL || process.env.POSTGRES_URL || "";
+// The app should use Neon's pooled URL (host contains "pooler"). The import
+// script uses the unpooled URL on purpose. COPY cannot run through the pooler.
+function pickDatabaseUrl(): string {
+  const named = [process.env.DATABASE_URL, process.env.POSTGRES_URL, process.env.POSTGRES_PRISMA_URL].filter((v): v is string => Boolean(v));
+  return named.find((v) => /pooler/i.test(v)) || named[0] || "";
+}
+const url = pickDatabaseUrl();
 const g = globalThis as unknown as { _sql?: ReturnType<typeof postgres>; _ready?: Promise<void> };
 
 export const hasDb = () => Boolean(url);

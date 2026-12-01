@@ -12,7 +12,10 @@ async function walk(dir, out = []) {
   const entries = await readdir(dir, { withFileTypes: true });
   for (const entry of entries) {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) await walk(full, out);
+    if (entry.isDirectory()) {
+      if (entry.name === "cache") continue;
+      await walk(full, out);
+    }
     else out.push(full);
   }
   return out;
@@ -22,11 +25,13 @@ const files = await walk(root);
 let worst = { file: "", size: 0 };
 const staticHits = [];
 for (const file of files) {
-  const size = (await stat(file)).size;
   const rel = path.relative(root, file);
+  if (rel === "cache" || rel.startsWith(`cache${path.sep}`)) continue;
+  const size = (await stat(file)).size;
+  const isShipped = file.endsWith(".js") || file.endsWith(".html") || file.endsWith(".rsc");
   if (rel.startsWith(`static${path.sep}`) && size > worst.size) worst = { file: rel, size };
-  if (size > 20_000_000) throw new Error(`${rel} is ${size} bytes`);
-  if (!file.endsWith(".js") && !file.endsWith(".html") && !file.endsWith(".rsc")) continue;
+  if (isShipped && size > 20_000_000) throw new Error(`${rel} is ${size} bytes`);
+  if (!isShipped) continue;
   if (size < paidCanary.length) continue;
   const text = await readFile(file, "utf8");
   if (text.includes(paidCanary)) {
