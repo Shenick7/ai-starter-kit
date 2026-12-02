@@ -1,29 +1,57 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getPromptStats } from "@/lib/prompt-store";
+import JsonLd from "@/components/JsonLd";
+import { worldRecordJsonLd } from "@/lib/jsonld";
+import { SITE_NAME } from "@/lib/util";
 
 export const revalidate = 300;
 
+const PAGE_TITLE = "Attempting the world's largest prompt collection | Shenick Jain";
+
+function recordDescription(stats: { categoryCount: number; totalCount: number }): string {
+  return `Shenick Jain is attempting the world's largest prompt collection on one website. Not yet certified. Live count: ${stats.categoryCount.toLocaleString("en-IN")} categories, ${stats.totalCount.toLocaleString("en-IN")} prompts. Target: 10,000 categories and 10,250,000 prompts.`;
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const stats = await getPromptStats();
+  const description = recordDescription(stats);
   return {
-    title: "Record attempt — largest prompt collection (not yet certified)",
-    description: `AI Starter Kit, run by Shenick Jain, is working towards a record for the largest collection of AI prompts on one website. No record body has certified it yet. Today: ${stats.categoryCount.toLocaleString("en-IN")} categories and ${stats.totalCount.toLocaleString("en-IN")} prompts, counted live from our database. The target is 10,000 categories and 10,250,000 prompts.`,
+    title: { absolute: PAGE_TITLE },
+    description,
     alternates: { canonical: "/world-record" },
     openGraph: {
-      title: "Record attempt — largest prompt collection (not yet certified) | AI Starter Kit",
-      description: `AI Starter Kit is working towards a record for the largest collection of AI prompts on one website. Not yet certified.`,
+      title: PAGE_TITLE,
+      description,
+      url: "https://aikitstart.com/world-record",
+      type: "website",
+      siteName: SITE_NAME,
+      images: [{ url: "/opengraph-image", alt: PAGE_TITLE }],
+    },
+    twitter: {
+      title: PAGE_TITLE,
+      description,
     },
   };
 }
 
 export default async function WorldRecordPage() {
   const prompts = await getPromptStats();
+  const description = recordDescription(prompts);
   return (
     <div>
+      <JsonLd
+        data={worldRecordJsonLd({
+          title: PAGE_TITLE,
+          description,
+          categoryCount: prompts.categoryCount,
+          totalCount: prompts.totalCount,
+          freeCount: prompts.freeCount,
+        })}
+      />
       <p className="crumbs"><Link href="/">Home</Link> / World record</p>
       <div className="prose">
-        <h1>Our record attempt: the largest prompt collection</h1>
+        <h1>Our attempt at the world&apos;s largest prompt collection</h1>
         <p className="muted" style={{ fontSize: 19 }}>No record body has certified this yet.</p>
         <p className="muted" style={{ fontSize: 19 }}>
           AI Starter Kit, run by Shenick Jain, is working towards a record for the largest collection of AI prompts on one website. The prompts are organised by category. In every category, 25 are free to read and copy, and a 1,000-prompt pack costs ₹999.
@@ -46,10 +74,13 @@ export default async function WorldRecordPage() {
         </p>
         <h2>Who runs this</h2>
         <p>
-          AI Starter Kit is owned and run by Shenick Jain from Ambur, Tamil Nadu, India.
+          AI Starter Kit is owned and run by <Link href="/about/shenick-jain">Shenick Jain</Link> from Ambur, Tamil Nadu, India.
         </p>
         <p>
           Browse the library: <Link href="/prompts">all prompt categories →</Link>
+        </p>
+        <p>
+          <Link href="/press">Press and media →</Link>
         </p>
       </div>
     </div>
