@@ -23,7 +23,9 @@ export async function POST(req: NextRequest) {
   if (!secret || auth !== `Bearer ${secret}`) {
     return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
   }
-  for (const tag of PROMPT_TAGS) revalidateTag(tag);
+  // expire: 0 drops each tagged entry at once, so the next request after a
+  // data load sees fresh data instead of one more stale render.
+  for (const tag of PROMPT_TAGS) revalidateTag(tag, { expire: 0 });
   revalidatePath("/prompts");
   revalidatePath("/world-record");
   revalidatePath("/");
