@@ -53,10 +53,18 @@ function databaseUrl(): string {
 }
 
 function splitStatements(text: string): string[] {
-  return text
+  // Strip -- comment lines FIRST. The file header is comments, so the first
+  // chunk (comments + the ALTER TABLE) starts with "--"; dropping chunks
+  // that start with "--" would silently drop the ALTER TABLE with it.
+  // (No -- appears inside a string literal in these migration files.)
+  const withoutComments = text
+    .split("\n")
+    .filter((line) => !line.trim().startsWith("--"))
+    .join("\n");
+  return withoutComments
     .split(/;\s*\n/)
     .map((s) => s.trim())
-    .filter((s) => s.length > 0 && !s.startsWith("--") && s !== ";");
+    .filter((s) => s.length > 0);
 }
 
 async function runSqlFile(sql: ReturnType<typeof postgres>, file: string): Promise<void> {
