@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SITE_NAME } from "@/lib/util";
 
 export const metadata: Metadata = {
   title: "About AI Starter Kit",
   description: "AI Starter Kit is a small, independent guide to AI tools for complete beginners, run by Shenick Jain from Ambur, Tamil Nadu.",
   alternates: { canonical: "/about" },
-  openGraph: { url: "https://aikitstart.com/about" },
+  openGraph: { type: "website", siteName: SITE_NAME, url: "https://aikitstart.com/about" },
 };
 
 export default function About() {
