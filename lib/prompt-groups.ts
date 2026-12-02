@@ -16,7 +16,7 @@ export const PROMPT_GROUPS: PromptGroup[] = [
   { slug: "family", name: "Family", emoji: "👨‍👩‍👧", blurb: "Parents, relationships and celebrations.", sort: 90 },
   { slug: "faith", name: "Faith & festivals", emoji: "🪔", blurb: "Festivals, worship and quiet time.", sort: 100 },
   { slug: "life", name: "Everyday life", emoji: "🌱", blurb: "Habits, fun, pets and the world around you.", sort: 110 },
-  { slug: "sports", name: "Sports", emoji: "🏅", blurb: "Cricket, football, fitness training and outdoor sports.", sort: 115 },
+  { slug: "sports-fitness", name: "Sports", emoji: "🏅", blurb: "Cricket, football, fitness training and outdoor sports.", sort: 115 },
   { slug: "animals", name: "Animals", emoji: "🐾", blurb: "Animals and wildlife.", sort: 118 },
   { slug: "more", name: "More", emoji: "✨", blurb: "Everything else.", sort: 120 },
 ];
@@ -35,7 +35,7 @@ const RULES: [RegExp, string][] = [
   [/festival|astro|hindu|islam|christ|sikh|jainism|buddh|diwali|holi|christmas|eid|navratri|ramadan|pongal|onam|raksha|karva|ganesh|janmashtami|shivratri|bhajan|mantra|meditat|spirit/, "faith"],
   [/art|design|photo|fashion|interior|rangoli|mehndi|calligraph|embroid|knit|potter|candle|soap|origami|flower|video|music|dance|guitar|piano|tabla|painting|ballet|bansuri|bhangra|bharatanatyam|dhol|drums|flute|harmonium|kathak|kuchipudi|mohiniyattam|mridangam|odissi|sitar|veena|violin/, "create"],
   [/pet|vehicle|farm|environment|book|movie|joke|shayari|chess|gaming|sport|story|productiv|personal-growth|safety|government|volunteer|real-estate|technology|aadhaar|certificate|schemes|games|bike|driving|scooter|car-|scholarship/, "life"],
-  [/aerobics|archery|badminton|basketball|bowling|boxing|cricket|crossfit|cycling|fencing|football|golf|gymnastics|hockey|ice-skating|judo|kabaddi|karate|kho-kho|marathon|pilates|running|shooting|skateboarding|skating|squash|surfing|swimming|table-tennis|taekwondo|tennis|triathlon|volleyball|wrestling|zumba|training|baseball|handball|kayaking|rafting|rugby|scuba-diving|softball|trekking/, "sports"],
+  [/aerobics|archery|badminton|basketball|bowling|boxing|cricket|crossfit|cycling|fencing|football|golf|gymnastics|hockey|ice-skating|judo|kabaddi|karate|kho-kho|marathon|pilates|running|shooting|skateboarding|skating|squash|surfing|swimming|table-tennis|taekwondo|tennis|triathlon|volleyball|wrestling|zumba|training|baseball|handball|kayaking|rafting|rugby|scuba-diving|softball|trekking/, "sports-fitness"],
   [/bears|birds|buffaloes|cats|cows|deer|dogs|ducks|elephants|foxes|frogs|goats|hamsters|horses|lions|monkeys|parrots|pigeons|pigs|rabbits|sheep|snakes|tigers|turtles|ants|bees|butterflies|spiders|aquarium/, "animals"],
 ];
 
