@@ -307,7 +307,9 @@ ${weakestRows.join("\n")}
   category are mostly the same template with a swapped topic word. A high
   same-first-four share means many prompts open with the same four words.
 - The indexing-gate proposal (docs/indexing-gate.md) is built from this
-  audit's same-category skeleton share.
+  audit's overlap measures. The same-category skeleton share is 0% for
+  every category after the section-1 retire, so the gate uses the
+  same-first-four share as its operative overlap measure.
 `;
       await writeFile(path.join(outDir, "public-quality.md"), summary, "utf8");
 
