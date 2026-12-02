@@ -1,12 +1,12 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { previewSamplesFor } from "@/lib/pack-previews";
 
 // Buy panel for one category's 1,000-prompt pack (₹999).
-// The three preview prompts are rendered here on the server. This file
-// has no "use client", so growing lib/pack-previews.ts does not grow
-// the JavaScript sent to the browser. The copy button is a separate
-// client chunk, loaded below the fold.
+// The three preview prompts are read from the database (passed in as the
+// previewSamples prop) — lib/pack-previews.ts is no longer read here and
+// stops growing. This file has no "use client", so the preview text does
+// not grow the JavaScript sent to the browser. The copy button is a
+// separate client chunk, loaded below the fold.
 
 const CopyUpiButton = dynamic(() => import("./CopyUpiButton"));
 
@@ -23,12 +23,14 @@ export default function PackBuyPanel({
   label,
   slug,
   previewTitles,
+  previewSamples = [],
 }: {
   label: string;
   slug: string;
   previewTitles: string[];
+  previewSamples?: { title: string; text: string }[];
 }) {
-  const samples = previewSamplesFor(slug);
+  const samples = previewSamples;
   const waText = encodeURIComponent(
     `Hi Shenick, I paid ₹999 for the ${label} prompt pack (1,000 prompts). My payment reference (UTR): [paste it here]. I am attaching the payment screenshot.`
   );

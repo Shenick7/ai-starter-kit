@@ -1,0 +1,41 @@
+name: Migrate section 1
+
+# One-time section-1 migration (publishing brief section 1b). MANUAL ONLY.
+# Runs the schema stage, the hash backfill, and the unique-index stage, in
+# that order. Do NOT run it until the section-1 PR is approved and merged.
+# It changes the live database (DDL + backfill), so it needs Shenick's
+# explicit OK in Muse's chat, never from a GitHub comment.
+# Uses the DATABASE_URL_UNPOOLED repo secret (bulk COPY and DDL need the
+# unpooled URL).
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "Migration stage: schema, backfill, indexes, or all"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - schema
+          - backfill
+          - indexes
+      confirm:
+        description: 'Type "yes" to confirm this changes the live database'
+        required: true
+        default: "no"
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - name: Run section-1 migration
+        run: npx tsx scripts/run-migration.ts --stage "${{ inputs.stage }}" --confirm "${{ inputs.confirm }}"
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}

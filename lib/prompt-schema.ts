@@ -64,7 +64,7 @@ export async function applyPromptSchema(sql: Sql): Promise<{ trigram: boolean }>
 export async function refreshPromptStats(sql: Sql): Promise<{ total: number; free: number }> {
   const [row] = await sql<{ total: string; free: string }[]>`
     insert into prompt_stats (id, total_count, free_count)
-    select 1, count(*), count(*) filter (where is_free) from prompts
+    select 1, count(*) filter (where not retired), count(*) filter (where is_free and not retired) from prompts
     on conflict (id) do update set
       total_count = excluded.total_count,
       free_count = excluded.free_count,
@@ -75,6 +75,7 @@ export async function refreshPromptStats(sql: Sql): Promise<{ total: number; fre
 }
 
 // One grouped update. Not run on page views.
+// Counts non-retired rows only (brief section 1b).
 export async function refreshCategoryCounts(sql: Sql): Promise<void> {
   await sql`
     update prompt_categories c set
@@ -82,7 +83,7 @@ export async function refreshCategoryCounts(sql: Sql): Promise<void> {
       free_count = coalesce(s.f, 0)
     from (
       select category, count(*)::int as n, count(*) filter (where is_free)::int as f
-      from prompts group by category
+      from prompts where not retired group by category
     ) s
     where c.parent_slug is not null and c.slug = s.category
   `;

@@ -1,0 +1,243 @@
+// Shared ingest helpers: normalisation, hashing, MinHash/LSH, and the
+// quality floor (publishing brief sections 2 and 3). Used by the ingest
+// worker (scripts/ingest-worker.ts) and the backfill (scripts/backfill-hashes.ts).
+// Pure functions only — no database access here, so the logic is the same
+// for new prompts and for the backfill of existing rows.
+
+import { createHash } from "node:crypto";
+
+export type IngestRow = {
+  category: string;
+  title: string;
+  text: string;
+  useCase?: string | null;
+  subTopic?: string | null;
+};
+
+export const MIN_BODY_WORDS = 25;
+export const MAX_BODY_WORDS = 60;
+export const MIN_TITLE_WORDS = 3;
+export const MAX_TITLE_WORDS = 15;
+export const MAX_SLOTS = 3;
+export const MINHASH_VALUES = 20;
+export const LSH_BANDS = 10;
+export const LSH_BAND_SIZE = 2;
+export const NEAR_DUPLICATE_JACCARD = 0.5;
+// Validate the 0.5 threshold on 200 hand-labelled pairs first; never raise it above 0.7.
+export const NEAR_DUPLICATE_JACCARD_MAX = 0.7;
+
+export function wordCount(text: string): number {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  return text.trim() === "" ? 0 : words.length;
+}
+
+// Normalise the body (brief section 3): Unicode NFKC, lowercase, collapse
+// whitespace, strip punctuation and emoji. Square brackets are kept — the
+// skeleton step needs them to find the [slots].
+export function normalizeBody(body: string): string {
+  const collapsed = body.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+  return collapsed.replace(/[\p{P}\p{S}]/gu, (ch) => (ch === "[" || ch === "]" ? ch : "")).replace(/\s+/g, " ").trim();
+}
+
+// Skeleton: the normalised body with the text inside every [ ] replaced by
+// [] and every digit replaced by #. Templates that differ only by a swapped
+// slot or number share a skeleton.
+export function skeletonText(normalised: string): string {
+  return normalised.replace(/\[[^\]]*\]/g, "[]").replace(/[0-9]/g, "#");
+}
+
+export function contentHash(normalised: string): Buffer {
+  return createHash("sha256").update(normalised, "utf8").digest();
+}
+
+export function skeletonHash(skeleton: string): Buffer {
+  return createHash("sha256").update(skeleton, "utf8").digest();
+}
+
+export function shingles(text: string, n = 5): string[] {
+  const words = text.split(" ").filter(Boolean);
+  if (words.length < n) return words.length ? [words.join(" ")] : [];
+  const out: string[] = [];
+  for (let i = 0; i + n <= words.length; i++) out.push(words.slice(i, i + n).join(" "));
+  return out;
+}
+
+// FNV-1a 64-bit, deterministic and fast. The seed varies the hash function
+// so one shingle set yields 20 independent MinHash values.
+const FNV_OFFSET = 0xcbf29ce484222325n;
+const FNV_PRIME = 0x100000001b3n;
+const MASK64 = (1n << 64n) - 1n;
+
+export function fnv1a64(value: string, seed = 0): bigint {
+  let h = FNV_OFFSET ^ BigInt(seed);
+  const bytes = new TextEncoder().encode(value);
+  for (const b of bytes) {
+    h ^= BigInt(b);
+    h = (h * FNV_PRIME) & MASK64;
+  }
+  return h;
+}
+
+export function minhashSignature(shingleList: string[], numHashes = MINHASH_VALUES): bigint[] {
+  if (shingleList.length === 0) return Array<bigint>(numHashes).fill(0n);
+  const sig: bigint[] = [];
+  for (let s = 0; s < numHashes; s++) {
+    let min: bigint | null = null;
+    for (const sh of shingleList) {
+      const h = fnv1a64(sh, s);
+      if (min === null || h < min) min = h;
+    }
+    sig.push(min ?? 0n);
+  }
+  return sig;
+}
+
+// 10 bands of 2 consecutive MinHash values. Two prompts that share any band
+// are near-duplicate candidates; their Jaccard similarity is then estimated
+// from the full 20-value signatures.
+export function lshBands(signature: bigint[]): { band: number; bucket: bigint }[] {
+  const out: { band: number; bucket: bigint }[] = [];
+  for (let b = 0; b < LSH_BANDS; b++) {
+    const a = signature[b * LSH_BAND_SIZE] ?? 0n;
+    const c = signature[b * LSH_BAND_SIZE + 1] ?? 0n;
+    out.push({ band: b, bucket: fnv1a64(`${a.toString()}:${c.toString()}`, b) });
+  }
+  return out;
+}
+
+// Fraction of the 20 MinHash positions that agree — the Jaccard estimate.
+export function jaccardEstimate(a: bigint[], b: bigint[]): number {
+  const n = Math.min(a.length, b.length);
+  if (n === 0) return 0;
+  let same = 0;
+  for (let i = 0; i < n; i++) if (a[i] === b[i]) same++;
+  return same / n;
+}
+
+export function extractSlots(text: string): string[] {
+  const out: string[] = [];
+  for (const m of text.matchAll(/\[([^\]]*)\]/g)) out.push(m[1].trim());
+  return out;
+}
+
+const FILLER_PHRASES = [
+  "as an ai",
+  "in today's fast-paced world",
+  "in todays fast-paced world",
+  "lorem",
+  "tbd",
+  "etc.",
+];
+
+const GUARANTEE_PHRASES = [
+  "guaranteed",
+  "guarantee",
+  "100% result",
+  "100% results",
+  "assured success",
+  "will definitely",
+  "sure-shot",
+  "sure shot",
+];
+
+// Output words: the prompt must ask for one specific output and name the
+// format or length. A prompt with none of these is too vague to use.
+const OUTPUT_WORDS = [
+  "plan", "draft", "checklist", "explanation", "comparison", "compare", "list",
+  "steps", "guide", "template", "script", "email", "letter", "summary", "outline",
+  "schedule", "routine", "menu", "itinerary", "budget", "proposal", "report",
+  "questions", "ideas", "tips", "strategy", "workout", "recipe", "story",
+  "caption", "message", "speech", "agenda", "notes", "review", "analysis",
+];
+
+// Constraint signals: who, where, how much, how long, or what they already have.
+const CONSTRAINT_WORDS = [
+  " for ", " with ", " in ", " at ", " under ", " within ", " per ", " each ",
+  " budget", " rupees", " rs ", " minutes", " hours", " days", " weeks", " months",
+  " kg", " km", " people", " person", " family", " children", " beginner",
+  " already have", " i have", " my ", " our ",
+];
+
+// Persona phrases that only fit a parenting/baby category. Reject them
+// elsewhere; the full persona fit is enforced by the category brief and
+// the checkers, this is the automatable part.
+const PARENTING_PERSONAS = ["new parent", "new mother", "new father", "my baby", "my newborn", "my infant"];
+const PARENTING_CATEGORIES = ["parent", "baby", "child", "family", "pregnan", "mother", "father"];
+
+// Categories where a "check with a qualified professional" line is required.
+const PROFESSIONAL_CATEGORIES = ["health", "medical", "money", "finance", "invest", "legal", "law", "tax"];
+const PROFESSIONAL_WORDS = ["professional", "doctor", "lawyer", "adviser", "advisor", "consult"];
+
+const EMAIL_RE = /\S+@\S+\.\S+/;
+const PHONE_RE = /(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/;
+const LONG_DIGITS_RE = /\b\d{10,}\b/;
+
+export type QualityResult = { ok: boolean; reasons: string[] };
+
+// Quality floor (brief section 2). Returns every reason a prompt fails, so
+// the worker can record them. Checks the worker can run on its own; web
+// originality and the full persona fit are enforced by the checkers.
+export function checkQuality(row: IngestRow): QualityResult {
+  const reasons: string[] = [];
+  const body = (row.text || "").trim();
+  const title = (row.title || "").trim();
+  const bodyWords = wordCount(body);
+  const titleWords = wordCount(title);
+  if (bodyWords < MIN_BODY_WORDS || bodyWords > MAX_BODY_WORDS) {
+    reasons.push(`body is ${bodyWords} words (needs ${MIN_BODY_WORDS}-${MAX_BODY_WORDS})`);
+  }
+  if (titleWords < MIN_TITLE_WORDS || titleWords > MAX_TITLE_WORDS) {
+    reasons.push(`title is ${titleWords} words (needs ${MIN_TITLE_WORDS}-${MAX_TITLE_WORDS})`);
+  }
+  const lowerBody = body.toLowerCase();
+  const lowerTitle = title.toLowerCase();
+  for (const phrase of FILLER_PHRASES) {
+    if (lowerBody.includes(phrase)) reasons.push(`filler phrase: "${phrase}"`);
+  }
+  for (const phrase of GUARANTEE_PHRASES) {
+    if (lowerBody.includes(phrase)) reasons.push(`guaranteed-result claim: "${phrase}"`);
+  }
+  if (EMAIL_RE.test(body) || PHONE_RE.test(body) || LONG_DIGITS_RE.test(body)) {
+    reasons.push("personal data (email, phone, or long digit string)");
+  }
+  // A sentence that only restates the title.
+  const sentences = lowerBody.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean);
+  const normTitle = normalizeBody(title);
+  for (const s of sentences) {
+    if (s.length > 0 && normalizeBody(s) === normTitle) {
+      reasons.push("a sentence only restates the title");
+      break;
+    }
+  }
+  const slots = extractSlots(body);
+  if (slots.length > MAX_SLOTS) reasons.push(`${slots.length} [bracketed] slots (max ${MAX_SLOTS})`);
+  for (const slot of slots) {
+    if (slot.length < 2 || /^[^a-z]+$/i.test(slot)) reasons.push(`slot "[${slot}]" needs a descriptive name`);
+  }
+  const hasOutput = OUTPUT_WORDS.some((w) => lowerBody.includes(w));
+  if (!hasOutput) reasons.push("no clear output named (plan, draft, checklist, explanation, comparison, …)");
+  const hasConstraint =
+    slots.length > 0 ||
+    /\d/.test(body) ||
+    CONSTRAINT_WORDS.some((w) => lowerBody.includes(w));
+  if (!hasConstraint) reasons.push("no concrete constraint (who, where, how much, how long, or what they already have)");
+  const category = (row.category || "").toLowerCase();
+  const isParentingCategory = PARENTING_CATEGORIES.some((c) => category.includes(c));
+  if (!isParentingCategory) {
+    for (const persona of PARENTING_PERSONAS) {
+      if (lowerBody.includes(persona)) {
+        reasons.push(`persona "${persona}" does not fit this category`);
+        break;
+      }
+    }
+  }
+  const needsProfessional = PROFESSIONAL_CATEGORIES.some((c) => category.includes(c));
+  if (needsProfessional) {
+    const hasProfessional = PROFESSIONAL_WORDS.some((w) => lowerBody.includes(w));
+    if (!hasProfessional) reasons.push("health/money/legal prompt needs a 'check with a qualified professional' line");
+  }
+  if (row.subTopic !== undefined && row.subTopic !== null && row.subTopic.trim().length < 2) {
+    reasons.push("sub-topic is too short");
+  }
+  return { ok: reasons.length === 0, reasons };
+}
