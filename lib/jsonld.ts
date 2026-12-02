@@ -21,7 +21,7 @@ export function personJsonLd() {
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     },
-    sameAs: ["https://x.com/Shenick_7", "https://www.instagram.com/shenick7"],
+    sameAs: ["https://x.com/Shenick_7", "https://instagram.com/shenick7"],
     worksFor: { "@id": "https://aikitstart.com/#organization" },
   };
 }
