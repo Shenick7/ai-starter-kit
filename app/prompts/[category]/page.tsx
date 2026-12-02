@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
-import { getBrowseCategory, categoryPreviewTitles, listCategoryPrompts } from "@/lib/prompt-store";
+import { getBrowseCategory, categoryPreviewSamples, categoryPreviewTitles, listCategoryPrompts } from "@/lib/prompt-store";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
@@ -14,12 +14,18 @@ export const revalidate = 3600;
 const cachedList = unstable_cache(
   (category: string, cursor: string) => listCategoryPrompts(category, cursor || null),
   ["prompt-category-v1"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: ["prompt-category"] },
 );
 const cachedPreview = unstable_cache(
   (category: string) => categoryPreviewTitles(category, 5),
   ["prompt-preview-v1"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: ["prompt-preview"] },
+);
+
+const cachedSamples = unstable_cache(
+  (category: string) => categoryPreviewSamples(category, 3),
+  ["prompt-preview-samples-v1"],
+  { revalidate: 3600, tags: ["prompt-preview"] },
 );
 
 export async function generateMetadata({
@@ -62,7 +68,7 @@ export default async function PromptCategoryPage({
   const cursor = (await searchParams).cursor || "";
   const c = await getBrowseCategory(category);
   if (!c) notFound();
-  const [page, previewTitles] = await Promise.all([cachedList(c.slug, cursor), cachedPreview(c.slug)]);
+  const [page, previewTitles, previewSamples] = await Promise.all([cachedList(c.slug, cursor), cachedPreview(c.slug), cachedSamples(c.slug)]);
   const crumbs = [
     { name: "Home", url: SITE_URL },
     { name: "Prompts", url: `${SITE_URL}/prompts` },
@@ -103,7 +109,7 @@ export default async function PromptCategoryPage({
           {page.nextCursor ? <Link href={pageHref(c.slug, page.nextCursor)}>Next 25 free prompts →</Link> : null}
         </p>
       )}
-      <PackBuyPanel label={c.name} slug={c.slug} previewTitles={previewTitles} />
+      <PackBuyPanel label={c.name} previewTitles={previewTitles} previewSamples={previewSamples} />
       <div className="prose">
         <h2>More prompts</h2>
         <p>

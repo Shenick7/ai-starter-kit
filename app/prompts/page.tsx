@@ -13,22 +13,22 @@ import PromptCard from "@/components/PromptCard";
 
 export const revalidate = 3600;
 
-const cachedStats = unstable_cache(() => getPromptStats(), ["prompt-stats-v3"], { revalidate: 3600 });
-const cachedGroups = unstable_cache(() => listBrowseGroups(), ["prompt-groups-v2"], { revalidate: 3600 });
+const cachedStats = unstable_cache(() => getPromptStats(), ["prompt-stats-v3"], { revalidate: 3600, tags: ["prompt-stats"] });
+const cachedGroups = unstable_cache(() => listBrowseGroups(), ["prompt-groups-v2"], { revalidate: 3600, tags: ["prompt-groups"] });
 const cachedGroupPage = unstable_cache(
   (group: string, cursor: string) => listBrowseCategories(group, cursor || null),
   ["prompt-group-page-v2"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: ["prompt-group-page"] },
 );
 const cachedCategorySearch = unstable_cache(
   (q: string) => searchBrowseCategories(q),
   ["prompt-category-search-v1"],
-  { revalidate: 300 },
+  { revalidate: 300, tags: ["prompt-category-search"] },
 );
 const cachedPromptSearch = unstable_cache(
   (q: string, cursor: string) => searchPrompts(q, cursor || null),
   ["prompt-search-v2"],
-  { revalidate: 300 },
+  { revalidate: 300, tags: ["prompt-search"] },
 );
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ q?: string; group?: string; cursor?: string }> }): Promise<Metadata> {

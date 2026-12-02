@@ -72,14 +72,14 @@ export async function listCategoryPage(
   const rows = after
     ? await sql<Row[]>`
         select ${sql.unsafe(COLS)} from prompts
-        where category = ${category} and is_free
+        where category = ${category} and is_free and not retired
           and (sort_key, id) > (${decoded!.k!}, ${decoded!.i!}::bigint)
         order by sort_key, id
         limit ${limit + 1}
       `
     : await sql<Row[]>`
         select ${sql.unsafe(COLS)} from prompts
-        where category = ${category} and is_free
+        where category = ${category} and is_free and not retired
         order by sort_key, id
         limit ${limit + 1}
       `;
@@ -94,7 +94,7 @@ export async function listCategoryPage(
   const first = page[0];
   const prev = await sql<Row[]>`
     select id, sort_key from prompts
-    where category = ${category} and is_free
+    where category = ${category} and is_free and not retired
       and (sort_key, id) < (${first.sort_key}, ${first.id}::bigint)
     order by sort_key desc, id desc
     limit ${limit + 1}
@@ -132,7 +132,7 @@ async function searchBranches(
   if (tsquery) {
     batches.push(await sql<Row[]>`
       select ${sql.unsafe(COLS)} from prompts
-      where is_free and search_vector @@ to_tsquery('simple', ${tsquery}) ${bound}
+      where is_free and not retired and search_vector @@ to_tsquery('simple', ${tsquery}) ${bound}
       order by id ${direction}
       limit ${take}
     `);
@@ -140,7 +140,7 @@ async function searchBranches(
   if (useTitle) {
     batches.push(await sql<Row[]>`
       select ${sql.unsafe(COLS)} from prompts
-      where is_free and title ilike ${likeContains(q)} escape '\\' ${bound}
+      where is_free and not retired and title ilike ${likeContains(q)} escape '\\' ${bound}
       order by id ${direction}
       limit ${take}
     `);
@@ -148,7 +148,7 @@ async function searchBranches(
   if (slugs.length) {
     batches.push(await sql<Row[]>`
       select ${sql.unsafe(COLS)} from prompts
-      where is_free and category = any(${slugs}) ${bound}
+      where is_free and not retired and category = any(${slugs}) ${bound}
       order by id ${direction}
       limit ${take}
     `);
@@ -188,11 +188,22 @@ export async function searchPromptPage(
 export async function previewTitles(sql: Sql, category: string, n = 5): Promise<string[]> {
   const rows = await sql<{ title: string }[]>`
     select title from prompts
-    where category = ${category} and is_free = false
+    where category = ${category} and is_free = false and not retired
     order by sort_key, id
     limit ${n}
   `;
   return rows.map((r) => r.title);
+}
+
+export async function previewSamples(sql: Sql, category: string, n = 3): Promise<{ title: string; text: string }[]> {
+  const rows = await sql<{ title: string; body: string }[]>`
+    select title, body from prompts
+    where category = ${category} and is_free = false and not retired
+      and sort_key >= 31
+    order by sort_key, id
+    limit ${n}
+  `;
+  return rows.map((r) => ({ title: r.title, text: r.body }));
 }
 
 export async function readPromptStats(sql: Sql): Promise<{ total: number; free: number } | null> {
