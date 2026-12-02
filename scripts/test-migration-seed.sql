@@ -107,16 +107,20 @@ insert into prompts (public_id, category, title, body, use_case, is_free, sort_k
    'testing', false, 202)
 on conflict (public_id) do nothing;
 
--- Template-swap pair: same skeleton, different [slot] value. The retire
+-- Template-swap pair: same skeleton, different [slot] values. The retire
 -- stage must keep one and retire the other as 'template-swap of <keeper>'.
+-- The two bodies differ ONLY inside [ ] slots (and digits): the words
+-- outside the slots are identical, so the skeleton_hash matches. (A word
+-- changed outside a slot, e.g. "guests" vs "people", is a near-duplicate,
+-- not a template-swap.)
 insert into prompts (public_id, category, title, body, use_case, is_free, sort_key) values
   ('test-category-0203', 'test-category', 'Template swap A for the migration test run',
-   'Give me a ready to use checklist for planning a [event] for [number] guests. '
+   'Give me a ready to use checklist for planning a [birthday party] for [20] guests. '
    || 'Group the items into before, during and after, say what I need ready first, '
    || 'and add one tip to avoid the most common beginner mistake. Keep it short and practical.',
    'testing', false, 203),
   ('test-category-0204', 'test-category', 'Template swap B for the migration test run',
-   'Give me a ready to use checklist for planning a [party] for [count] people. '
+   'Give me a ready to use checklist for planning a [wedding] for [50] guests. '
    || 'Group the items into before, during and after, say what I need ready first, '
    || 'and add one tip to avoid the most common beginner mistake. Keep it short and practical.',
    'testing', false, 204)
