@@ -7,20 +7,15 @@ function context(data: Record<string, unknown>): Record<string, unknown> {
   return { "@context": "https://schema.org", ...data };
 }
 
-/** WebSite with a search action, for the homepage. */
+/** WebSite, for the homepage. */
 export function websiteJsonLd() {
   return context({
     "@type": "WebSite",
     name: SITE_NAME,
     url: SITE_URL,
     description:
-      "The world's largest prompt collection: over 11 lakh original prompts in 1,000+ categories. Beginner-friendly AI tools sorted by task, with plain-English how-to-start steps and honest answers on whether the free plan is enough.",
+      "A growing library of AI prompts in 1,000+ categories, with 25 free to copy in each. Beginner-friendly AI tools sorted by task, with plain-English how-to-start steps and honest answers on whether the free plan is enough.",
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/search?q={search_term_string}` },
-      "query-input": "required name=search_term_string",
-    },
   });
 }
 
