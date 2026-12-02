@@ -28,6 +28,9 @@ const FIXED: [string, Date][] = [
   ["/compare", PHASE_3],
   ["/prompts", PHASE_5],
   ["/prompts/generator", PHASE_5],
+  ["/world-record", PHASE_5],
+  ["/about/shenick-jain", PHASE_5],
+  ["/press", PHASE_5],
 ];
 
 export type SitemapEntry = { loc: string; lastmod: string };
