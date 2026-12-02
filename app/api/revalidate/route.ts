@@ -51,6 +51,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "no valid tags" }, { status: 400 });
   }
   for (const tag of tags) revalidateTag(tag);
-  for (const path of PATHS) revalidatePath(path);
+  // Next.js 16 requires the second argument ("page" | "layout").
+  for (const path of PATHS) revalidatePath(path, "page");
   return NextResponse.json({ revalidated: true, tags, paths: PATHS });
 }
