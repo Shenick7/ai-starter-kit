@@ -89,7 +89,7 @@ export async function runBackfill(limit = 0): Promise<BackfillResult> {
       const rows = await sql<{ id: string; body: string }[]>`
         select id::text as id, body from prompts
         where content_hash is null and retired = false and id > ${lastId}::bigint
-        order by id limit ${BATCH}
+        order by prompts.id limit ${BATCH}
       `;
       if (!rows.length) break;
       lastId = Number(rows[rows.length - 1].id);
