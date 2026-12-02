@@ -4,12 +4,12 @@
 // MOVED VERBATIM from scripts/ingest-worker.ts (main head 02d99787):
 // processBatch, requireKnownCategory, parseJsonl, secretMatches, the
 // per-agent rate limit, the queue-depth guard, and the batch constants are
-// copied word-for-word from the worker. The ONLY change is that the
+// copied word-for-word from the worker. The ONLY changes are that the
 // postgres client is a parameter (Sql) instead of the worker's module-level
-// client, so the Vercel route can pass the app's pooled client
-// (lib/db.ts sql(), which uses the pooled DATABASE_URL) while the worker
-// keeps its own unpooled client. The function BODIES are identical —
-// verified by diffing this file against scripts/ingest-worker.ts.
+// client, and the one internal call inside processBatch passes it through
+// (requireKnownCategory(sql, category)). The function BODIES are otherwise
+// identical — verified by diffing this file against
+// scripts/ingest-worker.ts.
 //
 // The worker file is deliberately left UNCHANGED in this PR (it is the
 // legacy standalone path). That means there are now TWO copies of
@@ -181,7 +181,7 @@ export async function processBatch(
       rejectedSamples: [],
     };
   }
-  await requireKnownCategory(category);
+  await requireKnownCategory(sql, category);
 
   const rejected: Record<string, number> = {};
   const rejectedSamples: { row: number; reason: string }[] = [];
