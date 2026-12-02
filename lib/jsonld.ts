@@ -19,7 +19,7 @@ export function personJsonLd() {
       "@type": "PostalAddress",
       addressLocality: "Ambur",
       addressRegion: "Tamil Nadu",
-      addressCountry: "India",
+      addressCountry: "IN",
     },
     sameAs: ["https://x.com/Shenick_7", "https://instagram.com/shenick7"],
     worksFor: { "@id": "https://aikitstart.com/#organization" },

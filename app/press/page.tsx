@@ -66,7 +66,7 @@ export default async function PressPage() {
 
       <h2>Who</h2>
       <p>
-        AI Starter Kit is founded by <Link href="/about/shenick-jain">Shenick Jain</Link> from Ambur, Tamil Nadu, India.
+        AI Starter Kit is owned and run by <Link href="/about/shenick-jain">Shenick Jain</Link> from Ambur, Tamil Nadu, India.
       </p>
 
       <h2>Contact</h2>

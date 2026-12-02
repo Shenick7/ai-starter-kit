@@ -4,7 +4,7 @@ import { SITE_NAME } from "@/lib/util";
 
 export const metadata: Metadata = {
   title: "About AI Starter Kit",
-  description: "AI Starter Kit is a small, independent guide to AI tools for complete beginners, founded by Shenick Jain from Ambur, Tamil Nadu.",
+  description: "AI Starter Kit is a small, independent guide to AI tools for complete beginners, run by Shenick Jain from Ambur, Tamil Nadu.",
   alternates: { canonical: "/about" },
   openGraph: { type: "website", siteName: SITE_NAME, url: "https://aikitstart.com/about" },
 };
@@ -18,7 +18,7 @@ export default function About() {
 
       <h2>Who runs it</h2>
       <p>
-        AI Starter Kit is founded by Shenick Jain from Ambur, Tamil Nadu, India. Shenick also runs
+        AI Starter Kit is run by Shenick Jain from Ambur, Tamil Nadu, India. Shenick also runs
         SJ Tours and Travels and the family auto-parts shop, Arihant Auto Parts. He built this
         site because he kept getting the same question from friends, family and customers:
         &ldquo;Which AI tool should I use — and where do I start?&rdquo;
