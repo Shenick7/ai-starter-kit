@@ -1,0 +1,24 @@
+name: Run read-only SQL
+
+# One-off diagnostic for the Travel/Health groups check (site-fixes PR).
+# Runs exactly three read-only SELECTs against prompt_categories and prints
+# the results to the run log. No writes of any kind.
+# Trigger: `gh workflow run run-sql.yml --ref site-fixes-no-record-claim`
+# Uses the DATABASE_URL_UNPOOLED repo secret.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run-sql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - name: Run read-only queries
+        run: node scripts/run-sql.mjs
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
