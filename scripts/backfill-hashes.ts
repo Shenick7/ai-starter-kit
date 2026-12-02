@@ -32,6 +32,11 @@ import {
   skeletonHash,
   skeletonText,
 } from "../lib/ingest";
+import {
+  computeDuplicateReport,
+  formatDuplicateReport,
+  type DuplicateReport,
+} from "./retire-duplicates";
 
 const BATCH = 5_000;
 
@@ -50,6 +55,7 @@ export type BackfillResult = {
   exactDuplicates: number;
   skeletonDuplicates: number;
   duplicateSamples: string[];
+  report: DuplicateReport;
 };
 
 export async function runBackfill(limit = 0): Promise<BackfillResult> {
@@ -162,7 +168,20 @@ export async function runBackfill(limit = 0): Promise<BackfillResult> {
       );
       if (limit && processed >= limit) break;
     }
-    return { updated, exactDuplicates, skeletonDuplicates, duplicateSamples };
+    // The in-memory counters above only cover rows hashed in THIS run, and
+    // an exact duplicate is also counted as a skeleton duplicate. The gate
+    // uses the SQL report over the STORED hashes instead, so a re-run after
+    // a STOP still sees the real numbers (the rows are already hashed, so
+    // the run counters would report 0 and wrongly proceed to indexes).
+    const report = await computeDuplicateReport(sql);
+    console.log(formatDuplicateReport(report));
+    return {
+      updated,
+      exactDuplicates: report.exactToRetire,
+      skeletonDuplicates: report.skeletonToRetire,
+      duplicateSamples,
+      report,
+    };
   } finally {
     await sql.end({ timeout: 10 });
   }

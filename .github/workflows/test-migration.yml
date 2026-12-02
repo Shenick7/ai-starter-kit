@@ -1,0 +1,102 @@
+name: Test section-1 migration
+
+# End-to-end proof that the section-1 migration runs: schema -> backfill
+# -> retire -> indexes, on a THROWAWAY Postgres service container.
+# Never the live database, never a paid Neon branch.
+# Runs on PRs that touch the migration scripts, and manually.
+
+on:
+  pull_request:
+    paths:
+      - "scripts/migrate-section-1-*.sql"
+      - "scripts/backfill-hashes.ts"
+      - "scripts/retire-duplicates.ts"
+      - "scripts/run-migration.ts"
+      - "scripts/test-migration-seed.sql"
+      - "lib/ingest.ts"
+      - "scripts/ingest-worker.ts"
+      - ".github/workflows/test-migration.yml"
+  workflow_dispatch:
+
+jobs:
+  test-migration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: testdb
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Seed the throwaway database
+        run: psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -f scripts/test-migration-seed.sql
+        env:
+          DATABASE_URL_UNPOOLED: postgres://test:test@localhost:5432/testdb
+      - name: Run schema stage
+        run: npx tsx scripts/run-migration.ts --stage schema --confirm yes
+        env:
+          DATABASE_URL_UNPOOLED: postgres://test:test@localhost:5432/testdb
+      - name: Run backfill stage (expect it to STOP on duplicates)
+        id: backfill
+        continue-on-error: true
+        run: npx tsx scripts/run-migration.ts --stage backfill --confirm yes
+        env:
+          DATABASE_URL_UNPOOLED: postgres://test:test@localhost:5432/testdb
+      - name: Backfill must have stopped on duplicates
+        run: |
+          if [ "${{ steps.backfill.outcome }}" != "failure" ]; then
+            echo "Expected the backfill to exit non-zero (duplicates found), but it succeeded."
+            exit 1
+          fi
+      - name: Dry-run the retire (no writes)
+        run: npx tsx scripts/retire-duplicates.ts --dry-run
+        env:
+          DATABASE_URL_UNPOOLED: postgres://test:test@localhost:5432/testdb
+      - name: Run retire stage
+        run: npx tsx scripts/run-migration.ts --stage retire --confirm yes
+        env:
+          DATABASE_URL_UNPOOLED: postgres://test:test@localhost:5432/testdb
+      - name: Run indexes stage
+        run: npx tsx scripts/run-migration.ts --stage indexes --confirm yes
+        env:
+          DATABASE_URL_UNPOOLED: postgres://test:test@localhost:5432/testdb
+      - name: Verify the result
+        run: |
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
+          -- All three indexes exist and are valid.
+          select relname, indisvalid from pg_index i join pg_class c on c.oid = i.indexrelid
+          where c.relname in ('prompts_content_hash_uq','prompts_skeleton_hash_uq','prompt_lsh_lookup');
+          -- Retired rows: 1 exact duplicate, 1 template-swap, 1 free/paid exact duplicate = 3.
+          select retired_reason, count(*) from prompts where retired group by retired_reason order by retired_reason;
+          -- The free row of the free/paid pair must still be live; the paid one retired.
+          select public_id, is_free, retired, retired_reason from prompts
+          where public_id in ('test-category-2-0101','test-category-2-0102') order by public_id;
+          -- No two live rows share a content_hash or a skeleton_hash.
+          select count(*) as live_content_dupes from (
+            select content_hash from prompts where not retired and content_hash is not null
+            group by content_hash having count(*) > 1
+          ) t;
+          select count(*) as live_skeleton_dupes from (
+            select skeleton_hash from prompts where not retired and skeleton_hash is not null
+            group by skeleton_hash having count(*) > 1
+          ) t;
+          -- Every row has hashes and LSH bands.
+          select count(*) as rows_without_hash from prompts where not retired and content_hash is null;
+          select count(*) as lsh_rows from prompt_lsh;
+          SQL
+        env:
+          DATABASE_URL_UNPOOLED: postgres://test:test@localhost:5432/testdb

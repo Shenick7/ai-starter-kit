@@ -19,6 +19,8 @@ jobs:
         run: node scripts/check-prompt-data-size.mjs
       - name: Typecheck
         run: npx tsc --noEmit
+      - name: Typecheck scripts (migration + ingest worker)
+        run: npx tsc -p tsconfig.scripts.json --noEmit
       - name: Build
         run: npm run build
       - name: Prompt pages and sitemap logic

@@ -42,6 +42,8 @@ jobs:
           node-version: 20
       - run: npm ci
       - name: Run section-1 migration
-        run: npx tsx scripts/run-migration.ts --stage "${{ inputs.stage }}" --confirm "${{ inputs.confirm }}"
+        run: npx tsx scripts/run-migration.ts --stage "$STAGE" --confirm "$CONFIRM"
         env:
+          STAGE: ${{ inputs.stage }}
+          CONFIRM: ${{ inputs.confirm }}
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
