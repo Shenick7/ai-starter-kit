@@ -123,6 +123,12 @@ type BatchResult = {
   rejectedSamples: { row: number; reason: string }[];
 };
 
+// The JSONL row shape is { title, body, use_case?, sub_topic?, is_free? }
+// (see the header above). IngestRow uses different field names
+// (text, useCase, subTopic), so map them explicitly — never cast the raw
+// JSON straight to IngestRow. A row with no body (or no title) is a bad
+// line, not a prompt. `category` comes from the X-Category header, not
+// the row; `is_free` is ignored (the worker assigns free/paid from quota).
 function parseJsonl(text: string): { rows: IngestRow[]; badLines: number } {
   const rows: IngestRow[] = [];
   let badLines = 0;
@@ -130,7 +136,20 @@ function parseJsonl(text: string): { rows: IngestRow[]; badLines: number } {
     const trimmed = line.trim();
     if (!trimmed) continue;
     try {
-      rows.push(JSON.parse(trimmed) as IngestRow);
+      const obj = JSON.parse(trimmed) as Record<string, unknown>;
+      const title = typeof obj.title === "string" ? obj.title.trim() : "";
+      const body = typeof obj.body === "string" ? obj.body.trim() : "";
+      if (!title || !body) {
+        badLines++;
+        continue;
+      }
+      rows.push({
+        category: "",
+        title,
+        text: body,
+        useCase: typeof obj.use_case === "string" ? obj.use_case : null,
+        subTopic: typeof obj.sub_topic === "string" ? obj.sub_topic : null,
+      });
     } catch {
       badLines++;
     }
@@ -246,18 +265,18 @@ async function processBatch(
       select next_n from category_quota where category = ${category} for update
     `;
     let nextN = q.next_n;
-    // Exact + skeleton duplicates already in the library. Compare on hex
-    // strings (encode(...,'hex')) — postgres.js cannot pass a Buffer[] as
-    // a bytea[] parameter.
+    // Exact + skeleton duplicates already in the library. Decode the
+    // parameter to bytea (do NOT wrap the indexed column in encode(), or
+    // the lookup seq-scans while holding the category advisory lock).
     const contentHexes = prepared.map((p) => p.content.toString("hex"));
     const skeletonHexes = prepared.map((p) => p.skeleton.toString("hex"));
     const existingContent = new Set(
-      (await tx<{ h: string }[]>`select encode(content_hash, 'hex') as h from prompts where encode(content_hash, 'hex') = any(${contentHexes}::text[])`).map(
+      (await tx<{ h: string }[]>`select encode(content_hash, 'hex') as h from prompts where content_hash = any(array(select decode(x, 'hex') from unnest(${contentHexes}::text[]) x))`).map(
         (r) => r.h,
       ),
     );
     const existingSkeleton = new Set(
-      (await tx<{ h: string }[]>`select encode(skeleton_hash, 'hex') as h from prompts where not retired and encode(skeleton_hash, 'hex') = any(${skeletonHexes}::text[])`).map(
+      (await tx<{ h: string }[]>`select encode(skeleton_hash, 'hex') as h from prompts where not retired and skeleton_hash = any(array(select decode(x, 'hex') from unnest(${skeletonHexes}::text[]) x))`).map(
         (r) => r.h,
       ),
     );
@@ -369,8 +388,10 @@ async function processBatch(
       const useCases = acceptedRows.map((r) => r.useCase);
       const isFreeArr = acceptedRows.map((r) => r.isFree);
       const sortKeys = acceptedRows.map((r) => r.sortKey);
-      const contents = acceptedRows.map((r) => r.content);
-      const skeletons = acceptedRows.map((r) => r.skeleton);
+      // Hashes as hex text[], decoded to bytea in SQL — postgres.js cannot
+      // pass a Buffer[] as a bytea[] parameter.
+      const contents = acceptedRows.map((r) => r.content.toString("hex"));
+      const skeletons = acceptedRows.map((r) => r.skeleton.toString("hex"));
       // MinHash: unnest() on a 2-D array returns every scalar, not one row
       // per signature. Pass each signature as a text array literal and cast
       // it to bigint[] per row.
@@ -385,8 +406,8 @@ async function processBatch(
                unnest(${useCases}::text[]),
                unnest(${isFreeArr}::boolean[]),
                unnest(${sortKeys}::int[]),
-               unnest(${contents}::bytea[]),
-               unnest(${skeletons}::bytea[]),
+               decode(unnest(${contents}::text[]), 'hex'),
+               decode(unnest(${skeletons}::text[]), 'hex'),
                (unnest(${minhashLiterals}::text[]))::bigint[],
                ${agentId},
                ${batchId}::uuid

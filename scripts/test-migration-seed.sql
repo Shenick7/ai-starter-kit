@@ -43,7 +43,8 @@ create table if not exists prompt_stats (
 
 insert into prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) values
   ('test-category', 'Test Category', 'create', '🧪', 'Test category for the migration test.', 1),
-  ('test-category-2', 'Test Category 2', 'create', '🧪', 'Second test category.', 2)
+  ('test-category-2', 'Test Category 2', 'create', '🧪', 'Second test category.', 2),
+  ('test-category-3', 'Test Category 3', 'create', '🧪', 'Empty category the worker test ingests one row into.', 3)
 on conflict (slug) do nothing;
 
 -- 300 generated rows across the two categories. Bodies are long enough to

@@ -13,6 +13,7 @@ on:
       - "scripts/retire-duplicates.ts"
       - "scripts/run-migration.ts"
       - "scripts/test-migration-seed.sql"
+      - "scripts/test-migration-verify.sql"
       - "lib/ingest.ts"
       - "scripts/ingest-worker.ts"
       - ".github/workflows/test-migration.yml"
@@ -98,5 +99,33 @@ jobs:
           select count(*) as rows_without_hash from prompts where not retired and content_hash is null;
           select count(*) as lsh_rows from prompt_lsh;
           SQL
+        env:
+          DATABASE_URL_UNPOOLED: postgres://test:test@localhost:5432/testdb
+      - name: Assert the migration result (fails on any mismatch)
+        run: psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -f scripts/test-migration-verify.sql
+        env:
+          DATABASE_URL_UNPOOLED: postgres://test:test@localhost:5432/testdb
+      - name: Worker test — ingest one JSONL row over HTTP
+        run: |
+          cat > /tmp/worker-test.jsonl <<'JSONL'
+          {"title":"Plan a small balcony herb garden for beginners","body":"Write a step by step plan to start a small herb garden on a [balcony] in [city]. Cover which herbs grow well in pots, what soil and containers to buy, how often to water them, and how much sunlight they need each day. Keep the answer short, practical and easy to follow for a beginner with no tools.","use_case":"gardening","sub_topic":"herb garden"}
+          JSONL
+          DATABASE_URL_UNPOOLED=postgres://test:test@localhost:5432/testdb INGEST_SECRET=test-secret npx tsx scripts/ingest-worker.ts --port=8787 > /tmp/worker.log 2>&1 &
+          WORKER_PID=$!
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8787/health > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -sf http://localhost:8787/health || { echo "worker did not come up"; cat /tmp/worker.log; kill $WORKER_PID; exit 1; }
+          RESP=$(curl -s -X POST http://localhost:8787/ingest \
+            -H "Authorization: Bearer test-secret" \
+            -H "X-Batch-Id: 11111111-2222-3333-4444-555555555555" \
+            -H "X-Agent-Id: test-agent" \
+            -H "X-Category: test-category-3" \
+            --data-binary @/tmp/worker-test.jsonl)
+          echo "worker response: $RESP"
+          echo "$RESP" | grep -q '"accepted":1' || { echo "worker did not accept the row"; cat /tmp/worker.log; kill $WORKER_PID; exit 1; }
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -tA -c "select count(*) from prompts where category='test-category-3' and not retired and content_hash is not null" | grep -q '^1$' || { echo "worker row missing from prompts"; kill $WORKER_PID; exit 1; }
+          kill $WORKER_PID
         env:
           DATABASE_URL_UNPOOLED: postgres://test:test@localhost:5432/testdb

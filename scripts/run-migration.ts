@@ -67,9 +67,18 @@ function splitStatements(text: string): string[] {
     .filter((s) => s.length > 0);
 }
 
-async function runSqlFile(sql: ReturnType<typeof postgres>, file: string): Promise<void> {
+// expectedCount is a guard: if the file gains or loses a statement without
+// this number being updated, the run fails loudly instead of silently
+// skipping a statement (which is how the ALTER TABLE was once dropped).
+async function runSqlFile(sql: ReturnType<typeof postgres>, file: string, expectedCount: number): Promise<void> {
   const text = readFileSync(join(here, file), "utf8");
   const statements = splitStatements(text);
+  if (statements.length !== expectedCount) {
+    throw new Error(
+      `${file}: expected ${expectedCount} statements, split produced ${statements.length}. ` +
+        `If a statement was added or removed on purpose, update the expected count here.`,
+    );
+  }
   for (const statement of statements) {
     const first = statement.split("\n")[0].slice(0, 100);
     console.log(`-- ${first} ...`);
@@ -128,7 +137,7 @@ async function main(): Promise<void> {
     const [{ max_connections: maxConn }] = await sql<{ max_connections: string }[]>`show max_connections`;
     console.log(`live max_connections=${maxConn} (Neon direct-connection limit for this compute)`);
     if (stage === "schema" || stage === "all") {
-      await runSqlFile(sql, "migrate-section-1-schema.sql");
+      await runSqlFile(sql, "migrate-section-1-schema.sql", 5); // 1 ALTER TABLE + 4 CREATE TABLE
     }
     if (stage === "backfill" || stage === "all") {
       const result = await runBackfill();
@@ -152,7 +161,7 @@ async function main(): Promise<void> {
     }
     if (stage === "indexes" || stage === "all") {
       await dropInvalidIndexes(sql);
-      await runSqlFile(sql, "migrate-section-1-indexes.sql");
+      await runSqlFile(sql, "migrate-section-1-indexes.sql", 3); // 3 CREATE INDEX CONCURRENTLY
       await checkIndexesValid(sql);
     }
     console.log(`migration stage=${stage} done`);
