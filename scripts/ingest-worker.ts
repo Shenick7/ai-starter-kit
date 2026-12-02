@@ -386,7 +386,6 @@ async function processBatch(
       const titles = acceptedRows.map((r) => r.title);
       const bodies = acceptedRows.map((r) => r.body);
       const useCases = acceptedRows.map((r) => r.useCase);
-      const isFreeArr = acceptedRows.map((r) => r.isFree);
       const sortKeys = acceptedRows.map((r) => r.sortKey);
       // Hashes as hex text[], decoded to bytea in SQL — postgres.js cannot
       // pass a Buffer[] as a bytea[] parameter.
@@ -404,7 +403,7 @@ async function processBatch(
                unnest(${titles}::text[]),
                unnest(${bodies}::text[]),
                unnest(${useCases}::text[]),
-               unnest(${isFreeArr}::boolean[]),
+               (unnest(${sortKeys}::int[]) <= 25),
                unnest(${sortKeys}::int[]),
                decode(unnest(${contents}::text[]), 'hex'),
                decode(unnest(${skeletons}::text[]), 'hex'),
