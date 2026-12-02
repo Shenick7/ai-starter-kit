@@ -75,7 +75,12 @@ export function fnv1a64(value: string, seed = 0): bigint {
     h ^= BigInt(b);
     h = (h * FNV_PRIME) & MASK64;
   }
-  return h;
+  // Postgres bigint is SIGNED (-2^63..2^63-1), but FNV-1a is unsigned
+  // (0..2^64-1). Convert to signed 64-bit here, in the one place the hash
+  // is produced, so every minhash value and LSH bucket fits in a bigint
+  // column. Without this, about half of all values fail with
+  // "bigint out of range".
+  return BigInt.asIntN(64, h);
 }
 
 export function minhashSignature(shingleList: string[], numHashes = MINHASH_VALUES): bigint[] {

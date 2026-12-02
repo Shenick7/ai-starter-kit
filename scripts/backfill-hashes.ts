@@ -1,24 +1,24 @@
 // Backfill content_hash, skeleton_hash, minhash and prompt_lsh for existing
-// prompts rows (publishing brief section 1b, and dedup step 1). Run AFTER the
-// schema stage (columns exist) and BEFORE the unique-index stage.
+// prompts rows (publishing brief section 1b). Run AFTER the schema stage
+// (columns exist) and BEFORE the retire + unique-index stages.
 // Batches 5,000 rows per transaction (brief section 6): one UPDATE ... FROM
-// unnest for the live rows, one batched retire for duplicates, one bulk
-// prompt_lsh insert. No row-by-row statements.
+// unnest for the hashes, one bulk prompt_lsh insert. No row-by-row
+// statements.
 //
-// Duplicates are RETIRED, never deleted (brief section 3):
-//   - exact duplicate (same content_hash): keep the lowest id, retire the
-//     rest with retired_reason = 'exact-duplicate'.
-//   - skeleton duplicate (same skeleton_hash among live rows): keep the
-//     first seen, retire the rest with retired_reason = 'template-swap'.
-//     (The full section G dedup, which runs after section 1 is live, redoes
-//     this with the "prefer free, then lowest sort_key" rule.)
-// A retired duplicate has its hashes set to NULL, so the unique index on
-// content_hash (which is NOT partial) can be built. The row itself is kept
-// for audit; only its hashes are cleared.
-// If any duplicate is found, the run reports it and exits non-zero, so the
-// runner stops before the unique-index stage. Re-running the backfill after
-// the duplicates are retired (or after a crash) is safe: rows with a
-// content_hash already set are skipped, and retired rows are not reprocessed.
+// This step POPULATES hashes and REPORTS duplicates. It does NOT retire
+// anything. If any exact or skeleton duplicate is found, it reports the
+// counts and exits non-zero, so the runner stops before the unique-index
+// stage. Retiring is a separate, explicitly confirmed stage
+// (scripts/retire-duplicates.ts), run only after Shenick has OK'd the
+// duplicate counts. That stage prefers free, then lowest sort_key, as the
+// keeper, and sets retired_reason to 'exact-duplicate of <public_id>' /
+// 'template-swap of <public_id>' (brief section 3 style), so the audit
+// trail survives clearing the hash. Never delete.
+//
+// MinHash note: Postgres unnest() on a 2-D array returns every scalar, not
+// one row per inner array, so a bigint[][] parameter cannot be unnested
+// into one bigint[] per row. Each signature is passed as a text array
+// literal (e.g. "{1,2,3,...}") in a text[] and cast to bigint[] per row.
 //
 //   DATABASE_URL_UNPOOLED=... npx tsx scripts/backfill-hashes.ts [--limit N]
 
@@ -47,8 +47,8 @@ function databaseUrl(): string {
 
 export type BackfillResult = {
   updated: number;
-  retiredExact: number;
-  retiredSkeleton: number;
+  exactDuplicates: number;
+  skeletonDuplicates: number;
   duplicateSamples: string[];
 };
 
@@ -60,8 +60,8 @@ export async function runBackfill(limit = 0): Promise<BackfillResult> {
   }
   const sql = postgres(url, { max: 1, prepare: false, ssl: "require", onnotice: () => {} });
   let updated = 0;
-  let retiredExact = 0;
-  let retiredSkeleton = 0;
+  let exactDuplicates = 0;
+  let skeletonDuplicates = 0;
   const duplicateSamples: string[] = [];
   // Hashes already present (from a previous run, or an earlier batch in this
   // run). Loaded once so re-runs are safe and no per-row lookup is needed.
@@ -86,14 +86,11 @@ export async function runBackfill(limit = 0): Promise<BackfillResult> {
       `;
       if (!rows.length) break;
       lastId = Number(rows[rows.length - 1].id);
-      // Split the batch into live rows and duplicates, in memory.
-      const liveIds: bigint[] = [];
-      const liveContent: Buffer[] = [];
-      const liveSkeleton: Buffer[] = [];
-      const liveMinhash: bigint[][] = [];
-      const liveBands: { band: number; bucket: bigint; promptId: bigint }[] = [];
-      const retireIds: bigint[] = [];
-      const retireReasons: string[] = [];
+      const ids: bigint[] = [];
+      const contents: Buffer[] = [];
+      const skeletons: Buffer[] = [];
+      const minhashLiterals: string[] = [];
+      const bands: { band: number; bucket: bigint; promptId: bigint }[] = [];
       for (const row of rows) {
         if (limit && processed >= limit) break;
         processed++;
@@ -104,88 +101,68 @@ export async function runBackfill(limit = 0): Promise<BackfillResult> {
         const skel = skeletonHash(skeleton);
         const contentHex = content.toString("hex");
         const skeletonHex = skel.toString("hex");
+        // Count duplicates, but store the hash anyway: the retire stage
+        // finds them by querying the stored hashes. Nothing is retired here.
         if (seenContent.has(contentHex)) {
-          retiredExact++;
+          exactDuplicates++;
           if (duplicateSamples.length < 20) {
             duplicateSamples.push(`id=${row.id} exact-duplicate content_hash=${contentHex}`);
           }
-          retireIds.push(id);
-          retireReasons.push("exact-duplicate");
-          continue;
+        } else {
+          seenContent.add(contentHex);
         }
         if (seenSkeleton.has(skeletonHex)) {
-          retiredSkeleton++;
+          skeletonDuplicates++;
           if (duplicateSamples.length < 20) {
-            duplicateSamples.push(`id=${row.id} template-swap skeleton_hash=${skeletonHex}`);
+            duplicateSamples.push(`id=${row.id} skeleton-duplicate skeleton_hash=${skeletonHex}`);
           }
-          retireIds.push(id);
-          retireReasons.push("template-swap");
-          continue;
+        } else {
+          seenSkeleton.add(skeletonHex);
         }
-        seenContent.add(contentHex);
-        seenSkeleton.add(skeletonHex);
         const sig = minhashSignature(shingles(skeleton));
-        liveIds.push(id);
-        liveContent.push(content);
-        liveSkeleton.push(skel);
-        liveMinhash.push(sig);
+        ids.push(id);
+        contents.push(content);
+        skeletons.push(skel);
+        // One array literal per signature; cast to bigint[] per row in SQL.
+        minhashLiterals.push(`{${sig.map((v) => v.toString()).join(",")}}`);
         for (const b of lshBands(sig)) {
-          liveBands.push({ band: b.band, bucket: b.bucket, promptId: id });
+          bands.push({ band: b.band, bucket: b.bucket, promptId: id });
         }
       }
+      if (!ids.length) break;
       // One transaction for the whole batch (brief section 6: 500-5,000 rows).
       await sql.begin(async (tx) => {
-        if (liveIds.length) {
+        await tx`
+          update prompts p set
+            content_hash = u.ch,
+            skeleton_hash = u.sh,
+            minhash = u.mh
+          from (
+            select unnest(${ids}::bigint[]) as id,
+                   unnest(${contents}::bytea[]) as ch,
+                   unnest(${skeletons}::bytea[]) as sh,
+                   (unnest(${minhashLiterals}::text[]))::bigint[] as mh
+          ) u
+          where p.id = u.id
+        `;
+        await tx`delete from prompt_lsh where prompt_id = any(${ids}::bigint[])`;
+        if (bands.length) {
+          const bandArr = bands.map((b) => b.band);
+          const bucketArr = bands.map((b) => b.bucket);
+          const pidArr = bands.map((b) => b.promptId);
           await tx`
-            update prompts p set
-              content_hash = u.ch,
-              skeleton_hash = u.sh,
-              minhash = u.mh
-            from (
-              select unnest(${liveIds}::bigint[]) as id,
-                     unnest(${liveContent}::bytea[]) as ch,
-                     unnest(${liveSkeleton}::bytea[]) as sh,
-                     unnest(${liveMinhash}::bigint[][]) as mh
-            ) u
-            where p.id = u.id
-          `;
-          await tx`delete from prompt_lsh where prompt_id = any(${liveIds}::bigint[])`;
-          if (liveBands.length) {
-            const bandArr = liveBands.map((b) => b.band);
-            const bucketArr = liveBands.map((b) => b.bucket);
-            const pidArr = liveBands.map((b) => b.promptId);
-            await tx`
-              insert into prompt_lsh (band, bucket, prompt_id)
-              select unnest(${bandArr}::smallint[]), unnest(${bucketArr}::bigint[]), unnest(${pidArr}::bigint[])
-            `;
-          }
-          updated += liveIds.length;
-        }
-        if (retireIds.length) {
-          // Retire, never delete. Clear the hashes so the unique index on
-          // content_hash (not partial) can be built. The row is kept.
-          await tx`
-            update prompts p set
-              retired = true,
-              retired_reason = u.reason,
-              retired_at = now(),
-              content_hash = null,
-              skeleton_hash = null,
-              minhash = null
-            from (
-              select unnest(${retireIds}::bigint[]) as id,
-                     unnest(${retireReasons}::text[]) as reason
-            ) u
-            where p.id = u.id
+            insert into prompt_lsh (band, bucket, prompt_id)
+            select unnest(${bandArr}::smallint[]), unnest(${bucketArr}::bigint[]), unnest(${pidArr}::bigint[])
           `;
         }
+        updated += ids.length;
       });
       console.log(
-        `backfilled ${updated} live, retired ${retiredExact} exact + ${retiredSkeleton} skeleton so far`,
+        `backfilled ${updated} rows, exact duplicates ${exactDuplicates}, skeleton duplicates ${skeletonDuplicates} so far`,
       );
       if (limit && processed >= limit) break;
     }
-    return { updated, retiredExact, retiredSkeleton, duplicateSamples };
+    return { updated, exactDuplicates, skeletonDuplicates, duplicateSamples };
   } finally {
     await sql.end({ timeout: 10 });
   }
@@ -196,14 +173,19 @@ async function main(): Promise<void> {
   const limit = limitArg >= 0 ? Number(process.argv[limitArg + 1] || 0) : 0;
   const result = await runBackfill(limit);
   console.log(
-    `backfill done updated=${result.updated} retired_exact=${result.retiredExact} retired_skeleton=${result.retiredSkeleton}`,
+    `backfill done updated=${result.updated} exact_duplicates=${result.exactDuplicates} skeleton_duplicates=${result.skeletonDuplicates}`,
   );
   if (result.duplicateSamples.length) {
-    console.log("duplicate samples (retired, never deleted; hashes cleared so the unique index can build):");
+    console.log("duplicate samples (reported only — nothing retired here):");
     console.log(result.duplicateSamples.join("\n"));
   }
-  // Duplicates are retired by the backfill itself, so the unique-index stage
-  // can proceed. Exit 0: retiring is a handled outcome, not a failure.
+  if (result.exactDuplicates > 0 || result.skeletonDuplicates > 0) {
+    console.log(
+      "STOP: duplicates found. Review the counts, get Shenick's OK, then run the " +
+        "retire stage (scripts/retire-duplicates.ts) before the unique-index stage.",
+    );
+    process.exitCode = 2;
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

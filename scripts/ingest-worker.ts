@@ -249,6 +249,9 @@ async function processBatch(
       ),
     );
     // Near-duplicates: rows sharing any LSH band with a new prompt.
+    // Join on the (band, bucket) PAIRS (unnest pairs them up), not on
+    // band = any(...) and bucket = any(...) separately, which would match
+    // a band from one prompt with a bucket from another.
     const nearIds = new Set<string>();
     const bandPairs: { band: number; bucket: bigint }[] = [];
     for (const p of prepared) for (const b of lshBands(p.sig)) bandPairs.push(b);
@@ -258,12 +261,39 @@ async function processBatch(
       const cand = await tx<{ prompt_id: string; minhash: bigint[] }[]>`
         select p.id::text as prompt_id, p.minhash from prompts p
         join prompt_lsh l on l.prompt_id = p.id
-        where l.band = any(${bands}::smallint[]) and l.bucket = any(${buckets}::bigint[])
-          and not p.retired
+        join unnest(${bands}::smallint[], ${buckets}::bigint[]) as q(band, bucket)
+          on l.band = q.band and l.bucket = q.bucket
+        where not p.retired
       `;
       for (const p of prepared) {
         for (const c of cand) {
           if (jaccardEstimate(p.sig, c.minhash) >= 0.5) nearIds.add(p.content.toString("hex"));
+        }
+      }
+    }
+    // In-batch near-duplicates: two new prompts in the same batch that share
+    // an LSH band and have Jaccard >= 0.5. The later one is rejected.
+    const bandToIdx = new Map<string, number[]>();
+    prepared.forEach((p, i) => {
+      for (const b of lshBands(p.sig)) {
+        const key = `${b.band}:${b.bucket.toString()}`;
+        const arr = bandToIdx.get(key);
+        if (arr) arr.push(i);
+        else bandToIdx.set(key, [i]);
+      }
+    });
+    for (let i = 0; i < prepared.length; i++) {
+      const p = prepared[i];
+      const earlier = new Set<number>();
+      for (const b of lshBands(p.sig)) {
+        for (const j of bandToIdx.get(`${b.band}:${b.bucket.toString()}`) || []) {
+          if (j < i) earlier.add(j);
+        }
+      }
+      for (const j of earlier) {
+        if (jaccardEstimate(p.sig, prepared[j].sig) >= 0.5) {
+          nearIds.add(p.content.toString("hex"));
+          break;
         }
       }
     }
@@ -326,7 +356,10 @@ async function processBatch(
       const sortKeys = acceptedRows.map((r) => r.sortKey);
       const contents = acceptedRows.map((r) => r.content);
       const skeletons = acceptedRows.map((r) => r.skeleton);
-      const minhashes = acceptedRows.map((r) => r.sig);
+      // MinHash: unnest() on a 2-D array returns every scalar, not one row
+      // per signature. Pass each signature as a text array literal and cast
+      // it to bigint[] per row.
+      const minhashLiterals = acceptedRows.map((r) => `{${r.sig.map((v) => v.toString()).join(",")}}`);
       const inserted = await tx<{ id: string; public_id: string }[]>`
         insert into prompts
           (public_id, category, title, body, use_case, is_free, sort_key, content_hash, skeleton_hash, minhash, source_agent, batch_id)
@@ -339,7 +372,7 @@ async function processBatch(
                unnest(${sortKeys}::int[]),
                unnest(${contents}::bytea[]),
                unnest(${skeletons}::bytea[]),
-               unnest(${minhashes}::bigint[][]),
+               (unnest(${minhashLiterals}::text[]))::bigint[],
                ${agentId},
                ${batchId}::uuid
         on conflict (content_hash) do nothing

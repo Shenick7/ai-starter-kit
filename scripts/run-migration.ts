@@ -4,9 +4,15 @@
 //
 //   DATABASE_URL_UNPOOLED=... npx tsx scripts/run-migration.ts --stage all --confirm yes
 //   --stage schema   : add columns + new tables (migrate-section-1-schema.sql)
-//   --stage backfill : backfill hashes + LSH for existing rows (backfill-hashes.ts)
+//   --stage backfill : backfill hashes + LSH, report duplicates, STOP if any
+//                      (backfill-hashes.ts; it retires nothing)
+//   --stage retire   : retire duplicates (retire-duplicates.ts). SEPARATE,
+//                      explicitly confirmed stage: run it only after Shenick
+//                      has OK'd the duplicate counts from the backfill.
 //   --stage indexes  : unique indexes + LSH lookup (migrate-section-1-indexes.sql)
-//   --stage all      : schema, then backfill, then indexes (in that order).
+//   --stage all      : schema, then backfill, then indexes. If the backfill
+//                      finds duplicates, the run STOPS before indexes; run
+//                      the retire stage, then the indexes stage.
 //
 // CREATE INDEX CONCURRENTLY cannot run inside a transaction block, so every
 // statement runs in its own transaction. The run prints SHOW max_connections
@@ -24,6 +30,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import postgres from "postgres";
 import { runBackfill } from "./backfill-hashes";
+import { runRetire } from "./retire-duplicates";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -98,8 +105,8 @@ async function main(): Promise<void> {
     console.error('Refusing to run: pass --confirm yes. The migration changes the live database.');
     process.exit(1);
   }
-  if (!["schema", "backfill", "indexes", "all"].includes(stage)) {
-    console.error("--stage must be schema, backfill, indexes, or all");
+  if (!["schema", "backfill", "retire", "indexes", "all"].includes(stage)) {
+    console.error("--stage must be schema, backfill, retire, indexes, or all");
     process.exit(1);
   }
   const url = databaseUrl();
@@ -117,14 +124,22 @@ async function main(): Promise<void> {
     if (stage === "backfill" || stage === "all") {
       const result = await runBackfill();
       console.log(
-        `backfill done updated=${result.updated} retired_exact=${result.retiredExact} retired_skeleton=${result.retiredSkeleton}`,
+        `backfill done updated=${result.updated} exact_duplicates=${result.exactDuplicates} skeleton_duplicates=${result.skeletonDuplicates}`,
       );
-      if (result.retiredExact > 0 || result.retiredSkeleton > 0) {
+      if (result.exactDuplicates > 0 || result.skeletonDuplicates > 0) {
         console.log(
-          "NOTE: duplicates were retired (never deleted) by the backfill and their hashes cleared, " +
-            "so the unique indexes can now be built. Counts above are the retired rows.",
+          "STOP: duplicates found. The backfill retired nothing. Review the counts, " +
+            "get Shenick's OK, then run the retire stage (--stage retire --confirm yes), " +
+            "then the indexes stage (--stage indexes --confirm yes).",
         );
+        process.exit(2);
       }
+    }
+    if (stage === "retire") {
+      const result = await runRetire();
+      console.log(
+        `retire done retired_exact=${result.retiredExact} retired_skeleton=${result.retiredSkeleton}`,
+      );
     }
     if (stage === "indexes" || stage === "all") {
       await dropInvalidIndexes(sql);
