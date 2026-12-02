@@ -3,6 +3,7 @@ name: Read-only category list (PR #17 simulation)
 on:
   push:
     branches: [read-only-pr17-sim-20261203]
+  workflow_dispatch:
 
 jobs:
   check:
