@@ -62,7 +62,7 @@ export default async function WorldRecordPage() {
         <h1>Our attempt at the world&apos;s largest prompt collection</h1>
         <p className="muted" style={{ fontSize: 19 }}>No record body has certified this yet.</p>
         <p className="muted" style={{ fontSize: 19 }}>
-          AI Starter Kit, run by Shenick Jain, is working towards a record for the largest collection of AI prompts on one website. The prompts are organised by category. In every category, 25 are free to read and copy, and a 1,000-prompt pack costs ₹999.
+          AI Starter Kit, founded by Shenick Jain, is working towards a record for the largest collection of AI prompts on one website. The prompts are organised by category. In every category, 25 are free to read and copy, and a 1,000-prompt pack costs ₹999.
         </p>
       </div>
       <div className="stats" aria-label="Prompt library size">
@@ -82,7 +82,7 @@ export default async function WorldRecordPage() {
         </p>
         <h2>Who runs this</h2>
         <p>
-          AI Starter Kit is owned and run by <Link href="/about/shenick-jain">Shenick Jain</Link> from Ambur, Tamil Nadu, India.
+          AI Starter Kit is founded by <Link href="/about/shenick-jain">Shenick Jain</Link> from Ambur, Tamil Nadu, India.
         </p>
         <p>
           Browse the library: <Link href="/prompts">all prompt categories →</Link>
