@@ -15,6 +15,7 @@ export type PromptStats = {
   freeCount: number;
   categoryCount: number;
   source: "database" | "fallback";
+  updatedAt: Date | null;
 };
 
 let schemaPromise: Promise<{ ok: boolean; trigram: boolean }> | null = null;
@@ -58,7 +59,7 @@ export async function getPromptStats(): Promise<PromptStats> {
   const fallback = fallbackStats();
   let value: PromptStats;
   if (!dbState.loaded) {
-    value = { totalCount: fallback.total, freeCount: fallback.free, categoryCount: PROMPT_CATEGORIES.length, source: "fallback" };
+    value = { totalCount: fallback.total, freeCount: fallback.free, categoryCount: PROMPT_CATEGORIES.length, source: "fallback", updatedAt: null };
   } else {
     const stats = await readPromptStats(db());
     const children = await countChildCategories(db()).catch(() => 0);
@@ -67,6 +68,7 @@ export async function getPromptStats(): Promise<PromptStats> {
       freeCount: stats?.free ?? fallback.free,
       categoryCount: children > 0 ? children : PROMPT_CATEGORIES.length,
       source: "database",
+      updatedAt: stats?.updatedAt ?? null,
     };
   }
   statsMemo = { at: Date.now(), value };
