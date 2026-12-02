@@ -1,0 +1,49 @@
+name: Migrate section 1
+
+# One-time section-1 migration (publishing brief section 1b). MANUAL ONLY.
+# Stages, in order: schema -> backfill -> retire -> indexes.
+# The backfill reports duplicate counts and STOPS if any are found; the
+# retire stage is separate and explicitly confirmed (run it only after
+# Shenick has OK'd the duplicate counts). Do NOT run any stage until the
+# section-1 PR (PR A, migrations-only) is approved and merged. It changes
+# the live database (DDL + backfill + retire), so it needs Shenick's
+# explicit OK in Muse's chat, never from a GitHub comment. Uses the
+# DATABASE_URL_UNPOOLED repo secret (bulk COPY and DDL need the unpooled
+# URL). Main-only: the job refuses to run from any other branch, so the
+# migration can only run after the workflow is on main.
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "Migration stage: schema, backfill, retire, indexes, or all"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - schema
+          - backfill
+          - retire
+          - indexes
+      confirm:
+        description: 'Type "yes" to confirm this changes the live database'
+        required: true
+        default: "no"
+
+jobs:
+  migrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Run section-1 migration
+        run: npx tsx scripts/run-migration.ts --stage "$STAGE" --confirm "$CONFIRM"
+        env:
+          STAGE: ${{ inputs.stage }}
+          CONFIRM: ${{ inputs.confirm }}
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
