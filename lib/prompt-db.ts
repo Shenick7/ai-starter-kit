@@ -214,6 +214,12 @@ export async function readPromptStats(sql: Sql): Promise<{ total: number; free: 
   return { total: Number(rows[0].total), free: Number(rows[0].free) };
 }
 
+/** How many prompts have been retired (failed a uniqueness check). Read-only. */
+export async function countRetiredPrompts(sql: Sql): Promise<number> {
+  const [row] = await sql<{ n: number }[]>`select count(*)::int as n from prompts where retired`;
+  return Number(row?.n || 0);
+}
+
 export type DbGroup = { slug: string; name: string; emoji: string; blurb: string; categories: number; prompts: number };
 export type DbCategory = {
   slug: string; name: string; emoji: string; blurb: string; caption: string | null;
