@@ -16,23 +16,27 @@ export const PROMPT_GROUPS: PromptGroup[] = [
   { slug: "family", name: "Family", emoji: "👨‍👩‍👧", blurb: "Parents, relationships and celebrations.", sort: 90 },
   { slug: "faith", name: "Faith & festivals", emoji: "🪔", blurb: "Festivals, worship and quiet time.", sort: 100 },
   { slug: "life", name: "Everyday life", emoji: "🌱", blurb: "Habits, fun, pets and the world around you.", sort: 110 },
+  { slug: "sports", name: "Sports", emoji: "🏅", blurb: "Cricket, football, fitness training and outdoor sports.", sort: 115 },
+  { slug: "animals", name: "Animals", emoji: "🐾", blurb: "Animals and wildlife.", sort: 118 },
   { slug: "more", name: "More", emoji: "✨", blurb: "Everything else.", sort: 120 },
 ];
 
 const BY_SLUG = new Map(PROMPT_GROUPS.map((g) => [g.slug, g]));
 
 const RULES: [RegExp, string][] = [
-  [/food|cook|bake|tiffin|snack|sweet|pickle|spice|juice|tea-coffee|fasting|restaurant/, "food"],
-  [/travel|beach|hill-station|road-trip|honeymoon|visa|passport|tirumala|char-dham/, "travel-trips"],
+  [/food|cook|bake|tiffin|snack|sweet|pickle|spice|juice|tea-coffee|fasting|restaurant|cuisine|baking/, "food"],
+  [/travel|beach|hill-station|road-trip|honeymoon|visa|passport|tirumala|char-dham|ajmer-sharif|amarnath|ayodhya|badrinath|dwarka|gangotri|kashi|kedarnath|sabarimala|shirdi|somnath|vaishno-devi|yamunotri|temples|yatra|pushkar-fair/, "travel-trips"],
   [/finance|invest|saving-money|insurance|loan|upi|retirement|gold|crypto|tax|account|gst|shop/, "money"],
-  [/health|fitness|diet|weight|sleep|diabetes|pregnan|baby|child-health|eye-care|dental|ayur|yoga|mental/, "health-body"],
-  [/home|plumb|electric|carpent|house-paint|appliance|solar|security|vastu|feng|pest|^water$|housewarm|moving/, "home"],
-  [/learn|exam|teach|language|science|history|coding|math|english|hindi|tamil|sanskrit|geograph|civic|econom|typing|handwrit|memory|debate|quiz|sign-language/, "learn"],
-  [/business|^hr$|market|seo|social|writing|ecommerce|freelanc|career|youtube|podcast|blog|legal|negotiat|speaking/, "work"],
-  [/parent|relation|wedding|elder/, "family"],
+  [/health|fitness|diet|weight|sleep|diabetes|pregnan|baby|child-health|eye-care|dental|ayur|yoga|mental|care$|donation|acne|anaemia|asthma|cholesterol|dengue|migraine|thyroid|typhoid|pain$/, "health-body"],
+  [/home|plumb|electric|carpent|house-paint|appliance|solar|security|vastu|feng|pest|^water$|housewarm|moving|repair|garden|laundry|plants/, "home"],
+  [/learn|exam|teach|language|science|history|coding|math|english|hindi|tamil|sanskrit|geograph|civic|econom|typing|handwrit|memory|debate|quiz|sign-language|prep|arabic|chinese|dogri|french|german|italian|japanese|kannada|konkani|korean|maithili|malayalam|marathi|portuguese|russian|spanish|telugu|urdu|biology|chemistry|physics/, "learn"],
+  [/business|^hr$|market|seo|social|writing|ecommerce|freelanc|career|youtube|podcast|blog|legal|negotiat|speaking|google/, "work"],
+  [/parent|relation|wedding|elder|family|birthday/, "family"],
   [/festival|astro|hindu|islam|christ|sikh|jainism|buddh|diwali|holi|christmas|eid|navratri|ramadan|pongal|onam|raksha|karva|ganesh|janmashtami|shivratri|bhajan|mantra|meditat|spirit/, "faith"],
-  [/art|design|photo|fashion|interior|rangoli|mehndi|calligraph|embroid|knit|potter|candle|soap|origami|flower|video|music|dance|guitar|piano|tabla/, "create"],
-  [/pet|vehicle|farm|environment|book|movie|joke|shayari|chess|gaming|sport|story|productiv|personal-growth|safety|government|volunteer|real-estate|technology|aadhaar/, "life"],
+  [/art|design|photo|fashion|interior|rangoli|mehndi|calligraph|embroid|knit|potter|candle|soap|origami|flower|video|music|dance|guitar|piano|tabla|painting|ballet|bansuri|bhangra|bharatanatyam|dhol|drums|flute|harmonium|kathak|kuchipudi|mohiniyattam|mridangam|odissi|sitar|veena|violin/, "create"],
+  [/pet|vehicle|farm|environment|book|movie|joke|shayari|chess|gaming|sport|story|productiv|personal-growth|safety|government|volunteer|real-estate|technology|aadhaar|certificate|schemes|games|bike|driving|scooter|car-|scholarship/, "life"],
+  [/aerobics|archery|badminton|basketball|bowling|boxing|cricket|crossfit|cycling|fencing|football|golf|gymnastics|hockey|ice-skating|judo|kabaddi|karate|kho-kho|marathon|pilates|running|shooting|skateboarding|skating|squash|surfing|swimming|table-tennis|taekwondo|tennis|triathlon|volleyball|wrestling|zumba|training|baseball|handball|kayaking|rafting|rugby|scuba-diving|softball|trekking/, "sports"],
+  [/bears|birds|buffaloes|cats|cows|deer|dogs|ducks|elephants|foxes|frogs|goats|hamsters|horses|lions|monkeys|parrots|pigeons|pigs|rabbits|sheep|snakes|tigers|turtles|ants|bees|butterflies|spiders|aquarium/, "animals"],
 ];
 
 export function groupForSlug(slug: string): PromptGroup {
