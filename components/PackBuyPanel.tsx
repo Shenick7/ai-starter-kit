@@ -1,6 +1,5 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { previewSamplesFor } from "@/lib/pack-previews";
 
 // Buy panel for one category's 1,000-prompt pack (₹999).
 // The three preview prompts are rendered here on the server. This file
@@ -21,14 +20,14 @@ const PACK_REVIEWS: { name: string; text: string }[] = [];
 
 export default function PackBuyPanel({
   label,
-  slug,
   previewTitles,
+  previewSamples,
 }: {
   label: string;
-  slug: string;
   previewTitles: string[];
+  previewSamples: { title: string; text: string }[];
 }) {
-  const samples = previewSamplesFor(slug);
+  const samples = previewSamples;
   const waText = encodeURIComponent(
     `Hi Shenick, I paid ₹999 for the ${label} prompt pack (1,000 prompts). My payment reference (UTR): [paste it here]. I am attaching the payment screenshot.`
   );
