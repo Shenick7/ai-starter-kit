@@ -4,7 +4,7 @@
 //   npm run prompts:import -- --file prompts.jsonl
 //   npm run prompts:import -- --file prompts.csv --fast
 //
-// Use the unpooled Neon URL (DATABASE_URL_UNPOOLED or POSTGRES_URL_NON_POOLING).
+// Use the unpooled Neon URL in DATABASE_URL_NON_POOLING.
 // COPY does not run through the transaction-mode pooler. The site itself keeps
 // using the pooled DATABASE_URL.
 //
@@ -187,7 +187,8 @@ async function* fromFile(file: string, limit: number): AsyncGenerator<InRow> {
 }
 
 function databaseUrl(): string {
-  return process.env.DATABASE_URL_UNPOOLED
+  return process.env.DATABASE_URL_NON_POOLING
+    || process.env.DATABASE_URL_UNPOOLED
     || process.env.POSTGRES_URL_NON_POOLING
     || process.env.DATABASE_URL
     || process.env.POSTGRES_URL
@@ -289,11 +290,11 @@ async function main() {
 
   const url = databaseUrl();
   if (!url) {
-    console.error("Set DATABASE_URL_UNPOOLED or POSTGRES_URL_NON_POOLING (or DATABASE_URL) before importing.");
+    console.error("Set DATABASE_URL_NON_POOLING (the unpooled Neon URL) before importing.");
     process.exit(1);
   }
   if (url.includes("-pooler.")) {
-    console.warn("This URL looks like a pooled Neon host. COPY needs the unpooled URL (DATABASE_URL_UNPOOLED or POSTGRES_URL_NON_POOLING).");
+    console.warn("This URL looks like a pooled Neon host. COPY needs the unpooled URL in DATABASE_URL_NON_POOLING.");
   }
   const local = url.includes("localhost") || url.includes("127.0.0.1") || url.includes("/var/run/postgresql");
   const sql = postgres(url, {
