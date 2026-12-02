@@ -7,15 +7,109 @@ function context(data: Record<string, unknown>): Record<string, unknown> {
   return { "@context": "https://schema.org", ...data };
 }
 
+/** The founder, Shenick Jain. Shared by /world-record, the founder page and the WebSite. */
+export function personJsonLd() {
+  return {
+    "@type": "Person",
+    "@id": "https://aikitstart.com/about/shenick-jain#person",
+    name: "Shenick Jain",
+    url: "https://aikitstart.com/about/shenick-jain",
+    jobTitle: "Founder, AI Starter Kit",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Ambur",
+      addressRegion: "Tamil Nadu",
+      addressCountry: "IN",
+    },
+    sameAs: ["https://x.com/Shenick_7", "https://www.instagram.com/shenick7"],
+    worksFor: { "@id": "https://aikitstart.com/#organization" },
+  };
+}
+
+/** AI Starter Kit, the organisation. Shared by /world-record, the founder page and the WebSite. */
+export function organizationJsonLd() {
+  return {
+    "@type": "Organization",
+    "@id": "https://aikitstart.com/#organization",
+    name: SITE_NAME,
+    url: "https://aikitstart.com",
+    founder: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
+  };
+}
+
 /** WebSite, for the homepage. */
 export function websiteJsonLd() {
   return context({
-    "@type": "WebSite",
-    name: SITE_NAME,
-    url: SITE_URL,
-    description:
-      "A growing library of AI prompts in 1,000+ categories, with 25 free to copy in each. Beginner-friendly AI tools sorted by task, with plain-English how-to-start steps and honest answers on whether the free plan is enough.",
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: SITE_NAME,
+        url: SITE_URL,
+        description:
+          "A growing library of AI prompts in 1,000+ categories, with 25 free to copy in each. Beginner-friendly AI tools sorted by task, with plain-English how-to-start steps and honest answers on whether the free plan is enough.",
+        publisher: { "@id": "https://aikitstart.com/#organization" },
+      },
+      organizationJsonLd(),
+    ],
+  });
+}
+
+export type WorldRecordJsonLdInput = {
+  title: string;
+  description: string;
+  categoryCount: number;
+  totalCount: number;
+  freeCount: number;
+};
+
+/** One @graph for /world-record: Person, Organization, WebPage, Dataset, BreadcrumbList. */
+export function worldRecordJsonLd(input: WorldRecordJsonLdInput) {
+  return context({
+    "@graph": [
+      personJsonLd(),
+      organizationJsonLd(),
+      {
+        "@type": "WebPage",
+        "@id": "https://aikitstart.com/world-record#webpage",
+        url: "https://aikitstart.com/world-record",
+        name: input.title,
+        description: input.description,
+        isPartOf: { "@id": "https://aikitstart.com/#website" },
+        about: { "@id": "https://aikitstart.com/world-record#dataset" },
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://aikitstart.com/world-record#dataset",
+        name: "AI Starter Kit prompt library",
+        description:
+          "A library of AI prompts grouped by category. 25 prompts in each category are free to read; each category also has a 1,000-prompt paid pack. Record attempt, not yet certified.",
+        url: "https://aikitstart.com/prompts",
+        creator: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
+        publisher: { "@id": "https://aikitstart.com/#organization" },
+        variableMeasured: [
+          { "@type": "PropertyValue", name: "Categories", value: input.categoryCount },
+          { "@type": "PropertyValue", name: "Total prompts", value: input.totalCount },
+          { "@type": "PropertyValue", name: "Free prompts", value: input.freeCount },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://aikitstart.com" },
+          { "@type": "ListItem", position: 2, name: "World record", item: "https://aikitstart.com/world-record" },
+        ],
+      },
+    ],
+  });
+}
+
+/** ProfilePage for the founder page. mainEntity is the Person, by @id. */
+export function profilePageJsonLd() {
+  return context({
+    "@type": "ProfilePage",
+    mainEntity: { "@id": personJsonLd()["@id"] },
+    url: "https://aikitstart.com/about/shenick-jain",
+    name: "Shenick Jain",
   });
 }
 
