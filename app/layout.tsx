@@ -20,8 +20,8 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} — the world's largest prompt collection`, template: `%s | ${SITE_NAME}` },
-  description: "The world's largest prompt collection: over 11 lakh original prompts in 1,000+ categories, thousands free to copy now. Plus beginner-friendly AI tools sorted by task, with plain-English steps and honest free-plan answers.",
+  title: { default: `${SITE_NAME} — free AI prompts and beginner-friendly AI tools`, template: `%s | ${SITE_NAME}` },
+  description: "A growing library of AI prompts in 1,000+ categories, with 25 free to copy in each, plus beginner-friendly AI tools sorted by task, with plain-English steps and honest free-plan answers.",
   authors: [{ name: "Shenick Jain", url: "https://x.com/Shenick_7" }],
   creator: "Shenick Jain",
   openGraph: { type: "website", siteName: SITE_NAME, url: SITE_URL },
