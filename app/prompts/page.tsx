@@ -37,13 +37,13 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const free = stats.freeCount.toLocaleString("en-IN");
   const querying = Boolean((sp.q || "").trim() || sp.group || sp.cursor);
   return {
-    title: `${free} free copy-ready AI prompts for beginners`,
-    description: `${free} free original prompts in ${stats.categoryCount.toLocaleString("en-IN")} categories. Copy one, paste it into any AI tool, and get a useful answer. Free, no sign-up. Each category also has a 1,000-prompt pack for ₹999.`,
+    title: `World's largest prompt collection — ${free} free AI prompts for beginners`,
+    description: `The world's largest prompt collection: ${stats.totalCount.toLocaleString("en-IN")} original prompts in ${stats.categoryCount.toLocaleString("en-IN")} categories, ${free} free to copy now. Copy one, paste it into any AI tool, and get a useful answer. Free, no sign-up. Each category also has a 1,000-prompt pack for ₹999.`,
     alternates: { canonical: "/prompts" },
     robots: querying ? { index: false, follow: true } : undefined,
     openGraph: {
-      title: `${free} free copy-ready AI prompts for beginners`,
-      description: `${free} free original prompts in ${stats.categoryCount.toLocaleString("en-IN")} categories. Copy one into any AI tool and go — plus 1,000-prompt packs for ₹999.`,
+      title: `World's largest prompt collection — ${free} free AI prompts for beginners`,
+      description: `The world's largest prompt collection: ${stats.totalCount.toLocaleString("en-IN")} original prompts in ${stats.categoryCount.toLocaleString("en-IN")} categories. Copy one into any AI tool and go — plus 1,000-prompt packs for ₹999.`,
       images: [{ url: "/opengraph-image", alt: `${free} free AI prompts for beginners — copy one into any AI tool` }],
     },
   };
@@ -79,6 +79,7 @@ export default async function PromptsPage({ searchParams }: { searchParams: Prom
           Copy a prompt, paste it into ChatGPT, Claude, Gemini or any other AI tool, and replace the [bracketed] parts with your own details. No sign-up, no payment — just useful words. Want more? Every category has a 1,000-prompt pack for ₹999.
         </p>
       </div>
+      <p style={{ fontSize: 19, fontWeight: 700 }}>🌍 The world&rsquo;s largest prompt collection — {stats.categoryCount.toLocaleString("en-IN")} categories, {stats.totalCount.toLocaleString("en-IN")} original prompts.</p>
       <div className="stats" aria-label="Prompt library size">
         <div className="stat"><b>{stats.categoryCount.toLocaleString("en-IN")}</b><span>categories</span></div>
         <div className="stat"><b>{stats.totalCount.toLocaleString("en-IN")}</b><span>prompts in total</span></div>
