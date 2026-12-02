@@ -94,8 +94,8 @@ export async function runBackfill(limit = 0): Promise<BackfillResult> {
       if (!rows.length) break;
       lastId = Number(rows[rows.length - 1].id);
       const ids: bigint[] = [];
-      const contents: Buffer[] = [];
-      const skeletons: Buffer[] = [];
+      const contents: string[] = [];
+      const skeletons: string[] = [];
       const minhashLiterals: string[] = [];
       const bands: { band: number; bucket: bigint; promptId: bigint }[] = [];
       for (const row of rows) {
@@ -128,8 +128,8 @@ export async function runBackfill(limit = 0): Promise<BackfillResult> {
         }
         const sig = minhashSignature(shingles(skeleton));
         ids.push(id);
-        contents.push(content);
-        skeletons.push(skel);
+        contents.push(content.toString("hex"));
+        skeletons.push(skel.toString("hex"));
         // One array literal per signature; cast to bigint[] per row in SQL.
         minhashLiterals.push(`{${sig.map((v) => v.toString()).join(",")}}`);
         for (const b of lshBands(sig)) {
@@ -149,8 +149,8 @@ export async function runBackfill(limit = 0): Promise<BackfillResult> {
             minhash = u.mh
           from (
             select unnest(${idsText}::bigint[]) as id,
-                   unnest(${contents}::bytea[]) as ch,
-                   unnest(${skeletons}::bytea[]) as sh,
+                   decode(unnest(${contents}::text[]), 'hex') as ch,
+                   decode(unnest(${skeletons}::text[]), 'hex') as sh,
                    (unnest(${minhashLiterals}::text[]))::bigint[] as mh
           ) u
           where p.id = u.id
