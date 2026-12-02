@@ -48,13 +48,16 @@ const CAT_RE = /^[a-z0-9-]{1,80}$/;
 const KNOWN = new Set(readRegisteredCategories().categories.map((c) => c.slug));
 const BATCH = 5_000;
 
-// Group slugs renamed in the Travel/Health fix (PR #14): "travel" is a
-// category slug, so the group is "travel-trips"; same for "health".
-// Old import files may still send group "travel" or "health" — map them so a
-// later import cannot set parent_slug back to the old slugs and undo the fix.
+// Group slugs renamed in the Travel/Health fix (PR #14) and the Sports fix
+// (PR #23): "travel" is a category slug, so the group is "travel-trips";
+// same for "health", and "sports" is a category slug, so the group is
+// "sports-fitness". Old import files may still send group "travel", "health"
+// or "sports" — map them so a later import cannot set parent_slug back to
+// the old slugs and undo the fix.
 const LEGACY_GROUP_SLUGS: Record<string, string> = {
   travel: "travel-trips",
   health: "health-body",
+  sports: "sports-fitness",
 };
 
 function canonicalGroupSlug(slug: string): string {
