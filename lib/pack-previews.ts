@@ -40,10 +40,20 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Simple beginner recipe for pulled pork sandwich", text: "Give me a simple step-by-step recipe for pulled pork sandwich that a complete beginner can follow at home. List every ingredient with amounts for [number of people], explain the steps in plain order, and add one easy tip for getting the flavour right plus the total cooking time." },
     { title: "Simple beginner recipe for smoked beef brisket", text: "Give me a simple step-by-step recipe for smoked beef brisket that a complete beginner can follow at home. List every ingredient with amounts for [number of people], explain the steps in plain order, and add one easy tip for getting the flavour right plus the total cooking time." },
   ],
+  "andaman-travel": [
+    { title: "Aberdeen Bazaar day-by-day plan", text: "Plan a 3-day trip to the Andaman Islands focused on Aberdeen Bazaar. Give a simple day-by-day plan with morning, afternoon and evening activities, travel time between stops, and one rest break each day. Keep the pace relaxed for a first-time visitor from India." },
+    { title: "Anthropological Museum day-by-day plan", text: "Plan a 3-day trip to the Andaman Islands focused on Anthropological Museum. Give a simple day-by-day plan with morning, afternoon and evening activities, travel time between stops, and one rest break each day. Keep the pace relaxed for a first-time visitor from India." },
+    { title: "Samudrika Naval Museum day-by-day plan", text: "Plan a 3-day trip to the Andaman Islands focused on Samudrika Naval Museum. Give a simple day-by-day plan with morning, afternoon and evening activities, travel time between stops, and one rest break each day. Keep the pace relaxed for a first-time visitor from India." },
+  ],
   "andhra-cuisine": [
     { title: "Learn the story behind gongura pachadi", text: "Tell me the story behind gongura pachadi: where it comes from, when families usually eat it, and what it means in our culture. Then give me a simple home recipe with the steps in order, so I can cook it and share the story with my family at the table." },
     { title: "Cook gongura pachadi for a school tiffin", text: "Help me make gongura pachadi for a school tiffin that a child will finish happily. Keep it mild, easy to eat with hands, and safe to keep for four hours. Give me the steps, a packing tip, and one small side that adds fun to the box." },
     { title: "Make a chutney or pickle for gongura pachadi", text: "Give me a simple chutney or pickle that goes well with gongura pachadi. List the ingredients, the steps in order, and how long it keeps in the fridge. Tell me how spicy to make it and what to serve it in so it looks nice on the table." },
+  ],
+  "andhra-travel": [
+    { title: "Plan a 3-day trip to Guntur", text: "Plan a 3-day holiday in Guntur for [two adults and one child]. Give a day-wise list of places, the best order to visit them, where to eat, and how much time to keep at each stop. Add one rainy-day backup plan and a packing tip for the season." },
+    { title: "Plan a 3-day trip to Kurnool", text: "Make a 3-day trip plan for Kurnool for a family of [number of travellers], including one temple or heritage stop, one nature spot and one market visit. Add meal ideas, rest breaks and an evening activity for each day, and keep the total budget near [budget in rupees]." },
+    { title: "Plan a 3-day trip to Nellore", text: "Plan a 3-day holiday in Nellore for [two adults and one child]. Give a day-wise list of places, the best order to visit them, where to eat, and how much time to keep at each stop. Add one rainy-day backup plan and a packing tip for the season." },
   ],
   "apology": [
     { title: "Apologise without making excuses for forgetting our anniversary", text: "Teach me how to apologise to [my partner] for forgetting our anniversary without making excuses or blaming anyone else. Give me clear, simple sentences that take full responsibility, show I understand the hurt, and offer one real step to fix things. Keep the tone calm and sincere." },
@@ -64,6 +74,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Continuous line drawing challenge", text: "Give me a continuous line drawing challenge where I draw [an object] without lifting my pencil from the paper. Explain how to start, where to slow down for details, and how to turn a wobbly first attempt into a confident second drawing." },
     { title: "Pencil grades explained simply", text: "Explain pencil grades from 2H to 8B in plain language for a beginner in India. Tell me which pencil to use for light sketching, dark shading and fine details, and suggest a small starter set under [₹ amount] with one practice exercise for each pencil." },
     { title: "Eraser techniques for highlights", text: "Teach me five eraser techniques to create highlights in a pencil drawing, including lifting light, shaping edges and cleaning smudges. Use [a subject] as the example, and give me a short practice task I can finish in 15 minutes at home." },
+  ],
+  "assam-travel": [
+    { title: "Best time to visit for kamakhya temple visit", text: "Tell me the best time of year to enjoy a visit to Kamakhya Temple in Guwahati and its hilltop views. Compare the weather, crowds, prices and what is open in [season one] and [season two]. Recommend the best month for a first visit and one month to avoid, with reasons." },
+    { title: "Family trip plan for kamakhya temple visit", text: "Plan a family trip for a visit to Kamakhya Temple in Guwahati and its hilltop views with [number of children] children and one older parent. Choose easy walks, short travel days and places with shade and toilets nearby. Add meal breaks, rest time and one fun activity for the children each day." },
+    { title: "Solo traveller tips for kamakhya temple visit", text: "Give me practical tips for visiting a visit to Kamakhya Temple in Guwahati and its hilltop views alone in [month] as a first-time solo traveller. Cover safe places to stay, how to move around after dark, meeting other travellers, keeping my documents safe, and what to do if I feel unwell." },
   ],
   "assamese-cuisine": [
     { title: "Khar lunchbox and tiffin version", text: "Plan a lunchbox version of Khar that stays tasty for [number] hours and does not spill in a tiffin box for [my child]. Suggest a packing order, a dry side and a small sweet, and explain how to reheat it gently at [school or office] without drying it out." },
@@ -154,6 +169,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Ask the AI to explain bhajan words", text: "Ask the AI to explain the hard words in a Ayyappa bhajan I love. Tell it to give simple meanings, the story behind the words, and an easy English version of the chorus, so I can sing with full understanding at [occasion]." },
     { title: "Practise bhajan singing every day", text: "Make me a simple seven-day plan to practise singing Sai Baba bhajans for fifteen minutes a day. Include warm-ups, one song per day, a rhythm exercise with a [instrument], and a small test on day seven before I sing at an anniversary celebration." },
     { title: "Learn the meaning of a Vitthal bhajan", text: "Explain the meaning of a well-known Vitthal bhajan in simple English, line by line, so I can understand every word before I sing it. Include the story behind the song, the feeling it carries, and one easy way to remember its main message for [occasion]." },
+  ],
+  "bihar-travel": [
+    { title: "Stay options near Bodh Gaya Mahabodhi Temple", text: "Suggest places to stay near Bodh Gaya Mahabodhi Temple in Bihar for [number] people with a budget of [₹amount] per night. Include one hotel, one guesthouse and one homestay, with what each offers, and tips to pick a safe and clean place." },
+    { title: "Food guide for Bodh Gaya Mahabodhi Temple", text: "Make a food guide for Bodh Gaya Mahabodhi Temple in Bihar. List 6 local dishes to try, where to find them, and one Jain-friendly or vegetarian option at each stop. Add rough prices and a tip on food safety for a first-time visitor." },
+    { title: "Family trip to Bodh Gaya Mahabodhi Temple with kids", text: "Plan a family trip to Bodh Gaya Mahabodhi Temple in Bihar with [two children aged 6 and 10]. Suggest kid-friendly activities, safe places to rest, and easy meal options. Keep travel times short and add one fun activity the children will remember." },
   ],
   "bihari-cuisine": [
     { title: "Dal pitha lunchbox and tiffin version", text: "Plan a lunchbox version of Dal pitha that stays tasty for [number] hours and does not spill in a tiffin box for [my child]. Suggest a packing order, a dry side and a small sweet, and explain how to reheat it gently at [school or office] without drying it out." },
@@ -300,6 +320,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Make a quiz about morning arghya", text: "Help me make a quiz night about the morning arghya to the rising sun for Chhath Puja for [my friends]. Give me three rounds of questions, from easy to tricky, include the answers, and suggest a fun way to keep score." },
     { title: "Stay safe during morning arghya", text: "Give me simple safety tips for the morning arghya to the rising sun during Chhath Puja that the whole family can follow. Cover crowds, heat and food, keep the advice practical, and remind us when to seek professional help if someone feels unwell." },
   ],
+  "chhattisgarh-travel": [
+    { title: "Plan a 2-day trip to Dhamtari", text: "Plan a relaxed 2-day trip to Dhamtari for [a group of 4 friends]. Give me a simple day-wise plan with morning, afternoon and evening stops, travel time between them, and one easy food stop each day. Keep the pace slow so nobody feels rushed." },
+    { title: "Plan a 2-day trip to Mahasamund", text: "Plan a relaxed 2-day trip to Mahasamund for [a group of 4 friends]. Give me a simple day-wise plan with morning, afternoon and evening stops, travel time between them, and one easy food stop each day. Keep the pace slow so nobody feels rushed." },
+    { title: "Plan a 2-day trip to Raigarh", text: "Plan a relaxed 2-day trip to Raigarh for [a group of 4 friends]. Give me a simple day-wise plan with morning, afternoon and evening stops, travel time between them, and one easy food stop each day. Keep the pace slow so nobody feels rushed." },
+  ],
   "chhattisgarhi-cuisine": [
     { title: "A gluten-free version of Chila", text: "Give me a gluten-free version of chila that is safe and tasty for someone who cannot eat wheat. List the swaps, the ingredients for [number of people], and the steps in order. This is general food information only and not medical advice." },
     { title: "Meal-prep Chila for the week", text: "Show me how to cook chila in a big batch for [my family] and use it through the week. Tell me how to store it, how to reheat each portion, and two different ways to serve it so it never feels boring. Keep the plan simple for a working person." },
@@ -424,6 +449,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Judges perspective on school uniforms should be compulsory", text: "Explain what judges look for in a school debate on school uniforms should be compulsory, and help me score well while arguing against the motion. Cover content, delivery, listening, and teamwork, with one practical tip for each area in simple words." },
     { title: "Argument structure on reservation in jobs should continue", text: "Show me how to structure my argument for against the motion on reservation in jobs should continue in a a family gathering debate. Give me a claim, a reason, one piece of evidence, and a link back to the main point for each of my 3 arguments, explained in simple words." },
     { title: "Argument structure on cleanliness drives work only when people change habits", text: "Show me how to structure my argument for against the motion on cleanliness drives work only when people change habits in a a community event debate. Give me a claim, a reason, one piece of evidence, and a link back to the main point for each of my 3 arguments, explained in simple words." },
+  ],
+  "delhi-travel": [
+    { title: "Plan a one-day visit to Delhi during the monsoon", text: "Plan a full one-day visit to Delhi during the monsoon for [number of people] starting at [start time]. Give me a morning, afternoon and evening plan with timings, the main sights, lunch and rest breaks, and travel between stops. Keep it doable, with total costs in rupees." },
+    { title: "Beat the Delhi heat while visiting Raj Ghat", text: "Help me beat the Delhi heat while visiting Raj Ghat in [month]. Tell me the coolest hours to go, what light clothes to wear, how much water to carry, and where to find shade or air conditioning nearby. Add one cool drink to try and signs of heat tiredness to watch for." },
+    { title: "Spend a slow morning at Delhi Jain food", text: "Help me spend a slow, peaceful morning at Delhi Jain food on [my date]. Suggest the best time to arrive, a quiet corner to sit, what to watch or listen to, and a simple breakfast nearby. Keep the plan unhurried, with no more than two things to do before noon." },
   ],
   "dental": [
     { title: "A beginner's guide to dental care for college students", text: "I am new to looking after my teeth and want to understand dental care for college students. Explain cheap, quick dental habits for hostel life and a student budget in plain English, suggest 3 easy daily habits, and tell me one common mistake people make. Note: this is general information, not medical advice." },
@@ -745,6 +775,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Understand arpeggios in simple words", text: "Explain arpeggios in simple words for a complete beginner. Use one everyday example from Indian life, avoid heavy music terms, and finish with three easy things I can try today on [my guitar] in about [15 minutes]." },
     { title: "Understand fingerpicking patterns in simple words", text: "Explain fingerpicking patterns in simple words for a complete beginner. Use one everyday example from Indian life, avoid heavy music terms, and finish with three easy things I can try today on [my guitar] in about [15 minutes]." },
   ],
+  "gujarat-travel": [
+    { title: "Plan a budget trip to Gandhinagar for ₹5,000", text: "Plan a budget trip to Gandhinagar for my family with a total budget of ₹5,000 per person. Break the money into stay, food, local travel and entry fees, suggest cheap and clean places to stay, and share three simple ways to save money without missing the main sights." },
+    { title: "Plan a budget trip to Bhavnagar for ₹10,000", text: "Plan a budget trip to Bhavnagar for my parents with a total budget of ₹10,000 per person. Break the money into stay, food, local travel and entry fees, suggest cheap and clean places to stay, and share three simple ways to save money without missing the main sights." },
+    { title: "Plan a budget trip to Jamnagar for ₹15,000", text: "Plan a budget trip to Jamnagar for my friends with a total budget of ₹15,000 per person. Break the money into stay, food, local travel and entry fees, suggest cheap and clean places to stay, and share three simple ways to save money without missing the main sights." },
+  ],
   "gujarati-cuisine": [
     { title: "Plan a meal around Khandvi", text: "Help me plan a complete [a festive dinner] around Khandvi for [8] people. Suggest matching side dishes, a drink and a dessert, with a simple cooking order so everything is ready together on time." },
     { title: "Shop for ingredients for Khandvi", text: "Help me shop for the ingredients to make Khandvi this weekend. Give me a clear shopping list with quantities for [2] people, what to check for freshness, and cheaper swaps if something costs too much." },
@@ -770,6 +805,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Practise writing capital I neatly", text: "Give me a step by step lesson on writing capital I for a complete beginner. Start with posture and grip, then move to strokes and shapes, and end with a short copying exercise I can practise daily." },
     { title: "Write small letters neatly", text: "Show me how to combine small letters step by step with my daily diary. Give me a short writing prompt, a neatness checklist, and a way to review my diary pages each week." },
   ],
+  "haryana-travel": [
+    { title: "Plan a photography trip to Kurukshetra holy city", text: "Help me plan a photography-focused trip to Kurukshetra, the Brahma Sarovar, Jyotisar, the Gita Jayanti festival and the holy tanks and take great photos. Tell me the best sunrise and sunset spots, colourful streets, quiet corners, camera tips for beginners, and the right time to visit each place in [travel month]." },
+    { title: "Plan a solo trip to Panipat historic battlefields", text: "I am travelling alone and want to plan a safe solo trip to Panipat, its three battlefields, the Panipat Museum and the old town markets. Suggest safe stays, friendly local guides, easy public transport, good food spots, and simple ways to meet people without feeling unsafe in [travel month]." },
+    { title: "Plan a senior-friendly trip to Rohtak city trip", text: "Help me plan a slow senior-friendly trip to Rohtak, the Tilyar Lake, the old town and the nearby Asthal Bohar monastery for my elderly parents. Keep the pace slow, add rest breaks, wheelchair-friendly places, nearby toilets, simple food options, and safe transport for the whole day in [travel month]." },
+  ],
   "health": [
     { title: "Fibre-rich Indian foods", text: "List 12 fibre-rich Indian foods and how to add them to daily meals without changing the menu too much. Explain in simple words why fibre helps digestion. This is general food information, not medical advice." },
     { title: "Foods for healthy skin", text: "List 12 everyday Indian foods that generally support healthy skin, with one line each on why they help. Add 3 daily habits like water and sleep. This is general food information, not medical advice." },
@@ -779,6 +819,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Where to stay in Munnar", text: "Help me choose where to stay for a trip to Munnar in [travel month] with a budget of [budget in rupees] per night. Compare hotels, homestays and rentals near tea gardens, the Eravikulam National Park, and a tea factory visit, and list what to check before booking." },
     { title: "Getting around Munnar", text: "Plan my local travel for a trip to Munnar in [travel month]. Compare a rental car, taxis and public transport for reaching tea gardens, the Eravikulam National Park, and a tea factory visit, with rough costs in rupees, and say which option suits a family best." },
     { title: "Mistakes to avoid in Munnar", text: "List the common mistakes first-timers make on a trip to Munnar and how to avoid each one. Cover bookings, weather, money and timing, and add a warning about tea gardens, the Eravikulam National Park, and a tea factory visit that most people miss. Keep the advice simple and practical." },
+  ],
+  "himachal-travel": [
+    { title: "Permits and entry rules for Shimla", text: "Explain the permits and entry rules for visiting Shimla in simple words. Say which papers I need, where to get them, and how long they take. This is general information only, not legal advice, so I should check the latest official rules before I travel." },
+    { title: "Plan a 3-day trip to Manali", text: "Plan a relaxed 3-day trip to Manali for [number of people]. Give me a day-wise plan with the best places to visit, simple stays and easy travel between spots. Add one local food stop each day and end with a rough budget estimate in rupees for the whole trip." },
+    { title: "Plan a weekend getaway to Manali", text: "Plan a simple weekend getaway to Manali from [home city] for [number of people]. Cover the best route, where to stay for two nights, and the top things to do on Saturday and Sunday. Keep the pace easy and end with a total budget estimate in rupees." },
   ],
   "himachali-cuisine": [
     { title: "Learn the spices used in siddu with ghee", text: "Teach me the key spices used in siddu with ghee, what each one adds, and how much to use for 6 servings. Explain how to roast or grind them at home and how to store the spice mix for later use." },
@@ -920,6 +965,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Cook Japanese knife skills at home from scratch", text: "Teach me how to cook Japanese knife skills at home from scratch. Explain each step in simple words, list the ingredients with quantities for [4 people], and share one beginner mistake to avoid so my first try turns out tasty and stress-free." },
     { title: "Cook Cooking Japanese rice at home from scratch", text: "Teach me how to cook cooking Japanese rice at home from scratch. Explain each step in simple words, list the ingredients with quantities for [6 people], and share one beginner mistake to avoid so my first try turns out tasty and stress-free." },
   ],
+  "jharkhand-travel": [
+    { title: "Plan a 2-day trip to Jagannath Temple Ranchi", text: "Plan a relaxed 2-day trip to Jagannath Temple Ranchi for [a group of 4 friends]. Give me a simple day-wise plan with morning, afternoon and evening stops, travel time between them, and one easy food stop each day. Keep the pace slow so nobody feels rushed." },
+    { title: "Plan a 2-day trip to Pahari Mandir", text: "Plan a relaxed 2-day trip to Pahari Mandir for [a group of 4 friends]. Give me a simple day-wise plan with morning, afternoon and evening stops, travel time between them, and one easy food stop each day. Keep the pace slow so nobody feels rushed." },
+    { title: "Plan a 2-day trip to Sun Temple Ranchi", text: "Plan a relaxed 2-day trip to Sun Temple Ranchi for [a group of 4 friends]. Give me a simple day-wise plan with morning, afternoon and evening stops, travel time between them, and one easy food stop each day. Keep the pace slow so nobody feels rushed." },
+  ],
   "jharkhandi-cuisine": [
     { title: "Learn the story behind dhuska", text: "Tell me the story behind dhuska: where it comes from, when families usually eat it, and what it means in our culture. Then give me a simple home recipe with the steps in order, so I can cook it and share the story with my family at the table." },
     { title: "Cook dhuska for a school tiffin", text: "Help me make dhuska for a school tiffin that a child will finish happily. Keep it mild, easy to eat with hands, and safe to keep for four hours. Give me the steps, a packing tip, and one small side that adds fun to the box." },
@@ -950,6 +1000,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Touch a defender — for a school team", text: "Teach me to touch a defender with a hand touch during a raid. Explain the quick reach, the timing, and how to turn and run back to the midline safely after the touch. This is for a school team, so please keep the plan simple enough for a teacher to run with a group." },
     { title: "Touch a defender — on a small budget", text: "Teach me to touch a defender with a hand touch during a raid. Explain the quick reach, the timing, and how to turn and run back to the midline safely after the touch. I have a small budget of [rupees] only, so please suggest low-cost options and what I can skip for now." },
   ],
+  "karnataka-travel": [
+    { title: "Best time to visit Vijayapura for a solo woman traveller", text: "Tell me the best time to visit Vijayapura for a solo woman traveller. Explain the weather in each season, which months to avoid, and what the place feels like in that season. Include one Jain-friendly eating option at each stop." },
+    { title: "Best time to visit Chamarajanagar for a group of college friends", text: "Tell me the best time to visit Chamarajanagar for a group of college friends. Explain the weather in each season, which months to avoid, and what the place feels like in that season. Tell me what to book in advance and what can wait." },
+    { title: "Best time to visit Kudremukh in the monsoon season", text: "Tell me the best time to visit Kudremukh in the monsoon season. Explain the weather in each season, which months to avoid, and what the place feels like in that season. Add simple packing tips for the weather in that season." },
+  ],
   "karva-chauth": [
     { title: "Pick from six gifts for my wife on Karva Chauth with my grandmother", text: "Help me pick a thoughtful Karva Chauth gift for my wife with help from my grandmother. Suggest six ideas across budgets, from jewellery and sarees to a handwritten letter. Add tips to wrap it nicely and present it after the fast is broken." },
     { title: "Make my first Karva Chauth special for myself", text: "Give me ideas to make myself first Karva Chauth feel special. Suggest a small surprise, a thoughtful gift and a sweet note, plus a simple plan for the evening together. Keep everything warm, personal and easy to arrange at home." },
@@ -959,6 +1014,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Morning Mangala aarti made simple", text: "Help me with attending the morning Mangala aarti for [my family] travelling from [my city] in [month]. Give me a simple step-by-step plan, a short list of things to carry, and the common mistakes to avoid on this trip." },
     { title: "A beginner's guide to morning Mangala aarti", text: "Explain attending the morning Mangala aarti in plain words for a beginner from [my town]. Cover what happens first, what to expect at each stage, how much time it takes, and one easy tip that makes it smoother." },
     { title: "Morning Mangala aarti for first-time visitors", text: "Give me a practical checklist for attending the morning Mangala aarti when I visit with [my elderly father] in [month]. Include what to pack, what to eat, how to rest, and what to do if we feel tired." },
+  ],
+  "kashmir-travel": [
+    { title: "Solo trip to Dal Lake", text: "Plan a safe solo trip to Dal Lake for a first-time solo traveller in [month]. Suggest safe stays, how to move around, places to meet other travellers, food options, and simple safety tips for travelling alone in India." },
+    { title: "Senior-friendly trip to Dal Lake", text: "Plan a slow, senior-friendly trip to Dal Lake for [elderly parents' ages] in [month]. Suggest easy walks, stays near main sights, comfortable transport, light food, rest breaks, and places to avoid if walking is difficult." },
+    { title: "Trip with kids to Dal Lake", text: "Plan a fun trip to Dal Lake with kids aged [ages] in [month]. Suggest sights kids enjoy, safe play areas, food options, packing tips for children, rest time, and a day-wise plan that is not too rushed." },
   ],
   "kashmiri-cuisine": [
     { title: "A lighter version of Kashmiri Spice Mix", text: "Give me a lighter, healthier version of Kashmiri Spice Mix for [weekday dinners] that uses less oil and salt but keeps the flavour. List swaps for heavy ingredients, cooking methods, and portion ideas for [2 adults and 2 children]. This is general information only, not medical advice." },
@@ -1005,6 +1065,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Day-wise plan for the history of Kumbh Mela", text: "Make a simple day-wise plan for the history of Kumbh Mela for [my family] over [two days]. Show what to do each morning, afternoon and evening, with rest breaks and meal times. Keep the pace relaxed so children and elders enjoy it too." },
     { title: "Questions to ask about a solo Kumbh Mela visit", text: "Give me ten simple questions to ask [a local guide] about a solo Kumbh Mela visit before we go. Include questions about timings, safety, costs, food and the best spots to visit. Keep the questions short, polite and easy to ask in person." },
   ],
+  "ladakh-travel": [
+    { title: "Sham Valley day-by-day plan", text: "Plan a 3-day trip to Ladakh focused on Sham Valley. Give a simple day-by-day plan with morning, afternoon and evening activities, travel time between stops, and one rest break each day. Keep the pace relaxed for a first-time visitor from India." },
+    { title: "Basgo village day-by-day plan", text: "Plan a 3-day trip to Ladakh focused on Basgo village. Give a simple day-by-day plan with morning, afternoon and evening activities, travel time between stops, and one rest break each day. Keep the pace relaxed for a first-time visitor from India." },
+    { title: "Nimoo village day-by-day plan", text: "Plan a 3-day trip to Ladakh focused on Nimoo village. Give a simple day-by-day plan with morning, afternoon and evening activities, travel time between stops, and one rest break each day. Keep the pace relaxed for a first-time visitor from India." },
+  ],
   "languages": [
     { title: "Speak English at the vegetable shop", text: "Write a short English conversation for buying vegetables at a shop in [your area]. Include asking prices, asking for [1 kg tomatoes], and asking for change. Keep every sentence short and simple, and give me 5 extra sentences I can use at any shop." },
     { title: "Describe my family in English simply", text: "Help me describe my family in simple English. Ask me about [number] family members, their work and their hobbies, one question at a time. After my answers, write my family description in 10 easy sentences I can read aloud and practise every morning." },
@@ -1050,6 +1115,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Teach Ludo board setup to a friend over a call", text: "Help me teach ludo board setup to [my friend] over a video call when we cannot meet in person. Explain how to set up the game on both sides, how to show moves clearly on camera, and how to keep score together. Add tips to keep the call lively and the game fair." },
     { title: "Improve my Ludo board setup strategy step by step", text: "Help me improve my ludo board setup strategy step by step over [four weeks]. Each week should focus on one skill, with a simple exercise and a way to check my progress. Explain the ideas in plain words, use one example per week, and keep the plan realistic for a busy beginner." },
   ],
+  "madhya-pradesh-travel": [
+    { title: "Plan a budget trip to Pench for ₹5,000", text: "Plan a budget trip to Pench for my family with a total budget of ₹5,000 per person. Break the money into stay, food, local travel and entry fees, suggest cheap and clean places to stay, and share three simple ways to save money without missing the main sights." },
+    { title: "Plan a budget trip to Omkareshwar for ₹10,000", text: "Plan a budget trip to Omkareshwar for my parents with a total budget of ₹10,000 per person. Break the money into stay, food, local travel and entry fees, suggest cheap and clean places to stay, and share three simple ways to save money without missing the main sights." },
+    { title: "Plan a budget trip to Maheshwar for ₹15,000", text: "Plan a budget trip to Maheshwar for my friends with a total budget of ₹15,000 per person. Break the money into stay, food, local travel and entry fees, suggest cheap and clean places to stay, and share three simple ways to save money without missing the main sights." },
+  ],
   "madurai-meenakshi": [
     { title: "Make a checklist for family trip at Madurai Meenakshi", text: "Make a simple checklist for family trip at the Meenakshi temple in Madurai, covering [travel bookings], [stay], [food], [temple items] and [important documents]. Keep each item short and practical, and add a tick box idea so I can print it and use it on the day." },
     { title: "Make a checklist for visit with kids at Madurai Meenakshi", text: "Make a simple checklist for visit with kids at the Meenakshi temple in Madurai, covering [travel bookings], [stay], [food], [temple items] and [important documents]. Keep each item short and practical, and add a tick box idea so I can print it and use it on the day." },
@@ -1064,6 +1134,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "One-day itinerary for Bhasma Aarti experience", text: "Make a simple one-day itinerary for the Bhasma Aarti at Mahakaleshwar in Ujjain starting at [start time]. Order the stops sensibly, add breakfast, lunch and rest breaks, keep walking distances short, and end with a relaxed evening activity that suits a first-time visitor." },
     { title: "Two-day plan for Bhasma Aarti experience", text: "Make a relaxed two-day plan for the Bhasma Aarti at Mahakaleshwar in Ujjain for [number of people] travelling together. Spread the main sights over two days, add a slow morning, a local food stop and free time, and keep each day under [number] hours of activity." },
     { title: "Family plan for Bhasma Aarti experience", text: "Help me plan the Bhasma Aarti at Mahakaleshwar in Ujjain as a family trip with [ages of children]. Suggest kid-friendly timings, safe walking routes, food stops, toilet breaks and rest points, and give me five simple ways to keep the children interested and comfortable." },
+  ],
+  "maharashtra-travel": [
+    { title: "Best time to visit Sinhagad for a solo woman traveller", text: "Tell me the best time to visit Sinhagad for a solo woman traveller. Explain the weather in each season, which months to avoid, and what the place feels like in that season. Include one Jain-friendly eating option at each stop." },
+    { title: "Best time to visit Amboli for a group of college friends", text: "Tell me the best time to visit Amboli for a group of college friends. Explain the weather in each season, which months to avoid, and what the place feels like in that season. Tell me what to book in advance and what can wait." },
+    { title: "Best time to visit Satara in the monsoon season", text: "Tell me the best time to visit Satara in the monsoon season. Explain the weather in each season, which months to avoid, and what the place feels like in that season. Add simple packing tips for the weather in that season." },
   ],
   "maharashtrian-cuisine": [
     { title: "Simple beginner recipe for puran poli", text: "Give me a simple beginner-friendly recipe for puran poli using ingredients I can find in a small Indian kitchen. List the steps in order, keep the cooking time short, and explain any tricky step in plain words so a first-time cook can follow it with confidence." },
@@ -1129,6 +1204,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Find substitutes for hard-to-find ingredients in white bean stew", text: "I want to cook white bean stew but some ingredients are hard to find in my town. List the tricky ingredients, suggest easy substitutes I can buy in an Indian market, and explain how each swap changes the flavour. Keep the advice practical and beginner friendly." },
     { title: "Make chickpea stew for a picnic outing", text: "Help me prepare chickpea stew for a picnic outing. Explain how to cook it so it travels well, pack it safely without spilling, and keep it fresh for a few hours outdoors. Suggest two easy snacks and a drink to complete the picnic hamper." },
     { title: "Make mint tea taste like a restaurant dish", text: "Show me how to make mint tea taste like the version served in a good restaurant. Share the small professional tricks, like seasoning in layers, resting times and finishing touches, in simple words. Tell me which steps matter most and which I can skip." },
+  ],
+  "meghalaya-travel": [
+    { title: "Best time to visit for cherrapunji waterfalls", text: "Tell me the best time of year to enjoy a Cherrapunji trip to see waterfalls, rain and green valleys. Compare the weather, crowds, prices and what is open in [season one] and [season two]. Recommend the best month for a first visit and one month to avoid, with reasons." },
+    { title: "Family trip plan for cherrapunji waterfalls", text: "Plan a family trip for a Cherrapunji trip to see waterfalls, rain and green valleys with [number of children] children and one older parent. Choose easy walks, short travel days and places with shade and toilets nearby. Add meal breaks, rest time and one fun activity for the children each day." },
+    { title: "Solo traveller tips for cherrapunji waterfalls", text: "Give me practical tips for visiting a Cherrapunji trip to see waterfalls, rain and green valleys alone in [month] as a first-time solo traveller. Cover safe places to stay, how to move around after dark, meeting other travellers, keeping my documents safe, and what to do if I feel unwell." },
   ],
   "mehndi": [
     { title: "Fix a smudge in bridal mehndi", text: "Show me how to fix a smudge while applying a full bridal mehndi design without ruining the whole design. Tell me what to do in the first few seconds, what to use to clean it gently, and how to redraw the line so the repair blends in neatly." },
@@ -1230,6 +1310,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Start a chat with a stranger step by step", text: "Show me step by step how to handle starting a friendly chat with a stranger at [conference or event]. Start with how to approach the person, then what to say, and finish with how to follow up. Keep each step short, clear and easy to practise." },
     { title: "Start a chat with a stranger for a first meeting", text: "Help me handle starting a friendly chat with a stranger at [conference or event] when it is my first time. Give me a confident introduction, simple things to say about myself, and tips to stay relaxed. Keep the advice warm and practical for Indian events." },
   ],
+  "north-east-travel": [
+    { title: "Eat well on a visit to Tsomgo Lake", text: "Help me eat well during a visit to Tsomgo Lake on [my travel dates]. Suggest three good places to eat, one cheap local option and one clean sit-down place, plus a dish I must try. Mention vegetarian and Jain food options, and give a rough food budget per day in rupees." },
+    { title: "Eat well on a visit to Aizawl", text: "Help me eat well during a visit to Aizawl on [my travel dates]. Suggest three good places to eat, one cheap local option and one clean sit-down place, plus a dish I must try. Mention vegetarian and Jain food options, and give a rough food budget per day in rupees." },
+    { title: "Avoid common tourist traps at North East in winter", text: "Warn me about common tourist traps around North East in winter before I go on [my dates]. Tell me what overcharging looks like, which touts to ignore, and how to check fair prices for rides, guides and shopping. Give me polite words to say no, and one safe way to get help." },
+  ],
   "north-indian-food": [
     { title: "Shopping list for dal makhani", text: "Write a shopping list for making Dal makhani for a festival lunch for [number of people]. Group the items by shop section, give rough quantities, mark what I may already have at home, and add two cheaper swaps if any ingredient is costly or hard to find nearby." },
     { title: "Fix my failed dal makhani", text: "My Dal makhani did not turn out well for a light dinner. Ask me [three questions] about what went wrong, then give me the most likely reasons and a fix for each one, plus a simple test I can do next time before serving it to my family." },
@@ -1244,6 +1329,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Make Odia Guest Meal for a large family gathering", text: "Help me scale up Odia Guest Meal for [20 people] at [a family function]. Give me quantities for every ingredient, the size of vessel I need, a cooking timeline, and tips to keep the taste even in a big batch." },
     { title: "Odia Breakfast for a lunchbox", text: "Turn Odia Breakfast into a lunchbox meal for [my child] that stays tasty till lunchtime and does not spill. Suggest the right container, a dry side, and a small sweet, all packed in [under 30 minutes] in the morning." },
     { title: "Ask an expert about Odia Gravy Dish", text: "Act as a friendly cooking teacher and answer my questions about Odia Gravy Dish. Explain the dish in simple words, tell me its story, the key ingredients, and three mistakes to avoid when I cook it for [my family] this weekend." },
+  ],
+  "odisha-travel": [
+    { title: "New city tour of Kuldiha", text: "Plan a new city tour of Kuldiha for my elderly parents. List the modern sights, malls and parks in order. Add the best time to start, where to eat, and one new landmark worth a photo." },
+    { title: "Summer escape to Konark", text: "Plan a summer escape to Konark for my school friends. Suggest the coolest hours to explore, shaded spots to rest, and plenty of water and shade breaks. Add light food ideas, sun protection tips, and one early-morning sight worth waking up for." },
+    { title: "Winter shopping in Paradip Beach", text: "Plan winter shopping in Paradip Beach for my family. List the best markets, what to buy, and fair prices. Add the best time to shop, what to wear, and one warm cafe to rest in." },
   ],
   "omkareshwar": [
     { title: "One-day itinerary for Narmada boat ride", text: "Make a simple one-day itinerary for a Narmada boat ride around the island in Omkareshwar starting at [start time]. Order the stops sensibly, add breakfast, lunch and rest breaks, keep walking distances short, and end with a relaxed evening activity that suits a first-time visitor." },
@@ -1375,6 +1465,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "A speech on respecting elders", text: "Write a respectful 2-minute speech on respecting elders for [the occasion]. Include one short story about my grandparent, two simple ways students can show respect, and a closing line that feels sincere. Keep the language easy for school students." },
     { title: "Introducing my team in a college seminar", text: "I have to introduce my team of [number] members at a college seminar on [the topic]. Write a short introduction that names each member, says what each one did, and sets up our main point. Keep it smooth, quick and confident." },
   ],
+  "punjab-travel": [
+    { title: "Plan a photography trip to Golden Temple in Amritsar", text: "Help me plan a photography-focused trip to the Golden Temple, its langar hall, the sarovar and the evening kirtan and take great photos. Tell me the best sunrise and sunset spots, colourful streets, quiet corners, camera tips for beginners, and the right time to visit each place in [travel month]." },
+    { title: "Plan a solo trip to Jallianwala Bagh memorial", text: "I am travelling alone and want to plan a safe solo trip to Jallianwala Bagh, its museum, the martyrs well and the story behind the memorial. Suggest safe stays, friendly local guides, easy public transport, good food spots, and simple ways to meet people without feeling unsafe in [travel month]." },
+    { title: "Plan a senior-friendly trip to Ludhiana city trip", text: "Help me plan a slow senior-friendly trip to Ludhiana, its markets, the Punjab Agricultural University museum and local street food for my elderly parents. Keep the pace slow, add rest breaks, wheelchair-friendly places, nearby toilets, simple food options, and safe transport for the whole day in [travel month]." },
+  ],
   "punjabi-cuisine": [
     { title: "Plan a meal around Dal Makhani", text: "Help me plan a complete [a festive dinner] around Dal Makhani for [8] people. Suggest matching side dishes, a drink and a dessert, with a simple cooking order so everything is ready together on time." },
     { title: "Shop for ingredients for Dal Makhani", text: "Help me shop for the ingredients to make Dal Makhani this weekend. Give me a clear shopping list with quantities for [2] people, what to check for freshness, and cheaper swaps if something costs too much." },
@@ -1399,6 +1494,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Rapid-fire quiz about famous Indian rivers: the Yamuna", text: "Create a rapid-fire quiz of 20 short questions on famous Indian rivers: the Yamuna for adults at a family gathering. Each question should have a one-word or short-phrase answer, listed right after the question, so it works well in a fast game round." },
     { title: "Daily quiz challenge about Indian languages", text: "Create a 7-day daily quiz challenge on Indian languages for friends at a weekend get-together. Give 5 questions per day with answers, make each day a little harder than the last, and add a small reward idea for finishing all 7 days." },
     { title: "Daily quiz challenge about famous Indian women", text: "Create a 7-day daily quiz challenge on famous Indian women for college students. Give 5 questions per day with answers, make each day a little harder than the last, and add a small reward idea for finishing all 7 days." },
+  ],
+  "rajasthan-travel": [
+    { title: "Rajasthan digital nomad stay: Couple itinerary", text: "Give me a simple step-by-step guide to a digital nomad stay in Rajasthan for my wife and I travelling from Nashik. Explain internet, cafes, stay, food and costs, booking steps, timings, tickets, food options, what to carry, and how to keep the day comfortable within [₹amount]." },
+    { title: "Rajasthan airport guide: Simple plan", text: "Plan a 3-day trip for my parents and my children to enjoy Rajasthan airport guide from Nashik with a comfortable budget of [₹amount]. Include a day-wise plan, travel options, stay suggestions, Jain and vegetarian food choices, ticket prices, timings and one quiet rest break each day." },
+    { title: "Rajasthan camel safari safety: Detailed checklist", text: "Create a 1-day itinerary for our school group of [number] students focused on camel safari safety in Rajasthan starting from Delhi. Add morning, afternoon and evening plans, travel between places, stay and food suggestions, ticket costs with a comfortable budget of [₹amount], and a short checklist for the trip." },
   ],
   "rajasthani-cuisine": [
     { title: "Gatte ki sabzi — make-ahead meal prep", text: "Help me prepare gatte ki sabzi ahead for the week. Tell me which parts I can cook on [Sunday], how to store each part in the fridge, how long it stays fresh, and how to reheat it so it still tastes good. Keep the steps simple for a beginner cook." },
@@ -1575,6 +1675,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Guru Gobind Singh visiting a place of worship", text: "Guide me on visiting a place connected with the life of Guru Gobind Singh for the first time. Tell me what to wear, what to expect inside, the basic etiquette to follow, and what to do if I feel unsure." },
     { title: "Guru Gobind Singh a morning practice to try", text: "Give me a calm ten-minute morning practice based on the life of Guru Gobind Singh that a beginner can do at home. Include what to sit or stand like, what to focus on, and how to end the practice peacefully." },
   ],
+  "sikkim-travel": [
+    { title: "Solo trip to Nathula Pass", text: "Plan a safe solo trip to Nathula Pass for a first-time solo traveller in [month]. Suggest safe stays, how to move around, places to meet other travellers, food options, and simple safety tips for travelling alone in India." },
+    { title: "Senior-friendly trip to Nathula Pass", text: "Plan a slow, senior-friendly trip to Nathula Pass for [elderly parents' ages] in [month]. Suggest easy walks, stays near main sights, comfortable transport, light food, rest breaks, and places to avoid if walking is difficult." },
+    { title: "Trip with kids to Nathula Pass", text: "Plan a fun trip to Nathula Pass with kids aged [ages] in [month]. Suggest sights kids enjoy, safe play areas, food options, packing tips for children, rest time, and a day-wise plan that is not too rushed." },
+  ],
   "sikkimese-cuisine": [
     { title: "Cook Sikkimese salad for someone with diabetes", text: "Help me adapt Sikkimese cucumber salad for someone with diabetes, using less sugar and more fibre-rich ingredients. Explain the changes simply and suggest portion sizes. Note: this is general food information only, not medical advice, and they should check with their doctor." },
     { title: "Pair drinks with yak cheese curry", text: "Suggest the best drinks to serve with yak cheese curry, from traditional options to simple homemade ones. Explain why each drink works with the flavours, and give one easy recipe for a drink I can make at home." },
@@ -1710,6 +1815,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Practise introducing myself in Tamil with a 7-day plan", text: "Make me a simple 7-day practice plan to learn introducing myself in Tamil step by step. Give me one small task for each day, using [my daily routine] as the setting, and add a quick 5-minute revision at the end of every day. Keep the tasks easy, fun and possible for a busy beginner." },
     { title: "Ask and answer about introducing myself in Tamil", text: "Write a short and simple question-and-answer practice set about introducing myself in Tamil for a beginner like me. Include 5 easy questions I might hear from [a friend], give a simple answer for each one, and add a tip on how to reply politely. Use plain words throughout." },
   ],
+  "tamil-nadu-travel": [
+    { title: "Plan a 3-day trip to Rameswaram", text: "Plan a 3-day holiday in Rameswaram for [two adults and one child]. Give a day-wise list of places, the best order to visit them, where to eat, and how much time to keep at each stop. Add one rainy-day backup plan and a packing tip for the season." },
+    { title: "Plan a 3-day trip to Kanyakumari", text: "Make a 3-day trip plan for Kanyakumari for a family of [number of travellers], including one temple or heritage stop, one nature spot and one market visit. Add meal ideas, rest breaks and an evening activity for each day, and keep the total budget near [budget in rupees]." },
+    { title: "Plan a 3-day trip to Coimbatore", text: "Plan a 3-day holiday in Coimbatore for [two adults and one child]. Give a day-wise list of places, the best order to visit them, where to eat, and how much time to keep at each stop. Add one rainy-day backup plan and a packing tip for the season." },
+  ],
   "tandoor": [
     { title: "Tandoori snacks for a cricket match — shopping list", text: "Make a shopping list for tandoori snacks for a cricket match for [4 people] from [my local market]. List every ingredient with quantities, a rough price in rupees, and what to check for freshness before buying." },
     { title: "Tandoori jhinga — serving ideas", text: "Give me 6 serving ideas for tandoori jhinga at [a family dinner]. Suggest plates, garnishes, breads and drinks, plus how to keep it warm while everyone sits down to eat." },
@@ -1744,6 +1854,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Teej home decoration, compared simply", text: "Compare teej home decoration with another similar festival in simple words. Explain what is the same, what is different, and when each one is observed. Give me a short summary in plain text, and end with one line on which parts [my husband] celebrates at home." },
     { title: "Teej in different states of India, messages and wishes", text: "Write 10 warm messages about teej in different states of india that I can send to [my husband] and my friends on WhatsApp. Keep each message short and heartfelt, mix in one traditional greeting, and make sure the words sound natural and personal, not like a copied greeting card." },
     { title: "Teej songs to sing together, day schedule", text: "Make a simple day schedule for teej songs to sing together for my family. Break the day into morning, afternoon and evening, and list what to do in each part with rough timings. Add one buffer of free time, and a short note on what to prepare the evening before with [my sister]." },
+  ],
+  "telangana-travel": [
+    { title: "Live music in Charla", text: "Find live music in Charla for my elderly parents. List the best venues, timings, and ticket ideas. Add what to expect, the best seats, and one band or singer locals love." },
+    { title: "Heart patient travel tips for Uppal", text: "Give me travel tips for a heart patient visiting Uppal for my school friends. Explain what to carry, how to pace the day, and when to seek professional help. Add the nearest hospital to note down. This is general information only, not medical advice." },
+    { title: "Travel with a pet eagle to Banjara Hills", text: "Give me travel tips for travelling with a pet eagle to Banjara Hills. Explain honestly if it is practical, transport rules, and what to carry. Add food, water and rest tips, and how to keep the eagle safe." },
   ],
   "temples": [
     { title: "Plan a temple trip with my family to Tirumala", text: "Help me plan a temple trip for [2 people] from [Ambur] to [Tirumala]. Suggest travel, darshan timings, food and a relaxed pace that suits everyone. Remind me to check the temple's official website for the latest timings and rules." },
@@ -1834,6 +1949,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Where to stay in Los Angeles", text: "Help me choose where to stay for a first trip to Los Angeles in [travel month] with a budget of [budget in rupees] per night. Compare hotels, homestays and rentals near Hollywood, Santa Monica beach, and the Griffith Observatory, and list what to check before booking." },
     { title: "Getting around Los Angeles", text: "Plan my local travel for a first trip to Los Angeles in [travel month]. Compare a rental car, taxis and public transport for reaching Hollywood, Santa Monica beach, and the Griffith Observatory, with rough costs in rupees, and say which option suits a family best." },
     { title: "Mistakes to avoid in Los Angeles", text: "List the common mistakes first-timers make on a first trip to Los Angeles and how to avoid each one. Cover bookings, weather, money and timing, and add a warning about Hollywood, Santa Monica beach, and the Griffith Observatory that most people miss. Keep the advice simple and practical." },
+  ],
+  "uttarakhand-travel": [
+    { title: "Permits and entry rules for Rishikesh", text: "Explain the permits and entry rules for visiting Rishikesh in simple words. Say which papers I need, where to get them, and how long they take. This is general information only, not legal advice, so I should check the latest official rules before I travel." },
+    { title: "Plan a 3-day trip to Haridwar", text: "Plan a relaxed 3-day trip to Haridwar for [number of people]. Give me a day-wise plan with the best places to visit, simple stays and easy travel between spots. Add one local food stop each day and end with a rough budget estimate in rupees for the whole trip." },
+    { title: "Plan a weekend getaway to Haridwar", text: "Plan a simple weekend getaway to Haridwar from [home city] for [number of people]. Cover the best route, where to stay for two nights, and the top things to do on Saturday and Sunday. Keep the pace easy and end with a total budget estimate in rupees." },
   ],
   "uttarakhandi-cuisine": [
     { title: "A gluten-free version of Kafuli", text: "Give me a gluten-free version of kafuli that is safe and tasty for someone who cannot eat wheat. List the swaps, the ingredients for [number of people], and the steps in order. This is general food information only and not medical advice." },
@@ -1929,6 +2049,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Daily schedule for weight loss for teenagers for a new mother", text: "Design a daily schedule for me, a new mother that supports weight loss for teenagers in [my town]. Include meal times, a walk, water breaks and sleep, using healthy habits for a teenager, without strict dieting, and keep the schedule flexible for busy or tiring days. Note: this is general information only, not medical advice." },
     { title: "Plan belly fat habits for a night-shift worker", text: "Help me plan a three-day routine for belly fat habits for me, a night-shift worker with a budget of [₹ 1000 a week]. Include food, movement and sleep, use daily habits like walking, less sugar and better sleep, and keep every step small, safe and easy to follow each day. Note: this is general information only, not medical advice." },
     { title: "Plan keeping weight off for a new mother", text: "Help me plan a weekly routine for keeping weight off for me, a new mother in [my town]. Include food, movement and sleep, use habits that help me stay at my weight after losing it, and keep every step small, safe and easy to follow each day. Note: this is general information only, not medical advice." },
+  ],
+  "west-bengal-travel": [
+    { title: "Stay options near Victoria Memorial visit", text: "Suggest places to stay near Victoria Memorial visit in West Bengal for [number] people with a budget of [₹amount] per night. Include one hotel, one guesthouse and one homestay, with what each offers, and tips to pick a safe and clean place." },
+    { title: "Food guide for Victoria Memorial visit", text: "Make a food guide for Victoria Memorial visit in West Bengal. List 6 local dishes to try, where to find them, and one Jain-friendly or vegetarian option at each stop. Add rough prices and a tip on food safety for a first-time visitor." },
+    { title: "Family trip to Victoria Memorial visit with kids", text: "Plan a family trip to Victoria Memorial visit in West Bengal with [two children aged 6 and 10]. Suggest kid-friendly activities, safe places to rest, and easy meal options. Keep travel times short and add one fun activity the children will remember." },
   ],
   "wills": [
     { title: "Explain a trust vs a will in simple words", text: "Explain the difference between a trust and a will for a beginner in very simple words for a beginner in India. Add one common mistake to avoid. Use [my situation] as the example. Note: this is general information, not legal advice; please consult a lawyer." },
