@@ -1,8 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { GUIDES } from "@/lib/guides";
+import { SITE_URL, SITE_NAME } from "@/lib/util";
 
-export const metadata: Metadata = { title: "Learn AI: short beginner guides", description: "Short, plain-English guides to understand AI and start using it today.", alternates: { canonical: "/learn" } };
+export const metadata: Metadata = {
+  title: "Learn AI: short beginner guides",
+  description: "Short, plain-English guides to understand AI and start using it today.",
+  alternates: { canonical: "/learn" },
+  openGraph: { url: `${SITE_URL}/learn`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" },
+};
 
 export default function Learn() {
   return (

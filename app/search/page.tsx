@@ -4,8 +4,15 @@ import { CATEGORIES } from "@/lib/tools";
 import { searchEntries } from "@/lib/jobs";
 import { getEntries, hasDb, sql, ready, logError } from "@/lib/db";
 import ToolCard from "@/components/ToolCard";
+import { SITE_URL, SITE_NAME } from "@/lib/util";
 
-export const metadata: Metadata = { title: "Search AI tools", description: "Search beginner-friendly AI tools by task or name.", alternates: { canonical: "/search" } };
+export const metadata: Metadata = {
+  title: "Search AI tools",
+  description: "Search beginner-friendly AI tools by task or name.",
+  alternates: { canonical: "/search" },
+  robots: { index: false, follow: true },
+  openGraph: { url: `${SITE_URL}/search`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" },
+};
 export const dynamic = "force-dynamic";
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {

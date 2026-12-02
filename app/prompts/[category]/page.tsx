@@ -38,7 +38,7 @@ export async function generateMetadata({
     description: `25 free original ${c.name.toLowerCase()} prompts for beginners. ${c.blurb} Copy one and paste it into ChatGPT, Claude, Gemini or any AI tool. Free, no sign-up. The full 1,000-prompt pack is ₹999.`,
     alternates: { canonical: `/prompts/${c.slug}` },
     robots: cursor ? { index: false, follow: true } : undefined,
-        openGraph: { title: `25 free ${c.name} prompts`, description: c.blurb },
+        openGraph: { title: `25 free ${c.name} prompts`, description: c.blurb, url: `${SITE_URL}/prompts/${c.slug}` },
   };
 }
 

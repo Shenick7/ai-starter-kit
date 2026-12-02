@@ -8,7 +8,7 @@ import FaqBlock from "@/components/Faq";
 import { categoryFaqs } from "@/lib/faq";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd } from "@/lib/jsonld";
-import { SITE_URL } from "@/lib/util";
+import { SITE_URL, SITE_NAME } from "@/lib/util";
 
 export const revalidate = 300;
 export function generateStaticParams() { return CATEGORIES.map((c) => ({ slug: c.slug })); }
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const c = CATEGORIES.find((x) => x.slug === slug);
   if (!c) return {};
-  return { title: `Best AI tools to ${c.label.toLowerCase()} for beginners`, description: `${c.blurb} Beginner-friendly AI tools, how to start, and whether the free plan is enough.`, alternates: { canonical: `/category/${c.slug}` } };
+  return { title: `Best AI tools to ${c.label.toLowerCase()} for beginners`, description: `${c.blurb} Beginner-friendly AI tools, how to start, and whether the free plan is enough.`, alternates: { canonical: `/category/${c.slug}` }, openGraph: { url: `${SITE_URL}/category/${c.slug}`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" } };
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
