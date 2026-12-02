@@ -246,17 +246,19 @@ async function processBatch(
       select next_n from category_quota where category = ${category} for update
     `;
     let nextN = q.next_n;
-    // Exact + skeleton duplicates already in the library.
-    const contentHexes = prepared.map((p) => p.content);
-    const skeletonHexes = prepared.map((p) => p.skeleton);
+    // Exact + skeleton duplicates already in the library. Compare on hex
+    // strings (encode(...,'hex')) — postgres.js cannot pass a Buffer[] as
+    // a bytea[] parameter.
+    const contentHexes = prepared.map((p) => p.content.toString("hex"));
+    const skeletonHexes = prepared.map((p) => p.skeleton.toString("hex"));
     const existingContent = new Set(
-      (await tx<{ h: Buffer }[]>`select content_hash as h from prompts where content_hash = any(${contentHexes}::bytea[])`).map(
-        (r) => r.h.toString("hex"),
+      (await tx<{ h: string }[]>`select encode(content_hash, 'hex') as h from prompts where encode(content_hash, 'hex') = any(${contentHexes}::text[])`).map(
+        (r) => r.h,
       ),
     );
     const existingSkeleton = new Set(
-      (await tx<{ h: Buffer }[]>`select skeleton_hash as h from prompts where not retired and skeleton_hash = any(${skeletonHexes}::bytea[])`).map(
-        (r) => r.h.toString("hex"),
+      (await tx<{ h: string }[]>`select encode(skeleton_hash, 'hex') as h from prompts where not retired and encode(skeleton_hash, 'hex') = any(${skeletonHexes}::text[])`).map(
+        (r) => r.h,
       ),
     );
     // Near-duplicates: rows sharing any LSH band with a new prompt.
