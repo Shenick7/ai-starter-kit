@@ -43,6 +43,7 @@ export function websiteJsonLd() {
     "@graph": [
       {
         "@type": "WebSite",
+        "@id": "https://aikitstart.com/#website",
         name: SITE_NAME,
         url: SITE_URL,
         description:
@@ -50,6 +51,7 @@ export function websiteJsonLd() {
         publisher: { "@id": "https://aikitstart.com/#organization" },
       },
       organizationJsonLd(),
+      personJsonLd(),
     ],
   });
 }
@@ -74,7 +76,12 @@ export function worldRecordJsonLd(input: WorldRecordJsonLdInput) {
         url: "https://aikitstart.com/world-record",
         name: input.title,
         description: input.description,
-        isPartOf: { "@id": "https://aikitstart.com/#website" },
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": "https://aikitstart.com/#website",
+          name: SITE_NAME,
+          url: SITE_URL,
+        },
         about: { "@id": "https://aikitstart.com/world-record#dataset" },
       },
       {
@@ -103,11 +110,11 @@ export function worldRecordJsonLd(input: WorldRecordJsonLdInput) {
   });
 }
 
-/** ProfilePage for the founder page. mainEntity is the Person, by @id. */
+/** ProfilePage for the founder page. mainEntity is the full Person node. */
 export function profilePageJsonLd() {
   return context({
     "@type": "ProfilePage",
-    mainEntity: { "@id": personJsonLd()["@id"] },
+    mainEntity: personJsonLd(),
     url: "https://aikitstart.com/about/shenick-jain",
     name: "Shenick Jain",
   });
