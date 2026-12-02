@@ -4,9 +4,9 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, profilePageJsonLd } from "@/lib/jsonld";
 import { SITE_NAME } from "@/lib/util";
 
-const PAGE_TITLE = "Shenick Jain — founder of AI Starter Kit, Ambur, Tamil Nadu";
+const PAGE_TITLE = "Shenick Jain — Founder of AI Starter Kit, Ambur, Tamil Nadu";
 const PAGE_DESCRIPTION =
-  "Shenick Jain runs AI Starter Kit (aikitstart.com), a library of AI prompts and a beginner's guide to AI tools, and is attempting the world's largest prompt collection. Based in Ambur, Tamil Nadu, India.";
+  "Shenick Jain founded AI Starter Kit (aikitstart.com), a library of AI prompts and a beginner's guide to AI tools, and is attempting the world's largest prompt collection. Based in Ambur, Tamil Nadu, India.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -43,7 +43,7 @@ export default function ShenickJainPage() {
 
       <h2>Who he is</h2>
       <p>
-        AI Starter Kit is run by Shenick Jain from Ambur, Tamil Nadu, India. Shenick also runs
+        AI Starter Kit is founded by Shenick Jain from Ambur, Tamil Nadu, India. Shenick also runs
         SJ Tours and Travels and the family auto-parts shop, Arihant Auto Parts. He built this
         site because he kept getting the same question from friends, family and customers:
         &ldquo;Which AI tool should I use — and where do I start?&rdquo;
