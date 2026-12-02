@@ -1,5 +1,8 @@
-// Ingest queue drain. Called by Vercel Cron every 10 minutes — see
-// vercel.json — and can also be triggered manually with
+// Ingest queue drain. Called by Vercel Cron every 10 minutes WHILE A LOAD
+// IS SCHEDULED — the cron entry is added to vercel.json when Shenick
+// approves a load and removed when the load finishes, so Neon can scale to
+// zero when no load is running (see docs/vercel-ingest.md, "Neon
+// scale-to-zero"). It can also be triggered manually with
 // curl -H "Authorization: Bearer $CRON_SECRET" https://aikitstart.com/api/cron/ingest
 //
 // This is the server-side path that lets the refill submit batches WITHOUT

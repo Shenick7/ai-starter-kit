@@ -47,19 +47,43 @@ them server-side with no token involved at any point:
    produces an approved batch (JSONL, 500–5,000 rows) and a `batch_id`
    UUID, saved locally. Failed batches are parked and rewritten fresh,
    never re-sent under a new `batch_id`.
-2. **Enqueue.** A GitHub Actions run on a temp branch (the same one-off
-   pattern the section-1 stages used — no new permanent workflow) inserts
-   ONE row into `ingest_queue` using the existing
-   `DATABASE_URL_UNPOOLED` repo secret: `batch_id`, `agent_id`,
-   `category`, `rows` (a JSON array of `{ title, body, use_case?,
-   sub_topic? }`), `status = 'pending'`. No `INGEST_SECRET` is needed to
-   enqueue, and no new secret is created.
-3. **Drain.** Vercel Cron calls `GET /api/cron/ingest` every 10 minutes
-   (see `vercel.json`). The route claims ONE pending row
-   (`FOR UPDATE SKIP LOCKED`, so overlapping invocations never claim the
-   same row) and calls `processBatch` IN-PROCESS — the same function the
-   route uses. No Bearer token is sent or checked on this path; the cron
-   itself is authenticated by `CRON_SECRET` (see below).
+2. **Enqueue — PROPOSAL ONLY, not built yet.** How an approved batch
+   gets into `ingest_queue` is still to be decided, and Shenick chooses
+   the path. The earlier idea (a GitHub Actions run using
+   `DATABASE_URL_UNPOOLED` to insert the batch) is NOT used: it would
+   run SQL from a workflow using a database secret, let anyone with push
+   access write to the queue (bypassing the ingest secret and the gate),
+   and it is the wrong place for prompt batches (the brief's step 0
+   forbids committing prompt files to the repo). Two candidate paths,
+   neither built yet:
+   - **(A) Generation inside Vercel.** The prompt generation itself
+     runs as a Vercel function/cron (calling an LLM API with a key
+     stored in Vercel env vars), and the function writes approved
+     batches straight into `ingest_queue` in-process. Nothing leaves
+     Vercel, nothing is committed to GitHub, and no database secret is
+     involved. Needs: an LLM API key in Vercel (a new env var) and a
+     decision on the LLM cost — both need Shenick's OK.
+   - **(B) Private Vercel Blob upload.** The refill pipeline uploads
+     the approved batch (JSONL) to a private Vercel Blob store, and the
+     cron reads the blob, validates it, and enqueues it (or processes it
+     directly through `processBatch`). Nothing is committed to GitHub,
+     and no database secret leaves Vercel. Needs: a Blob store and an
+     upload token (a new Vercel-managed secret, scoped to storage, not
+     to the database) — both need Shenick's OK, and Blob usage is
+     billed, so the cost needs his OK too.
+   Each enqueue run needs Shenick's explicit OK, and he chooses the
+   path. Until he does, the queue stays empty and the cron drains
+   nothing.
+3. **Drain — only while a load is scheduled.** Vercel Cron calls
+   `GET /api/cron/ingest` every 10 minutes, but ONLY while a load is
+   scheduled: the cron entry is added to `vercel.json` when Shenick
+   approves a load and removed when the load finishes (see "Neon
+   scale-to-zero" below). While it is enabled, the route claims ONE
+   pending row (`FOR UPDATE SKIP LOCKED`, so overlapping invocations
+   never claim the same row) and calls `processBatch` IN-PROCESS — the
+   same function the route uses. No Bearer token is sent or checked on
+   this path; the cron itself is authenticated by `CRON_SECRET` (see
+   below).
 4. **Record.** On success the queue row is marked `done` with the
    `BatchResult` stored in `result`. On failure the row goes back to
    `pending` (attempts incremented) for the next run, or to `failed`
@@ -94,6 +118,54 @@ the POST route still works (it does not need the queue table).
   returns 503 when `CRON_SECRET` is unset and 401 on a mismatch (fail
   closed, the same pattern as `app/api/cron/newsletter/route.ts`).
 
+## Neon scale-to-zero
+
+Neon scales its compute to zero after a few minutes with no queries, so
+an idle site costs nothing for compute. A standing cron that hits the
+database every 10 minutes — even when the queue is empty, and even
+before the queue migration is applied (when the claim query fails and the
+route returns 503) — would wake Neon every 10 minutes and stop it from
+scaling to zero, costing compute hours for nothing.
+
+So there is NO standing ingest cron in this PR: `vercel.json` is
+unchanged (only the newsletter cron). The `/api/cron/ingest` route exists
+in the code, but Vercel never invokes it until the cron entry is added.
+When Shenick approves a load, the entry
+`{"path": "/api/cron/ingest", "schedule": "*/10 * * * *"}` is added to
+`vercel.json` (a small deploy) for the duration of the load, and removed
+when the load finishes. Neon is only woken while a load is actually
+running. The alternative — a standing hourly cron — was not chosen,
+because an hourly database hit still wakes Neon every hour and prevents
+a full scale-to-zero.
+
+## Fixed worker pool (brief section 1a)
+
+The brief says a small fixed pool of 2–4 workers is the only thing that
+talks to Neon. The cron path respects that: it processes ONE batch per
+invocation, and `FOR UPDATE SKIP LOCKED` means overlapping invocations
+never process the same row, so at most one cron batch is being ingested
+at a time. The POST route is used by ONE caller only, in sequence (a
+single operator submitting one batch at a time) — it is not a
+multi-caller endpoint, so it never runs concurrently. Together, concurrent
+ingest workers stay at or below the cap (in practice: at most 1 via the
+cron plus at most 1 sequential POST caller). The in-memory per-agent rate
+limit (5/min) and queue-depth guard (max 10) are per warm instance and
+are a backstop only; the database-side guards (advisory lock, quota,
+idempotency, `ON CONFLICT`) are what actually prevent overshoot. If a
+second POST caller is ever added, a database-backed concurrency cap must
+be implemented first.
+
+## Request body limit
+
+Vercel caps a function's request body at about 4.5 MB, so a 20 MB limit
+on the route could never be reached — a large batch would get a platform
+413 before the route runs. The POST route therefore enforces a 4 MB body
+limit. A safe batch size for the POST path is 2,000 rows or fewer: a
+5,000-row batch of max-size prompts is about 2.5–3 MB, which fits, but
+2,000 rows leaves ample headroom. The queue/cron path has no HTTP body
+limit (rows are stored as JSONB in the database), so it can take the
+full 5,000 rows per batch.
+
 ## Serverless constraints
 
 - **Timeout (`maxDuration = 60`).** Both the route and the cron set
@@ -113,13 +185,6 @@ the POST route still works (it does not need the queue table).
   `pg_advisory_xact_lock`, which is transaction-scoped, so it works
   through PgBouncer in transaction mode (the lock is released when the
   transaction ends, which is exactly the lease the brief wants).
-- **In-memory guards are best-effort in serverless.** The per-agent rate
-  limit (5/min) and the queue-depth guard (max 10) live in module memory,
-  so they are per warm instance and reset on a cold start. They are a
-  backstop, not the safety: the database-side guards (advisory lock,
-  quota, idempotency, `ON CONFLICT`) are what actually prevent
-  overshoot, and they hold on every instance.
-
 ## The 0.5 threshold gate (must be satisfied before any real batch)
 
 The near-duplicate threshold (`NEAR_DUPLICATE_JACCARD = 0.5` in
@@ -134,17 +199,22 @@ is posted separately, and the first real batch waits for it.
 - Does not set, create, change, read, or overwrite any env var
   (`INGEST_SECRET`, `REVALIDATE_SECRET`, and `CRON_SECRET` are all used
   as they already exist in Vercel).
-- Does not create a new secret, workflow, or paid service. The cron entry
-  in `vercel.json` is the only new scheduled job, and cron jobs are
-  included in the current Vercel plan.
+- Does not create a new secret, workflow, or paid service, and adds no
+  standing cron entry (the ingest cron entry is added to `vercel.json`
+  only when a load is scheduled, then removed — see "Neon
+  scale-to-zero").
+- Does not build the enqueue path. The two candidate paths (generation
+  inside Vercel, private Vercel Blob upload) are a proposal only, for
+  Shenick to choose; each enqueue run needs his explicit OK.
 - Does not write to the database (the queue migration file is included
   but NOT applied) and does not run the refill.
 - Does not delete or change `scripts/ingest-worker.ts`. It is the legacy
   standalone path and stays as-is. That means there are now TWO copies of
   `processBatch` (this PR's `lib/ingest-core.ts` and the worker's own);
-  they are byte-identical today and must be kept in sync until a
-  follow-up PR (needs Shenick's OK) rewires the worker to import
-  `lib/ingest-core.ts`. Do not change the gate in one place without
-  changing it in the other.
+  they are identical except for the one line inside `processBatch` that
+  passes the `sql` client through to `requireKnownCategory`, and must be
+  kept in sync until a follow-up PR (needs Shenick's OK) rewires the
+  worker to import `lib/ingest-core.ts`. Do not change the gate in one
+  place without changing it in the other.
 - Does not call the revalidate endpoint per batch, and does not touch the
   refill, PR #23, or any GAI PR.
