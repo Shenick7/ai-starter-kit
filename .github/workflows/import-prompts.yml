@@ -1,0 +1,28 @@
+name: Import prompts (JSONL)
+
+# Manual import of a prompt batch into Neon Postgres.
+# Run from the Actions tab (or `gh workflow run`) with the JSONL file path.
+# The JSONL file must already be in the repo (committed temporarily for the run).
+# Uses the DATABASE_URL_UNPOOLED repo secret. The importer upserts by prompt id,
+# so re-running the same file is safe (rows are updated, not duplicated).
+
+on:
+  workflow_dispatch:
+    inputs:
+      jsonl:
+        description: "JSONL file in the repo to import (one prompt per line)"
+        required: true
+        default: "wave6.jsonl"
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run prompts:import -- --file "${{ inputs.jsonl }}"
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
