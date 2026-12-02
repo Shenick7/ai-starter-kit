@@ -47,20 +47,28 @@ insert into prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order
 on conflict (slug) do nothing;
 
 -- 300 generated rows across the two categories. Bodies are long enough to
--- pass the quality floor (25-60 words) and distinct enough not to collide.
+-- pass the quality floor (25-60 words) and genuinely distinct: each row
+-- uses a different (verb, topic) word pair, so no two generated rows share
+-- a skeleton (the skeleton replaces digits with #, so varying only the
+-- number would make all of them template-swaps of each other).
 insert into prompts (public_id, category, title, body, use_case, is_free, sort_key)
 select
   'test-category-' || lpad(g::text, 4, '0'),
   'test-category',
   'Test prompt number ' || g || ' for the migration test run',
-  'Write a clear step by step plan for task number ' || g || ' in the test category. '
+  'Write a clear step by step plan to ' || v || ' a ' || t || ' for a complete beginner. '
     || 'Cover what to prepare first, the exact order of the steps, how long each step takes, '
     || 'and the one common mistake to avoid. Keep the answer short, practical and easy to follow '
-    || 'for a complete beginner who has never done this before.',
+    || 'for someone who has never done this before.',
   'testing',
   g <= 25,
   g
 from generate_series(1, 200) g
+cross join lateral (
+  select
+    (array['plan','organise','write','design','prepare','review','build','create','draft','schedule'])[(g % 10) + 1] as v,
+    (array['garden','kitchen','trip','budget','party','wedding','move','study','workout','event','website','resume','meal','picnic','office','class','project','habit','routine','playlist'])[((g / 10) % 20) + 1] as t
+) w
 on conflict (public_id) do nothing;
 
 insert into prompts (public_id, category, title, body, use_case, is_free, sort_key)
@@ -68,13 +76,18 @@ select
   'test-category-2-' || lpad(g::text, 4, '0'),
   'test-category-2',
   'Second category prompt number ' || g || ' for the migration test run',
-  'Explain concept number ' || g || ' in the second test category in simple words. '
+  'Explain how to ' || v || ' the ' || t || ' in simple words for a complete beginner. '
     || 'Cover what it means, why it matters, a small example, and what to do first. '
-    || 'Keep the answer short, clear and easy to follow for a complete beginner.',
+    || 'Keep the answer short, clear and easy to follow for someone who has never done this before.',
   'testing',
   g <= 25,
   g
 from generate_series(1, 100) g
+cross join lateral (
+  select
+    (array['explain','describe','summarise','compare','outline','introduce','clarify','define','illustrate','discuss'])[(g % 10) + 1] as v,
+    (array['photos','rivers','trains','markets','festivals','recipes','languages','seasons','tools','stories'])[((g / 10) % 10) + 1] as t
+) w
 on conflict (public_id) do nothing;
 
 -- Exact duplicate pair: same body, different public_id. The retire stage
