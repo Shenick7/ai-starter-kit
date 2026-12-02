@@ -73,7 +73,7 @@ export default async function MethodologyPage() {
 
       <h2>What is attempted</h2>
       <p>
-        AI Starter Kit, run by Shenick Jain, is working towards a record for the largest collection of AI prompts on one website. No record body has certified this yet. We plan to propose a record to Limca Book of Records and Guinness World Records. Neither has accepted or certified anything yet.
+        AI Starter Kit, founded by Shenick Jain, is working towards a record for the largest collection of AI prompts on one website. No record body has certified this yet. We plan to propose a record to Limca Book of Records and Guinness World Records. Neither has accepted or certified anything yet.
       </p>
 
       <h2>What is counted</h2>
