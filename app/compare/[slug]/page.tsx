@@ -54,7 +54,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
             <tr><th>What the free plan includes</th>{tools.map((t) => <td key={t.slug}>{t.freePlan}</td>)}</tr>
             <tr><th>Best for</th>{tools.map((t) => <td key={t.slug}>{catOf(t)?.label ?? "—"}</td>)}</tr>
             <tr><th>How to start</th>{tools.map((t) => <td key={t.slug}>{t.start[0]}</td>)}</tr>
-            <tr><th></th>{tools.map((t) => <td key={t.slug}><a className="btn" href={`/go/${t.slug}`} rel="noopener">Open {t.name} ↗</a></td>)}</tr>
+            <tr><th></th>{tools.map((t) => <td key={t.slug}><a className="btn" href={`/go/${t.slug}`} rel="sponsored ugc nofollow">Open {t.name} ↗</a></td>)}</tr>
           </tbody>
         </table>
       </div>
