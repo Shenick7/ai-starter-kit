@@ -13,6 +13,7 @@ const PHASE_1 = new Date("2026-11-13T00:00:00.000Z");
 const PHASE_2 = new Date("2026-11-13T00:00:00.000Z");
 const PHASE_3 = new Date("2026-11-14T00:00:00.000Z");
 const PHASE_5 = new Date("2026-11-14T00:00:00.000Z");
+const METHODOLOGY = new Date("2026-12-03T00:00:00.000Z");
 
 const FIXED: [string, Date][] = [
   ["", LAUNCH],
@@ -31,6 +32,7 @@ const FIXED: [string, Date][] = [
   ["/world-record", PHASE_5],
   ["/about/shenick-jain", PHASE_5],
   ["/press", PHASE_5],
+  ["/world-record/methodology", METHODOLOGY],
 ];
 
 export type SitemapEntry = { loc: string; lastmod: string };
