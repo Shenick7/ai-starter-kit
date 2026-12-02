@@ -12,7 +12,13 @@ set -a && source .env.local && set +a
 npm run prompts:import -- --file prompts.jsonl --fast
 ```
 
-Use the **unpooled** URL. The script reads `DATABASE_URL_UNPOOLED` or `POSTGRES_URL_NON_POOLING` first, then `DATABASE_URL`. `COPY` does not work through the Neon pooler (a host containing `pooler`).
+Use the **unpooled** URL in `DATABASE_URL_NON_POOLING`. That is the variable this script reads first. `COPY` does not work through the Neon pooler (a host containing `pooler`).
+
+```bash
+export DATABASE_URL_NON_POOLING="postgresql://…@ep-….region.aws.neon.tech/neondb?sslmode=require"
+```
+
+If `DATABASE_URL_NON_POOLING` is unset, the script falls back to `DATABASE_URL_UNPOOLED`, then `POSTGRES_URL_NON_POOLING`, then `DATABASE_URL`. Prefer `DATABASE_URL_NON_POOLING`.
 
 `--fast` drops the search indexes during the load and rebuilds them at the end. Use it for a large first load. Leave it off for a small update.
 
@@ -71,7 +77,7 @@ Groups are the top of the browse page (Create, Food, Travel, and so on). A categ
 
 `lib/prompts.ts` is only the fallback catalog for when the database has no category rows yet. `npm run build` refreshes `data/prompt-categories.json` from it. Do not hand-edit the JSON files.
 
-Optional: add three preview samples for a slug in `components/PackBuyPanel.tsx` if you want them in the buy panel. The category page works without that.
+Optional: add three preview samples for a slug in `lib/pack-previews.ts`. That file is server-only. Do not put sample text in `components/PackBuyPanel.tsx` or any file with `"use client"` — CI fails if the category-page client chunk grows past 32 KB, or if a preview sentence shows up in client JavaScript. The category page works without samples.
 
 Do not add prompt bodies to a page component. Pages read the database, one page at a time.
 

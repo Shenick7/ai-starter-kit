@@ -1,6 +1,7 @@
 // Fails if the client JavaScript for the built site still contains the prompt
 // library. Paid prompt text must not appear under .next at all, except the
-// three preview samples hardcoded in PackBuyPanel.
+// Preview samples are server-rendered from lib/pack-previews.ts and must not
+// appear in client JavaScript. scripts/check-category-chunk.mjs enforces that.
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 

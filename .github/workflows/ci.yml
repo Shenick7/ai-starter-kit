@@ -25,3 +25,5 @@ jobs:
         run: npx tsx scripts/check-prompt-logic.ts
       - name: Client bundle does not contain the prompt library
         run: node scripts/check-prompt-bundle.mjs
+      - name: Category page client chunk stays small
+        run: node scripts/check-category-chunk.mjs
