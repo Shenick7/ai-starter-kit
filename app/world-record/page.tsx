@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getPromptStats } from "@/lib/prompt-store";
 import JsonLd from "@/components/JsonLd";
 import { worldRecordJsonLd } from "@/lib/jsonld";
+import { SITE_NAME } from "@/lib/util";
 
 export const revalidate = 300;
 
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const stats = await getPromptStats();
   const description = recordDescription(stats);
   return {
-    title: PAGE_TITLE,
+    title: { absolute: PAGE_TITLE },
     description,
     alternates: { canonical: "/world-record" },
     openGraph: {
@@ -24,6 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       url: "https://aikitstart.com/world-record",
       type: "website",
+      siteName: SITE_NAME,
       images: [{ url: "/opengraph-image", alt: PAGE_TITLE }],
     },
     twitter: {
