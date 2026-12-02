@@ -50,7 +50,10 @@ export async function POST(req: NextRequest) {
   if (tags.length === 0) {
     return NextResponse.json({ error: "no valid tags" }, { status: 400 });
   }
-  for (const tag of tags) revalidateTag(tag);
+  // Next.js 16: revalidateTag requires a cacheLife profile as the second
+  // argument. "max" is the recommended profile — stale content is served
+  // while the fresh data loads in the background (the old behaviour).
+  for (const tag of tags) revalidateTag(tag, "max");
   // Next.js 16 requires the second argument ("page" | "layout").
   for (const path of PATHS) revalidatePath(path, "page");
   return NextResponse.json({ revalidated: true, tags, paths: PATHS });
