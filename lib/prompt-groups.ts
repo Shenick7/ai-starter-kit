@@ -16,8 +16,8 @@ export const PROMPT_GROUPS: PromptGroup[] = [
   { slug: "family", name: "Family", emoji: "👨‍👩‍👧", blurb: "Parents, relationships and celebrations.", sort: 90 },
   { slug: "faith", name: "Faith & festivals", emoji: "🪔", blurb: "Festivals, worship and quiet time.", sort: 100 },
   { slug: "life", name: "Everyday life", emoji: "🌱", blurb: "Habits, fun, pets and the world around you.", sort: 110 },
-  { slug: "sports", name: "Sports", emoji: "🏅", blurb: "Sports, games and fitness.", sort: 115 },
-  { slug: "animals", name: "Animals", emoji: "🐾", blurb: "Animals, pets and wildlife.", sort: 118 },
+  { slug: "sports", name: "Sports", emoji: "🏅", blurb: "Cricket, football, fitness training and outdoor sports.", sort: 115 },
+  { slug: "animals", name: "Animals", emoji: "🐾", blurb: "Animals and wildlife.", sort: 118 },
   { slug: "more", name: "More", emoji: "✨", blurb: "Everything else.", sort: 120 },
 ];
 
