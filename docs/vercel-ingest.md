@@ -157,14 +157,12 @@ be implemented first.
 
 ## Request body limit
 
-Vercel caps a function's request body at about 4.5 MB, so a 20 MB limit
-on the route could never be reached — a large batch would get a platform
-413 before the route runs. The POST route therefore enforces a 4 MB body
-limit. A safe batch size for the POST path is 2,000 rows or fewer: a
-5,000-row batch of max-size prompts is about 2.5–3 MB, which fits, but
-2,000 rows leaves ample headroom. The queue/cron path has no HTTP body
-limit (rows are stored as JSONB in the database), so it can take the
-full 5,000 rows per batch.
+Vercel caps a function's request body at about 4.5 MB, so a large batch
+would get a platform 413 before the route runs. The POST route therefore
+enforces a 4 MB body limit. A safe batch size for the POST path is 2,000
+rows or fewer. The queue/cron path has no HTTP body limit (rows are
+stored as JSONB in the database), so it can take the full 5,000 rows per
+batch.
 
 ## Serverless constraints
 

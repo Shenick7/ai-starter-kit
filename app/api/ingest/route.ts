@@ -58,10 +58,9 @@ export const maxDuration = 60;
 
 // Vercel caps a function's request body at about 4.5 MB, so the route
 // enforces a 4 MB limit (a platform 413 would otherwise fire before the
-// route runs). A safe batch size for this path is 2,000 rows or fewer — a
-// 5,000-row batch of max-size prompts is about 2.5–3 MB, which fits, but
-// 2,000 rows leaves ample headroom. The queue/cron path has no HTTP body
-// limit (rows are stored as JSONB), so it can take the full 5,000 rows.
+// route runs). A safe batch size for this path is 2,000 rows or fewer.
+// The queue/cron path has no HTTP body limit (rows are stored as JSONB),
+// so it can take the full 5,000 rows.
 // The POST route is used by ONE caller only, in sequence (a single
 // operator submitting one batch at a time). It is not a multi-caller
 // endpoint: the fixed worker pool (brief section 1a, 2–4 workers) is
