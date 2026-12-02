@@ -7,9 +7,9 @@ export type PromptGroup = { slug: string; name: string; emoji: string; blurb: st
 export const PROMPT_GROUPS: PromptGroup[] = [
   { slug: "create", name: "Create", emoji: "🎨", blurb: "Art, design, music and making things.", sort: 10 },
   { slug: "food", name: "Food", emoji: "🍳", blurb: "Cooking, baking and what to eat.", sort: 20 },
-  { slug: "travel", name: "Travel", emoji: "✈️", blurb: "Trips, tickets and getting there.", sort: 30 },
+  { slug: "travel-trips", name: "Travel", emoji: "✈️", blurb: "Trips, tickets and getting there.", sort: 30 },
   { slug: "money", name: "Money", emoji: "💰", blurb: "Budgets, tax, saving and shopping.", sort: 40 },
-  { slug: "health", name: "Health", emoji: "💪", blurb: "Body, food, sleep and calm.", sort: 50 },
+  { slug: "health-body", name: "Health", emoji: "💪", blurb: "Body, food, sleep and calm.", sort: 50 },
   { slug: "home", name: "Home", emoji: "🏠", blurb: "The house, repairs and daily living.", sort: 60 },
   { slug: "learn", name: "Learn", emoji: "📚", blurb: "Study, languages and skills.", sort: 70 },
   { slug: "work", name: "Work", emoji: "💼", blurb: "Business, jobs and writing.", sort: 80 },
@@ -23,9 +23,9 @@ const BY_SLUG = new Map(PROMPT_GROUPS.map((g) => [g.slug, g]));
 
 const RULES: [RegExp, string][] = [
   [/food|cook|bake|tiffin|snack|sweet|pickle|spice|juice|tea-coffee|fasting|restaurant/, "food"],
-  [/travel|beach|hill-station|road-trip|honeymoon|visa|passport|tirumala|char-dham/, "travel"],
+  [/travel|beach|hill-station|road-trip|honeymoon|visa|passport|tirumala|char-dham/, "travel-trips"],
   [/finance|invest|saving-money|insurance|loan|upi|retirement|gold|crypto|tax|account|gst|shop/, "money"],
-  [/health|fitness|diet|weight|sleep|diabetes|pregnan|baby|child-health|eye-care|dental|ayur|yoga|mental/, "health"],
+  [/health|fitness|diet|weight|sleep|diabetes|pregnan|baby|child-health|eye-care|dental|ayur|yoga|mental/, "health-body"],
   [/home|plumb|electric|carpent|house-paint|appliance|solar|security|vastu|feng|pest|^water$|housewarm|moving/, "home"],
   [/learn|exam|teach|language|science|history|coding|math|english|hindi|tamil|sanskrit|geograph|civic|econom|typing|handwrit|memory|debate|quiz|sign-language/, "learn"],
   [/business|^hr$|market|seo|social|writing|ecommerce|freelanc|career|youtube|podcast|blog|legal|negotiat|speaking/, "work"],
