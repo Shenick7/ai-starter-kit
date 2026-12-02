@@ -11,6 +11,13 @@
 // CREATE INDEX CONCURRENTLY cannot run inside a transaction block, so every
 // statement runs in its own transaction. The run prints SHOW max_connections
 // first so the live connection limit is on the record.
+//
+// INVALID indexes: if a previous CREATE INDEX CONCURRENTLY failed, it leaves
+// an INVALID index behind, and a later CREATE INDEX IF NOT EXISTS silently
+// skips rebuilding it (the name already exists). Before the index stage, this
+// runner drops any INVALID index named prompts_content_hash_uq,
+// prompts_skeleton_hash_uq or prompt_lsh_lookup, so the build is retried.
+// Check pg_index.indisvalid after the run to confirm all three are valid.
 
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -19,6 +26,8 @@ import postgres from "postgres";
 import { runBackfill } from "./backfill-hashes";
 
 const here = dirname(fileURLToPath(import.meta.url));
+
+const INDEX_NAMES = ["prompts_content_hash_uq", "prompts_skeleton_hash_uq", "prompt_lsh_lookup"];
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(name);
@@ -53,6 +62,35 @@ async function runSqlFile(sql: ReturnType<typeof postgres>, file: string): Promi
   console.log(`ran ${statements.length} statements from ${file}`);
 }
 
+async function dropInvalidIndexes(sql: ReturnType<typeof postgres>): Promise<void> {
+  const rows = await sql<{ indexrelid: string; indexname: string }[]>`
+    select c.oid::text as indexrelid, c.relname as indexname
+    from pg_index i join pg_class c on c.oid = i.indexrelid
+    where c.relname = any(${INDEX_NAMES}) and not i.indisvalid
+  `;
+  for (const r of rows) {
+    console.log(`dropping INVALID index ${r.indexname} so it can be rebuilt`);
+    await sql.unsafe(`drop index if exists "${r.indexname}"`);
+  }
+  if (!rows.length) console.log("no INVALID section-1 indexes found");
+}
+
+async function checkIndexesValid(sql: ReturnType<typeof postgres>): Promise<void> {
+  const rows = await sql<{ indexname: string; valid: boolean }[]>`
+    select c.relname as indexname, i.indisvalid as valid
+    from pg_index i join pg_class c on c.oid = i.indexrelid
+    where c.relname = any(${INDEX_NAMES})
+  `;
+  for (const r of rows) {
+    console.log(`index ${r.indexname}: valid=${r.valid}`);
+    if (!r.valid) throw new Error(`index ${r.indexname} is INVALID after the build; drop it and re-run the index stage`);
+  }
+  const found = new Set(rows.map((r) => r.indexname));
+  for (const name of INDEX_NAMES) {
+    if (!found.has(name)) throw new Error(`index ${name} was not created`);
+  }
+}
+
 async function main(): Promise<void> {
   const stage = arg("--stage") || "all";
   const confirm = arg("--confirm") || "";
@@ -78,17 +116,20 @@ async function main(): Promise<void> {
     }
     if (stage === "backfill" || stage === "all") {
       const result = await runBackfill();
-      console.log(`backfill done updated=${result.updated} duplicates=${result.duplicates}`);
-      if (result.duplicates > 0) {
-        console.error(
-          "Exact duplicates exist. Retire them (publishing brief section G) before the unique-index stage, " +
-            "or the prompts_content_hash_uq build will fail.",
+      console.log(
+        `backfill done updated=${result.updated} retired_exact=${result.retiredExact} retired_skeleton=${result.retiredSkeleton}`,
+      );
+      if (result.retiredExact > 0 || result.retiredSkeleton > 0) {
+        console.log(
+          "NOTE: duplicates were retired (never deleted) by the backfill and their hashes cleared, " +
+            "so the unique indexes can now be built. Counts above are the retired rows.",
         );
-        if (stage === "all") process.exit(2);
       }
     }
     if (stage === "indexes" || stage === "all") {
+      await dropInvalidIndexes(sql);
       await runSqlFile(sql, "migrate-section-1-indexes.sql");
+      await checkIndexesValid(sql);
     }
     console.log(`migration stage=${stage} done`);
   } finally {

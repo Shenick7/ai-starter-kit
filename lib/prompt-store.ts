@@ -1,8 +1,7 @@
 import "server-only";
 import { hasDb, sql as db } from "./db";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
-import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, searchCategories, searchPromptPage, countChildCategories, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
-import { previewSamplesFor } from "./pack-previews";
+import { listCategoryPage, listChildCategories, listGroups, previewTitles as dbPreviewTitles, readCategory, readPromptStats, searchCategories, searchPromptPage, countChildCategories, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { fallbackCategoryPage, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
 import { groupForSlug, PROMPT_GROUPS } from "./prompt-groups";
@@ -194,21 +193,5 @@ export async function categoryPreviewTitles(category: string, n = 5): Promise<st
   } catch (e) {
     console.error("categoryPreviewTitles", e);
     return fallbackPreviewTitles(category, n);
-  }
-}
-
-// The three full preview prompts (title + text) for a category, read from the
-// database (brief section 1d). Falls back to lib/pack-previews.ts only when
-// the database is not loaded; the file is not grown any more and is not
-// deleted in this PR (removal is a separate step after the DB path is
-// verified live).
-export async function categoryPreviewSamples(category: string): Promise<{ title: string; text: string }[]> {
-  const state = await databaseIsLoaded();
-  if (!state.loaded) return previewSamplesFor(category);
-  try {
-    return await timed((tx) => dbPreviewSamples(tx, category));
-  } catch (e) {
-    console.error("categoryPreviewSamples", e);
-    return previewSamplesFor(category);
   }
 }

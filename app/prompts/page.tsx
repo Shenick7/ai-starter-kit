@@ -13,12 +13,12 @@ import PromptCard from "@/components/PromptCard";
 
 export const revalidate = 3600;
 
-const cachedStats = unstable_cache(() => getPromptStats(), ["prompt-stats-v3"], { revalidate: 3600, tags: ["prompt-stats"] });
-const cachedGroups = unstable_cache(() => listBrowseGroups(), ["prompt-groups-v2"], { revalidate: 3600, tags: ["prompt-groups"] });
+const cachedStats = unstable_cache(() => getPromptStats(), ["prompt-stats-v3"], { revalidate: 3600 });
+const cachedGroups = unstable_cache(() => listBrowseGroups(), ["prompt-groups-v2"], { revalidate: 3600 });
 const cachedGroupPage = unstable_cache(
   (group: string, cursor: string) => listBrowseCategories(group, cursor || null),
   ["prompt-group-page-v2"],
-  { revalidate: 3600, tags: ["prompt-groups"] },
+  { revalidate: 3600 },
 );
 const cachedCategorySearch = unstable_cache(
   (q: string) => searchBrowseCategories(q),
