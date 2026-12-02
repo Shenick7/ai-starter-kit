@@ -14,7 +14,7 @@ export function websiteJsonLd() {
     name: SITE_NAME,
     url: SITE_URL,
     description:
-      "Beginner-friendly AI tools sorted by task, with plain-English how-to-start steps and honest answers on whether the free plan is enough.",
+      "The world's largest prompt collection: over 11 lakh original prompts in 1,000+ categories. Beginner-friendly AI tools sorted by task, with plain-English how-to-start steps and honest answers on whether the free plan is enough.",
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     potentialAction: {
       "@type": "SearchAction",
