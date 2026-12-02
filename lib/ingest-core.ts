@@ -1,0 +1,444 @@
+// Ingest core shared by the Vercel ingest route (app/api/ingest/route.ts)
+// and the ingest cron (app/api/cron/ingest/route.ts).
+//
+// MOVED VERBATIM from scripts/ingest-worker.ts (main head 02d99787):
+// processBatch, requireKnownCategory, parseJsonl, secretMatches, the
+// per-agent rate limit, the queue-depth guard, and the batch constants are
+// copied word-for-word from the worker. The ONLY change is that the
+// postgres client is a parameter (Sql) instead of the worker's module-level
+// client, so the Vercel route can pass the app's pooled client
+// (lib/db.ts sql(), which uses the pooled DATABASE_URL) while the worker
+// keeps its own unpooled client. The function BODIES are identical —
+// verified by diffing this file against scripts/ingest-worker.ts.
+//
+// The worker file is deliberately left UNCHANGED in this PR (it is the
+// legacy standalone path). That means there are now TWO copies of
+// processBatch: this one (the live path, used by the Vercel route/cron)
+// and the worker's own. They must be kept in sync until a follow-up PR
+// (needs Shenick's OK) rewires the worker to import this module. Do not
+// change the gate in one place without changing it in the other.
+//
+// The 0.5 near-duplicate threshold (NEAR_DUPLICATE_JACCARD in lib/ingest.ts)
+// MUST be validated on 200 hand-labelled pairs before any real batch runs
+// through this core, and never raised above 0.7.
+import "server-only";
+
+import { timingSafeEqual } from "node:crypto";
+import type postgres from "postgres";
+import {
+  checkQuality,
+  contentHash,
+  jaccardEstimate,
+  lshBands,
+  minhashSignature,
+  normalizeBody,
+  shingles,
+  skeletonHash,
+  skeletonText,
+  type IngestRow,
+} from "./ingest";
+import { groupForSlug } from "./prompt-groups";
+
+export type Sql = ReturnType<typeof postgres>;
+export type { IngestRow };
+
+export const MAX_ROWS_PER_BATCH = 5_000;
+export const MAX_QUEUE_DEPTH = 10;
+export const RATE_LIMIT_PER_MINUTE = 5;
+
+export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function secretMatches(provided: string | undefined): boolean {
+  const expected = process.env.INGEST_SECRET || "";
+  if (!expected || !provided) return false;
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
+
+export const queueDepth = { value: 0 };
+const rateByAgent = new Map<string, { windowStart: number; count: number }>();
+
+export function rateLimited(agentId: string): boolean {
+  const now = Date.now();
+  const entry = rateByAgent.get(agentId);
+  if (!entry || now - entry.windowStart >= 60_000) {
+    rateByAgent.set(agentId, { windowStart: now, count: 1 });
+    return false;
+  }
+  if (entry.count >= RATE_LIMIT_PER_MINUTE) return true;
+  entry.count++;
+  return false;
+}
+
+export type BatchResult = {
+  batch_id: string;
+  received: number;
+  accepted: number;
+  rejected: Record<string, number>;
+  rejectedSamples: { row: number; reason: string }[];
+};
+
+// The JSONL row shape is { title, body, use_case?, sub_topic?, is_free? }
+// (see the header above). IngestRow uses different field names
+// (text, useCase, subTopic), so map them explicitly — never cast the raw
+// JSON straight to IngestRow. A row with no body (or no title) is a bad
+// line, not a prompt. `category` comes from the X-Category header, not
+// the row; `is_free` is ignored (the worker assigns free/paid from quota).
+export function parseJsonl(text: string): { rows: IngestRow[]; badLines: number } {
+  const rows: IngestRow[] = [];
+  let badLines = 0;
+  for (const line of text.split("\n")) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    try {
+      const obj = JSON.parse(trimmed) as Record<string, unknown>;
+      const title = typeof obj.title === "string" ? obj.title.trim() : "";
+      const body = typeof obj.body === "string" ? obj.body.trim() : "";
+      if (!title || !body) {
+        badLines++;
+        continue;
+      }
+      rows.push({
+        category: "",
+        title,
+        text: body,
+        useCase: typeof obj.use_case === "string" ? obj.use_case : null,
+        subTopic: typeof obj.sub_topic === "string" ? obj.sub_topic : null,
+      });
+    } catch {
+      badLines++;
+    }
+  }
+  return { rows, badLines };
+}
+
+
+// The ingest queue stores a batch's rows as a JSON array
+// ([{ title, body, use_case?, sub_topic? }]). Validate them with the same
+// rules as parseJsonl: a row with no title or no body is a bad line, not a
+// prompt. `category` comes from the queue row, not the JSON; `is_free` is
+// ignored (the worker assigns free/paid from the quota).
+export function rowsFromJson(value: unknown): { rows: IngestRow[]; badLines: number } {
+  const rows: IngestRow[] = [];
+  let badLines = 0;
+  if (!Array.isArray(value)) return { rows, badLines: 1 };
+  for (const item of value) {
+    const obj = (item || {}) as Record<string, unknown>;
+    const title = typeof obj.title === "string" ? obj.title.trim() : "";
+    const body = typeof obj.body === "string" ? obj.body.trim() : "";
+    if (!title || !body) {
+      badLines++;
+      continue;
+    }
+    rows.push({
+      category: "",
+      title,
+      text: body,
+      useCase: typeof obj.use_case === "string" ? obj.use_case : null,
+      subTopic: typeof obj.sub_topic === "string" ? obj.sub_topic : null,
+    });
+  }
+  return { rows, badLines };
+}
+
+// The category must already exist in prompt_categories (approved taxonomy,
+// brief section 4). The worker NEVER creates a category. A new category is
+// added to prompt_categories first, then the worker can ingest for it.
+export async function requireKnownCategory(sql: Sql, category: string): Promise<void> {
+  const [row] = await sql<{ slug: string }[]>`
+    select slug from prompt_categories where slug = ${category} and parent_slug is not null
+  `;
+  if (!row) {
+    throw Object.assign(new Error(`unknown-category: ${category} is not in prompt_categories`), {
+      code: "unknown-category",
+    });
+  }
+  const group = groupForSlug(category);
+  if (!group) throw Object.assign(new Error(`no-group: ${category} has no group`), { code: "no-group" });
+}
+
+export async function processBatch(
+  sql: Sql,
+  batchId: string,
+  agentId: string,
+  category: string,
+  rows: IngestRow[],
+): Promise<BatchResult> {
+  // Idempotent retry: if this batch_id already committed, return its stored
+  // result. A batch row is written ONLY inside the processing transaction
+  // (below), so a crash before commit leaves no row and a retry re-processes.
+  const [existing] = await sql<{ accepted: number; rejected: Record<string, number> }[]>`
+    select accepted, rejected from ingest_batches where batch_id = ${batchId}::uuid
+  `;
+  if (existing) {
+    return {
+      batch_id: batchId,
+      received: rows.length,
+      accepted: existing.accepted,
+      rejected: existing.rejected as Record<string, number>,
+      rejectedSamples: [],
+    };
+  }
+  await requireKnownCategory(category);
+
+  const rejected: Record<string, number> = {};
+  const rejectedSamples: { row: number; reason: string }[] = [];
+  const reject = (rowIndex: number, reason: string) => {
+    rejected[reason] = (rejected[reason] || 0) + 1;
+    if (rejectedSamples.length < 20) rejectedSamples.push({ row: rowIndex, reason });
+  };
+
+  // Quality floor + per-row hashes, computed before the transaction.
+  type Prepared = {
+    rowIndex: number;
+    title: string;
+    body: string;
+    useCase: string;
+    content: Buffer;
+    skeleton: Buffer;
+    sig: bigint[];
+  };
+  const prepared: Prepared[] = [];
+  const subTopicCounts = new Map<string, number>();
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    const quality = checkQuality(row);
+    if (!quality.ok) {
+      reject(i, quality.reasons[0] ?? "quality-failed");
+      continue;
+    }
+    // Sub-topic cap (brief section 2): no sub-topic gets more than 12 prompts.
+    const sub = (row.subTopic || "").trim();
+    if (sub) {
+      const count = subTopicCounts.get(sub) || 0;
+      if (count >= 12) {
+        reject(i, "sub-topic-full");
+        continue;
+      }
+      subTopicCounts.set(sub, count + 1);
+    }
+    const normalised = normalizeBody(row.text);
+    const skeleton = skeletonText(normalised);
+    prepared.push({
+      rowIndex: i,
+      title: row.title,
+      body: row.text,
+      useCase: row.useCase || "",
+      content: contentHash(normalised),
+      skeleton: skeletonHash(skeleton),
+      sig: minhashSignature(shingles(skeleton)),
+    });
+  }
+
+  // Everything below runs in ONE transaction (500-5,000 rows per
+  // transaction, brief section 6). The advisory lock leases the category
+  // to this agent. The ingest_batches row is written at the END of this
+  // transaction, so a crash before commit leaves nothing behind.
+  const result = await sql.begin(async (tx) => {
+    await tx`select pg_advisory_xact_lock(hashtext(${category}))`;
+    const [q0] = await tx<{ next_n: number }[]>`
+      select next_n from category_quota where category = ${category} for update
+    `;
+    if (!q0) {
+      await tx`
+        insert into category_quota (category, target_free, target_paid, next_n)
+        values (${category}, 25, 1000, 1)
+        on conflict (category) do nothing
+      `;
+    }
+    const [q] = await tx<{ next_n: number }[]>`
+      select next_n from category_quota where category = ${category} for update
+    `;
+    let nextN = q.next_n;
+    // Exact + skeleton duplicates already in the library. Decode the
+    // parameter to bytea (do NOT wrap the indexed column in encode(), or
+    // the lookup seq-scans while holding the category advisory lock).
+    const contentHexes = prepared.map((p) => p.content.toString("hex"));
+    const skeletonHexes = prepared.map((p) => p.skeleton.toString("hex"));
+    const existingContent = new Set(
+      (await tx<{ h: string }[]>`select encode(content_hash, 'hex') as h from prompts where content_hash = any(array(select decode(x, 'hex') from unnest(${contentHexes}::text[]) x))`).map(
+        (r) => r.h,
+      ),
+    );
+    const existingSkeleton = new Set(
+      (await tx<{ h: string }[]>`select encode(skeleton_hash, 'hex') as h from prompts where not retired and skeleton_hash = any(array(select decode(x, 'hex') from unnest(${skeletonHexes}::text[]) x))`).map(
+        (r) => r.h,
+      ),
+    );
+    // Near-duplicates: rows sharing any LSH band with a new prompt.
+    // Join on the (band, bucket) PAIRS (unnest pairs them up), not on
+    // band = any(...) and bucket = any(...) separately, which would match
+    // a band from one prompt with a bucket from another.
+    const nearIds = new Set<string>();
+    const bandPairs: { band: number; bucket: bigint }[] = [];
+    for (const p of prepared) for (const b of lshBands(p.sig)) bandPairs.push(b);
+    if (bandPairs.length) {
+      const bands = bandPairs.map((b) => b.band);
+      // postgres.js types do not accept bigint[] as a template parameter,
+      // so pass the buckets as text and cast to bigint[] in SQL.
+      const buckets = bandPairs.map((b) => b.bucket.toString());
+      const cand = await tx<{ prompt_id: string; minhash: bigint[] }[]>`
+        select p.id::text as prompt_id, p.minhash from prompts p
+        join prompt_lsh l on l.prompt_id = p.id
+        join unnest(${bands}::smallint[], ${buckets}::bigint[]) as q(band, bucket)
+          on l.band = q.band and l.bucket = q.bucket
+        where not p.retired
+      `;
+      for (const p of prepared) {
+        for (const c of cand) {
+          if (jaccardEstimate(p.sig, c.minhash) >= 0.5) nearIds.add(p.content.toString("hex"));
+        }
+      }
+    }
+    // In-batch near-duplicates: two new prompts in the same batch that share
+    // an LSH band and have Jaccard >= 0.5. The later one is rejected.
+    const bandToIdx = new Map<string, number[]>();
+    prepared.forEach((p, i) => {
+      for (const b of lshBands(p.sig)) {
+        const key = `${b.band}:${b.bucket.toString()}`;
+        const arr = bandToIdx.get(key);
+        if (arr) arr.push(i);
+        else bandToIdx.set(key, [i]);
+      }
+    });
+    for (let i = 0; i < prepared.length; i++) {
+      const p = prepared[i];
+      const earlier = new Set<number>();
+      for (const b of lshBands(p.sig)) {
+        for (const j of bandToIdx.get(`${b.band}:${b.bucket.toString()}`) || []) {
+          if (j < i) earlier.add(j);
+        }
+      }
+      for (const j of earlier) {
+        if (jaccardEstimate(p.sig, prepared[j].sig) >= 0.5) {
+          nearIds.add(p.content.toString("hex"));
+          break;
+        }
+      }
+    }
+    // Allocate sort numbers from the quota, in order.
+    // sort 1-25 are free (the best ones, first), 26-1025 paid.
+    type Accepted = {
+      title: string;
+      body: string;
+      useCase: string;
+      isFree: boolean;
+      sortKey: number;
+      publicId: string;
+      content: Buffer;
+      skeleton: Buffer;
+      sig: bigint[];
+    };
+    const acceptedRows: Accepted[] = [];
+    const seenContent = new Set<string>();
+    const seenSkeleton = new Set<string>();
+    for (const p of prepared) {
+      const hex = p.content.toString("hex");
+      const skelHex = p.skeleton.toString("hex");
+      if (existingContent.has(hex) || seenContent.has(hex)) {
+        reject(p.rowIndex, "duplicate-content");
+        continue;
+      }
+      if (existingSkeleton.has(skelHex) || seenSkeleton.has(skelHex)) {
+        reject(p.rowIndex, "duplicate-skeleton");
+        continue;
+      }
+      if (nearIds.has(hex)) {
+        reject(p.rowIndex, "near-duplicate");
+        continue;
+      }
+      if (nextN > 1025) {
+        reject(p.rowIndex, "category-full");
+        continue;
+      }
+      seenContent.add(hex);
+      seenSkeleton.add(skelHex);
+      acceptedRows.push({
+        title: p.title,
+        body: p.body,
+        useCase: p.useCase,
+        isFree: nextN <= 25,
+        sortKey: nextN,
+        publicId: `${category}-${String(nextN).padStart(4, "0")}`,
+        content: p.content,
+        skeleton: p.skeleton,
+        sig: p.sig,
+      });
+      nextN++;
+    }
+    if (acceptedRows.length) {
+      const publicIds = acceptedRows.map((r) => r.publicId);
+      const titles = acceptedRows.map((r) => r.title);
+      const bodies = acceptedRows.map((r) => r.body);
+      const useCases = acceptedRows.map((r) => r.useCase);
+      const sortKeys = acceptedRows.map((r) => r.sortKey);
+      // Hashes as hex text[], decoded to bytea in SQL — postgres.js cannot
+      // pass a Buffer[] as a bytea[] parameter.
+      const contents = acceptedRows.map((r) => r.content.toString("hex"));
+      const skeletons = acceptedRows.map((r) => r.skeleton.toString("hex"));
+      // MinHash: unnest() on a 2-D array returns every scalar, not one row
+      // per signature. Pass each signature as a text array literal and cast
+      // it to bigint[] per row.
+      const minhashLiterals = acceptedRows.map((r) => `{${r.sig.map((v) => v.toString()).join(",")}}`);
+      const inserted = await tx<{ id: string; public_id: string }[]>`
+        insert into prompts
+          (public_id, category, title, body, use_case, is_free, sort_key, content_hash, skeleton_hash, minhash, source_agent, batch_id)
+        select unnest(${publicIds}::text[]),
+               ${category},
+               unnest(${titles}::text[]),
+               unnest(${bodies}::text[]),
+               unnest(${useCases}::text[]),
+               (unnest(${sortKeys}::int[]) <= 25),
+               unnest(${sortKeys}::int[]),
+               decode(unnest(${contents}::text[]), 'hex'),
+               decode(unnest(${skeletons}::text[]), 'hex'),
+               (unnest(${minhashLiterals}::text[]))::bigint[],
+               ${agentId},
+               ${batchId}::uuid
+        on conflict (content_hash) do nothing
+        returning id::text as id, public_id
+      `;
+      if (inserted.length) {
+        const byPublicId = new Map(acceptedRows.map((r) => [r.publicId, r]));
+        const bandArr: number[] = [];
+        const bucketArr: string[] = [];
+        const pidArr: string[] = [];
+        for (const r of inserted) {
+          const acc = byPublicId.get(r.public_id);
+          if (!acc) continue;
+          for (const b of lshBands(acc.sig)) {
+            bandArr.push(b.band);
+            bucketArr.push(b.bucket.toString());
+            pidArr.push(r.id);
+          }
+        }
+        if (bandArr.length) {
+          await tx`
+            insert into prompt_lsh (band, bucket, prompt_id)
+            select unnest(${bandArr}::smallint[]), unnest(${bucketArr}::bigint[]), unnest(${pidArr}::bigint[])
+          `;
+        }
+      }
+    }
+    await tx`
+      update category_quota set next_n = ${nextN} where category = ${category}
+    `;
+    // Record the batch ONLY here, inside the same transaction. If this
+    // transaction commits, the batch is done and a retry returns this row.
+    // If it rolls back, no batch row exists and a retry re-processes.
+    await tx`
+      insert into ingest_batches (batch_id, agent_id, category, received, accepted, rejected)
+      values (${batchId}::uuid, ${agentId}, ${category}, ${rows.length}, ${acceptedRows.length}, ${JSON.stringify(rejected)}::jsonb)
+    `;
+    return {
+      batch_id: batchId,
+      received: rows.length,
+      accepted: acceptedRows.length,
+      rejected,
+      rejectedSamples,
+    };
+  });
+  return result;
+}
