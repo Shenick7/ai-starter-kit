@@ -130,6 +130,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Identify the painted stork easily", text: "Help me identify the painted stork in Indian wetlands by its colour, size, beak, call and the places it visits. Give me 5 clear signs to look for, one similar bird I might confuse it with, and a tip for spotting it near [my home]." },
     { title: "Identify the Indian roller easily", text: "Help me identify the Indian roller in Indian fields by its colour, size, beak, call and the places it visits. Give me 5 clear signs to look for, one similar bird I might confuse it with, and a tip for spotting it near [my home]." },
   ],
+  "biryani": [
+    { title: "Kolkata Chicken Biryani step by step", text: "Give me a clear step-by-step recipe for Kolkata chicken biryani for [number of people]. List the ingredients with simple measures, explain how to cook the rice and the masala separately, and tell me how to layer and finish it on low heat so every grain stays separate." },
+    { title: "Kolkata Chicken Biryani first time guide", text: "I have never cooked Kolkata chicken biryani before. Teach me like a complete beginner, using simple words and [my kitchen equipment]. Explain each stage in order, warn me about the common mistakes, and tell me how to know when the rice and the filling are cooked perfectly." },
+    { title: "Kolkata Chicken Biryani on a budget", text: "Show me how to make Kolkata chicken biryani on a tight budget of [amount] for [number of people]. Suggest cheaper swaps for costly ingredients, use what is already in an Indian kitchen, and keep the taste rich without wasting any food or money." },
+  ],
   "blogging": [
     { title: "Ask readers about tracking blog traffic", text: "Give a homemaker ten friendly questions to ask their readers about tracking blog traffic. Cover what readers enjoy, what confuses them, and what they want next. Add tips to use the answers for new post ideas, and thank readers warmly for replying to [their post]." },
     { title: "Choose tools for speeding up a slow blog", text: "Help a travel lover choose free and simple tools for speeding up a slow blog as a beginner. Compare two or three popular options in plain words, explain what each one is good at, and suggest one to start with. Add a note to avoid paying for anything until [their blog] has ten posts." },
@@ -144,6 +149,21 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Choose a book to read with my mother", text: "My mother and I want to read the same book and talk about it every Sunday. She likes [family stories] and prefers [Tamil] books. Suggest 5 books we can both enjoy, tell me what each book is about in simple words, and pick the best one for us." },
     { title: "Find a short book for a busy week", text: "I am very busy this week and I only have [15 minutes] a day to read. I want a short book I can finish in [7 days]. Suggest 5 books under [150 pages], tell me how many pages to read each day, and say which one is the easiest to finish." },
     { title: "Pick a book for my holiday in Goa", text: "I am going on holiday to [Goa] for [5 days] and I want a light book for the beach. I like [travel and sea stories] and I want something relaxing. Suggest 5 books, tell me the mood of each one, and choose the best book for a slow holiday." },
+  ],
+  "bread-baking": [
+    { title: "Store my whole wheat loaf so it stays fresh", text: "Show me how to store my homemade whole wheat loaf so it stays fresh for [three days]. Tell me how to cool it fully, whether to wrap it in cloth or foil, where to keep it in [Indian summer], and how to refresh slices before serving." },
+    { title: "Make whole wheat loaf for a family breakfast", text: "Help me bake whole wheat loaf for a family breakfast on [Sunday morning]. Give me a recipe with exact amounts, a plan to start the dough the night before, and simple serving ideas with [butter, jam and eggs] for [four people]." },
+    { title: "Use leftover whole wheat loaf in a snack", text: "I have leftover whole wheat loaf that went a little stale. Give me [3] simple snack ideas that use it up, like toast, croutons or a bread pudding, with short steps and ingredients I already have at home." },
+  ],
+  "breads-rotis": [
+    { title: "jeera paratha on a busy weekday morning", text: "Give me a quick way to make jeera paratha on a busy weekday morning in under 20 minutes. Include a shortcut dough method, fast rolling tips and a simple sabzi or spread to pair with it for a filling breakfast. Use [the ingredients I already have]." },
+    { title: "paneer paratha for a picnic", text: "Plan paneer paratha for a picnic. Give me a simple recipe, the quantity needed for a single person, what to serve it with, and how to time the cooking so everything is hot and fresh when we sit down to eat. Adjust it for [my family's taste]." },
+    { title: "missi roti for a Jain festival evening", text: "Help me prepare missi roti for a Jain festival evening with no root vegetables. Give me the recipe, the quantity for my hostel roommate, and ideas for Jain-friendly curries and sweets to serve. Make it work with [my kitchen tools]." },
+  ],
+  "breakfast-ideas": [
+    { title: "Make quick 10-minute idli", text: "Show me how to make idli in about 10 minutes with ingredients from a small Indian kitchen. Use shortcuts [a beginner] can manage, list what to keep ready before I start, and explain the fastest safe order of steps. Keep it fresh and filling, and tell me what I can skip without spoiling it." },
+    { title: "Make quick 10-minute sambar idli", text: "Show me how to make sambar idli in about 10 minutes with clear timings for each step. Use shortcuts [a beginner] can manage, list what to keep ready before I start, and explain the fastest safe order of steps. Keep it fresh and filling, and tell me what I can skip without spoiling it." },
+    { title: "Make quick 10-minute ven pongal", text: "Show me how to make ven pongal in about 10 minutes with easily available vegetables. Use shortcuts [a beginner] can manage, list what to keep ready before I start, and explain the fastest safe order of steps. Keep it fresh and filling, and tell me what I can skip without spoiling it." },
   ],
   "buddhism": [
     { title: "Four Noble Truths its festivals and celebrations", text: "Explain how the Four Noble Truths is celebrated, for a beginner in India. Describe what happens, what people eat and wear, how families prepare at home, and one respectful way a beginner can join in or observe." },
@@ -205,6 +225,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Adopting a rescue cat as a simple checklist", text: "Make a simple checklist for adopting a rescue cat for my cat in [my city]. Cover shelter visits, health checks, settling in, trust, and patience in short points I can tick off. Keep it practical for a busy Indian home." },
     { title: "Adopting a rescue cat as a step-by-step plan", text: "Give me a step-by-step plan for adopting a rescue cat over [two weeks]. Cover shelter visits, health checks, settling in, trust, and patience in order, one small step each day, what I need first, and how to check progress." },
   ],
+  "chaat": [
+    { title: "Sev Puri step by step", text: "Give me a clear step-by-step recipe for sev puri for [number of people]. List the ingredients with simple measures, explain how to prepare the chutneys, the filling and the crispy base separately, and tell me how to assemble it just before serving so it stays crunchy." },
+    { title: "Sev Puri first time guide", text: "I have never made sev puri at home before. Teach me like a complete beginner, using simple words and [my kitchen equipment]. Explain each stage in order, warn me about the common mistakes, and tell me how to know when every part tastes right." },
+    { title: "Sev Puri on a budget", text: "Show me how to make sev puri on a tight budget of [amount] for [number of people]. Suggest cheaper swaps for costly ingredients, use what is already in an Indian kitchen, and keep the taste exciting without wasting any food or money." },
+  ],
   "char-dham": [
     { title: "Costs of oxygen support on the Char Dham yatra", text: "Break down the likely costs of oxygen support on the high-altitude trek for a Char Dham yatra for [number] people from [city]. Include travel, stay, food, darshan and small extras. Give a total for a budget yatra and a comfortable yatra, and add one money-saving tip. This is general information only, not medical advice." },
     { title: "Costs of first aid on the trek on the Char Dham yatra", text: "Break down the likely costs of first aid on the trek for a Char Dham yatra for [number] people from [city]. Include travel, stay, food, darshan and small extras. Give a total for a budget yatra and a comfortable yatra, and add one money-saving tip. In an emergency, seek professional help immediately." },
@@ -230,6 +255,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Meal-prep Chila for the week", text: "Show me how to cook chila in a big batch for [my family] and use it through the week. Tell me how to store it, how to reheat each portion, and two different ways to serve it so it never feels boring. Keep the plan simple for a working person." },
     { title: "Cook Chila together with my kids", text: "Help me cook chila together with my [child's age] child as a fun weekend activity. Give me safe jobs for the child, the ingredients for [number of people], and the steps in order. Keep it playful, safe and easy to clean up." },
   ],
+  "chicken": [
+    { title: "Serve chicken curry at a small party", text: "Help me serve chicken curry at a small home party for [8 guests]. Tell me how much chicken to buy, how to scale the recipe, what to cook ahead, how to keep it warm, and which rice, bread and salad to serve so the meal feels complete." },
+    { title: "A budget-friendly chicken curry for the family", text: "Show me how to cook chicken curry on a tight budget for a family of [4 people]. Suggest cheaper cuts of chicken, low-cost spice swaps, how to stretch the dish with potatoes or onions, and the total cost estimate so the meal stays under [300 rupees]." },
+    { title: "A one-pot chicken curry with easy cleanup", text: "Teach me a one-pot version of chicken curry so I cook and serve from the same vessel with almost no washing up. Give me the order to add ingredients, how to avoid sticking or burning, the right cooking time, and a simple garnish for [a busy evening]." },
+  ],
   "child-health": [
     { title: "Warning signs of loose motions", text: "List the warning signs of loose motions that need quick medical attention, using [the child's age and daily routine] as the example. Explain each sign simply and say what to do next. Note: general information only, not medical advice." },
     { title: "Food and nutrition for loose motions", text: "Suggest simple Indian food ideas for loose motions, based on [the child's age and daily routine]. Include everyday vegetarian options, foods to prefer, foods to limit, and a sample day plan. Note: general information only, not medical advice." },
@@ -239,6 +269,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "vegetable Manchurian — make-ahead meal prep", text: "Help me prepare vegetable Manchurian ahead for the week. Tell me which parts I can cook on [Sunday], how to store each part in the fridge, how long it stays fresh, and how to reheat it so it still tastes good. Keep the steps simple for a beginner cook." },
     { title: "vegetable Manchurian — kids lunchbox version", text: "Make a mild, kid-friendly version of vegetable Manchurian for a school lunchbox. Keep the spice low, use soft textures, and suggest how to pack it so it stays warm and does not spill. List ingredients for [number of children], and add one fun side my child will enjoy." },
     { title: "vegetable Manchurian — party version for guests", text: "Plan a party version of vegetable Manchurian for [number of guests] at home. Give me the ingredient amounts, a simple cooking timeline, tips to keep it hot for guests, and easy serving ideas. Keep the steps clear so I can cook calmly and enjoy the evening too." },
+  ],
+  "chocolates": [
+    { title: "Choose between chocolate lava cake", text: "Help me choose between chocolate lava cake and [another chocolate treat] for [a family dinner]. Compare taste, cost, time, and how easy each one is for a beginner, then recommend one and explain why it suits my occasion best." },
+    { title: "Simple recipe for chocolate eclairs", text: "Give me a simple step-by-step recipe for chocolate eclairs that I can make at home in [my small kitchen]. List the ingredients with easy measures, explain each step in plain words, and tell me the cooking time and how many people it serves." },
+    { title: "Serve beautifully chocolate custard", text: "Give me ideas to serve chocolate custard at [a small dinner party] so it looks special. Suggest simple plating, garnishes, and bowls I already own, plus one easy extra like a sauce or topping that makes it feel like a cafe dessert." },
   ],
   "christianity": [
     { title: "Tell a simple story about The Holy Spirit", text: "Tell me a short, easy story about the Holy Spirit that I can share with [my 8-year-old child]. Use simple words, add one kind lesson at the end, and suggest two questions to ask after the story." },
@@ -275,6 +310,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Creamy pasta for kids", text: "Make a kid-friendly version of creamy pasta that is mild, soft and fun to eat. Give me the recipe for [number of children], with steps I can do with my child, and one tip to get fussy eaters to try it happily." },
     { title: "Meal prep creamy pasta for the week", text: "Help me prepare creamy pasta in advance for [number of days] of lunches. Tell me how to cook it, cool it, store it in boxes, and reheat it safely, so it still tastes fresh each day at work or school." },
   ],
+  "cookies": [
+    { title: "Store butter cookies so they stay fresh", text: "Show me how to store my homemade butter cookies so they stay fresh for [two weeks]. Tell me how to cool them fully, which container to use, whether to add a slice of bread, and how to pack them for [my child's tiffin] without breaking." },
+    { title: "Gift a box of butter cookies", text: "Help me gift a box of homemade butter cookies for [Diwali]. Give me a recipe for about [36 cookies], ideas for a neat box and a short handwritten note, and tips to keep the cookies fresh until the gift reaches my [relative]." },
+    { title: "Bake butter cookies in an air fryer", text: "Show me how to bake butter cookies in my [air fryer] at home. Give me exact amounts for a small batch of [12 cookies], the temperature and time, how many to cook at once, and how to tell when they are done without burning the edges." },
+  ],
   "cooking": [
     { title: "Idli batter plan for the whole week", text: "Plan idli batter for the whole week for a family of 4, so we can steam fresh idli on busy mornings. Tell me how much rice and urad dal to soak, how to store the batter, and how many days it stays good. Keep the steps simple, use everyday utensils, and note one way to save time on [a weekday]." },
     { title: "Idli with sambar for Sunday breakfast", text: "Make a Sunday breakfast of idli with hot sambar for 5 people, with the sambar cooked while the idlis steam. List the sambar vegetables, the tempering steps, and the order to cook everything so both are ready together. Use ingredients from [your kitchen] and keep the cost under ₹[amount] for the whole family." },
@@ -310,10 +350,20 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Buying my first crypto: a simple checklist for student learning with no money yet", text: "Make a simple checklist for buying my first cryptocurrency for a student learning with no money to invest yet. Cover small amounts, choosing a coin, fees and safe first steps, add a tick box for each point, use an example with a first buy of 500 rupees, and end with the three things I must never skip." },
     { title: "Trading versus holding crypto: common mistakes to avoid for student learning with no money yet", text: "List the common mistakes beginners make with trading crypto versus holding it long term when they are a student learning with no money to invest yet. Cover fees, stress, time needed and which suits a beginner, explain each mistake in simple words, use an example with a beginner choosing a style, and end with one safe habit to build." },
   ],
+  "curries": [
+    { title: "Goan prawn curry — cooking time guide", text: "Help me work out the cooking time for goan prawn curry for [4 people]. Give me timings for a pressure cooker, a kadhai and a slow cooker, plus signs that it is done and how long to rest it before serving." },
+    { title: "Curry for a housewarming — masala base guide", text: "Explain how to build the masala base for curry for a housewarming from scratch. Tell me which onions, tomatoes, ginger, garlic and spices to use, the order to add them, and how to know the masala is cooked well. Tailor it for [my family of 4] and [a mild spice level]." },
+    { title: "Navratan korma — meal prep plan", text: "Help me meal-prep navratan korma for the week. Tell me how to cook a big batch, store portions in the fridge and freezer, and reheat them so the gravy stays fresh on [a busy weekday]." },
+  ],
   "cycling": [
     { title: "What I need to pick the right cycle size", text: "Create a simple beginner guide to pick the right cycle size on the roads near [my village]. Cover measuring height, inseam and matching the frame, the basic gear I need, and 3 signs that tell me I am doing it right." },
     { title: "Common mistakes when learning to pick the right cycle size", text: "Make a one-day plan for me to pick the right cycle size on the roads near [my village]. Include measuring height, inseam and matching the frame, a morning schedule, what food and water to carry, and how to end the day safely." },
     { title: "A morning checklist to pick the right cycle size", text: "Write a clear step-by-step guide so I can pick the right cycle size even if I have never tried it before. Explain measuring height, inseam and matching the frame, list the gear, and add tips for riding on the roads near [my village]." },
+  ],
+  "dals": [
+    { title: "Fix moong dal soup on a festival day", text: "Give me a budget-friendly recipe for moong dal soup on a festival day that feeds two people well. Use cheap, everyday ingredients and explain how to stretch the meal. Keep the steps simple, the taste mild, and the instructions easy to follow for a first-time cook." },
+    { title: "Serve curd dal for kids", text: "Explain how to grind, soak, and ferment dal for curd dal for kids when the recipe needs it. Give me timings and signs that each stage is ready. Use everyday ingredients I can find in an Indian kitchen and explain every step in plain words." },
+    { title: "Try dal with coconut for a picnic", text: "Show me how to fix dal with coconut for a picnic when it turns out wrong. Cover watery dal, burnt tadka, too much salt, and bland flavour with simple fixes." },
   ],
   "dance": [
     { title: "Classical dance greetings", text: "List everything I need before starting classical dance greetings — space, clothes, shoes, music — plus a low-cost way to arrange each item in India, mentioning [a family member or friend]. Ask a family member to watch and tell you which move looks smoothest. Warm your muscles gently, avoid wet or polished floors, and halt if discomfort starts." },
@@ -335,6 +385,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Corporate event invitation", text: "Design a formal invitation for our company event [event name] on [date] at [venue]. Suggest a professional colour scheme, a clean layout, the headline, and the exact wording with agenda, time and dress code." },
     { title: "School admission poster", text: "Design a poster for school admissions for [school name], admissions open for classes [classes]. Describe the headline, the main photo idea, three reasons to join, the colours, and where to put the phone number." },
   ],
+  "desserts": [
+    { title: "Birthday party no-bake cheesecake", text: "Plan a fun no-bake cheesecake for [my child birthday party] for about [10 kids]. Give me a simple recipe, easy decoration ideas, a shopping list, and tips to make it ahead of time so I am free to enjoy the party." },
+    { title: "What to serve with stewed fruit with custard", text: "Suggest what to serve with stewed fruit with custard for [an evening snack]. Recommend one hot drink, one crunchy snack, and one fresh fruit that go well with it, and explain in simple words why each pairing works." },
+    { title: "Serve beautifully butterscotch ice cream", text: "Give me ideas to serve butterscotch ice cream at [a small dinner party] so it looks special. Suggest simple plating, garnishes, and serving bowls I already own, plus one easy extra like a sauce or topping that makes it feel like a restaurant dessert." },
+  ],
   "diabetes": [
     { title: "A 7-day routine for Checking sugar at home", text: "Create a simple 7-day routine for checking blood sugar at home with one small task each day. Make every day easy to finish in under 20 minutes, and add a short check-in to see what worked. Keep this general information only, not medical advice, and remind me to ask my doctor before changing anything about my care." },
     { title: "Track my progress with Checking sugar at home", text: "Show me how to track progress with checking blood sugar at home in a notebook. Tell me what to record each day, how often to review it, and how to spot improvements to celebrate. Give general information only, not medical advice, and remind me never to change my medicine dose without my doctor's advice." },
@@ -344,6 +399,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Handle cravings with millet-based meals for my family of [four]", text: "Help me handle cravings while following millet-based meals with my family of [four] while recovering from a cold. Suggest five satisfying options using ragi, jowar and bajra instead of rice sometimes, explain why cravings happen in simple words, and give a calm plan for festival days and weddings. Note: this is general information only, not medical advice." },
     { title: "Beginner guide to summer meals for my family of [four]", text: "Write a beginner guide to summer meals for my family of [four] in [my town]. Explain the basics in simple words, list everyday Indian foods that fit, especially cooling foods like curd, buttermilk and melons, and give a sample day of meals from morning to night. Note: this is general information only, not medical advice." },
     { title: "Party menu for fruits every day for my teenage son", text: "Give me ideas for a healthy lunch party menu for my teenage son that follows fruits every day in [my town]. Use one or two seasonal fruits every day, keep the dishes familiar and tasty, and add one light sweet that guests will enjoy. Note: this is general information only, not medical advice." },
+  ],
+  "dinner-ideas": [
+    { title: "Cook a no-onion-no-garlic masala dosa dinner for dinner", text: "Help me cook a no-onion-no-garlic masala dosa dinner for dinner for [2 people], for a satvik meal. Use [main ingredient] with hing, ginger and mild spices, with clear steps under [40 minutes]. Add a satvik side dish and a serving tip for a calm family dinner. Finish with fresh cream." },
+    { title: "Plan a uttapam dinner for tonight", text: "Plan a simple uttapam dinner for dinner tonight for [number of people]. Give me a step-by-step recipe using everyday spices and [main ingredient], with cooking time under [20 minutes]. Add one easy side dish, a serving tip, and a note on storing leftovers for tomorrow. Serve it hot with ghee." },
+    { title: "Serve a guest-ready millet khichdi for dinner", text: "Help me serve a guest-ready millet khichdi for dinner when [guests] visit tonight. Give me a smart plan with steps under [25 minutes], a pretty serving idea, and one starter and one dessert that go well with it. Add a tip to keep the food warm until everyone sits down. Let it rest ten minutes." },
   ],
   "divorce": [
     { title: "Make a checklist for divorce under Christian law", text: "Make a simple step-by-step checklist for divorce under Christian law in India, in the order I should do things. Keep each step short and practical, and mark which steps need a lawyer. My situation is [my situation: divorce for Christians under Indian law], and I want to start in [timeframe]. Note: general information only, not legal advice." },
@@ -384,6 +444,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Story that teaches GDP and economic growth", text: "Tell me a short story set in [my town] that teaches GDP and economic growth through everyday life, using India's total output of goods and services in the plot. Make the characters ordinary people, show the idea through what they do, and end the story with a clear one-line lesson I can remember and retell." },
     { title: "Pros and cons of GDP and economic growth", text: "List the pros and cons of GDP and economic growth in plain English for a beginner, using India's total output of goods and services as the running example. Give four points on each side, explain each point in one sentence, and finish with a balanced view for [my situation] without telling me what to choose." },
     { title: "What if GDP and economic growth changes", text: "Explain what would happen if GDP and economic growth changed suddenly in India, using India's total output of goods and services to show the effect. Describe three short-term effects and three long-term effects in simple words, and tell me how an ordinary family in [my city] might feel each change first." },
+  ],
+  "eggs": [
+    { title: "Step-by-step recipe for spinach omelette", text: "Give me a clear step-by-step recipe for spinach omelette for [number of people]. List the ingredients with simple quantities, explain each step in order, and say how long it takes. Add one beginner tip so the dish turns out well the first time I try it." },
+    { title: "Quick 15-minute spinach omelette", text: "Show me a quick spinach omelette I can make in [15 minutes] on a busy morning. Keep the ingredient list short, use things already in a normal Indian kitchen, and give shortcuts that save time without spoiling the taste. Tell me what to serve it with for a filling breakfast." },
+    { title: "Healthy lighter version of spinach omelette", text: "Help me make a healthy version of spinach omelette with less oil and more vegetables. Suggest lighter cooking methods, smart ingredient swaps and a simple way to keep the flavour. This is general information only, not medical advice, so I will check with my doctor for personal diet needs." },
   ],
   "eid": [
     { title: "Arrange henna for Eid", text: "Show me how to arrange henna designs for Eid in [my city] without spending too much. Cover simple floral patterns for hands, a realistic budget, and a simple timetable for the day so nothing feels rushed or confusing for a first-timer." },
@@ -810,6 +875,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Describe my family in English simply", text: "Help me describe my family in simple English. Ask me about [number] family members, their work and their hobbies, one question at a time. After my answers, write my family description in 10 easy sentences I can read aloud and practise every morning." },
     { title: "Talk about the weather in English", text: "Give me 15 short English sentences to talk about the weather in [your city] in [summer / monsoon]. Include hot days, rain, and cool mornings. Add 5 questions I can ask a friend about the weather, and a short two-person chat to practise." },
   ],
+  "lassi": [
+    { title: "Summer cooler chaas-style salted lassi", text: "Turn a salted lassi into a light summer cooler for [a recovery day]. Add extra water, ice, and a cooling herb, explain how to keep it chilled on a hot day, and suggest a simple snack that pairs well with it." },
+    { title: "Fix my sour salted lassi", text: "My salted lassi turned out too sour and thin for [number of glasses]. Tell me what probably went wrong, how to fix it now without starting over, and three habits to follow next time so every lassi comes out smooth and balanced." },
+    { title: "Garnish and serve a salted lassi", text: "Show me five pretty ways to garnish and serve a salted lassi for [two children]. Include one nut topping, one spice sprinkle, one fruit topping, and tips on choosing the right glass or clay cup and the best serving temperature for guests." },
+  ],
   "leadership": [
     { title: "Fix my leading creative teams step by step", text: "Teach me practical leadership skills for leading a creative team without killing their ideas in simple words. Include tips for a small team of [5 to 10 people], with no big budget or fancy tools. Make it simple enough for a first-time leader with no management training." },
     { title: "How to handle new team member onboarding with confidence", text: "Create a simple guide for me on welcoming and training a new team member as a new leader. Give me a weekly practice plan, with one habit to build and one mistake to stop making. End with a one-line reminder I can keep on my desk." },
@@ -925,10 +995,20 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Shawarma for kids", text: "Make a kid-friendly version of shawarma that is mild, soft and fun to eat. Give me the recipe for [number of children], with steps I can do with my child, and one tip to get fussy eaters to try it happily." },
     { title: "Meal prep shawarma for the week", text: "Help me prepare shawarma in advance for [number of days] of lunches. Tell me how to cook it, cool it, store it in boxes, and reheat it safely, so it still tastes fresh each day at work or school." },
   ],
+  "milkshakes": [
+    { title: "Protein-rich post-workout banana milkshake", text: "Create a protein-rich banana milkshake for after [a recovery day]. Add a simple protein source, keep the sugar low, and explain the quantities for one large glass. This is general information only and not medical advice, so avoid extreme supplement claims." },
+    { title: "Fix my watery banana milkshake", text: "My banana milkshake turned out watery and thin for [number of glasses]. Tell me what probably went wrong, how to fix it now without starting over, and three habits to follow next time so every milkshake comes out thick and creamy." },
+    { title: "Garnish and serve a banana milkshake", text: "Show me five pretty ways to garnish and serve a banana milkshake for [two children]. Include one chocolate drizzle idea, one nut topping, one fruit topping, and tips on choosing the right glass, straw, and serving temperature for guests." },
+  ],
   "mizo-cuisine": [
     { title: "Sawlchiar — make-ahead for the week", text: "Help me prepare Sawlchiar ahead for the week. Tell me which parts I can cook on [Sunday], how to store each part in the fridge, how long it stays fresh, and how to reheat it so it still tastes good. Keep the steps simple for a beginner cook." },
     { title: "Sawlchiar — kids lunchbox version", text: "Make a mild, kid-friendly version of Sawlchiar for a school lunchbox. Keep the spice low, use soft textures, and suggest how to pack it so it stays warm and does not spill. List ingredients for [number of children], and add one fun side my child will enjoy." },
     { title: "Sawlchiar — party version for guests", text: "Plan a party version of Sawlchiar for [number of guests] at home. Give me the ingredient amounts, a simple cooking timeline, tips to keep it hot for guests, and easy serving ideas. Keep the steps clear so I can cook calmly and enjoy the evening too." },
+  ],
+  "mocktails": [
+    { title: "Fizzy peach mocktail for a party", text: "Give me a fizzy peach mocktail recipe for [4 glasses] that looks impressive at a party. List the exact quantities, the mixing order, and the best glass to serve it in. Suggest a simple garnish and one easy swap if I cannot find soda." },
+    { title: "Layered pomegranate mocktail for a party", text: "Give me a layered pomegranate mocktail recipe for [4 glasses] that looks impressive at a party. List the exact quantities, the mixing order, and the best glass to serve it in. Suggest a simple garnish and one easy swap if I cannot find soda." },
+    { title: "Sparkling khus mocktail for a party", text: "Give me a sparkling khus mocktail recipe for [4 glasses] that looks impressive at a party. List the exact quantities, the mixing order, and the best glass to serve it in. Suggest a simple garnish and one easy swap if I cannot find soda." },
   ],
   "monsoon": [
     { title: "Explain to a beginner windows and balconies", text: "Explain keeping windows and balconies dry to a complete beginner in [your city] during the monsoon. Use simple words, cover rain shields, sealing gaps, and stopping water from coming inside, and give two everyday examples from Indian homes. Avoid jargon, and end with one easy thing to try this week." },
@@ -1025,10 +1105,20 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Fold jumping frog for a festival decoration", text: "Show me how to fold a jumping paper frog as a decoration for [Diwali] at home. Suggest festive colours, how many pieces I need for a doorway display, and safe ways to hang or stick them without damaging the walls or the paper." },
     { title: "Fold jumping frog with recycled paper", text: "Help me fold a jumping paper frog using recycled paper from old newspapers and magazines at home. Tell me which pages work best, how to handle print and thin paper, and how to make the finished piece look clean and tidy instead of messy." },
   ],
+  "paneer": [
+    { title: "Step-by-step recipe for paneer tikka", text: "Give me a clear step-by-step recipe for paneer tikka for [number of people]. List the ingredients with simple quantities, explain each step in order, and say how long it takes. Add one beginner tip so the dish turns out well the first time I try it." },
+    { title: "Quick 15-minute paneer tikka", text: "Show me a quick paneer tikka I can make in [15 minutes] on a busy morning. Keep the ingredient list short, use things already in a normal Indian kitchen, and give shortcuts that save time without spoiling the taste. Tell me what to serve it with for a filling breakfast." },
+    { title: "Healthy lighter version of paneer tikka", text: "Help me make a healthy version of paneer tikka with less oil and more vegetables. Suggest lighter cooking methods, smart ingredient swaps and a simple way to keep the flavour. This is general information only, not medical advice, so I will check with my doctor for personal diet needs." },
+  ],
   "parenting": [
     { title: "Sterilising bottles and feeding equipment", text: "Give me a simple daily routine for cleaning and sterilising my baby's bottles, teats and bowls. Explain boiling, steam steriliser and cold-water methods in plain words. Tell me how often to replace teats and when sterilising can stop." },
     { title: "Night feeds without losing sleep", text: "Give me a calm night-feed routine for my [age]-old baby that helps us both get back to sleep quickly. Cover dim lights, quiet feeding, changing the nappy only when needed, and settling the baby down again. Add tips for parents who take turns." },
     { title: "My baby spits up after feeds", text: "Explain why babies spit up milk after feeds and when it is normal. Tell me the difference between simple spitting up and reflux that needs a doctor. Give me feeding positions and habits that reduce spitting up in a [age]-old baby." },
+  ],
+  "party-food": [
+    { title: "Plan a masala potato wedges for a party menu", text: "Help me plan a masala potato wedges for a party menu for [10 guests]. Give me quantities, a shopping list, and simple steps using [main ingredient]. Add one matching starter, one drink idea, and a tip to serve everything warm and on time. Add a small flag pick." },
+    { title: "Serve a bhel puri bar at a Diwali party", text: "Help me serve a bhel puri bar at a Diwali party for [20 guests], festive and full of flavour. Use [main ingredient] with clear steps, a colourful garnish, and one sweet to serve with it. Add a tip to decorate the table with diyas and flowers for a festive look. Garnish with fresh coriander." },
+    { title: "Serve a vegetable cutlet platter at an outdoor party", text: "Help me serve a vegetable cutlet platter at an outdoor party for [15 guests], easy to carry and eat standing up. Use [main ingredient] with steps under [30 minutes], plus packing tips, a way to keep it warm or cool, and a simple cleanup plan. Serve with chilled drinks." },
   ],
   "passport": [
     { title: "Step-by-step guide for address update", text: "Explain step by step how to apply for updating my address in my passport in India as a first-time applicant. List the documents I need, where to apply, the fees, how long it takes and the common mistakes that delay the application." },
@@ -1069,6 +1159,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Sell imli pickle from home in small batches", text: "Help me plan selling imli pickle from home in small batches. Work out the cost per jar, a fair selling price in rupees, simple labelling, and how to take orders on WhatsApp. Keep the plan small and practical." },
     { title: "Balance salt, sour and spice in amla murabba", text: "Teach me how to balance salt, sour and spice in amla murabba. Explain what each one does, how to taste and adjust as I go, and how to fix the balance if one flavour is too strong." },
     { title: "Compare dried mango pickle and mixed fruit jam for a beginner", text: "Compare dried mango pickle and mixed fruit jam for a beginner. Explain which is easier to make, which costs less, which keeps longer, and which one I should try first. End with a clear recommendation for a first pickle." },
+  ],
+  "pizza-pasta": [
+    { title: "Build your own veggie pasta bake for potluck with friends", text: "Show me how to make veggie pasta bake without an oven for a potluck with friends. Explain the tawa or pan method step by step for 4 people, and how to tell when it is cooked just right in 10 minutes. Explain how to adjust the spice level for kids and elders. Use [my favourite cheese] for the topping." },
+    { title: "Cook a tasty veggie loaded pasta for date night at home", text: "Compare a homemade and a readymade version of veggie loaded pasta for a date night at home. Tell me which is cheaper, which tastes better, and give me the full homemade recipe for 1 person in 20 minutes. Use [my favourite cheese] for the topping." },
+    { title: "Cook naan pizza for potluck with friends", text: "Teach me to make naan pizza from what is already in my kitchen for a potluck with friends. Suggest easy swaps for missing items, the steps to make it in 10 minutes, and one tip for 2 people. Use [my favourite cheese] for the topping." },
   ],
   "plumbing": [
     { title: "clogged toilet checklist before the rainy season in my terrace", text: "Make me a checklist to prepare my terrace for the rainy season so a clogged toilet does not get worse. Include checking pipes, drains and the water tank, plus simple fixes I can do now. Keep it short and practical for [my home]." },
@@ -1165,6 +1260,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Plan saving for retirement from age 45", text: "Make a simple plan for how much to save each month when I start saving for retirement at age 45. Break it into small monthly steps for [my situation], show me how much to set aside, and warn me about the common mistakes beginners make." },
     { title: "Work out the numbers for saving for retirement from age 45", text: "Work out the numbers for how much to save each month when I start saving for retirement at age 45. Use [my monthly expenses] and [my savings so far] to show me a clear example, and explain what changes if I start five years later." },
   ],
+  "rice-dishes": [
+    { title: "Try spinach rice in a clay pot", text: "Give me a no-onion, no-garlic version of spinach rice in a clay pot that still tastes full and comforting. Suggest spices and herbs that add flavour without them. Tell me what to serve with it and how to make the meal feel complete and satisfying." },
+    { title: "Master lemon rice for a rainy evening", text: "Give me a no-onion, no-garlic version of lemon rice for a rainy evening that still tastes full and comforting. Suggest spices and herbs that add flavour without them. Make the instructions short, clear, and friendly, with no fancy words or special equipment needed." },
+    { title: "Master raw mango rice as weekly meal prep", text: "Help me make raw mango rice as weekly meal prep taste delicious. Share the right spice balance, the cooking time, and one small secret that makes it special. Keep the steps simple, the taste mild, and the instructions easy to follow for a first-time cook." },
+  ],
   "road-trips": [
     { title: "Best time for a Delhi to Jaipur road trip", text: "Tell me the best time of year for a road trip from Delhi to Jaipur. Explain the weather in each season, which months to avoid, how the road conditions change, and how crowds and hotel prices vary. End with a clear recommendation for a first-time driver with [family]." },
     { title: "Packing list for a Delhi to Jaipur road trip", text: "Make a packing list for a road trip from Delhi to Jaipur for [four people]. Include clothes, food, water, medicines, a first-aid kit, car tools, chargers and things for children. Add what not to carry, and a simple checklist to tick off before leaving [home]." },
@@ -1184,6 +1284,16 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Help now with an adult choking on food", text: "Give me clear, practical help with an adult choking on food. Give steps in order, what NOT to do, and the warning signs that mean I must call 108 or 112 or see [our doctor] immediately. Say this is general information only, not a substitute for medical help." },
     { title: "Prepare at home for an adult choking on food", text: "List everything [my elderly parent] should keep ready at home for an adult choking on food, where to store each item, and how often to check it is still usable. Add the first step if it happens and when to call 108 or 112. Say this is general information only." },
     { title: "Explain an adult choking on food in simple words to an elderly parent", text: "Explain in very simple words how to handle an adult choking on food to [an elderly parent]. Use short steps, a calm tone, and one everyday example. End with when to call 108 or 112 or see a doctor at once, and note this is general information only." },
+  ],
+  "salads": [
+    { title: "broccoli salad for a Jain lunch for the whole family at home", text: "Plan a Jain lunch for the whole family at home around broccoli salad with no root vegetables, a simple sabzi and a thin dal. Give me the recipe, the quantity for my family of four, and tips to serve it fresh together. Use [the ingredients I already have]." },
+    { title: "pasta salad for a Jain evening meal for the family", text: "Plan a Jain evening meal for the family around pasta salad with no root vegetables and no onion or garlic. Give me the recipe, the quantity for my hostel roommate, and simple steps to serve it fresh together. Adjust it for [my family's taste]." },
+    { title: "tomato cucumber salad for a Jain dinner for kids", text: "Give me a Jain-friendly tomato cucumber salad for a kids' dinner with no root vegetables, a mild tasty dressing and a fun shape. Keep the steps quick and easy for a busy evening at home. Make it work with [my kitchen tools]." },
+  ],
+  "sandwich": [
+    { title: "Try a new tandoori paneer sandwich for post-workout snack", text: "Compare a grilled and a plain version of a tandoori paneer sandwich for a post-workout snack. Tell me which is easier, which tastes better, and give me the full recipe for the winner for 4 people in under 15 minutes. Keep the steps short and beginner-friendly. Use [my favourite cheese] for the topping." },
+    { title: "Try a new veg paneer sandwich for light dinner", text: "Plan a veg paneer sandwich for a light dinner on a budget of ₹150. List everything I need to buy, the cost of each item if possible, and simple steps a beginner can follow in 10 minutes. Use [my favourite cheese] for the topping." },
+    { title: "Serve a paneer wrap at summer lunch that stays fresh", text: "Help me choose the best bread, spread and filling for a paneer wrap for a summer lunch that stays fresh. Compare two or three options for each, then give me a full recipe for my whole family that takes 25 minutes. Use [my favourite cheese] for the topping." },
   ],
   "sanskrit": [
     { title: "Learn Sanskrit numbers 1 to 10 the simple way", text: "Explain Sanskrit numbers from 1 to 10 to me in very simple English, as if I am a complete beginner. Give me 7 easy examples I can use with [my family] at home, explain what each one means in plain words, and add one small memory trick so I never forget it. Keep the answer short and friendly." },
@@ -1275,6 +1385,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Track my progress with Falling asleep faster", text: "Show me how to track progress with falling asleep faster at night in a notebook. Tell me what to record each day, how often to review it, and how to spot improvements to celebrate. Give general information only, not medical advice, and suggest I check with my doctor if something worries me." },
     { title: "Compare options for Falling asleep faster", text: "Compare the common options for falling asleep faster at night, with the pros and cons of each. Use examples available in India, keep the prices in rupees, and help me pick what suits [my budget]. This is general information, not medical advice, so add a reminder to speak to my doctor about anything unusual." },
   ],
+  "smoothies": [
+    { title: "Pomegranate and grapes smoothie with walnuts", text: "Give me a simple pomegranate and grapes smoothie recipe with walnuts for a kids tiffin drink. List the exact quantities for [2 glasses], the blending order, and how thick or thin it should be. Suggest one easy swap if pomegranate is out of season and one topping idea. Keep the sweetness natural, with no refined sugar." },
+    { title: "Orange and pomegranate smoothie with spinach", text: "Give me a simple orange and pomegranate smoothie recipe with spinach for a filling meal replacement. List the exact quantities for [2 glasses], the blending order, and how thick or thin it should be. Suggest one easy swap if orange is out of season and one topping idea. Keep the sweetness natural, with no refined sugar." },
+    { title: "Kiwi and figs smoothie with oats", text: "Give me a simple kiwi and figs smoothie recipe with oats for a kids tiffin drink. List the exact quantities for [2 glasses], the blending order, and how thick or thin it should be. Suggest one easy swap if kiwi is out of season and one topping idea. Keep the sweetness natural, with no refined sugar." },
+  ],
   "snacks": [
     { title: "Teach my child to make simple Kachori", text: "Help me teach [my 10-year-old] to make a simple version of Kachori safely in the kitchen. Give me easy steps they can follow, clear safety rules about [heat and knives], and one job they can own so they feel proud of the result." },
     { title: "A light, low-sugar Kachori for healthy evenings", text: "Suggest a light, low-sugar version of Kachori for healthy evenings at [home], with more vegetables and less oil. Keep the recipe simple and the taste good, and tell me one easy swap for each heavy ingredient. This is general information only, not medical advice." },
@@ -1304,6 +1419,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Budget plan for a solo trip to Rishikesh", text: "Plan budget plan for a solo trip to Rishikesh. I start on [date], stay [number of days], and my budget is [budget in rupees]. Explain a simple budget for stay, food, transport and activities, with a daily limit and a small buffer for surprises." },
     { title: "Budget plan for a solo trip to Varanasi", text: "I need budget plan for a solo trip to Varanasi. I leave on [date] for [number of days] and can spend [budget in rupees]. Please cover a simple budget for stay, food, transport and activities, with a daily limit and a small buffer for surprises in simple steps." },
     { title: "Budget plan for a solo trip to Hampi", text: "Make budget plan for a solo traveller visiting Hampi on [date] for [number of days], with a budget of [budget in rupees]. Include a simple budget for stay, food, transport and activities, with a daily limit and a small buffer for surprises." },
+  ],
+  "soups": [
+    { title: "Make a quick 15-minute pumpkin soup", text: "Show me how to make pumpkin soup in about 15 minutes with ingredients from a small Indian kitchen. Use shortcuts [a beginner] can manage, list what to keep ready before I start, and explain the fastest safe order of steps. Keep the taste fresh and light, and tell me what I can skip without spoiling it." },
+    { title: "Make a quick 15-minute sweet corn soup", text: "Show me how to make sweet corn soup in about 15 minutes with clear timings for each step. Use shortcuts [a beginner] can manage, list what to keep ready before I start, and explain the fastest safe order of steps. Keep the taste fresh and light, and tell me what I can skip without spoiling it." },
+    { title: "Make a quick 15-minute mushroom soup", text: "Show me how to make mushroom soup in about 15 minutes with easily available vegetables. Use shortcuts [a beginner] can manage, list what to keep ready before I start, and explain the fastest safe order of steps. Keep the taste fresh and light, and tell me what I can skip without spoiling it." },
   ],
   "south-indian-food": [
     { title: "Shopping list for masala dosa", text: "Write a shopping list for making Masala dosa for a festival lunch for [number of people]. Group the items by shop section, give rough quantities, mark what I may already have at home, and add two cheaper swaps if any ingredient is costly or hard to find nearby." },
@@ -1374,6 +1494,11 @@ export const PREVIEW_SAMPLES: Record<string, { title: string; text: string }[]> 
     { title: "Learn introducing myself in Tamil the simple way", text: "Explain introducing myself in Tamil to me in very simple English, as if I am a complete beginner. Give me 7 easy examples I can use with [my family] at home, explain what each one means in plain words, and add one small memory trick so I never forget it. Keep the answer short and friendly." },
     { title: "Practise introducing myself in Tamil with a 7-day plan", text: "Make me a simple 7-day practice plan to learn introducing myself in Tamil step by step. Give me one small task for each day, using [my daily routine] as the setting, and add a quick 5-minute revision at the end of every day. Keep the tasks easy, fun and possible for a busy beginner." },
     { title: "Ask and answer about introducing myself in Tamil", text: "Write a short and simple question-and-answer practice set about introducing myself in Tamil for a beginner like me. Include 5 easy questions I might hear from [a friend], give a simple answer for each one, and add a tip on how to reply politely. Use plain words throughout." },
+  ],
+  "tandoor": [
+    { title: "Tandoori snacks for a cricket match — shopping list", text: "Make a shopping list for tandoori snacks for a cricket match for [4 people] from [my local market]. List every ingredient with quantities, a rough price in rupees, and what to check for freshness before buying." },
+    { title: "Tandoori jhinga — serving ideas", text: "Give me 6 serving ideas for tandoori jhinga at [a family dinner]. Suggest plates, garnishes, breads and drinks, plus how to keep it warm while everyone sits down to eat." },
+    { title: "Malai tikka — shopping list", text: "Make a shopping list for malai tikka for [4 people] from [my local market]. List every ingredient with quantities, a rough price in rupees, and what to check for freshness before buying." },
   ],
   "tax-filing": [
     { title: "Walk me through a what-if scenario donations under 80g for a senior citizen", text: "Walk me through a what-if scenario claiming deduction for donations under 80G for a senior citizen. Take my [situation] and show what changes if my income rises or falls. Use my [income] of [amount] where a number helps, and end with one clear next step I can take this week." },
