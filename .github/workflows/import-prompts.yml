@@ -1,17 +1,28 @@
 name: Import prompts (JSONL)
 
 # Manual import of a prompt batch into Neon Postgres.
-# Run from the Actions tab (or `gh workflow run`) with the JSONL file path.
-# The JSONL file must already be in the repo (committed temporarily for the run).
+# Run from the Actions tab (or `gh workflow run`).
+# - mode=file: import one JSONL file already in the repo (committed temporarily
+#   for the run). Uses the `jsonl` input for the file path.
+# - mode=from-source: import every category in lib/prompts-data/ (the 190
+#   pre-Postgres categories). Use this once to backfill the database.
 # Uses the DATABASE_URL_UNPOOLED repo secret. The importer upserts by prompt id,
 # so re-running the same file is safe (rows are updated, not duplicated).
 
 on:
   workflow_dispatch:
     inputs:
-      jsonl:
-        description: "JSONL file in the repo to import (one prompt per line)"
+      mode:
+        description: "Import mode: file (one JSONL) or from-source (all lib/prompts-data)"
         required: true
+        default: "file"
+        type: choice
+        options:
+          - file
+          - from-source
+      jsonl:
+        description: "JSONL file in the repo to import (mode=file only)"
+        required: false
         default: "wave6.jsonl"
 
 jobs:
@@ -23,6 +34,13 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npm run prompts:import -- --file "${{ inputs.jsonl }}"
+      - name: Import from JSONL file
+        if: inputs.mode == 'file'
+        run: npm run prompts:import -- --file "${{ inputs.jsonl }}"
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+      - name: Import from lib/prompts-data
+        if: inputs.mode == 'from-source'
+        run: npm run prompts:import -- --from-source
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
