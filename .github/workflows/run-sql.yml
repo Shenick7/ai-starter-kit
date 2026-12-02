@@ -7,7 +7,16 @@ name: Run read-only SQL
 # Uses the DATABASE_URL_UNPOOLED repo secret.
 
 on:
+  # workflow_dispatch cannot find a workflow that only exists on a branch
+  # (GitHub resolves it from the default branch), so this also runs on push
+  # to this branch when the SQL files change. The branch filter means it
+  # never runs on main.
   workflow_dispatch:
+  push:
+    branches: [site-fixes-no-record-claim]
+    paths:
+      - scripts/run-sql.mjs
+      - .github/workflows/run-sql.yml
 
 jobs:
   run-sql:
