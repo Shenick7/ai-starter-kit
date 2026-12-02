@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { CATEGORIES } from "@/lib/tools";
 import { SubmitToolForm } from "@/components/Forms";
+import { SITE_URL, SITE_NAME } from "@/lib/util";
 
-export const metadata: Metadata = { title: "Submit an AI tool", description: "Suggest a beginner-friendly AI tool for the directory. Every submission is reviewed by a human.", alternates: { canonical: "/submit" } };
+export const metadata: Metadata = {
+  title: "Submit an AI tool",
+  description: "Suggest a beginner-friendly AI tool for the directory. Every submission is reviewed by a human.",
+  alternates: { canonical: "/submit" },
+  openGraph: { url: `${SITE_URL}/submit`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" },
+};
 
 export default function Submit() {
   return (

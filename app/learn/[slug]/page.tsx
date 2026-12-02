@@ -11,7 +11,7 @@ export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slu
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const g = GUIDES.find((x) => x.slug === slug);
-  return g ? { title: g.title, description: g.description, alternates: { canonical: `/learn/${g.slug}` }, openGraph: { type: "article", title: g.title, description: g.description } } : {};
+  return g ? { title: g.title, description: g.description, alternates: { canonical: `/learn/${g.slug}` }, openGraph: { type: "article", title: g.title, description: g.description, url: `${SITE_URL}/learn/${g.slug}` } } : {};
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {

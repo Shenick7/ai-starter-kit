@@ -3,12 +3,13 @@ import type { Metadata } from "next";
 import { COMPARISONS } from "@/lib/compare";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
-import { SITE_URL } from "@/lib/util";
+import { SITE_URL, SITE_NAME } from "@/lib/util";
 
 export const metadata: Metadata = {
   title: "Compare AI tools for beginners",
   description: "Side-by-side comparisons of the AI tools beginners ask about most — free plans, what each is best for, and which one to start with.",
   alternates: { canonical: "/compare" },
+  openGraph: { url: `${SITE_URL}/compare`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" },
 };
 
 export default function CompareIndex() {

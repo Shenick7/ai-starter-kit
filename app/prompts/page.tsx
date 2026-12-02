@@ -42,6 +42,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
     alternates: { canonical: "/prompts" },
     robots: querying ? { index: false, follow: true } : undefined,
     openGraph: {
+      url: `${SITE_URL}/prompts`,
       title: `${free} free AI prompts for beginners — copy one into any AI tool`,
       description: `${stats.totalCount.toLocaleString("en-IN")} prompts in ${stats.categoryCount.toLocaleString("en-IN")} categories. Copy one into any AI tool and go — plus 1,000-prompt packs for ₹999.`,
       images: [{ url: "/opengraph-image", alt: `${free} free AI prompts for beginners — copy one into any AI tool` }],

@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SITE_URL, SITE_NAME } from "@/lib/util";
 
 export const metadata: Metadata = {
   title: "Refund policy",
   description: "Refund policy for AI Starter Kit prompt packs: all sales are final — no refunds on digital prompt packs.",
   alternates: { canonical: "/refund-policy" },
+  openGraph: { url: `${SITE_URL}/refund-policy`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" },
 };
 
 export default function RefundPolicy() {

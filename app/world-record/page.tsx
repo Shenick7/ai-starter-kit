@@ -29,6 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [{ url: "/opengraph-image", alt: PAGE_TITLE }],
     },
     twitter: {
+      card: "summary_large_image",
       title: PAGE_TITLE,
       description,
     },

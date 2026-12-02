@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SITE_URL, SITE_NAME } from "@/lib/util";
 
 export const metadata: Metadata = {
   title: "Terms of use",
   description: "The plain-English terms for using AI Starter Kit: free to read, check prices before you pay, and don't paste passwords or personal IDs into AI tools.",
   alternates: { canonical: "/terms" },
+  openGraph: { url: `${SITE_URL}/terms`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" },
 };
 
 export default function Terms() {

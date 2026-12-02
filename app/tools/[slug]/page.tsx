@@ -9,7 +9,7 @@ import FaqBlock from "@/components/Faq";
 import { toolFaqs } from "@/lib/faq";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, softwareApplicationJsonLd } from "@/lib/jsonld";
-import { SITE_URL, FREE_PLAN_LAST_CHECKED } from "@/lib/util";
+import { SITE_URL, SITE_NAME, FREE_PLAN_LAST_CHECKED } from "@/lib/util";
 
 export const revalidate = 300;
 export async function generateStaticParams() { return (await getEntries()).map((e) => ({ slug: e.slug })); }
@@ -17,7 +17,7 @@ export async function generateStaticParams() { return (await getEntries()).map((
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const t = await getEntry((await params).slug);
   if (!t) return {};
-  return { title: `${t.name}: what it is, how to start, is it free?`, description: `${t.tagline} How to start in 5 minutes and whether ${t.name}'s free plan is enough.`, alternates: { canonical: `/tools/${t.slug}` } };
+  return { title: `${t.name}: what it is, how to start, is it free?`, description: `${t.tagline} How to start in 5 minutes and whether ${t.name}'s free plan is enough.`, alternates: { canonical: `/tools/${t.slug}` }, openGraph: { url: `${SITE_URL}/tools/${t.slug}`, type: "website", siteName: SITE_NAME } };
 }
 
 export default async function ToolPage({ params }: { params: Promise<{ slug: string }> }) {

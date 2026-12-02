@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SITE_URL, SITE_NAME } from "@/lib/util";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
   description: "What AI Starter Kit collects (emails, hashed IP addresses, referrers and pageviews), why, and how to ask for your data to be deleted.",
   alternates: { canonical: "/privacy" },
+  openGraph: { url: `${SITE_URL}/privacy`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" },
 };
 
 export default function Privacy() {

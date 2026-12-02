@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import { getStats } from "@/lib/stats";
 import { InquiryForm } from "@/components/Forms";
 import { BAR_PRICE_LABEL, FEATURED_PRICE_LABEL, NEWSLETTER_PRICE_LABEL } from "@/lib/prices";
+import { SITE_URL, SITE_NAME } from "@/lib/util";
 
-export const metadata: Metadata = { title: "Advertise on AI Starter Kit", description: `Put your AI tool in front of beginners choosing their first AI tool. Featured slot from ${FEATURED_PRICE_LABEL}.`, alternates: { canonical: "/sponsor" } };
+export const metadata: Metadata = {
+  title: "Advertise on AI Starter Kit",
+  description: `Put your AI tool in front of beginners choosing their first AI tool. Featured slot from ${FEATURED_PRICE_LABEL}.`,
+  alternates: { canonical: "/sponsor" },
+  openGraph: { url: `${SITE_URL}/sponsor`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" },
+};
 export const dynamic = "force-dynamic";
 
 export default async function Sponsor() {

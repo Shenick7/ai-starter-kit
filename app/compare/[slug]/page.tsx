@@ -8,7 +8,7 @@ import ToolCard, { VerdictPill } from "@/components/ToolCard";
 import FaqBlock from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd } from "@/lib/jsonld";
-import { SITE_URL, FREE_PLAN_LAST_CHECKED } from "@/lib/util";
+import { SITE_URL, SITE_NAME, FREE_PLAN_LAST_CHECKED } from "@/lib/util";
 
 export const revalidate = 300;
 export function generateStaticParams() { return COMPARISONS.map((c) => ({ slug: c.slug })); }
@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${c.title}: which is best for beginners?`,
     description: `${c.title}, compared side by side: free plans, what each is best for, and which one to start with.`,
     alternates: { canonical: `/compare/${c.slug}` },
+    openGraph: { url: `${SITE_URL}/compare/${c.slug}`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" },
   };
 }
 

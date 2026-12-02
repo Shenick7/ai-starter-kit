@@ -4,7 +4,7 @@ import { getEntries } from "@/lib/db";
 import { CATEGORIES } from "@/lib/tools";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
-import { SITE_URL } from "@/lib/util";
+import { SITE_URL, SITE_NAME } from "@/lib/util";
 import ToolsIndex from "@/components/ToolsIndex";
 
 export const revalidate = 300;
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "All AI tools for beginners",
   description: "Browse every AI tool on AI Starter Kit — filter by task or by free plan, and see whether the free plan is enough before you start.",
   alternates: { canonical: "/tools" },
+  openGraph: { url: `${SITE_URL}/tools`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" },
 };
 
 export default async function ToolsPage() {
