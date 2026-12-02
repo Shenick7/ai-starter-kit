@@ -2,13 +2,14 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, profilePageJsonLd } from "@/lib/jsonld";
+import { SITE_NAME } from "@/lib/util";
 
 const PAGE_TITLE = "Shenick Jain — founder of AI Starter Kit, Ambur, Tamil Nadu";
 const PAGE_DESCRIPTION =
   "Shenick Jain runs AI Starter Kit (aikitstart.com), a library of AI prompts and a beginner's guide to AI tools, and is attempting the world's largest prompt collection. Based in Ambur, Tamil Nadu, India.";
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
+  title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
   alternates: { canonical: "/about/shenick-jain" },
   openGraph: {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     description: PAGE_DESCRIPTION,
     url: "https://aikitstart.com/about/shenick-jain",
     type: "website",
+    siteName: SITE_NAME,
     images: [{ url: "/opengraph-image", alt: PAGE_TITLE }],
   },
   twitter: {
