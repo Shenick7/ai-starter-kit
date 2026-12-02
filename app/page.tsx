@@ -23,6 +23,7 @@ export default async function Home() {
       <section className="hero">
         <h1>What do you want AI to help with?</h1>
         <p>Pick a task. We'll show you the easiest AI tool for it, how to start in 5 minutes, and whether the free plan is enough.</p>
+        <p style={{ fontSize: 19, fontWeight: 700, margin: "14px 0 0" }}>🌍 The world&rsquo;s largest prompt collection &mdash; {prompts.categoryCount.toLocaleString("en-IN")} categories, {prompts.totalCount.toLocaleString("en-IN")} original prompts.</p>
         <div className="stats" aria-label="Prompt library size">
           <div className="stat"><b>{prompts.categoryCount.toLocaleString("en-IN")}</b><span>categories</span></div>
           <div className="stat"><b>{prompts.totalCount.toLocaleString("en-IN")}</b><span>prompts in total</span></div>
