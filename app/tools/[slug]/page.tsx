@@ -17,7 +17,7 @@ export async function generateStaticParams() { return (await getEntries()).map((
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const t = await getEntry((await params).slug);
   if (!t) return {};
-  return { title: `${t.name}: what it is, how to start, is it free?`, description: `${t.tagline} How to start in 5 minutes and whether ${t.name}'s free plan is enough.`, alternates: { canonical: `/tools/${t.slug}` }, openGraph: { url: `${SITE_URL}/tools/${t.slug}`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" } };
+  return { title: `${t.name}: what it is, how to start, is it free?`, description: `${t.tagline} How to start in 5 minutes and whether ${t.name}'s free plan is enough.`, alternates: { canonical: `/tools/${t.slug}` }, openGraph: { url: `${SITE_URL}/tools/${t.slug}`, type: "website", siteName: SITE_NAME } };
 }
 
 export default async function ToolPage({ params }: { params: Promise<{ slug: string }> }) {
