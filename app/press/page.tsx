@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getPromptStats } from "@/lib/prompt-store";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { SITE_NAME } from "@/lib/util";
 
 export const revalidate = 300;
 
@@ -11,7 +12,7 @@ const PAGE_DESCRIPTION =
   "Press and media information about AI Starter Kit and its attempt at the world's largest prompt collection. No record body has certified this yet.";
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
+  title: { absolute: PAGE_TITLE },
   description: PAGE_DESCRIPTION,
   alternates: { canonical: "/press" },
   openGraph: {
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     description: PAGE_DESCRIPTION,
     url: "https://aikitstart.com/press",
     type: "website",
+    siteName: SITE_NAME,
     images: [{ url: "/opengraph-image", alt: PAGE_TITLE }],
   },
   twitter: {
