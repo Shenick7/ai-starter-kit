@@ -31,7 +31,7 @@ const FIXED: [string, Date][] = [
   ["/terms", PHASE_1],
   ["/tools", PHASE_2],
   ["/compare", PHASE_3],
-  ["/prompts", PHASE_5],
+  ["/prompts", PR_22],
   ["/prompts/generator", PHASE_5],
   ["/world-record", PR_22],
   ["/about/shenick-jain", PR_18],
