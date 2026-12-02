@@ -1,7 +1,7 @@
 import "server-only";
 import { hasDb, sql as db } from "./db";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
-import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, searchCategories, searchPromptPage, countChildCategories, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
+import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, countRetiredPrompts, searchCategories, searchPromptPage, countChildCategories, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
@@ -71,6 +71,18 @@ export async function getPromptStats(): Promise<PromptStats> {
   }
   statsMemo = { at: Date.now(), value };
   return value;
+}
+
+/** Live count of retired prompts (failed a uniqueness check). 0 if the DB is not reachable. */
+export async function getRetiredCount(): Promise<number> {
+  const dbState = await databaseIsLoaded();
+  if (!dbState.loaded) return 0;
+  try {
+    return await countRetiredPrompts(db());
+  } catch (e) {
+    console.error("retired count", e);
+    return 0;
+  }
 }
 
 function isTimeout(e: unknown): boolean {
