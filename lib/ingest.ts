@@ -1,3 +1,9 @@
+// SSL for a postgres connection: Neon needs TLS ("require"); a local
+// throwaway Postgres (localhost, used by the migration test) has no TLS.
+export function dbSslFor(url: string): false | "require" {
+  return url.includes("localhost") || url.includes("127.0.0.1") ? false : "require";
+}
+
 // Shared ingest helpers: normalisation, hashing, MinHash/LSH, and the
 // quality floor (publishing brief sections 2 and 3). Used by the ingest
 // worker (scripts/ingest-worker.ts) and the backfill (scripts/backfill-hashes.ts).

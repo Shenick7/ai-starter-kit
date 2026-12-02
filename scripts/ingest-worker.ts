@@ -53,6 +53,7 @@ import postgres from "postgres";
 import {
   checkQuality,
   contentHash,
+  dbSslFor,
   jaccardEstimate,
   lshBands,
   minhashSignature,
@@ -84,7 +85,7 @@ const WORKER_CONNECTIONS = 2;
 const sql = postgres(databaseUrl(), {
   max: WORKER_CONNECTIONS,
   prepare: false,
-  ssl: "require",
+  ssl: dbSslFor(databaseUrl()),
   onnotice: () => {},
 });
 
@@ -197,18 +198,28 @@ async function processBatch(
   const subTopicCounts = new Map<string, number>();
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
-    const quality = checkQuality(row, subTopicCounts);
+    const quality = checkQuality(row);
     if (!quality.ok) {
-      reject(i, quality.reason);
+      reject(i, quality.reasons[0] ?? "quality-failed");
       continue;
     }
-    const normalised = normalizeBody(row.body);
+    // Sub-topic cap (brief section 2): no sub-topic gets more than 12 prompts.
+    const sub = (row.subTopic || "").trim();
+    if (sub) {
+      const count = subTopicCounts.get(sub) || 0;
+      if (count >= 12) {
+        reject(i, "sub-topic-full");
+        continue;
+      }
+      subTopicCounts.set(sub, count + 1);
+    }
+    const normalised = normalizeBody(row.text);
     const skeleton = skeletonText(normalised);
     prepared.push({
       rowIndex: i,
       title: row.title,
-      body: row.body,
-      useCase: row.use_case || "",
+      body: row.text,
+      useCase: row.useCase || "",
       content: contentHash(normalised),
       skeleton: skeletonHash(skeleton),
       sig: minhashSignature(shingles(skeleton)),
@@ -257,7 +268,9 @@ async function processBatch(
     for (const p of prepared) for (const b of lshBands(p.sig)) bandPairs.push(b);
     if (bandPairs.length) {
       const bands = bandPairs.map((b) => b.band);
-      const buckets = bandPairs.map((b) => b.bucket);
+      // postgres.js types do not accept bigint[] as a template parameter,
+      // so pass the buckets as text and cast to bigint[] in SQL.
+      const buckets = bandPairs.map((b) => b.bucket.toString());
       const cand = await tx<{ prompt_id: string; minhash: bigint[] }[]>`
         select p.id::text as prompt_id, p.minhash from prompts p
         join prompt_lsh l on l.prompt_id = p.id
@@ -381,15 +394,15 @@ async function processBatch(
       if (inserted.length) {
         const byPublicId = new Map(acceptedRows.map((r) => [r.publicId, r]));
         const bandArr: number[] = [];
-        const bucketArr: bigint[] = [];
-        const pidArr: bigint[] = [];
+        const bucketArr: string[] = [];
+        const pidArr: string[] = [];
         for (const r of inserted) {
           const acc = byPublicId.get(r.public_id);
           if (!acc) continue;
           for (const b of lshBands(acc.sig)) {
             bandArr.push(b.band);
-            bucketArr.push(b.bucket);
-            pidArr.push(BigInt(r.id));
+            bucketArr.push(b.bucket.toString());
+            pidArr.push(r.id);
           }
         }
         if (bandArr.length) {

@@ -25,6 +25,7 @@
 import postgres from "postgres";
 import {
   contentHash,
+  dbSslFor,
   lshBands,
   minhashSignature,
   normalizeBody,
@@ -64,7 +65,7 @@ export async function runBackfill(limit = 0): Promise<BackfillResult> {
   if (url.includes("-pooler.")) {
     throw new Error("Backfill needs the unpooled URL; the pooled URL cannot run COPY/DDL reliably here.");
   }
-  const sql = postgres(url, { max: 1, prepare: false, ssl: "require", onnotice: () => {} });
+  const sql = postgres(url, { max: 1, prepare: false, ssl: dbSslFor(url), onnotice: () => {} });
   let updated = 0;
   let exactDuplicates = 0;
   let skeletonDuplicates = 0;
@@ -136,6 +137,9 @@ export async function runBackfill(limit = 0): Promise<BackfillResult> {
         }
       }
       if (!ids.length) break;
+      // postgres.js types do not accept bigint[] as a template parameter,
+      // so pass ids/buckets as text and cast to bigint[] in SQL.
+      const idsText = ids.map((v) => v.toString());
       // One transaction for the whole batch (brief section 6: 500-5,000 rows).
       await sql.begin(async (tx) => {
         await tx`
@@ -144,18 +148,18 @@ export async function runBackfill(limit = 0): Promise<BackfillResult> {
             skeleton_hash = u.sh,
             minhash = u.mh
           from (
-            select unnest(${ids}::bigint[]) as id,
+            select unnest(${idsText}::bigint[]) as id,
                    unnest(${contents}::bytea[]) as ch,
                    unnest(${skeletons}::bytea[]) as sh,
                    (unnest(${minhashLiterals}::text[]))::bigint[] as mh
           ) u
           where p.id = u.id
         `;
-        await tx`delete from prompt_lsh where prompt_id = any(${ids}::bigint[])`;
+        await tx`delete from prompt_lsh where prompt_id = any(${idsText}::bigint[])`;
         if (bands.length) {
           const bandArr = bands.map((b) => b.band);
-          const bucketArr = bands.map((b) => b.bucket);
-          const pidArr = bands.map((b) => b.promptId);
+          const bucketArr = bands.map((b) => b.bucket.toString());
+          const pidArr = bands.map((b) => b.promptId.toString());
           await tx`
             insert into prompt_lsh (band, bucket, prompt_id)
             select unnest(${bandArr}::smallint[]), unnest(${bucketArr}::bigint[]), unnest(${pidArr}::bigint[])

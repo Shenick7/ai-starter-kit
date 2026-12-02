@@ -33,6 +33,7 @@
 //   DATABASE_URL_UNPOOLED=... npx tsx scripts/retire-duplicates.ts --dry-run
 
 import postgres from "postgres";
+import { dbSslFor } from "../lib/ingest";
 
 const RETIRE_BATCH = 5_000;
 
@@ -152,7 +153,9 @@ async function retireBatch(
   sql: ReturnType<typeof postgres>,
   batch: { id: bigint; reason: string }[],
 ): Promise<void> {
-  const ids = batch.map((b) => b.id);
+  // postgres.js types do not accept bigint[] as a template parameter,
+  // so pass ids as text and cast to bigint[] in SQL.
+  const ids = batch.map((b) => b.id.toString());
   const reasons = batch.map((b) => b.reason);
   await sql.begin(async (tx) => {
     await tx`
@@ -179,7 +182,7 @@ export async function runRetire(): Promise<{ retiredExact: number; retiredSkelet
   if (url.includes("-pooler.")) {
     throw new Error("Retiring needs the unpooled URL.");
   }
-  const sql = postgres(url, { max: 1, prepare: false, ssl: "require", onnotice: () => {} });
+  const sql = postgres(url, { max: 1, prepare: false, ssl: dbSslFor(url), onnotice: () => {} });
   try {
     let retiredExact = 0;
     let retiredSkeleton = 0;
@@ -209,7 +212,7 @@ export async function runDryRun(): Promise<DuplicateReport> {
   if (url.includes("-pooler.")) {
     throw new Error("The dry run needs the unpooled URL.");
   }
-  const sql = postgres(url, { max: 1, prepare: false, ssl: "require", onnotice: () => {} });
+  const sql = postgres(url, { max: 1, prepare: false, ssl: dbSslFor(url), onnotice: () => {} });
   try {
     return await computeDuplicateReport(sql);
   } finally {

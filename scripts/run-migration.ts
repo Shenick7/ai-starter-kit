@@ -31,6 +31,7 @@ import { dirname, join } from "node:path";
 import postgres from "postgres";
 import { runBackfill } from "./backfill-hashes";
 import { runRetire } from "./retire-duplicates";
+import { dbSslFor } from "../lib/ingest";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -114,7 +115,7 @@ async function main(): Promise<void> {
   if (url.includes("-pooler.")) {
     throw new Error("The migration needs the unpooled URL; DDL/COPY cannot run through the pooler.");
   }
-  const sql = postgres(url, { max: 1, prepare: false, ssl: "require", onnotice: () => {} });
+  const sql = postgres(url, { max: 1, prepare: false, ssl: dbSslFor(url), onnotice: () => {} });
   try {
     const [{ max_connections: maxConn }] = await sql<{ max_connections: string }[]>`show max_connections`;
     console.log(`live max_connections=${maxConn} (Neon direct-connection limit for this compute)`);
