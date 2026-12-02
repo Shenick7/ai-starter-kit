@@ -18,4 +18,4 @@ jobs:
           echo "categories:"
           psql "$DATABASE_URL_UNPOOLED" -t -A -F '|' -c "SELECT slug, parent_slug FROM prompt_categories WHERE parent_slug IS NOT NULL ORDER BY slug;"
         env:
-          DATABASE_URL_UNPOOLED: <redacted>
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
