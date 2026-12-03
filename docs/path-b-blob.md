@@ -107,8 +107,9 @@ three metadata fields. The JSONL file itself is never uploaded.
 ## Upload script
 
 `scripts/upload-blob-batch.mjs` wraps an approved JSONL batch into the
-envelope above and PUTs it to the private Blob store. It runs outside
-Vercel (Node 18+), with the token from the environment:
+envelope above and uploads it to the private Blob store with the
+@vercel/blob SDK (`put`, private access, no random suffix). It runs
+outside Vercel (Node 18+), with the token from the environment:
 
 ```sh
 BLOB_READ_WRITE_TOKEN=<token> node scripts/upload-blob-batch.mjs \
@@ -182,10 +183,10 @@ allowances, stop and post first — do not keep uploading.
    once it is set, an empty store returns `{ ok: true, processed: 0,
    skipped: "blob-empty" }`.
 3. **Upload script.** `scripts/upload-blob-batch.mjs` wraps an approved
-   JSONL batch into the envelope above and PUTs it to
-   `https://blob.vercel-storage.com/ingest/<batch_id>.json` with
-   `Authorization: Bearer $BLOB_READ_WRITE_TOKEN`. It runs outside
-   Vercel with the token (see "Upload script" above).
+   JSONL batch into the envelope above and uploads it to the private
+   Blob store with the @vercel/blob SDK (`put`, private access, no
+   random suffix), using the token from the environment. It runs outside
+   Vercel (see "Upload script" above).
 4. **Add the cron entries** to `vercel.json` for the duration of the
    load (see "The cron entries" above); remove them when the load
    finishes.

@@ -2,10 +2,11 @@
 // Upload an approved JSONL batch to the private Vercel Blob store (Path B).
 //
 // Wraps one approved JSONL file into the envelope the blob-enqueue cron
-// expects — { batch_id, agent_id, category, rows } — and PUTs it to the
-// private store under ingest/<batch_id>.json. The cron reads the blob,
-// validates it, and writes one ingest_queue row; the drain cron then
-// ingests it through the quality floor and the uniqueness gate.
+// expects — { batch_id, agent_id, category, rows } — and uploads it to the
+// private store under ingest/<batch_id>.json using the @vercel/blob SDK.
+// The cron reads the blob, validates it, and writes one ingest_queue row;
+// the drain cron then ingests it through the quality floor and the
+// uniqueness gate.
 //
 // Usage:
 //   BLOB_READ_WRITE_TOKEN=<token> node scripts/upload-blob-batch.mjs \
@@ -23,10 +24,10 @@
 
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { put } from "@vercel/blob";
 
 const MAX_ROWS_PER_BATCH = 5000;
 const MAX_BLOB_BYTES = 10 * 1024 * 1024; // The cron refuses any blob over 10 MB.
-const BLOB_UPLOAD_BASE = "https://blob.vercel-storage.com";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function fail(message) {
@@ -140,34 +141,25 @@ async function main() {
   }
 
   const pathname = `ingest/${batchId}.json`;
-  const url = `${BLOB_UPLOAD_BASE}/${pathname}`;
-  let res;
+  let result;
   try {
-    res = await fetch(url, {
-      method: "PUT",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      body,
+    // Private access, no random suffix: the pathname is exactly
+    // ingest/<batch_id>.json, which is what the cron lists and reads.
+    // allowOverwrite stays off (the default), so re-sending the same
+    // batch_id does not overwrite a blob.
+    result = await put(pathname, body, {
+      access: "private",
+      addRandomSuffix: false,
+      token,
     });
   } catch (err) {
     fail(`upload failed: ${err.message}`);
-  }
-  if (res.status !== 200) {
-    let detail = "";
-    try {
-      detail = (await res.text()).slice(0, 200);
-    } catch {
-      detail = "";
-    }
-    fail(`upload failed: HTTP ${res.status}${detail ? ` — ${detail}` : ""}`);
   }
 
   console.log(`batch_id: ${batchId}`);
   console.log(`category: ${category}`);
   console.log(`rows: ${rows.length}`);
-  console.log(`blob: ${pathname}`);
+  console.log(`blob: ${result.pathname}`);
 }
 
 await main();
