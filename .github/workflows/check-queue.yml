@@ -1,8 +1,8 @@
-name: Inspect queue rows type (one-off read-only)
+name: Peek at queue rows content (one-off read-only)
 
-# One-off read-only: jsonb_typeof(rows) + agent_id for failed/pending rows.
-# Uses only jsonb_typeof (never errors on scalars). Temp branch only.
-# Uses DATABASE_URL_UNPOOLED (repo secret; GitHub masks it in logs).
+# One-off read-only: first 200 chars of rows for one failed + one pending batch.
+# Only a PREFIX is printed, and only to identify the shape (array vs string).
+# Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 # Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
 on:
@@ -11,15 +11,17 @@ on:
       - check-queue-20261203
 
 jobs:
-  inspect-queue-type:
+  peek-queue-rows:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Rows type + agent for failed/pending (read-only)
+      - name: Peek rows prefix (read-only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'ROW ' || category || ' status=' || status || ' rows_type=' || jsonb_typeof(rows) || ' agent=' || COALESCE(agent_id,'<null>') || ' attempts=' || attempts FROM ingest_queue ORDER BY created_at;
+          SELECT 'BIKE rows prefix=' || left(rows::text, 200) FROM ingest_queue WHERE category='bike-maintenance';
+          SELECT 'ELEPHANTS rows prefix=' || left(rows::text, 200) FROM ingest_queue WHERE category='elephants';
+          SELECT 'BIKE rows len=' || length(rows::text) FROM ingest_queue WHERE category='bike-maintenance';
           ROLLBACK;
           SQL
         env:
