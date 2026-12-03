@@ -21,6 +21,8 @@ jobs:
         run: npx tsc --noEmit
       - name: Typecheck scripts (migration + ingest worker)
         run: npx tsc -p tsconfig.scripts.json --noEmit
+      - name: Ingest gate unit tests
+        run: npx tsx scripts/check-ingest-gate.ts
       - name: Build
         run: npm run build
       - name: Prompt pages and sitemap logic

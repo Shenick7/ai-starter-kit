@@ -19,13 +19,14 @@
 // Rules (brief sections 2-6):
 // - Quality floor (2): body 25-60 words, title 3-15 words, one specific
 //   output naming a format/length, a concrete constraint, 0-3 descriptive
-//   [slots], no filler, professional line for health/money/legal. The 0.5
-//   near-duplicate threshold is the brief's starting point; it MUST be
-//   validated on 200 hand-labelled pairs before this worker processes real
-//   batches, and never raised above 0.7.
+//   [slots], no filler, professional line for health/money/legal.
 // - Uniqueness gate (3): content_hash (SHA-256 of normalised body),
-//   skeleton_hash (slots -> [], digits -> #), near-duplicate via MinHash
-//   LSH (5-word shingles, 20 values, 10 bands of 2, reject Jaccard >= 0.5).
+//   skeleton_hash (slots -> [], digits -> #), near-duplicate via exact
+//   Jaccard >= 0.5 on the 5-word skeleton shingle sets, computed only for
+//   pairs that share an LSH band (MinHash LSH: 20 values, 10 bands of 2;
+//   candidates with estimate >= 0.2 are re-scored, highest first, capped
+//   at 200 per new row). Adopted 3 Dec 2026 per Grok's decision on Issue
+//   #15 comment 7366419012; never raise the threshold above 0.7.
 //   One category is leased to ONE agent at a time
 //   (pg_advisory_xact_lock(hashtext(category)) per transaction).
 //   Never delete; retire with a reason. (The nightly sweep that re-checks
@@ -54,7 +55,7 @@ import {
   checkQuality,
   contentHash,
   dbSslFor,
-  jaccardEstimate,
+  isNearDuplicate,
   lshBands,
   minhashSignature,
   normalizeBody,
@@ -212,6 +213,7 @@ async function processBatch(
     content: Buffer;
     skeleton: Buffer;
     sig: bigint[];
+    skeletonShingles: string[];
   };
   const prepared: Prepared[] = [];
   const subTopicCounts = new Map<string, number>();
@@ -234,6 +236,7 @@ async function processBatch(
     }
     const normalised = normalizeBody(row.text);
     const skeleton = skeletonText(normalised);
+    const skeletonShingles = shingles(skeleton);
     prepared.push({
       rowIndex: i,
       title: row.title,
@@ -241,7 +244,8 @@ async function processBatch(
       useCase: row.useCase || "",
       content: contentHash(normalised),
       skeleton: skeletonHash(skeleton),
-      sig: minhashSignature(shingles(skeleton)),
+      sig: minhashSignature(skeletonShingles),
+      skeletonShingles,
     });
   }
 
@@ -280,10 +284,12 @@ async function processBatch(
         (r) => r.h,
       ),
     );
-    // Near-duplicates: rows sharing any LSH band with a new prompt.
+    // Near-duplicates (E2): rows sharing any LSH band with a new prompt.
     // Join on the (band, bucket) PAIRS (unnest pairs them up), not on
     // band = any(...) and bucket = any(...) separately, which would match
-    // a band from one prompt with a bucket from another.
+    // a band from one prompt with a bucket from another. The query also
+    // returns the candidate body and the matched band, so a new row is
+    // only re-scored against candidates it actually shares a band with.
     const nearIds = new Set<string>();
     const bandPairs: { band: number; bucket: bigint }[] = [];
     for (const p of prepared) for (const b of lshBands(p.sig)) bandPairs.push(b);
@@ -292,21 +298,57 @@ async function processBatch(
       // postgres.js types do not accept bigint[] as a template parameter,
       // so pass the buckets as text and cast to bigint[] in SQL.
       const buckets = bandPairs.map((b) => b.bucket.toString());
-      const cand = await tx<{ prompt_id: string; minhash: bigint[] }[]>`
-        select p.id::text as prompt_id, p.minhash from prompts p
+      const candRows = await tx<{ prompt_id: string; minhash: bigint[]; body: string; band: number; bucket: bigint }[]>`
+        select p.id::text as prompt_id, p.minhash, p.body, l.band, l.bucket from prompts p
         join prompt_lsh l on l.prompt_id = p.id
         join unnest(${bands}::smallint[], ${buckets}::bigint[]) as q(band, bucket)
           on l.band = q.band and l.bucket = q.bucket
         where not p.retired
       `;
+      // Dedupe candidates by prompt id; map each (band, bucket) to the
+      // candidate ids that share it, so each new row only sees its own
+      // LSH candidates. Bodies are shingled lazily (and memoised) — only
+      // for candidates that pass the MinHash estimate pre-filter.
+      const candById = new Map<string, { sig: bigint[]; body: string }>();
+      const candIdsByBand = new Map<string, Set<string>>();
+      for (const r of candRows) {
+        if (!candById.has(r.prompt_id)) candById.set(r.prompt_id, { sig: r.minhash, body: r.body });
+        const key = `${r.band}:${r.bucket.toString()}`;
+        let ids = candIdsByBand.get(key);
+        if (!ids) {
+          ids = new Set<string>();
+          candIdsByBand.set(key, ids);
+        }
+        ids.add(r.prompt_id);
+      }
+      const candShingleCache = new Map<string, string[]>();
+      const candShingles = (id: string, body: string): string[] => {
+        let s = candShingleCache.get(id);
+        if (!s) {
+          s = shingles(skeletonText(normalizeBody(body)));
+          candShingleCache.set(id, s);
+        }
+        return s;
+      };
       for (const p of prepared) {
-        for (const c of cand) {
-          if (jaccardEstimate(p.sig, c.minhash) >= 0.5) nearIds.add(p.content.toString("hex"));
+        const candIds = new Set<string>();
+        for (const b of lshBands(p.sig)) {
+          for (const id of candIdsByBand.get(`${b.band}:${b.bucket.toString()}`) || []) candIds.add(id);
+        }
+        if (!candIds.size) continue;
+        const candidates = [...candIds].map((id) => {
+          const c = candById.get(id)!;
+          return { sig: c.sig, shingles: () => candShingles(id, c.body) };
+        });
+        if (isNearDuplicate(p.sig, p.skeletonShingles, candidates)) {
+          nearIds.add(p.content.toString("hex"));
         }
       }
     }
-    // In-batch near-duplicates: two new prompts in the same batch that share
-    // an LSH band and have Jaccard >= 0.5. The later one is rejected.
+    // In-batch near-duplicates (E2): two new prompts in the same batch that
+    // share an LSH band. The later one is rejected if the exact Jaccard of
+    // their 5-word skeleton shingle sets is >= NEAR_DUPLICATE_JACCARD
+    // (same rule as the library check above).
     const bandToIdx = new Map<string, number[]>();
     prepared.forEach((p, i) => {
       for (const b of lshBands(p.sig)) {
@@ -324,11 +366,13 @@ async function processBatch(
           if (j < i) earlier.add(j);
         }
       }
-      for (const j of earlier) {
-        if (jaccardEstimate(p.sig, prepared[j].sig) >= 0.5) {
-          nearIds.add(p.content.toString("hex"));
-          break;
-        }
+      if (!earlier.size) continue;
+      const candidates = [...earlier].map((j) => ({
+        sig: prepared[j].sig,
+        shingles: () => prepared[j].skeletonShingles,
+      }));
+      if (isNearDuplicate(p.sig, p.skeletonShingles, candidates)) {
+        nearIds.add(p.content.toString("hex"));
       }
     }
     // Allocate sort numbers from the quota, in order.
