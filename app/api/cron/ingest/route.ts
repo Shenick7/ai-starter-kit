@@ -131,7 +131,7 @@ export async function GET(req: NextRequest) {
     const result = await processBatch(db, row.batch_id, row.agent_id, row.category, rows);
     await db`
       update ingest_queue
-      set status = 'done', result = ${JSON.stringify(result)}::jsonb, error = null, updated_at = now()
+      set status = 'done', result = ${db.json(result)}, error = null, updated_at = now()
       where queue_id = ${row.queue_id}::uuid
     `;
     return NextResponse.json({ ok: true, processed: 1, ...result });

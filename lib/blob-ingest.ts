@@ -21,6 +21,7 @@
 import "server-only";
 
 import { del, get, list } from "@vercel/blob";
+import type { JSONValue } from "postgres";
 import {
   MAX_ROWS_PER_BATCH,
   rowsFromJson,
@@ -152,9 +153,13 @@ export function parseBlobBatch(text: string): BlobBatch {
 // (/api/cron/ingest) validates them with rowsFromJson the same way it does
 // for any queued batch.
 export async function enqueueBlobBatch(db: Sql, batch: BlobBatch): Promise<{ inserted: boolean }> {
+  // NOTE: store the rows with db.json(...), not JSON.stringify(...)::jsonb.
+  // The stringified form was double-encoded into a JSONB *string* (the
+  // queue then held a string, not an array), so rowsFromJson reported
+  // "1 bad row" and every batch failed. db.json serialises once.
   const inserted = await db<{ queue_id: string }[]>`
     insert into ingest_queue (batch_id, agent_id, category, rows)
-    values (${batch.batchId}::uuid, ${batch.agentId}, ${batch.category}, ${JSON.stringify(batch.rawRows)}::jsonb)
+    values (${batch.batchId}::uuid, ${batch.agentId}, ${batch.category}, ${db.json(batch.rawRows as unknown as JSONValue)})
     on conflict (batch_id) do nothing
     returning queue_id
   `;
