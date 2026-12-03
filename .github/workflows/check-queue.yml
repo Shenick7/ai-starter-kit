@@ -1,7 +1,7 @@
-name: Check refill public_ids (one-off read-only)
+name: Check original public_ids (one-off read-only)
 
-# One-off read-only: what public_id did the refill prompts get, and which
-# refill prompts are wrongly free (sort <= 25), per category.
+# One-off read-only: public_id + sort_key of the ORIGINAL live prompts
+# (batch_id IS NULL) for gratitude, to resolve the public_id question.
 # Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 # Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
@@ -11,19 +11,18 @@ on:
       - check-queue-20261203
 
 jobs:
-  check-public-ids:
+  check-orig-ids:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Refill public_ids (read-only)
+      - name: Original public_ids (read-only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'gratitude_refill_sample=' || string_agg(public_id || ':' || sort_key::text || ':' || is_free::text, ',') FROM (SELECT public_id, sort_key, is_free FROM prompts WHERE category='gratitude' AND batch_id IN (SELECT batch_id FROM ingest_batches WHERE category='gratitude') ORDER BY sort_key LIMIT 5) s;
-          SELECT 'gratitude_orig_sample=' || string_agg(public_id || ':' || sort_key::text || ':' || is_free::text, ',') FROM (SELECT public_id, sort_key, is_free FROM prompts WHERE category='gratitude' AND batch_id NOT IN (SELECT batch_id FROM ingest_batches WHERE category='gratitude') AND NOT retired ORDER BY sort_key LIMIT 5) s;
-          SELECT 'refill_free_sort_le25=' || count(*) FROM prompts WHERE is_free AND sort_key <= 25 AND batch_id IN (SELECT batch_id FROM ingest_batches);
-          SELECT 'refill_rows_total=' || count(*) FROM prompts WHERE batch_id IN (SELECT batch_id FROM ingest_batches);
-          SELECT 'refill_free_total=' || count(*) FROM prompts WHERE is_free AND batch_id IN (SELECT batch_id FROM ingest_batches);
+          SELECT 'gratitude_orig_null_batch=' || string_agg(public_id || ':' || sort_key::text || ':' || is_free::text, ',') FROM (SELECT public_id, sort_key, is_free FROM prompts WHERE category='gratitude' AND batch_id IS NULL AND NOT retired ORDER BY sort_key LIMIT 5) s;
+          SELECT 'gratitude_orig_count_null_batch=' || count(*) FROM prompts WHERE category='gratitude' AND batch_id IS NULL AND NOT retired;
+          SELECT 'gratitude_refill_count=' || count(*) FROM prompts WHERE category='gratitude' AND batch_id IS NOT NULL AND NOT retired;
+          SELECT 'all_null_batch_live=' || count(*) FROM prompts WHERE batch_id IS NULL AND NOT retired;
           ROLLBACK;
           SQL
         env:
