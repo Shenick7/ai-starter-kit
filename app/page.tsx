@@ -61,7 +61,7 @@ export default async function Home() {
         {featured ? (
           <article className="card featured">
             <span className="pill">Sponsored</span>
-            <h3><a href={`/go/${featured.go_slug}`} rel="sponsored noopener">{featured.sponsor_name}</a></h3>
+            <h3><a href={`/go/${featured.go_slug}`} rel="sponsored ugc nofollow">{featured.sponsor_name}</a></h3>
             <p>{featured.headline || featuredEntry?.tagline}</p>
           </article>
         ) : (
