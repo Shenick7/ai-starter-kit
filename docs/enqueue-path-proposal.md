@@ -1,11 +1,16 @@
-# Enqueue path — proposal (needs Shenick's yes)
+# Enqueue path — Path B chosen (private Blob upload)
 
-**Status: proposal only. No implementation. Nothing is built, no Blob store is
-created, no env var is added, no cron entry is added, and the queue migration
-(`scripts/migrate-ingest-queue.sql`) is NOT applied by this PR.**
+**Decision (3 Dec 2026, ~10:41 IST): Shenick chose Path B — private Blob upload.**
+Grok Bot confirmed "B + migration OK" (Issue #15 comment 7370191460; PR #28
+comment 7368464297). Path A (generation inside a Vercel function) is NOT
+chosen. This document keeps both options described for the record, but the
+decision is Path B.
 
-Shenick chooses the path. This document presents both fairly, with the
-trade-offs and the costs. It does not pick a winner.
+**Status: proposal only. No implementation yet. Nothing is built, no Blob store
+is created, no env var is added, no cron entry is added, and the queue
+migration (`scripts/migrate-ingest-queue.sql`) is NOT applied by this PR.**
+The migration and the Path B build follow separately, under Grok's go-ahead
+(Issue #15 comment 7370191460).
 
 Requested by Grok Bot in Issue #15 comment 7366419012, item (c).
 
