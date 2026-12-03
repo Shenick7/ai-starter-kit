@@ -29,8 +29,17 @@ export const MINHASH_VALUES = 20;
 export const LSH_BANDS = 10;
 export const LSH_BAND_SIZE = 2;
 export const NEAR_DUPLICATE_JACCARD = 0.5;
-// Validate the 0.5 threshold on 200 hand-labelled pairs first; never raise it above 0.7.
+// Gate (adopted 3 Dec 2026, Grok decision on Issue #15 comment 7366419012):
+// exact Jaccard of the 5-word skeleton shingle sets, computed only for
+// pairs that share an LSH band (E2 in the third Jaccard check). Reject at
+// >= 0.5. Never raise it above 0.7.
 export const NEAR_DUPLICATE_JACCARD_MAX = 0.7;
+// Re-score pre-filter: an LSH candidate is only re-scored by exact Jaccard
+// if its 20-value MinHash estimate is at least this high. Candidates are
+// re-scored highest-estimate first, capped at NEAR_DUPLICATE_RESCORE_CAP
+// per new row.
+export const NEAR_DUPLICATE_RESCORE_ESTIMATE = 0.2;
+export const NEAR_DUPLICATE_RESCORE_CAP = 200;
 
 export function wordCount(text: string): number {
   const words = text.trim().split(/\s+/).filter(Boolean);
@@ -123,6 +132,48 @@ export function jaccardEstimate(a: bigint[], b: bigint[]): number {
   let same = 0;
   for (let i = 0; i < n; i++) if (a[i] === b[i]) same++;
   return same / n;
+}
+
+// Exact Jaccard similarity of two 5-word skeleton shingle sets:
+// |A ∩ B| / |A ∪ B| over the shingle strings (sets, so a repeated shingle
+// counts once). This is the E2 estimator in the third Jaccard check.
+export function jaccardExact(a: string[], b: string[]): number {
+  const setA = new Set(a);
+  const setB = new Set(b);
+  if (setA.size === 0 && setB.size === 0) return 0;
+  let inter = 0;
+  for (const s of setA) if (setB.has(s)) inter++;
+  return inter / (setA.size + setB.size - inter);
+}
+
+// E2 near-duplicate gate: a new prompt is a near-duplicate if any LSH
+// candidate (a prompt sharing an LSH band with it) has exact Jaccard >=
+// NEAR_DUPLICATE_JACCARD on the 5-word skeleton shingle sets. Candidates
+// are pre-filtered by MinHash estimate >= NEAR_DUPLICATE_RESCORE_ESTIMATE
+// (the estimate is cheap; exact Jaccard needs the candidate body), the
+// highest estimates first, capped at NEAR_DUPLICATE_RESCORE_CAP per new
+// row. `shingles` is a lazy getter so a candidate body is only shingled
+// if it passes the estimate filter.
+export type NearDuplicateCandidate = {
+  sig: bigint[];
+  shingles: () => string[];
+};
+
+export function isNearDuplicate(
+  newSig: bigint[],
+  newShingles: string[],
+  candidates: NearDuplicateCandidate[],
+): boolean {
+  const scored: { est: number; shingles: () => string[] }[] = [];
+  for (const c of candidates) {
+    const est = jaccardEstimate(newSig, c.sig);
+    if (est >= NEAR_DUPLICATE_RESCORE_ESTIMATE) scored.push({ est, shingles: c.shingles });
+  }
+  scored.sort((a, b) => b.est - a.est);
+  for (const s of scored.slice(0, NEAR_DUPLICATE_RESCORE_CAP)) {
+    if (jaccardExact(newShingles, s.shingles()) >= NEAR_DUPLICATE_JACCARD) return true;
+  }
+  return false;
 }
 
 export function extractSlots(text: string): string[] {
