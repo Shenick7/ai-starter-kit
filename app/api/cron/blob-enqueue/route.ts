@@ -39,6 +39,7 @@ import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { hasDb, sql } from "@/lib/db";
 import {
+  BLOB_MAX_BYTES,
   blobConfigured,
   deleteBlob,
   enqueueBlobBatch,
@@ -88,6 +89,17 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ ok: true, processed: 0, skipped: "blob-empty" });
   }
   const blob = blobs[0];
+  // A blob whose listed size already exceeds the cap can never be valid,
+  // so skip it (and delete it) without calling get for it.
+  if (blob.size > BLOB_MAX_BYTES) {
+    console.error("blob enqueue blob too large", blob.pathname, blob.size);
+    try {
+      await deleteBlob(blob.pathname);
+    } catch (delErr) {
+      console.error("blob enqueue delete of too-large blob failed", blob.pathname, delErr);
+    }
+    return NextResponse.json({ ok: true, processed: 0, skipped: "blob-too-large", pathname: blob.pathname });
+  }
   // Read the oldest blob. A transient read failure leaves the blob in place
   // for the next run; a blob that vanished between list and get is skipped.
   let text: string | null;
@@ -114,7 +126,7 @@ export async function GET(req: NextRequest) {
     } catch (delErr) {
       console.error("blob enqueue delete of invalid batch failed", blob.pathname, delErr);
     }
-    return NextResponse.json({ ok: false, error: message, pathname: blob.pathname }, { status: 500 });
+    return NextResponse.json({ ok: true, processed: 0, skipped: "blob-invalid", reason: message, pathname: blob.pathname });
   }
   // Enqueue (idempotent on batch_id). The queue row is the record from here
   // on, so the blob is deleted after a successful enqueue. If the delete
