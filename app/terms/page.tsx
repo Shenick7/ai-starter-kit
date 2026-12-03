@@ -65,7 +65,7 @@ export default function Terms() {
         See the <Link href="/sponsor">Advertise</Link> page for details.
       </p>
 
-      <h2>Prompt packs: licence</h2>
+      <h2 id="prompt-licence">Prompt packs: licence</h2>
       <p>
         If you buy a prompt pack, you may use the prompts for your own personal and business
         work. You may not resell the pack, share the pack file with others, or publish the

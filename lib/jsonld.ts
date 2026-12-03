@@ -93,6 +93,11 @@ export function worldRecordJsonLd(input: WorldRecordJsonLdInput) {
         url: "https://aikitstart.com/prompts",
         creator: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
         publisher: { "@id": "https://aikitstart.com/#organization" },
+        license: {
+          "@type": "CreativeWork",
+          name: "AI Starter Kit prompt licence",
+          url: "https://aikitstart.com/terms#prompt-licence",
+        },
         variableMeasured: [
           { "@type": "PropertyValue", name: "Categories", value: input.categoryCount },
           { "@type": "PropertyValue", name: "Total prompts", value: input.totalCount },
@@ -120,7 +125,7 @@ export type MethodologyJsonLdInput = {
 /**
  * One @graph for /world-record/methodology: WebPage + Dataset.
  * The Dataset describes ONLY the free, publicly viewable prompts.
- * No distribution or licence: no download or licence exists yet.
+ * Licence points at the prompt-pack terms. No distribution: no download exists yet.
  */
 export function methodologyJsonLd(input: MethodologyJsonLdInput) {
   return context({
@@ -147,6 +152,11 @@ export function methodologyJsonLd(input: MethodologyJsonLdInput) {
         url: "https://aikitstart.com/prompts",
         creator: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
         publisher: { "@id": "https://aikitstart.com/#organization" },
+        license: {
+          "@type": "CreativeWork",
+          name: "AI Starter Kit prompt licence",
+          url: "https://aikitstart.com/terms#prompt-licence",
+        },
         isAccessibleForFree: true,
         dateModified: input.dateModified,
       },
