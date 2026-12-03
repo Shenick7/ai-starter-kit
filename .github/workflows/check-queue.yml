@@ -1,11 +1,9 @@
-name: Inspect failed queue rows (one-off read-only)
+name: Inspect queue rows type (one-off read-only)
 
-# One-off read-only: inspect the rows JSONB of one failed batch + the
-# result column of failed batches, to find why rowsFromJson reports 1 bad row.
-# Temp branch only — delete the branch (and this file) after the run.
+# One-off read-only: jsonb_typeof(rows) + agent_id for failed/pending rows.
+# Uses only jsonb_typeof (never errors on scalars). Temp branch only.
 # Uses DATABASE_URL_UNPOOLED (repo secret; GitHub masks it in logs).
 # Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
-# NOTE: prints only row SHAPES / counts, never prompt text.
 
 on:
   push:
@@ -13,24 +11,15 @@ on:
       - check-queue-20261203
 
 jobs:
-  inspect-queue:
+  inspect-queue-type:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Inspect failed batch rows shape (read-only)
+      - name: Rows type + agent for failed/pending (read-only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'FAILED ' || category || ' rows_json_type=' || jsonb_typeof(rows) || ' rows_len=' || jsonb_array_length(rows) || ' result=' || COALESCE(result::text,'<null>') FROM ingest_queue WHERE status='failed' ORDER BY category;
-          SELECT 'BIKE rows[0] keys=' || (SELECT string_agg(k, ',') FROM jsonb_object_keys(rows->0) k) FROM ingest_queue WHERE category='bike-maintenance';
-          SELECT 'BIKE rows count where title missing/empty=' || (SELECT count(*) FROM jsonb_array_elements(rows) e WHERE NOT (e ? 'title') OR btrim(e->>'title')='') FROM ingest_queue WHERE category='bike-maintenance';
-          SELECT 'BIKE rows count where body missing/empty=' || (SELECT count(*) FROM jsonb_array_elements(rows) e WHERE NOT (e ? 'body') OR btrim(e->>'body')='') FROM ingest_queue WHERE category='bike-maintenance';
-          SELECT 'BIKE rows count where title not string=' || (SELECT count(*) FROM jsonb_array_elements(rows) e WHERE jsonb_typeof(e->'title') <> 'string') FROM ingest_queue WHERE category='bike-maintenance';
-          SELECT 'BIKE rows count where body not string=' || (SELECT count(*) FROM jsonb_array_elements(rows) e WHERE jsonb_typeof(e->'body') <> 'string') FROM ingest_queue WHERE category='bike-maintenance';
-          SELECT 'BIKE rows count where element not object=' || (SELECT count(*) FROM jsonb_array_elements(rows) e WHERE jsonb_typeof(e) <> 'object') FROM ingest_queue WHERE category='bike-maintenance';
-          SELECT 'BIKE rows elem types=' || (SELECT string_agg(DISTINCT jsonb_typeof(e), ',') FROM jsonb_array_elements(rows) e) FROM ingest_queue WHERE category='bike-maintenance';
-          SELECT 'BIKE rows title types=' || (SELECT string_agg(DISTINCT jsonb_typeof(e->'title'), ',') FROM jsonb_array_elements(rows) e) FROM ingest_queue WHERE category='bike-maintenance';
-          SELECT 'BIKE rows body types=' || (SELECT string_agg(DISTINCT jsonb_typeof(e->'body'), ',') FROM jsonb_array_elements(rows) e) FROM ingest_queue WHERE category='bike-maintenance';
+          SELECT 'ROW ' || category || ' status=' || status || ' rows_type=' || jsonb_typeof(rows) || ' agent=' || COALESCE(agent_id,'<null>') || ' attempts=' || attempts FROM ingest_queue ORDER BY created_at;
           ROLLBACK;
           SQL
         env:
