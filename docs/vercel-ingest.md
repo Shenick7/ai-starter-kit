@@ -1,5 +1,10 @@
 # Ingest on Vercel
 
+Path B (the Blob enqueue) is built separately — see
+`docs/path-b-blob.md` for the blob flow. This doc covers the POST route
+and the drain cron; the queue table is applied (3 Dec 2026) and the
+0.5 threshold gate is closed (PR #29).
+
 ## Why
 
 The refill was blocked because the ingest worker (`scripts/ingest-worker.ts`)
@@ -47,33 +52,21 @@ them server-side with no token involved at any point:
    produces an approved batch (JSONL, 500–5,000 rows) and a `batch_id`
    UUID, saved locally. Failed batches are parked and rewritten fresh,
    never re-sent under a new `batch_id`.
-2. **Enqueue — PROPOSAL ONLY, not built yet.** How an approved batch
-   gets into `ingest_queue` is still to be decided, and Shenick chooses
-   the path. The earlier idea (a GitHub Actions run using
-   `DATABASE_URL_UNPOOLED` to insert the batch) is NOT used: it would
-   run SQL from a workflow using a database secret, let anyone with push
-   access write to the queue (bypassing the ingest secret and the gate),
-   and it is the wrong place for prompt batches (the brief's step 0
-   forbids committing prompt files to the repo). Two candidate paths,
-   neither built yet:
-   - **(A) Generation inside Vercel.** The prompt generation itself
-     runs as a Vercel function/cron (calling an LLM API with a key
-     stored in Vercel env vars), and the function writes approved
-     batches straight into `ingest_queue` in-process. Nothing leaves
-     Vercel, nothing is committed to GitHub, and no database secret is
-     involved. Needs: an LLM API key in Vercel (a new env var) and a
-     decision on the LLM cost — both need Shenick's OK.
-   - **(B) Private Vercel Blob upload.** The refill pipeline uploads
-     the approved batch (JSONL) to a private Vercel Blob store, and the
-     cron reads the blob, validates it, and enqueues it (or processes it
-     directly through `processBatch`). Nothing is committed to GitHub,
-     and no database secret leaves Vercel. Needs: a Blob store and an
-     upload token (a new Vercel-managed secret, scoped to storage, not
-     to the database) — both need Shenick's OK, and Blob usage is
-     billed, so the cost needs his OK too.
-   Each enqueue run needs Shenick's explicit OK, and he chooses the
-   path. Until he does, the queue stays empty and the cron drains
-   nothing.
+2. **Enqueue — Path B (private Vercel Blob upload), built.** Shenick
+   chose Path B (3 Dec 2026); see `docs/path-b-blob.md` for the full
+   flow. The pipeline uploads an approved batch envelope (one JSON
+   object: `batch_id`, `agent_id`, `category`, `rows`) to the private
+   Vercel Blob store, and the blob-enqueue cron (`GET
+   /api/cron/blob-enqueue`, every 10 minutes while a load is scheduled)
+   reads the oldest blob, validates the envelope, and inserts one
+   `ingest_queue` row (idempotent on `batch_id`), then deletes the blob.
+   Nothing is committed to GitHub, and no database secret leaves Vercel.
+   The earlier idea (a GitHub Actions run using `DATABASE_URL_UNPOOLED`
+   to insert the batch) is NOT used: it would run SQL from a workflow
+   using a database secret, let anyone with push access write to the
+   queue (bypassing the ingest secret and the gate), and it is the wrong
+   place for prompt batches (the brief's step 0 forbids committing prompt
+   files to the repo). Each enqueue run still needs Shenick's explicit OK.
 3. **Drain — only while a load is scheduled.** Vercel Cron calls
    `GET /api/cron/ingest` every 10 minutes, but ONLY while a load is
    scheduled: the cron entry is added to `vercel.json` when Shenick
@@ -96,16 +89,14 @@ them server-side with no token involved at any point:
    happens once after a load (the daily revalidate), as the refill plan
    already specifies.
 
-## The queue table (schema change — needs a separate OK)
+## The queue table
 
 `scripts/migrate-ingest-queue.sql` adds ONE table (`ingest_queue`) and
 ONE partial index. It changes no existing table, column, or index, and is
-safe to run more than once (`IF NOT EXISTS`). **This PR does not apply
-it.** Applying it is a database schema change and needs Shenick's separate
-OK first; it is applied with the unpooled URL via the migrate workflow,
-the same way the section-1 schema was applied. Until it is applied, the
-cron returns 503 "ingest queue not configured" and drains nothing, and
-the POST route still works (it does not need the queue table).
+safe to run more than once (`IF NOT EXISTS`). **Applied 3 Dec 2026**
+(run 47057773960, inside a single transaction with `lock_timeout`). The
+cron no longer returns 503 for a missing queue table; the POST route
+still works and does not need the queue table.
 
 ## Auth
 
@@ -183,14 +174,15 @@ batch.
   `pg_advisory_xact_lock`, which is transaction-scoped, so it works
   through PgBouncer in transaction mode (the lock is released when the
   transaction ends, which is exactly the lease the brief wants).
-## The 0.5 threshold gate (must be satisfied before any real batch)
+## The 0.5 threshold gate (closed)
 
-The near-duplicate threshold (`NEAR_DUPLICATE_JACCARD = 0.5` in
-`lib/ingest.ts`) MUST be validated on 200 hand-labelled pairs and the
-result posted before any real batch runs through either path, and the
-threshold must never be raised above 0.7. This PR does not run a real
-batch, so the gate is not satisfied by merging it — the validation result
-is posted separately, and the first real batch waits for it.
+The near-duplicate gate is exact Jaccard >= 0.5 on the 5-word skeleton
+shingle sets, computed only for pairs that share an LSH band
+(`NEAR_DUPLICATE_JACCARD = 0.5` in `lib/ingest.ts`; adopted 3 Dec 2026
+per Grok's decision on Issue #15 comment 7366419012, implemented in
+PR #29). The threshold must never be raised above 0.7. No real batch
+has run through either path yet — the first real batch still needs
+Shenick's OK per enqueue run.
 
 ## What this PR does NOT do
 
@@ -201,11 +193,12 @@ is posted separately, and the first real batch waits for it.
   standing cron entry (the ingest cron entry is added to `vercel.json`
   only when a load is scheduled, then removed — see "Neon
   scale-to-zero").
-- Does not build the enqueue path. The two candidate paths (generation
-  inside Vercel, private Vercel Blob upload) are a proposal only, for
-  Shenick to choose; each enqueue run needs his explicit OK.
+- Does not build the enqueue path — now built separately as Path B
+  (private Vercel Blob upload, see `docs/path-b-blob.md`). Each enqueue
+  run still needs Shenick's explicit OK.
 - Does not write to the database (the queue migration file is included
-  but NOT applied) and does not run the refill.
+  but NOT applied by this PR — it was applied separately on 3 Dec 2026)
+  and does not run the refill.
 - Does not delete or change `scripts/ingest-worker.ts`. It is the legacy
   standalone path and stays as-is. That means there are now TWO copies of
   `processBatch` (this PR's `lib/ingest-core.ts` and the worker's own);

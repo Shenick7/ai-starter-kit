@@ -1,19 +1,22 @@
--- Ingest queue for the Vercel ingest path (see docs/vercel-ingest.md).
+-- Ingest queue for the Vercel ingest path (see docs/vercel-ingest.md and
+-- docs/path-b-blob.md).
 -- ADDITIVE ONLY: one new table + one index. No existing table, column, or
 -- index is changed. Safe to run more than once (IF NOT EXISTS).
 --
--- This file is NOT applied by the PR that introduces it. Applying it is a
--- database schema change and needs Shenick's separate OK first. Apply it
--- with the unpooled URL (DATABASE_URL_UNPOOLED) via the migrate workflow,
--- the same way the section-1 schema was applied (scripts/run-migration.ts).
+-- APPLIED: this migration ran once on production (3 Dec 2026, run
+-- 47057773960) inside a single transaction with lock_timeout. It is kept
+-- here as the record of the queue schema; do not run it again unless the
+-- table is missing.
 --
 -- The queue holds approved batches waiting for the Vercel cron
--- (/api/cron/ingest) to drain them. A batch is enqueued by a GitHub Actions
--- run using the existing DATABASE_URL_UNPOOLED repo secret — no
--- INGEST_SECRET is needed to enqueue, and no new workflow is added (the
--- enqueue is a one-off run on a temp branch, the same pattern the
--- section-1 stages used). The cron calls processBatch in-process, so no
--- Bearer token is needed to drain either.
+-- (/api/cron/ingest) to drain them. A batch gets into the queue through
+-- Path B: the pipeline uploads an approved batch envelope (JSON) to the
+-- private Vercel Blob store, and the blob-enqueue cron
+-- (/api/cron/blob-enqueue) reads the blob, validates it, and inserts one
+-- queue row per batch. No INGEST_SECRET is needed to enqueue, no prompt
+-- file is committed to the repo, and no database secret leaves Vercel.
+-- (The earlier idea — a GitHub Actions run using DATABASE_URL_UNPOOLED
+-- to insert batches — is NOT used: Shenick and Grok rejected it.)
 --
 -- `rows` is a JSON array of { title, body, use_case?, sub_topic? }.
 -- `status`: pending -> processing -> done, or failed after 3 attempts.

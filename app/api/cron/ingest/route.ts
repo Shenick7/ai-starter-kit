@@ -7,11 +7,13 @@
 //
 // This is the server-side path that lets the refill submit batches WITHOUT
 // knowing INGEST_SECRET (nobody outside Vercel knows the value). The
-// refill enqueues an approved batch into the ingest_queue table (a GitHub
-// Actions run using the existing DATABASE_URL_UNPOOLED repo secret — no
-// token needed, no new workflow), and this cron claims one pending row and
-// calls processBatch IN-PROCESS. No Bearer token is involved at any point
-// on this path. See docs/vercel-ingest.md for the full end-to-end flow.
+// refill enqueues an approved batch into the ingest_queue table through
+// Path B (the pipeline uploads the batch envelope to the private Vercel
+// Blob store; the blob-enqueue cron /api/cron/blob-enqueue reads the blob
+// and inserts the queue row — see docs/path-b-blob.md), and this cron
+// claims one pending row and calls processBatch IN-PROCESS. No Bearer
+// token is involved at any point on this path. See docs/vercel-ingest.md
+// for the full end-to-end flow.
 //
 // Protection: the route only runs when the request carries
 // "Authorization: Bearer <CRON_SECRET>" — the same secret the newsletter
