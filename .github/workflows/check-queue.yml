@@ -1,7 +1,7 @@
-name: Check free/paid counts per category (one-off read-only)
+name: Check category_quota next_n (one-off read-only)
 
-# One-off read-only: free vs paid counts for the refill categories, to check
-# whether the 1,015 free increase is correct or a marking bug.
+# One-off read-only: category_quota next_n for refill categories, to explain
+# why 1,015 refill prompts were marked free (sort <= 25) instead of paid.
 # Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 # Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
@@ -11,18 +11,19 @@ on:
       - check-queue-20261203
 
 jobs:
-  check-free-counts:
+  check-quota:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Free/paid per category (read-only)
+      - name: Quota next_n (read-only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'category=' || c.slug || ' total=' || c.prompt_count || ' free=' || c.free_count FROM prompt_categories c WHERE c.parent_slug IS NOT NULL AND c.prompt_count <> 1025 ORDER BY c.slug LIMIT 70;
-          SELECT 'cats_not_1025=' || count(*) FROM prompt_categories WHERE parent_slug IS NOT NULL AND prompt_count <> 1025;
-          SELECT 'cats_over_25_free=' || count(*) FROM prompt_categories WHERE parent_slug IS NOT NULL AND free_count > 25;
-          SELECT 'cats_under_25_free=' || count(*) FROM prompt_categories WHERE parent_slug IS NOT NULL AND free_count < 25;
+          SELECT 'quota_next_n_le_25=' || count(*) FROM category_quota WHERE next_n <= 25;
+          SELECT 'quota_next_n_26_1025=' || count(*) FROM category_quota WHERE next_n BETWEEN 26 AND 1025;
+          SELECT 'quota_next_n_gt_1025=' || count(*) FROM category_quota WHERE next_n > 1025;
+          SELECT 'quota_total=' || count(*) FROM category_quota;
+          SELECT 'category=' || category || ' next_n=' || next_n FROM category_quota WHERE category IN ('gratitude','elephants','eye-donation','hair-donation','exams','temples') ORDER BY category;
           ROLLBACK;
           SQL
         env:
