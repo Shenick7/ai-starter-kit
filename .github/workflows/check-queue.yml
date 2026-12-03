@@ -1,14 +1,17 @@
-name: Dry-run refill fix (one-off read-only)
+name: Apply refill free/paid + sort fix (one-off UPDATE)
 
-# One-off read-only DRY RUN: compute the planned new sort_key + is_free for
-# every live prompt in the 66 refill categories, and verify the invariants:
-# exactly 25 free per category, sort keys contiguous 1..N with no dups,
-# next_n = N+1, and N + part2_shortfall = 1025. Part-2 shortfall is read
-# from a VALUES list (from the refill-part2 manifest shortfall.md).
-# This changes NOTHING. If the invariants hold, the parent will apply the
-# same logic as an UPDATE.
-# Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
-# Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
+# One-off fix: compact sort keys + correct is_free for the 66 refill
+# categories, and set category_quota.next_n = live_count + 1.
+# Logic (verified by a read-only dry run, run 47173078025):
+# - Free set per category = original live free prompts + the first
+#   (25 - orig_free) refill free prompts by sort_key. Exactly 25 free.
+# - New sort keys: free prompts 1-25, paid 26..N contiguously, no dups.
+# - next_n = N+1, so the part-2 ingest fills exactly to 1,025.
+# - public_id is NOT changed (URLs stay valid).
+# Single transaction; verification DO block raises and rolls back if any
+# invariant fails (free != 25, duplicate sort keys, next_n mismatch).
+# Temp branch only — delete the branch (and this file) after the run.
+# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
   push:
@@ -16,14 +19,14 @@ on:
       - check-queue-20261203
 
 jobs:
-  dry-run-fix:
+  apply-refill-fix:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Dry-run fix (read-only)
+      - name: Apply refill fix
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
-          BEGIN READ ONLY;
+          BEGIN;
           WITH origfree AS (
             SELECT category, count(*)::int AS n
             FROM prompts
@@ -59,17 +62,32 @@ jobs:
                    )::int AS new_sort
             FROM flagged
           )
-          SELECT 'category=' || category
-            || ' live=' || count(*)
-            || ' free_new=' || count(*) FILTER (WHERE should_be_free)
-            || ' max_new_sort=' || max(new_sort)
-            || ' min_new_sort=' || min(new_sort)
-            || ' dups_new=' || (count(*) - count(DISTINCT new_sort))
-            || ' next_n=' || (count(*) + 1)
-          FROM newkeys
-          GROUP BY category
-          ORDER BY category;
-          ROLLBACK;
+          UPDATE prompts p
+          SET sort_key = n.new_sort,
+              is_free = n.should_be_free
+          FROM newkeys n
+          WHERE p.id = n.id;
+          UPDATE category_quota q
+          SET next_n = sub.live_count + 1
+          FROM (SELECT category, count(*)::int AS live_count FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired GROUP BY category) sub
+          WHERE q.category = sub.category;
+          DO $$
+          DECLARE
+            bad_free int;
+            bad_dup int;
+            bad_nextn int;
+          BEGIN
+            SELECT count(*) INTO bad_free FROM (SELECT category FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired GROUP BY category HAVING count(*) FILTER (WHERE is_free) <> 25) s;
+            IF bad_free > 0 THEN RAISE EXCEPTION 'free count != 25 in % categories', bad_free; END IF;
+            SELECT count(*) INTO bad_dup FROM (SELECT category, sort_key FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired GROUP BY category, sort_key HAVING count(*) > 1) s;
+            IF bad_dup > 0 THEN RAISE EXCEPTION 'duplicate sort keys: %', bad_dup; END IF;
+            SELECT count(*) INTO bad_nextn FROM category_quota q JOIN (SELECT category, count(*)::int AS live_count FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired GROUP BY category) sub ON sub.category = q.category WHERE q.next_n <> sub.live_count + 1;
+            IF bad_nextn > 0 THEN RAISE EXCEPTION 'next_n mismatch in % categories', bad_nextn; END IF;
+          END $$;
+          SELECT 'after_free_total=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired;
+          SELECT 'after_cats_free25=' || count(*) FROM (SELECT category FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired GROUP BY category HAVING count(*) FILTER (WHERE is_free) = 25) s;
+          SELECT 'after_dup_sort=' || count(*) FROM (SELECT category, sort_key FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired GROUP BY category, sort_key HAVING count(*) > 1) s;
+          COMMIT;
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
