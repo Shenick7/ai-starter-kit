@@ -1,1 +1,1 @@
-{"compilerOptions":{"noEmit":true},"exclude":["node_modules"],"extends":"./tsconfig.json","include":["scripts/backfill-hashes.ts","scripts/retire-duplicates.ts","scripts/run-migration.ts","scripts/ingest-worker.ts","lib/ingest.ts","lib/prompt-groups.ts","lib/db.ts"]}
+{"compilerOptions":{"noEmit":true},"exclude":["node_modules"],"extends":"./tsconfig.json","include":["scripts/backfill-hashes.ts","scripts/retire-duplicates.ts","scripts/run-migration.ts","scripts/ingest-worker.ts","scripts/check-ingest-gate.ts","lib/ingest.ts","lib/prompt-groups.ts","lib/db.ts"]}
