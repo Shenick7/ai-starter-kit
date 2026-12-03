@@ -104,6 +104,25 @@ three metadata fields. The JSONL file itself is never uploaded.
   'private' })`, which mints a short-lived signed URL server-side. Do
   not replace that call with a plain fetch of the blob URL.
 
+## Upload script
+
+`scripts/upload-blob-batch.mjs` wraps an approved JSONL batch into the
+envelope above and PUTs it to the private Blob store. It runs outside
+Vercel (Node 18+), with the token from the environment:
+
+```sh
+BLOB_READ_WRITE_TOKEN=<token> node scripts/upload-blob-batch.mjs \
+  --jsonl <approved-batch>.jsonl --category <slug> --agent-id <id> \
+  [--batch-id <uuid>]
+```
+
+It validates the JSONL (1–5,000 rows, each with a non-empty title and
+body), generates a `batch_id` UUID unless `--batch-id` is given, and
+uploads to `ingest/<batch_id>.json`. On success it prints only the
+`batch_id`, category, row count, and blob pathname. It prints no prompt
+text and never prints the token. It exits non-zero if the token is
+unset, the JSONL is missing or invalid, or the upload fails.
+
 ## The cron entries (only while a load is scheduled)
 
 There is NO standing ingest cron. Both entries are added to `vercel.json`
@@ -162,11 +181,11 @@ allowances, stop and post first — do not keep uploading.
    "blob ingest not configured" until `BLOB_READ_WRITE_TOKEN` is set;
    once it is set, an empty store returns `{ ok: true, processed: 0,
    skipped: "blob-empty" }`.
-3. **Upload script (future step).** A script that wraps an approved
+3. **Upload script.** `scripts/upload-blob-batch.mjs` wraps an approved
    JSONL batch into the envelope above and PUTs it to
    `https://blob.vercel-storage.com/ingest/<batch_id>.json` with
-   `Authorization: Bearer $BLOB_READ_WRITE_TOKEN`. It is not part of
-   this PR; it runs outside Vercel with the token.
+   `Authorization: Bearer $BLOB_READ_WRITE_TOKEN`. It runs outside
+   Vercel with the token (see "Upload script" above).
 4. **Add the cron entries** to `vercel.json` for the duration of the
    load (see "The cron entries" above); remove them when the load
    finishes.
