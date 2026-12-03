@@ -1,15 +1,9 @@
-name: Apply refill free/paid + sort fix (one-off UPDATE)
+name: Refresh prompt stats + category counts (one-off UPDATE)
 
-# One-off fix: compact sort keys + correct is_free for the 66 refill
-# categories, and set category_quota.next_n = live_count + 1.
-# Logic (verified by a read-only dry run, run 47173078025):
-# - Free set per category = original live free prompts + the first
-#   (25 - orig_free) refill free prompts by sort_key. Exactly 25 free.
-# - New sort keys: free prompts 1-25, paid 26..N contiguously, no dups.
-# - next_n = N+1, so the part-2 ingest fills exactly to 1,025.
-# - public_id is NOT changed (URLs stay valid).
-# Single transaction; verification DO block raises and rolls back if any
-# invariant fails (free != 25, duplicate sort keys, next_n mismatch).
+# One-off: recompute prompt_stats (total/free) and per-category prompt_count
+# / free_count from the prompts table, after the refill load. This is the
+# same SQL the live code runs in refreshPromptStats / refreshCategoryCounts
+# (lib/prompt-schema.ts). Single transaction; verifies the totals after.
 # Temp branch only — delete the branch (and this file) after the run.
 # Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
@@ -19,74 +13,30 @@ on:
       - check-queue-20261203
 
 jobs:
-  apply-refill-fix:
+  refresh-stats:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Apply refill fix
+      - name: Refresh prompt_stats + category counts
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
           BEGIN;
-          WITH origfree AS (
-            SELECT category, count(*)::int AS n
-            FROM prompts
-            WHERE category IN (SELECT category FROM ingest_batches)
-              AND NOT retired AND batch_id IS NULL AND is_free
-            GROUP BY category
-          ),
-          refillfree_rank AS (
-            SELECT p.id,
-                   ROW_NUMBER() OVER (PARTITION BY p.category ORDER BY p.sort_key, p.id)::int AS rfr
-            FROM prompts p
-            WHERE p.category IN (SELECT category FROM ingest_batches)
-              AND NOT p.retired AND p.batch_id IS NOT NULL AND p.is_free
-          ),
-          flagged AS (
-            SELECT p.id, p.category, p.sort_key AS old_sort, p.is_free AS old_free,
-                   CASE
-                     WHEN p.batch_id IS NULL AND p.is_free THEN TRUE
-                     WHEN p.batch_id IS NOT NULL AND p.is_free AND COALESCE(r.rfr, 999) <= (25 - COALESCE(o.n, 0)) THEN TRUE
-                     ELSE FALSE
-                   END AS should_be_free
-            FROM prompts p
-            LEFT JOIN origfree o ON o.category = p.category
-            LEFT JOIN refillfree_rank r ON r.id = p.id
-            WHERE p.category IN (SELECT category FROM ingest_batches)
-              AND NOT p.retired
-          ),
-          newkeys AS (
-            SELECT id, category, should_be_free,
-                   ROW_NUMBER() OVER (
-                     PARTITION BY category
-                     ORDER BY (NOT should_be_free), old_sort, id
-                   )::int AS new_sort
-            FROM flagged
-          )
-          UPDATE prompts p
-          SET sort_key = n.new_sort,
-              is_free = n.should_be_free
-          FROM newkeys n
-          WHERE p.id = n.id;
-          UPDATE category_quota q
-          SET next_n = sub.live_count + 1
-          FROM (SELECT category, count(*)::int AS live_count FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired GROUP BY category) sub
-          WHERE q.category = sub.category;
-          DO $$
-          DECLARE
-            bad_free int;
-            bad_dup int;
-            bad_nextn int;
-          BEGIN
-            SELECT count(*) INTO bad_free FROM (SELECT category FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired GROUP BY category HAVING count(*) FILTER (WHERE is_free) <> 25) s;
-            IF bad_free > 0 THEN RAISE EXCEPTION 'free count != 25 in % categories', bad_free; END IF;
-            SELECT count(*) INTO bad_dup FROM (SELECT category, sort_key FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired GROUP BY category, sort_key HAVING count(*) > 1) s;
-            IF bad_dup > 0 THEN RAISE EXCEPTION 'duplicate sort keys: %', bad_dup; END IF;
-            SELECT count(*) INTO bad_nextn FROM category_quota q JOIN (SELECT category, count(*)::int AS live_count FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired GROUP BY category) sub ON sub.category = q.category WHERE q.next_n <> sub.live_count + 1;
-            IF bad_nextn > 0 THEN RAISE EXCEPTION 'next_n mismatch in % categories', bad_nextn; END IF;
-          END $$;
-          SELECT 'after_free_total=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired;
-          SELECT 'after_cats_free25=' || count(*) FROM (SELECT category FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired GROUP BY category HAVING count(*) FILTER (WHERE is_free) = 25) s;
-          SELECT 'after_dup_sort=' || count(*) FROM (SELECT category, sort_key FROM prompts WHERE category IN (SELECT category FROM ingest_batches) AND NOT retired GROUP BY category, sort_key HAVING count(*) > 1) s;
+          insert into prompt_stats (id, total_count, free_count)
+          select 1, count(*), count(*) filter (where is_free) from prompts where not retired
+          on conflict (id) do update set
+            total_count = excluded.total_count,
+            free_count = excluded.free_count,
+            updated_at = now();
+          update prompt_categories c set
+            prompt_count = coalesce(s.n, 0),
+            free_count = coalesce(s.f, 0)
+          from (
+            select category, count(*)::int as n, count(*) filter (where is_free)::int as f
+            from prompts where not retired group by category
+          ) s
+          where c.parent_slug is not null and c.slug = s.category;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'prompts_live=' || count(*) FROM prompts WHERE NOT retired;
           COMMIT;
           SQL
         env:
