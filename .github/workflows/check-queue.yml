@@ -1,0 +1,34 @@
+name: Check ingest queue (one-off read-only)
+
+# One-off read-only check: ingest_queue status counts + prompt_stats.
+# Temp branch only — delete the branch (and this file) after the run.
+# Uses DATABASE_URL_UNPOOLED (repo secret; GitHub masks it in logs).
+# Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
+
+on:
+  push:
+    branches:
+      - check-queue-20261203
+
+jobs:
+  check-queue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check ingest_queue status counts (read-only)
+        run: |
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
+          BEGIN READ ONLY;
+          SELECT 'queue_status=' || COALESCE(status,'<null>') || ' count=' || count(*) FROM ingest_queue GROUP BY status ORDER BY status;
+          SELECT 'queue_total=' || count(*) FROM ingest_queue;
+          SELECT 'queue_done=' || count(*) FROM ingest_queue WHERE status = 'done';
+          SELECT 'queue_pending=' || count(*) FROM ingest_queue WHERE status = 'pending';
+          SELECT 'queue_processing=' || count(*) FROM ingest_queue WHERE status = 'processing';
+          SELECT 'queue_failed=' || count(*) FROM ingest_queue WHERE status = 'failed';
+          SELECT 'queue_parked=' || count(*) FROM ingest_queue WHERE status = 'parked';
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'prompts_rows=' || count(*) FROM prompts;
+          ROLLBACK;
+          SQL
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
