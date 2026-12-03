@@ -13,9 +13,16 @@ function recordDescription(stats: { categoryCount: number; totalCount: number })
   return `Shenick Jain is attempting the world's largest prompt collection on one website. Not yet certified. Live count: ${stats.categoryCount.toLocaleString("en-IN")} categories, ${stats.totalCount.toLocaleString("en-IN")} prompts. Target: 10,000 categories and 10,250,000 prompts.`;
 }
 
+// Meta description only (meta description, og:description, twitter:description):
+// counts with international grouping. The visible page text and the JSON-LD
+// description keep the Indian grouping above.
+function recordMetaDescription(stats: { categoryCount: number; totalCount: number }): string {
+  return `Shenick Jain is attempting the world's largest prompt collection on one website. Not yet certified. Live count: ${stats.categoryCount.toLocaleString("en-US")} categories, ${stats.totalCount.toLocaleString("en-US")} prompts. Target: 10,000 categories and 10,250,000 prompts.`;
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const stats = await getPromptStats();
-  const description = recordDescription(stats);
+  const description = recordMetaDescription(stats);
   return {
     title: { absolute: PAGE_TITLE },
     description,
@@ -82,6 +89,9 @@ export default async function WorldRecordPage() {
         </p>
         <p>
           <Link href="/press">Press and media →</Link>
+        </p>
+        <p>
+          <Link href="/world-record/methodology">How the count works →</Link>
         </p>
       </div>
     </div>

@@ -206,12 +206,23 @@ export async function previewSamples(sql: Sql, category: string, n = 3): Promise
   return rows.map((r) => ({ title: r.title, text: r.body }));
 }
 
-export async function readPromptStats(sql: Sql): Promise<{ total: number; free: number } | null> {
-  const rows = await sql<{ total: string; free: string }[]>`
-    select total_count::text as total, free_count::text as free from prompt_stats where id = 1
+export async function readPromptStats(sql: Sql): Promise<{ total: number; free: number; updatedAt: Date | null } | null> {
+  const rows = await sql<{ total: string; free: string; updatedAt: Date | string | null }[]>`
+    select total_count::text as total, free_count::text as free, updated_at as "updatedAt" from prompt_stats where id = 1
   `;
   if (!rows.length) return null;
-  return { total: Number(rows[0].total), free: Number(rows[0].free) };
+  const updatedAt = rows[0].updatedAt;
+  return {
+    total: Number(rows[0].total),
+    free: Number(rows[0].free),
+    updatedAt: updatedAt instanceof Date ? updatedAt : updatedAt ? new Date(updatedAt) : null,
+  };
+}
+
+/** How many prompts have been retired (failed a uniqueness check). Read-only. */
+export async function countRetiredPrompts(sql: Sql): Promise<number> {
+  const [row] = await sql<{ n: number }[]>`select count(*)::int as n from prompts where retired`;
+  return Number(row?.n || 0);
 }
 
 export type DbGroup = { slug: string; name: string; emoji: string; blurb: string; categories: number; prompts: number };

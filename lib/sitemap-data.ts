@@ -13,6 +13,11 @@ const PHASE_1 = new Date("2026-11-13T00:00:00.000Z");
 const PHASE_2 = new Date("2026-11-13T00:00:00.000Z");
 const PHASE_3 = new Date("2026-11-14T00:00:00.000Z");
 const PHASE_5 = new Date("2026-11-14T00:00:00.000Z");
+const METHODOLOGY = new Date("2026-12-03T00:00:00.000Z");
+// Pages created by PR #18 (2 Dec 2026).
+const PR_18 = new Date("2026-12-02T00:00:00.000Z");
+// Pages whose content/counts changed with PR #22 (3 Dec 2026).
+const PR_22 = new Date("2026-12-03T00:00:00.000Z");
 
 const FIXED: [string, Date][] = [
   ["", LAUNCH],
@@ -26,11 +31,12 @@ const FIXED: [string, Date][] = [
   ["/terms", PHASE_1],
   ["/tools", PHASE_2],
   ["/compare", PHASE_3],
-  ["/prompts", PHASE_5],
+  ["/prompts", PR_22],
   ["/prompts/generator", PHASE_5],
-  ["/world-record", PHASE_5],
-  ["/about/shenick-jain", PHASE_5],
-  ["/press", PHASE_5],
+  ["/world-record", PR_22],
+  ["/about/shenick-jain", PR_18],
+  ["/press", PR_18],
+  ["/world-record/methodology", METHODOLOGY],
 ];
 
 export type SitemapEntry = { loc: string; lastmod: string };
@@ -81,7 +87,7 @@ export async function sitemapEntries(id: number): Promise<SitemapEntry[]> {
   if (!fromDb) {
     slugs = PROMPT_CATEGORIES.slice(offset, offset + SITEMAP_URL_LIMIT).map((c) => c.slug);
   }
-  return slugs.map((slug) => ({ loc: `${SITE_URL}/prompts/${slug}`, lastmod: PHASE_5.toISOString() }));
+  return slugs.map((slug) => ({ loc: `${SITE_URL}/prompts/${slug}`, lastmod: PR_22.toISOString() }));
 }
 
 export function urlsetXml(entries: SitemapEntry[]): string {

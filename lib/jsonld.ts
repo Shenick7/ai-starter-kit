@@ -110,6 +110,50 @@ export function worldRecordJsonLd(input: WorldRecordJsonLdInput) {
   });
 }
 
+export type MethodologyJsonLdInput = {
+  title: string;
+  description: string;
+  freeCount: number;
+  dateModified: string;
+};
+
+/**
+ * One @graph for /world-record/methodology: WebPage + Dataset.
+ * The Dataset describes ONLY the free, publicly viewable prompts.
+ * No distribution or licence: no download or licence exists yet.
+ */
+export function methodologyJsonLd(input: MethodologyJsonLdInput) {
+  return context({
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://aikitstart.com/world-record/methodology#webpage",
+        url: "https://aikitstart.com/world-record/methodology",
+        name: input.title,
+        description: input.description,
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": "https://aikitstart.com/#website",
+          name: SITE_NAME,
+          url: SITE_URL,
+        },
+        about: { "@id": "https://aikitstart.com/world-record/methodology#dataset" },
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://aikitstart.com/world-record/methodology#dataset",
+        name: "AI Starter Kit free prompts",
+        description: `${input.freeCount.toLocaleString("en-IN")} free AI prompts to read and copy, grouped by category. Record attempt, not yet certified.`,
+        url: "https://aikitstart.com/prompts",
+        creator: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
+        publisher: { "@id": "https://aikitstart.com/#organization" },
+        isAccessibleForFree: true,
+        dateModified: input.dateModified,
+      },
+    ],
+  });
+}
+
 /** ProfilePage for the founder page. mainEntity is the full Person node. */
 export function profilePageJsonLd() {
   return context({

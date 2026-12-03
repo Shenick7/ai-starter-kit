@@ -73,6 +73,9 @@ export default async function PressPage() {
       <p>
         For press enquiries, email <a href="mailto:jainshenick@gmail.com">jainshenick@gmail.com</a> or use the <Link href="/contact">contact page</Link>.
       </p>
+      <p>
+        <Link href="/world-record/methodology">How the count works →</Link>
+      </p>
     </article>
   );
 }

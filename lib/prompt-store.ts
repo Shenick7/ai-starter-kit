@@ -1,7 +1,7 @@
 import "server-only";
 import { hasDb, sql as db } from "./db";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
-import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, searchCategories, searchPromptPage, countChildCategories, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
+import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, countRetiredPrompts, searchCategories, searchPromptPage, countChildCategories, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
@@ -15,6 +15,7 @@ export type PromptStats = {
   freeCount: number;
   categoryCount: number;
   source: "database" | "fallback";
+  updatedAt: Date | null;
 };
 
 let schemaPromise: Promise<{ ok: boolean; trigram: boolean }> | null = null;
@@ -58,7 +59,7 @@ export async function getPromptStats(): Promise<PromptStats> {
   const fallback = fallbackStats();
   let value: PromptStats;
   if (!dbState.loaded) {
-    value = { totalCount: fallback.total, freeCount: fallback.free, categoryCount: PROMPT_CATEGORIES.length, source: "fallback" };
+    value = { totalCount: fallback.total, freeCount: fallback.free, categoryCount: PROMPT_CATEGORIES.length, source: "fallback", updatedAt: null };
   } else {
     const stats = await readPromptStats(db());
     const children = await countChildCategories(db()).catch(() => 0);
@@ -67,10 +68,23 @@ export async function getPromptStats(): Promise<PromptStats> {
       freeCount: stats?.free ?? fallback.free,
       categoryCount: children > 0 ? children : PROMPT_CATEGORIES.length,
       source: "database",
+      updatedAt: stats?.updatedAt ?? null,
     };
   }
   statsMemo = { at: Date.now(), value };
   return value;
+}
+
+/** Live count of retired prompts (failed a uniqueness check). 0 if the DB is not reachable. */
+export async function getRetiredCount(): Promise<number> {
+  const dbState = await databaseIsLoaded();
+  if (!dbState.loaded) return 0;
+  try {
+    return await countRetiredPrompts(db());
+  } catch (e) {
+    console.error("retired count", e);
+    return 0;
+  }
 }
 
 function isTimeout(e: unknown): boolean {
