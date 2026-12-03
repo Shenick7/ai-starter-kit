@@ -1,13 +1,8 @@
-name: Repair queue rows encoding (one-off UPDATE)
+name: Check ingest progress (one-off read-only)
 
-# One-off repair: the blob-enqueue cron stored ingest_queue.rows as a JSONB
-# *string* (double-encoded JSON array) instead of a JSONB array, so the
-# drain cron rejected every batch with "1 bad row". PR #34 fixed the code
-# (db.json). This repairs the rows already queued: decode the string back
-# to an array, and reset failed/pending rows so they retry with a fresh
-# attempt budget. Temp branch only — delete the branch (and this file)
-# after the run. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
-# Single transaction; verifies counts before committing.
+# One-off read-only: queue status counts + prompts table rows + prompt_stats.
+# Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+# Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
 on:
   push:
@@ -15,26 +10,22 @@ on:
       - check-queue-20261203
 
 jobs:
-  repair-queue:
+  check-progress:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Decode double-encoded rows + reset failed to pending
+      - name: Queue + prompts progress (read-only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
-          BEGIN;
-          UPDATE ingest_queue
-          SET rows = (rows #>> '{}')::jsonb
-          WHERE jsonb_typeof(rows) = 'string';
-          UPDATE ingest_queue
-          SET status = 'pending', attempts = 0, error = NULL, updated_at = now()
-          WHERE status = 'failed';
-          UPDATE ingest_queue
-          SET attempts = 0, error = NULL, updated_at = now()
-          WHERE status = 'pending';
-          SELECT 'after rows_type=' || jsonb_typeof(rows) || ' status=' || status || ' count=' || count(*) FROM ingest_queue GROUP BY jsonb_typeof(rows), status ORDER BY status;
+          BEGIN READ ONLY;
           SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          COMMIT;
+          SELECT 'queue_rows_type=' || jsonb_typeof(rows) || ' count=' || count(*) FROM ingest_queue GROUP BY jsonb_typeof(rows);
+          SELECT 'prompts_rows=' || count(*) FROM prompts;
+          SELECT 'prompts_live=' || count(*) FROM prompts WHERE NOT retired;
+          SELECT 'prompts_retired=' || count(*) FROM prompts WHERE retired;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'batches_done=' || count(*) FROM ingest_batches;
+          ROLLBACK;
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
