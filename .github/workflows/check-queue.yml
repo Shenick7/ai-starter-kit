@@ -2,11 +2,8 @@ name: Verify refill fix plan (one-off read-only)
 
 # One-off read-only: for each refill category, compute the planned fix —
 # reassign wrongly-free refill prompts (sort<=25) to max_sort+1..max_sort+N,
-# and check new_max + part2_shortfall == 1025. Part-2 shortfall is read
-# from the refill-part2 manifest (embedded below as a VALUES list is NOT
-# possible, so we use the ingest_batches rejected counts: shortfall =
-# sent - accepted, where sent = rows in the queue batch and accepted is in
-# ingest_batches).
+# and check new_max + rejected == 1025. Rejected counts come from
+# ingest_batches.rejected (JSONB object of reason->count).
 # Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 # Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
@@ -45,15 +42,10 @@ jobs:
             || ' wrongly_free=' || c.wrongly_free
             || ' new_max=' || (c.max_live_sort + c.wrongly_free)
             || ' rejected=' || r.rejected_n
-            || ' check_newmax_plus_rejected=' || (c.max_live_sort + c.wrongly_free + r.rejected_n)
+            || ' newmax_plus_rejected=' || (c.max_live_sort + c.wrongly_free + r.rejected_n)
             || ' ok=' || CASE WHEN (c.max_live_sort + c.wrongly_free + r.rejected_n) = 1025 AND (c.max_live_sort + c.wrongly_free) <= 1025 THEN 'YES' ELSE 'NO' END
           FROM refill r JOIN percat c ON c.category = r.category
           ORDER BY r.category;
-          SELECT 'cats_not_ok=' || count(*) FROM (
-            SELECT r.category FROM refill r JOIN percat c ON c.category = r.category
-            WHERE (c.max_live_sort + c.wrongly_free + r.rejected_n) <> 1025 OR (c.max_live_sort + c.wrongly_free) > 1025
-          ) s;
-          SELECT 'total_wrongly_free=' || sum(wrongly_free) FROM percat;
           ROLLBACK;
           SQL
         env:
