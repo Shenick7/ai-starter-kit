@@ -1,9 +1,8 @@
-name: Verify refill fix plan (one-off read-only)
+name: Check original free counts (one-off read-only)
 
-# One-off read-only: for each refill category, compute the planned fix —
-# reassign wrongly-free refill prompts (sort<=25) to max_sort+1..max_sort+N,
-# and check new_max + rejected == 1025. Rejected counts come from
-# ingest_batches.rejected (JSONB object of reason->count).
+# One-off read-only: per refill category, count original live free prompts
+# (batch_id IS NULL, is_free, not retired) and refill live free prompts
+# (batch_id NOT NULL, is_free, not retired), to design the compaction fix.
 # Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 # Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
@@ -13,39 +12,23 @@ on:
       - check-queue-20261203
 
 jobs:
-  verify-fix-plan:
+  check-orig-free:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify fix plan (read-only)
+      - name: Original vs refill free counts (read-only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
           BEGIN READ ONLY;
-          WITH refill AS (
-            SELECT b.category,
-                   CASE WHEN jsonb_typeof(b.rejected) = 'object'
-                        THEN (SELECT coalesce(sum(v::int),0) FROM jsonb_each_text(b.rejected) AS t(k,v))
-                        ELSE 0 END AS rejected_n,
-                   b.accepted
-            FROM ingest_batches b
-          ),
-          percat AS (
-            SELECT p.category,
-                   max(p.sort_key) FILTER (WHERE NOT p.retired) AS max_live_sort,
-                   count(*) FILTER (WHERE p.is_free AND p.sort_key <= 25 AND p.batch_id IS NOT NULL) AS wrongly_free
-            FROM prompts p
-            WHERE p.category IN (SELECT category FROM refill)
-            GROUP BY p.category
-          )
-          SELECT 'category=' || r.category
-            || ' max_live=' || c.max_live_sort
-            || ' wrongly_free=' || c.wrongly_free
-            || ' new_max=' || (c.max_live_sort + c.wrongly_free)
-            || ' rejected=' || r.rejected_n
-            || ' newmax_plus_rejected=' || (c.max_live_sort + c.wrongly_free + r.rejected_n)
-            || ' ok=' || CASE WHEN (c.max_live_sort + c.wrongly_free + r.rejected_n) = 1025 AND (c.max_live_sort + c.wrongly_free) <= 1025 THEN 'YES' ELSE 'NO' END
-          FROM refill r JOIN percat c ON c.category = r.category
-          ORDER BY r.category;
+          SELECT 'category=' || p.category
+            || ' live=' || count(*) FILTER (WHERE NOT p.retired)
+            || ' orig_free=' || count(*) FILTER (WHERE NOT p.retired AND p.batch_id IS NULL AND p.is_free)
+            || ' refill_free=' || count(*) FILTER (WHERE NOT p.retired AND p.batch_id IS NOT NULL AND p.is_free)
+            || ' refill_paid=' || count(*) FILTER (WHERE NOT p.retired AND p.batch_id IS NOT NULL AND NOT p.is_free)
+          FROM prompts p
+          WHERE p.category IN (SELECT category FROM ingest_batches)
+          GROUP BY p.category
+          ORDER BY p.category;
           ROLLBACK;
           SQL
         env:
