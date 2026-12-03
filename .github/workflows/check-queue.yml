@@ -1,7 +1,7 @@
-name: Diagnose sort keys + public_ids (one-off read-only)
+name: Check refill public_ids (one-off read-only)
 
-# One-off read-only: check duplicate sort_keys and public_ids per category,
-# and the retired prompts' sort positions (gaps), for the refill fix design.
+# One-off read-only: what public_id did the refill prompts get, and which
+# refill prompts are wrongly free (sort <= 25), per category.
 # Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 # Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
@@ -11,20 +11,19 @@ on:
       - check-queue-20261203
 
 jobs:
-  diagnose-sort:
+  check-public-ids:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Sort key + public_id diagnosis (read-only)
+      - name: Refill public_ids (read-only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'dup_sort_keys_live=' || count(*) FROM (SELECT category, sort_key, count(*) c FROM prompts WHERE NOT retired GROUP BY category, sort_key HAVING count(*) > 1) d;
-          SELECT 'dup_public_ids_live=' || count(*) FROM (SELECT public_id, count(*) c FROM prompts WHERE NOT retired GROUP BY public_id HAVING count(*) > 1) d;
-          SELECT 'dup_public_ids_all=' || count(*) FROM (SELECT public_id, count(*) c FROM prompts GROUP BY public_id HAVING count(*) > 1) d;
-          SELECT 'category=' || category || ' live=' || count(*) FILTER (WHERE NOT retired) || ' retired=' || count(*) FILTER (WHERE retired) || ' min_sort=' || min(sort_key) FILTER (WHERE NOT retired) || ' max_sort=' || max(sort_key) FILTER (WHERE NOT retired) FROM prompts WHERE category IN ('gratitude','elephants','eye-donation') GROUP BY category ORDER BY category;
-          SELECT 'gratitude_retired_sorts=' || string_agg(sort_key::text, ',' ORDER BY sort_key) FROM prompts WHERE category='gratitude' AND retired;
-          SELECT 'gratitude_live_sorts_sample=' || string_agg(sort_key::text, ',' ORDER BY sort_key) FROM (SELECT sort_key FROM prompts WHERE category='gratitude' AND NOT retired ORDER BY sort_key LIMIT 30) s;
+          SELECT 'gratitude_refill_sample=' || string_agg(public_id || ':' || sort_key::text || ':' || is_free::text, ',' ORDER BY sort_key LIMIT 5) FROM prompts WHERE category='gratitude' AND batch_id IN (SELECT batch_id FROM ingest_batches WHERE category='gratitude');
+          SELECT 'gratitude_orig_sample=' || string_agg(public_id || ':' || sort_key::text || ':' || is_free::text, ',' ORDER BY sort_key LIMIT 5) FROM prompts WHERE category='gratitude' AND batch_id NOT IN (SELECT batch_id FROM ingest_batches WHERE category='gratitude') AND NOT retired;
+          SELECT 'wrongly_free_total=' || count(*) FROM prompts p WHERE p.is_free AND p.sort_key <= 25 AND p.batch_id IN (SELECT batch_id FROM ingest_batches) AND EXISTS (SELECT 1 FROM prompts o WHERE o.category = p.category AND o.sort_key = p.sort_key AND o.is_free AND o.id <> p.id AND NOT o.retired);
+          SELECT 'refill_free_sort_le25=' || count(*) FROM prompts WHERE is_free AND sort_key <= 25 AND batch_id IN (SELECT batch_id FROM ingest_batches);
+          SELECT 'refill_rows_total=' || count(*) FROM prompts WHERE batch_id IN (SELECT batch_id FROM ingest_batches);
           ROLLBACK;
           SQL
         env:
