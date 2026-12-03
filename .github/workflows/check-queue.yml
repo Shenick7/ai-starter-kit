@@ -1,7 +1,7 @@
-name: Check category_quota next_n (one-off read-only)
+name: Diagnose sort keys + public_ids (one-off read-only)
 
-# One-off read-only: category_quota next_n for refill categories, to explain
-# why 1,015 refill prompts were marked free (sort <= 25) instead of paid.
+# One-off read-only: check duplicate sort_keys and public_ids per category,
+# and the retired prompts' sort positions (gaps), for the refill fix design.
 # Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 # Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
@@ -11,19 +11,20 @@ on:
       - check-queue-20261203
 
 jobs:
-  check-quota:
+  diagnose-sort:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Quota next_n (read-only)
+      - name: Sort key + public_id diagnosis (read-only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'quota_next_n_le_25=' || count(*) FROM category_quota WHERE next_n <= 25;
-          SELECT 'quota_next_n_26_1025=' || count(*) FROM category_quota WHERE next_n BETWEEN 26 AND 1025;
-          SELECT 'quota_next_n_gt_1025=' || count(*) FROM category_quota WHERE next_n > 1025;
-          SELECT 'quota_total=' || count(*) FROM category_quota;
-          SELECT 'category=' || category || ' next_n=' || next_n FROM category_quota WHERE category IN ('gratitude','elephants','eye-donation','hair-donation','exams','temples') ORDER BY category;
+          SELECT 'dup_sort_keys_live=' || count(*) FROM (SELECT category, sort_key, count(*) c FROM prompts WHERE NOT retired GROUP BY category, sort_key HAVING count(*) > 1) d;
+          SELECT 'dup_public_ids_live=' || count(*) FROM (SELECT public_id, count(*) c FROM prompts WHERE NOT retired GROUP BY public_id HAVING count(*) > 1) d;
+          SELECT 'dup_public_ids_all=' || count(*) FROM (SELECT public_id, count(*) c FROM prompts GROUP BY public_id HAVING count(*) > 1) d;
+          SELECT 'category=' || category || ' live=' || count(*) FILTER (WHERE NOT retired) || ' retired=' || count(*) FILTER (WHERE retired) || ' min_sort=' || min(sort_key) FILTER (WHERE NOT retired) || ' max_sort=' || max(sort_key) FILTER (WHERE NOT retired) FROM prompts WHERE category IN ('gratitude','elephants','eye-donation') GROUP BY category ORDER BY category;
+          SELECT 'gratitude_retired_sorts=' || string_agg(sort_key::text, ',' ORDER BY sort_key) FROM prompts WHERE category='gratitude' AND retired;
+          SELECT 'gratitude_live_sorts_sample=' || string_agg(sort_key::text, ',' ORDER BY sort_key) FROM (SELECT sort_key FROM prompts WHERE category='gratitude' AND NOT retired ORDER BY sort_key LIMIT 30) s;
           ROLLBACK;
           SQL
         env:
