@@ -19,8 +19,8 @@ jobs:
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'total_accepted=' || sum(accepted) || ' total_rejected=' || sum((SELECT coalesce(sum(v::int),0) FROM jsonb_each_text(rejected) AS t(k,v))) FROM ingest_batches;
-          SELECT 'category=' || category || ' accepted=' || accepted || ' rejected=' || rejected::text FROM ingest_batches ORDER BY category;
+          SELECT 'category=' || category || ' accepted=' || accepted || ' rejected=' || coalesce(rejected::text,'null') FROM ingest_batches ORDER BY category;
+          SELECT 'total_accepted=' || sum(accepted) FROM ingest_batches;
           ROLLBACK;
           SQL
         env:
