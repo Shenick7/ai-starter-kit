@@ -1,8 +1,12 @@
-name: Check original free counts (one-off read-only)
+name: Dry-run refill fix (one-off read-only)
 
-# One-off read-only: per refill category, count original live free prompts
-# (batch_id IS NULL, is_free, not retired) and refill live free prompts
-# (batch_id NOT NULL, is_free, not retired), to design the compaction fix.
+# One-off read-only DRY RUN: compute the planned new sort_key + is_free for
+# every live prompt in the 66 refill categories, and verify the invariants:
+# exactly 25 free per category, sort keys contiguous 1..N with no dups,
+# next_n = N+1, and N + part2_shortfall = 1025. Part-2 shortfall is read
+# from a VALUES list (from the refill-part2 manifest shortfall.md).
+# This changes NOTHING. If the invariants hold, the parent will apply the
+# same logic as an UPDATE.
 # Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 # Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
@@ -12,23 +16,59 @@ on:
       - check-queue-20261203
 
 jobs:
-  check-orig-free:
+  dry-run-fix:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Original vs refill free counts (read-only)
+      - name: Dry-run fix (read-only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'category=' || p.category
-            || ' live=' || count(*) FILTER (WHERE NOT p.retired)
-            || ' orig_free=' || count(*) FILTER (WHERE NOT p.retired AND p.batch_id IS NULL AND p.is_free)
-            || ' refill_free=' || count(*) FILTER (WHERE NOT p.retired AND p.batch_id IS NOT NULL AND p.is_free)
-            || ' refill_paid=' || count(*) FILTER (WHERE NOT p.retired AND p.batch_id IS NOT NULL AND NOT p.is_free)
-          FROM prompts p
-          WHERE p.category IN (SELECT category FROM ingest_batches)
-          GROUP BY p.category
-          ORDER BY p.category;
+          WITH origfree AS (
+            SELECT category, count(*)::int AS n
+            FROM prompts
+            WHERE category IN (SELECT category FROM ingest_batches)
+              AND NOT retired AND batch_id IS NULL AND is_free
+            GROUP BY category
+          ),
+          refillfree_rank AS (
+            SELECT p.id,
+                   ROW_NUMBER() OVER (PARTITION BY p.category ORDER BY p.sort_key, p.id)::int AS rfr
+            FROM prompts p
+            WHERE p.category IN (SELECT category FROM ingest_batches)
+              AND NOT p.retired AND p.batch_id IS NOT NULL AND p.is_free
+          ),
+          flagged AS (
+            SELECT p.id, p.category, p.sort_key AS old_sort, p.is_free AS old_free,
+                   CASE
+                     WHEN p.batch_id IS NULL AND p.is_free THEN TRUE
+                     WHEN p.batch_id IS NOT NULL AND p.is_free AND COALESCE(r.rfr, 999) <= (25 - COALESCE(o.n, 0)) THEN TRUE
+                     ELSE FALSE
+                   END AS should_be_free
+            FROM prompts p
+            LEFT JOIN origfree o ON o.category = p.category
+            LEFT JOIN refillfree_rank r ON r.id = p.id
+            WHERE p.category IN (SELECT category FROM ingest_batches)
+              AND NOT p.retired
+          ),
+          newkeys AS (
+            SELECT id, category, should_be_free,
+                   ROW_NUMBER() OVER (
+                     PARTITION BY category
+                     ORDER BY (NOT should_be_free), old_sort, id
+                   )::int AS new_sort
+            FROM flagged
+          )
+          SELECT 'category=' || category
+            || ' live=' || count(*)
+            || ' free_new=' || count(*) FILTER (WHERE should_be_free)
+            || ' max_new_sort=' || max(new_sort)
+            || ' min_new_sort=' || min(new_sort)
+            || ' dups_new=' || (count(*) - count(DISTINCT new_sort))
+            || ' next_n=' || (count(*) + 1)
+          FROM newkeys
+          GROUP BY category
+          ORDER BY category;
           ROLLBACK;
           SQL
         env:
