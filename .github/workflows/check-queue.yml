@@ -19,11 +19,11 @@ jobs:
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'gratitude_refill_sample=' || string_agg(public_id || ':' || sort_key::text || ':' || is_free::text, ',' ORDER BY sort_key LIMIT 5) FROM prompts WHERE category='gratitude' AND batch_id IN (SELECT batch_id FROM ingest_batches WHERE category='gratitude');
-          SELECT 'gratitude_orig_sample=' || string_agg(public_id || ':' || sort_key::text || ':' || is_free::text, ',' ORDER BY sort_key LIMIT 5) FROM prompts WHERE category='gratitude' AND batch_id NOT IN (SELECT batch_id FROM ingest_batches WHERE category='gratitude') AND NOT retired;
-          SELECT 'wrongly_free_total=' || count(*) FROM prompts p WHERE p.is_free AND p.sort_key <= 25 AND p.batch_id IN (SELECT batch_id FROM ingest_batches) AND EXISTS (SELECT 1 FROM prompts o WHERE o.category = p.category AND o.sort_key = p.sort_key AND o.is_free AND o.id <> p.id AND NOT o.retired);
+          SELECT 'gratitude_refill_sample=' || string_agg(public_id || ':' || sort_key::text || ':' || is_free::text, ',') FROM (SELECT public_id, sort_key, is_free FROM prompts WHERE category='gratitude' AND batch_id IN (SELECT batch_id FROM ingest_batches WHERE category='gratitude') ORDER BY sort_key LIMIT 5) s;
+          SELECT 'gratitude_orig_sample=' || string_agg(public_id || ':' || sort_key::text || ':' || is_free::text, ',') FROM (SELECT public_id, sort_key, is_free FROM prompts WHERE category='gratitude' AND batch_id NOT IN (SELECT batch_id FROM ingest_batches WHERE category='gratitude') AND NOT retired ORDER BY sort_key LIMIT 5) s;
           SELECT 'refill_free_sort_le25=' || count(*) FROM prompts WHERE is_free AND sort_key <= 25 AND batch_id IN (SELECT batch_id FROM ingest_batches);
           SELECT 'refill_rows_total=' || count(*) FROM prompts WHERE batch_id IN (SELECT batch_id FROM ingest_batches);
+          SELECT 'refill_free_total=' || count(*) FROM prompts WHERE is_free AND batch_id IN (SELECT batch_id FROM ingest_batches);
           ROLLBACK;
           SQL
         env:
