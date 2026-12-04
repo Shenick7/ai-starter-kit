@@ -1,4 +1,4 @@
-name: check-batch-results3
+name: check-prompts-landed
 
 on:
   workflow_dispatch:
@@ -7,13 +7,14 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Check batch results
-        env:
+      - name: Check prompts landed
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+          DATABASE_URL_UNPOOTED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
-          SELECT batch_id, category, result->>'accepted' AS accepted, result->>'rejected' AS rejected, result->>'category' AS res_cat FROM ingest_queue WHERE batch_id IN ('315b5660-ab8f-4104-8431-cdcf10291aff','d8d7c394-ee5d-478f-9a0f-dd4a876b144a','0dd44b54-9b61-4e0b-b7ed-a1edab768f5c');
-          SELECT batch_id, left(result::text, 600) AS result_text FROM ingest_queue WHERE batch_id IN ('315b5660-ab8f-4104-8431-cdcf10291aff','d8d7c394-ee5d-478f-9a0f-dd4a876b144a','0dd44b54-9b61-4e0b-b7ed-a1edab768f5c');
+          SELECT category, count(*) AS live_prompts, count(*) FILTER (WHERE is_free) AS free_prompts FROM prompts WHERE category IN ('sadri-language','kurmali-language','basque-language') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'prompts_total_live=' || count(*) FROM prompts WHERE NOT retired;
+          SELECT 'test_batches_live=' || count(*) FROM prompts WHERE batch_id IN ('315b5660-ab8f-4104-8431-cdcf10291aff','d8d7c394-ee5d-478f-9a0f-dd4a876b144a','0dd44b54-9b61-4e0b-b7ed-a1edab768f5c') AND NOT retired;
           ROLLBACK;
           EOSQL
