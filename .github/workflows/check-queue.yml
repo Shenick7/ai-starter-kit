@@ -1,4 +1,11 @@
-name: check-practice5-queue
+name: Refresh prompt stats + category counts (one-off UPDATE)
+
+# One-off: recompute prompt_stats (total/free) and per-category prompt_count
+# / free_count from the prompts table, after the refill load. This is the
+# same SQL the live code runs in refreshPromptStats / refreshCategoryCounts
+# (lib/prompt-schema.ts). Single transaction; verifies the totals after.
+# Temp branch only — delete the branch (and this file) after the run.
+# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
   push:
@@ -6,17 +13,31 @@ on:
       - check-queue-20261203
 
 jobs:
-  run:
+  refresh-stats:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check practice5 queue
+      - name: Refresh prompt_stats + category counts
+        run: |
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
+          BEGIN;
+          insert into prompt_stats (id, total_count, free_count)
+          select 1, count(*), count(*) filter (where is_free) from prompts where not retired
+          on conflict (id) do update set
+            total_count = excluded.total_count,
+            free_count = excluded.free_count,
+            updated_at = now();
+          update prompt_categories c set
+            prompt_count = coalesce(s.n, 0),
+            free_count = coalesce(s.f, 0)
+          from (
+            select category, count(*)::int as n, count(*) filter (where is_free)::int as f
+            from prompts where not retired group by category
+          ) s
+          where c.parent_slug is not null and c.slug = s.category;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'prompts_live=' || count(*) FROM prompts WHERE NOT retired;
+          COMMIT;
+          SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
-        run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
-          BEGIN READ ONLY;
-          SELECT batch_id, category, status, attempts, result->>'accepted' AS accepted, result->>'rejected' AS rejected FROM ingest_queue WHERE batch_id IN ('771cef23-54cd-4f78-9f41-746da17c0a2f','07d7be4e-15cf-4847-af5a-6136584b6e96','0264a61c-4a6f-487e-9f1d-7ed7f2b3f8fb','46eedb5c-9370-480f-8558-b4e9d10c42ac','9d6b7f4b-e4e3-4d76-bba0-c91a85be0965') ORDER BY category;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') FROM ingest_queue;
-          ROLLBACK;
-          SQL
