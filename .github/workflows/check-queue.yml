@@ -1,6 +1,7 @@
-name: Check ingest progress (one-off read-only)
+name: Peek failed queue rows (one-off read-only)
 
-# One-off read-only: queue status counts + prompts table rows + prompt_stats.
+# One-off read-only: show the error + attempts for failed ingest_queue rows,
+# and a sample of one failed row's batch_id / status / error.
 # Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 # Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
@@ -10,21 +11,19 @@ on:
       - check-queue-20261203
 
 jobs:
-  check-progress:
+  peek-failed:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Queue + prompts progress (read-only)
+      - name: Failed queue rows (read-only)
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT 'queue_rows_type=' || jsonb_typeof(rows) || ' count=' || count(*) FROM ingest_queue GROUP BY jsonb_typeof(rows);
-          SELECT 'prompts_rows=' || count(*) FROM prompts;
-          SELECT 'prompts_live=' || count(*) FROM prompts WHERE NOT retired;
-          SELECT 'prompts_retired=' || count(*) FROM prompts WHERE retired;
-          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
-          SELECT 'batches_done=' || count(*) FROM ingest_batches;
+          SELECT 'failed_count=' || count(*) FROM ingest_queue WHERE status='failed';
+          SELECT 'error=' || coalesce(error,'<null>') || ' n=' || count(*) FROM ingest_queue WHERE status='failed' GROUP BY error ORDER BY count(*) DESC LIMIT 10;
+          SELECT 'sample_failed_batch_id=' || batch_id || ' attempts=' || attempts || ' error=' || coalesce(error,'<null>') FROM ingest_queue WHERE status='failed' ORDER BY created_at DESC LIMIT 5;
+          SELECT 'pending_count=' || count(*) FROM ingest_queue WHERE status='pending';
+          SELECT 'sample_pending_batch_id=' || batch_id FROM ingest_queue WHERE status='pending' ORDER BY created_at DESC LIMIT 5;
           ROLLBACK;
           SQL
         env:
