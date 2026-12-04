@@ -1,4 +1,4 @@
-name: check-drain-stall
+name: check-batch-results3
 
 on:
   workflow_dispatch:
@@ -7,14 +7,13 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Check drain stall
+      - name: Check batch results
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT batch_id, category, status, attempts, left(error, 200) AS err, created_at FROM ingest_queue WHERE category IN ('sadri-language','kurmali-language','basque-language') ORDER BY created_at DESC LIMIT 10;
-          SELECT batch_id, category, status, attempts, created_at FROM ingest_queue ORDER BY created_at DESC LIMIT 8;
+          SELECT batch_id, category, result->>'accepted' AS accepted, result->>'rejected' AS rejected, result->>'category' AS res_cat FROM ingest_queue WHERE batch_id IN ('315b5660-ab8f-4104-8431-cdcf10291aff','d8d7c394-ee5d-478f-9a0f-dd4a876b144a','0dd44b54-9b61-4e0b-b7ed-a1edab768f5c');
+          SELECT batch_id, left(result::text, 600) AS result_text FROM ingest_queue WHERE batch_id IN ('315b5660-ab8f-4104-8431-cdcf10291aff','d8d7c394-ee5d-478f-9a0f-dd4a876b144a','0dd44b54-9b61-4e0b-b7ed-a1edab768f5c');
           ROLLBACK;
           EOSQL
