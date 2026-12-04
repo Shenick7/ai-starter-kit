@@ -1,4 +1,4 @@
-name: Insert 5 practice categories (one-off INSERT)
+name: check-practice5-queue
 
 on:
   push:
@@ -6,21 +6,17 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-practice5:
+  run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert 5 practice category rows
+      - name: Check practice5 queue
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('pronunciation-practice','Pronunciation Practice','more','🎤','Practise saying new words clearly so people understand you the first time.',316),
-          ('vocabulary-builder','Vocabulary Builder','more','📚','Build your word bank every day with simple tricks that make new words stick.',317),
-          ('speaking-practice','Speaking Practice','work','💬','Practise speaking out loud every day until talking feels natural and easy.',318),
-          ('listening-practice','Listening Practice','more','👂','Train your ears to catch real spoken language at normal speed.',319),
-          ('reading-practice','Reading Practice','more','📖','Read simple texts in a new language and grow your understanding step by step.',320)
-          ON CONFLICT (slug) DO NOTHING;
-          SELECT 'practice5_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('pronunciation-practice','vocabulary-builder','speaking-practice','listening-practice','reading-practice');
+          BEGIN READ ONLY;
+          SELECT batch_id, category, status, attempts, result->>'accepted' AS accepted, result->>'rejected' AS rejected FROM ingest_queue WHERE batch_id IN ('771cef23-54cd-4f78-9f41-746da17c0a2f','07d7be4e-15cf-4847-af5a-6136584b6e96','0264a61c-4a6f-487e-9f1d-7ed7f2b3f8fb','46eedb5c-9370-480f-8558-b4e9d10c42ac','9d6b7f4b-e4e3-4d76-bba0-c91a85be0965') ORDER BY category;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') FROM ingest_queue;
+          ROLLBACK;
           SQL
