@@ -418,7 +418,7 @@ async function processBatch(
         useCase: p.useCase,
         isFree: nextN <= 25,
         sortKey: nextN,
-        publicId: `${category}-${String(nextN).padStart(4, "0")}`,
+        publicId: `${category}-${String(nextN).padStart(5, "0")}`,
         content: p.content,
         skeleton: p.skeleton,
         sig: p.sig,
