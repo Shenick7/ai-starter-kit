@@ -1,24 +1,43 @@
-name: verify-1418
+name: Refresh prompt stats + category counts (one-off UPDATE)
+
+# One-off: recompute prompt_stats (total/free) and per-category prompt_count
+# / free_count from the prompts table, after the refill load. This is the
+# same SQL the live code runs in refreshPromptStats / refreshCategoryCounts
+# (lib/prompt-schema.ts). Single transaction; verifies the totals after.
+# Temp branch only — delete the branch (and this file) after the run.
+# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - check-queue-20261203
 
 jobs:
-  run:
+  refresh-stats:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify waves 14-18 prompts
+      - uses: actions/checkout@v4
+      - name: Refresh prompt_stats + category counts
+        run: |
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
+          BEGIN;
+          insert into prompt_stats (id, total_count, free_count)
+          select 1, count(*), count(*) filter (where is_free) from prompts where not retired
+          on conflict (id) do update set
+            total_count = excluded.total_count,
+            free_count = excluded.free_count,
+            updated_at = now();
+          update prompt_categories c set
+            prompt_count = coalesce(s.n, 0),
+            free_count = coalesce(s.f, 0)
+          from (
+            select category, count(*)::int as n, count(*) filter (where is_free)::int as f
+            from prompts where not retired group by category
+          ) s
+          where c.parent_slug is not null and c.slug = s.category;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'prompts_live=' || count(*) FROM prompts WHERE NOT retired;
+          COMMIT;
+          SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
-        run: |
-          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
-          BEGIN READ ONLY;
-          SELECT 'w1418_accepted=' || coalesce(sum((result->>'accepted')::int),0) FROM ingest_queue WHERE category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 326 AND 450);
-          SELECT 'w1418_live_total=' || count(*) FROM prompts WHERE category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 326 AND 450) AND NOT retired;
-          SELECT 'w1418_free_total=' || count(*) FROM prompts WHERE category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 326 AND 450) AND NOT retired AND is_free;
-          SELECT 'cats_below_1025=' || count(*) FROM (SELECT category, count(*) AS c FROM prompts WHERE category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 326 AND 450) AND NOT retired GROUP BY category HAVING count(*) < 1025) s;
-          SELECT 'cats_exact_1025=' || count(*) FROM (SELECT category, count(*) AS c FROM prompts WHERE category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 326 AND 450) AND NOT retired GROUP BY category HAVING count(*) = 1025) s;
-          SELECT category, count(*) AS live FROM prompts WHERE category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 326 AND 450) AND NOT retired GROUP BY category HAVING count(*) < 1025 ORDER BY live;
-          SELECT 'prompts_total_live=' || count(*) FROM prompts WHERE NOT retired;
-          ROLLBACK;
-          EOSQL
