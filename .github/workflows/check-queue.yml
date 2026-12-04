@@ -1,4 +1,4 @@
-name: check-nastaliq-queue
+name: check-nastaliq-landed
 
 on:
   push:
@@ -10,13 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check nastaliq queue
+      - name: Check nastaliq landed
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
           BEGIN READ ONLY;
-          SELECT batch_id, category, status, attempts, left(coalesce(error,''),150) AS err FROM ingest_queue WHERE batch_id='3a265156-9092-4fb9-9746-5986df917e88';
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') FROM ingest_queue;
+          SELECT result->>'accepted' AS accepted, result->>'rejected' AS rejected, result->>'received' AS received FROM ingest_queue WHERE batch_id='3a265156-9092-4fb9-9746-5986df917e88';
+          SELECT category, count(*) AS live_prompts, count(*) FILTER (WHERE is_free) AS free_prompts FROM prompts WHERE category='nastaliq-script' AND NOT retired GROUP BY category;
+          SELECT 'prompts_total_live=' || count(*) FROM prompts WHERE NOT retired;
           ROLLBACK;
           SQL
