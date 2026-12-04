@@ -1,4 +1,4 @@
-// Blob enqueue cron (Path B). Called by Vercel Cron every 10 minutes WHILE
+// Blob enqueue cron (Path B). Called by Vercel Cron every minute WHILE
 // A LOAD IS SCHEDULED — the cron entry is added to vercel.json when Shenick
 // approves a load and removed when the load finishes, so Neon can scale to
 // zero when no load is running (see docs/path-b-blob.md). It can also be
@@ -7,10 +7,10 @@
 //
 // This is the first half of the Path B flow. The pipeline uploads an
 // approved batch envelope (one JSON object: batch_id, agent_id, category,
-// rows) to the private Vercel Blob store; this cron reads the oldest blob,
-// validates the envelope, and writes ONE ingest_queue row for it
-// (idempotent on batch_id), then deletes the blob. The drain cron
-// (/api/cron/ingest) then claims the queue row and calls processBatch.
+// rows) to the private Vercel Blob store; this cron reads the blobs
+// oldest-first, validates each envelope, and writes ONE ingest_queue row
+// per blob (idempotent on batch_id), then deletes the blob. The drain cron
+// (/api/cron/ingest) then claims the queue rows and calls processBatch.
 // No Bearer token is involved at any point on this path except the cron's
 // own CRON_SECRET auth and the Blob token, which only this server reads.
 // See docs/path-b-blob.md for the full end-to-end flow.
@@ -23,14 +23,17 @@
 // the same pattern as app/api/cron/ingest/route.ts). Without
 // BLOB_READ_WRITE_TOKEN it also returns 503 (fail closed).
 //
-// One blob per invocation (bounded work, fits in maxDuration). If the
-// invocation times out or crashes after the queue row committed but before
-// the blob was deleted, the next run re-reads the same blob and the
-// enqueue is a no-op (the batch_id is already queued), then retries the
-// delete. A blob that fails validation can never be enqueued, so it is
-// deleted instead of being retried forever — the pipeline's local batch
-// file is the record, and the reason is logged (no prompt text is ever
-// logged).
+// Up to every listed blob per invocation (bounded by the ~50s time
+// budget, fits in maxDuration). If the invocation times out or crashes
+// after the queue row committed but before the blob was deleted, the next
+// run re-reads the same blob and the enqueue is a no-op (the batch_id is
+// already queued), then retries the delete. A blob that fails validation
+// can never be enqueued, so it is deleted instead of being retried
+// forever — the pipeline's local batch file is the record, and the reason
+// is logged (no prompt text is ever logged). A blob that fails with a
+// transient error (read/enqueue) is recorded in the run summary and left
+// in place for the next run; it does NOT stop the loop, so one bad blob
+// never blocks the rest.
 //
 // The cron does NOT ingest prompts and does NOT revalidate: the drain cron
 // ingests, and revalidation happens once after a load (the daily
@@ -50,9 +53,23 @@ import {
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-// One blob per run; 60s covers a 5,000-row envelope. A timeout is safe to
-// retry: the enqueue is idempotent on batch_id (see lib/blob-ingest.ts).
+// Loop over the listed blobs until the ~50s budget is used. A timeout is
+// safe to retry: the enqueue is idempotent on batch_id (see lib/blob-ingest.ts).
 export const maxDuration = 60;
+
+// Stop starting new blobs once this much of the invocation has elapsed,
+// so the run always finishes inside maxDuration=60.
+const RUN_BUDGET_MS = 50_000;
+
+type BlobOutcome = {
+  pathname: string;
+  status: "enqueued" | "skipped" | "error";
+  batch_id?: string;
+  category?: string;
+  rows?: number;
+  reason?: string;
+  error?: string;
+};
 
 function cronAuthed(req: NextRequest): boolean {
   const secret = process.env.CRON_SECRET || "";
@@ -86,73 +103,103 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "blob list failed" }, { status: 500 });
   }
   if (!blobs.length) {
-    return NextResponse.json({ ok: true, processed: 0, skipped: "blob-empty" });
+    return NextResponse.json({ ok: true, processed: 0, skipped: "blob-empty", outcomes: [] });
   }
-  const blob = blobs[0];
-  // A blob whose listed size already exceeds the cap can never be valid,
-  // so skip it (and delete it) without calling get for it.
-  if (blob.size > BLOB_MAX_BYTES) {
-    console.error("blob enqueue blob too large", blob.pathname, blob.size);
+  const startedAt = Date.now();
+  const outcomes: BlobOutcome[] = [];
+  let processed = 0;
+  let stopped: "all" | "time-budget" = "all";
+  let hadError = false;
+  for (const blob of blobs) {
+    if (Date.now() - startedAt >= RUN_BUDGET_MS) {
+      stopped = "time-budget";
+      break;
+    }
+    // A blob whose listed size already exceeds the cap can never be valid,
+    // so skip it (and delete it) without calling get for it.
+    if (blob.size > BLOB_MAX_BYTES) {
+      console.error("blob enqueue blob too large", blob.pathname, blob.size);
+      try {
+        await deleteBlob(blob.pathname);
+      } catch (delErr) {
+        console.error("blob enqueue delete of too-large blob failed", blob.pathname, delErr);
+      }
+      outcomes.push({ pathname: blob.pathname, status: "skipped", reason: "blob-too-large" });
+      continue;
+    }
+    // Read the oldest blob. A transient read failure leaves the blob in place
+    // for the next run; a blob that vanished between list and get is skipped.
+    let text: string | null;
+    try {
+      text = await readBlobText(blob.pathname);
+    } catch (e) {
+      console.error("blob enqueue read failed", blob.pathname, e);
+      outcomes.push({ pathname: blob.pathname, status: "error", error: "blob read failed" });
+      hadError = true;
+      continue;
+    }
+    if (text === null) {
+      outcomes.push({ pathname: blob.pathname, status: "skipped", reason: "blob-gone" });
+      continue;
+    }
+    // Validate the envelope. A malformed blob can never be enqueued, so it is
+    // deleted (the pipeline's local batch file is the record; the reason is
+    // logged) instead of being retried forever. No prompt text is logged.
+    let batch;
+    try {
+      batch = parseBlobBatch(text);
+    } catch (e) {
+      const message = e instanceof Error ? e.message : "blob-batch-invalid";
+      console.error("blob enqueue invalid batch", blob.pathname, message);
+      try {
+        await deleteBlob(blob.pathname);
+      } catch (delErr) {
+        console.error("blob enqueue delete of invalid batch failed", blob.pathname, delErr);
+      }
+      outcomes.push({ pathname: blob.pathname, status: "skipped", reason: "blob-invalid", error: message });
+      continue;
+    }
+    // Enqueue (idempotent on batch_id). The queue row is the record from here
+    // on, so the blob is deleted after a successful enqueue. If the delete
+    // fails, the next run re-reads the same blob and the enqueue is a no-op
+    // (already queued), then retries the delete.
+    let inserted: boolean;
+    try {
+      ({ inserted } = await enqueueBlobBatch(db, batch));
+    } catch (e) {
+      const err = e as { code?: string };
+      // The queue migration (scripts/migrate-ingest-queue.sql) has not been
+      // applied yet: the table does not exist. Fail closed, do not create it,
+      // and leave the blob in place for the next run.
+      if (err.code === "42P01") {
+        return NextResponse.json(
+          { ok: false, error: "ingest queue not configured (run scripts/migrate-ingest-queue.sql)", processed, outcomes },
+          { status: 503 },
+        );
+      }
+      console.error("blob enqueue insert failed", batch.batchId, e);
+      outcomes.push({ pathname: blob.pathname, status: "error", batch_id: batch.batchId, error: "blob enqueue failed" });
+      hadError = true;
+      continue;
+    }
     try {
       await deleteBlob(blob.pathname);
-    } catch (delErr) {
-      console.error("blob enqueue delete of too-large blob failed", blob.pathname, delErr);
+    } catch (e) {
+      console.error("blob enqueue delete failed (blob will be re-read next run)", blob.pathname, e);
     }
-    return NextResponse.json({ ok: true, processed: 0, skipped: "blob-too-large", pathname: blob.pathname });
-  }
-  // Read the oldest blob. A transient read failure leaves the blob in place
-  // for the next run; a blob that vanished between list and get is skipped.
-  let text: string | null;
-  try {
-    text = await readBlobText(blob.pathname);
-  } catch (e) {
-    console.error("blob enqueue read failed", blob.pathname, e);
-    return NextResponse.json({ ok: false, error: "blob read failed", pathname: blob.pathname }, { status: 500 });
-  }
-  if (text === null) {
-    return NextResponse.json({ ok: true, processed: 0, skipped: "blob-gone", pathname: blob.pathname });
-  }
-  // Validate the envelope. A malformed blob can never be enqueued, so it is
-  // deleted (the pipeline's local batch file is the record; the reason is
-  // logged) instead of being retried forever. No prompt text is logged.
-  let batch;
-  try {
-    batch = parseBlobBatch(text);
-  } catch (e) {
-    const message = e instanceof Error ? e.message : "blob-batch-invalid";
-    console.error("blob enqueue invalid batch", blob.pathname, message);
-    try {
-      await deleteBlob(blob.pathname);
-    } catch (delErr) {
-      console.error("blob enqueue delete of invalid batch failed", blob.pathname, delErr);
+    if (!inserted) {
+      outcomes.push({ pathname: blob.pathname, status: "skipped", batch_id: batch.batchId, category: batch.category, reason: "batch-already-queued" });
+    } else {
+      processed++;
+      outcomes.push({ pathname: blob.pathname, status: "enqueued", batch_id: batch.batchId, category: batch.category, rows: batch.rows.length });
     }
-    return NextResponse.json({ ok: true, processed: 0, skipped: "blob-invalid", reason: message, pathname: blob.pathname });
   }
-  // Enqueue (idempotent on batch_id). The queue row is the record from here
-  // on, so the blob is deleted after a successful enqueue. If the delete
-  // fails, the next run re-reads the same blob and the enqueue is a no-op
-  // (already queued), then retries the delete.
-  let inserted: boolean;
-  try {
-    ({ inserted } = await enqueueBlobBatch(db, batch));
-  } catch (e) {
-    const err = e as { code?: string };
-    // The queue migration (scripts/migrate-ingest-queue.sql) has not been
-    // applied yet: the table does not exist. Fail closed, do not create it,
-    // and leave the blob in place for the next run.
-    if (err.code === "42P01") {
-      return NextResponse.json({ ok: false, error: "ingest queue not configured (run scripts/migrate-ingest-queue.sql)" }, { status: 503 });
-    }
-    console.error("blob enqueue insert failed", batch.batchId, e);
-    return NextResponse.json({ ok: false, error: "blob enqueue failed", batch_id: batch.batchId }, { status: 500 });
+  const elapsedMs = Date.now() - startedAt;
+  if (hadError) {
+    return NextResponse.json(
+      { ok: false, error: "blob enqueue had errors", processed, outcomes, stopped, elapsed_ms: elapsedMs },
+      { status: 500 },
+    );
   }
-  try {
-    await deleteBlob(blob.pathname);
-  } catch (e) {
-    console.error("blob enqueue delete failed (blob will be re-read next run)", blob.pathname, e);
-  }
-  if (!inserted) {
-    return NextResponse.json({ ok: true, processed: 0, skipped: "batch-already-queued", batch_id: batch.batchId, category: batch.category });
-  }
-  return NextResponse.json({ ok: true, processed: 1, batch_id: batch.batchId, category: batch.category, rows: batch.rows.length, pathname: blob.pathname });
+  return NextResponse.json({ ok: true, processed, outcomes, stopped, elapsed_ms: elapsedMs });
 }
