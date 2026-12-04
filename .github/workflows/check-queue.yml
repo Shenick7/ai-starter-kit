@@ -1,9 +1,8 @@
-name: Insert Wave 5 categories (one-off INSERT)
+name: Check ingest progress (one-off read-only)
 
-# One-off INSERT: add the 25 Wave 5 approved categories to prompt_categories
-# (parent_slug='learn'; groupForSlug maps -language -> learn). Uses
-# ON CONFLICT DO NOTHING so re-running is safe. Verifies the count after.
+# One-off read-only: queue status counts + prompts table rows + prompt_stats.
 # Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+# Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
 on:
   push:
@@ -11,43 +10,22 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-wave5:
+  check-progress:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert Wave 5 category rows
+      - name: Queue + prompts progress (read-only)
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
-          -- Wave 5 category rows (25). parent_slug='learn' (groupForSlug maps -language -> learn).
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('sherdukpen-language','Sherdukpen Language','learn','🗣️','Learn the language spoken by Sherdukpen people in Arunachal Pradesh.',101),
-          ('aka-language','Aka Language','learn','🗣️','Learn the language spoken by Aka people in Arunachal Pradesh.',102),
-          ('miji-language','Miji Language','learn','🗣️','Learn the language spoken by Miji people in Arunachal Pradesh.',103),
-          ('lepcha-language','Lepcha Language','learn','🗣️','Learn the language spoken by Lepcha people in Sikkim and Darjeeling.',104),
-          ('limbu-language','Limbu Language','learn','🗣️','Learn the language spoken by Limbu people in Sikkim and Nepal.',105),
-          ('rai-language','Rai Language','learn','🗣️','Learn the language spoken by Rai people in Sikkim and eastern Nepal.',106),
-          ('tamang-language','Tamang Language','learn','🗣️','Learn the language spoken by Tamang people in Nepal and Sikkim.',107),
-          ('gurung-language','Gurung Language','learn','🗣️','Learn the language spoken by Gurung people in Nepal and Sikkim.',108),
-          ('magar-language','Magar Language','learn','🗣️','Learn the language spoken by Magar people in Nepal.',109),
-          ('newari-language','Newari Language','learn','🗣️','Learn the historic language of the Kathmandu valley in Nepal.',110),
-          ('tharu-language','Tharu Language','learn','🗣️','Learn the language spoken by Tharu people in the Terai of Nepal and UP.',111),
-          ('doteli-language','Doteli Language','learn','🗣️','Learn the language spoken in the far west of Nepal.',112),
-          ('jarawa-language','Jarawa Language','learn','🗣️','Learn about the language of the Jarawa people of the Andaman Islands.',113),
-          ('onge-language','Onge Language','learn','🗣️','Learn about the language of the Onge people of Little Andaman.',114),
-          ('nicobarese-language','Nicobarese Language','learn','🗣️','Learn the language spoken across the Nicobar Islands.',115),
-          ('dhivehi-language','Dhivehi Language','learn','🗣️','Learn the language spoken in the Maldives.',116),
-          ('sinhala-language','Sinhala Language','learn','🗣️','Learn the language spoken across Sri Lanka.',117),
-          ('kurmali-language','Kurmali Language','learn','🗣️','Learn the language spoken in Jharkhand, West Bengal and Odisha.',118),
-          ('panchpargania-language','Panchpargania Language','learn','🗣️','Learn the language spoken in the Panch Pargana region of Jharkhand.',119),
-          ('sadri-language','Sadri Language','learn','🗣️','Learn the link language spoken across Jharkhand and Chhattisgarh.',120),
-          ('afrikaans-language','Afrikaans Language','learn','🌍','Learn the language spoken in South Africa and Namibia.',121),
-          ('albanian-language','Albanian Language','learn','🌍','Learn the language spoken in Albania and Kosovo.',122),
-          ('armenian-language','Armenian Language','learn','🌍','Learn the language spoken in Armenia with its own ancient alphabet.',123),
-          ('azerbaijani-language','Azerbaijani Language','learn','🌍','Learn the Turkic language spoken in Azerbaijan.',124),
-          ('basque-language','Basque Language','learn','🌍','Learn the unique language of the Basque country in Spain and France.',125)
-          ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave5_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('sherdukpen-language','aka-language','miji-language','lepcha-language','limbu-language','rai-language','tamang-language','gurung-language','magar-language','newari-language','tharu-language','doteli-language','jarawa-language','onge-language','nicobarese-language','dhivehi-language','sinhala-language','kurmali-language','panchpargania-language','sadri-language','afrikaans-language','albanian-language','armenian-language','azerbaijani-language','basque-language');
-          SELECT 'wave5_parent_learn=' || count(*) FROM prompt_categories WHERE slug IN ('sherdukpen-language','aka-language','miji-language','lepcha-language','limbu-language','rai-language','tamang-language','gurung-language','magar-language','newari-language','tharu-language','doteli-language','jarawa-language','onge-language','nicobarese-language','dhivehi-language','sinhala-language','kurmali-language','panchpargania-language','sadri-language','afrikaans-language','albanian-language','armenian-language','azerbaijani-language','basque-language') AND parent_slug='learn';
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
+          BEGIN READ ONLY;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'queue_rows_type=' || jsonb_typeof(rows) || ' count=' || count(*) FROM ingest_queue GROUP BY jsonb_typeof(rows);
+          SELECT 'prompts_rows=' || count(*) FROM prompts;
+          SELECT 'prompts_live=' || count(*) FROM prompts WHERE NOT retired;
+          SELECT 'prompts_retired=' || count(*) FROM prompts WHERE retired;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'batches_done=' || count(*) FROM ingest_batches;
+          ROLLBACK;
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
