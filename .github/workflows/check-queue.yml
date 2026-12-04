@@ -1,4 +1,4 @@
-name: Insert nastaliq-script category (one-off INSERT)
+name: check-nastaliq-queue
 
 on:
   push:
@@ -6,18 +6,17 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-nastaliq:
+  run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert nastaliq-script category row
+      - name: Check nastaliq queue
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('nastaliq-script','Nastaliq Script','more','🔤','Learn the flowing Nastaliq style used to write Urdu.',314)
-          ON CONFLICT (slug) DO NOTHING;
-          SELECT 'nastaliq_inserted=' || count(*) FROM prompt_categories WHERE slug='nastaliq-script';
-          SELECT 'nastaliq_parent=' || parent_slug FROM prompt_categories WHERE slug='nastaliq-script';
+          BEGIN READ ONLY;
+          SELECT batch_id, category, status, attempts, left(coalesce(error,''),150) AS err FROM ingest_queue WHERE batch_id='3a265156-9092-4fb9-9746-5986df917e88';
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') FROM ingest_queue;
+          ROLLBACK;
           SQL
