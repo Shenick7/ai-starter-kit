@@ -1,11 +1,8 @@
-name: Reset Part 2 queue rows to pending (one-off UPDATE)
+name: Check ingest progress (one-off read-only)
 
-# One-off UPDATE: reset the 54 Refill Part 2 queue rows (failed + pending)
-# back to pending with attempts=0 so the every-minute ingest cron retries
-# them with the fixed public_id code (PR #37, pad to 5 digits).
-# ONLY touches rows with status failed/pending (Part 1 is all done, so this
-# is exactly the 54 Part 2 rows). Verifies the count before and after.
+# One-off read-only: queue status counts + prompts table rows + prompt_stats.
 # Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+# Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
 on:
   push:
@@ -13,20 +10,22 @@ on:
       - check-queue-20261203
 
 jobs:
-  reset-part2:
+  check-progress:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Reset Part 2 rows (UPDATE)
+      - name: Queue + prompts progress (read-only)
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
-          SELECT 'before_failed=' || count(*) FROM ingest_queue WHERE status='failed';
-          SELECT 'before_pending=' || count(*) FROM ingest_queue WHERE status='pending';
-          SELECT 'before_done=' || count(*) FROM ingest_queue WHERE status='done';
-          UPDATE ingest_queue SET status='pending', attempts=0, error=NULL WHERE status IN ('failed','pending');
-          SELECT 'after_failed=' || count(*) FROM ingest_queue WHERE status='failed';
-          SELECT 'after_pending=' || count(*) FROM ingest_queue WHERE status='pending';
-          SELECT 'after_done=' || count(*) FROM ingest_queue WHERE status='done';
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
+          BEGIN READ ONLY;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'queue_rows_type=' || jsonb_typeof(rows) || ' count=' || count(*) FROM ingest_queue GROUP BY jsonb_typeof(rows);
+          SELECT 'prompts_rows=' || count(*) FROM prompts;
+          SELECT 'prompts_live=' || count(*) FROM prompts WHERE NOT retired;
+          SELECT 'prompts_retired=' || count(*) FROM prompts WHERE retired;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'batches_done=' || count(*) FROM ingest_batches;
+          ROLLBACK;
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
