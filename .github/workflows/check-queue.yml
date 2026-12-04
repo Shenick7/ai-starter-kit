@@ -1,4 +1,4 @@
-name: insert-waves1518-1418
+name: check-w1518-drain
 
 on:
   workflow_dispatch:
@@ -7,114 +7,15 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Waves 15-18 category rows
+      - name: Check waves 15-18 drain
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
-          BEGIN;
-          -- Waves 15-18 category rows (100). parent_slug computed by groupForSlug rules.
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('greeting-phrases','Greeting Phrases','more','👋','Learn how to say hello, thank you and goodbye in many languages.',351),
-          ('numbers-in-languages','Numbers in Languages','learn','🔢','Learn to count and use numbers in different languages.',352),
-          ('colours-in-languages','Colours in Languages','learn','🎨','Learn the names of colours in different languages.',353),
-          ('family-words','Family Words','family','👪','Learn the words for mother, father and family in different languages.',354),
-          ('food-words','Food Words','food','🍲','Learn the words for common foods and dishes in different languages.',355),
-          ('time-words','Time Words','more','⏰','Learn the words for days, months and telling the time in different languages.',356),
-          ('ielts-preparation','IELTS Preparation','learn','📝','Prepare for the IELTS English test with simple practice and tips.',357),
-          ('toefl-preparation','TOEFL Preparation','learn','📝','Prepare for the TOEFL English test for study abroad.',358),
-          ('jlpt-preparation','JLPT Preparation','learn','📝','Prepare for the Japanese Language Proficiency Test step by step.',359),
-          ('topik-preparation','TOPIK Preparation','learn','📝','Prepare for the Korean TOPIK test with simple study plans.',360),
-          ('hsk-preparation','HSK Preparation','learn','📝','Prepare for the Chinese HSK test with simple practice and tips.',361),
-          ('delf-preparation','DELF Preparation','learn','📝','Prepare for the French DELF exam with simple practice and tips.',362),
-          ('dele-preparation','DELE Preparation','learn','📝','Prepare for the Spanish DELE exam with simple practice and tips.',363),
-          ('goethe-certificate','Goethe Certificate','life','📝','Prepare for the Goethe German language certificate exams.',364),
-          ('celpip-preparation','CELPIP Preparation','learn','📝','Prepare for the CELPIP English test for Canada.',365),
-          ('pte-preparation','PTE Preparation','learn','📝','Prepare for the PTE English test with simple practice and tips.',366),
-          ('duolingo-test-preparation','Duolingo Test Preparation','learn','📝','Prepare for the Duolingo English Test from home.',367),
-          ('telc-preparation','TELC Preparation','learn','📝','Prepare for TELC language exams in Europe.',368),
-          ('hindi-pronunciation','Hindi Pronunciation','learn','🎤','Learn to pronounce Hindi sounds clearly and correctly.',369),
-          ('tamil-pronunciation','Tamil Pronunciation','learn','🎤','Learn to pronounce Tamil sounds clearly and correctly.',370),
-          ('telugu-reading','Telugu Reading','learn','📖','Learn to read Telugu fluently with simple daily practice.',371),
-          ('bengali-writing','Bengali Writing','work','✍️','Learn to write Bengali neatly with simple daily practice.',372),
-          ('marathi-speaking','Marathi Speaking','learn','💬','Practise speaking Marathi confidently in everyday conversations.',373),
-          ('gujarati-speaking','Gujarati Speaking','work','💬','Practise speaking Gujarati confidently in everyday conversations.',374),
-          ('punjabi-speaking','Punjabi Speaking','work','💬','Practise speaking Punjabi confidently in everyday conversations.',375),
-          ('malayalam-speaking','Malayalam Speaking','learn','💬','Practise speaking Malayalam confidently in everyday conversations.',376),
-          ('kannada-speaking','Kannada Speaking','learn','💬','Practise speaking Kannada confidently in everyday conversations.',377),
-          ('urdu-speaking','Urdu Speaking','learn','💬','Practise speaking Urdu confidently in everyday conversations.',378),
-          ('language-teaching','Language Teaching','learn','👩‍🏫','Learn how to teach a language to others with simple methods.',379),
-          ('esl-teaching','ESL Teaching','learn','👩‍🏫','Learn how to teach English to people who speak other languages.',380),
-          ('foreign-language-jobs','Foreign Language Jobs','learn','💼','Find jobs where knowing another language earns you more money.',381),
-          ('language-and-brain','Language and Brain','learn','🧠','Learn how learning a language keeps your brain sharp and healthy.',382),
-          ('polyglot-tips','Polyglot Tips','more','🌍','Learn how people who speak many languages learn them one by one.',383),
-          ('learning-two-languages','Learning Two Languages','learn','🔀','Learn two languages at once without mixing them up.',384),
-          ('language-for-kids','Language for Kids','learn','👧','Help children learn a new language through play, songs and stories.',385),
-          ('language-for-seniors','Language for Seniors','learn','👴','Learn a new language at any age with gentle, simple methods.',386),
-          ('language-for-travel','Language for Travel','travel-trips','✈️','Learn just the language you need for your next holiday abroad.',387),
-          ('language-for-work','Language for Work','learn','💼','Learn the language skills you need for a job abroad or with foreign clients.',388),
-          ('language-for-study-abroad','Language for Study Abroad','learn','🎓','Learn the language you need before studying in another country.',389),
-          ('ancient-languages','Ancient Languages','learn','🏛️','Explore the old languages of history like Latin, Greek and Sanskrit.',390),
-          ('endangered-languages','Endangered Languages','learn','⚠️','Learn about languages at risk of disappearing and why they matter.',391),
-          ('language-revival','Language Revival','learn','🌱','Learn how communities bring back languages that were almost lost.',392),
-          ('constructed-languages','Constructed Languages','learn','🧩','Explore invented languages made for books, films and fun.',393),
-          ('klingon-language','Klingon Language','learn','🖖','Learn the fictional Klingon language from Star Trek for fun.',394),
-          ('false-friends','False Friends','more','⚠️','Learn words that look the same in two languages but mean different things.',395),
-          ('cognates-guide','Cognates Guide','more','🔗','Learn words that are similar in two languages and use them to learn faster.',396),
-          ('idioms-across-languages','Idioms Across Languages','learn','💡','Learn funny idioms from around the world and what they really mean.',397),
-          ('proverbs-across-languages','Proverbs Across Languages','learn','📜','Learn wise proverbs from many languages and cultures.',398),
-          ('language-and-music','Language and Music','learn','🎵','Learn how music and singing can help you learn a language faster.',399),
-          ('butter-chicken','Butter Chicken','more','🍗','Creamy tomato butter chicken made easy at home.',400),
-          ('dal-makhani','Dal Makhani','more','🍲','Slow-cooked black dal with butter and cream.',401),
-          ('amritsari-kulcha','Amritsari Kulcha','more','🫓','Stuffed crispy kulcha from Amritsar served with chole.',402),
-          ('chole-bhature','Chole Bhature','more','🍛','Spicy chickpeas with fluffy fried bhature.',403),
-          ('sarson-ka-saag','Sarson Ka Saag','more','🥬','Mustard greens mash served with makki roti.',404),
-          ('makki-roti','Makki Roti','more','🌽','Cornmeal flatbread, the classic partner of sarson saag.',405),
-          ('rajma-chawal','Rajma Chawal','more','🍚','Kidney bean curry over steamed rice, a home favourite.',406),
-          ('kadhi-pakora','Kadhi Pakora','more','🍲','Tangy yogurt curry with soft onion fritters.',407),
-          ('palak-paneer','Palak Paneer','more','🧀','Paneer cubes simmered in creamy spinach.',408),
-          ('shahi-paneer','Shahi Paneer','more','🧀','Rich royal paneer curry with cashew and cream.',409),
-          ('matar-paneer','Matar Paneer','more','🫛','Peas and paneer in a mild tomato curry.',410),
-          ('paneer-butter-masala','Paneer Butter Masala','more','🧀','Buttery tomato paneer curry for any meal.',411),
-          ('paneer-tikka','Paneer Tikka','more','🍢','Smoky grilled paneer cubes with peppers and spices.',412),
-          ('paneer-bhurji','Paneer Bhurji','more','🍳','Scrambled spiced paneer, quick and filling.',413),
-          ('aloo-gobi','Aloo Gobi','more','🥔','Dry potato and cauliflower sabzi with turmeric.',414),
-          ('aloo-matar','Aloo Matar','more','🫛','Potatoes and peas in a light everyday curry.',415),
-          ('bhindi-masala','Bhindi Masala','learn','🌱','Spiced okra stir-fry that stays crisp.',416),
-          ('baingan-bharta','Baingan Bharta','create','🍆','Smoky mashed brinjal roasted over flame.',417),
-          ('lauki-chana-dal','Lauki Chana Dal','more','🍲','Bottle gourd cooked with split chickpea lentils.',418),
-          ('arbi-masala','Arbi Masala','more','🍠','Spiced colocasia, crisp outside and soft inside.',419),
-          ('karela-sabzi','Karela Sabzi','more','🥒','Bitter gourd cooked sweet-sour to tame the bite.',420),
-          ('tinda-masala','Tinda Masala','more','🎃','Round gourd stuffed or curried the Punjabi way.',421),
-          ('mix-veg-kurma','Mix Veg Kurma','more','🥕','Mixed vegetables in a creamy coconut-cashew gravy.',422),
-          ('veg-kolhapuri','Veg Kolhapuri','more','🌶️','Fiery mixed vegetable curry from Kolhapur.',423),
-          ('navratan-korma','Navratan Korma','more','🍛','Nine-gem vegetable korma in a mild creamy sauce.',424),
-          ('malai-kofta','Malai Kofta','more','🍡','Soft vegetable dumplings in rich creamy gravy.',425),
-          ('dum-aloo','Dum Aloo','more','🥔','Baby potatoes slow-cooked in spicy yogurt gravy.',426),
-          ('jeera-aloo','Jeera Aloo','more','🥔','Cumin-tossed potatoes, a quick tiffin favourite.',427),
-          ('jeera-rice','Jeera Rice','more','🍚','Fragrant basmati tossed with cumin and ghee.',428),
-          ('ghee-rice','Ghee Rice','more','🍚','Simple buttery rice that pairs with any curry.',429),
-          ('dal-tadka','Dal Tadka','more','🍲','Smoky restaurant-style yellow dal with ghee tempering.',430),
-          ('moong-dal-khichdi','Moong Dal Khichdi','more','🍚','Comforting rice and moong dal one-pot meal.',431),
-          ('masala-khichdi','Masala Khichdi','more','🍚','Spiced rice-lentil pot with vegetables and ghee.',432),
-          ('tandoori-chicken','Tandoori Chicken','more','🍗','Charred yogurt-marinated chicken from the clay oven.',433),
-          ('chicken-tikka-masala','Chicken Tikka Masala','more','🍗','Grilled chicken tikka folded into spiced tomato gravy.',434),
-          ('chicken-curry-dhaba','Dhaba Chicken Curry','more','🍗','Rustic roadside-style chicken curry with bold masala.',435),
-          ('chicken-korma','Chicken Korma','more','🍗','Mild creamy chicken curry with cashew and yogurt.',436),
-          ('chicken-65','Chicken 65','more','🍗','Crisp spicy fried chicken bites from South India.',437),
-          ('chicken-lollipop','Chicken Lollipop','more','🍗','Indo-Chinese glazed chicken wings, a party favourite.',438),
-          ('chicken-manchurian','Chicken Manchurian','more','🍗','Saucy Indo-Chinese chicken balls with peppers.',439),
-          ('egg-curry','Egg Curry','more','🥚','Boiled eggs simmered in onion-tomato masala.',440),
-          ('egg-bhurji','Egg Bhurji','more','🍳','Spiced scrambled eggs with onion, tomato and chilli.',441),
-          ('mutton-curry','Mutton Curry','more','🍖','Everyday home-style mutton curry with potatoes.',442),
-          ('keema-matar','Keema Matar','more','🍖','Spiced minced meat with peas, a dhaba classic.',443),
-          ('keema-pav','Keema Pav','more','🍞','Mumbai-style spicy keema served with buttered pav.',444),
-          ('seekh-kebab','Seekh Kebab','more','🍢','Juicy minced meat kebabs grilled on skewers.',445),
-          ('shami-kebab','Shami Kebab','more','🍢','Soft melt-in-mouth minced meat patties.',446),
-          ('galouti-kebab','Galouti Kebab','more','🍢','Lucknow''s famous melt-in-mouth kebabs.',447),
-          ('kakori-kebab','Kakori Kebab','more','🍢','Delicate Awadhi kebabs that melt on the tongue.',448),
-          ('lucknowi-biryani','Lucknowi Biryani','more','🍚','Fragrant Awadhi biryani layered with saffron and kewra.',449),
-          ('nihari','Nihari','more','🍲','Slow-braised shank stew, the pride of Lucknow mornings.',450) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'w1518_inserted=' || count(*) FROM prompt_categories WHERE sort_order BETWEEN 351 AND 450;
-          COMMIT;
+          BEGIN READ ONLY;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'w1518_done=' || count(*) FROM ingest_queue WHERE category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 351 AND 450) AND status='done';
+          SELECT 'w1518_pending=' || count(*) FROM ingest_queue WHERE category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 351 AND 450) AND status='pending';
+          SELECT 'w1518_failed=' || count(*) FROM ingest_queue WHERE category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 351 AND 450) AND status='failed';
+          ROLLBACK;
           EOSQL
