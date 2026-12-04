@@ -1,4 +1,4 @@
-name: insert-wave14-1418
+name: check-w14-drain
 
 on:
   workflow_dispatch:
@@ -7,38 +7,13 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 14 category rows
+      - name: Check wave 14 drain
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
-          BEGIN;
-          -- Wave 14 category rows (24). parent_slug computed by groupForSlug rules.
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('immersion-learning','Immersion Learning','learn','🌊','Learn a language by surrounding yourself with it every day at home.',326),
-          ('shadowing-technique','Shadowing Technique','more','🎧','Copy a native speaker word for word to improve your speaking and rhythm.',327),
-          ('dictation-practice','Dictation Practice','more','📝','Write down what you hear to sharpen your listening and spelling.',328),
-          ('translation-practice','Translation Practice','more','🔄','Practise translating short texts between two languages to deepen your understanding.',329),
-          ('transliteration-guide','Transliteration Guide','more','🔤','Learn to write one language using the letters of another script.',330),
-          ('interpreting-skills','Interpreting Skills','more','🎙️','Learn to translate speech live between two languages.',331),
-          ('language-apps-guide','Language Apps Guide','learn','📱','Find the best apps to learn a new language from your phone.',332),
-          ('learning-with-movies','Learning With Movies','learn','🎬','Learn a language by watching films with subtitles and simple scenes.',333),
-          ('learning-with-songs','Learning With Songs','learn','🎵','Learn a language through songs, lyrics and catchy tunes.',334),
-          ('learning-with-podcasts','Learning With Podcasts','learn','🎙️','Learn a language by listening to podcasts on your daily commute.',335),
-          ('learning-with-books','Learning With Books','learn','📖','Learn a language by reading simple stories and graded books.',336),
-          ('daily-language-habit','Daily Language Habit','learn','📅','Build a small daily habit that keeps your language learning going all year.',337),
-          ('language-journal','Language Journal','learn','📓','Keep a journal in your new language to practise writing every day.',338),
-          ('bilingual-parenting','Bilingual Parenting','family','👨‍👩‍👧','Raise your child speaking two languages from an early age.',339),
-          ('heritage-language','Heritage Language','learn','🏠','Reconnect with the language your family spoke at home.',340),
-          ('code-switching','Code Switching','more','🔀','Learn how people mix two languages in one conversation and when to do it.',342),
-          ('language-and-culture','Language and Culture','learn','🌏','Learn the customs and culture behind the words of a new language.',343),
-          ('business-language','Business Language','learn','💼','Learn the words and phrases you need for work and meetings in another language.',344),
-          ('travel-phrases','Travel Phrases','travel-trips','✈️','Learn the essential phrases you need on any trip abroad.',345),
-          ('hotel-phrases','Hotel Phrases','more','🏨','Learn the phrases you need to check in, ask for help and enjoy your hotel stay.',346),
-          ('restaurant-phrases','Restaurant Phrases','food','🍽️','Learn the phrases you need to order food and talk to waiters abroad.',347),
-          ('shopping-phrases','Shopping Phrases','money','🛍️','Learn the phrases you need to shop, bargain and ask prices abroad.',348),
-          ('directions-phrases','Directions Phrases','more','🗺️','Learn how to ask for and understand directions in another language.',349),
-          ('emergency-phrases','Emergency Phrases','more','🚨','Learn the phrases you need to get help quickly in an emergency abroad.',350) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave14_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('immersion-learning','shadowing-technique','dictation-practice','translation-practice','transliteration-guide','interpreting-skills','language-apps-guide','learning-with-movies','learning-with-songs','learning-with-podcasts','learning-with-books','daily-language-habit','language-journal','bilingual-parenting','heritage-language','code-switching','language-and-culture','business-language','travel-phrases','hotel-phrases','restaurant-phrases','shopping-phrases','directions-phrases','emergency-phrases');
-          COMMIT;
+          BEGIN READ ONLY;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT category, status, attempts, left(error, 120) AS err FROM ingest_queue WHERE created_at > now() - interval '15 minutes' ORDER BY created_at DESC LIMIT 30;
+          ROLLBACK;
           EOSQL
