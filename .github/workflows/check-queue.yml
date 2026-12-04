@@ -1,43 +1,29 @@
-name: Refresh prompt stats + category counts (one-off UPDATE)
-
-# One-off: recompute prompt_stats (total/free) and per-category prompt_count
-# / free_count from the prompts table, after the refill load. This is the
-# same SQL the live code runs in refreshPromptStats / refreshCategoryCounts
-# (lib/prompt-schema.ts). Single transaction; verifies the totals after.
-# Temp branch only — delete the branch (and this file) after the run.
-# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+name: reconcile-part2-free
 
 on:
-  push:
-    branches:
-      - check-queue-20261203
+  workflow_dispatch:
 
 jobs:
-  refresh-stats:
+  run:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Refresh prompt_stats + category counts
-        run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
-          BEGIN;
-          insert into prompt_stats (id, total_count, free_count)
-          select 1, count(*), count(*) filter (where is_free) from prompts where not retired
-          on conflict (id) do update set
-            total_count = excluded.total_count,
-            free_count = excluded.free_count,
-            updated_at = now();
-          update prompt_categories c set
-            prompt_count = coalesce(s.n, 0),
-            free_count = coalesce(s.f, 0)
-          from (
-            select category, count(*)::int as n, count(*) filter (where is_free)::int as f
-            from prompts where not retired group by category
-          ) s
-          where c.parent_slug is not null and c.slug = s.category;
-          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
-          SELECT 'prompts_live=' || count(*) FROM prompts WHERE NOT retired;
-          COMMIT;
-          SQL
+      - name: Run reconciliation
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          DO $$
+          DECLARE p2_acc int; p2_rej int; p2_batches int; refill_total int; refill_short int; w5_total int; w5_free int;
+          BEGIN
+            SELECT count(*), coalesce(sum(accepted),0), coalesce(sum(rejected),0) INTO p2_batches, p2_acc, p2_rej FROM ingest_batches WHERE batch_id IN ('7225b9b5-6173-4ea5-9a04-fb4840536a38', '180e3781-e345-4590-9aea-0b992ab0ee41', 'e75a7a8d-4382-4e32-8680-8a1057f0ea05', '5517302a-3a76-43b8-b1d7-38bb4248d5e3', '42d26e15-7b7e-467d-8e60-e116ad683c4d', '92331639-9d10-4cd5-8807-6135a8a21279', '4abc530b-e515-4472-abb4-88ff328da56e', '119586ed-9417-4bce-9ebc-c9af5e6ccfdf', '49934961-1376-41f2-a9fe-2ec0873b8b70', 'cb3bde00-4d26-45cb-979a-10cf4e2a7956', '31870c79-e98f-4ed6-837b-6016b472802f', '0cb1d70f-3bd1-4ff3-a5c6-52b82c79156c', '44026ecc-2f52-4526-907f-dc1da83dd4fb', '5f2299bd-7273-4026-b5a4-cbf9ee503e77', '6f834387-3809-4611-bf13-0bab76f1c4f4', '6711a363-e1dd-4f19-9184-75fca9cd292e', '257c5939-a882-44ea-8081-4dd96ce6d990', '54d3e5c6-ffdd-42b1-a0fa-6dbd77149cef', 'd80d410f-7db1-4089-b92d-2e15a7237cc2', 'b9630bd7-c504-44cf-8060-2142313c4b5f', '478c295c-7a6c-49b6-8ff5-c6c05def486b', 'a99c70b7-e9ea-4c9b-91e9-3ccb80d6027c', 'ada1bf96-4d95-458b-8b25-255a2805e88c', '4bbc83f8-a23c-41ed-8939-b9127cc2b790', 'feeba309-0adc-4294-ae53-9e6d776fc290', '3c388d23-152d-419a-a7a4-ee072d628789', '835efd98-2d00-4435-bcdf-ac50a772465d', '256ee128-974c-41b1-97ca-9796edfb9023', '8ad89bae-ab81-4079-89e3-ab1df928a3dc', '3bcbb43a-93a3-419d-b5c8-3f1805bd778f', '1e033148-1504-43ff-b3eb-f6901827a8a0', '78cb26d8-8e17-40dc-a283-bee4efdc335a', '7a3da426-f9d1-4638-a57e-936ebf41d3af', '4dc2eeac-9045-4d74-a56a-d93454f00b69', 'cdafdf3b-7a82-4499-9727-219663f47dfe', '3c282dd0-50a6-410d-bf3b-561925b2a29c', '8df668f6-df55-435d-ad25-708a363b297d', '73e26181-8928-43b3-8b90-05a6b09d511a', '5c3816eb-93ef-428c-b19a-efb02bf4a68f', '6b6845cd-b21f-4ea9-912a-263e90b201cd', '2ae08acf-22da-47c8-9e51-8ca301600a8b', '3007845f-bc28-4815-b4fa-91342174dec2', 'ba187ec2-8cf7-4f96-aba6-30085be162a4', '4f290443-7395-419a-82ea-2f7ab89f214f', 'f88968e0-1a83-40bb-8570-c87a4586f101', 'd60723f7-ac14-48e4-9586-4e13d8b41269', '302862e9-86d9-4a08-9a86-fa17e20c202b', '3a38f792-aee1-4dff-8d89-bbfb4ab1cb16', '834d5d05-6f03-4ed1-9f95-2bd5a066b2f0', 'c4624c1d-f52c-4c26-a67c-c95ad33bb6a7', '22aef091-cd07-40e1-9f4c-2da71c3d16d9', '14cda318-1124-4f12-946f-a32846ce397a', '4a60a6ea-36e8-4bc2-bdb7-9c242c7d268e', '5eb87c6f-1f51-4a32-93b5-301c0708edf7');
+            RAISE NOTICE 'PART2_BATCHES rows=% accepted=% rejected=%', p2_batches, p2_acc, p2_rej;
+            SELECT coalesce(sum(prompt_count),0), count(*) FILTER (WHERE prompt_count < 1025) INTO refill_total, refill_short FROM prompt_categories WHERE slug IN ('bike-maintenance', 'car-maintenance', 'car-mechanic', 'career', 'child-confidence', 'child-creativity', 'child-manners', 'child-sleep', 'child-speech', 'child-vaccination', 'chit-funds', 'desserts', 'divorce', 'drone-flying', 'egypt-travel', 'elephants', 'english', 'europe-travel', 'exams', 'eye-donation', 'friendship', 'ganesh-chaturthi', 'gift-ideas', 'golden-temple', 'government-schemes', 'gratitude', 'guitar', 'hair-donation', 'hindi', 'history', 'home-office', 'home-repair', 'hornbill', 'juggling', 'karva-chauth', 'konkani', 'laptop-repair', 'mobile-repair', 'mocktails', 'nepali', 'north-indian-food', 'pizza-pasta', 'protein', 'pushkar-fair', 'rajasthan-travel', 'retirement', 'running', 'scholarships', 'self-care', 'shirdi', 'siblings', 'sleep', 'smartphones', 'sociology', 'south-indian-food', 'sri-lanka-travel', 'statistics', 'sukanya-samriddhi', 'tax-filing', 'temples', 'thailand-travel', 'tigers', 'trimbakeshwar', 'turkey-travel', 'vietnam-travel', 'zumba');
+            RAISE NOTICE 'REFILL66 live_total=% below_1025=% (expect 67650 / 0)', refill_total, refill_short;
+            SELECT coalesce(sum(prompt_count),0), coalesce(sum(free_count),0) INTO w5_total, w5_free FROM prompt_categories WHERE slug IN ('afrikaans-language', 'aka-language', 'albanian-language', 'armenian-language', 'azerbaijani-language', 'basque-language', 'dhivehi-language', 'doteli-language', 'gurung-language', 'jarawa-language', 'kurmali-language', 'lepcha-language', 'limbu-language', 'magar-language', 'miji-language', 'newari-language', 'nicobarese-language', 'onge-language', 'panchpargania-language', 'rai-language', 'sadri-language', 'sherdukpen-language', 'sinhala-language', 'tamang-language', 'tharu-language');
+            RAISE NOTICE 'WAVE5_ALL live_total=% free_total=% (expect 7636 / 525)', w5_total, w5_free;
+          END $$;
+          SELECT slug, prompt_count, free_count FROM prompt_categories WHERE slug IN ('afrikaans-language', 'aka-language', 'albanian-language', 'armenian-language', 'azerbaijani-language', 'basque-language', 'dhivehi-language', 'doteli-language', 'gurung-language', 'jarawa-language', 'kurmali-language', 'lepcha-language', 'limbu-language', 'magar-language', 'miji-language', 'newari-language', 'nicobarese-language', 'onge-language', 'panchpargania-language', 'rai-language', 'sadri-language', 'sherdukpen-language', 'sinhala-language', 'tamang-language', 'tharu-language') ORDER BY prompt_count ASC, slug;
+          SELECT slug, prompt_count FROM prompt_categories WHERE slug IN ('bike-maintenance', 'car-maintenance', 'car-mechanic', 'career', 'child-confidence', 'child-creativity', 'child-manners', 'child-sleep', 'child-speech', 'child-vaccination', 'chit-funds', 'desserts', 'divorce', 'drone-flying', 'egypt-travel', 'elephants', 'english', 'europe-travel', 'exams', 'eye-donation', 'friendship', 'ganesh-chaturthi', 'gift-ideas', 'golden-temple', 'government-schemes', 'gratitude', 'guitar', 'hair-donation', 'hindi', 'history', 'home-office', 'home-repair', 'hornbill', 'juggling', 'karva-chauth', 'konkani', 'laptop-repair', 'mobile-repair', 'mocktails', 'nepali', 'north-indian-food', 'pizza-pasta', 'protein', 'pushkar-fair', 'rajasthan-travel', 'retirement', 'running', 'scholarships', 'self-care', 'shirdi', 'siblings', 'sleep', 'smartphones', 'sociology', 'south-indian-food', 'sri-lanka-travel', 'statistics', 'sukanya-samriddhi', 'tax-filing', 'temples', 'thailand-travel', 'tigers', 'trimbakeshwar', 'turkey-travel', 'vietnam-travel', 'zumba') AND prompt_count < 1025 ORDER BY slug;
+          ROLLBACK;
+          EOSQL
