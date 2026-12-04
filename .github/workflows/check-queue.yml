@@ -1,4 +1,4 @@
-name: find-missing-sorts-1418
+name: find-live-hashes-1418
 
 on:
   workflow_dispatch:
@@ -7,23 +7,12 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Find missing sort numbers in 14 shortfall categories
+      - name: Dump live content hashes for 14 shortfall categories
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
-          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'EOSQL'
           BEGIN READ ONLY;
-          SELECT category, count(*) AS live_prompts FROM prompts WHERE category IN ('heritage-language','restaurant-phrases','toefl-preparation','endangered-languages','family-words','learning-with-songs','ielts-preparation','directions-phrases','marathi-speaking','bilingual-parenting','klingon-language','language-and-music','language-for-travel','learning-with-podcasts') AND NOT retired GROUP BY category ORDER BY category;
-          WITH cats(slug) AS (
-            VALUES ('heritage-language'),('restaurant-phrases'),('toefl-preparation'),('endangered-languages'),('family-words'),('learning-with-songs'),('ielts-preparation'),('directions-phrases'),('marathi-speaking'),('bilingual-parenting'),('klingon-language'),('language-and-music'),('language-for-travel'),('learning-with-podcasts')
-          ),
-          nums(n) AS (SELECT generate_series(1,1025))
-          SELECT c.slug AS category, n.n AS missing_sort
-          FROM cats c CROSS JOIN nums n
-          WHERE NOT EXISTS (
-            SELECT 1 FROM prompts p
-            WHERE p.category = c.slug AND p.sort_key = n.n AND NOT p.retired
-          )
-          ORDER BY c.slug, n.n;
+          SELECT category || '|' || encode(content_hash, 'hex') FROM prompts WHERE category IN ('heritage-language','restaurant-phrases','toefl-preparation','endangered-languages','family-words','learning-with-songs','ielts-preparation','directions-phrases','marathi-speaking','bilingual-parenting','klingon-language','language-and-music','language-for-travel','learning-with-podcasts') AND NOT retired ORDER BY category, encode(content_hash, 'hex');
           ROLLBACK;
           EOSQL
