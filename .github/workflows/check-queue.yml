@@ -1,4 +1,4 @@
-name: check-w14-drain
+name: verify-w14
 
 on:
   workflow_dispatch:
@@ -7,13 +7,14 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Check wave 14 drain
+      - name: Verify wave 14 prompts
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT category, status, attempts, left(error, 120) AS err FROM ingest_queue WHERE created_at > now() - interval '15 minutes' ORDER BY created_at DESC LIMIT 30;
+          SELECT 'w14_accepted=' || coalesce(sum((result->>'accepted')::int),0) || ' w14_rejected=' || coalesce(sum((result->>'rejected')::int),0) FROM ingest_queue WHERE category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 326 AND 350);
+          SELECT category, count(*) AS live_prompts, count(*) FILTER (WHERE is_free) AS free_prompts FROM prompts WHERE category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 326 AND 350) AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'w14_live_total=' || count(*) FROM prompts WHERE category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 326 AND 350) AND NOT retired;
           ROLLBACK;
           EOSQL
