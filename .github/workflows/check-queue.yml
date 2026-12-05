@@ -1,4 +1,4 @@
-name: insert-wave-103
+name: insert-wave-236
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 103 category rows
+      - name: Insert Wave 236 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 103 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 236 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('respiration-biology','Respiration in Biology','learn','📚','1,025 prompts for Respiration in Biology.',2551),
-          ('digestive-system','Digestive System','more','✨','1,025 prompts for Digestive System.',2552),
-          ('circulatory-system','Circulatory System','more','✨','1,025 prompts for Circulatory System.',2553),
-          ('nervous-system','Nervous System','more','✨','1,025 prompts for Nervous System.',2554),
-          ('excretory-system','Excretory System','more','✨','1,025 prompts for Excretory System.',2555),
-          ('plant-physiology','Plant Physiology','more','✨','1,025 prompts for Plant Physiology.',2556),
-          ('biodiversity','Biodiversity','more','✨','1,025 prompts for Biodiversity.',2557),
-          ('ancient-history','Ancient History','learn','📚','1,025 prompts for Ancient History.',2558),
-          ('medieval-history','Medieval History','learn','📚','1,025 prompts for Medieval History.',2559),
-          ('modern-history','Modern History','learn','📚','1,025 prompts for Modern History.',2560),
-          ('world-history','World History','learn','📚','1,025 prompts for World History.',2561),
-          ('indian-freedom-struggle','Indian Freedom Struggle','more','✨','1,025 prompts for Indian Freedom Struggle.',2562),
-          ('mughal-history','Mughal History','learn','📚','1,025 prompts for Mughal History.',2563),
-          ('british-india','British India','more','✨','1,025 prompts for British India.',2564),
-          ('delhi-sultanate','Delhi Sultanate','more','✨','1,025 prompts for Delhi Sultanate.',2565),
-          ('vijayanagara-empire','Vijayanagara Empire','more','✨','1,025 prompts for Vijayanagara Empire.',2566),
-          ('maratha-history','Maratha History','learn','📚','1,025 prompts for Maratha History.',2567),
-          ('mauryan-empire','Mauryan Empire','more','✨','1,025 prompts for Mauryan Empire.',2568),
-          ('gupta-empire','Gupta Empire','more','✨','1,025 prompts for Gupta Empire.',2569),
-          ('harappan-civilisation','Harappan Civilisation','more','✨','1,025 prompts for Harappan Civilisation.',2570),
-          ('vedic-age','Vedic Age','more','✨','1,025 prompts for Vedic Age.',2571),
-          ('indian-national-movement','Indian National Movement','more','✨','1,025 prompts for Indian National Movement.',2572),
-          ('physical-geography','Physical Geography','learn','📚','1,025 prompts for Physical Geography.',2573),
-          ('human-geography','Human Geography','learn','📚','1,025 prompts for Human Geography.',2574),
-          ('indian-geography','Indian Geography','learn','📚','1,025 prompts for Indian Geography.',2575) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave103_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('respiration-biology','digestive-system','circulatory-system','nervous-system','excretory-system','plant-physiology','biodiversity','ancient-history','medieval-history','modern-history','world-history','indian-freedom-struggle','mughal-history','british-india','delhi-sultanate','vijayanagara-empire','maratha-history','mauryan-empire','gupta-empire','harappan-civilisation','vedic-age','indian-national-movement','physical-geography','human-geography','indian-geography');
+          ('export-business','Export Business Basics','work','💼','1,025 prompts for Export Business Basics.',5876),
+          ('spice-export-business','Spice Export Business','food','🍳','1,025 prompts for Spice Export Business.',5877),
+          ('textile-export-business','Textile Export Business','work','💼','1,025 prompts for Textile Export Business.',5878),
+          ('handicraft-export-business','Handicraft Export Business','work','💼','1,025 prompts for Handicraft Export Business.',5879),
+          ('basmati-export-business','Basmati Export Business','work','💼','1,025 prompts for Basmati Export Business.',5880),
+          ('mango-export-business','Mango Export Business','work','💼','1,025 prompts for Mango Export Business.',5881),
+          ('banana-export-business','Banana Export Business','work','💼','1,025 prompts for Banana Export Business.',5882),
+          ('onion-export-business','Onion Export Business','work','💼','1,025 prompts for Onion Export Business.',5883),
+          ('marine-export-business','Marine Export Business','work','💼','1,025 prompts for Marine Export Business.',5884),
+          ('pharma-export-business','Pharma Export Business','work','💼','1,025 prompts for Pharma Export Business.',5885),
+          ('engineering-export-business','Engineering Export Business','work','💼','1,025 prompts for Engineering Export Business.',5886),
+          ('gem-export-business','Gem Export Business','work','💼','1,025 prompts for Gem Export Business.',5887),
+          ('leather-export-business','Leather Export Business','work','💼','1,025 prompts for Leather Export Business.',5888),
+          ('carpet-export-business','Carpet Export Business','work','💼','1,025 prompts for Carpet Export Business.',5889),
+          ('tea-export-business','Tea Export Business','work','💼','1,025 prompts for Tea Export Business.',5890),
+          ('coffee-export-business','Coffee Export Business','work','💼','1,025 prompts for Coffee Export Business.',5891),
+          ('cashew-export-business','Cashew Export Business','work','💼','1,025 prompts for Cashew Export Business.',5892),
+          ('groundnut-export-business','Groundnut Export Business','work','💼','1,025 prompts for Groundnut Export Business.',5893),
+          ('import-business','Import Business Basics','work','💼','1,025 prompts for Import Business Basics.',5894),
+          ('goat-farming-business','Goat Farming Business','work','💼','1,025 prompts for Goat Farming Business.',5895),
+          ('sheep-farming-business','Sheep Farming Business','work','💼','1,025 prompts for Sheep Farming Business.',5896),
+          ('rabbit-farming-business','Rabbit Farming Business','work','💼','1,025 prompts for Rabbit Farming Business.',5897),
+          ('pig-farming-business','Pig Farming Business','work','💼','1,025 prompts for Pig Farming Business.',5898),
+          ('duck-farming-business','Duck Farming Business','work','💼','1,025 prompts for Duck Farming Business.',5899),
+          ('quail-farming-business','Quail Farming Business','work','💼','1,025 prompts for Quail Farming Business.',5900) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave236_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('export-business','spice-export-business','textile-export-business','handicraft-export-business','basmati-export-business','mango-export-business','banana-export-business','onion-export-business','marine-export-business','pharma-export-business','engineering-export-business','gem-export-business','leather-export-business','carpet-export-business','tea-export-business','coffee-export-business','cashew-export-business','groundnut-export-business','import-business','goat-farming-business','sheep-farming-business','rabbit-farming-business','pig-farming-business','duck-farming-business','quail-farming-business');
           COMMIT;
           EOSQL
