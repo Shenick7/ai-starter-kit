@@ -1,0 +1,45 @@
+name: insert-wave-331
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 331 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 331 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('deep-cleaning-kitchen','Deep Cleaning the Kitchen','more','✨','1,025 prompts for Deep Cleaning the Kitchen.',8251),
+          ('seasoning-cast-iron','Seasoning Cast Iron','more','✨','1,025 prompts for Seasoning Cast Iron.',8252),
+          ('removing-oil-stains','Removing Oil Stains','home','🏠','1,025 prompts for Removing Oil Stains.',8253),
+          ('kitchen-odour-removal','Kitchen Odour Removal','more','✨','1,025 prompts for Kitchen Odour Removal.',8254),
+          ('keeping-kitchen-pest-free','Keeping the Kitchen Pest-Free','home','🏠','1,025 prompts for Keeping the Kitchen Pest-Free.',8255),
+          ('cleaning-dining-table','Cleaning the Dining Table','more','✨','1,025 prompts for Cleaning the Dining Table.',8256),
+          ('kitchen-organisation','Kitchen Organisation','more','✨','1,025 prompts for Kitchen Organisation.',8257),
+          ('spice-rack-organisation','Spice Rack Organisation','food','🍳','1,025 prompts for Spice Rack Organisation.',8258),
+          ('labelling-containers','Labelling Containers','more','✨','1,025 prompts for Labelling Containers.',8259),
+          ('kitchen-counter-organisation','Kitchen Counter Organisation','more','✨','1,025 prompts for Kitchen Counter Organisation.',8260),
+          ('utensil-organisation','Utensil Organisation','more','✨','1,025 prompts for Utensil Organisation.',8261),
+          ('under-sink-organisation','Under-Sink Organisation','more','✨','1,025 prompts for Under-Sink Organisation.',8262),
+          ('kitchen-zones','Kitchen Zones','more','✨','1,025 prompts for Kitchen Zones.',8263),
+          ('kitchen-workflow','Kitchen Workflow','more','✨','1,025 prompts for Kitchen Workflow.',8264),
+          ('mise-en-place','Mise en Place','more','✨','1,025 prompts for Mise en Place.',8265),
+          ('cleaning-after-cooking','Cleaning After Cooking','food','🍳','1,025 prompts for Cleaning After Cooking.',8266),
+          ('daily-kitchen-routine','Daily Kitchen Routine','more','✨','1,025 prompts for Daily Kitchen Routine.',8267),
+          ('weekly-kitchen-routine','Weekly Kitchen Routine','more','✨','1,025 prompts for Weekly Kitchen Routine.',8268),
+          ('storing-grains','Storing Grains','more','✨','1,025 prompts for Storing Grains.',8269),
+          ('storing-spices','Storing Spices','food','🍳','1,025 prompts for Storing Spices.',8270),
+          ('storing-flour','Storing Flour','more','✨','1,025 prompts for Storing Flour.',8271),
+          ('storing-cooking-oil','Storing Cooking Oil','food','🍳','1,025 prompts for Storing Cooking Oil.',8272),
+          ('storing-onions-potatoes','Storing Onions and Potatoes','more','✨','1,025 prompts for Storing Onions and Potatoes.',8273),
+          ('storing-herbs','Storing Herbs','more','✨','1,025 prompts for Storing Herbs.',8274),
+          ('storing-bread','Storing Bread','more','✨','1,025 prompts for Storing Bread.',8275) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave331_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('deep-cleaning-kitchen','seasoning-cast-iron','removing-oil-stains','kitchen-odour-removal','keeping-kitchen-pest-free','cleaning-dining-table','kitchen-organisation','spice-rack-organisation','labelling-containers','kitchen-counter-organisation','utensil-organisation','under-sink-organisation','kitchen-zones','kitchen-workflow','mise-en-place','cleaning-after-cooking','daily-kitchen-routine','weekly-kitchen-routine','storing-grains','storing-spices','storing-flour','storing-cooking-oil','storing-onions-potatoes','storing-herbs','storing-bread');
+          COMMIT;
+          EOSQL
