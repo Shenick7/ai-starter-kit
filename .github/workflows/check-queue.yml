@@ -1,7 +1,7 @@
-name: Insert kota-language category row (one-off INSERT)
+name: Insert konyak-language category row (one-off INSERT)
 
-# One-off INSERT: add kota-language (wave 3, entry 77) to prompt_categories.
-# The file now passes auto-check (exit 0, full-pairwise max 0.4928) after repair
+# One-off INSERT: add konyak-language (wave 3, entry 88) to prompt_categories.
+# The file now passes auto-check (exit 0, full-pairwise max 0.2931) after repair
 # but has no category row, so publish-one-category.py refuses it.
 # parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
 # Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
@@ -13,18 +13,18 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-kota:
+  insert-konyak:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert kota-language category row
+      - name: Insert konyak-language category row
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order)
-          VALUES ('kota-language', 'Kota Language', 'learn', '🗣️', 'Learn the Nilgiri tribal language spoken by Kota people in Tamil Nadu.', 77)
+          VALUES ('konyak-language', 'Konyak Language', 'learn', '🗣️', 'Learn the Naga language spoken by Konyak people in Mon district.', 88)
           ON CONFLICT (slug) DO NOTHING;
-          SELECT 'kota_inserted=' || count(*) FROM prompt_categories WHERE slug = 'kota-language';
-          SELECT 'kota_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'kota-language';
+          SELECT 'konyak_inserted=' || count(*) FROM prompt_categories WHERE slug = 'konyak-language';
+          SELECT 'konyak_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'konyak-language';
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
