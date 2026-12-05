@@ -1,0 +1,45 @@
+name: insert-wave-13
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 13 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 13 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('hanzi-script','Hanzi Script','more','✨','1,025 prompts for Hanzi Script.',301),
+          ('thai-script','Thai Script','more','✨','1,025 prompts for Thai Script.',302),
+          ('lao-script','Lao Script','more','✨','1,025 prompts for Lao Script.',303),
+          ('khmer-script','Khmer Script','more','✨','1,025 prompts for Khmer Script.',304),
+          ('burmese-script','Burmese Script','more','✨','1,025 prompts for Burmese Script.',305),
+          ('tibetan-script','Tibetan Script','more','✨','1,025 prompts for Tibetan Script.',306),
+          ('mongolian-script','Mongolian Script','more','✨','1,025 prompts for Mongolian Script.',307),
+          ('sinhala-script','Sinhala Script','more','✨','1,025 prompts for Sinhala Script.',308),
+          ('ethiopic-script','Ethiopic Script','more','✨','1,025 prompts for Ethiopic Script.',309),
+          ('braille-script','Braille Script','more','✨','1,025 prompts for Braille Script.',310),
+          ('runes-script','Runes Script','more','✨','1,025 prompts for Runes Script.',311),
+          ('hieroglyphs-script','Hieroglyphs Script','more','✨','1,025 prompts for Hieroglyphs Script.',312),
+          ('cuneiform-script','Cuneiform Script','more','✨','1,025 prompts for Cuneiform Script.',313),
+          ('nastaliq-script','Nastaliq Script','more','✨','1,025 prompts for Nastaliq Script.',314),
+          ('tifinagh-script','Tifinagh Script','more','✨','1,025 prompts for Tifinagh Script.',315),
+          ('pronunciation-practice','Pronunciation Practice','more','✨','1,025 prompts for Pronunciation Practice.',316),
+          ('vocabulary-builder','Vocabulary Builder','more','✨','1,025 prompts for Vocabulary Builder.',317),
+          ('speaking-practice','Speaking Practice','work','💼','1,025 prompts for Speaking Practice.',318),
+          ('listening-practice','Listening Practice','more','✨','1,025 prompts for Listening Practice.',319),
+          ('reading-practice','Reading Practice','more','✨','1,025 prompts for Reading Practice.',320),
+          ('writing-practice','Writing Practice','work','💼','1,025 prompts for Writing Practice.',321),
+          ('accent-training','Accent Training','sports-fitness','🏅','1,025 prompts for Accent Training.',322),
+          ('flashcard-vocabulary','Flashcard Vocabulary','more','✨','1,025 prompts for Flashcard Vocabulary.',323),
+          ('spaced-repetition','Spaced Repetition','life','🌱','1,025 prompts for Spaced Repetition.',324),
+          ('language-exchange','Language Exchange','learn','📚','1,025 prompts for Language Exchange.',325) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave13_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('hanzi-script','thai-script','lao-script','khmer-script','burmese-script','tibetan-script','mongolian-script','sinhala-script','ethiopic-script','braille-script','runes-script','hieroglyphs-script','cuneiform-script','nastaliq-script','tifinagh-script','pronunciation-practice','vocabulary-builder','speaking-practice','listening-practice','reading-practice','writing-practice','accent-training','flashcard-vocabulary','spaced-repetition','language-exchange');
+          COMMIT;
+          EOSQL
