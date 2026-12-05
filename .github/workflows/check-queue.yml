@@ -1,35 +1,22 @@
-name: Check P2 counts + pothohari rejects (one-off READ ONLY)
-
-# One-off READ ONLY: (1) P2 categories' non-retired counts from
-# prompt_categories (khmer-script, child-vaccination, zumba, shan-language);
-# (2) pothohari-language batches + rejected prompts from ingest_batches;
-# (3) dimasa-language live count. No writes. Temp branch only.
-# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+name: sweeper-1600-queue
 
 on:
-  push:
-    branches:
-      - check-queue-20261203
+  workflow_dispatch:
 
 jobs:
-  check-p2-pothohari:
+  check-queue:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Check P2 counts and pothohari rejects
-        run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
-          -- BEGIN READ ONLY
-          BEGIN READ ONLY;
-          SELECT 'p2_stats=' || slug || '|pc=' || prompt_count || '|fc=' || free_count FROM prompt_categories WHERE slug IN ('khmer-script','child-vaccination','zumba','shan-language') ORDER BY slug;
-          SELECT 'p2_live=' || category || '|' || count(*) FROM prompts WHERE category IN ('khmer-script','child-vaccination','zumba','shan-language') AND NOT retired GROUP BY category ORDER BY category;
-          SELECT 'pothohari_live=' || count(*) FROM prompts WHERE category = 'pothohari-language' AND NOT retired;
-          SELECT 'pothohari_retired=' || count(*) FROM prompts WHERE category = 'pothohari-language' AND retired;
-          SELECT 'pothohari_batches=' || batch_id || '|recv=' || received || '|acc=' || accepted || '|rejected=' || rejected FROM ingest_batches WHERE category = 'pothohari-language' ORDER BY created_at DESC LIMIT 5;
-          SELECT 'dimasa_live=' || count(*) FROM prompts WHERE category = 'dimasa-language' AND NOT retired;
-          SELECT 'dimasa_stats=' || slug || '|pc=' || prompt_count || '|fc=' || free_count FROM prompt_categories WHERE slug = 'dimasa-language';
-          ROLLBACK;
-          -- END READ ONLY
-          SQL
+      - name: Queue + batch status (read-only)
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id::text LIKE 'a88034ff%' OR batch_id::text LIKE '2a922cac%' OR batch_id::text LIKE '0b5f98c8%' OR batch_id::text LIKE 'be393a7e%' OR batch_id::text LIKE '8957a3cf%' ORDER BY updated_at DESC;
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('panch-kailash','buddhist-circuit','jain-circuit','sikh-circuit','sufi-circuit') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
+          ROLLBACK;
+          EOSQL
