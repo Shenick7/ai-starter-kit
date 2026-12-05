@@ -1,0 +1,45 @@
+name: insert-wave-306
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 306 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 306 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('heat','Heat','more','✨','1,025 prompts for Heat.',7626),
+          ('temperature','Temperature','more','✨','1,025 prompts for Temperature.',7627),
+          ('pressure','Pressure','more','✨','1,025 prompts for Pressure.',7628),
+          ('density','Density','more','✨','1,025 prompts for Density.',7629),
+          ('buoyancy','Buoyancy','more','✨','1,025 prompts for Buoyancy.',7630),
+          ('speed','Speed','more','✨','1,025 prompts for Speed.',7631),
+          ('acceleration','Acceleration','more','✨','1,025 prompts for Acceleration.',7632),
+          ('momentum','Momentum','more','✨','1,025 prompts for Momentum.',7633),
+          ('simple-machines','Simple Machines','more','✨','1,025 prompts for Simple Machines.',7634),
+          ('levers','Levers','more','✨','1,025 prompts for Levers.',7635),
+          ('pulleys','Pulleys','more','✨','1,025 prompts for Pulleys.',7636),
+          ('atoms','Atoms','more','✨','1,025 prompts for Atoms.',7637),
+          ('molecules','Molecules','more','✨','1,025 prompts for Molecules.',7638),
+          ('elements','Elements','more','✨','1,025 prompts for Elements.',7639),
+          ('metals','Metals','more','✨','1,025 prompts for Metals.',7640),
+          ('non-metals','Non-Metals','more','✨','1,025 prompts for Non-Metals.',7641),
+          ('acids-bases','Acids & Bases','more','✨','1,025 prompts for Acids & Bases.',7642),
+          ('salts','Salts','more','✨','1,025 prompts for Salts.',7643),
+          ('oxidation','Oxidation','more','✨','1,025 prompts for Oxidation.',7644),
+          ('rusting','Rusting','more','✨','1,025 prompts for Rusting.',7645),
+          ('combustion','Combustion','more','✨','1,025 prompts for Combustion.',7646),
+          ('evaporation','Evaporation','more','✨','1,025 prompts for Evaporation.',7647),
+          ('condensation','Condensation','more','✨','1,025 prompts for Condensation.',7648),
+          ('melting','Melting','more','✨','1,025 prompts for Melting.',7649),
+          ('freezing','Freezing','more','✨','1,025 prompts for Freezing.',7650) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave306_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('heat','temperature','pressure','density','buoyancy','speed','acceleration','momentum','simple-machines','levers','pulleys','atoms','molecules','elements','metals','non-metals','acids-bases','salts','oxidation','rusting','combustion','evaporation','condensation','melting','freezing');
+          COMMIT;
+          EOSQL
