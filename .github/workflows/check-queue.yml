@@ -1,20 +1,22 @@
-name: refresh-stats
+name: Refresh prompt stats + category counts (one-off UPDATE)
 
-# Generic stats refresh. Lives on the ops branch (not main).
-# Dispatched by the campaign sweeper (at most hourly, only when uploads have
-# drained but /api/health has not moved) with: gh workflow run refresh-stats.yml --ref ops
-# Recomputes prompt_stats (total/free) and per-category prompt_count / free_count
-# from the prompts table — the same SQL the live code runs in
-# refreshPromptStats / refreshCategoryCounts (lib/prompt-schema.ts).
+# One-off: recompute prompt_stats (total/free) and per-category prompt_count
+# / free_count from the prompts table, after the refill load. This is the
+# same SQL the live code runs in refreshPromptStats / refreshCategoryCounts
+# (lib/prompt-schema.ts). Single transaction; verifies the totals after.
+# Temp branch only — delete the branch (and this file) after the run.
 # Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - check-queue-20261203
 
 jobs:
   refresh-stats:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Refresh prompt_stats + category counts
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
