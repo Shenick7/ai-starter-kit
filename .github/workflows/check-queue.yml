@@ -1,4 +1,4 @@
-name: insert-wave-206
+name: insert-wave-308
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 206 category rows
+      - name: Insert Wave 308 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 206 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 308 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('dominican-republic-travel','Dominican Republic Travel','travel-trips','✈️','1,025 prompts for Dominican Republic Travel.',5126),
-          ('philippines-travel','Philippines Travel','travel-trips','✈️','1,025 prompts for Philippines Travel.',5127),
-          ('indonesia-travel','Indonesia Travel','travel-trips','✈️','1,025 prompts for Indonesia Travel.',5128),
-          ('cambodia-travel','Cambodia Travel','travel-trips','✈️','1,025 prompts for Cambodia Travel.',5129),
-          ('laos-travel','Laos Travel','travel-trips','✈️','1,025 prompts for Laos Travel.',5130),
-          ('myanmar-travel','Myanmar Travel','travel-trips','✈️','1,025 prompts for Myanmar Travel.',5131),
-          ('bangladesh-travel','Bangladesh Travel','travel-trips','✈️','1,025 prompts for Bangladesh Travel.',5132),
-          ('pakistan-travel','Pakistan Travel','travel-trips','✈️','1,025 prompts for Pakistan Travel.',5133),
-          ('cyprus-travel','Cyprus Travel','travel-trips','✈️','1,025 prompts for Cyprus Travel.',5134),
-          ('malta-travel','Malta Travel','travel-trips','✈️','1,025 prompts for Malta Travel.',5135),
-          ('estonia-travel','Estonia Travel','travel-trips','✈️','1,025 prompts for Estonia Travel.',5136),
-          ('latvia-travel','Latvia Travel','travel-trips','✈️','1,025 prompts for Latvia Travel.',5137),
-          ('lithuania-travel','Lithuania Travel','travel-trips','✈️','1,025 prompts for Lithuania Travel.',5138),
-          ('slovenia-travel','Slovenia Travel','travel-trips','✈️','1,025 prompts for Slovenia Travel.',5139),
-          ('slovakia-travel','Slovakia Travel','travel-trips','✈️','1,025 prompts for Slovakia Travel.',5140),
-          ('montenegro-travel','Montenegro Travel','travel-trips','✈️','1,025 prompts for Montenegro Travel.',5141),
-          ('albania-travel','Albania Travel','travel-trips','✈️','1,025 prompts for Albania Travel.',5142),
-          ('luxembourg-travel','Luxembourg Travel','travel-trips','✈️','1,025 prompts for Luxembourg Travel.',5143),
-          ('greenland-travel','Greenland Travel','travel-trips','✈️','1,025 prompts for Greenland Travel.',5144),
-          ('scandinavia-travel','Scandinavia Travel','travel-trips','✈️','1,025 prompts for Scandinavia Travel.',5145),
-          ('balkans-travel','Balkans Travel','travel-trips','✈️','1,025 prompts for Balkans Travel.',5146),
-          ('mediterranean-travel','Mediterranean Travel','travel-trips','✈️','1,025 prompts for Mediterranean Travel.',5147),
-          ('caribbean-travel','Caribbean Travel','travel-trips','✈️','1,025 prompts for Caribbean Travel.',5148),
-          ('southeast-asia-travel','Southeast Asia Travel','travel-trips','✈️','1,025 prompts for Southeast Asia Travel.',5149),
-          ('central-asia-travel','Central Asia Travel','travel-trips','✈️','1,025 prompts for Central Asia Travel.',5150) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave206_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('dominican-republic-travel','philippines-travel','indonesia-travel','cambodia-travel','laos-travel','myanmar-travel','bangladesh-travel','pakistan-travel','cyprus-travel','malta-travel','estonia-travel','latvia-travel','lithuania-travel','slovenia-travel','slovakia-travel','montenegro-travel','albania-travel','luxembourg-travel','greenland-travel','scandinavia-travel','balkans-travel','mediterranean-travel','caribbean-travel','southeast-asia-travel','central-asia-travel');
+          ('magnetic-field','Earth''s Magnetic Field','more','✨','1,025 prompts for Earth''s Magnetic Field.',7676),
+          ('geysers','Geysers','more','✨','1,025 prompts for Geysers.',7677),
+          ('hot-springs','Hot Springs','more','✨','1,025 prompts for Hot Springs.',7678),
+          ('waterfalls','Waterfalls','more','✨','1,025 prompts for Waterfalls.',7679),
+          ('lakes-of-india','Lakes of India','more','✨','1,025 prompts for Lakes of India.',7680),
+          ('groundwater','Groundwater','more','✨','1,025 prompts for Groundwater.',7681),
+          ('water-cycle','The Water Cycle','more','✨','1,025 prompts for The Water Cycle.',7682),
+          ('rock-cycle','The Rock Cycle','more','✨','1,025 prompts for The Rock Cycle.',7683),
+          ('carbon-cycle','The Carbon Cycle','more','✨','1,025 prompts for The Carbon Cycle.',7684),
+          ('nitrogen-cycle','The Nitrogen Cycle','more','✨','1,025 prompts for The Nitrogen Cycle.',7685),
+          ('food-chain','Food Chains','food','🍳','1,025 prompts for Food Chains.',7686),
+          ('food-web','Food Webs','food','🍳','1,025 prompts for Food Webs.',7687),
+          ('ecosystems','Ecosystems','more','✨','1,025 prompts for Ecosystems.',7688),
+          ('biomes','Biomes','more','✨','1,025 prompts for Biomes.',7689),
+          ('wetlands','Wetlands','more','✨','1,025 prompts for Wetlands.',7690),
+          ('mangroves','Mangroves','more','✨','1,025 prompts for Mangroves.',7691),
+          ('grasslands','Grasslands','more','✨','1,025 prompts for Grasslands.',7692),
+          ('savanna','Savanna','more','✨','1,025 prompts for Savanna.',7693),
+          ('tundra','Tundra','more','✨','1,025 prompts for Tundra.',7694),
+          ('rainforests','Rainforests','more','✨','1,025 prompts for Rainforests.',7695),
+          ('human-brain','The Human Brain','more','✨','1,025 prompts for The Human Brain.',7696),
+          ('skeleton-system','The Skeleton','more','✨','1,025 prompts for The Skeleton.',7697),
+          ('muscular-system','Muscles','more','✨','1,025 prompts for Muscles.',7698),
+          ('respiratory-system','The Respiratory System','more','✨','1,025 prompts for The Respiratory System.',7699),
+          ('endocrine-system','The Endocrine System','more','✨','1,025 prompts for The Endocrine System.',7700) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave308_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('magnetic-field','geysers','hot-springs','waterfalls','lakes-of-india','groundwater','water-cycle','rock-cycle','carbon-cycle','nitrogen-cycle','food-chain','food-web','ecosystems','biomes','wetlands','mangroves','grasslands','savanna','tundra','rainforests','human-brain','skeleton-system','muscular-system','respiratory-system','endocrine-system');
           COMMIT;
           EOSQL
