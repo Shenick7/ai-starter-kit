@@ -1,0 +1,45 @@
+name: insert-wave-37
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 37 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 37 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('samosa-chaat','Samosa Chaat','more','✨','1,025 prompts for Samosa Chaat.',901),
+          ('matar-kulcha','Matar Kulcha','more','✨','1,025 prompts for Matar Kulcha.',902),
+          ('chole-kulche','Chole Kulche','more','✨','1,025 prompts for Chole Kulche.',903),
+          ('rajma-kulcha','Rajma Kulcha','more','✨','1,025 prompts for Rajma Kulcha.',904),
+          ('amritsari-fish','Amritsari Fish','more','✨','1,025 prompts for Amritsari Fish.',905),
+          ('dahi-ke-kebab','Dahi Ke Kebab','more','✨','1,025 prompts for Dahi Ke Kebab.',906),
+          ('aloo-paratha','Aloo Paratha','more','✨','1,025 prompts for Aloo Paratha.',907),
+          ('gobi-paratha','Gobi Paratha','more','✨','1,025 prompts for Gobi Paratha.',908),
+          ('mooli-paratha','Mooli Paratha','more','✨','1,025 prompts for Mooli Paratha.',909),
+          ('methi-paratha','Methi Paratha','more','✨','1,025 prompts for Methi Paratha.',910),
+          ('laccha-paratha','Laccha Paratha','more','✨','1,025 prompts for Laccha Paratha.',911),
+          ('roomali-roti','Roomali Roti','more','✨','1,025 prompts for Roomali Roti.',912),
+          ('tandoori-roti','Tandoori Roti','more','✨','1,025 prompts for Tandoori Roti.',913),
+          ('missi-roti','Missi Roti','more','✨','1,025 prompts for Missi Roti.',914),
+          ('bajra-roti','Bajra Roti','more','✨','1,025 prompts for Bajra Roti.',915),
+          ('jowar-roti','Jowar Roti','more','✨','1,025 prompts for Jowar Roti.',916),
+          ('bhakri','Bhakri','more','✨','1,025 prompts for Bhakri.',917),
+          ('akki-roti','Akki Roti','more','✨','1,025 prompts for Akki Roti.',918),
+          ('ragi-roti','Ragi Roti','more','✨','1,025 prompts for Ragi Roti.',919),
+          ('pathiri','Pathiri','more','✨','1,025 prompts for Pathiri.',920),
+          ('chapati','Chapati','more','✨','1,025 prompts for Chapati.',921),
+          ('poori','Poori','more','✨','1,025 prompts for Poori.',922),
+          ('butter-naan','Butter Naan','more','✨','1,025 prompts for Butter Naan.',923),
+          ('garlic-naan','Garlic Naan','more','✨','1,025 prompts for Garlic Naan.',924),
+          ('cheese-naan','Cheese Naan','more','✨','1,025 prompts for Cheese Naan.',925) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave37_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('samosa-chaat','matar-kulcha','chole-kulche','rajma-kulcha','amritsari-fish','dahi-ke-kebab','aloo-paratha','gobi-paratha','mooli-paratha','methi-paratha','laccha-paratha','roomali-roti','tandoori-roti','missi-roti','bajra-roti','jowar-roti','bhakri','akki-roti','ragi-roti','pathiri','chapati','poori','butter-naan','garlic-naan','cheese-naan');
+          COMMIT;
+          EOSQL
