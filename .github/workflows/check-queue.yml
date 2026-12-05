@@ -1,0 +1,45 @@
+name: insert-wave-297
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 297 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 297 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('kollywood-cinema','Kollywood Cinema','more','✨','1,025 prompts for Kollywood Cinema.',7401),
+          ('mollywood-cinema','Mollywood Cinema','more','✨','1,025 prompts for Mollywood Cinema.',7402),
+          ('sandalwood-cinema','Sandalwood Cinema','more','✨','1,025 prompts for Sandalwood Cinema.',7403),
+          ('hollywood-cinema','Hollywood Cinema','more','✨','1,025 prompts for Hollywood Cinema.',7404),
+          ('bengali-cinema','Bengali Cinema','more','✨','1,025 prompts for Bengali Cinema.',7405),
+          ('marathi-cinema','Marathi Cinema','learn','📚','1,025 prompts for Marathi Cinema.',7406),
+          ('punjabi-cinema','Punjabi Cinema','more','✨','1,025 prompts for Punjabi Cinema.',7407),
+          ('gujarati-cinema','Gujarati Cinema','more','✨','1,025 prompts for Gujarati Cinema.',7408),
+          ('bhojpuri-cinema','Bhojpuri Cinema','more','✨','1,025 prompts for Bhojpuri Cinema.',7409),
+          ('odia-cinema','Odia Cinema','more','✨','1,025 prompts for Odia Cinema.',7410),
+          ('assamese-cinema','Assamese Cinema','more','✨','1,025 prompts for Assamese Cinema.',7411),
+          ('south-indian-cinema','South Indian Cinema','more','✨','1,025 prompts for South Indian Cinema.',7412),
+          ('indian-cinema-history','Indian Cinema History','learn','📚','1,025 prompts for Indian Cinema History.',7413),
+          ('world-cinema','World Cinema','more','✨','1,025 prompts for World Cinema.',7414),
+          ('korean-cinema','Korean Cinema','learn','📚','1,025 prompts for Korean Cinema.',7415),
+          ('japanese-cinema','Japanese Cinema','learn','📚','1,025 prompts for Japanese Cinema.',7416),
+          ('chinese-cinema','Chinese Cinema','learn','📚','1,025 prompts for Chinese Cinema.',7417),
+          ('french-cinema','French Cinema','learn','📚','1,025 prompts for French Cinema.',7418),
+          ('british-cinema','British Cinema','more','✨','1,025 prompts for British Cinema.',7419),
+          ('documentary-films','Documentary Films','more','✨','1,025 prompts for Documentary Films.',7420),
+          ('short-films','Short Films','more','✨','1,025 prompts for Short Films.',7421),
+          ('animated-films','Animated Films','more','✨','1,025 prompts for Animated Films.',7422),
+          ('horror-films','Horror Films','more','✨','1,025 prompts for Horror Films.',7423),
+          ('thriller-films','Thriller Films','more','✨','1,025 prompts for Thriller Films.',7424),
+          ('romantic-films','Romantic Films','more','✨','1,025 prompts for Romantic Films.',7425) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave297_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kollywood-cinema','mollywood-cinema','sandalwood-cinema','hollywood-cinema','bengali-cinema','marathi-cinema','punjabi-cinema','gujarati-cinema','bhojpuri-cinema','odia-cinema','assamese-cinema','south-indian-cinema','indian-cinema-history','world-cinema','korean-cinema','japanese-cinema','chinese-cinema','french-cinema','british-cinema','documentary-films','short-films','animated-films','horror-films','thriller-films','romantic-films');
+          COMMIT;
+          EOSQL
