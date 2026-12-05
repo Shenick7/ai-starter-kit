@@ -6,7 +6,7 @@ import { PROMPT_CATEGORIES } from "@/lib/prompt-categories";
 import { getEntries, hasDb, sql } from "@/lib/db";
 import { SITE_URL } from "@/lib/util";
 import { SITEMAP_URL_LIMIT } from "@/lib/sitemap-chunks";
-import { categorySitemapSlugs, countCompleteChildCategories } from "@/lib/prompt-db";
+import { categorySitemapSlugs, countCompleteChildCategories, type CategorySitemapEntry } from "@/lib/prompt-db";
 
 const LAUNCH = new Date("2026-11-10T00:00:00.000Z");
 const PHASE_1 = new Date("2026-11-13T00:00:00.000Z");
@@ -73,23 +73,25 @@ export async function sitemapEntries(id: number): Promise<SitemapEntry[]> {
     return [...fixed, ...cats, ...guides, ...tools, ...compares];
   }
   const offset = (id - 1) * SITEMAP_URL_LIMIT;
-  let slugs: string[] = [];
+  let entries: CategorySitemapEntry[] = [];
   let fromDb = false;
   if (hasDb()) {
     try {
       const n = await countCompleteChildCategories(sql());
       if (n > 0) {
         fromDb = true;
-        slugs = await categorySitemapSlugs(sql(), offset, SITEMAP_URL_LIMIT);
+        entries = await categorySitemapSlugs(sql(), offset, SITEMAP_URL_LIMIT);
       }
     } catch {
       fromDb = false;
     }
   }
   if (!fromDb) {
-    slugs = PROMPT_CATEGORIES.slice(offset, offset + SITEMAP_URL_LIMIT).map((c) => c.slug);
+    return PROMPT_CATEGORIES.slice(offset, offset + SITEMAP_URL_LIMIT).map((c) => ({ loc: `${SITE_URL}/prompts/${c.slug}`, lastmod: PR_22.toISOString() }));
   }
-  return slugs.map((slug) => ({ loc: `${SITE_URL}/prompts/${slug}`, lastmod: PR_22.toISOString() }));
+  // Real per-category date; PR_22 only when a category somehow has no
+  // dated prompt (cannot happen for a complete category).
+  return entries.map((e) => ({ loc: `${SITE_URL}/prompts/${e.slug}`, lastmod: (e.lastmod ? new Date(e.lastmod) : PR_22).toISOString() }));
 }
 
 export function urlsetXml(entries: SitemapEntry[]): string {
