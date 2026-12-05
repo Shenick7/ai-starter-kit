@@ -1,6 +1,6 @@
-name: Check tharu batch (one-off read-only)
+name: Check wave13 drain (one-off read-only)
 
-# One-off read-only: tharu-language batch status + prompts + queue totals.
+# One-off read-only: verify the 18 wave-13 publishes drained + queue totals.
 # Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 # Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
@@ -8,17 +8,15 @@ on:
   workflow_dispatch:
 
 jobs:
-  check-tharu:
+  check-wave13:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Tharu batch + queue (read-only)
+      - name: Wave13 categories + queue (read-only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
-          SELECT 'tharu_batch=' || batch_id || ' status=' || status || ' attempts=' || attempts || ' error=' || COALESCE(error,'') FROM ingest_queue WHERE batch_id = 'fd4515be-d75a-411e-8fff-d61b9dc438cf';
-          SELECT 'tharu_prompts_live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category = 'tharu-language' AND NOT retired;
-          SELECT 'tharu_prompts_all=' || count(*) FROM prompts WHERE category = 'tharu-language';
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('mongolian-script','khmer-script','hanzi-script','ethiopic-script','sinhala-script','lao-script','tifinagh-script','cuneiform-script','tibetan-script','hieroglyphs-script','burmese-script','braille-script','thai-script','runes-script','writing-practice','accent-training','flashcard-vocabulary','language-exchange') AND NOT retired GROUP BY category ORDER BY category;
           SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
           SELECT 'failed_recent=' || batch_id || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
           SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
