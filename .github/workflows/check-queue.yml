@@ -1,4 +1,4 @@
-name: insert-wave-256
+name: insert-wave-90
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 256 category rows
+      - name: Insert Wave 90 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 256 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 90 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('wardrobe-essentials','Wardrobe Essentials','more','✨','1,025 prompts for Wardrobe Essentials.',6376),
-          ('kids-clothes-care','Kids Clothes Care','health-body','💪','1,025 prompts for Kids Clothes Care.',6377),
-          ('baby-clothes-washing','Baby Clothes Washing','health-body','💪','1,025 prompts for Baby Clothes Washing.',6378),
-          ('uniform-ironing','Uniform Ironing','more','✨','1,025 prompts for Uniform Ironing.',6379),
-          ('clothes-donation','Clothes Donation','health-body','💪','1,025 prompts for Clothes Donation.',6380),
-          ('old-clothes-reuse','Old Clothes Reuse','more','✨','1,025 prompts for Old Clothes Reuse.',6381),
-          ('moth-protection','Moth Protection','more','✨','1,025 prompts for Moth Protection.',6382),
-          ('wardrobe-freshener','Wardrobe Freshener','more','✨','1,025 prompts for Wardrobe Freshener.',6383),
-          ('sock-organisation','Sock Organisation','more','✨','1,025 prompts for Sock Organisation.',6384),
-          ('underwear-organisation','Underwear Organisation','more','✨','1,025 prompts for Underwear Organisation.',6385),
-          ('accessory-organisation','Accessory Organisation','more','✨','1,025 prompts for Accessory Organisation.',6386),
-          ('winter-clothes-storage','Winter Clothes Storage','more','✨','1,025 prompts for Winter Clothes Storage.',6387),
-          ('evening-routine','Evening Routine','more','✨','1,025 prompts for Evening Routine.',6388),
-          ('night-routine','Night Routine','more','✨','1,025 prompts for Night Routine.',6389),
-          ('bedtime-routine','Bedtime Routine','more','✨','1,025 prompts for Bedtime Routine.',6390),
-          ('wake-up-routine','Wake Up Routine','more','✨','1,025 prompts for Wake Up Routine.',6391),
-          ('school-morning-routine','School Morning Routine','more','✨','1,025 prompts for School Morning Routine.',6392),
-          ('work-morning-routine','Work Morning Routine','more','✨','1,025 prompts for Work Morning Routine.',6393),
-          ('weekend-routine','Weekend Routine','more','✨','1,025 prompts for Weekend Routine.',6394),
-          ('weekly-routine','Weekly Routine','more','✨','1,025 prompts for Weekly Routine.',6395),
-          ('sunday-reset','Sunday Reset','more','✨','1,025 prompts for Sunday Reset.',6396),
-          ('monthly-routine','Monthly Routine','more','✨','1,025 prompts for Monthly Routine.',6397),
-          ('daily-schedule','Daily Schedule','more','✨','1,025 prompts for Daily Schedule.',6398),
-          ('family-calendar','Family Calendar','family','👨‍👩‍👧','1,025 prompts for Family Calendar.',6399),
-          ('time-management-home','Time Management at Home','home','🏠','1,025 prompts for Time Management at Home.',6400) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave256_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('wardrobe-essentials','kids-clothes-care','baby-clothes-washing','uniform-ironing','clothes-donation','old-clothes-reuse','moth-protection','wardrobe-freshener','sock-organisation','underwear-organisation','accessory-organisation','winter-clothes-storage','evening-routine','night-routine','bedtime-routine','wake-up-routine','school-morning-routine','work-morning-routine','weekend-routine','weekly-routine','sunday-reset','monthly-routine','daily-schedule','family-calendar','time-management-home');
+          ('bus-driver','Bus Driver','more','✨','1,025 prompts for Bus Driver.',2226),
+          ('auto-driver','Auto Driver','more','✨','1,025 prompts for Auto Driver.',2227),
+          ('delivery-driver','Delivery Driver','more','✨','1,025 prompts for Delivery Driver.',2228),
+          ('cab-driver','Cab Driver','more','✨','1,025 prompts for Cab Driver.',2229),
+          ('school-bus-driver','School Bus Driver','more','✨','1,025 prompts for School Bus Driver.',2230),
+          ('tractor-driver','Tractor Driver','more','✨','1,025 prompts for Tractor Driver.',2231),
+          ('security-guard','Security Guard','home','🏠','1,025 prompts for Security Guard.',2232),
+          ('watchman','Watchman','more','✨','1,025 prompts for Watchman.',2233),
+          ('housekeeping-staff','Housekeeping Staff','more','✨','1,025 prompts for Housekeeping Staff.',2234),
+          ('hotel-receptionist','Hotel Receptionist','more','✨','1,025 prompts for Hotel Receptionist.',2235),
+          ('waiter','Waiter','more','✨','1,025 prompts for Waiter.',2236),
+          ('bartender','Bartender','create','🎨','1,025 prompts for Bartender.',2237),
+          ('housekeeper','Housekeeper','more','✨','1,025 prompts for Housekeeper.',2238),
+          ('gardener','Gardener','home','🏠','1,025 prompts for Gardener.',2239),
+          ('farm-worker','Farm Worker','life','🌱','1,025 prompts for Farm Worker.',2240),
+          ('farm-supervisor','Farm Supervisor','life','🌱','1,025 prompts for Farm Supervisor.',2241),
+          ('dairy-worker','Dairy Worker','more','✨','1,025 prompts for Dairy Worker.',2242),
+          ('poultry-worker','Poultry Worker','more','✨','1,025 prompts for Poultry Worker.',2243),
+          ('fisherman','Fisherman','more','✨','1,025 prompts for Fisherman.',2244),
+          ('shepherd','Shepherd','more','✨','1,025 prompts for Shepherd.',2245),
+          ('dhobi','Dhobi','more','✨','1,025 prompts for Dhobi.',2246),
+          ('dry-cleaner','Dry Cleaner','more','✨','1,025 prompts for Dry Cleaner.',2247),
+          ('laundry-worker','Laundry Worker','home','🏠','1,025 prompts for Laundry Worker.',2248),
+          ('petrol-pump-attendant','Petrol Pump Attendant','life','🌱','1,025 prompts for Petrol Pump Attendant.',2249),
+          ('parking-attendant','Parking Attendant','more','✨','1,025 prompts for Parking Attendant.',2250) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave90_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('bus-driver','auto-driver','delivery-driver','cab-driver','school-bus-driver','tractor-driver','security-guard','watchman','housekeeping-staff','hotel-receptionist','waiter','bartender','housekeeper','gardener','farm-worker','farm-supervisor','dairy-worker','poultry-worker','fisherman','shepherd','dhobi','dry-cleaner','laundry-worker','petrol-pump-attendant','parking-attendant');
           COMMIT;
           EOSQL
