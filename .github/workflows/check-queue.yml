@@ -1,0 +1,45 @@
+name: insert-wave-48
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 48 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 48 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('khachapuri','Khachapuri','more','✨','1,025 prompts for Khachapuri.',1176),
+          ('tacos','Tacos','more','✨','1,025 prompts for Tacos.',1177),
+          ('burritos','Burritos','more','✨','1,025 prompts for Burritos.',1178),
+          ('quesadilla','Quesadilla','more','✨','1,025 prompts for Quesadilla.',1179),
+          ('enchiladas','Enchiladas','more','✨','1,025 prompts for Enchiladas.',1180),
+          ('guacamole','Guacamole','more','✨','1,025 prompts for Guacamole.',1181),
+          ('nachos','Nachos','more','✨','1,025 prompts for Nachos.',1182),
+          ('tamales','Tamales','more','✨','1,025 prompts for Tamales.',1183),
+          ('pozole','Pozole','more','✨','1,025 prompts for Pozole.',1184),
+          ('mole-poblano','Mole Poblano','more','✨','1,025 prompts for Mole Poblano.',1185),
+          ('elote','Elote','more','✨','1,025 prompts for Elote.',1186),
+          ('fajitas','Fajitas','more','✨','1,025 prompts for Fajitas.',1187),
+          ('chilaquiles','Chilaquiles','more','✨','1,025 prompts for Chilaquiles.',1188),
+          ('hummus','Hummus','more','✨','1,025 prompts for Hummus.',1189),
+          ('falafel','Falafel','more','✨','1,025 prompts for Falafel.',1190),
+          ('shawarma','Shawarma','more','✨','1,025 prompts for Shawarma.',1191),
+          ('tabbouleh','Tabbouleh','more','✨','1,025 prompts for Tabbouleh.',1192),
+          ('fattoush','Fattoush','more','✨','1,025 prompts for Fattoush.',1193),
+          ('manakish','Manakish','more','✨','1,025 prompts for Manakish.',1194),
+          ('baba-ganoush','Baba Ganoush','more','✨','1,025 prompts for Baba Ganoush.',1195),
+          ('kibbeh','Kibbeh','more','✨','1,025 prompts for Kibbeh.',1196),
+          ('doner-kebab','Doner Kebab','more','✨','1,025 prompts for Doner Kebab.',1197),
+          ('pide','Pide','more','✨','1,025 prompts for Pide.',1198),
+          ('lahmacun','Lahmacun','more','✨','1,025 prompts for Lahmacun.',1199),
+          ('borek','Borek','more','✨','1,025 prompts for Borek.',1200) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave48_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('khachapuri','tacos','burritos','quesadilla','enchiladas','guacamole','nachos','tamales','pozole','mole-poblano','elote','fajitas','chilaquiles','hummus','falafel','shawarma','tabbouleh','fattoush','manakish','baba-ganoush','kibbeh','doner-kebab','pide','lahmacun','borek');
+          COMMIT;
+          EOSQL
