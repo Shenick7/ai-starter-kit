@@ -1,0 +1,45 @@
+name: insert-wave-21
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 21 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 21 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('fafda-jalebi','Fafda Jalebi','more','✨','1,025 prompts for Fafda Jalebi.',501),
+          ('thepla','Thepla','more','✨','1,025 prompts for Thepla.',502),
+          ('undhiyu','Undhiyu','more','✨','1,025 prompts for Undhiyu.',503),
+          ('handvo','Handvo','more','✨','1,025 prompts for Handvo.',504),
+          ('patra','Patra','more','✨','1,025 prompts for Patra.',505),
+          ('dabeli','Dabeli','more','✨','1,025 prompts for Dabeli.',506),
+          ('sev-tameta','Sev Tameta','more','✨','1,025 prompts for Sev Tameta.',507),
+          ('gujarati-kadhi','Gujarati Kadhi','more','✨','1,025 prompts for Gujarati Kadhi.',508),
+          ('dal-dhokli','Dal Dhokli','more','✨','1,025 prompts for Dal Dhokli.',509),
+          ('lilva-kachori','Lilva Kachori','more','✨','1,025 prompts for Lilva Kachori.',510),
+          ('muthia','Muthia','more','✨','1,025 prompts for Muthia.',511),
+          ('sukhdi','Sukhdi','more','✨','1,025 prompts for Sukhdi.',512),
+          ('mohanthal','Mohanthal','more','✨','1,025 prompts for Mohanthal.',513),
+          ('basundi','Basundi','more','✨','1,025 prompts for Basundi.',514),
+          ('shrikhand','Shrikhand','more','✨','1,025 prompts for Shrikhand.',515),
+          ('aamras','Aamras','more','✨','1,025 prompts for Aamras.',516),
+          ('puran-poli','Puran Poli','more','✨','1,025 prompts for Puran Poli.',517),
+          ('modak','Modak','more','✨','1,025 prompts for Modak.',518),
+          ('pav-bhaji','Pav Bhaji','more','✨','1,025 prompts for Pav Bhaji.',519),
+          ('vada-pav','Vada Pav','more','✨','1,025 prompts for Vada Pav.',520),
+          ('misal-pav','Misal Pav','more','✨','1,025 prompts for Misal Pav.',521),
+          ('bhel-puri','Bhel Puri','more','✨','1,025 prompts for Bhel Puri.',522),
+          ('pani-puri','Pani Puri','more','✨','1,025 prompts for Pani Puri.',523),
+          ('sev-puri','Sev Puri','more','✨','1,025 prompts for Sev Puri.',524),
+          ('dahi-puri','Dahi Puri','more','✨','1,025 prompts for Dahi Puri.',525) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave21_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('fafda-jalebi','thepla','undhiyu','handvo','patra','dabeli','sev-tameta','gujarati-kadhi','dal-dhokli','lilva-kachori','muthia','sukhdi','mohanthal','basundi','shrikhand','aamras','puran-poli','modak','pav-bhaji','vada-pav','misal-pav','bhel-puri','pani-puri','sev-puri','dahi-puri');
+          COMMIT;
+          EOSQL
