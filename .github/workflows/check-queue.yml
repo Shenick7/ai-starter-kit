@@ -1,0 +1,45 @@
+name: insert-wave-148
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 148 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 148 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('whistling-art','Whistling','create','🎨','1,025 prompts for Whistling.',3676),
+          ('beatboxing','Beatboxing','sports-fitness','🏅','1,025 prompts for Beatboxing.',3677),
+          ('yodelling','Yodelling','more','✨','1,025 prompts for Yodelling.',3678),
+          ('folk-singing','Folk Singing','more','✨','1,025 prompts for Folk Singing.',3679),
+          ('lullaby-singing','Lullaby Singing','more','✨','1,025 prompts for Lullaby Singing.',3680),
+          ('rap-writing','Rap Writing','work','💼','1,025 prompts for Rap Writing.',3681),
+          ('open-mic-performing','Open Mic Performing','more','✨','1,025 prompts for Open Mic Performing.',3682),
+          ('balloon-twisting','Balloon Twisting','more','✨','1,025 prompts for Balloon Twisting.',3683),
+          ('clowning','Clowning','more','✨','1,025 prompts for Clowning.',3684),
+          ('poi-spinning','Poi Spinning','more','✨','1,025 prompts for Poi Spinning.',3685),
+          ('plate-spinning','Plate Spinning','more','✨','1,025 prompts for Plate Spinning.',3686),
+          ('short-story-writing','Short Story Writing','work','💼','1,025 prompts for Short Story Writing.',3687),
+          ('flash-fiction','Flash Fiction','more','✨','1,025 prompts for Flash Fiction.',3688),
+          ('memoir-writing','Memoir Writing','work','💼','1,025 prompts for Memoir Writing.',3689),
+          ('fan-fiction-writing','Fan Fiction Writing','work','💼','1,025 prompts for Fan Fiction Writing.',3690),
+          ('travel-writing','Travel Writing','travel-trips','✈️','1,025 prompts for Travel Writing.',3691),
+          ('childrens-story-writing','Children''s Story Writing','work','💼','1,025 prompts for Children''s Story Writing.',3692),
+          ('playwriting','Playwriting','work','💼','1,025 prompts for Playwriting.',3693),
+          ('songwriting','Songwriting','work','💼','1,025 prompts for Songwriting.',3694),
+          ('letter-writing','Letter Writing','work','💼','1,025 prompts for Letter Writing.',3695),
+          ('speech-writing','Speech Writing','work','💼','1,025 prompts for Speech Writing.',3696),
+          ('essay-writing','Essay Writing','work','💼','1,025 prompts for Essay Writing.',3697),
+          ('food-blogging','Food Blogging','food','🍳','1,025 prompts for Food Blogging.',3698),
+          ('vlogging','Vlogging','more','✨','1,025 prompts for Vlogging.',3699),
+          ('joke-writing','Joke Writing','work','💼','1,025 prompts for Joke Writing.',3700) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave148_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('whistling-art','beatboxing','yodelling','folk-singing','lullaby-singing','rap-writing','open-mic-performing','balloon-twisting','clowning','poi-spinning','plate-spinning','short-story-writing','flash-fiction','memoir-writing','fan-fiction-writing','travel-writing','childrens-story-writing','playwriting','songwriting','letter-writing','speech-writing','essay-writing','food-blogging','vlogging','joke-writing');
+          COMMIT;
+          EOSQL
