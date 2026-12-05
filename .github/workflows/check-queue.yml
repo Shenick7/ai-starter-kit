@@ -1,0 +1,45 @@
+name: insert-wave-324
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 324 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 324 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('smoking','Smoking Food','more','✨','1,025 prompts for Smoking Food.',8076),
+          ('pickling-techniques','Pickling Techniques','more','✨','1,025 prompts for Pickling Techniques.',8077),
+          ('caramelising','Caramelising','more','✨','1,025 prompts for Caramelising.',8078),
+          ('deglazing','Deglazing','more','✨','1,025 prompts for Deglazing.',8079),
+          ('reducing-sauces','Reducing Sauces','more','✨','1,025 prompts for Reducing Sauces.',8080),
+          ('thickening-gravies','Thickening Gravies','more','✨','1,025 prompts for Thickening Gravies.',8081),
+          ('whisking','Whisking','more','✨','1,025 prompts for Whisking.',8082),
+          ('folding','Folding Batter','more','✨','1,025 prompts for Folding Batter.',8083),
+          ('creaming','Creaming Butter','more','✨','1,025 prompts for Creaming Butter.',8084),
+          ('resting-dough','Resting Dough','more','✨','1,025 prompts for Resting Dough.',8085),
+          ('rolling-dough','Rolling Dough','more','✨','1,025 prompts for Rolling Dough.',8086),
+          ('shaping-dough','Shaping Dough','more','✨','1,025 prompts for Shaping Dough.',8087),
+          ('glazing','Glazing Food','more','✨','1,025 prompts for Glazing Food.',8088),
+          ('basting','Basting','more','✨','1,025 prompts for Basting.',8089),
+          ('searing','Searing','more','✨','1,025 prompts for Searing.',8090),
+          ('charring','Charring','more','✨','1,025 prompts for Charring.',8091),
+          ('toasting','Toasting','more','✨','1,025 prompts for Toasting.',8092),
+          ('dry-roasting','Dry Roasting','more','✨','1,025 prompts for Dry Roasting.',8093),
+          ('grinding-spices','Grinding Spices','food','🍳','1,025 prompts for Grinding Spices.',8094),
+          ('pounding','Pounding and Crushing','more','✨','1,025 prompts for Pounding and Crushing.',8095),
+          ('chopping','Chopping Basics','more','✨','1,025 prompts for Chopping Basics.',8096),
+          ('dicing','Dicing','more','✨','1,025 prompts for Dicing.',8097),
+          ('mincing','Mincing','more','✨','1,025 prompts for Mincing.',8098),
+          ('julienne-cutting','Julienne Cutting','more','✨','1,025 prompts for Julienne Cutting.',8099),
+          ('grating','Grating','more','✨','1,025 prompts for Grating.',8100) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave324_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('smoking','pickling-techniques','caramelising','deglazing','reducing-sauces','thickening-gravies','whisking','folding','creaming','resting-dough','rolling-dough','shaping-dough','glazing','basting','searing','charring','toasting','dry-roasting','grinding-spices','pounding','chopping','dicing','mincing','julienne-cutting','grating');
+          COMMIT;
+          EOSQL
