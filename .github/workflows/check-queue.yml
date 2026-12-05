@@ -1,0 +1,45 @@
+name: insert-wave-323
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 323 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 323 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('nilgiri-biosphere','Nilgiri Biosphere','more','✨','1,025 prompts for Nilgiri Biosphere.',8051),
+          ('deep-frying','Deep Frying','more','✨','1,025 prompts for Deep Frying.',8052),
+          ('shallow-frying','Shallow Frying','more','✨','1,025 prompts for Shallow Frying.',8053),
+          ('stir-frying','Stir Frying','more','✨','1,025 prompts for Stir Frying.',8054),
+          ('pan-frying','Pan Frying','more','✨','1,025 prompts for Pan Frying.',8055),
+          ('air-frying','Air Frying','more','✨','1,025 prompts for Air Frying.',8056),
+          ('steaming','Steaming Food','more','✨','1,025 prompts for Steaming Food.',8057),
+          ('pressure-cooking','Pressure Cooking','food','🍳','1,025 prompts for Pressure Cooking.',8058),
+          ('slow-cooking','Slow Cooking','food','🍳','1,025 prompts for Slow Cooking.',8059),
+          ('sauteing','Sauteing','more','✨','1,025 prompts for Sauteing.',8060),
+          ('boiling','Boiling','more','✨','1,025 prompts for Boiling.',8061),
+          ('simmering','Simmering','more','✨','1,025 prompts for Simmering.',8062),
+          ('blanching','Blanching','more','✨','1,025 prompts for Blanching.',8063),
+          ('poaching','Poaching','more','✨','1,025 prompts for Poaching.',8064),
+          ('roasting','Roasting','more','✨','1,025 prompts for Roasting.',8065),
+          ('grilling','Grilling','more','✨','1,025 prompts for Grilling.',8066),
+          ('barbecuing','Barbecuing','more','✨','1,025 prompts for Barbecuing.',8067),
+          ('broiling','Broiling','more','✨','1,025 prompts for Broiling.',8068),
+          ('braising','Braising','more','✨','1,025 prompts for Braising.',8069),
+          ('stewing','Stewing','more','✨','1,025 prompts for Stewing.',8070),
+          ('tempering','Tempering (Tadka)','more','✨','1,025 prompts for Tempering (Tadka).',8071),
+          ('kneading','Kneading Dough','more','✨','1,025 prompts for Kneading Dough.',8072),
+          ('marinating','Marinating','more','✨','1,025 prompts for Marinating.',8073),
+          ('fermenting','Fermenting','more','✨','1,025 prompts for Fermenting.',8074),
+          ('sun-drying','Sun Drying','more','✨','1,025 prompts for Sun Drying.',8075) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave323_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('nilgiri-biosphere','deep-frying','shallow-frying','stir-frying','pan-frying','air-frying','steaming','pressure-cooking','slow-cooking','sauteing','boiling','simmering','blanching','poaching','roasting','grilling','barbecuing','broiling','braising','stewing','tempering','kneading','marinating','fermenting','sun-drying');
+          COMMIT;
+          EOSQL
