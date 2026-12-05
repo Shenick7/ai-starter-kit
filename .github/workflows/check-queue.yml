@@ -1,31 +1,19 @@
-name: Check pothohari 7 replacements drain (one-off READ ONLY)
-
-# One-off READ ONLY: verify pothohari-language reached 1,025 live after the
-# 7 replacement prompts (batch 07d2363b) drained. No writes. Temp branch only.
-# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+name: sweeper-1615-verify
 
 on:
-  push:
-    branches:
-      - check-queue-20261203
+  workflow_dispatch:
 
 jobs:
-  check-pothohari-drain:
+  check-queue:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Check pothohari drain
-        run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
-          -- BEGIN READ ONLY
-          BEGIN READ ONLY;
-          SELECT 'pothohari_live=' || count(*) FROM prompts WHERE category = 'pothohari-language' AND NOT retired;
-          SELECT 'pothohari_stats=' || slug || '|pc=' || prompt_count || '|fc=' || free_count FROM prompt_categories WHERE slug = 'pothohari-language';
-          SELECT 'pothohari_batch=' || batch_id || '|recv=' || received || '|acc=' || accepted || '|rejected=' || rejected FROM ingest_batches WHERE batch_id = '07d2363b-43d7-4406-b7ee-08389c23d93f';
-          SELECT 'complete_cats=' || count(*) FROM prompt_categories WHERE prompt_count >= 1025 AND free_count >= 25;
-          SELECT 'queue_by_status=' || status || ':' || count(*) FROM ingest_queue GROUP BY status ORDER BY status;
-          ROLLBACK;
-          -- END READ ONLY
-          SQL
+      - name: Verify newly-live categories
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('bed-entrance','tv-anchors','sitcoms','set-exam','korean-dramas','ott-platforms','game-shows','kids-tv-shows') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts FROM ingest_queue WHERE category IN ('bed-entrance','tv-anchors','sitcoms','set-exam','korean-dramas','ott-platforms','game-shows','kids-tv-shows') ORDER BY updated_at DESC LIMIT 12;
+          ROLLBACK;
+          EOSQL
