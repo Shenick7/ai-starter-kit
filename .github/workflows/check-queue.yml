@@ -1,20 +1,33 @@
-name: sweeper-drain-check-14
+name: Check Range A 30 held drain (one-off READ ONLY)
+
+# One-off READ ONLY: verify the 30 Range A held categories (published
+# ~15:36-15:41 IST, 5 Dec) have drained into the prompts table, and get the
+# overall complete-category count. No writes. Temp branch only.
+# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - check-queue-20261203
 
 jobs:
-  check-queue:
+  check-held30-drain:
     runs-on: ubuntu-latest
     steps:
-      - name: Drain check for 14 new batches (read-only)
+      - uses: actions/checkout@v4
+      - name: Check 30 held drain
+        run: |
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
+          -- BEGIN READ ONLY
+          BEGIN READ ONLY;
+          SELECT 'held30=' || category || '|' || count(*) || '|free=' || count(*) FILTER (WHERE sort_order <= 25) FROM prompts WHERE category IN ('thadou-language','lotha-language','pali-language','kullui-language','bhilali-language','sylheti-language','prakrit-language','kokborok-language','dari-language','balochi-language','mandeali-language','rangpuri-language','irula-language','angami-language','ladakhi-language','vaiphei-language','paniya-language','badaga-language','malvani-language','chittagonian-language','dakhini-language','rajbanshi-language','kathiawadi-language','monpa-language','kandeshi-language','tulu-language','brahui-language','varhadi-language','kodava-language','beary-language') GROUP BY category ORDER BY category;
+          SELECT 'held30_complete=' || count(*) FROM (SELECT category FROM prompts WHERE category IN ('thadou-language','lotha-language','pali-language','kullui-language','bhilali-language','sylheti-language','prakrit-language','kokborok-language','dari-language','balochi-language','mandeali-language','rangpuri-language','irula-language','angami-language','ladakhi-language','vaiphei-language','paniya-language','badaga-language','malvani-language','chittagonian-language','dakhini-language','rajbanshi-language','kathiawadi-language','monpa-language','kandeshi-language','tulu-language','brahui-language','varhadi-language','kodava-language','beary-language') GROUP BY category HAVING count(*) >= 1025) t;
+          SELECT 'held30_total_prompts=' || count(*) FROM prompts WHERE category IN ('thadou-language','lotha-language','pali-language','kullui-language','bhilali-language','sylheti-language','prakrit-language','kokborok-language','dari-language','balochi-language','mandeali-language','rangpuri-language','irula-language','angami-language','ladakhi-language','vaiphei-language','paniya-language','badaga-language','malvani-language','chittagonian-language','dakhini-language','rajbanshi-language','kathiawadi-language','monpa-language','kandeshi-language','tulu-language','brahui-language','varhadi-language','kodava-language','beary-language');
+          SELECT 'complete_cats=' || count(*) FROM prompt_categories WHERE prompt_count >= 1025 AND free_count >= 25;
+          SELECT 'prompts_rows=' || count(*) FROM prompts;
+          SELECT 'queue_by_status=' || status || ':' || count(*) FROM ingest_queue GROUP BY status ORDER BY status;
+          ROLLBACK;
+          -- END READ ONLY
+          SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
-        run: |
-          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
-          BEGIN READ ONLY;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('uptet','tntet','tgt-exam','pgt-exam','animated-films','horror-films','thriller-films','comedy-films','sci-fi-films','superhero-films','film-festivals','romantic-films','action-films','biopic-films') AND NOT retired GROUP BY category ORDER BY category;
-          SELECT 'batch14=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE category IN ('uptet','tntet','tgt-exam','pgt-exam','animated-films','horror-films','thriller-films','comedy-films','sci-fi-films','superhero-films','film-festivals','romantic-films','action-films','biopic-films') ORDER BY updated_at DESC;
-          ROLLBACK;
-          EOSQL
