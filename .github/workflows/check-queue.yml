@@ -1,4 +1,4 @@
-name: insert-wave-244
+name: insert-wave-346
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 244 category rows
+      - name: Insert Wave 346 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 244 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 346 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('road-repair-complaint','Road Repair Complaint','home','🏠','1,025 prompts for Road Repair Complaint.',6076),
-          ('pothole-complaint','Pothole Complaint','more','✨','1,025 prompts for Pothole Complaint.',6077),
-          ('drainage-complaint','Drainage Complaint','more','✨','1,025 prompts for Drainage Complaint.',6078),
-          ('stray-dog-complaint','Stray Dog Complaint','more','✨','1,025 prompts for Stray Dog Complaint.',6079),
-          ('noise-complaint','Noise Complaint','more','✨','1,025 prompts for Noise Complaint.',6080),
-          ('encroachment-complaint','Encroachment Complaint','more','✨','1,025 prompts for Encroachment Complaint.',6081),
-          ('illegal-construction-complaint','Illegal Construction Complaint','work','💼','1,025 prompts for Illegal Construction Complaint.',6082),
-          ('cpgrams-grievance','CPGRAMS Grievance','more','✨','1,025 prompts for CPGRAMS Grievance.',6083),
-          ('cvc-complaint','CVC Complaint','more','✨','1,025 prompts for CVC Complaint.',6084),
-          ('lokpal-complaint','Lokpal Complaint','more','✨','1,025 prompts for Lokpal Complaint.',6085),
-          ('lokayukta-complaint','Lokayukta Complaint','more','✨','1,025 prompts for Lokayukta Complaint.',6086),
-          ('cvigil-complaint','cVIGIL Complaint','more','✨','1,025 prompts for cVIGIL Complaint.',6087),
-          ('voter-helpline','Voter Helpline','more','✨','1,025 prompts for Voter Helpline.',6088),
-          ('election-commission-services','Election Commission Services','more','✨','1,025 prompts for Election Commission Services.',6089),
-          ('municipal-corporation-services','Municipal Corporation Services','more','✨','1,025 prompts for Municipal Corporation Services.',6090),
-          ('gram-panchayat-services','Gram Panchayat Services','more','✨','1,025 prompts for Gram Panchayat Services.',6091),
-          ('contact-your-mla','Contact Your MLA','more','✨','1,025 prompts for Contact Your MLA.',6092),
-          ('lpg-new-connection','LPG New Connection','more','✨','1,025 prompts for LPG New Connection.',6093),
-          ('electricity-bill-complaint','Electricity Bill Complaint','home','🏠','1,025 prompts for Electricity Bill Complaint.',6094),
-          ('water-bill-payment','Water Bill Payment','more','✨','1,025 prompts for Water Bill Payment.',6095),
-          ('borewell-permission','Borewell Permission','more','✨','1,025 prompts for Borewell Permission.',6096),
-          ('tree-cutting-permission','Tree Cutting Permission','more','✨','1,025 prompts for Tree Cutting Permission.',6097),
-          ('pet-registration','Pet Registration','life','🌱','1,025 prompts for Pet Registration.',6098),
-          ('hawker-licence','Hawker Licence','more','✨','1,025 prompts for Hawker Licence.',6099),
-          ('fire-noc','Fire NOC','more','✨','1,025 prompts for Fire NOC.',6100) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave244_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('road-repair-complaint','pothole-complaint','drainage-complaint','stray-dog-complaint','noise-complaint','encroachment-complaint','illegal-construction-complaint','cpgrams-grievance','cvc-complaint','lokpal-complaint','lokayukta-complaint','cvigil-complaint','voter-helpline','election-commission-services','municipal-corporation-services','gram-panchayat-services','contact-your-mla','lpg-new-connection','electricity-bill-complaint','water-bill-payment','borewell-permission','tree-cutting-permission','pet-registration','hawker-licence','fire-noc');
+          ('nail-care-basics','Nail Care Basics','more','✨','1,025 prompts for Nail Care Basics.',8626),
+          ('nail-polish-guide','Nail Polish Guide','more','✨','1,025 prompts for Nail Polish Guide.',8627),
+          ('face-packs-homemade','Homemade Face Packs','home','🏠','1,025 prompts for Homemade Face Packs.',8628),
+          ('anti-ageing-skincare','Anti-Ageing Skincare','health-body','💪','1,025 prompts for Anti-Ageing Skincare.',8629),
+          ('anti-ageing-night-care','Anti-Ageing Night Care','health-body','💪','1,025 prompts for Anti-Ageing Night Care.',8630),
+          ('bridal-makeup-basics','Bridal Makeup Basics','more','✨','1,025 prompts for Bridal Makeup Basics.',8631),
+          ('bridal-makeup-for-day-wedding','Bridal Makeup for a Day Wedding','family','👨‍👩‍👧','1,025 prompts for Bridal Makeup for a Day Wedding.',8632),
+          ('bridal-makeup-for-evening','Bridal Makeup for the Evening','more','✨','1,025 prompts for Bridal Makeup for the Evening.',8633),
+          ('mens-grooming-basics','Men''s Grooming Basics','more','✨','1,025 prompts for Men''s Grooming Basics.',8634),
+          ('mens-beard-grooming','Men''s Beard Grooming','more','✨','1,025 prompts for Men''s Beard Grooming.',8635),
+          ('mens-hair-grooming','Men''s Hair Grooming','more','✨','1,025 prompts for Men''s Hair Grooming.',8636),
+          ('personal-hygiene-basics','Personal Hygiene Basics','more','✨','1,025 prompts for Personal Hygiene Basics.',8637),
+          ('personal-hygiene-for-teenagers','Personal Hygiene for Teenagers','more','✨','1,025 prompts for Personal Hygiene for Teenagers.',8638),
+          ('personal-hygiene-for-men','Personal Hygiene for Men','more','✨','1,025 prompts for Personal Hygiene for Men.',8639),
+          ('perfumes-guide','Perfumes Guide','more','✨','1,025 prompts for Perfumes Guide.',8640),
+          ('deodorants-guide','Deodorants Guide','animals','🐾','1,025 prompts for Deodorants Guide.',8641),
+          ('shaving-guide-men','Shaving Guide for Men','more','✨','1,025 prompts for Shaving Guide for Men.',8642),
+          ('shaving-guide-women','Shaving Guide for Women','more','✨','1,025 prompts for Shaving Guide for Women.',8643),
+          ('haircuts-for-women','Haircuts for Women','more','✨','1,025 prompts for Haircuts for Women.',8644),
+          ('haircuts-for-men','Haircuts for Men','more','✨','1,025 prompts for Haircuts for Men.',8645),
+          ('hair-colouring-basics','Hair Colouring Basics','more','✨','1,025 prompts for Hair Colouring Basics.',8646),
+          ('skin-types-guide','Skin Types Guide','more','✨','1,025 prompts for Skin Types Guide.',8647),
+          ('foot-care-basics','Foot Care Basics','more','✨','1,025 prompts for Foot Care Basics.',8648),
+          ('foot-care-in-summer','Foot Care in Summer','more','✨','1,025 prompts for Foot Care in Summer.',8649),
+          ('pedicure-at-home','Pedicure at Home','home','🏠','1,025 prompts for Pedicure at Home.',8650) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave346_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('nail-care-basics','nail-polish-guide','face-packs-homemade','anti-ageing-skincare','anti-ageing-night-care','bridal-makeup-basics','bridal-makeup-for-day-wedding','bridal-makeup-for-evening','mens-grooming-basics','mens-beard-grooming','mens-hair-grooming','personal-hygiene-basics','personal-hygiene-for-teenagers','personal-hygiene-for-men','perfumes-guide','deodorants-guide','shaving-guide-men','shaving-guide-women','haircuts-for-women','haircuts-for-men','hair-colouring-basics','skin-types-guide','foot-care-basics','foot-care-in-summer','pedicure-at-home');
           COMMIT;
           EOSQL
