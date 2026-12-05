@@ -1,0 +1,45 @@
+name: insert-wave-332
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 332 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 332 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('storing-ghee','Storing Ghee','more','✨','1,025 prompts for Storing Ghee.',8276),
+          ('freezing-food','Freezing Food','food','🍳','1,025 prompts for Freezing Food.',8277),
+          ('refrigerating-cooked-food','Refrigerating Cooked Food','food','🍳','1,025 prompts for Refrigerating Cooked Food.',8278),
+          ('shelf-life-basics','Shelf Life Basics','more','✨','1,025 prompts for Shelf Life Basics.',8279),
+          ('storing-milk','Storing Milk','more','✨','1,025 prompts for Storing Milk.',8280),
+          ('storing-nuts','Storing Nuts','more','✨','1,025 prompts for Storing Nuts.',8281),
+          ('kitchen-essentials','Kitchen Essentials','more','✨','1,025 prompts for Kitchen Essentials.',8282),
+          ('kitchen-gadgets','Kitchen Gadgets','more','✨','1,025 prompts for Kitchen Gadgets.',8283),
+          ('kitchen-utensil-materials','Kitchen Utensil Materials','more','✨','1,025 prompts for Kitchen Utensil Materials.',8284),
+          ('setting-up-kitchen','Setting Up a Kitchen','more','✨','1,025 prompts for Setting Up a Kitchen.',8285),
+          ('kitchen-on-a-budget','Kitchen on a Budget','more','✨','1,025 prompts for Kitchen on a Budget.',8286),
+          ('choosing-kitchen-chimney','Choosing a Kitchen Chimney','more','✨','1,025 prompts for Choosing a Kitchen Chimney.',8287),
+          ('kitchen-lighting','Kitchen Lighting','more','✨','1,025 prompts for Kitchen Lighting.',8288),
+          ('storing-jaggery','Storing Jaggery','more','✨','1,025 prompts for Storing Jaggery.',8289),
+          ('storing-sugar-salt','Storing Sugar and Salt','more','✨','1,025 prompts for Storing Sugar and Salt.',8290),
+          ('storing-tea-coffee','Storing Tea and Coffee','food','🍳','1,025 prompts for Storing Tea and Coffee.',8291),
+          ('cooking-oils','Cooking Oils','food','🍳','1,025 prompts for Cooking Oils.',8292),
+          ('oil-for-tadka','Oil for Tadka','more','✨','1,025 prompts for Oil for Tadka.',8293),
+          ('ghee-in-cooking','Ghee in Cooking','food','🍳','1,025 prompts for Ghee in Cooking.',8294),
+          ('mustard-oil-cooking','Mustard Oil Cooking','food','🍳','1,025 prompts for Mustard Oil Cooking.',8295),
+          ('groundnut-oil','Groundnut Oil','more','✨','1,025 prompts for Groundnut Oil.',8296),
+          ('sesame-oil-cooking','Sesame Oil Cooking','food','🍳','1,025 prompts for Sesame Oil Cooking.',8297),
+          ('coconut-oil-cooking','Coconut Oil Cooking','food','🍳','1,025 prompts for Coconut Oil Cooking.',8298),
+          ('olive-oil-cooking','Olive Oil Cooking','food','🍳','1,025 prompts for Olive Oil Cooking.',8299),
+          ('reusing-cooking-oil','Reusing Cooking Oil','food','🍳','1,025 prompts for Reusing Cooking Oil.',8300) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave332_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('storing-ghee','freezing-food','refrigerating-cooked-food','shelf-life-basics','storing-milk','storing-nuts','kitchen-essentials','kitchen-gadgets','kitchen-utensil-materials','setting-up-kitchen','kitchen-on-a-budget','choosing-kitchen-chimney','kitchen-lighting','storing-jaggery','storing-sugar-salt','storing-tea-coffee','cooking-oils','oil-for-tadka','ghee-in-cooking','mustard-oil-cooking','groundnut-oil','sesame-oil-cooking','coconut-oil-cooking','olive-oil-cooking','reusing-cooking-oil');
+          COMMIT;
+          EOSQL
