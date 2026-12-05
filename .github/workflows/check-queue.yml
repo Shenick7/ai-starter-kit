@@ -1,0 +1,45 @@
+name: insert-wave-131
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 131 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 131 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('mini-golf','Mini Golf','sports-fitness','🏅','1,025 prompts for Mini Golf.',3251),
+          ('footgolf','Footgolf','sports-fitness','🏅','1,025 prompts for Footgolf.',3252),
+          ('teqball','Teqball','more','✨','1,025 prompts for Teqball.',3253),
+          ('footvolley','Footvolley','more','✨','1,025 prompts for Footvolley.',3254),
+          ('jai-alai','Jai Alai','more','✨','1,025 prompts for Jai Alai.',3255),
+          ('bossaball','Bossaball','more','✨','1,025 prompts for Bossaball.',3256),
+          ('spikeball','Spikeball','more','✨','1,025 prompts for Spikeball.',3257),
+          ('skiing','Skiing','more','✨','1,025 prompts for Skiing.',3258),
+          ('alpine-skiing','Alpine Skiing','more','✨','1,025 prompts for Alpine Skiing.',3259),
+          ('freestyle-skiing','Freestyle Skiing','more','✨','1,025 prompts for Freestyle Skiing.',3260),
+          ('cross-country-skiing','Cross Country Skiing','more','✨','1,025 prompts for Cross Country Skiing.',3261),
+          ('snowshoeing','Snowshoeing','more','✨','1,025 prompts for Snowshoeing.',3262),
+          ('sledding','Sledding','more','✨','1,025 prompts for Sledding.',3263),
+          ('luge','Luge','more','✨','1,025 prompts for Luge.',3264),
+          ('curling','Curling','more','✨','1,025 prompts for Curling.',3265),
+          ('formula-1','Formula 1','more','✨','1,025 prompts for Formula 1.',3266),
+          ('motogp','MotoGP','more','✨','1,025 prompts for MotoGP.',3267),
+          ('rally-racing','Rally Racing','more','✨','1,025 prompts for Rally Racing.',3268),
+          ('karting','Karting','create','🎨','1,025 prompts for Karting.',3269),
+          ('motocross','Motocross','more','✨','1,025 prompts for Motocross.',3270),
+          ('nascar','NASCAR','more','✨','1,025 prompts for NASCAR.',3271),
+          ('formula-e','Formula E','more','✨','1,025 prompts for Formula E.',3272),
+          ('drifting','Drifting','more','✨','1,025 prompts for Drifting.',3273),
+          ('drag-racing','Drag Racing','more','✨','1,025 prompts for Drag Racing.',3274),
+          ('supercross','Supercross','more','✨','1,025 prompts for Supercross.',3275) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave131_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('mini-golf','footgolf','teqball','footvolley','jai-alai','bossaball','spikeball','skiing','alpine-skiing','freestyle-skiing','cross-country-skiing','snowshoeing','sledding','luge','curling','formula-1','motogp','rally-racing','karting','motocross','nascar','formula-e','drifting','drag-racing','supercross');
+          COMMIT;
+          EOSQL
