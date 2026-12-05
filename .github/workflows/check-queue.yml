@@ -1,4 +1,4 @@
-name: insert-wave-349
+name: insert-wave-81
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 349 category rows
+      - name: Insert Wave 81 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 349 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 81 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('salt-march','Dandi Salt March','more','✨','1,025 prompts for Dandi Salt March.',8701),
-          ('jallianwala-bagh','Jallianwala Bagh Massacre','more','✨','1,025 prompts for Jallianwala Bagh Massacre.',8702),
-          ('partition-of-india','Partition of India','create','🎨','1,025 prompts for Partition of India.',8703),
-          ('british-raj','British Raj','more','✨','1,025 prompts for British Raj.',8704),
-          ('indian-national-army','Indian National Army','more','✨','1,025 prompts for Indian National Army.',8705),
-          ('home-rule-movement','Home Rule Movement','home','🏠','1,025 prompts for Home Rule Movement.',8706),
-          ('khilafat-movement','Khilafat Movement','more','✨','1,025 prompts for Khilafat Movement.',8707),
-          ('simon-commission','Simon Commission','more','✨','1,025 prompts for Simon Commission.',8708),
-          ('round-table-conferences','Round Table Conferences','more','✨','1,025 prompts for Round Table Conferences.',8709),
-          ('cabinet-mission','Cabinet Mission','more','✨','1,025 prompts for Cabinet Mission.',8710),
-          ('indian-constitution-history','Making of the Indian Constitution','learn','📚','1,025 prompts for Making of the Indian Constitution.',8711),
-          ('first-general-election','India''s First General Election','more','✨','1,025 prompts for India''s First General Election.',8712),
-          ('battle-of-plassey','Battle of Plassey','more','✨','1,025 prompts for Battle of Plassey.',8713),
-          ('battle-of-panipat','Battles of Panipat','more','✨','1,025 prompts for Battles of Panipat.',8714),
-          ('battle-of-haldighati','Battle of Haldighati','more','✨','1,025 prompts for Battle of Haldighati.',8715),
-          ('battle-of-buxar','Battle of Buxar','more','✨','1,025 prompts for Battle of Buxar.',8716),
-          ('battle-of-tarain','Battles of Tarain','more','✨','1,025 prompts for Battles of Tarain.',8717),
-          ('battle-of-khanwa','Battle of Khanwa','more','✨','1,025 prompts for Battle of Khanwa.',8718),
-          ('kalinga-war','Kalinga War','more','✨','1,025 prompts for Kalinga War.',8719),
-          ('anglo-mysore-wars','Anglo-Mysore Wars','more','✨','1,025 prompts for Anglo-Mysore Wars.',8720),
-          ('anglo-maratha-wars','Anglo-Maratha Wars','more','✨','1,025 prompts for Anglo-Maratha Wars.',8721),
-          ('anglo-sikh-wars','Anglo-Sikh Wars','faith','🪔','1,025 prompts for Anglo-Sikh Wars.',8722),
-          ('kargil-war','Kargil War','more','✨','1,025 prompts for Kargil War.',8723),
-          ('indo-pak-war-1971','Indo-Pak War of 1971','more','✨','1,025 prompts for Indo-Pak War of 1971.',8724),
-          ('first-world-war','World War I','more','✨','1,025 prompts for World War I.',8725) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave349_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('salt-march','jallianwala-bagh','partition-of-india','british-raj','indian-national-army','home-rule-movement','khilafat-movement','simon-commission','round-table-conferences','cabinet-mission','indian-constitution-history','first-general-election','battle-of-plassey','battle-of-panipat','battle-of-haldighati','battle-of-buxar','battle-of-tarain','battle-of-khanwa','kalinga-war','anglo-mysore-wars','anglo-maratha-wars','anglo-sikh-wars','kargil-war','indo-pak-war-1971','first-world-war');
+          ('health-insurance-advisor','Health Insurance Advisor','money','💰','1,025 prompts for Health Insurance Advisor.',2001),
+          ('medical-writer','Medical Writer','more','✨','1,025 prompts for Medical Writer.',2002),
+          ('telemedicine-doctor','Telemedicine Doctor','more','✨','1,025 prompts for Telemedicine Doctor.',2003),
+          ('rural-health-worker','Rural Health Worker','health-body','💪','1,025 prompts for Rural Health Worker.',2004),
+          ('nutritionist','Nutritionist','more','✨','1,025 prompts for Nutritionist.',2005),
+          ('radio-producer','Radio Producer','more','✨','1,025 prompts for Radio Producer.',2006),
+          ('epidemiologist','Epidemiologist','more','✨','1,025 prompts for Epidemiologist.',2007),
+          ('public-health-officer','Public Health Officer','health-body','💪','1,025 prompts for Public Health Officer.',2008),
+          ('medical-laboratory-scientist','Medical Laboratory Scientist','more','✨','1,025 prompts for Medical Laboratory Scientist.',2009),
+          ('ecg-technician','ECG Technician','more','✨','1,025 prompts for ECG Technician.',2010),
+          ('ultrasound-technician','Ultrasound Technician','more','✨','1,025 prompts for Ultrasound Technician.',2011),
+          ('mri-technician','MRI Technician','more','✨','1,025 prompts for MRI Technician.',2012),
+          ('ct-scan-technician','CT Scan Technician','more','✨','1,025 prompts for CT Scan Technician.',2013),
+          ('anaesthesia-technician','Anaesthesia Technician','more','✨','1,025 prompts for Anaesthesia Technician.',2014),
+          ('prosthetist','Prosthetist','more','✨','1,025 prompts for Prosthetist.',2015),
+          ('orthotist','Orthotist','more','✨','1,025 prompts for Orthotist.',2016),
+          ('respiratory-therapist','Respiratory Therapist','more','✨','1,025 prompts for Respiratory Therapist.',2017),
+          ('cardiac-technician','Cardiac Technician','more','✨','1,025 prompts for Cardiac Technician.',2018),
+          ('neuro-technician','Neuro Technician','more','✨','1,025 prompts for Neuro Technician.',2019),
+          ('diet-counsellor','Diet Counsellor','health-body','💪','1,025 prompts for Diet Counsellor.',2020),
+          ('lactation-consultant','Lactation Consultant','more','✨','1,025 prompts for Lactation Consultant.',2021),
+          ('geriatric-care-nurse','Geriatric Care Nurse','more','✨','1,025 prompts for Geriatric Care Nurse.',2022),
+          ('palliative-care-nurse','Palliative Care Nurse','more','✨','1,025 prompts for Palliative Care Nurse.',2023),
+          ('psychiatric-nurse','Psychiatric Nurse','more','✨','1,025 prompts for Psychiatric Nurse.',2024),
+          ('infection-control-nurse','Infection Control Nurse','more','✨','1,025 prompts for Infection Control Nurse.',2025) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave81_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('health-insurance-advisor','medical-writer','telemedicine-doctor','rural-health-worker','nutritionist','radio-producer','epidemiologist','public-health-officer','medical-laboratory-scientist','ecg-technician','ultrasound-technician','mri-technician','ct-scan-technician','anaesthesia-technician','prosthetist','orthotist','respiratory-therapist','cardiac-technician','neuro-technician','diet-counsellor','lactation-consultant','geriatric-care-nurse','palliative-care-nurse','psychiatric-nurse','infection-control-nurse');
           COMMIT;
           EOSQL
