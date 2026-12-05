@@ -1,0 +1,45 @@
+name: insert-wave-322
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 322 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 322 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('permaculture','Permaculture','more','✨','1,025 prompts for Permaculture.',8026),
+          ('agroforestry','Agroforestry','more','✨','1,025 prompts for Agroforestry.',8027),
+          ('farm-ponds','Farm Ponds','life','🌱','1,025 prompts for Farm Ponds.',8028),
+          ('soil-health','Soil Health','health-body','💪','1,025 prompts for Soil Health.',8029),
+          ('crop-insurance','Crop Insurance','money','💰','1,025 prompts for Crop Insurance.',8030),
+          ('rainfall','Rainfall','more','✨','1,025 prompts for Rainfall.',8031),
+          ('thunderstorms','Thunderstorms','more','✨','1,025 prompts for Thunderstorms.',8032),
+          ('lightning-safety','Lightning Safety','life','🌱','1,025 prompts for Lightning Safety.',8033),
+          ('cyclones','Cyclones','more','✨','1,025 prompts for Cyclones.',8034),
+          ('heatwaves','Heatwaves','more','✨','1,025 prompts for Heatwaves.',8035),
+          ('cold-waves','Cold Waves','more','✨','1,025 prompts for Cold Waves.',8036),
+          ('fog','Fog','more','✨','1,025 prompts for Fog.',8037),
+          ('dew','Dew','more','✨','1,025 prompts for Dew.',8038),
+          ('frost','Frost','more','✨','1,025 prompts for Frost.',8039),
+          ('hailstorms','Hailstorms','more','✨','1,025 prompts for Hailstorms.',8040),
+          ('droughts','Droughts','more','✨','1,025 prompts for Droughts.',8041),
+          ('floods','Floods','more','✨','1,025 prompts for Floods.',8042),
+          ('humidity','Humidity','more','✨','1,025 prompts for Humidity.',8043),
+          ('wind-patterns','Wind Patterns','more','✨','1,025 prompts for Wind Patterns.',8044),
+          ('cloud-types','Cloud Types','more','✨','1,025 prompts for Cloud Types.',8045),
+          ('rainbows','Rainbows','more','✨','1,025 prompts for Rainbows.',8046),
+          ('snow','Snow','more','✨','1,025 prompts for Snow.',8047),
+          ('tornadoes','Tornadoes','more','✨','1,025 prompts for Tornadoes.',8048),
+          ('periyar-sanctuary','Periyar Sanctuary','more','✨','1,025 prompts for Periyar Sanctuary.',8049),
+          ('valley-of-flowers','Valley of Flowers','create','🎨','1,025 prompts for Valley of Flowers.',8050) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave322_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('permaculture','agroforestry','farm-ponds','soil-health','crop-insurance','rainfall','thunderstorms','lightning-safety','cyclones','heatwaves','cold-waves','fog','dew','frost','hailstorms','droughts','floods','humidity','wind-patterns','cloud-types','rainbows','snow','tornadoes','periyar-sanctuary','valley-of-flowers');
+          COMMIT;
+          EOSQL
