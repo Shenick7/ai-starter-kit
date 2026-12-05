@@ -1,4 +1,4 @@
-name: check-drain-27286
+name: check-batch27286
 
 on:
   workflow_dispatch:
@@ -7,12 +7,14 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Check drain
+      - name: Check batch results
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'total_accepted=' || COALESCE(SUM((result->>'accepted')::int),0) || ' total_received=' || COALESCE(SUM((result->>'received')::int),0) || ' batches=' || count(*) FROM ingest_queue WHERE batch_id IN (SELECT batch_id FROM ingest_queue WHERE created_at >= '2026-12-05 01:30:00+00' AND category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 6776 AND 7150));
+          SELECT 'by_reason=' || jsonb_object_agg(reason, cnt) FROM (SELECT reason, count(*) AS cnt FROM ingest_queue, jsonb_each_text(result->'rejected') AS r(reason, val) WHERE created_at >= '2026-12-05 01:30:00+00' GROUP BY reason) t;
+          SELECT category, (result->>'accepted')::int AS accepted, (result->>'received')::int AS received FROM ingest_queue WHERE created_at >= '2026-12-05 01:30:00+00' AND (result->>'accepted')::int < 1025 ORDER BY accepted ASC LIMIT 20;
           ROLLBACK;
           EOSQL
