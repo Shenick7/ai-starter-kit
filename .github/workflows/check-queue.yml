@@ -1,0 +1,45 @@
+name: insert-wave-226
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 226 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 226 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('llp-registration','LLP Registration Guide','more','✨','1,025 prompts for LLP Registration Guide.',5626),
+          ('opc-registration','One Person Company Guide','more','✨','1,025 prompts for One Person Company Guide.',5627),
+          ('udyam-registration','Udyam Registration Guide','more','✨','1,025 prompts for Udyam Registration Guide.',5628),
+          ('startup-india-registration','Startup India Registration','create','🎨','1,025 prompts for Startup India Registration.',5629),
+          ('shop-act-licence','Shop Act Licence Guide','money','💰','1,025 prompts for Shop Act Licence Guide.',5630),
+          ('fssai-licence','FSSAI Licence Guide','more','✨','1,025 prompts for FSSAI Licence Guide.',5631),
+          ('trade-licence','Trade Licence Guide','more','✨','1,025 prompts for Trade Licence Guide.',5632),
+          ('trademark-registration','Trademark Registration Guide','more','✨','1,025 prompts for Trademark Registration Guide.',5633),
+          ('business-name-ideas','Business Name Ideas','work','💼','1,025 prompts for Business Name Ideas.',5634),
+          ('business-logo','Business Logo Basics','work','💼','1,025 prompts for Business Logo Basics.',5635),
+          ('business-valuation','Business Valuation Basics','work','💼','1,025 prompts for Business Valuation Basics.',5636),
+          ('business-funding','Business Funding Options','work','💼','1,025 prompts for Business Funding Options.',5637),
+          ('venture-capital','Venture Capital Basics','more','✨','1,025 prompts for Venture Capital Basics.',5638),
+          ('angel-investment','Angel Investment Basics','money','💰','1,025 prompts for Angel Investment Basics.',5639),
+          ('seed-funding','Seed Funding Basics','more','✨','1,025 prompts for Seed Funding Basics.',5640),
+          ('bootstrapping','Bootstrapping a Business','more','✨','1,025 prompts for Bootstrapping a Business.',5641),
+          ('pitch-deck','Pitch Deck Basics','more','✨','1,025 prompts for Pitch Deck Basics.',5642),
+          ('crowdfunding-campaign','Crowdfunding Campaign Guide','more','✨','1,025 prompts for Crowdfunding Campaign Guide.',5643),
+          ('business-grants','Business Grants in India','work','💼','1,025 prompts for Business Grants in India.',5644),
+          ('equity-split','Equity Split Basics','more','✨','1,025 prompts for Equity Split Basics.',5645),
+          ('business-incubator','Business Incubator Guide','work','💼','1,025 prompts for Business Incubator Guide.',5646),
+          ('business-accelerator','Business Accelerator Guide','work','💼','1,025 prompts for Business Accelerator Guide.',5647),
+          ('mvp-business','MVP for Startups','work','💼','1,025 prompts for MVP for Startups.',5648),
+          ('product-market-fit','Product Market Fit Basics','work','💼','1,025 prompts for Product Market Fit Basics.',5649),
+          ('lean-startup','Lean Startup Method','create','🎨','1,025 prompts for Lean Startup Method.',5650) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave226_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('llp-registration','opc-registration','udyam-registration','startup-india-registration','shop-act-licence','fssai-licence','trade-licence','trademark-registration','business-name-ideas','business-logo','business-valuation','business-funding','venture-capital','angel-investment','seed-funding','bootstrapping','pitch-deck','crowdfunding-campaign','business-grants','equity-split','business-incubator','business-accelerator','mvp-business','product-market-fit','lean-startup');
+          COMMIT;
+          EOSQL
