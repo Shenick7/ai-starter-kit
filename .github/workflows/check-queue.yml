@@ -1,31 +1,22 @@
-name: Insert kutchi repaired category row (one-off INSERT)
-
-# One-off INSERT: add repaired wave-3 category kutchi-language to
-# prompt_categories. Passes auto-check (exit 0, both modes, max Jaccard
-# 0.4921) after repair but has no category row, so
-# publish-one-category.py refuses it.
-# parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
-# Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
-# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+name: sweeper-queue-check-1438
 
 on:
-  push:
-    branches:
-      - check-queue-20261203
+  workflow_dispatch:
 
 jobs:
-  insert-kutchi:
+  check-queue:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Insert kutchi repaired category row
-        run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('kutchi-language', 'Kutchi Language', 'learn', '🗣️', 'Learn the language spoken in the Kutch region of Gujarat.', 68)
-          ON CONFLICT (slug) DO NOTHING;
-          SELECT 'kutchi_inserted=' || count(*) FROM prompt_categories WHERE slug = 'kutchi-language';
-          SELECT 'kutchi_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'kutchi-language';
-          SQL
+      - name: Queue + batch status (read-only)
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id::text LIKE 'a88034ff%' OR batch_id::text LIKE '2a922cac%' OR batch_id::text LIKE '0b5f98c8%' OR batch_id::text LIKE 'be393a7e%' OR batch_id::text LIKE '8957a3cf%' ORDER BY updated_at DESC;
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('panch-kailash','buddhist-circuit','jain-circuit','sikh-circuit','sufi-circuit') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
+          ROLLBACK;
+          EOSQL
