@@ -1,0 +1,45 @@
+name: insert-wave-122
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 122 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 122 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('capoeira','Capoeira','more','✨','1,025 prompts for Capoeira.',3026),
+          ('sambo','Sambo','more','✨','1,025 prompts for Sambo.',3027),
+          ('hapkido','Hapkido','more','✨','1,025 prompts for Hapkido.',3028),
+          ('wing-chun','Wing Chun','more','✨','1,025 prompts for Wing Chun.',3029),
+          ('taichi','Tai Chi','more','✨','1,025 prompts for Tai Chi.',3030),
+          ('pencak-silat','Pencak Silat','more','✨','1,025 prompts for Pencak Silat.',3031),
+          ('escrima','Escrima','more','✨','1,025 prompts for Escrima.',3032),
+          ('savate','Savate','more','✨','1,025 prompts for Savate.',3033),
+          ('grappling','Grappling','more','✨','1,025 prompts for Grappling.',3034),
+          ('sparring','Sparring','more','✨','1,025 prompts for Sparring.',3035),
+          ('belt-grading','Belt Grading','more','✨','1,025 prompts for Belt Grading.',3036),
+          ('martial-arts-history','Martial Arts History','learn','📚','1,025 prompts for Martial Arts History.',3037),
+          ('self-defence','Self Defence','more','✨','1,025 prompts for Self Defence.',3038),
+          ('ninjutsu','Ninjutsu','more','✨','1,025 prompts for Ninjutsu.',3039),
+          ('dahi-handi','Dahi Handi','more','✨','1,025 prompts for Dahi Handi.',3040),
+          ('lagori','Lagori','more','✨','1,025 prompts for Lagori.',3041),
+          ('gutte','Gutte','more','✨','1,025 prompts for Gutte.',3042),
+          ('chor-police','Chor Police','more','✨','1,025 prompts for Chor Police.',3043),
+          ('hide-and-seek','Hide and Seek','more','✨','1,025 prompts for Hide and Seek.',3044),
+          ('langdi','Langdi','more','✨','1,025 prompts for Langdi.',3045),
+          ('aatyapatya','Aatyapatya','more','✨','1,025 prompts for Aatyapatya.',3046),
+          ('gatka','Gatka','more','✨','1,025 prompts for Gatka.',3047),
+          ('kushti','Kushti','more','✨','1,025 prompts for Kushti.',3048),
+          ('jallikattu','Jallikattu','more','✨','1,025 prompts for Jallikattu.',3049),
+          ('kambala','Kambala','more','✨','1,025 prompts for Kambala.',3050) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave122_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('capoeira','sambo','hapkido','wing-chun','taichi','pencak-silat','escrima','savate','grappling','sparring','belt-grading','martial-arts-history','self-defence','ninjutsu','dahi-handi','lagori','gutte','chor-police','hide-and-seek','langdi','aatyapatya','gatka','kushti','jallikattu','kambala');
+          COMMIT;
+          EOSQL
