@@ -1,0 +1,45 @@
+name: insert-wave-104
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 104 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 104 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('world-geography','World Geography','learn','📚','1,025 prompts for World Geography.',2576),
+          ('climatology','Climatology','more','✨','1,025 prompts for Climatology.',2577),
+          ('oceanography','Oceanography','more','✨','1,025 prompts for Oceanography.',2578),
+          ('geomorphology','Geomorphology','more','✨','1,025 prompts for Geomorphology.',2579),
+          ('agriculture-geography','Agriculture Geography','learn','📚','1,025 prompts for Agriculture Geography.',2580),
+          ('population-geography','Population Geography','learn','📚','1,025 prompts for Population Geography.',2581),
+          ('map-reading','Map Reading','more','✨','1,025 prompts for Map Reading.',2582),
+          ('latitude-longitude','Latitude and Longitude','more','✨','1,025 prompts for Latitude and Longitude.',2583),
+          ('indian-rivers','Indian Rivers','more','✨','1,025 prompts for Indian Rivers.',2584),
+          ('indian-constitution','Indian Constitution','more','✨','1,025 prompts for Indian Constitution.',2585),
+          ('indian-polity','Indian Polity','more','✨','1,025 prompts for Indian Polity.',2586),
+          ('fundamental-rights','Fundamental Rights','health-body','💪','1,025 prompts for Fundamental Rights.',2587),
+          ('parliament-india','Parliament of India','more','✨','1,025 prompts for Parliament of India.',2588),
+          ('state-government','State Government','life','🌱','1,025 prompts for State Government.',2589),
+          ('local-government','Local Government','life','🌱','1,025 prompts for Local Government.',2590),
+          ('democracy','Democracy','more','✨','1,025 prompts for Democracy.',2591),
+          ('federalism','Federalism','more','✨','1,025 prompts for Federalism.',2592),
+          ('judiciary-india','Judiciary of India','more','✨','1,025 prompts for Judiciary of India.',2593),
+          ('election-process','Election Process','more','✨','1,025 prompts for Election Process.',2594),
+          ('panchayati-raj','Panchayati Raj','more','✨','1,025 prompts for Panchayati Raj.',2595),
+          ('constitutional-amendments','Constitutional Amendments','more','✨','1,025 prompts for Constitutional Amendments.',2596),
+          ('microeconomics','Microeconomics','learn','📚','1,025 prompts for Microeconomics.',2597),
+          ('macroeconomics','Macroeconomics','learn','📚','1,025 prompts for Macroeconomics.',2598),
+          ('indian-economy','Indian Economy','learn','📚','1,025 prompts for Indian Economy.',2599),
+          ('demand-supply','Demand and Supply','more','✨','1,025 prompts for Demand and Supply.',2600) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave104_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('world-geography','climatology','oceanography','geomorphology','agriculture-geography','population-geography','map-reading','latitude-longitude','indian-rivers','indian-constitution','indian-polity','fundamental-rights','parliament-india','state-government','local-government','democracy','federalism','judiciary-india','election-process','panchayati-raj','constitutional-amendments','microeconomics','macroeconomics','indian-economy','demand-supply');
+          COMMIT;
+          EOSQL
