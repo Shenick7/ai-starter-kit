@@ -1,4 +1,4 @@
-name: sweeper-queue-check-1515
+name: sweeper-queue-check
 
 on:
   workflow_dispatch:
