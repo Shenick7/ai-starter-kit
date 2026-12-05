@@ -1,0 +1,45 @@
+name: insert-wave-136
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 136 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 136 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('crochet-mandala','Crochet Mandalas','more','✨','1,025 prompts for Crochet Mandalas.',3376),
+          ('crochet-doily','Crochet Doilies','more','✨','1,025 prompts for Crochet Doilies.',3377),
+          ('crochet-flower-making','Crochet Flowers','create','🎨','1,025 prompts for Crochet Flowers.',3378),
+          ('crochet-blanket-making','Crochet Blankets','more','✨','1,025 prompts for Crochet Blankets.',3379),
+          ('crochet-bag-making','Crochet Bags','more','✨','1,025 prompts for Crochet Bags.',3380),
+          ('crochet-hat-making','Crochet Hats','more','✨','1,025 prompts for Crochet Hats.',3381),
+          ('crochet-shawl-making','Crochet Shawls','more','✨','1,025 prompts for Crochet Shawls.',3382),
+          ('bead-crochet','Bead Crochet','more','✨','1,025 prompts for Bead Crochet.',3383),
+          ('corner-to-corner-crochet','Corner-to-Corner Crochet','more','✨','1,025 prompts for Corner-to-Corner Crochet.',3384),
+          ('chain-stitch-embroidery','Chain Stitch Embroidery','create','🎨','1,025 prompts for Chain Stitch Embroidery.',3385),
+          ('french-knot-embroidery','French Knot Embroidery','learn','📚','1,025 prompts for French Knot Embroidery.',3386),
+          ('satin-stitch-embroidery','Satin Stitch Embroidery','create','🎨','1,025 prompts for Satin Stitch Embroidery.',3387),
+          ('stem-stitch-embroidery','Stem Stitch Embroidery','create','🎨','1,025 prompts for Stem Stitch Embroidery.',3388),
+          ('lazy-daisy-embroidery','Lazy Daisy Embroidery','create','🎨','1,025 prompts for Lazy Daisy Embroidery.',3389),
+          ('blanket-stitch-embroidery','Blanket Stitch Embroidery','create','🎨','1,025 prompts for Blanket Stitch Embroidery.',3390),
+          ('kantha-embroidery','Kantha Embroidery','create','🎨','1,025 prompts for Kantha Embroidery.',3391),
+          ('kasuti-embroidery','Kasuti Embroidery','create','🎨','1,025 prompts for Kasuti Embroidery.',3392),
+          ('ribbon-embroidery','Ribbon Embroidery','create','🎨','1,025 prompts for Ribbon Embroidery.',3393),
+          ('stumpwork-embroidery','Stumpwork Embroidery','create','🎨','1,025 prompts for Stumpwork Embroidery.',3394),
+          ('blackwork-embroidery','Blackwork Embroidery','create','🎨','1,025 prompts for Blackwork Embroidery.',3395),
+          ('crewel-embroidery','Crewel Embroidery','create','🎨','1,025 prompts for Crewel Embroidery.',3396),
+          ('sashiko-embroidery','Sashiko Embroidery','create','🎨','1,025 prompts for Sashiko Embroidery.',3397),
+          ('bead-embroidery','Bead Embroidery','create','🎨','1,025 prompts for Bead Embroidery.',3398),
+          ('sequin-embroidery','Sequin Embroidery','create','🎨','1,025 prompts for Sequin Embroidery.',3399),
+          ('smocking-embroidery','Smocking','create','🎨','1,025 prompts for Smocking.',3400) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave136_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('crochet-mandala','crochet-doily','crochet-flower-making','crochet-blanket-making','crochet-bag-making','crochet-hat-making','crochet-shawl-making','bead-crochet','corner-to-corner-crochet','chain-stitch-embroidery','french-knot-embroidery','satin-stitch-embroidery','stem-stitch-embroidery','lazy-daisy-embroidery','blanket-stitch-embroidery','kantha-embroidery','kasuti-embroidery','ribbon-embroidery','stumpwork-embroidery','blackwork-embroidery','crewel-embroidery','sashiko-embroidery','bead-embroidery','sequin-embroidery','smocking-embroidery');
+          COMMIT;
+          EOSQL
