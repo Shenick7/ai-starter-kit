@@ -1,4 +1,4 @@
-name: insert-wave-250
+name: insert-wave-352
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 250 category rows
+      - name: Insert Wave 352 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 250 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 352 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('terrace-cleaning','Terrace Cleaning','more','✨','1,025 prompts for Terrace Cleaning.',6226),
-          ('garage-cleaning','Garage Cleaning','more','✨','1,025 prompts for Garage Cleaning.',6227),
-          ('store-room-cleaning','Store Room Cleaning','more','✨','1,025 prompts for Store Room Cleaning.',6228),
-          ('pooja-room-cleaning','Pooja Room Cleaning','more','✨','1,025 prompts for Pooja Room Cleaning.',6229),
-          ('shoe-cleaning','Shoe Cleaning','more','✨','1,025 prompts for Shoe Cleaning.',6230),
-          ('bag-cleaning','Bag Cleaning','more','✨','1,025 prompts for Bag Cleaning.',6231),
-          ('toy-cleaning','Toy Cleaning','more','✨','1,025 prompts for Toy Cleaning.',6232),
-          ('pet-area-cleaning','Pet Area Cleaning','life','🌱','1,025 prompts for Pet Area Cleaning.',6233),
-          ('drain-cleaning','Drain Cleaning','more','✨','1,025 prompts for Drain Cleaning.',6234),
-          ('chimney-cleaning','Kitchen Chimney Cleaning','more','✨','1,025 prompts for Kitchen Chimney Cleaning.',6235),
-          ('exhaust-fan-cleaning','Exhaust Fan Cleaning','more','✨','1,025 prompts for Exhaust Fan Cleaning.',6236),
-          ('switch-board-cleaning','Switch Board Cleaning','more','✨','1,025 prompts for Switch Board Cleaning.',6237),
-          ('door-cleaning','Door Cleaning','more','✨','1,025 prompts for Door Cleaning.',6238),
-          ('wardrobe-cleaning','Wardrobe Cleaning','more','✨','1,025 prompts for Wardrobe Cleaning.',6239),
-          ('bookshelf-cleaning','Bookshelf Cleaning','life','🌱','1,025 prompts for Bookshelf Cleaning.',6240),
-          ('tv-cleaning','TV Screen Cleaning','more','✨','1,025 prompts for TV Screen Cleaning.',6241),
-          ('ac-filter-cleaning','AC Filter Cleaning','more','✨','1,025 prompts for AC Filter Cleaning.',6242),
-          ('water-purifier-cleaning','Water Purifier Cleaning','more','✨','1,025 prompts for Water Purifier Cleaning.',6243),
-          ('gas-cylinder-safety','Gas Cylinder Safety','life','🌱','1,025 prompts for Gas Cylinder Safety.',6244),
-          ('kitchen-safety','Kitchen Safety','life','🌱','1,025 prompts for Kitchen Safety.',6245),
-          ('home-first-aid','Home First Aid','home','🏠','1,025 prompts for Home First Aid.',6246),
-          ('monsoon-home-care','Monsoon Home Care','health-body','💪','1,025 prompts for Monsoon Home Care.',6247),
-          ('summer-home-care','Summer Home Care','health-body','💪','1,025 prompts for Summer Home Care.',6248),
-          ('winter-home-care','Winter Home Care','health-body','💪','1,025 prompts for Winter Home Care.',6249),
-          ('festival-cleaning','Festival Cleaning','faith','🪔','1,025 prompts for Festival Cleaning.',6250) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave250_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('terrace-cleaning','garage-cleaning','store-room-cleaning','pooja-room-cleaning','shoe-cleaning','bag-cleaning','toy-cleaning','pet-area-cleaning','drain-cleaning','chimney-cleaning','exhaust-fan-cleaning','switch-board-cleaning','door-cleaning','wardrobe-cleaning','bookshelf-cleaning','tv-cleaning','ac-filter-cleaning','water-purifier-cleaning','gas-cylinder-safety','kitchen-safety','home-first-aid','monsoon-home-care','summer-home-care','winter-home-care','festival-cleaning');
+          ('betwa-river','River Betwa','more','✨','1,025 prompts for River Betwa.',8776),
+          ('ghaghra-river','River Ghaghra','more','✨','1,025 prompts for River Ghaghra.',8777),
+          ('gandak-river','River Gandak','more','✨','1,025 prompts for River Gandak.',8778),
+          ('kosi-river','River Kosi','more','✨','1,025 prompts for River Kosi.',8779),
+          ('jhelum-river','River Jhelum','more','✨','1,025 prompts for River Jhelum.',8780),
+          ('chenab-river','River Chenab','more','✨','1,025 prompts for River Chenab.',8781),
+          ('ravi-river','River Ravi','more','✨','1,025 prompts for River Ravi.',8782),
+          ('beas-river','River Beas','more','✨','1,025 prompts for River Beas.',8783),
+          ('sutlej-river','River Sutlej','more','✨','1,025 prompts for River Sutlej.',8784),
+          ('luni-river','River Luni','more','✨','1,025 prompts for River Luni.',8785),
+          ('vaigai-river','River Vaigai','more','✨','1,025 prompts for River Vaigai.',8786),
+          ('tungabhadra-river','River Tungabhadra','more','✨','1,025 prompts for River Tungabhadra.',8787),
+          ('damodar-river','River Damodar','more','✨','1,025 prompts for River Damodar.',8788),
+          ('teesta-river','River Teesta','more','✨','1,025 prompts for River Teesta.',8789),
+          ('periyar-river','River Periyar','more','✨','1,025 prompts for River Periyar.',8790),
+          ('mahi-river','River Mahi','more','✨','1,025 prompts for River Mahi.',8791),
+          ('penna-river','River Penna','more','✨','1,025 prompts for River Penna.',8792),
+          ('zanskar-range','Zanskar Range','more','✨','1,025 prompts for Zanskar Range.',8793),
+          ('baba-budan-hills','Baba Budan Hills','more','✨','1,025 prompts for Baba Budan Hills.',8794),
+          ('eastern-ghats','Eastern Ghats','more','✨','1,025 prompts for Eastern Ghats.',8795),
+          ('aravalli-range','Aravalli Range','more','✨','1,025 prompts for Aravalli Range.',8796),
+          ('vindhya-range','Vindhya Range','more','✨','1,025 prompts for Vindhya Range.',8797),
+          ('satpura-range','Satpura Range','more','✨','1,025 prompts for Satpura Range.',8798),
+          ('karakoram-range','Karakoram Range','more','✨','1,025 prompts for Karakoram Range.',8799),
+          ('pir-panjal-range','Pir Panjal Range','more','✨','1,025 prompts for Pir Panjal Range.',8800) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave352_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('betwa-river','ghaghra-river','gandak-river','kosi-river','jhelum-river','chenab-river','ravi-river','beas-river','sutlej-river','luni-river','vaigai-river','tungabhadra-river','damodar-river','teesta-river','periyar-river','mahi-river','penna-river','zanskar-range','baba-budan-hills','eastern-ghats','aravalli-range','vindhya-range','satpura-range','karakoram-range','pir-panjal-range');
           COMMIT;
           EOSQL
