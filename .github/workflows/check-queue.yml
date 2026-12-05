@@ -1,0 +1,45 @@
+name: insert-wave-225
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 225 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 225 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('online-fitness-coaching','Online Fitness Coaching Business','health-body','💪','1,025 prompts for Online Fitness Coaching Business.',5601),
+          ('podcast-editing-business','Podcast Editing Business','work','💼','1,025 prompts for Podcast Editing Business.',5602),
+          ('clothing-brand-online','Online Clothing Brand','more','✨','1,025 prompts for Online Clothing Brand.',5603),
+          ('tshirt-printing-business','T-Shirt Printing Business','work','💼','1,025 prompts for T-Shirt Printing Business.',5604),
+          ('mug-printing-business','Mug Printing Business','work','💼','1,025 prompts for Mug Printing Business.',5605),
+          ('custom-gifts-business','Custom Gifts Business','work','💼','1,025 prompts for Custom Gifts Business.',5606),
+          ('gift-hamper-business','Gift Hamper Business','work','💼','1,025 prompts for Gift Hamper Business.',5607),
+          ('wedding-invitation-business','Wedding Invitation Business','work','💼','1,025 prompts for Wedding Invitation Business.',5608),
+          ('teleconsultation-business','Teleconsultation Business','work','💼','1,025 prompts for Teleconsultation Business.',5609),
+          ('online-grocery-business','Online Grocery Business','work','💼','1,025 prompts for Online Grocery Business.',5610),
+          ('hotel-booking-business','Hotel Booking Business','work','💼','1,025 prompts for Hotel Booking Business.',5611),
+          ('flight-booking-business','Flight Booking Business','work','💼','1,025 prompts for Flight Booking Business.',5612),
+          ('homestay-business','Homestay Business','home','🏠','1,025 prompts for Homestay Business.',5613),
+          ('pg-business','PG Business','work','💼','1,025 prompts for PG Business.',5614),
+          ('hostel-business','Hostel Business','work','💼','1,025 prompts for Hostel Business.',5615),
+          ('coworking-space-business','Coworking Space Business','work','💼','1,025 prompts for Coworking Space Business.',5616),
+          ('event-ticketing-business','Event Ticketing Business','work','💼','1,025 prompts for Event Ticketing Business.',5617),
+          ('online-auction-business','Online Auction Business','work','💼','1,025 prompts for Online Auction Business.',5618),
+          ('domain-flipping-business','Domain Flipping Business','work','💼','1,025 prompts for Domain Flipping Business.',5619),
+          ('business-plan','Business Plan Writing','work','💼','1,025 prompts for Business Plan Writing.',5620),
+          ('business-idea-validation','Business Idea Validation','work','💼','1,025 prompts for Business Idea Validation.',5621),
+          ('business-registration','Business Registration Guide','work','💼','1,025 prompts for Business Registration Guide.',5622),
+          ('sole-proprietorship','Sole Proprietorship Guide','more','✨','1,025 prompts for Sole Proprietorship Guide.',5623),
+          ('partnership-firm','Partnership Firm Guide','create','🎨','1,025 prompts for Partnership Firm Guide.',5624),
+          ('private-limited-company','Private Limited Company Guide','more','✨','1,025 prompts for Private Limited Company Guide.',5625) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave225_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('online-fitness-coaching','podcast-editing-business','clothing-brand-online','tshirt-printing-business','mug-printing-business','custom-gifts-business','gift-hamper-business','wedding-invitation-business','teleconsultation-business','online-grocery-business','hotel-booking-business','flight-booking-business','homestay-business','pg-business','hostel-business','coworking-space-business','event-ticketing-business','online-auction-business','domain-flipping-business','business-plan','business-idea-validation','business-registration','sole-proprietorship','partnership-firm','private-limited-company');
+          COMMIT;
+          EOSQL
