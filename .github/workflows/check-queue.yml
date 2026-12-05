@@ -1,0 +1,45 @@
+name: insert-wave-333
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 333 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 333 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('oil-smoke-points','Oil Smoke Points','more','✨','1,025 prompts for Oil Smoke Points.',8301),
+          ('using-mustard-seeds','Using Mustard Seeds','more','✨','1,025 prompts for Using Mustard Seeds.',8302),
+          ('oil-free-cooking','Oil-Free Cooking','food','🍳','1,025 prompts for Oil-Free Cooking.',8303),
+          ('low-oil-cooking','Low-Oil Cooking','food','🍳','1,025 prompts for Low-Oil Cooking.',8304),
+          ('sunflower-oil-cooking','Sunflower Oil Cooking','food','🍳','1,025 prompts for Sunflower Oil Cooking.',8305),
+          ('rice-bran-oil','Rice Bran Oil','more','✨','1,025 prompts for Rice Bran Oil.',8306),
+          ('cold-pressed-oils','Cold-Pressed Oils','more','✨','1,025 prompts for Cold-Pressed Oils.',8307),
+          ('blending-oils','Blending Cooking Oils','more','✨','1,025 prompts for Blending Cooking Oils.',8308),
+          ('ghee-vs-oil','Ghee vs Oil','more','✨','1,025 prompts for Ghee vs Oil.',8309),
+          ('using-oil-sprays','Using Oil Sprays','more','✨','1,025 prompts for Using Oil Sprays.',8310),
+          ('measuring-oil-use','Measuring Oil Use','more','✨','1,025 prompts for Measuring Oil Use.',8311),
+          ('measuring-ingredients','Measuring Ingredients','more','✨','1,025 prompts for Measuring Ingredients.',8312),
+          ('weighing-ingredients','Weighing Ingredients','more','✨','1,025 prompts for Weighing Ingredients.',8313),
+          ('converting-measurements','Converting Measurements','more','✨','1,025 prompts for Converting Measurements.',8314),
+          ('kitchen-maths','Kitchen Maths','learn','📚','1,025 prompts for Kitchen Maths.',8315),
+          ('tasting-and-adjusting','Tasting and Adjusting','more','✨','1,025 prompts for Tasting and Adjusting.',8316),
+          ('balancing-flavours','Balancing Flavours','more','✨','1,025 prompts for Balancing Flavours.',8317),
+          ('fixing-salty-food','Fixing Salty Food','food','🍳','1,025 prompts for Fixing Salty Food.',8318),
+          ('fixing-spicy-food','Fixing Spicy Food','food','🍳','1,025 prompts for Fixing Spicy Food.',8319),
+          ('fixing-burnt-food','Fixing Burnt Food','food','🍳','1,025 prompts for Fixing Burnt Food.',8320),
+          ('rescuing-overcooked-food','Rescuing Overcooked Food','food','🍳','1,025 prompts for Rescuing Overcooked Food.',8321),
+          ('fixing-thin-dal','Fixing Thin Dal','more','✨','1,025 prompts for Fixing Thin Dal.',8322),
+          ('thinning-thick-gravy','Thinning Thick Gravy','more','✨','1,025 prompts for Thinning Thick Gravy.',8323),
+          ('adjusting-sweetness','Adjusting Sweetness','food','🍳','1,025 prompts for Adjusting Sweetness.',8324),
+          ('adding-sourness','Adding Sourness','more','✨','1,025 prompts for Adding Sourness.',8325) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave333_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('oil-smoke-points','using-mustard-seeds','oil-free-cooking','low-oil-cooking','sunflower-oil-cooking','rice-bran-oil','cold-pressed-oils','blending-oils','ghee-vs-oil','using-oil-sprays','measuring-oil-use','measuring-ingredients','weighing-ingredients','converting-measurements','kitchen-maths','tasting-and-adjusting','balancing-flavours','fixing-salty-food','fixing-spicy-food','fixing-burnt-food','rescuing-overcooked-food','fixing-thin-dal','thinning-thick-gravy','adjusting-sweetness','adding-sourness');
+          COMMIT;
+          EOSQL
