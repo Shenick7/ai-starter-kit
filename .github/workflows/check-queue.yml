@@ -1,4 +1,4 @@
-name: insert-wave-84
+name: insert-wave-150
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 84 category rows
+      - name: Insert Wave 150 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 84 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 150 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('3d-artist','3D Artist','create','🎨','1,025 prompts for 3D Artist.',2076),
-          ('vfx-artist','VFX Artist','create','🎨','1,025 prompts for VFX Artist.',2077),
-          ('video-editor','Video Editor','create','🎨','1,025 prompts for Video Editor.',2078),
-          ('sound-designer','Sound Designer','create','🎨','1,025 prompts for Sound Designer.',2079),
-          ('it-trainer','IT Trainer','more','✨','1,025 prompts for IT Trainer.',2080),
-          ('computer-operator','Computer Operator','more','✨','1,025 prompts for Computer Operator.',2081),
-          ('data-entry-operator','Data Entry Operator','more','✨','1,025 prompts for Data Entry Operator.',2082),
-          ('network-administrator','Network Administrator','more','✨','1,025 prompts for Network Administrator.',2083),
-          ('system-administrator','System Administrator','more','✨','1,025 prompts for System Administrator.',2084),
-          ('cloud-architect','Cloud Architect','more','✨','1,025 prompts for Cloud Architect.',2085),
-          ('solutions-architect','Solutions Architect','more','✨','1,025 prompts for Solutions Architect.',2086),
-          ('security-engineer','Security Engineer','home','🏠','1,025 prompts for Security Engineer.',2087),
-          ('site-reliability-engineer','Site Reliability Engineer','more','✨','1,025 prompts for Site Reliability Engineer.',2088),
-          ('blockchain-developer','Blockchain Developer','more','✨','1,025 prompts for Blockchain Developer.',2089),
-          ('ar-vr-developer','AR VR Developer','more','✨','1,025 prompts for AR VR Developer.',2090),
-          ('ios-developer','iOS Developer','more','✨','1,025 prompts for iOS Developer.',2091),
-          ('android-developer','Android Developer','more','✨','1,025 prompts for Android Developer.',2092),
-          ('flutter-developer','Flutter Developer','more','✨','1,025 prompts for Flutter Developer.',2093),
-          ('react-developer','React Developer','more','✨','1,025 prompts for React Developer.',2094),
-          ('python-developer','Python Developer','more','✨','1,025 prompts for Python Developer.',2095),
-          ('java-developer','Java Developer','more','✨','1,025 prompts for Java Developer.',2096),
-          ('dotnet-developer','.NET Developer','more','✨','1,025 prompts for .NET Developer.',2097),
-          ('php-developer','PHP Developer','more','✨','1,025 prompts for PHP Developer.',2098),
-          ('wordpress-developer','WordPress Developer','more','✨','1,025 prompts for WordPress Developer.',2099),
-          ('shopify-developer','Shopify Developer','money','💰','1,025 prompts for Shopify Developer.',2100) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave84_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('3d-artist','vfx-artist','video-editor','sound-designer','it-trainer','computer-operator','data-entry-operator','network-administrator','system-administrator','cloud-architect','solutions-architect','security-engineer','site-reliability-engineer','blockchain-developer','ar-vr-developer','ios-developer','android-developer','flutter-developer','react-developer','python-developer','java-developer','dotnet-developer','php-developer','wordpress-developer','shopify-developer');
+          ('card-night-hosting','Card Night Hosting','more','✨','1,025 prompts for Card Night Hosting.',3726),
+          ('film-clubs','Film Clubs','more','✨','1,025 prompts for Film Clubs.',3727),
+          ('book-clubs','Book Clubs','life','🌱','1,025 prompts for Book Clubs.',3728),
+          ('puzzle-clubs','Puzzle Clubs','more','✨','1,025 prompts for Puzzle Clubs.',3729),
+          ('singing-clubs','Singing Clubs','more','✨','1,025 prompts for Singing Clubs.',3730),
+          ('gardening-clubs','Gardening Clubs','home','🏠','1,025 prompts for Gardening Clubs.',3731),
+          ('comedy-clubs','Comedy Clubs','more','✨','1,025 prompts for Comedy Clubs.',3732),
+          ('walking-clubs','Walking Clubs','more','✨','1,025 prompts for Walking Clubs.',3733),
+          ('language-clubs','Language Clubs','learn','📚','1,025 prompts for Language Clubs.',3734),
+          ('carrom-clubs','Carrom Clubs','more','✨','1,025 prompts for Carrom Clubs.',3735),
+          ('quiz-clubs','Quiz Clubs','learn','📚','1,025 prompts for Quiz Clubs.',3736),
+          ('two-truths-game','Two Truths and a Lie','more','✨','1,025 prompts for Two Truths and a Lie.',3737),
+          ('never-have-i-ever','Never Have I Ever','more','✨','1,025 prompts for Never Have I Ever.',3738),
+          ('would-you-rather','Would You Rather','more','✨','1,025 prompts for Would You Rather.',3739),
+          ('twenty-questions','Twenty Questions','more','✨','1,025 prompts for Twenty Questions.',3740),
+          ('birdwatching','Birdwatching','more','✨','1,025 prompts for Birdwatching.',3741),
+          ('picnicking','Picnicking','more','✨','1,025 prompts for Picnicking.',3742),
+          ('beachcombing','Beachcombing','travel-trips','✈️','1,025 prompts for Beachcombing.',3743),
+          ('cloud-watching','Cloud Watching','more','✨','1,025 prompts for Cloud Watching.',3744),
+          ('butterfly-watching','Butterfly Watching','more','✨','1,025 prompts for Butterfly Watching.',3745),
+          ('firefly-watching','Firefly Watching','more','✨','1,025 prompts for Firefly Watching.',3746),
+          ('sunrise-watching','Sunrise Watching','more','✨','1,025 prompts for Sunrise Watching.',3747),
+          ('moon-watching','Moon Watching','more','✨','1,025 prompts for Moon Watching.',3748),
+          ('meteor-watching','Meteor Watching','more','✨','1,025 prompts for Meteor Watching.',3749),
+          ('terrariums','Terrariums','more','✨','1,025 prompts for Terrariums.',3750) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave150_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('card-night-hosting','film-clubs','book-clubs','puzzle-clubs','singing-clubs','gardening-clubs','comedy-clubs','walking-clubs','language-clubs','carrom-clubs','quiz-clubs','two-truths-game','never-have-i-ever','would-you-rather','twenty-questions','birdwatching','picnicking','beachcombing','cloud-watching','butterfly-watching','firefly-watching','sunrise-watching','moon-watching','meteor-watching','terrariums');
           COMMIT;
           EOSQL
