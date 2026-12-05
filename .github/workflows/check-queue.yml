@@ -1,19 +1,29 @@
-name: insert-pothohari-category
+name: Insert pothohari-language category row (one-off INSERT)
+
+# One-off INSERT: add pothohari-language (wave 3, entry 69) to prompt_categories.
+# The file now passes auto-check (exit 0) after repair but has no category row,
+# so publish-one-category.py refuses it. parent_slug 'learn' per groupForSlug
+# (all -language slugs map to learn). Uses ON CONFLICT DO NOTHING so re-running
+# is safe. Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - check-queue-20261203
+
 jobs:
-  insert:
+  insert-pothohari:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert pothohari-language category row (read-only check after)
-        env:
-          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+      - uses: actions/checkout@v4
+      - name: Insert pothohari-language category row
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'EOSQL'
-          BEGIN READ ONLY;
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order)
           VALUES ('pothohari-language', 'Pothohari Language', 'learn', '🗣️', 'Learn the language spoken on the Pothohar plateau in Punjab, Pakistan.', 69)
           ON CONFLICT (slug) DO NOTHING;
-          SELECT slug, name, parent_slug FROM prompt_categories WHERE slug = 'pothohari-language';
-          ROLLBACK;
-          EOSQL
+          SELECT 'pothohari_inserted=' || count(*) FROM prompt_categories WHERE slug = 'pothohari-language';
+          SELECT 'pothohari_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'pothohari-language';
+          SQL
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
