@@ -1,0 +1,45 @@
+name: insert-wave-195
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 195 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 195 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('tripura-travel','Tripura Travel','travel-trips','✈️','1,025 prompts for Tripura Travel.',4851),
+          ('uttar-pradesh-travel','Uttar Pradesh Travel','travel-trips','✈️','1,025 prompts for Uttar Pradesh Travel.',4852),
+          ('daman-diu-travel','Daman and Diu Travel','travel-trips','✈️','1,025 prompts for Daman and Diu Travel.',4853),
+          ('lakshadweep-travel','Lakshadweep Travel','travel-trips','✈️','1,025 prompts for Lakshadweep Travel.',4854),
+          ('dadra-nagar-haveli-travel','Dadra and Nagar Haveli Travel','travel-trips','✈️','1,025 prompts for Dadra and Nagar Haveli Travel.',4855),
+          ('malabar-travel','Malabar Travel','travel-trips','✈️','1,025 prompts for Malabar Travel.',4856),
+          ('vidarbha-travel','Vidarbha Travel','travel-trips','✈️','1,025 prompts for Vidarbha Travel.',4857),
+          ('marathwada-travel','Marathwada Travel','travel-trips','✈️','1,025 prompts for Marathwada Travel.',4858),
+          ('rayalaseema-travel','Rayalaseema Travel','travel-trips','✈️','1,025 prompts for Rayalaseema Travel.',4859),
+          ('coastal-andhra-travel','Coastal Andhra Travel','travel-trips','✈️','1,025 prompts for Coastal Andhra Travel.',4860),
+          ('bundelkhand-travel','Bundelkhand Travel','travel-trips','✈️','1,025 prompts for Bundelkhand Travel.',4861),
+          ('avadh-travel','Awadh Travel','travel-trips','✈️','1,025 prompts for Awadh Travel.',4862),
+          ('purvanchal-travel','Purvanchal Travel','travel-trips','✈️','1,025 prompts for Purvanchal Travel.',4863),
+          ('shekhawati-travel','Shekhawati Travel','travel-trips','✈️','1,025 prompts for Shekhawati Travel.',4864),
+          ('mewar-travel','Mewar Travel','travel-trips','✈️','1,025 prompts for Mewar Travel.',4865),
+          ('marwar-travel','Marwar Travel','travel-trips','✈️','1,025 prompts for Marwar Travel.',4866),
+          ('panch-kedar','Panch Kedar Yatra','more','✨','1,025 prompts for Panch Kedar Yatra.',4867),
+          ('panch-badri','Panch Badri Yatra','more','✨','1,025 prompts for Panch Badri Yatra.',4868),
+          ('panch-prayag','Panch Prayag Yatra','more','✨','1,025 prompts for Panch Prayag Yatra.',4869),
+          ('sapta-puri','Sapta Puri Yatra','more','✨','1,025 prompts for Sapta Puri Yatra.',4870),
+          ('shakti-peetha-yatra','Shakti Peetha Yatra','travel-trips','✈️','1,025 prompts for Shakti Peetha Yatra.',4871),
+          ('navagraha-temples-tamil-nadu','Navagraha Temples Tamil Nadu','travel-trips','✈️','1,025 prompts for Navagraha Temples Tamil Nadu.',4872),
+          ('pancha-bhoota-sthalam','Pancha Bhoota Sthalam','more','✨','1,025 prompts for Pancha Bhoota Sthalam.',4873),
+          ('panch-kailash','Panch Kailash Yatra','more','✨','1,025 prompts for Panch Kailash Yatra.',4874),
+          ('buddhist-circuit','Buddhist Circuit India','faith','🪔','1,025 prompts for Buddhist Circuit India.',4875) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave195_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('tripura-travel','uttar-pradesh-travel','daman-diu-travel','lakshadweep-travel','dadra-nagar-haveli-travel','malabar-travel','vidarbha-travel','marathwada-travel','rayalaseema-travel','coastal-andhra-travel','bundelkhand-travel','avadh-travel','purvanchal-travel','shekhawati-travel','mewar-travel','marwar-travel','panch-kedar','panch-badri','panch-prayag','sapta-puri','shakti-peetha-yatra','navagraha-temples-tamil-nadu','pancha-bhoota-sthalam','panch-kailash','buddhist-circuit');
+          COMMIT;
+          EOSQL
