@@ -1,11 +1,8 @@
-name: Insert apatani-language category row (one-off INSERT)
+name: Check ingest queue (one-off read-only)
 
-# One-off INSERT: add apatani-language (wave 3, entry 96) to prompt_categories.
-# The file now passes auto-check (exit 0, full-pairwise max 0.4915) after repair
-# but has no category row, so publish-one-category.py refuses it.
-# parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
-# Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
-# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+# One-off read-only: wave-7 drain check + queue totals.
+# Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+# Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
 on:
   push:
@@ -13,18 +10,19 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-apatani:
+  check-queue:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert apatani-language category row
+      - name: Wave 7 categories + queue (read-only)
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order)
-          VALUES ('apatani-language', 'Apatani Language', 'learn', '🗣️', 'Learn the language spoken in the Apatani valley of Arunachal Pradesh.', 96)
-          ON CONFLICT (slug) DO NOTHING;
-          SELECT 'apatani_inserted=' || count(*) FROM prompt_categories WHERE slug = 'apatani-language';
-          SELECT 'apatani_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'apatani-language';
-          SQL
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('ukrainian-language','slovak-language','ladino-language','breton-language','neapolitan-language','faroese-language','scottish-gaelic-language','manx-language','latin-language','sicilian-language','frisian-language','low-german-language','romani-language') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'failed_recent=' || batch_id || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          ROLLBACK;
+          EOSQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
