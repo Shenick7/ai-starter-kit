@@ -1,4 +1,4 @@
-name: sweeper-2230-queue
+name: sweeper-2230-followup
 
 on:
   workflow_dispatch:
@@ -13,10 +13,7 @@ jobs:
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id::text LIKE 'a88034ff%' OR batch_id::text LIKE '2a922cac%' OR batch_id::text LIKE '0b5f98c8%' OR batch_id::text LIKE 'be393a7e%' OR batch_id::text LIKE '8957a3cf%' ORDER BY updated_at DESC;
-          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('panch-kailash','buddhist-circuit','jain-circuit','sikh-circuit','sufi-circuit') AND NOT retired GROUP BY category ORDER BY category;
-          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
-          SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
+          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts FROM ingest_queue WHERE batch_id::text LIKE 'd16d7c24%' OR batch_id::text LIKE 'bb5f8b11%' OR batch_id::text LIKE 'b879a3f3%' OR batch_id::text LIKE '0cc1e207%' OR batch_id::text LIKE '7822ec63%' OR batch_id::text LIKE '965f2321%' OR batch_id::text LIKE 'add8a350%' OR batch_id::text LIKE 'ba306957%' OR batch_id::text LIKE '626c1a41%' OR batch_id::text LIKE 'bd29de35%' OR batch_id::text LIKE 'b7e90d09%' OR batch_id::text LIKE '1e6c1a25%' OR batch_id::text LIKE '161a4b91%' OR batch_id::text LIKE '28b081b7%' OR batch_id::text LIKE '627af44d%' OR batch_id::text LIKE 'c24c0385%' OR batch_id::text LIKE '51ff2554%' OR batch_id::text LIKE '8ac0ba15%' OR batch_id::text LIKE '219c6b50%' OR batch_id::text LIKE 'd0fd2fde%' ORDER BY category;
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('panguni-uthiram','aadi-perukku','chithirai-festival','ganga-dussehra','pitru-paksha','mahalaya','kojagari-lakshmi-puja','sharad-purnima','ahoi-ashtami','magha-mela','shivaji-jayanti','tamu-lhosar','sonam-lhosar','gyalpo-lhosar','tihar','dashain','indra-jatra','gai-jatra','janai-purnima','rishi-panchami') AND NOT retired GROUP BY category ORDER BY category;
           ROLLBACK;
           EOSQL
