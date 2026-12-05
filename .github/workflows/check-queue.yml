@@ -1,0 +1,45 @@
+name: insert-wave-190
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 190 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 190 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('shivneri-fort','Shivneri Fort','more','✨','1,025 prompts for Shivneri Fort.',4726),
+          ('lohagad-fort','Lohagad Fort','more','✨','1,025 prompts for Lohagad Fort.',4727),
+          ('torna-fort','Torna Fort','more','✨','1,025 prompts for Torna Fort.',4728),
+          ('rajgad-fort','Rajgad Fort','more','✨','1,025 prompts for Rajgad Fort.',4729),
+          ('murud-janjira-fort','Murud-Janjira Fort','more','✨','1,025 prompts for Murud-Janjira Fort.',4730),
+          ('sindhudurg-fort','Sindhudurg Fort','more','✨','1,025 prompts for Sindhudurg Fort.',4731),
+          ('vijaydurg-fort','Vijaydurg Fort','more','✨','1,025 prompts for Vijaydurg Fort.',4732),
+          ('bassein-fort','Bassein Fort','more','✨','1,025 prompts for Bassein Fort.',4733),
+          ('gwalior-fort','Gwalior Fort','more','✨','1,025 prompts for Gwalior Fort.',4734),
+          ('orchha-fort','Orchha Fort','more','✨','1,025 prompts for Orchha Fort.',4735),
+          ('datia-palace','Datia Palace','more','✨','1,025 prompts for Datia Palace.',4736),
+          ('mandu-fort','Mandu Fort','more','✨','1,025 prompts for Mandu Fort.',4737),
+          ('jhansi-fort','Jhansi Fort','more','✨','1,025 prompts for Jhansi Fort.',4738),
+          ('kalinjar-fort','Kalinjar Fort','more','✨','1,025 prompts for Kalinjar Fort.',4739),
+          ('fatehpur-sikri','Fatehpur Sikri','more','✨','1,025 prompts for Fatehpur Sikri.',4740),
+          ('golconda-fort','Golconda Fort','more','✨','1,025 prompts for Golconda Fort.',4741),
+          ('charminar','Charminar','more','✨','1,025 prompts for Charminar.',4742),
+          ('warangal-fort','Warangal Fort','more','✨','1,025 prompts for Warangal Fort.',4743),
+          ('bhongir-fort','Bhongir Fort','more','✨','1,025 prompts for Bhongir Fort.',4744),
+          ('koilkonda-fort','Koilkonda Fort','more','✨','1,025 prompts for Koilkonda Fort.',4745),
+          ('medak-fort','Medak Fort','more','✨','1,025 prompts for Medak Fort.',4746),
+          ('bidar-fort','Bidar Fort','more','✨','1,025 prompts for Bidar Fort.',4747),
+          ('gulbarga-fort','Gulbarga Fort','more','✨','1,025 prompts for Gulbarga Fort.',4748),
+          ('raichur-fort','Raichur Fort','more','✨','1,025 prompts for Raichur Fort.',4749),
+          ('chitradurga-fort','Chitradurga Fort','more','✨','1,025 prompts for Chitradurga Fort.',4750) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave190_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('shivneri-fort','lohagad-fort','torna-fort','rajgad-fort','murud-janjira-fort','sindhudurg-fort','vijaydurg-fort','bassein-fort','gwalior-fort','orchha-fort','datia-palace','mandu-fort','jhansi-fort','kalinjar-fort','fatehpur-sikri','golconda-fort','charminar','warangal-fort','bhongir-fort','koilkonda-fort','medak-fort','bidar-fort','gulbarga-fort','raichur-fort','chitradurga-fort');
+          COMMIT;
+          EOSQL
