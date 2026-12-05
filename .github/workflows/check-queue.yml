@@ -1,0 +1,26 @@
+name: sweeper-2115-queue
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check-queue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Drain check (read-only)
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id::text LIKE '00000000%' ORDER BY updated_at DESC;
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('nandotsav','gopashtami','tulsi-vivah','dev-deepawali','kartik-purnima','guru-nanak-jayanti','bandi-chhor-divas','hola-mohalla','maghi','sangrand','eid-ul-fitr','eid-ul-adha','eid-milad-un-nabi','muharram','shab-e-barat','shab-e-qadr','good-friday','easter','seasonal-eating','ram-navami') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
+          SELECT 'rows_w58=' || count(*) FROM prompt_categories WHERE slug IN ('pentecost','feast-of-st-francis-xavier','mahavir-jayanti','paryushan','samvatsari','buddha-purnima','losar','saga-dawa','hemis-festival','dosmoche','nyokum','mopin','solung','dree-festival','chapchar-kut','wangala','behdienkhlam','lai-haraoba','cheiraoba','mera-hou-chongba','ningol-chakouba','kut-festival','lui-ngai-ni','gan-ngai','sekrenyi');
+          SELECT 'rows_w141=' || count(*) FROM prompt_categories WHERE slug IN ('japanese-stab-binding','saddle-stitch-bookbinding','hardcover-bookbinding','junk-journal-making','zine-making','paper-weaving','paper-quilling-3d','gouache-painting','oil-pastel-art','soft-pastel-art','ink-wash-painting','stippling-art','figure-drawing','perspective-drawing','still-life-drawing','gesture-drawing','coffee-painting','palette-knife-painting','spray-paint-art','mural-painting','dot-painting','alcohol-ink-art','pour-painting','tempera-painting','encaustic-art');
+          SELECT 'rows_w225=' || count(*) FROM prompt_categories WHERE slug IN ('online-fitness-coaching','podcast-editing-business','clothing-brand-online','tshirt-printing-business','mug-printing-business','custom-gifts-business','gift-hamper-business','wedding-invitation-business','teleconsultation-business','online-grocery-business','hotel-booking-business','flight-booking-business','homestay-business','pg-business','hostel-business','coworking-space-business','event-ticketing-business','online-auction-business','domain-flipping-business','business-plan','business-idea-validation','business-registration','sole-proprietorship','partnership-firm','private-limited-company');
+          SELECT 'rows_w327=' || count(*) FROM prompt_categories WHERE slug IN ('copper-vessels','brass-vessels','earthen-cookware','choosing-tawa','choosing-kadai','choosing-cookware','nonstick-vs-steel','induction-cookware','microwave-safe-containers','glass-containers','steel-containers','airtight-containers','masala-dabba','spice-boxes','rice-cooker','slow-cooker','electric-kettle','toaster','sandwich-maker','otg-oven','convection-oven','food-processor','hand-blender','stand-mixer','instant-pot');
+          ROLLBACK;
+          EOSQL
