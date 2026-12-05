@@ -1,0 +1,45 @@
+name: insert-wave-213
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 213 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 213 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('travel-money-abroad','Travel Money Abroad','travel-trips','✈️','1,025 prompts for Travel Money Abroad.',5301),
+          ('esim-for-travel','eSIM for Travel','travel-trips','✈️','1,025 prompts for eSIM for Travel.',5302),
+          ('travel-vaccinations','Travel Vaccinations','travel-trips','✈️','1,025 prompts for Travel Vaccinations.',5303),
+          ('jain-food-abroad','Jain Food Abroad','food','🍳','1,025 prompts for Jain Food Abroad.',5304),
+          ('vegetarian-food-abroad','Vegetarian Food Abroad','food','🍳','1,025 prompts for Vegetarian Food Abroad.',5305),
+          ('tipping-abroad','Tipping Abroad','more','✨','1,025 prompts for Tipping Abroad.',5306),
+          ('travel-etiquette-abroad','Travel Etiquette Abroad','travel-trips','✈️','1,025 prompts for Travel Etiquette Abroad.',5307),
+          ('hotels-abroad','Hotels Abroad','more','✨','1,025 prompts for Hotels Abroad.',5308),
+          ('capsule-hotels','Capsule Hotels','more','✨','1,025 prompts for Capsule Hotels.',5309),
+          ('sleeper-trains-europe','Sleeper Trains Europe','health-body','💪','1,025 prompts for Sleeper Trains Europe.',5310),
+          ('eurail-pass','Eurail Pass','more','✨','1,025 prompts for Eurail Pass.',5311),
+          ('ferry-travel-abroad','Ferry Travel Abroad','travel-trips','✈️','1,025 prompts for Ferry Travel Abroad.',5312),
+          ('road-trips-abroad','Road Trips Abroad','travel-trips','✈️','1,025 prompts for Road Trips Abroad.',5313),
+          ('travel-backpacks','Travel Backpacks','travel-trips','✈️','1,025 prompts for Travel Backpacks.',5314),
+          ('airport-security-tips','Airport Security Tips','home','🏠','1,025 prompts for Airport Security Tips.',5315),
+          ('frequent-flyer-abroad','Frequent Flyer Abroad','more','✨','1,025 prompts for Frequent Flyer Abroad.',5316),
+          ('travel-with-pets-abroad','Travel with Pets Abroad','travel-trips','✈️','1,025 prompts for Travel with Pets Abroad.',5317),
+          ('accessible-travel-abroad','Accessible Travel Abroad','travel-trips','✈️','1,025 prompts for Accessible Travel Abroad.',5318),
+          ('lgbt-travel-abroad','LGBT Travel Abroad','travel-trips','✈️','1,025 prompts for LGBT Travel Abroad.',5319),
+          ('food-tours-abroad','Food Tours Abroad','food','🍳','1,025 prompts for Food Tours Abroad.',5320),
+          ('street-food-world','Street Food World','food','🍳','1,025 prompts for Street Food World.',5321),
+          ('museums-world','Museums of the World','more','✨','1,025 prompts for Museums of the World.',5322),
+          ('world-heritage-sites','World Heritage Sites','more','✨','1,025 prompts for World Heritage Sites.',5323),
+          ('african-safari','African Safari','more','✨','1,025 prompts for African Safari.',5324),
+          ('whale-watching-abroad','Whale Watching Abroad','more','✨','1,025 prompts for Whale Watching Abroad.',5325) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave213_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('travel-money-abroad','esim-for-travel','travel-vaccinations','jain-food-abroad','vegetarian-food-abroad','tipping-abroad','travel-etiquette-abroad','hotels-abroad','capsule-hotels','sleeper-trains-europe','eurail-pass','ferry-travel-abroad','road-trips-abroad','travel-backpacks','airport-security-tips','frequent-flyer-abroad','travel-with-pets-abroad','accessible-travel-abroad','lgbt-travel-abroad','food-tours-abroad','street-food-world','museums-world','world-heritage-sites','african-safari','whale-watching-abroad');
+          COMMIT;
+          EOSQL
