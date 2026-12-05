@@ -1,0 +1,45 @@
+name: insert-wave-51
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 51 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 51 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('eclairs','Eclairs','more','✨','1,025 prompts for Eclairs.',1251),
+          ('pavlova','Pavlova','more','✨','1,025 prompts for Pavlova.',1252),
+          ('basque-cheesecake','Basque Cheesecake','more','✨','1,025 prompts for Basque Cheesecake.',1253),
+          ('tres-leches-cake','Tres Leches Cake','more','✨','1,025 prompts for Tres Leches Cake.',1254),
+          ('flan','Flan','more','✨','1,025 prompts for Flan.',1255),
+          ('mochi','Mochi','more','✨','1,025 prompts for Mochi.',1256),
+          ('dorayaki','Dorayaki','more','✨','1,025 prompts for Dorayaki.',1257),
+          ('taiyaki','Taiyaki','more','✨','1,025 prompts for Taiyaki.',1258),
+          ('mango-pudding','Mango Pudding','more','✨','1,025 prompts for Mango Pudding.',1259),
+          ('kunafa','Kunafa','more','✨','1,025 prompts for Kunafa.',1260),
+          ('apple-strudel','Apple Strudel','more','✨','1,025 prompts for Apple Strudel.',1261),
+          ('sachertorte','Sachertorte','more','✨','1,025 prompts for Sachertorte.',1262),
+          ('opera-cake','Opera Cake','more','✨','1,025 prompts for Opera Cake.',1263),
+          ('mille-feuille','Mille-Feuille','more','✨','1,025 prompts for Mille-Feuille.',1264),
+          ('profiteroles','Profiteroles','more','✨','1,025 prompts for Profiteroles.',1265),
+          ('clafoutis','Clafoutis','more','✨','1,025 prompts for Clafoutis.',1266),
+          ('banoffee-pie','Banoffee Pie','more','✨','1,025 prompts for Banoffee Pie.',1267),
+          ('key-lime-pie','Key Lime Pie','more','✨','1,025 prompts for Key Lime Pie.',1268),
+          ('pecan-pie','Pecan Pie','more','✨','1,025 prompts for Pecan Pie.',1269),
+          ('red-velvet-cake','Red Velvet Cake','more','✨','1,025 prompts for Red Velvet Cake.',1270),
+          ('carrot-cake','Carrot Cake','more','✨','1,025 prompts for Carrot Cake.',1271),
+          ('new-york-cheesecake','New York Cheesecake','more','✨','1,025 prompts for New York Cheesecake.',1272),
+          ('lava-cake','Lava Cake','more','✨','1,025 prompts for Lava Cake.',1273),
+          ('sourdough-bread','Sourdough Bread','more','✨','1,025 prompts for Sourdough Bread.',1274),
+          ('brioche','Brioche','more','✨','1,025 prompts for Brioche.',1275) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave51_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('eclairs','pavlova','basque-cheesecake','tres-leches-cake','flan','mochi','dorayaki','taiyaki','mango-pudding','kunafa','apple-strudel','sachertorte','opera-cake','mille-feuille','profiteroles','clafoutis','banoffee-pie','key-lime-pie','pecan-pie','red-velvet-cake','carrot-cake','new-york-cheesecake','lava-cake','sourdough-bread','brioche');
+          COMMIT;
+          EOSQL
