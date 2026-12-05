@@ -1,0 +1,45 @@
+name: insert-wave-27
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 27 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 27 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('shukto','Shukto','more','✨','1,025 prompts for Shukto.',651),
+          ('dhokar-dalna','Dhokar Dalna','more','✨','1,025 prompts for Dhokar Dalna.',652),
+          ('mochar-ghonto','Mochar Ghonto','more','✨','1,025 prompts for Mochar Ghonto.',653),
+          ('luchi-aloo-dum','Luchi Aloo Dum','more','✨','1,025 prompts for Luchi Aloo Dum.',654),
+          ('radhaballabhi','Radhaballabhi','more','✨','1,025 prompts for Radhaballabhi.',655),
+          ('koraishutir-kochuri','Koraishutir Kochuri','more','✨','1,025 prompts for Koraishutir Kochuri.',656),
+          ('beguni','Beguni','more','✨','1,025 prompts for Beguni.',657),
+          ('phulkopir-roast','Phulkopir Roast','more','✨','1,025 prompts for Phulkopir Roast.',658),
+          ('cholar-dal','Cholar Dal','more','✨','1,025 prompts for Cholar Dal.',659),
+          ('misti-doi','Misti Doi','more','✨','1,025 prompts for Misti Doi.',660),
+          ('rosogolla','Rosogolla','more','✨','1,025 prompts for Rosogolla.',661),
+          ('sandesh','Sandesh','more','✨','1,025 prompts for Sandesh.',662),
+          ('cham-cham','Cham Cham','more','✨','1,025 prompts for Cham Cham.',663),
+          ('langcha','Langcha','more','✨','1,025 prompts for Langcha.',664),
+          ('pantua','Pantua','more','✨','1,025 prompts for Pantua.',665),
+          ('kheer-kadam','Kheer Kadam','more','✨','1,025 prompts for Kheer Kadam.',666),
+          ('sar-bhaja','Sar Bhaja','more','✨','1,025 prompts for Sar Bhaja.',667),
+          ('malpua-bengali','Bengali Malpua','more','✨','1,025 prompts for Bengali Malpua.',668),
+          ('pitha-puli','Pitha Puli','more','✨','1,025 prompts for Pitha Puli.',669),
+          ('patishapta','Patishapta','more','✨','1,025 prompts for Patishapta.',670),
+          ('dudhpuli','Dudhpuli','more','✨','1,025 prompts for Dudhpuli.',671),
+          ('bhapa-doi','Bhapa Doi','more','✨','1,025 prompts for Bhapa Doi.',672),
+          ('chanar-payesh','Chanar Payesh','more','✨','1,025 prompts for Chanar Payesh.',673),
+          ('daab-chingri','Daab Chingri','more','✨','1,025 prompts for Daab Chingri.',674),
+          ('bhetki-paturi','Bhetki Paturi','more','✨','1,025 prompts for Bhetki Paturi.',675) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave27_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('shukto','dhokar-dalna','mochar-ghonto','luchi-aloo-dum','radhaballabhi','koraishutir-kochuri','beguni','phulkopir-roast','cholar-dal','misti-doi','rosogolla','sandesh','cham-cham','langcha','pantua','kheer-kadam','sar-bhaja','malpua-bengali','pitha-puli','patishapta','dudhpuli','bhapa-doi','chanar-payesh','daab-chingri','bhetki-paturi');
+          COMMIT;
+          EOSQL
