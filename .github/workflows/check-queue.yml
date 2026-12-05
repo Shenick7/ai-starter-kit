@@ -1,4 +1,4 @@
-name: insert-wave-240
+name: insert-wave-342
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 240 category rows
+      - name: Insert Wave 342 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 240 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 342 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('amma-vodi','Amma Vodi','more','✨','1,025 prompts for Amma Vodi.',5976),
-          ('rythu-bharosa','Rythu Bharosa','more','✨','1,025 prompts for Rythu Bharosa.',5977),
-          ('kalia-yojana','KALIA Yojana','more','✨','1,025 prompts for KALIA Yojana.',5978),
-          ('biju-swasthya-kalyan','Biju Swasthya Kalyan','more','✨','1,025 prompts for Biju Swasthya Kalyan.',5979),
-          ('chiranjeevi-yojana','Mukhyamantri Chiranjeevi Yojana','more','✨','1,025 prompts for Mukhyamantri Chiranjeevi Yojana.',5980),
-          ('jyotiba-phule-arogya','Mahatma Jyotiba Phule Jan Arogya','more','✨','1,025 prompts for Mahatma Jyotiba Phule Jan Arogya.',5981),
-          ('aarogyasri','Aarogyasri','more','✨','1,025 prompts for Aarogyasri.',5982),
-          ('magalir-urimai-thogai','Magalir Urimai Thogai','more','✨','1,025 prompts for Magalir Urimai Thogai.',5983),
-          ('pudhumai-penn','Pudhumai Penn','more','✨','1,025 prompts for Pudhumai Penn.',5984),
-          ('tamil-pudhalvan','Tamil Pudhalvan','learn','📚','1,025 prompts for Tamil Pudhalvan.',5985),
-          ('naan-mudhalvan','Naan Mudhalvan','more','✨','1,025 prompts for Naan Mudhalvan.',5986),
-          ('mhada-lottery','MHADA Lottery','more','✨','1,025 prompts for MHADA Lottery.',5987),
-          ('dda-housing-scheme','DDA Housing Scheme','more','✨','1,025 prompts for DDA Housing Scheme.',5988),
-          ('tamil-nadu-housing-board','Tamil Nadu Housing Board','learn','📚','1,025 prompts for Tamil Nadu Housing Board.',5989),
-          ('gruha-jyothi','Gruha Jyothi','more','✨','1,025 prompts for Gruha Jyothi.',5990),
-          ('anna-bhagya','Anna Bhagya','more','✨','1,025 prompts for Anna Bhagya.',5991),
-          ('shakti-scheme','Shakti Scheme','more','✨','1,025 prompts for Shakti Scheme.',5992),
-          ('yuva-nidhi','Yuva Nidhi','more','✨','1,025 prompts for Yuva Nidhi.',5993),
-          ('delhi-mahila-samman','Delhi Mahila Samman','more','✨','1,025 prompts for Delhi Mahila Samman.',5994),
-          ('gujarat-mukhyamantri-amrutam','Mukhyamantri Amrutam','more','✨','1,025 prompts for Mukhyamantri Amrutam.',5995),
-          ('odisha-mamata-scheme','Mamata Scheme','more','✨','1,025 prompts for Mamata Scheme.',5996),
-          ('west-bengal-lakshmir-bhandar','Lakshmir Bhandar','more','✨','1,025 prompts for Lakshmir Bhandar.',5997),
-          ('assam-arunodoi','Arunodoi','more','✨','1,025 prompts for Arunodoi.',5998),
-          ('bihar-mukhyamantri-kanya-utthan','Mukhyamantri Kanya Utthan','more','✨','1,025 prompts for Mukhyamantri Kanya Utthan.',5999),
-          ('kerala-life-mission','LIFE Mission','more','✨','1,025 prompts for LIFE Mission.',6000) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave240_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('amma-vodi','rythu-bharosa','kalia-yojana','biju-swasthya-kalyan','chiranjeevi-yojana','jyotiba-phule-arogya','aarogyasri','magalir-urimai-thogai','pudhumai-penn','tamil-pudhalvan','naan-mudhalvan','mhada-lottery','dda-housing-scheme','tamil-nadu-housing-board','gruha-jyothi','anna-bhagya','shakti-scheme','yuva-nidhi','delhi-mahila-samman','gujarat-mukhyamantri-amrutam','odisha-mamata-scheme','west-bengal-lakshmir-bhandar','assam-arunodoi','bihar-mukhyamantri-kanya-utthan','kerala-life-mission');
+          ('handbag-on-budget','Handbag on a Budget','more','✨','1,025 prompts for Handbag on a Budget.',8526),
+          ('sunglasses-basics','Sunglasses Basics','more','✨','1,025 prompts for Sunglasses Basics.',8527),
+          ('sunglasses-for-face-shape','Sunglasses for Your Face Shape','more','✨','1,025 prompts for Sunglasses for Your Face Shape.',8528),
+          ('aviator-sunglasses','Aviator Sunglasses','more','✨','1,025 prompts for Aviator Sunglasses.',8529),
+          ('wayfarer-sunglasses','Wayfarer Sunglasses','more','✨','1,025 prompts for Wayfarer Sunglasses.',8530),
+          ('round-sunglasses','Round Sunglasses','more','✨','1,025 prompts for Round Sunglasses.',8531),
+          ('cat-eye-sunglasses','Cat-Eye Sunglasses','more','✨','1,025 prompts for Cat-Eye Sunglasses.',8532),
+          ('sunglasses-for-driving','Sunglasses for Driving','life','🌱','1,025 prompts for Sunglasses for Driving.',8533),
+          ('sunglasses-for-summer','Sunglasses for Summer','more','✨','1,025 prompts for Sunglasses for Summer.',8534),
+          ('sunglasses-care','Sunglasses Care','health-body','💪','1,025 prompts for Sunglasses Care.',8535),
+          ('sunglasses-on-budget','Sunglasses on a Budget','more','✨','1,025 prompts for Sunglasses on a Budget.',8536),
+          ('watches-as-fashion','Watches as Fashion','create','🎨','1,025 prompts for Watches as Fashion.',8537),
+          ('watch-styles-men','Watch Styles for Men','more','✨','1,025 prompts for Watch Styles for Men.',8538),
+          ('watch-styles-women','Watch Styles for Women','more','✨','1,025 prompts for Watch Styles for Women.',8539),
+          ('leather-strap-watches','Leather Strap Watches','more','✨','1,025 prompts for Leather Strap Watches.',8540),
+          ('metal-strap-watches','Metal Strap Watches','more','✨','1,025 prompts for Metal Strap Watches.',8541),
+          ('smartwatch-styling','Smartwatch Styling','create','🎨','1,025 prompts for Smartwatch Styling.',8542),
+          ('watch-for-casual-wear','Watch for Casual Wear','more','✨','1,025 prompts for Watch for Casual Wear.',8543),
+          ('vintage-watches-guide','Vintage Watches Guide','more','✨','1,025 prompts for Vintage Watches Guide.',8544),
+          ('school-uniform-styling','School Uniform Styling','more','✨','1,025 prompts for School Uniform Styling.',8545),
+          ('office-uniforms','Office Uniforms','more','✨','1,025 prompts for Office Uniforms.',8546),
+          ('hotel-uniforms','Hotel Uniforms','more','✨','1,025 prompts for Hotel Uniforms.',8547),
+          ('hospital-uniforms','Hospital Uniforms','more','✨','1,025 prompts for Hospital Uniforms.',8548),
+          ('airline-uniforms','Airline Uniforms','more','✨','1,025 prompts for Airline Uniforms.',8549),
+          ('police-uniform-styling','Police Uniform Styling','more','✨','1,025 prompts for Police Uniform Styling.',8550) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave342_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('handbag-on-budget','sunglasses-basics','sunglasses-for-face-shape','aviator-sunglasses','wayfarer-sunglasses','round-sunglasses','cat-eye-sunglasses','sunglasses-for-driving','sunglasses-for-summer','sunglasses-care','sunglasses-on-budget','watches-as-fashion','watch-styles-men','watch-styles-women','leather-strap-watches','metal-strap-watches','smartwatch-styling','watch-for-casual-wear','vintage-watches-guide','school-uniform-styling','office-uniforms','hotel-uniforms','hospital-uniforms','airline-uniforms','police-uniform-styling');
           COMMIT;
           EOSQL
