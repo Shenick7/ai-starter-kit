@@ -1,0 +1,45 @@
+name: insert-wave-291
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 291 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 291 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('paper-sculpture','Paper Sculpture','more','✨','1,025 prompts for Paper Sculpture.',7251),
+          ('metal-sculpture','Metal Sculpture','more','✨','1,025 prompts for Metal Sculpture.',7252),
+          ('wire-sculpture','Wire Sculpture','more','✨','1,025 prompts for Wire Sculpture.',7253),
+          ('glass-sculpture','Glass Sculpture','more','✨','1,025 prompts for Glass Sculpture.',7254),
+          ('marble-sculpture','Marble Sculpture','more','✨','1,025 prompts for Marble Sculpture.',7255),
+          ('plaster-craft','Plaster Craft','more','✨','1,025 prompts for Plaster Craft.',7256),
+          ('mosaic-art','Mosaic Art','create','🎨','1,025 prompts for Mosaic Art.',7257),
+          ('stained-glass-art','Stained Glass Art','create','🎨','1,025 prompts for Stained Glass Art.',7258),
+          ('quilling-art','Quilling Art','create','🎨','1,025 prompts for Quilling Art.',7259),
+          ('leather-craft','Leather Craft','more','✨','1,025 prompts for Leather Craft.',7260),
+          ('metal-embossing','Metal Embossing','more','✨','1,025 prompts for Metal Embossing.',7261),
+          ('wax-art','Wax Art','create','🎨','1,025 prompts for Wax Art.',7262),
+          ('chalk-art','Chalk Art','create','🎨','1,025 prompts for Chalk Art.',7263),
+          ('string-art','String Art','create','🎨','1,025 prompts for String Art.',7264),
+          ('leaf-art','Leaf Art','create','🎨','1,025 prompts for Leaf Art.',7265),
+          ('pressed-flower-art','Pressed Flower Art','create','🎨','1,025 prompts for Pressed Flower Art.',7266),
+          ('alpana-art','Alpana Art','create','🎨','1,025 prompts for Alpana Art.',7267),
+          ('kolam-art','Kolam Art','create','🎨','1,025 prompts for Kolam Art.',7268),
+          ('aipan-art','Aipan Art','create','🎨','1,025 prompts for Aipan Art.',7269),
+          ('mandana-art','Mandana Art','create','🎨','1,025 prompts for Mandana Art.',7270),
+          ('chittara-art','Chittara Art','create','🎨','1,025 prompts for Chittara Art.',7271),
+          ('handloom-weaving','Handloom Weaving','more','✨','1,025 prompts for Handloom Weaving.',7272),
+          ('bandhani-art','Bandhani Art','create','🎨','1,025 prompts for Bandhani Art.',7273),
+          ('chikankari','Chikankari','more','✨','1,025 prompts for Chikankari.',7274),
+          ('phulkari','Phulkari','more','✨','1,025 prompts for Phulkari.',7275) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave291_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('paper-sculpture','metal-sculpture','wire-sculpture','glass-sculpture','marble-sculpture','plaster-craft','mosaic-art','stained-glass-art','quilling-art','leather-craft','metal-embossing','wax-art','chalk-art','string-art','leaf-art','pressed-flower-art','alpana-art','kolam-art','aipan-art','mandana-art','chittara-art','handloom-weaving','bandhani-art','chikankari','phulkari');
+          COMMIT;
+          EOSQL
