@@ -1,4 +1,4 @@
-name: insert-wave-341
+name: insert-wave-73
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 341 category rows
+      - name: Insert Wave 73 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 341 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 73 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('boots-styling','Boots Styling','more','✨','1,025 prompts for Boots Styling.',8501),
-          ('loafers-styling','Loafers Styling','more','✨','1,025 prompts for Loafers Styling.',8502),
-          ('kolhapuri-chappal','Kolhapuri Chappal','more','✨','1,025 prompts for Kolhapuri Chappal.',8503),
-          ('juttis-styling','Juttis Styling','more','✨','1,025 prompts for Juttis Styling.',8504),
-          ('mojari-styling','Mojari Styling','more','✨','1,025 prompts for Mojari Styling.',8505),
-          ('sports-shoes-styling','Sports Shoes Styling','life','🌱','1,025 prompts for Sports Shoes Styling.',8506),
-          ('formal-shoes-men','Formal Shoes for Men','more','✨','1,025 prompts for Formal Shoes for Men.',8507),
-          ('wedding-footwear','Wedding Footwear','family','👨‍👩‍👧','1,025 prompts for Wedding Footwear.',8508),
-          ('monsoon-footwear','Monsoon Footwear','more','✨','1,025 prompts for Monsoon Footwear.',8509),
-          ('summer-footwear','Summer Footwear','more','✨','1,025 prompts for Summer Footwear.',8510),
-          ('winter-footwear','Winter Footwear','more','✨','1,025 prompts for Winter Footwear.',8511),
-          ('footwear-care','Footwear Care','health-body','💪','1,025 prompts for Footwear Care.',8512),
-          ('footwear-on-budget','Footwear on a Budget','more','✨','1,025 prompts for Footwear on a Budget.',8513),
-          ('handbags-basics','Handbags Basics','more','✨','1,025 prompts for Handbags Basics.',8514),
-          ('tote-bags','Tote Bags','more','✨','1,025 prompts for Tote Bags.',8515),
-          ('sling-bags','Sling Bags','more','✨','1,025 prompts for Sling Bags.',8516),
-          ('clutch-bags','Clutch Bags','more','✨','1,025 prompts for Clutch Bags.',8517),
-          ('handbag-for-travel','Handbag for Travel','travel-trips','✈️','1,025 prompts for Handbag for Travel.',8518),
-          ('potli-bags','Potli Bags','more','✨','1,025 prompts for Potli Bags.',8519),
-          ('backpack-styling','Backpack Styling','more','✨','1,025 prompts for Backpack Styling.',8520),
-          ('wallet-styling','Wallet Styling','more','✨','1,025 prompts for Wallet Styling.',8521),
-          ('handbag-care','Handbag Care','health-body','💪','1,025 prompts for Handbag Care.',8522),
-          ('handbag-colours','Handbag Colours','more','✨','1,025 prompts for Handbag Colours.',8523),
-          ('handbag-for-everyday','Handbag for Everyday Use','more','✨','1,025 prompts for Handbag for Everyday Use.',8524),
-          ('ethnic-handbags','Ethnic Handbags','more','✨','1,025 prompts for Ethnic Handbags.',8525) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave341_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('boots-styling','loafers-styling','kolhapuri-chappal','juttis-styling','mojari-styling','sports-shoes-styling','formal-shoes-men','wedding-footwear','monsoon-footwear','summer-footwear','winter-footwear','footwear-care','footwear-on-budget','handbags-basics','tote-bags','sling-bags','clutch-bags','handbag-for-travel','potli-bags','backpack-styling','wallet-styling','handbag-care','handbag-colours','handbag-for-everyday','ethnic-handbags');
+          ('vishishtadvaita','Vishishtadvaita','more','✨','1,025 prompts for Vishishtadvaita.',1801),
+          ('bhakti','Bhakti','more','✨','1,025 prompts for Bhakti.',1802),
+          ('ishta-devata','Ishta Devata','more','✨','1,025 prompts for Ishta Devata.',1803),
+          ('kuladevata','Kuladevata','more','✨','1,025 prompts for Kuladevata.',1804),
+          ('gramadevata','Gramadevata','more','✨','1,025 prompts for Gramadevata.',1805),
+          ('shiva-worship','Shiva Worship','more','✨','1,025 prompts for Shiva Worship.',1806),
+          ('vishnu-worship','Vishnu Worship','more','✨','1,025 prompts for Vishnu Worship.',1807),
+          ('devi-worship','Devi Worship','more','✨','1,025 prompts for Devi Worship.',1808),
+          ('ganesha-worship','Ganesha Worship','faith','🪔','1,025 prompts for Ganesha Worship.',1809),
+          ('hanuman-worship','Hanuman Worship','more','✨','1,025 prompts for Hanuman Worship.',1810),
+          ('krishna-worship','Krishna Worship','more','✨','1,025 prompts for Krishna Worship.',1811),
+          ('rama-worship','Rama Worship','more','✨','1,025 prompts for Rama Worship.',1812),
+          ('surya-worship','Surya Worship','more','✨','1,025 prompts for Surya Worship.',1813),
+          ('shiva-lingam','Shiva Lingam','more','✨','1,025 prompts for Shiva Lingam.',1814),
+          ('salagrama','Salagrama','more','✨','1,025 prompts for Salagrama.',1815),
+          ('tantra','Tantra','more','✨','1,025 prompts for Tantra.',1816),
+          ('lingayat','Lingayat','more','✨','1,025 prompts for Lingayat.',1817),
+          ('vaishnavism','Vaishnavism','more','✨','1,025 prompts for Vaishnavism.',1818),
+          ('shaivism','Shaivism','more','✨','1,025 prompts for Shaivism.',1819),
+          ('shaktism','Shaktism','more','✨','1,025 prompts for Shaktism.',1820),
+          ('smartism','Smartism','create','🎨','1,025 prompts for Smartism.',1821),
+          ('iskcon','ISKCON','more','✨','1,025 prompts for ISKCON.',1822),
+          ('ramakrishna-mission','Ramakrishna Mission','more','✨','1,025 prompts for Ramakrishna Mission.',1823),
+          ('chinmaya-mission','Chinmaya Mission','more','✨','1,025 prompts for Chinmaya Mission.',1824),
+          ('art-of-living','Art of Living','create','🎨','1,025 prompts for Art of Living.',1825) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave73_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('vishishtadvaita','bhakti','ishta-devata','kuladevata','gramadevata','shiva-worship','vishnu-worship','devi-worship','ganesha-worship','hanuman-worship','krishna-worship','rama-worship','surya-worship','shiva-lingam','salagrama','tantra','lingayat','vaishnavism','shaivism','shaktism','smartism','iskcon','ramakrishna-mission','chinmaya-mission','art-of-living');
           COMMIT;
           EOSQL
