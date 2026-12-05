@@ -1,0 +1,45 @@
+name: insert-wave-66
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 66 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 66 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('sacred-heart-cathedral-delhi','Sacred Heart Cathedral Delhi','create','🎨','1,025 prompts for Sacred Heart Cathedral Delhi.',1626),
+          ('st-pauls-cathedral-kolkata','St Paul''s Cathedral Kolkata','more','✨','1,025 prompts for St Paul''s Cathedral Kolkata.',1627),
+          ('bandel-church','Bandel Church','more','✨','1,025 prompts for Bandel Church.',1628),
+          ('jama-masjid-delhi','Jama Masjid Delhi','more','✨','1,025 prompts for Jama Masjid Delhi.',1629),
+          ('hazrat-nizamuddin-dargah','Hazrat Nizamuddin Dargah','more','✨','1,025 prompts for Hazrat Nizamuddin Dargah.',1630),
+          ('haji-ali-dargah','Haji Ali Dargah','more','✨','1,025 prompts for Haji Ali Dargah.',1631),
+          ('makkah-masjid','Makkah Masjid','more','✨','1,025 prompts for Makkah Masjid.',1632),
+          ('jamia-masjid-srinagar','Jamia Masjid Srinagar','more','✨','1,025 prompts for Jamia Masjid Srinagar.',1633),
+          ('hazratbal-shrine','Hazratbal Shrine','more','✨','1,025 prompts for Hazratbal Shrine.',1634),
+          ('salim-chishti-dargah','Salim Chishti Dargah','more','✨','1,025 prompts for Salim Chishti Dargah.',1635),
+          ('jama-masjid-ahmedabad','Jama Masjid Ahmedabad','more','✨','1,025 prompts for Jama Masjid Ahmedabad.',1636),
+          ('taj-ul-masajid','Taj-ul-Masajid','more','✨','1,025 prompts for Taj-ul-Masajid.',1637),
+          ('cheraman-juma-masjid','Cheraman Juma Masjid','more','✨','1,025 prompts for Cheraman Juma Masjid.',1638),
+          ('khajuraho-temples','Khajuraho Temples','travel-trips','✈️','1,025 prompts for Khajuraho Temples.',1639),
+          ('sun-temple-modhera','Sun Temple Modhera','more','✨','1,025 prompts for Sun Temple Modhera.',1640),
+          ('martand-sun-temple','Martand Sun Temple','create','🎨','1,025 prompts for Martand Sun Temple.',1641),
+          ('manimahesh-temple','Manimahesh Temple','more','✨','1,025 prompts for Manimahesh Temple.',1642),
+          ('chamunda-devi-temple','Chamunda Devi Temple','more','✨','1,025 prompts for Chamunda Devi Temple.',1643),
+          ('jwalamukhi-temple','Jwalamukhi Temple','more','✨','1,025 prompts for Jwalamukhi Temple.',1644),
+          ('bajreshwari-temple','Bajreshwari Temple','more','✨','1,025 prompts for Bajreshwari Temple.',1645),
+          ('chintpurni-temple','Chintpurni Temple','more','✨','1,025 prompts for Chintpurni Temple.',1646),
+          ('naina-devi-temple','Naina Devi Temple','more','✨','1,025 prompts for Naina Devi Temple.',1647),
+          ('mansa-devi-temple','Mansa Devi Temple','more','✨','1,025 prompts for Mansa Devi Temple.',1648),
+          ('chandi-devi-temple','Chandi Devi Temple','more','✨','1,025 prompts for Chandi Devi Temple.',1649),
+          ('daksha-mahadev-temple','Daksha Mahadev Temple','more','✨','1,025 prompts for Daksha Mahadev Temple.',1650) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave66_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('sacred-heart-cathedral-delhi','st-pauls-cathedral-kolkata','bandel-church','jama-masjid-delhi','hazrat-nizamuddin-dargah','haji-ali-dargah','makkah-masjid','jamia-masjid-srinagar','hazratbal-shrine','salim-chishti-dargah','jama-masjid-ahmedabad','taj-ul-masajid','cheraman-juma-masjid','khajuraho-temples','sun-temple-modhera','martand-sun-temple','manimahesh-temple','chamunda-devi-temple','jwalamukhi-temple','bajreshwari-temple','chintpurni-temple','naina-devi-temple','mansa-devi-temple','chandi-devi-temple','daksha-mahadev-temple');
+          COMMIT;
+          EOSQL
