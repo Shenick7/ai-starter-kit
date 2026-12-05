@@ -1,6 +1,7 @@
-name: Check ingest queue + drain verification (one-off read-only)
+name: Check ingest queue (one-off read-only)
 
-# Sweeper drain re-check: queue totals + per-category live counts for this run's 20 uploads.
+# One-off read-only: wave-7 drain check + queue totals.
+# Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 # Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
 on:
@@ -13,13 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Queue totals + per-category drain check (read-only)
+      - name: Wave 7 categories + queue (read-only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('ukrainian-language','slovak-language','ladino-language','breton-language','neapolitan-language','faroese-language','scottish-gaelic-language','manx-language','latin-language','sicilian-language','frisian-language','low-german-language','romani-language') AND NOT retired GROUP BY category ORDER BY category;
           SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT 'prompts_rows=' || count(*) FROM prompts WHERE NOT retired;
-          SELECT 'cat=' || category || ' live=' || count(*) FILTER (WHERE NOT retired) || ' retired=' || count(*) FILTER (WHERE retired) || ' free=' || count(*) FILTER (WHERE is_free AND NOT retired) FROM prompts WHERE category IN ('zanskar-road-trip','munroe-island','shillong-cherrapunji-road-trip','gangtok-nathula-road-trip','kochi-munnar-road-trip','kochi-alleppey-road-trip','visakhapatnam-araku-road-trip','indore-mandu-road-trip','bhopal-pachmarhi-road-trip','kolkata-digha-road-trip','kolkata-darjeeling-road-trip','dehradun-mussoorie-road-trip','chandigarh-shimla-road-trip','arunachal-travel','manipur-travel','mizoram-travel','nagaland-travel','tripura-travel','uttar-pradesh-travel','daman-diu-travel') GROUP BY category ORDER BY category;
+          SELECT 'failed_recent=' || batch_id || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
           ROLLBACK;
           EOSQL
         env:
