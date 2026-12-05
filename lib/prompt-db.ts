@@ -341,14 +341,25 @@ export async function readCategory(sql: Sql, slug: string): Promise<DbCategory |
   return rows[0] || null;
 }
 
-export async function categorySitemapSlugs(sql: Sql, offset: number, limit: number): Promise<string[]> {
-  const rows = await sql<{ slug: string }[]>`
-    select slug from prompt_categories
-    where parent_slug is not null
-      and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT}
-    order by slug
+export type CategorySitemapEntry = { slug: string; lastmod: Date | null };
+
+// Complete categories with their real last-updated date: the newest
+// non-retired prompt in the category. One grouped query for the whole
+// file — never one query per category. prompt_categories has no timestamp
+// column of its own; prompts.created_at is the honest signal (the
+// migration timestamp for the original 1.1M rows, the landing time for
+// new waves, so Google can tell what just went live).
+export async function categorySitemapSlugs(sql: Sql, offset: number, limit: number): Promise<CategorySitemapEntry[]> {
+  const rows = await sql<{ slug: string; lastmod: Date | null }[]>`
+    select c.slug, max(p.created_at) as lastmod
+    from prompt_categories c
+    left join prompts p on p.category = c.slug and not p.retired
+    where c.parent_slug is not null
+      and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
+    group by c.slug
+    order by c.slug
     offset ${offset}
     limit ${limit}
   `;
-  return rows.map((r) => r.slug);
+  return rows;
 }
