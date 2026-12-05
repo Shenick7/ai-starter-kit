@@ -1,0 +1,45 @@
+name: insert-wave-328
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 328 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 328 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('chefs-knife','Chef''s Knife','more','✨','1,025 prompts for Chef''s Knife.',8176),
+          ('paring-knife','Paring Knife','more','✨','1,025 prompts for Paring Knife.',8177),
+          ('bread-knife','Bread Knife','more','✨','1,025 prompts for Bread Knife.',8178),
+          ('knife-sharpening','Knife Sharpening','more','✨','1,025 prompts for Knife Sharpening.',8179),
+          ('knife-storage','Knife Storage','more','✨','1,025 prompts for Knife Storage.',8180),
+          ('cutting-boards','Cutting Boards','more','✨','1,025 prompts for Cutting Boards.',8181),
+          ('wooden-spoons','Wooden Spoons','more','✨','1,025 prompts for Wooden Spoons.',8182),
+          ('spatulas','Spatulas','more','✨','1,025 prompts for Spatulas.',8183),
+          ('ladles','Ladles','more','✨','1,025 prompts for Ladles.',8184),
+          ('tongs','Tongs','more','✨','1,025 prompts for Tongs.',8185),
+          ('vegetable-peeler','Vegetable Peeler','more','✨','1,025 prompts for Vegetable Peeler.',8186),
+          ('grater-tools','Graters','more','✨','1,025 prompts for Graters.',8187),
+          ('mortar-pestle','Mortar and Pestle','home','🏠','1,025 prompts for Mortar and Pestle.',8188),
+          ('rolling-pin','Rolling Pin','more','✨','1,025 prompts for Rolling Pin.',8189),
+          ('belan-chakla','Belan and Chakla','more','✨','1,025 prompts for Belan and Chakla.',8190),
+          ('sieve-strainer','Sieve and Strainer','more','✨','1,025 prompts for Sieve and Strainer.',8191),
+          ('colander','Colander','more','✨','1,025 prompts for Colander.',8192),
+          ('whisk-tools','Whisks','more','✨','1,025 prompts for Whisks.',8193),
+          ('measuring-cups','Measuring Cups','more','✨','1,025 prompts for Measuring Cups.',8194),
+          ('measuring-spoons','Measuring Spoons','more','✨','1,025 prompts for Measuring Spoons.',8195),
+          ('kitchen-scale','Kitchen Scale','more','✨','1,025 prompts for Kitchen Scale.',8196),
+          ('kitchen-scissors','Kitchen Scissors','more','✨','1,025 prompts for Kitchen Scissors.',8197),
+          ('can-opener','Can Opener','more','✨','1,025 prompts for Can Opener.',8198),
+          ('bottle-opener','Bottle Opener','more','✨','1,025 prompts for Bottle Opener.',8199),
+          ('garlic-press','Garlic Press','more','✨','1,025 prompts for Garlic Press.',8200) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave328_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('chefs-knife','paring-knife','bread-knife','knife-sharpening','knife-storage','cutting-boards','wooden-spoons','spatulas','ladles','tongs','vegetable-peeler','grater-tools','mortar-pestle','rolling-pin','belan-chakla','sieve-strainer','colander','whisk-tools','measuring-cups','measuring-spoons','kitchen-scale','kitchen-scissors','can-opener','bottle-opener','garlic-press');
+          COMMIT;
+          EOSQL
