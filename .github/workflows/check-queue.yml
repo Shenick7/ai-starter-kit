@@ -1,4 +1,4 @@
-name: insert-wave-88
+name: insert-wave-154
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 88 category rows
+      - name: Insert Wave 154 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 88 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 154 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('copywriter','Copywriter','more','✨','1,025 prompts for Copywriter.',2176),
-          ('proofreader','Proofreader','more','✨','1,025 prompts for Proofreader.',2177),
-          ('editor-book','Book Editor','life','🌱','1,025 prompts for Book Editor.',2178),
-          ('translator','Translator','more','✨','1,025 prompts for Translator.',2179),
-          ('interpreter','Interpreter','more','✨','1,025 prompts for Interpreter.',2180),
-          ('subtitler','Subtitler','more','✨','1,025 prompts for Subtitler.',2181),
-          ('barber','Barber','more','✨','1,025 prompts for Barber.',2182),
-          ('beautician','Beautician','more','✨','1,025 prompts for Beautician.',2183),
-          ('spa-therapist','Spa Therapist','more','✨','1,025 prompts for Spa Therapist.',2184),
-          ('massage-therapist','Massage Therapist','more','✨','1,025 prompts for Massage Therapist.',2185),
-          ('mehndi-artist','Mehndi Artist','create','🎨','1,025 prompts for Mehndi Artist.',2186),
-          ('florist','Florist','more','✨','1,025 prompts for Florist.',2187),
-          ('toy-maker','Toy Maker','more','✨','1,025 prompts for Toy Maker.',2188),
-          ('doll-maker','Doll Maker','more','✨','1,025 prompts for Doll Maker.',2189),
-          ('kite-maker','Kite Maker','more','✨','1,025 prompts for Kite Maker.',2190),
-          ('public-relations-officer','Public Relations Officer','family','👨‍👩‍👧','1,025 prompts for Public Relations Officer.',2191),
-          ('blacksmith','Blacksmith','more','✨','1,025 prompts for Blacksmith.',2192),
-          ('goldsmith','Goldsmith','money','💰','1,025 prompts for Goldsmith.',2193),
-          ('silversmith','Silversmith','more','✨','1,025 prompts for Silversmith.',2194),
-          ('locksmith','Locksmith','more','✨','1,025 prompts for Locksmith.',2195),
-          ('key-maker','Key Maker','more','✨','1,025 prompts for Key Maker.',2196),
-          ('watchmaker','Watchmaker','more','✨','1,025 prompts for Watchmaker.',2197),
-          ('shoemaker','Shoemaker','more','✨','1,025 prompts for Shoemaker.',2198),
-          ('cobbler','Cobbler','more','✨','1,025 prompts for Cobbler.',2199),
-          ('leather-worker','Leather Worker','more','✨','1,025 prompts for Leather Worker.',2200) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave88_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('copywriter','proofreader','editor-book','translator','interpreter','subtitler','barber','beautician','spa-therapist','massage-therapist','mehndi-artist','florist','toy-maker','doll-maker','kite-maker','public-relations-officer','blacksmith','goldsmith','silversmith','locksmith','key-maker','watchmaker','shoemaker','cobbler','leather-worker');
+          ('indigestion','Indigestion','more','✨','1,025 prompts for Indigestion.',3826),
+          ('gallstones','Gallstones','more','✨','1,025 prompts for Gallstones.',3827),
+          ('appendicitis','Appendicitis','more','✨','1,025 prompts for Appendicitis.',3828),
+          ('hernia','Hernia','more','✨','1,025 prompts for Hernia.',3829),
+          ('fatty-liver','Fatty Liver','more','✨','1,025 prompts for Fatty Liver.',3830),
+          ('cirrhosis','Cirrhosis','more','✨','1,025 prompts for Cirrhosis.',3831),
+          ('pancreatitis','Pancreatitis','more','✨','1,025 prompts for Pancreatitis.',3832),
+          ('ulcerative-colitis','Ulcerative Colitis','more','✨','1,025 prompts for Ulcerative Colitis.',3833),
+          ('crohns-disease','Crohn''s Disease','more','✨','1,025 prompts for Crohn''s Disease.',3834),
+          ('diverticulitis','Diverticulitis','more','✨','1,025 prompts for Diverticulitis.',3835),
+          ('anal-fissure','Anal Fissure','more','✨','1,025 prompts for Anal Fissure.',3836),
+          ('fistula','Fistula (Anal Fistula)','more','✨','1,025 prompts for Fistula (Anal Fistula).',3837),
+          ('gluten-intolerance','Gluten Intolerance','more','✨','1,025 prompts for Gluten Intolerance.',3838),
+          ('lactose-intolerance','Lactose Intolerance','more','✨','1,025 prompts for Lactose Intolerance.',3839),
+          ('bronchitis','Bronchitis','more','✨','1,025 prompts for Bronchitis.',3840),
+          ('pneumonia','Pneumonia','more','✨','1,025 prompts for Pneumonia.',3841),
+          ('sinusitis','Sinusitis','more','✨','1,025 prompts for Sinusitis.',3842),
+          ('tonsillitis','Tonsillitis','more','✨','1,025 prompts for Tonsillitis.',3843),
+          ('tuberculosis','Tuberculosis (TB)','more','✨','1,025 prompts for Tuberculosis (TB).',3844),
+          ('copd','COPD','more','✨','1,025 prompts for COPD.',3845),
+          ('allergic-rhinitis','Allergic Rhinitis','more','✨','1,025 prompts for Allergic Rhinitis.',3846),
+          ('whooping-cough','Whooping Cough','more','✨','1,025 prompts for Whooping Cough.',3847),
+          ('flu','Flu (Influenza)','more','✨','1,025 prompts for Flu (Influenza).',3848),
+          ('persistent-cough','Persistent Cough','more','✨','1,025 prompts for Persistent Cough.',3849),
+          ('sore-throat','Sore Throat','more','✨','1,025 prompts for Sore Throat.',3850) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave154_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('indigestion','gallstones','appendicitis','hernia','fatty-liver','cirrhosis','pancreatitis','ulcerative-colitis','crohns-disease','diverticulitis','anal-fissure','fistula','gluten-intolerance','lactose-intolerance','bronchitis','pneumonia','sinusitis','tonsillitis','tuberculosis','copd','allergic-rhinitis','whooping-cough','flu','persistent-cough','sore-throat');
           COMMIT;
           EOSQL
