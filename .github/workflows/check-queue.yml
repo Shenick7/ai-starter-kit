@@ -1,0 +1,45 @@
+name: insert-wave-222
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 222 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 222 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('cold-storage-business','Cold Storage Business','work','💼','1,025 prompts for Cold Storage Business.',5526),
+          ('parking-business','Parking Business','work','💼','1,025 prompts for Parking Business.',5527),
+          ('aerobics-centre-business','Aerobics Centre Business','work','💼','1,025 prompts for Aerobics Centre Business.',5528),
+          ('pilates-studio-business','Pilates Studio Business','work','💼','1,025 prompts for Pilates Studio Business.',5529),
+          ('zumba-studio-business','Zumba Studio Business','work','💼','1,025 prompts for Zumba Studio Business.',5530),
+          ('drum-classes-business','Drum Classes Business','work','💼','1,025 prompts for Drum Classes Business.',5531),
+          ('painting-classes-business','Painting Classes Business','work','💼','1,025 prompts for Painting Classes Business.',5532),
+          ('spoken-english-institute','Spoken English Institute','learn','📚','1,025 prompts for Spoken English Institute.',5533),
+          ('typing-institute-business','Typing Institute Business','learn','📚','1,025 prompts for Typing Institute Business.',5534),
+          ('bridal-makeup-business','Bridal Makeup Business','work','💼','1,025 prompts for Bridal Makeup Business.',5535),
+          ('spa-business','Spa Business','work','💼','1,025 prompts for Spa Business.',5536),
+          ('tattoo-business','Tattoo Business','work','💼','1,025 prompts for Tattoo Business.',5537),
+          ('nail-salon-business','Nail Salon Business','work','💼','1,025 prompts for Nail Salon Business.',5538),
+          ('pet-grooming-business','Pet Grooming Business','work','💼','1,025 prompts for Pet Grooming Business.',5539),
+          ('veterinary-clinic-business','Veterinary Clinic Business','work','💼','1,025 prompts for Veterinary Clinic Business.',5540),
+          ('clinic-business','Clinic Business','work','💼','1,025 prompts for Clinic Business.',5541),
+          ('dental-clinic-business','Dental Clinic Business','health-body','💪','1,025 prompts for Dental Clinic Business.',5542),
+          ('physiotherapy-clinic','Physiotherapy Clinic Business','more','✨','1,025 prompts for Physiotherapy Clinic Business.',5543),
+          ('diagnostic-centre-business','Diagnostic Centre Business','work','💼','1,025 prompts for Diagnostic Centre Business.',5544),
+          ('pathology-lab-business','Pathology Lab Business','work','💼','1,025 prompts for Pathology Lab Business.',5545),
+          ('exam-coaching-business','Exam Coaching Business','learn','📚','1,025 prompts for Exam Coaching Business.',5546),
+          ('babysitting-business','Babysitting Business','health-body','💪','1,025 prompts for Babysitting Business.',5547),
+          ('elderly-care-business','Elderly Care Business','work','💼','1,025 prompts for Elderly Care Business.',5548),
+          ('home-nursing-business','Home Nursing Business','home','🏠','1,025 prompts for Home Nursing Business.',5549),
+          ('ambulance-business','Ambulance Business','work','💼','1,025 prompts for Ambulance Business.',5550) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave222_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('cold-storage-business','parking-business','aerobics-centre-business','pilates-studio-business','zumba-studio-business','drum-classes-business','painting-classes-business','spoken-english-institute','typing-institute-business','bridal-makeup-business','spa-business','tattoo-business','nail-salon-business','pet-grooming-business','veterinary-clinic-business','clinic-business','dental-clinic-business','physiotherapy-clinic','diagnostic-centre-business','pathology-lab-business','exam-coaching-business','babysitting-business','elderly-care-business','home-nursing-business','ambulance-business');
+          COMMIT;
+          EOSQL
