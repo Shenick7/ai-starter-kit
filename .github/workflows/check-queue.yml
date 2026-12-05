@@ -1,4 +1,4 @@
-name: check-drain-27286
+name: check-batch287
 
 on:
   workflow_dispatch:
@@ -7,12 +7,13 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Check drain
+      - name: Check batch results wave 287
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'total_accepted=' || COALESCE(SUM((result->>'accepted')::int),0) || ' total_received=' || COALESCE(SUM((result->>'received')::int),0) || ' batches=' || count(*) FROM ingest_queue WHERE batch_id IN ('9c0c1b2a-51e4-4764-9115-f38d7e7f6a49','cda49e99-bcd4-4370-b5e3-fee4b5a2ac1d','8cb920b4-dc2c-4a94-b220-24e901bfcbec','ef348ea9-dce8-4586-814c-ad1406ac45b3','a7dfa61d-fd42-43fb-8fa8-3b75d5fb79e1','880b2ae5-7ddb-4fe1-8b66-cf61b931667e','2faa6e5c-ff1a-4d70-b2cf-b1121bd0f1c3','fc678635-8609-4128-af9b-1f2f63129195','4a72977a-73ba-4a23-aed0-7d547b3dd8e9','4b3aaa7d-2824-4e36-8a27-b36058a4f87d','8f777ee5-7a12-446a-bd98-d402bf92205e','d84f4c7f-f42b-407c-becc-10717e149679','576fbd4c-9d2b-4337-9606-6649769e9d7f','92ece590-30c0-442e-90ce-5ac08437b885','e6aa9102-618f-489e-880c-37ab769fc609','265e981a-71db-43df-bad0-a471c3e37f4e','6de37bea-54eb-4b7f-8056-077d00688d71','81095f86-dbe4-4a71-8be8-6c99659d2ce5','0e15f771-779f-4ab1-a308-849b950719f4','15b2257d-3bc4-4ec8-b707-6ba82aad2d49','536f5b88-1d23-49cc-a6e1-2684ad9c7b5d','f0dd2e5a-f09f-41e9-80d6-eb016e92b369','7553370c-e3f5-4e56-a861-8ab2b5659bb8','71604717-3cd3-4fe1-a86c-dc51058470b8','2fa27e0f-7537-458b-8b56-27e91a4bc41b');
+          SELECT category, (result->>'accepted')::int AS accepted FROM ingest_queue WHERE batch_id IN ('9c0c1b2a-51e4-4764-9115-f38d7e7f6a49','cda49e99-bcd4-4370-b5e3-fee4b5a2ac1d','8cb920b4-dc2c-4a94-b220-24e901bfcbec','ef348ea9-dce8-4586-814c-ad1406ac45b3','a7dfa61d-fd42-43fb-8fa8-3b75d5fb79e1','880b2ae5-7ddb-4fe1-8b66-cf61b931667e','2faa6e5c-ff1a-4d70-b2cf-b1121bd0f1c3','fc678635-8609-4128-af9b-1f2f63129195','4a72977a-73ba-4a23-aed0-7d547b3dd8e9','4b3aaa7d-2824-4e36-8a27-b36058a4f87d','8f777ee5-7a12-446a-bd98-d402bf92205e','d84f4c7f-f42b-407c-becc-10717e149679','576fbd4c-9d2b-4337-9606-6649769e9d7f','92ece590-30c0-442e-90ce-5ac08437b885','e6aa9102-618f-489e-880c-37ab769fc609','265e981a-71db-43df-bad0-a471c3e37f4e','6de37bea-54eb-4b7f-8056-077d00688d71','81095f86-dbe4-4a71-8be8-6c99659d2ce5','0e15f771-779f-4ab1-a308-849b950719f4','15b2257d-3bc4-4ec8-b707-6ba82aad2d49','536f5b88-1d23-49cc-a6e1-2684ad9c7b5d','f0dd2e5a-f09f-41e9-80d6-eb016e92b369','7553370c-e3f5-4e56-a861-8ab2b5659bb8','71604717-3cd3-4fe1-a86c-dc51058470b8','2fa27e0f-7537-458b-8b56-27e91a4bc41b') AND (result->>'accepted')::int < 1025 ORDER BY accepted ASC;
           ROLLBACK;
           EOSQL
