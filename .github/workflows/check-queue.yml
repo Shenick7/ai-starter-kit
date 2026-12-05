@@ -1,0 +1,45 @@
+name: insert-wave-129
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 129 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 129 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('zip-lining','Zip Lining','more','✨','1,025 prompts for Zip Lining.',3201),
+          ('hang-gliding','Hang Gliding','more','✨','1,025 prompts for Hang Gliding.',3202),
+          ('paramotoring','Paramotoring','more','✨','1,025 prompts for Paramotoring.',3203),
+          ('hot-air-ballooning','Hot Air Ballooning','more','✨','1,025 prompts for Hot Air Ballooning.',3204),
+          ('zorbing','Zorbing','more','✨','1,025 prompts for Zorbing.',3205),
+          ('canyoning','Canyoning','more','✨','1,025 prompts for Canyoning.',3206),
+          ('abseiling','Abseiling','more','✨','1,025 prompts for Abseiling.',3207),
+          ('via-ferrata','Via Ferrata','more','✨','1,025 prompts for Via Ferrata.',3208),
+          ('ice-climbing','Ice Climbing','more','✨','1,025 prompts for Ice Climbing.',3209),
+          ('sandboarding','Sandboarding','more','✨','1,025 prompts for Sandboarding.',3210),
+          ('jet-skiing','Jet Skiing','more','✨','1,025 prompts for Jet Skiing.',3211),
+          ('wakeboarding','Wakeboarding','more','✨','1,025 prompts for Wakeboarding.',3212),
+          ('water-skiing','Water Skiing','more','✨','1,025 prompts for Water Skiing.',3213),
+          ('kitesurfing','Kitesurfing','sports-fitness','🏅','1,025 prompts for Kitesurfing.',3214),
+          ('windsurfing','Windsurfing','sports-fitness','🏅','1,025 prompts for Windsurfing.',3215),
+          ('paddleboarding','Paddleboarding','more','✨','1,025 prompts for Paddleboarding.',3216),
+          ('bodyboarding','Bodyboarding','more','✨','1,025 prompts for Bodyboarding.',3217),
+          ('cliff-diving','Cliff Diving','more','✨','1,025 prompts for Cliff Diving.',3218),
+          ('base-jumping','BASE Jumping','more','✨','1,025 prompts for BASE Jumping.',3219),
+          ('wingsuit-flying','Wingsuit Flying','more','✨','1,025 prompts for Wingsuit Flying.',3220),
+          ('dune-bashing','Dune Bashing','more','✨','1,025 prompts for Dune Bashing.',3221),
+          ('snowboarding','Snowboarding','more','✨','1,025 prompts for Snowboarding.',3222),
+          ('netball','Netball','more','✨','1,025 prompts for Netball.',3223),
+          ('korfball','Korfball','more','✨','1,025 prompts for Korfball.',3224),
+          ('dodgeball','Dodgeball','more','✨','1,025 prompts for Dodgeball.',3225) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave129_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('zip-lining','hang-gliding','paramotoring','hot-air-ballooning','zorbing','canyoning','abseiling','via-ferrata','ice-climbing','sandboarding','jet-skiing','wakeboarding','water-skiing','kitesurfing','windsurfing','paddleboarding','bodyboarding','cliff-diving','base-jumping','wingsuit-flying','dune-bashing','snowboarding','netball','korfball','dodgeball');
+          COMMIT;
+          EOSQL
