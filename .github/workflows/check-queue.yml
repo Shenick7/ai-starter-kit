@@ -1,0 +1,45 @@
+name: insert-wave-334
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 334 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 334 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('using-acid-in-cooking','Using Acid in Cooking','food','🍳','1,025 prompts for Using Acid in Cooking.',8326),
+          ('layering-flavours','Layering Flavours','more','✨','1,025 prompts for Layering Flavours.',8327),
+          ('whipping-cream','Whipping Cream','more','✨','1,025 prompts for Whipping Cream.',8328),
+          ('making-caramel','Making Caramel','more','✨','1,025 prompts for Making Caramel.',8329),
+          ('making-chutney-powder','Making Chutney Powder','more','✨','1,025 prompts for Making Chutney Powder.',8330),
+          ('making-almond-paste','Making Almond Paste','more','✨','1,025 prompts for Making Almond Paste.',8331),
+          ('making-dry-fruit-powder','Making Dry Fruit Powder','more','✨','1,025 prompts for Making Dry Fruit Powder.',8332),
+          ('making-rose-water','Making Rose Water','more','✨','1,025 prompts for Making Rose Water.',8333),
+          ('making-saffron-milk','Making Saffron Milk','more','✨','1,025 prompts for Making Saffron Milk.',8334),
+          ('making-gulkand','Making Gulkand','more','✨','1,025 prompts for Making Gulkand.',8335),
+          ('making-vanilla-extract','Making Vanilla Extract','more','✨','1,025 prompts for Making Vanilla Extract.',8336),
+          ('dum-cooking','Dum Cooking','food','🍳','1,025 prompts for Dum Cooking.',8337),
+          ('handi-cooking','Handi Cooking','food','🍳','1,025 prompts for Handi Cooking.',8338),
+          ('earthen-pot-cooking','Earthen Pot Cooking','food','🍳','1,025 prompts for Earthen Pot Cooking.',8339),
+          ('iron-kadai-cooking','Iron Kadai Cooking','food','🍳','1,025 prompts for Iron Kadai Cooking.',8340),
+          ('stone-grinding','Stone Grinding','more','✨','1,025 prompts for Stone Grinding.',8341),
+          ('charcoal-cooking','Charcoal Cooking','food','🍳','1,025 prompts for Charcoal Cooking.',8342),
+          ('wood-fire-cooking','Wood Fire Cooking','food','🍳','1,025 prompts for Wood Fire Cooking.',8343),
+          ('solar-cooking','Solar Cooking','food','🍳','1,025 prompts for Solar Cooking.',8344),
+          ('cooking-on-sigri','Cooking on a Sigri','food','🍳','1,025 prompts for Cooking on a Sigri.',8345),
+          ('chulha-cooking','Chulha Cooking','food','🍳','1,025 prompts for Chulha Cooking.',8346),
+          ('using-banana-leaf','Using Banana Leaf','more','✨','1,025 prompts for Using Banana Leaf.',8347),
+          ('dum-pukht','Dum Pukht','more','✨','1,025 prompts for Dum Pukht.',8348),
+          ('drying-herbs','Drying Herbs','more','✨','1,025 prompts for Drying Herbs.',8349),
+          ('dehydrating-food','Dehydrating Food','food','🍳','1,025 prompts for Dehydrating Food.',8350) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave334_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('using-acid-in-cooking','layering-flavours','whipping-cream','making-caramel','making-chutney-powder','making-almond-paste','making-dry-fruit-powder','making-rose-water','making-saffron-milk','making-gulkand','making-vanilla-extract','dum-cooking','handi-cooking','earthen-pot-cooking','iron-kadai-cooking','stone-grinding','charcoal-cooking','wood-fire-cooking','solar-cooking','cooking-on-sigri','chulha-cooking','using-banana-leaf','dum-pukht','drying-herbs','dehydrating-food');
+          COMMIT;
+          EOSQL
