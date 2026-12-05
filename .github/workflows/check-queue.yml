@@ -1,36 +1,22 @@
-name: Check Range A 30 held drain v2 (one-off READ ONLY)
-
-# One-off READ ONLY (v2 — fixed: prompts table has no sort_order column;
-# free counts come from prompt_categories.free_count, updated by stats
-# refresh). Verify the 30 Range A held categories (published ~15:36-15:41
-# IST, 5 Dec) have drained into the prompts table, and get the overall
-# complete-category count. No writes. Temp branch only.
-# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+name: sweeper-1545
 
 on:
-  push:
-    branches:
-      - check-queue-20261203
+  workflow_dispatch:
 
 jobs:
-  check-held30-drain-v2:
+  check-queue:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Check 30 held drain
-        run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
-          -- BEGIN READ ONLY
-          BEGIN READ ONLY;
-          SELECT 'held30=' || category || '|' || count(*) FROM prompts WHERE category IN ('thadou-language','lotha-language','pali-language','kullui-language','bhilali-language','sylheti-language','prakrit-language','kokborok-language','dari-language','balochi-language','mandeali-language','rangpuri-language','irula-language','angami-language','ladakhi-language','vaiphei-language','paniya-language','badaga-language','malvani-language','chittagonian-language','dakhini-language','rajbanshi-language','kathiawadi-language','monpa-language','kandeshi-language','tulu-language','brahui-language','varhadi-language','kodava-language','beary-language') GROUP BY category ORDER BY category;
-          SELECT 'held30_complete=' || count(*) FROM (SELECT category FROM prompts WHERE category IN ('thadou-language','lotha-language','pali-language','kullui-language','bhilali-language','sylheti-language','prakrit-language','kokborok-language','dari-language','balochi-language','mandeali-language','rangpuri-language','irula-language','angami-language','ladakhi-language','vaiphei-language','paniya-language','badaga-language','malvani-language','chittagonian-language','dakhini-language','rajbanshi-language','kathiawadi-language','monpa-language','kandeshi-language','tulu-language','brahui-language','varhadi-language','kodava-language','beary-language') GROUP BY category HAVING count(*) >= 1025) t;
-          SELECT 'held30_total_prompts=' || count(*) FROM prompts WHERE category IN ('thadou-language','lotha-language','pali-language','kullui-language','bhilali-language','sylheti-language','prakrit-language','kokborok-language','dari-language','balochi-language','mandeali-language','rangpuri-language','irula-language','angami-language','ladakhi-language','vaiphei-language','paniya-language','badaga-language','malvani-language','chittagonian-language','dakhini-language','rajbanshi-language','kathiawadi-language','monpa-language','kandeshi-language','tulu-language','brahui-language','varhadi-language','kodava-language','beary-language');
-          SELECT 'held30_stats=' || slug || '|pc=' || prompt_count || '|fc=' || free_count FROM prompt_categories WHERE slug IN ('thadou-language','lotha-language','pali-language','kullui-language','bhilali-language','sylheti-language','prakrit-language','kokborok-language','dari-language','balochi-language','mandeali-language','rangpuri-language','irula-language','angami-language','ladakhi-language','vaiphei-language','paniya-language','badaga-language','malvani-language','chittagonian-language','dakhini-language','rajbanshi-language','kathiawadi-language','monpa-language','kandeshi-language','tulu-language','brahui-language','varhadi-language','kodava-language','beary-language') ORDER BY slug;
-          SELECT 'complete_cats=' || count(*) FROM prompt_categories WHERE prompt_count >= 1025 AND free_count >= 25;
-          SELECT 'prompts_rows=' || count(*) FROM prompts;
-          SELECT 'queue_by_status=' || status || ':' || count(*) FROM ingest_queue GROUP BY status ORDER BY status;
-          ROLLBACK;
-          -- END READ ONLY
-          SQL
+      - name: Queue + batch status (read-only)
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id::text LIKE 'a88034ff%' OR batch_id::text LIKE '2a922cac%' OR batch_id::text LIKE '0b5f98c8%' OR batch_id::text LIKE 'be393a7e%' OR batch_id::text LIKE '8957a3cf%' ORDER BY updated_at DESC;
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('panch-kailash','buddhist-circuit','jain-circuit','sikh-circuit','sufi-circuit') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
+          ROLLBACK;
+          EOSQL
