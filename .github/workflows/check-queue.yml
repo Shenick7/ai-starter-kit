@@ -1,0 +1,45 @@
+name: insert-wave-200
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 200 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 200 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('boston-city','Boston','more','✨','1,025 prompts for Boston.',4976),
+          ('washington-dc-city','Washington DC','more','✨','1,025 prompts for Washington DC.',4977),
+          ('seattle-city','Seattle','more','✨','1,025 prompts for Seattle.',4978),
+          ('honolulu-city','Honolulu','more','✨','1,025 prompts for Honolulu.',4979),
+          ('mexico-city','Mexico City','more','✨','1,025 prompts for Mexico City.',4980),
+          ('cancun-city','Cancun','more','✨','1,025 prompts for Cancun.',4981),
+          ('rio-de-janeiro-city','Rio de Janeiro','more','✨','1,025 prompts for Rio de Janeiro.',4982),
+          ('sao-paulo-city','Sao Paulo','more','✨','1,025 prompts for Sao Paulo.',4983),
+          ('buenos-aires-city','Buenos Aires','more','✨','1,025 prompts for Buenos Aires.',4984),
+          ('santiago-city','Santiago','more','✨','1,025 prompts for Santiago.',4985),
+          ('lima-city','Lima','more','✨','1,025 prompts for Lima.',4986),
+          ('bogota-city','Bogota','more','✨','1,025 prompts for Bogota.',4987),
+          ('cape-town-city','Cape Town','more','✨','1,025 prompts for Cape Town.',4988),
+          ('johannesburg-city','Johannesburg','more','✨','1,025 prompts for Johannesburg.',4989),
+          ('nairobi-city','Nairobi','more','✨','1,025 prompts for Nairobi.',4990),
+          ('marrakech-city','Marrakech','more','✨','1,025 prompts for Marrakech.',4991),
+          ('tel-aviv-city','Tel Aviv','more','✨','1,025 prompts for Tel Aviv.',4992),
+          ('jerusalem-city','Jerusalem','more','✨','1,025 prompts for Jerusalem.',4993),
+          ('doha-city','Doha','more','✨','1,025 prompts for Doha.',4994),
+          ('abu-dhabi-city','Abu Dhabi','more','✨','1,025 prompts for Abu Dhabi.',4995),
+          ('muscat-city','Muscat','more','✨','1,025 prompts for Muscat.',4996),
+          ('kathmandu-city','Kathmandu','more','✨','1,025 prompts for Kathmandu.',4997),
+          ('colombo-city','Colombo','more','✨','1,025 prompts for Colombo.',4998),
+          ('thimphu-city','Thimphu','more','✨','1,025 prompts for Thimphu.',4999),
+          ('dhaka-city','Dhaka','more','✨','1,025 prompts for Dhaka.',5000) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave200_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('boston-city','washington-dc-city','seattle-city','honolulu-city','mexico-city','cancun-city','rio-de-janeiro-city','sao-paulo-city','buenos-aires-city','santiago-city','lima-city','bogota-city','cape-town-city','johannesburg-city','nairobi-city','marrakech-city','tel-aviv-city','jerusalem-city','doha-city','abu-dhabi-city','muscat-city','kathmandu-city','colombo-city','thimphu-city','dhaka-city');
+          COMMIT;
+          EOSQL
