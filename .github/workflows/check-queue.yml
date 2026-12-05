@@ -1,4 +1,4 @@
-name: sweeper-1700-drain
+name: sweeper-1700-drain2
 
 on:
   workflow_dispatch:
