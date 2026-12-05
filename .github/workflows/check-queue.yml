@@ -1,4 +1,4 @@
-name: insert-wave-223
+name: insert-wave-325
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 223 category rows
+      - name: Insert Wave 325 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 223 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 325 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('real-estate-agency','Real Estate Agency Business','life','🌱','1,025 prompts for Real Estate Agency Business.',5551),
-          ('interior-design-business','Interior Design Business','work','💼','1,025 prompts for Interior Design Business.',5552),
-          ('construction-business','Construction Business','work','💼','1,025 prompts for Construction Business.',5553),
-          ('renovation-business','Renovation Business','work','💼','1,025 prompts for Renovation Business.',5554),
-          ('gardening-service-business','Gardening Service Business','home','🏠','1,025 prompts for Gardening Service Business.',5555),
-          ('car-wash-business','Car Wash Business','work','💼','1,025 prompts for Car Wash Business.',5556),
-          ('car-detailing-business','Car Detailing Business','work','💼','1,025 prompts for Car Detailing Business.',5557),
-          ('bike-mechanic-business','Bike Mechanic Business','work','💼','1,025 prompts for Bike Mechanic Business.',5558),
-          ('car-mechanic-business','Car Mechanic Business','work','💼','1,025 prompts for Car Mechanic Business.',5559),
-          ('appliance-repair-business','Appliance Repair Business','home','🏠','1,025 prompts for Appliance Repair Business.',5560),
-          ('tv-repair-business','TV Repair Business','home','🏠','1,025 prompts for TV Repair Business.',5561),
-          ('dropshipping-business','Dropshipping Business','work','💼','1,025 prompts for Dropshipping Business.',5562),
-          ('print-on-demand-business','Print on Demand Business','work','💼','1,025 prompts for Print on Demand Business.',5563),
-          ('affiliate-marketing-business','Affiliate Marketing Business','work','💼','1,025 prompts for Affiliate Marketing Business.',5564),
-          ('amazon-seller-business','Amazon Seller Business','work','💼','1,025 prompts for Amazon Seller Business.',5565),
-          ('flipkart-seller-business','Flipkart Seller Business','work','💼','1,025 prompts for Flipkart Seller Business.',5566),
-          ('meesho-seller-business','Meesho Seller Business','work','💼','1,025 prompts for Meesho Seller Business.',5567),
-          ('etsy-seller-business','Etsy Seller Business','work','💼','1,025 prompts for Etsy Seller Business.',5568),
-          ('instagram-shop-business','Instagram Shop Business','money','💰','1,025 prompts for Instagram Shop Business.',5569),
-          ('whatsapp-business-store','WhatsApp Store Business','work','💼','1,025 prompts for WhatsApp Store Business.',5570),
-          ('facebook-shop-business','Facebook Shop Business','money','💰','1,025 prompts for Facebook Shop Business.',5571),
-          ('online-reselling-business','Online Reselling Business','work','💼','1,025 prompts for Online Reselling Business.',5572),
-          ('digital-products-business','Digital Products Business','work','💼','1,025 prompts for Digital Products Business.',5573),
-          ('ebook-selling-business','Ebook Selling Business','work','💼','1,025 prompts for Ebook Selling Business.',5574),
-          ('online-course-business','Online Course Business','work','💼','1,025 prompts for Online Course Business.',5575) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave223_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('real-estate-agency','interior-design-business','construction-business','renovation-business','gardening-service-business','car-wash-business','car-detailing-business','bike-mechanic-business','car-mechanic-business','appliance-repair-business','tv-repair-business','dropshipping-business','print-on-demand-business','affiliate-marketing-business','amazon-seller-business','flipkart-seller-business','meesho-seller-business','etsy-seller-business','instagram-shop-business','whatsapp-business-store','facebook-shop-business','online-reselling-business','digital-products-business','ebook-selling-business','online-course-business');
+          ('peeling','Peeling Vegetables','more','✨','1,025 prompts for Peeling Vegetables.',8101),
+          ('deseeding','Deseeding','more','✨','1,025 prompts for Deseeding.',8102),
+          ('soaking','Soaking Ingredients','more','✨','1,025 prompts for Soaking Ingredients.',8103),
+          ('sprouting','Sprouting Pulses','more','✨','1,025 prompts for Sprouting Pulses.',8104),
+          ('parboiling','Parboiling','more','✨','1,025 prompts for Parboiling.',8105),
+          ('cutting-lemons','Cutting Lemons','more','✨','1,025 prompts for Cutting Lemons.',8106),
+          ('making-tomato-puree','Making Tomato Puree','more','✨','1,025 prompts for Making Tomato Puree.',8107),
+          ('making-ginger-garlic-paste','Ginger Garlic Paste','more','✨','1,025 prompts for Ginger Garlic Paste.',8108),
+          ('making-tamarind-pulp','Tamarind Pulp','more','✨','1,025 prompts for Tamarind Pulp.',8109),
+          ('making-coconut-milk','Coconut Milk','more','✨','1,025 prompts for Coconut Milk.',8110),
+          ('extracting-lemon-juice','Extracting Lemon Juice','food','🍳','1,025 prompts for Extracting Lemon Juice.',8111),
+          ('grinding-batter','Grinding Batter','more','✨','1,025 prompts for Grinding Batter.',8112),
+          ('making-buttermilk','Making Buttermilk','more','✨','1,025 prompts for Making Buttermilk.',8113),
+          ('making-butter','Making Butter','more','✨','1,025 prompts for Making Butter.',8114),
+          ('making-masala-powders','Making Masala Powders','more','✨','1,025 prompts for Making Masala Powders.',8115),
+          ('cake-decorating','Cake Decorating','more','✨','1,025 prompts for Cake Decorating.',8116),
+          ('pastry-making','Pastry Making','more','✨','1,025 prompts for Pastry Making.',8117),
+          ('pie-making','Pie Making','more','✨','1,025 prompts for Pie Making.',8118),
+          ('muffin-making','Muffin Making','more','✨','1,025 prompts for Muffin Making.',8119),
+          ('tart-making','Tart Making','create','🎨','1,025 prompts for Tart Making.',8120),
+          ('frosting-cakes','Frosting Cakes','more','✨','1,025 prompts for Frosting Cakes.',8121),
+          ('icing-techniques','Icing Techniques','more','✨','1,025 prompts for Icing Techniques.',8122),
+          ('piping-skills','Piping Skills','more','✨','1,025 prompts for Piping Skills.',8123),
+          ('eggless-baking','Eggless Baking','food','🍳','1,025 prompts for Eggless Baking.',8124),
+          ('baking-without-oven','Baking Without an Oven','food','🍳','1,025 prompts for Baking Without an Oven.',8125) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave325_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('peeling','deseeding','soaking','sprouting','parboiling','cutting-lemons','making-tomato-puree','making-ginger-garlic-paste','making-tamarind-pulp','making-coconut-milk','extracting-lemon-juice','grinding-batter','making-buttermilk','making-butter','making-masala-powders','cake-decorating','pastry-making','pie-making','muffin-making','tart-making','frosting-cakes','icing-techniques','piping-skills','eggless-baking','baking-without-oven');
           COMMIT;
           EOSQL
