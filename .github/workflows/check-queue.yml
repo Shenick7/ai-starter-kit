@@ -1,4 +1,4 @@
-name: insert-wave-70
+name: insert-wave-104
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 70 category rows
+      - name: Insert Wave 104 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 70 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 104 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('palani-padayatra','Palani Padayatra','travel-trips','✈️','1,025 prompts for Palani Padayatra.',1726),
-          ('kailash-mansarovar-yatra','Kailash Mansarovar Yatra','travel-trips','✈️','1,025 prompts for Kailash Mansarovar Yatra.',1727),
-          ('adi-kailash-yatra','Adi Kailash Yatra','travel-trips','✈️','1,025 prompts for Adi Kailash Yatra.',1728),
-          ('kinnaur-kailash-yatra','Kinnaur Kailash Yatra','travel-trips','✈️','1,025 prompts for Kinnaur Kailash Yatra.',1729),
-          ('machail-yatra','Machail Yatra','travel-trips','✈️','1,025 prompts for Machail Yatra.',1730),
-          ('sindhu-darshan','Sindhu Darshan','more','✨','1,025 prompts for Sindhu Darshan.',1731),
-          ('gangasagar-mela','Gangasagar Mela','more','✨','1,025 prompts for Gangasagar Mela.',1732),
-          ('sonpur-mela','Sonpur Mela','more','✨','1,025 prompts for Sonpur Mela.',1733),
-          ('medaram-jatara','Medaram Jatara','more','✨','1,025 prompts for Medaram Jatara.',1734),
-          ('hajj','Hajj','more','✨','1,025 prompts for Hajj.',1735),
-          ('umrah','Umrah','more','✨','1,025 prompts for Umrah.',1736),
-          ('ziyarat','Ziyarat','more','✨','1,025 prompts for Ziyarat.',1737),
-          ('jyotirlinga-yatra','Jyotirlinga Yatra','travel-trips','✈️','1,025 prompts for Jyotirlinga Yatra.',1738),
-          ('shakti-peeth-yatra','Shakti Peeth Yatra','travel-trips','✈️','1,025 prompts for Shakti Peeth Yatra.',1739),
-          ('navagraha-yatra','Navagraha Yatra','travel-trips','✈️','1,025 prompts for Navagraha Yatra.',1740),
-          ('arupadai-veedu','Arupadai Veedu','more','✨','1,025 prompts for Arupadai Veedu.',1741),
-          ('divya-desam','Divya Desam','more','✨','1,025 prompts for Divya Desam.',1742),
-          ('paadal-petra-sthalams','Paadal Petra Sthalams','life','🌱','1,025 prompts for Paadal Petra Sthalams.',1743),
-          ('pancha-bhoota-sthalams','Pancha Bhoota Sthalams','more','✨','1,025 prompts for Pancha Bhoota Sthalams.',1744),
-          ('pranayama','Pranayama','more','✨','1,025 prompts for Pranayama.',1745),
-          ('vipassana','Vipassana','more','✨','1,025 prompts for Vipassana.',1746),
-          ('anapanasati','Anapanasati','more','✨','1,025 prompts for Anapanasati.',1747),
-          ('trataka','Trataka','more','✨','1,025 prompts for Trataka.',1748),
-          ('satsang','Satsang','more','✨','1,025 prompts for Satsang.',1749),
-          ('pravachan','Pravachan','more','✨','1,025 prompts for Pravachan.',1750) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave70_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('palani-padayatra','kailash-mansarovar-yatra','adi-kailash-yatra','kinnaur-kailash-yatra','machail-yatra','sindhu-darshan','gangasagar-mela','sonpur-mela','medaram-jatara','hajj','umrah','ziyarat','jyotirlinga-yatra','shakti-peeth-yatra','navagraha-yatra','arupadai-veedu','divya-desam','paadal-petra-sthalams','pancha-bhoota-sthalams','pranayama','vipassana','anapanasati','trataka','satsang','pravachan');
+          ('world-geography','World Geography','learn','📚','1,025 prompts for World Geography.',2576),
+          ('climatology','Climatology','more','✨','1,025 prompts for Climatology.',2577),
+          ('oceanography','Oceanography','more','✨','1,025 prompts for Oceanography.',2578),
+          ('geomorphology','Geomorphology','more','✨','1,025 prompts for Geomorphology.',2579),
+          ('agriculture-geography','Agriculture Geography','learn','📚','1,025 prompts for Agriculture Geography.',2580),
+          ('population-geography','Population Geography','learn','📚','1,025 prompts for Population Geography.',2581),
+          ('map-reading','Map Reading','more','✨','1,025 prompts for Map Reading.',2582),
+          ('latitude-longitude','Latitude and Longitude','more','✨','1,025 prompts for Latitude and Longitude.',2583),
+          ('indian-rivers','Indian Rivers','more','✨','1,025 prompts for Indian Rivers.',2584),
+          ('indian-constitution','Indian Constitution','more','✨','1,025 prompts for Indian Constitution.',2585),
+          ('indian-polity','Indian Polity','more','✨','1,025 prompts for Indian Polity.',2586),
+          ('fundamental-rights','Fundamental Rights','health-body','💪','1,025 prompts for Fundamental Rights.',2587),
+          ('parliament-india','Parliament of India','more','✨','1,025 prompts for Parliament of India.',2588),
+          ('state-government','State Government','life','🌱','1,025 prompts for State Government.',2589),
+          ('local-government','Local Government','life','🌱','1,025 prompts for Local Government.',2590),
+          ('democracy','Democracy','more','✨','1,025 prompts for Democracy.',2591),
+          ('federalism','Federalism','more','✨','1,025 prompts for Federalism.',2592),
+          ('judiciary-india','Judiciary of India','more','✨','1,025 prompts for Judiciary of India.',2593),
+          ('election-process','Election Process','more','✨','1,025 prompts for Election Process.',2594),
+          ('panchayati-raj','Panchayati Raj','more','✨','1,025 prompts for Panchayati Raj.',2595),
+          ('constitutional-amendments','Constitutional Amendments','more','✨','1,025 prompts for Constitutional Amendments.',2596),
+          ('microeconomics','Microeconomics','learn','📚','1,025 prompts for Microeconomics.',2597),
+          ('macroeconomics','Macroeconomics','learn','📚','1,025 prompts for Macroeconomics.',2598),
+          ('indian-economy','Indian Economy','learn','📚','1,025 prompts for Indian Economy.',2599),
+          ('demand-supply','Demand and Supply','more','✨','1,025 prompts for Demand and Supply.',2600) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave104_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('world-geography','climatology','oceanography','geomorphology','agriculture-geography','population-geography','map-reading','latitude-longitude','indian-rivers','indian-constitution','indian-polity','fundamental-rights','parliament-india','state-government','local-government','democracy','federalism','judiciary-india','election-process','panchayati-raj','constitutional-amendments','microeconomics','macroeconomics','indian-economy','demand-supply');
           COMMIT;
           EOSQL
