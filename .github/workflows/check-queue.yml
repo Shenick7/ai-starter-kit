@@ -1,4 +1,4 @@
-name: insert-wave-67
+name: insert-wave-234
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 67 category rows
+      - name: Insert Wave 234 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 67 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 234 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('maya-devi-temple','Maya Devi Temple','more','✨','1,025 prompts for Maya Devi Temple.',1651),
-          ('neelkanth-mahadev-temple','Neelkanth Mahadev Temple','more','✨','1,025 prompts for Neelkanth Mahadev Temple.',1652),
-          ('kalkaji-temple','Kalkaji Temple','more','✨','1,025 prompts for Kalkaji Temple.',1653),
-          ('chhatarpur-temple','Chhatarpur Temple','more','✨','1,025 prompts for Chhatarpur Temple.',1654),
-          ('birla-mandir-delhi','Birla Mandir Delhi','more','✨','1,025 prompts for Birla Mandir Delhi.',1655),
-          ('akshardham-delhi','Akshardham Delhi','more','✨','1,025 prompts for Akshardham Delhi.',1656),
-          ('iskcon-temple-delhi','ISKCON Temple Delhi','more','✨','1,025 prompts for ISKCON Temple Delhi.',1657),
-          ('lotus-temple','Lotus Temple','more','✨','1,025 prompts for Lotus Temple.',1658),
-          ('solah-somvar-vrat','Solah Somvar Vrat','more','✨','1,025 prompts for Solah Somvar Vrat.',1659),
-          ('mangal-vrat','Mangal Vrat','more','✨','1,025 prompts for Mangal Vrat.',1660),
-          ('shani-vrat','Shani Vrat','more','✨','1,025 prompts for Shani Vrat.',1661),
-          ('santoshi-mata-vrat','Santoshi Mata Vrat','more','✨','1,025 prompts for Santoshi Mata Vrat.',1662),
-          ('vaibhav-lakshmi-vrat','Vaibhav Lakshmi Vrat','more','✨','1,025 prompts for Vaibhav Lakshmi Vrat.',1663),
-          ('jaya-parvati-vrat','Jaya Parvati Vrat','more','✨','1,025 prompts for Jaya Parvati Vrat.',1664),
-          ('gauri-vrat','Gauri Vrat','more','✨','1,025 prompts for Gauri Vrat.',1665),
-          ('purnima-vrat','Purnima Vrat','more','✨','1,025 prompts for Purnima Vrat.',1666),
-          ('amavasya-puja','Amavasya Puja','more','✨','1,025 prompts for Amavasya Puja.',1667),
-          ('somvati-amavasya','Somvati Amavasya','more','✨','1,025 prompts for Somvati Amavasya.',1668),
-          ('shraddha-rituals','Shraddha Rituals','more','✨','1,025 prompts for Shraddha Rituals.',1669),
-          ('pind-daan','Pind Daan','more','✨','1,025 prompts for Pind Daan.',1670),
-          ('tarpan','Tarpan','more','✨','1,025 prompts for Tarpan.',1671),
-          ('mundan-ceremony','Mundan Ceremony','more','✨','1,025 prompts for Mundan Ceremony.',1672),
-          ('vidyarambham','Vidyarambham','more','✨','1,025 prompts for Vidyarambham.',1673),
-          ('antyeshti','Antyeshti','more','✨','1,025 prompts for Antyeshti.',1674),
-          ('terahvi-ritual','Terahvi Ritual','more','✨','1,025 prompts for Terahvi Ritual.',1675) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave67_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('maya-devi-temple','neelkanth-mahadev-temple','kalkaji-temple','chhatarpur-temple','birla-mandir-delhi','akshardham-delhi','iskcon-temple-delhi','lotus-temple','solah-somvar-vrat','mangal-vrat','shani-vrat','santoshi-mata-vrat','vaibhav-lakshmi-vrat','jaya-parvati-vrat','gauri-vrat','purnima-vrat','amavasya-puja','somvati-amavasya','shraddha-rituals','pind-daan','tarpan','mundan-ceremony','vidyarambham','antyeshti','terahvi-ritual');
+          ('credit-card-rewards','Credit Card Rewards Basics','more','✨','1,025 prompts for Credit Card Rewards Basics.',5826),
+          ('credit-card-mistakes','Credit Card Mistakes to Avoid','more','✨','1,025 prompts for Credit Card Mistakes to Avoid.',5827),
+          ('upi-safety','UPI Safety Basics','money','💰','1,025 prompts for UPI Safety Basics.',5828),
+          ('online-fraud-awareness','Online Fraud Awareness','more','✨','1,025 prompts for Online Fraud Awareness.',5829),
+          ('bank-account-safety','Bank Account Safety Basics','money','💰','1,025 prompts for Bank Account Safety Basics.',5830),
+          ('atm-safety','ATM Safety Basics','life','🌱','1,025 prompts for ATM Safety Basics.',5831),
+          ('cheque-safety','Cheque Safety Basics','life','🌱','1,025 prompts for Cheque Safety Basics.',5832),
+          ('upi-fraud-complaint','UPI Fraud Complaint Guide','money','💰','1,025 prompts for UPI Fraud Complaint Guide.',5833),
+          ('refund-rights','Refund Rights Basics','more','✨','1,025 prompts for Refund Rights Basics.',5834),
+          ('warranty-claims','Warranty Claims Basics','more','✨','1,025 prompts for Warranty Claims Basics.',5835),
+          ('bill-negotiation','Bill Negotiation Basics','work','💼','1,025 prompts for Bill Negotiation Basics.',5836),
+          ('subscription-management','Subscription Management Basics','more','✨','1,025 prompts for Subscription Management Basics.',5837),
+          ('household-budget','Household Budget Basics','more','✨','1,025 prompts for Household Budget Basics.',5838),
+          ('festival-budget','Festival Budget Basics','faith','🪔','1,025 prompts for Festival Budget Basics.',5839),
+          ('wedding-budget','Wedding Budget Basics','family','👨‍👩‍👧','1,025 prompts for Wedding Budget Basics.',5840),
+          ('travel-budget','Travel Budget Basics','travel-trips','✈️','1,025 prompts for Travel Budget Basics.',5841),
+          ('education-budget','Education Budget Basics','more','✨','1,025 prompts for Education Budget Basics.',5842),
+          ('medical-budget','Medical Budget Basics','more','✨','1,025 prompts for Medical Budget Basics.',5843),
+          ('emergency-expenses','Emergency Expenses Planning','more','✨','1,025 prompts for Emergency Expenses Planning.',5844),
+          ('job-loss-finances','Job Loss Finances Guide','money','💰','1,025 prompts for Job Loss Finances Guide.',5845),
+          ('financial-planning-basics','Financial Planning Basics','more','✨','1,025 prompts for Financial Planning Basics.',5846),
+          ('pension-planning','Pension Planning Basics','more','✨','1,025 prompts for Pension Planning Basics.',5847),
+          ('estate-planning','Estate Planning Basics','more','✨','1,025 prompts for Estate Planning Basics.',5848),
+          ('trust-funds-basics','Trust Funds Basics','more','✨','1,025 prompts for Trust Funds Basics.',5849),
+          ('joint-account-basics','Joint Account Basics','money','💰','1,025 prompts for Joint Account Basics.',5850) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave234_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('credit-card-rewards','credit-card-mistakes','upi-safety','online-fraud-awareness','bank-account-safety','atm-safety','cheque-safety','upi-fraud-complaint','refund-rights','warranty-claims','bill-negotiation','subscription-management','household-budget','festival-budget','wedding-budget','travel-budget','education-budget','medical-budget','emergency-expenses','job-loss-finances','financial-planning-basics','pension-planning','estate-planning','trust-funds-basics','joint-account-basics');
           COMMIT;
           EOSQL
