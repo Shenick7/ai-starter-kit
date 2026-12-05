@@ -1,4 +1,4 @@
-name: insert-wave-293
+name: insert-wave-9
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 293 category rows
+      - name: Insert Wave 9 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 293 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 9 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('rock-music','Rock Music','create','🎨','1,025 prompts for Rock Music.',7301),
-          ('pop-music','Pop Music','create','🎨','1,025 prompts for Pop Music.',7302),
-          ('hip-hop-music','Hip Hop Music','create','🎨','1,025 prompts for Hip Hop Music.',7303),
-          ('edm-music','EDM Music','create','🎨','1,025 prompts for EDM Music.',7304),
-          ('lofi-music','Lo-Fi Music','create','🎨','1,025 prompts for Lo-Fi Music.',7305),
-          ('reggae-music','Reggae Music','create','🎨','1,025 prompts for Reggae Music.',7306),
-          ('blues-music','Blues Music','create','🎨','1,025 prompts for Blues Music.',7307),
-          ('country-music','Country Music','create','🎨','1,025 prompts for Country Music.',7308),
-          ('metal-music','Metal Music','create','🎨','1,025 prompts for Metal Music.',7309),
-          ('punk-music','Punk Music','create','🎨','1,025 prompts for Punk Music.',7310),
-          ('indie-music','Indie Music','create','🎨','1,025 prompts for Indie Music.',7311),
-          ('fusion-music','Fusion Music','create','🎨','1,025 prompts for Fusion Music.',7312),
-          ('rabindra-sangeet','Rabindra Sangeet','more','✨','1,025 prompts for Rabindra Sangeet.',7313),
-          ('bhangra-music','Bhangra Music','create','🎨','1,025 prompts for Bhangra Music.',7314),
-          ('garba-music','Garba Music','create','🎨','1,025 prompts for Garba Music.',7315),
-          ('lavani-music','Lavani Music','create','🎨','1,025 prompts for Lavani Music.',7316),
-          ('rajasthani-folk-music','Rajasthani Folk Music','create','🎨','1,025 prompts for Rajasthani Folk Music.',7317),
-          ('baul-music','Baul Music','create','🎨','1,025 prompts for Baul Music.',7318),
-          ('thumri-music','Thumri Music','create','🎨','1,025 prompts for Thumri Music.',7319),
-          ('dhrupad-music','Dhrupad Music','create','🎨','1,025 prompts for Dhrupad Music.',7320),
-          ('khayal-music','Khayal Music','create','🎨','1,025 prompts for Khayal Music.',7321),
-          ('tarana-music','Tarana Music','create','🎨','1,025 prompts for Tarana Music.',7322),
-          ('a-cappella','A Cappella','more','✨','1,025 prompts for A Cappella.',7323),
-          ('lullaby-songs','Lullaby Songs','more','✨','1,025 prompts for Lullaby Songs.',7324),
-          ('wedding-songs','Wedding Songs','family','👨‍👩‍👧','1,025 prompts for Wedding Songs.',7325) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave293_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('rock-music','pop-music','hip-hop-music','edm-music','lofi-music','reggae-music','blues-music','country-music','metal-music','punk-music','indie-music','fusion-music','rabindra-sangeet','bhangra-music','garba-music','lavani-music','rajasthani-folk-music','baul-music','thumri-music','dhrupad-music','khayal-music','tarana-music','a-cappella','lullaby-songs','wedding-songs');
+          ('lingala-language','Lingala Language','learn','📚','1,025 prompts for Lingala Language.',201),
+          ('kongo-language','Kongo Language','learn','📚','1,025 prompts for Kongo Language.',202),
+          ('bemba-language','Bemba Language','learn','📚','1,025 prompts for Bemba Language.',203),
+          ('lozi-language','Lozi Language','learn','📚','1,025 prompts for Lozi Language.',204),
+          ('herero-language','Herero Language','learn','📚','1,025 prompts for Herero Language.',205),
+          ('ovambo-language','Ovambo Language','learn','📚','1,025 prompts for Ovambo Language.',206),
+          ('chichewa-language','Chichewa Language','learn','📚','1,025 prompts for Chichewa Language.',207),
+          ('malagasy-language','Malagasy Language','learn','📚','1,025 prompts for Malagasy Language.',208),
+          ('kinyarwanda-language','Kinyarwanda Language','learn','📚','1,025 prompts for Kinyarwanda Language.',209),
+          ('kirundi-language','Kirundi Language','learn','📚','1,025 prompts for Kirundi Language.',210),
+          ('berber-language','Berber Language','learn','📚','1,025 prompts for Berber Language.',211),
+          ('kabyle-language','Kabyle Language','learn','📚','1,025 prompts for Kabyle Language.',212),
+          ('tamasheq-language','Tamasheq Language','learn','📚','1,025 prompts for Tamasheq Language.',213),
+          ('songhai-language','Songhai Language','learn','📚','1,025 prompts for Songhai Language.',214),
+          ('dogon-language','Dogon Language','learn','📚','1,025 prompts for Dogon Language.',215),
+          ('mende-language','Mende Language','learn','📚','1,025 prompts for Mende Language.',216),
+          ('burmese-language','Burmese Language','learn','📚','1,025 prompts for Burmese Language.',217),
+          ('thai-language','Thai Language','learn','📚','1,025 prompts for Thai Language.',218),
+          ('lao-language','Lao Language','learn','📚','1,025 prompts for Lao Language.',219),
+          ('khmer-language','Khmer Language','learn','📚','1,025 prompts for Khmer Language.',220),
+          ('vietnamese-language','Vietnamese Language','learn','📚','1,025 prompts for Vietnamese Language.',221),
+          ('indonesian-language','Indonesian Language','learn','📚','1,025 prompts for Indonesian Language.',222),
+          ('malay-language','Malay Language','learn','📚','1,025 prompts for Malay Language.',223),
+          ('javanese-language','Javanese Language','learn','📚','1,025 prompts for Javanese Language.',224),
+          ('sundanese-language','Sundanese Language','learn','📚','1,025 prompts for Sundanese Language.',225) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave9_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('lingala-language','kongo-language','bemba-language','lozi-language','herero-language','ovambo-language','chichewa-language','malagasy-language','kinyarwanda-language','kirundi-language','berber-language','kabyle-language','tamasheq-language','songhai-language','dogon-language','mende-language','burmese-language','thai-language','lao-language','khmer-language','vietnamese-language','indonesian-language','malay-language','javanese-language','sundanese-language');
           COMMIT;
           EOSQL
