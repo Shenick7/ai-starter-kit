@@ -1,0 +1,45 @@
+name: insert-wave-24
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 24 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 24 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('chemmeen-curry','Chemmeen Curry','more','✨','1,025 prompts for Chemmeen Curry.',576),
+          ('kappa-meen-curry','Kappa Meen Curry','more','✨','1,025 prompts for Kappa Meen Curry.',577),
+          ('thoran','Thoran','more','✨','1,025 prompts for Thoran.',578),
+          ('avial','Avial','more','✨','1,025 prompts for Avial.',579),
+          ('olan','Olan','more','✨','1,025 prompts for Olan.',580),
+          ('kalan','Kalan','more','✨','1,025 prompts for Kalan.',581),
+          ('pachadi','Pachadi','more','✨','1,025 prompts for Pachadi.',582),
+          ('rasam','Rasam','more','✨','1,025 prompts for Rasam.',583),
+          ('sambar','Sambar','more','✨','1,025 prompts for Sambar.',584),
+          ('poriyal','Poriyal','more','✨','1,025 prompts for Poriyal.',585),
+          ('kootu','Kootu','more','✨','1,025 prompts for Kootu.',586),
+          ('vatha-kuzhambu','Vatha Kuzhambu','more','✨','1,025 prompts for Vatha Kuzhambu.',587),
+          ('more-kuzhambu','More Kuzhambu','more','✨','1,025 prompts for More Kuzhambu.',588),
+          ('keerai-masiyal','Keerai Masiyal','more','✨','1,025 prompts for Keerai Masiyal.',589),
+          ('keerai-kootu','Keerai Kootu','more','✨','1,025 prompts for Keerai Kootu.',590),
+          ('vendakkai-mandi','Vendakkai Mandi','more','✨','1,025 prompts for Vendakkai Mandi.',591),
+          ('murungakkai-sambar','Murungakkai Sambar','more','✨','1,025 prompts for Murungakkai Sambar.',592),
+          ('chettinad-chicken','Chettinad Chicken','more','✨','1,025 prompts for Chettinad Chicken.',593),
+          ('chettinad-mutton','Chettinad Mutton','more','✨','1,025 prompts for Chettinad Mutton.',594),
+          ('chettinad-fish-curry','Chettinad Fish Curry','more','✨','1,025 prompts for Chettinad Fish Curry.',595),
+          ('kara-kuzhambu','Kara Kuzhambu','more','✨','1,025 prompts for Kara Kuzhambu.',596),
+          ('ennai-kathirikai','Ennai Kathirikai','more','✨','1,025 prompts for Ennai Kathirikai.',597),
+          ('kathirikai-pitla','Kathirikai Pitla','more','✨','1,025 prompts for Kathirikai Pitla.',598),
+          ('paruppu-urundai-kuzhambu','Paruppu Urundai Kuzhambu','more','✨','1,025 prompts for Paruppu Urundai Kuzhambu.',599),
+          ('kozhukattai-kuzhambu','Kozhukattai Kuzhambu','more','✨','1,025 prompts for Kozhukattai Kuzhambu.',600) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave24_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('chemmeen-curry','kappa-meen-curry','thoran','avial','olan','kalan','pachadi','rasam','sambar','poriyal','kootu','vatha-kuzhambu','more-kuzhambu','keerai-masiyal','keerai-kootu','vendakkai-mandi','murungakkai-sambar','chettinad-chicken','chettinad-mutton','chettinad-fish-curry','kara-kuzhambu','ennai-kathirikai','kathirikai-pitla','paruppu-urundai-kuzhambu','kozhukattai-kuzhambu');
+          COMMIT;
+          EOSQL
