@@ -1,0 +1,45 @@
+name: insert-wave-142
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 142 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 142 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('sand-art','Sand Art','create','🎨','1,025 prompts for Sand Art.',3526),
+          ('cheriyal-painting','Cheriyal Scroll Painting','create','🎨','1,025 prompts for Cheriyal Scroll Painting.',3527),
+          ('saura-painting','Saura Painting','create','🎨','1,025 prompts for Saura Painting.',3528),
+          ('pithora-painting','Pithora Painting','create','🎨','1,025 prompts for Pithora Painting.',3529),
+          ('rogan-art','Rogan Art','create','🎨','1,025 prompts for Rogan Art.',3530),
+          ('mata-ni-pachedi','Mata Ni Pachedi','more','✨','1,025 prompts for Mata Ni Pachedi.',3531),
+          ('kerala-mural-painting','Kerala Mural Painting','create','🎨','1,025 prompts for Kerala Mural Painting.',3532),
+          ('mysore-painting','Mysore Painting','create','🎨','1,025 prompts for Mysore Painting.',3533),
+          ('bhil-art','Bhil Art','create','🎨','1,025 prompts for Bhil Art.',3534),
+          ('santhal-painting','Santhal Painting','create','🎨','1,025 prompts for Santhal Painting.',3535),
+          ('chittara-painting','Chittara Painting','create','🎨','1,025 prompts for Chittara Painting.',3536),
+          ('thread-jewellery','Thread Jewellery','more','✨','1,025 prompts for Thread Jewellery.',3537),
+          ('polymer-clay-jewellery','Polymer Clay Jewellery','more','✨','1,025 prompts for Polymer Clay Jewellery.',3538),
+          ('fabric-jewellery','Fabric Jewellery','more','✨','1,025 prompts for Fabric Jewellery.',3539),
+          ('jute-jewellery','Jute Jewellery','more','✨','1,025 prompts for Jute Jewellery.',3540),
+          ('paper-jewellery','Paper Jewellery','more','✨','1,025 prompts for Paper Jewellery.',3541),
+          ('wire-jewellery','Wire Jewellery','more','✨','1,025 prompts for Wire Jewellery.',3542),
+          ('kundan-jewellery-making','Kundan Jewellery Making','more','✨','1,025 prompts for Kundan Jewellery Making.',3543),
+          ('meenakari-jewellery','Meenakari Jewellery','more','✨','1,025 prompts for Meenakari Jewellery.',3544),
+          ('filigree-jewellery','Filigree Jewellery','more','✨','1,025 prompts for Filigree Jewellery.',3545),
+          ('shell-jewellery','Shell Jewellery','more','✨','1,025 prompts for Shell Jewellery.',3546),
+          ('oxidised-jewellery-making','Oxidised Jewellery Making','more','✨','1,025 prompts for Oxidised Jewellery Making.',3547),
+          ('brass-jewellery-making','Brass Jewellery Making','more','✨','1,025 prompts for Brass Jewellery Making.',3548),
+          ('temple-jewellery-making','Temple Jewellery Making','more','✨','1,025 prompts for Temple Jewellery Making.',3549),
+          ('pyrography','Pyrography','more','✨','1,025 prompts for Pyrography.',3550) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave142_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('sand-art','cheriyal-painting','saura-painting','pithora-painting','rogan-art','mata-ni-pachedi','kerala-mural-painting','mysore-painting','bhil-art','santhal-painting','chittara-painting','thread-jewellery','polymer-clay-jewellery','fabric-jewellery','jute-jewellery','paper-jewellery','wire-jewellery','kundan-jewellery-making','meenakari-jewellery','filigree-jewellery','shell-jewellery','oxidised-jewellery-making','brass-jewellery-making','temple-jewellery-making','pyrography');
+          COMMIT;
+          EOSQL
