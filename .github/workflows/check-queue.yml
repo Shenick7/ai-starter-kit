@@ -1,4 +1,4 @@
-name: insert-wave-254
+name: insert-wave-356
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 254 category rows
+      - name: Insert Wave 356 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 254 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 356 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('steel-utensil-care','Steel Utensil Care','health-body','💪','1,025 prompts for Steel Utensil Care.',6326),
-          ('cast-iron-care','Cast Iron Care','health-body','💪','1,025 prompts for Cast Iron Care.',6327),
-          ('kitchen-garden','Kitchen Garden','home','🏠','1,025 prompts for Kitchen Garden.',6328),
-          ('herb-garden','Herb Garden','home','🏠','1,025 prompts for Herb Garden.',6329),
-          ('growing-vegetables','Growing Vegetables','more','✨','1,025 prompts for Growing Vegetables.',6330),
-          ('composting-at-home','Home Composting','home','🏠','1,025 prompts for Home Composting.',6331),
-          ('pickle-making','Pickle Making','food','🍳','1,025 prompts for Pickle Making.',6332),
-          ('papad-making','Papad Making','more','✨','1,025 prompts for Papad Making.',6333),
-          ('masala-making','Homemade Masalas','more','✨','1,025 prompts for Homemade Masalas.',6334),
-          ('ghee-making','Ghee Making','more','✨','1,025 prompts for Ghee Making.',6335),
-          ('curd-making','Curd Making','more','✨','1,025 prompts for Curd Making.',6336),
-          ('paneer-making','Paneer Making','more','✨','1,025 prompts for Paneer Making.',6337),
-          ('bread-making-at-home','Bread Making at Home','home','🏠','1,025 prompts for Bread Making at Home.',6338),
-          ('roti-making','Roti Making','more','✨','1,025 prompts for Roti Making.',6339),
-          ('dosa-making','Dosa Making','more','✨','1,025 prompts for Dosa Making.',6340),
-          ('rice-cooking','Rice Cooking','food','🍳','1,025 prompts for Rice Cooking.',6341),
-          ('dal-cooking','Dal Cooking','food','🍳','1,025 prompts for Dal Cooking.',6342),
-          ('sabzi-cooking','Sabzi Cooking','food','🍳','1,025 prompts for Sabzi Cooking.',6343),
-          ('kitchen-waste','Kitchen Waste Management','more','✨','1,025 prompts for Kitchen Waste Management.',6344),
-          ('leftover-recipes','Leftover Recipes','more','✨','1,025 prompts for Leftover Recipes.',6345),
-          ('stain-removal','Stain Removal','more','✨','1,025 prompts for Stain Removal.',6346),
-          ('washing-clothes','Washing Clothes','more','✨','1,025 prompts for Washing Clothes.',6347),
-          ('drying-clothes','Drying Clothes','more','✨','1,025 prompts for Drying Clothes.',6348),
-          ('folding-clothes','Folding Clothes','more','✨','1,025 prompts for Folding Clothes.',6349),
-          ('clothes-care','Clothes Care','health-body','💪','1,025 prompts for Clothes Care.',6350) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave254_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('steel-utensil-care','cast-iron-care','kitchen-garden','herb-garden','growing-vegetables','composting-at-home','pickle-making','papad-making','masala-making','ghee-making','curd-making','paneer-making','bread-making-at-home','roti-making','dosa-making','rice-cooking','dal-cooking','sabzi-cooking','kitchen-waste','leftover-recipes','stain-removal','washing-clothes','drying-clothes','folding-clothes','clothes-care');
+          ('tenali-rama-stories','Tenali Rama Stories','more','✨','1,025 prompts for Tenali Rama Stories.',8876),
+          ('vikram-betal-stories','Vikram-Betal Stories','more','✨','1,025 prompts for Vikram-Betal Stories.',8877),
+          ('jataka-tales','Jataka Tales','more','✨','1,025 prompts for Jataka Tales.',8878),
+          ('mulla-nasruddin-stories','Mulla Nasruddin Stories','more','✨','1,025 prompts for Mulla Nasruddin Stories.',8879),
+          ('indian-proverbs','Indian Proverbs','more','✨','1,025 prompts for Indian Proverbs.',8880),
+          ('tamil-proverbs','Tamil Proverbs','learn','📚','1,025 prompts for Tamil Proverbs.',8881),
+          ('hindi-proverbs','Hindi Proverbs','learn','📚','1,025 prompts for Hindi Proverbs.',8882),
+          ('telugu-proverbs','Telugu Proverbs','learn','📚','1,025 prompts for Telugu Proverbs.',8883),
+          ('marathi-proverbs','Marathi Proverbs','learn','📚','1,025 prompts for Marathi Proverbs.',8884),
+          ('bengali-proverbs','Bengali Proverbs','more','✨','1,025 prompts for Bengali Proverbs.',8885),
+          ('kannada-proverbs','Kannada Proverbs','learn','📚','1,025 prompts for Kannada Proverbs.',8886),
+          ('indian-greetings','Indian Greetings','more','✨','1,025 prompts for Indian Greetings.',8887),
+          ('touching-feet-custom','Touching Elders'' Feet','more','✨','1,025 prompts for Touching Elders'' Feet.',8888),
+          ('temple-etiquette','Temple Etiquette','more','✨','1,025 prompts for Temple Etiquette.',8889),
+          ('indian-hospitality','Indian Hospitality','more','✨','1,025 prompts for Indian Hospitality.',8890),
+          ('dining-etiquette-in-india','Dining Etiquette in India','more','✨','1,025 prompts for Dining Etiquette in India.',8891),
+          ('guest-etiquette-in-india','Guest Etiquette in India','more','✨','1,025 prompts for Guest Etiquette in India.',8892),
+          ('gifting-etiquette-in-india','Gifting Etiquette in India','more','✨','1,025 prompts for Gifting Etiquette in India.',8893),
+          ('sari-styles-of-india','Sari Styles of India','more','✨','1,025 prompts for Sari Styles of India.',8894),
+          ('kanjeevaram-silk','Kanjeevaram Silk','more','✨','1,025 prompts for Kanjeevaram Silk.',8895),
+          ('banarasi-silk','Banarasi Silk','more','✨','1,025 prompts for Banarasi Silk.',8896),
+          ('pashmina-shawls','Pashmina Shawls','more','✨','1,025 prompts for Pashmina Shawls.',8897),
+          ('bandhani-textiles','Bandhani Textiles','more','✨','1,025 prompts for Bandhani Textiles.',8898),
+          ('khadi-cloth','Khadi Cloth','more','✨','1,025 prompts for Khadi Cloth.',8899),
+          ('kerala-mundu','Kerala Mundu','more','✨','1,025 prompts for Kerala Mundu.',8900) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave356_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('tenali-rama-stories','vikram-betal-stories','jataka-tales','mulla-nasruddin-stories','indian-proverbs','tamil-proverbs','hindi-proverbs','telugu-proverbs','marathi-proverbs','bengali-proverbs','kannada-proverbs','indian-greetings','touching-feet-custom','temple-etiquette','indian-hospitality','dining-etiquette-in-india','guest-etiquette-in-india','gifting-etiquette-in-india','sari-styles-of-india','kanjeevaram-silk','banarasi-silk','pashmina-shawls','bandhani-textiles','khadi-cloth','kerala-mundu');
           COMMIT;
           EOSQL
