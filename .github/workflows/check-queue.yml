@@ -1,0 +1,45 @@
+name: insert-wave-294
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 294 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 294 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('patriotic-songs','Patriotic Songs','more','✨','1,025 prompts for Patriotic Songs.',7326),
+          ('nursery-rhymes','Nursery Rhymes','more','✨','1,025 prompts for Nursery Rhymes.',7327),
+          ('playback-singing','Playback Singing','more','✨','1,025 prompts for Playback Singing.',7328),
+          ('cello','Cello','more','✨','1,025 prompts for Cello.',7329),
+          ('viola','Viola','more','✨','1,025 prompts for Viola.',7330),
+          ('double-bass','Double Bass','more','✨','1,025 prompts for Double Bass.',7331),
+          ('mandolin','Mandolin','more','✨','1,025 prompts for Mandolin.',7332),
+          ('banjo','Banjo','more','✨','1,025 prompts for Banjo.',7333),
+          ('harmonica','Harmonica','more','✨','1,025 prompts for Harmonica.',7334),
+          ('accordion','Accordion','more','✨','1,025 prompts for Accordion.',7335),
+          ('trumpet','Trumpet','life','🌱','1,025 prompts for Trumpet.',7336),
+          ('trombone','Trombone','more','✨','1,025 prompts for Trombone.',7337),
+          ('french-horn','French Horn','learn','📚','1,025 prompts for French Horn.',7338),
+          ('tuba','Tuba','more','✨','1,025 prompts for Tuba.',7339),
+          ('oboe','Oboe','more','✨','1,025 prompts for Oboe.',7340),
+          ('bassoon','Bassoon','more','✨','1,025 prompts for Bassoon.',7341),
+          ('piccolo','Piccolo','more','✨','1,025 prompts for Piccolo.',7342),
+          ('recorder','Recorder','more','✨','1,025 prompts for Recorder.',7343),
+          ('bagpipes','Bagpipes','more','✨','1,025 prompts for Bagpipes.',7344),
+          ('conga-drums','Conga Drums','create','🎨','1,025 prompts for Conga Drums.',7345),
+          ('bongo-drums','Bongo Drums','create','🎨','1,025 prompts for Bongo Drums.',7346),
+          ('cajon','Cajon','more','✨','1,025 prompts for Cajon.',7347),
+          ('xylophone','Xylophone','more','✨','1,025 prompts for Xylophone.',7348),
+          ('marimba','Marimba','more','✨','1,025 prompts for Marimba.',7349),
+          ('glockenspiel','Glockenspiel','more','✨','1,025 prompts for Glockenspiel.',7350) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave294_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('patriotic-songs','nursery-rhymes','playback-singing','cello','viola','double-bass','mandolin','banjo','harmonica','accordion','trumpet','trombone','french-horn','tuba','oboe','bassoon','piccolo','recorder','bagpipes','conga-drums','bongo-drums','cajon','xylophone','marimba','glockenspiel');
+          COMMIT;
+          EOSQL
