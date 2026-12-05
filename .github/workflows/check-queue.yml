@@ -1,4 +1,4 @@
-name: sweeper-1745-queue
+name: sweeper-1759-verify
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ jobs:
   check-queue:
     runs-on: ubuntu-latest
     steps:
-      - name: Queue totals (read-only)
+      - name: Verify 9 uploads landed (read-only)
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
@@ -16,6 +16,5 @@ jobs:
           SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
           SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('autobiography-books','comics-books','graphic-novels','romance-books','horror-books','fantasy-books','poetry-books','biography-books','role-play') AND NOT retired GROUP BY category ORDER BY category;
           SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
-          SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
           ROLLBACK;
           EOSQL
