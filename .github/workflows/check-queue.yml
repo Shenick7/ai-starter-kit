@@ -1,0 +1,45 @@
+name: insert-wave-210
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 210 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 210 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('navagio-beach','Navagio Beach','travel-trips','✈️','1,025 prompts for Navagio Beach.',5226),
+          ('whitehaven-beach','Whitehaven Beach','travel-trips','✈️','1,025 prompts for Whitehaven Beach.',5227),
+          ('everest-base-camp-trek','Everest Base Camp Trek','more','✨','1,025 prompts for Everest Base Camp Trek.',5228),
+          ('annapurna-circuit','Annapurna Circuit','more','✨','1,025 prompts for Annapurna Circuit.',5229),
+          ('kilimanjaro-trek','Kilimanjaro Trek','more','✨','1,025 prompts for Kilimanjaro Trek.',5230),
+          ('inca-trail','Inca Trail','more','✨','1,025 prompts for Inca Trail.',5231),
+          ('torres-del-paine-trek','Torres del Paine Trek','more','✨','1,025 prompts for Torres del Paine Trek.',5232),
+          ('mont-blanc-trek','Mont Blanc Trek','more','✨','1,025 prompts for Mont Blanc Trek.',5233),
+          ('camino-de-santiago','Camino de Santiago','more','✨','1,025 prompts for Camino de Santiago.',5234),
+          ('laugavegur-trek','Laugavegur Trek','more','✨','1,025 prompts for Laugavegur Trek.',5235),
+          ('tongariro-crossing','Tongariro Crossing','more','✨','1,025 prompts for Tongariro Crossing.',5236),
+          ('milford-track','Milford Track','more','✨','1,025 prompts for Milford Track.',5237),
+          ('overland-track','Overland Track','more','✨','1,025 prompts for Overland Track.',5238),
+          ('gr20-corsica','GR20 Corsica','more','✨','1,025 prompts for GR20 Corsica.',5239),
+          ('te-araroa-trail','Te Araroa Trail','more','✨','1,025 prompts for Te Araroa Trail.',5240),
+          ('appalachian-trail','Appalachian Trail','more','✨','1,025 prompts for Appalachian Trail.',5241),
+          ('pacific-crest-trail','Pacific Crest Trail','more','✨','1,025 prompts for Pacific Crest Trail.',5242),
+          ('mount-kinabalu-climb','Mount Kinabalu Climb','more','✨','1,025 prompts for Mount Kinabalu Climb.',5243),
+          ('mount-rinjani-trek','Mount Rinjani Trek','more','✨','1,025 prompts for Mount Rinjani Trek.',5244),
+          ('mount-toubkal-trek','Mount Toubkal Trek','more','✨','1,025 prompts for Mount Toubkal Trek.',5245),
+          ('salkantay-trek','Salkantay Trek','more','✨','1,025 prompts for Salkantay Trek.',5246),
+          ('alaska-cruise','Alaska Cruise','more','✨','1,025 prompts for Alaska Cruise.',5247),
+          ('mediterranean-cruise','Mediterranean Cruise','more','✨','1,025 prompts for Mediterranean Cruise.',5248),
+          ('caribbean-cruise','Caribbean Cruise','more','✨','1,025 prompts for Caribbean Cruise.',5249),
+          ('nile-cruise','Nile Cruise','more','✨','1,025 prompts for Nile Cruise.',5250) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave210_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('navagio-beach','whitehaven-beach','everest-base-camp-trek','annapurna-circuit','kilimanjaro-trek','inca-trail','torres-del-paine-trek','mont-blanc-trek','camino-de-santiago','laugavegur-trek','tongariro-crossing','milford-track','overland-track','gr20-corsica','te-araroa-trail','appalachian-trail','pacific-crest-trail','mount-kinabalu-climb','mount-rinjani-trek','mount-toubkal-trek','salkantay-trek','alaska-cruise','mediterranean-cruise','caribbean-cruise','nile-cruise');
+          COMMIT;
+          EOSQL
