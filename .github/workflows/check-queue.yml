@@ -1,0 +1,45 @@
+name: insert-wave-320
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 320 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 320 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('waste-segregation','Waste Segregation','more','✨','1,025 prompts for Waste Segregation.',7976),
+          ('single-use-plastic','Single-Use Plastic','more','✨','1,025 prompts for Single-Use Plastic.',7977),
+          ('ocean-pollution','Ocean Pollution','more','✨','1,025 prompts for Ocean Pollution.',7978),
+          ('deforestation','Deforestation','more','✨','1,025 prompts for Deforestation.',7979),
+          ('afforestation','Afforestation','more','✨','1,025 prompts for Afforestation.',7980),
+          ('wildlife-conservation','Wildlife Conservation','more','✨','1,025 prompts for Wildlife Conservation.',7981),
+          ('endangered-species','Endangered Species','more','✨','1,025 prompts for Endangered Species.',7982),
+          ('save-water','Save Water','more','✨','1,025 prompts for Save Water.',7983),
+          ('eco-friendly-home','Eco-Friendly Home','home','🏠','1,025 prompts for Eco-Friendly Home.',7984),
+          ('green-living','Green Living','more','✨','1,025 prompts for Green Living.',7985),
+          ('zero-waste','Zero Waste','more','✨','1,025 prompts for Zero Waste.',7986),
+          ('upcycling','Upcycling','sports-fitness','🏅','1,025 prompts for Upcycling.',7987),
+          ('clean-rivers','Clean Rivers','more','✨','1,025 prompts for Clean Rivers.',7988),
+          ('beach-cleanup','Beach Cleanup','travel-trips','✈️','1,025 prompts for Beach Cleanup.',7989),
+          ('sustainable-living','Sustainable Living','more','✨','1,025 prompts for Sustainable Living.',7990),
+          ('green-buildings','Green Buildings','more','✨','1,025 prompts for Green Buildings.',7991),
+          ('rice-farming','Rice Farming','life','🌱','1,025 prompts for Rice Farming.',7992),
+          ('wheat-farming','Wheat Farming','life','🌱','1,025 prompts for Wheat Farming.',7993),
+          ('sugarcane-farming','Sugarcane Farming','life','🌱','1,025 prompts for Sugarcane Farming.',7994),
+          ('cotton-farming','Cotton Farming','life','🌱','1,025 prompts for Cotton Farming.',7995),
+          ('maize-farming','Maize Farming','life','🌱','1,025 prompts for Maize Farming.',7996),
+          ('millet-farming','Millet Farming','life','🌱','1,025 prompts for Millet Farming.',7997),
+          ('pulse-farming','Pulse Farming','life','🌱','1,025 prompts for Pulse Farming.',7998),
+          ('groundnut-farming','Groundnut Farming','life','🌱','1,025 prompts for Groundnut Farming.',7999),
+          ('soybean-farming','Soybean Farming','life','🌱','1,025 prompts for Soybean Farming.',8000) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave320_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('waste-segregation','single-use-plastic','ocean-pollution','deforestation','afforestation','wildlife-conservation','endangered-species','save-water','eco-friendly-home','green-living','zero-waste','upcycling','clean-rivers','beach-cleanup','sustainable-living','green-buildings','rice-farming','wheat-farming','sugarcane-farming','cotton-farming','maize-farming','millet-farming','pulse-farming','groundnut-farming','soybean-farming');
+          COMMIT;
+          EOSQL
