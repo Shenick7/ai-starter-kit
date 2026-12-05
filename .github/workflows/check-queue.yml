@@ -1,11 +1,7 @@
-name: Insert burushaski repaired category row (one-off INSERT)
+name: Inspect ingest queue schema (one-off READ ONLY)
 
-# One-off INSERT: add repaired wave-2 category burushaski-language to
-# prompt_categories. Passes auto-check (exit 0, both modes, max Jaccard
-# 0.4925) after repair but has no category row, so
-# publish-one-category.py refuses it.
-# parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
-# Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
+# One-off READ ONLY: list the columns of ingest-related tables so the stuck-batch
+# check can use the correct column names. No writes. Temp branch only.
 # Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
@@ -14,18 +10,22 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-burushaski:
+  inspect-schema:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert burushaski repaired category row
+      - name: Inspect ingest queue schema
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('burushaski-language', 'Burushaski Language', 'learn', '🗣️', 'Learn the unique language of Hunza that is related to no other language.', 41)
-          ON CONFLICT (slug) DO NOTHING;
-          SELECT 'burushaski_inserted=' || count(*) FROM prompt_categories WHERE slug = 'burushaski-language';
-          SELECT 'burushaski_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'burushaski-language';
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
+          -- BEGIN READ ONLY
+          BEGIN READ ONLY;
+          SELECT 'table=' || table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_name LIKE '%ingest%' ORDER BY table_name;
+          SELECT 'col=' || table_name || '.' || column_name || ' ' || data_type FROM information_schema.columns WHERE table_schema = 'public' AND table_name LIKE '%ingest%' ORDER BY table_name, ordinal_position;
+          SELECT 'panch_live=' || count(*) FROM prompts WHERE category = 'panch-kailash';
+          SELECT 'buddh_live=' || count(*) FROM prompts WHERE category = 'buddhist-circuit';
+          SELECT 'prompts_rows=' || count(*) FROM prompts;
+          ROLLBACK;
+          -- END READ ONLY
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
