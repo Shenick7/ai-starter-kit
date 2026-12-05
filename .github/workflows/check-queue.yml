@@ -8,9 +8,7 @@ name: Refresh prompt stats + category counts (one-off UPDATE)
 # Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
-  push:
-    branches:
-      - check-queue-20261203
+  workflow_dispatch:
 
 jobs:
   refresh-stats:
