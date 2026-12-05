@@ -1,0 +1,45 @@
+name: insert-wave-50
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 50 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 50 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('coxinha','Coxinha','more','✨','1,025 prompts for Coxinha.',1226),
+          ('acaraje','Acaraje','more','✨','1,025 prompts for Acaraje.',1227),
+          ('brigadeiro','Brigadeiro','more','✨','1,025 prompts for Brigadeiro.',1228),
+          ('jollof-rice','Jollof Rice','more','✨','1,025 prompts for Jollof Rice.',1229),
+          ('egusi-soup','Egusi Soup','more','✨','1,025 prompts for Egusi Soup.',1230),
+          ('suya','Suya','more','✨','1,025 prompts for Suya.',1231),
+          ('pounded-yam','Pounded Yam','more','✨','1,025 prompts for Pounded Yam.',1232),
+          ('moi-moi','Moi Moi','more','✨','1,025 prompts for Moi Moi.',1233),
+          ('akara','Akara','more','✨','1,025 prompts for Akara.',1234),
+          ('tagine','Tagine','more','✨','1,025 prompts for Tagine.',1235),
+          ('couscous','Couscous','more','✨','1,025 prompts for Couscous.',1236),
+          ('harira','Harira','more','✨','1,025 prompts for Harira.',1237),
+          ('pastilla','Pastilla','more','✨','1,025 prompts for Pastilla.',1238),
+          ('injera','Injera','more','✨','1,025 prompts for Injera.',1239),
+          ('doro-wat','Doro Wat','more','✨','1,025 prompts for Doro Wat.',1240),
+          ('tibs','Tibs','more','✨','1,025 prompts for Tibs.',1241),
+          ('kitfo','Kitfo','more','✨','1,025 prompts for Kitfo.',1242),
+          ('ceviche','Ceviche','more','✨','1,025 prompts for Ceviche.',1243),
+          ('arepas','Arepas','more','✨','1,025 prompts for Arepas.',1244),
+          ('empanadas','Empanadas','more','✨','1,025 prompts for Empanadas.',1245),
+          ('poutine','Poutine','more','✨','1,025 prompts for Poutine.',1246),
+          ('tiramisu','Tiramisu','more','✨','1,025 prompts for Tiramisu.',1247),
+          ('gelato','Gelato','more','✨','1,025 prompts for Gelato.',1248),
+          ('baklava','Baklava','more','✨','1,025 prompts for Baklava.',1249),
+          ('creme-brulee','Creme Brulee','more','✨','1,025 prompts for Creme Brulee.',1250) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave50_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('coxinha','acaraje','brigadeiro','jollof-rice','egusi-soup','suya','pounded-yam','moi-moi','akara','tagine','couscous','harira','pastilla','injera','doro-wat','tibs','kitfo','ceviche','arepas','empanadas','poutine','tiramisu','gelato','baklava','creme-brulee');
+          COMMIT;
+          EOSQL
