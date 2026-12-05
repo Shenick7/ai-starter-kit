@@ -1,0 +1,45 @@
+name: insert-wave-117
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 117 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 117 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('penalty-kicks','Penalty Kicks','more','✨','1,025 prompts for Penalty Kicks.',2901),
+          ('free-kicks','Free Kicks','more','✨','1,025 prompts for Free Kicks.',2902),
+          ('dribbling','Dribbling','more','✨','1,025 prompts for Dribbling.',2903),
+          ('passing','Passing','more','✨','1,025 prompts for Passing.',2904),
+          ('tackling','Tackling','more','✨','1,025 prompts for Tackling.',2905),
+          ('heading','Heading','more','✨','1,025 prompts for Heading.',2906),
+          ('football-tactics','Football Tactics','sports-fitness','🏅','1,025 prompts for Football Tactics.',2907),
+          ('football-formations','Football Formations','sports-fitness','🏅','1,025 prompts for Football Formations.',2908),
+          ('football-refereeing','Football Refereeing','sports-fitness','🏅','1,025 prompts for Football Refereeing.',2909),
+          ('football-coaching','Football Coaching','sports-fitness','🏅','1,025 prompts for Football Coaching.',2910),
+          ('football-scouting','Football Scouting','sports-fitness','🏅','1,025 prompts for Football Scouting.',2911),
+          ('football-fitness','Football Fitness','health-body','💪','1,025 prompts for Football Fitness.',2912),
+          ('football-commentary','Football Commentary','sports-fitness','🏅','1,025 prompts for Football Commentary.',2913),
+          ('football-history','Football History','learn','📚','1,025 prompts for Football History.',2914),
+          ('fifa-world-cup','FIFA World Cup','more','✨','1,025 prompts for FIFA World Cup.',2915),
+          ('champions-league','Champions League','more','✨','1,025 prompts for Champions League.',2916),
+          ('premier-league','Premier League','more','✨','1,025 prompts for Premier League.',2917),
+          ('la-liga','La Liga','more','✨','1,025 prompts for La Liga.',2918),
+          ('serie-a','Serie A','more','✨','1,025 prompts for Serie A.',2919),
+          ('isl','Indian Super League','more','✨','1,025 prompts for Indian Super League.',2920),
+          ('indian-football','Indian Football','sports-fitness','🏅','1,025 prompts for Indian Football.',2921),
+          ('womens-football','Women''s Football','sports-fitness','🏅','1,025 prompts for Women''s Football.',2922),
+          ('football-transfers','Football Transfers','sports-fitness','🏅','1,025 prompts for Football Transfers.',2923),
+          ('football-positions','Football Positions','sports-fitness','🏅','1,025 prompts for Football Positions.',2924),
+          ('football-throw-ins','Football Throw-Ins','sports-fitness','🏅','1,025 prompts for Football Throw-Ins.',2925) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave117_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('penalty-kicks','free-kicks','dribbling','passing','tackling','heading','football-tactics','football-formations','football-refereeing','football-coaching','football-scouting','football-fitness','football-commentary','football-history','fifa-world-cup','champions-league','premier-league','la-liga','serie-a','isl','indian-football','womens-football','football-transfers','football-positions','football-throw-ins');
+          COMMIT;
+          EOSQL
