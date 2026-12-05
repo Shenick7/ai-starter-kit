@@ -1,4 +1,4 @@
-name: insert-wave-243
+name: insert-wave-345
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 243 category rows
+      - name: Insert Wave 345 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 243 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 345 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('minority-certificate','Minority Certificate','life','🌱','1,025 prompts for Minority Certificate.',6051),
-          ('ex-serviceman-card','Ex-Serviceman Card','more','✨','1,025 prompts for Ex-Serviceman Card.',6052),
-          ('senior-citizen-card','Senior Citizen Card','more','✨','1,025 prompts for Senior Citizen Card.',6053),
-          ('lost-documents-replacement','Lost Documents Replacement','more','✨','1,025 prompts for Lost Documents Replacement.',6054),
-          ('edistrict-services','e-District Services','more','✨','1,025 prompts for e-District Services.',6055),
-          ('building-plan-approval','Building Plan Approval','more','✨','1,025 prompts for Building Plan Approval.',6056),
-          ('property-mutation','Property Mutation','more','✨','1,025 prompts for Property Mutation.',6057),
-          ('land-conversion','Land Conversion','more','✨','1,025 prompts for Land Conversion.',6058),
-          ('gift-deed','Gift Deed','more','✨','1,025 prompts for Gift Deed.',6059),
-          ('sale-deed','Sale Deed','more','✨','1,025 prompts for Sale Deed.',6060),
-          ('lease-deed','Lease Deed','more','✨','1,025 prompts for Lease Deed.',6061),
-          ('nominee-vs-legal-heir','Nominee vs Legal Heir','work','💼','1,025 prompts for Nominee vs Legal Heir.',6062),
-          ('character-certificate','Character Certificate','life','🌱','1,025 prompts for Character Certificate.',6063),
-          ('police-verification','Police Verification','more','✨','1,025 prompts for Police Verification.',6064),
-          ('police-clearance-certificate','Police Clearance Certificate','life','🌱','1,025 prompts for Police Clearance Certificate.',6065),
-          ('cybercrime-complaint','Cybercrime Complaint','more','✨','1,025 prompts for Cybercrime Complaint.',6066),
-          ('e-fir','e-FIR','more','✨','1,025 prompts for e-FIR.',6067),
-          ('zero-fir','Zero FIR','more','✨','1,025 prompts for Zero FIR.',6068),
-          ('ncr-complaint','NCR Complaint','more','✨','1,025 prompts for NCR Complaint.',6069),
-          ('property-tax','Property Tax','money','💰','1,025 prompts for Property Tax.',6070),
-          ('water-connection','Water Connection','more','✨','1,025 prompts for Water Connection.',6071),
-          ('electricity-connection','Electricity Connection','home','🏠','1,025 prompts for Electricity Connection.',6072),
-          ('sewerage-connection','Sewerage Connection','more','✨','1,025 prompts for Sewerage Connection.',6073),
-          ('street-light-complaint','Street Light Complaint','more','✨','1,025 prompts for Street Light Complaint.',6074),
-          ('garbage-complaint','Garbage Complaint','more','✨','1,025 prompts for Garbage Complaint.',6075) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave243_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('minority-certificate','ex-serviceman-card','senior-citizen-card','lost-documents-replacement','edistrict-services','building-plan-approval','property-mutation','land-conversion','gift-deed','sale-deed','lease-deed','nominee-vs-legal-heir','character-certificate','police-verification','police-clearance-certificate','cybercrime-complaint','e-fir','zero-fir','ncr-complaint','property-tax','water-connection','electricity-connection','sewerage-connection','street-light-complaint','garbage-complaint');
+          ('hair-thickening-tips','Hair Thickening Tips','more','✨','1,025 prompts for Hair Thickening Tips.',8601),
+          ('split-ends-care','Split Ends Care','health-body','💪','1,025 prompts for Split Ends Care.',8602),
+          ('hair-masks-homemade','Homemade Hair Masks','home','🏠','1,025 prompts for Homemade Hair Masks.',8603),
+          ('hair-serum-guide','Hair Serum Guide','more','✨','1,025 prompts for Hair Serum Guide.',8604),
+          ('hair-spa-at-home','Hair Spa at Home','home','🏠','1,025 prompts for Hair Spa at Home.',8605),
+          ('hair-care-on-budget','Hair Care on a Budget','more','✨','1,025 prompts for Hair Care on a Budget.',8606),
+          ('scalp-care','Scalp Care','health-body','💪','1,025 prompts for Scalp Care.',8607),
+          ('hair-detangling-tips','Hair Detangling Tips','more','✨','1,025 prompts for Hair Detangling Tips.',8608),
+          ('hair-accessories-styling','Hair Accessories Styling','more','✨','1,025 prompts for Hair Accessories Styling.',8609),
+          ('makeup-basics','Makeup Basics','more','✨','1,025 prompts for Makeup Basics.',8610),
+          ('everyday-makeup','Everyday Makeup','more','✨','1,025 prompts for Everyday Makeup.',8611),
+          ('party-makeup','Party Makeup','create','🎨','1,025 prompts for Party Makeup.',8612),
+          ('office-makeup','Office Makeup','more','✨','1,025 prompts for Office Makeup.',8613),
+          ('wedding-guest-makeup','Wedding Guest Makeup','family','👨‍👩‍👧','1,025 prompts for Wedding Guest Makeup.',8614),
+          ('foundation-guide','Foundation Guide','more','✨','1,025 prompts for Foundation Guide.',8615),
+          ('lipstick-guide','Lipstick Guide','more','✨','1,025 prompts for Lipstick Guide.',8616),
+          ('eyeliner-guide','Eyeliner Guide','more','✨','1,025 prompts for Eyeliner Guide.',8617),
+          ('kajal-guide','Kajal Guide','more','✨','1,025 prompts for Kajal Guide.',8618),
+          ('eyeshadow-guide','Eyeshadow Guide','more','✨','1,025 prompts for Eyeshadow Guide.',8619),
+          ('makeup-brushes-guide','Makeup Brushes Guide','more','✨','1,025 prompts for Makeup Brushes Guide.',8620),
+          ('makeup-removal-guide','Makeup Removal Guide','more','✨','1,025 prompts for Makeup Removal Guide.',8621),
+          ('makeup-for-oily-skin','Makeup for Oily Skin','more','✨','1,025 prompts for Makeup for Oily Skin.',8622),
+          ('makeup-in-summer','Makeup in Summer','more','✨','1,025 prompts for Makeup in Summer.',8623),
+          ('makeup-on-budget','Makeup on a Budget','more','✨','1,025 prompts for Makeup on a Budget.',8624),
+          ('nail-art-basics','Nail Art Basics','create','🎨','1,025 prompts for Nail Art Basics.',8625) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave345_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('hair-thickening-tips','split-ends-care','hair-masks-homemade','hair-serum-guide','hair-spa-at-home','hair-care-on-budget','scalp-care','hair-detangling-tips','hair-accessories-styling','makeup-basics','everyday-makeup','party-makeup','office-makeup','wedding-guest-makeup','foundation-guide','lipstick-guide','eyeliner-guide','kajal-guide','eyeshadow-guide','makeup-brushes-guide','makeup-removal-guide','makeup-for-oily-skin','makeup-in-summer','makeup-on-budget','nail-art-basics');
           COMMIT;
           EOSQL
