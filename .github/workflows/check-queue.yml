@@ -1,4 +1,4 @@
-name: insert-wave-101
+name: insert-wave-67
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 101 category rows
+      - name: Insert Wave 67 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 101 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 67 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('profit-loss','Profit and Loss','more','✨','1,025 prompts for Profit and Loss.',2501),
-          ('simple-interest','Simple Interest','more','✨','1,025 prompts for Simple Interest.',2502),
-          ('compound-interest','Compound Interest','more','✨','1,025 prompts for Compound Interest.',2503),
-          ('averages','Averages','more','✨','1,025 prompts for Averages.',2504),
-          ('mechanics','Mechanics','more','✨','1,025 prompts for Mechanics.',2505),
-          ('optics','Optics','more','✨','1,025 prompts for Optics.',2506),
-          ('electricity-magnetism','Electricity and Magnetism','home','🏠','1,025 prompts for Electricity and Magnetism.',2507),
-          ('modern-physics','Modern Physics','learn','📚','1,025 prompts for Modern Physics.',2508),
-          ('waves-sound','Waves and Sound','more','✨','1,025 prompts for Waves and Sound.',2509),
-          ('heat-thermodynamics','Heat and Thermodynamics','more','✨','1,025 prompts for Heat and Thermodynamics.',2510),
-          ('gravitation','Gravitation','more','✨','1,025 prompts for Gravitation.',2511),
-          ('current-electricity','Current Electricity','home','🏠','1,025 prompts for Current Electricity.',2512),
-          ('magnetic-effects','Magnetic Effects of Current','more','✨','1,025 prompts for Magnetic Effects of Current.',2513),
-          ('semiconductors','Semiconductors','more','✨','1,025 prompts for Semiconductors.',2514),
-          ('atomic-structure','Atomic Structure','more','✨','1,025 prompts for Atomic Structure.',2515),
-          ('laws-of-motion','Laws of Motion','more','✨','1,025 prompts for Laws of Motion.',2516),
-          ('work-energy-power','Work Energy and Power','more','✨','1,025 prompts for Work Energy and Power.',2517),
-          ('light-reflection','Light Reflection','more','✨','1,025 prompts for Light Reflection.',2518),
-          ('refraction-lenses','Refraction and Lenses','more','✨','1,025 prompts for Refraction and Lenses.',2519),
-          ('electrostatics','Electrostatics','more','✨','1,025 prompts for Electrostatics.',2520),
-          ('kinematics','Kinematics','more','✨','1,025 prompts for Kinematics.',2521),
-          ('rotational-motion','Rotational Motion','more','✨','1,025 prompts for Rotational Motion.',2522),
-          ('organic-chemistry','Organic Chemistry','learn','📚','1,025 prompts for Organic Chemistry.',2523),
-          ('inorganic-chemistry','Inorganic Chemistry','learn','📚','1,025 prompts for Inorganic Chemistry.',2524),
-          ('physical-chemistry','Physical Chemistry','learn','📚','1,025 prompts for Physical Chemistry.',2525) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave101_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('profit-loss','simple-interest','compound-interest','averages','mechanics','optics','electricity-magnetism','modern-physics','waves-sound','heat-thermodynamics','gravitation','current-electricity','magnetic-effects','semiconductors','atomic-structure','laws-of-motion','work-energy-power','light-reflection','refraction-lenses','electrostatics','kinematics','rotational-motion','organic-chemistry','inorganic-chemistry','physical-chemistry');
+          ('maya-devi-temple','Maya Devi Temple','more','✨','1,025 prompts for Maya Devi Temple.',1651),
+          ('neelkanth-mahadev-temple','Neelkanth Mahadev Temple','more','✨','1,025 prompts for Neelkanth Mahadev Temple.',1652),
+          ('kalkaji-temple','Kalkaji Temple','more','✨','1,025 prompts for Kalkaji Temple.',1653),
+          ('chhatarpur-temple','Chhatarpur Temple','more','✨','1,025 prompts for Chhatarpur Temple.',1654),
+          ('birla-mandir-delhi','Birla Mandir Delhi','more','✨','1,025 prompts for Birla Mandir Delhi.',1655),
+          ('akshardham-delhi','Akshardham Delhi','more','✨','1,025 prompts for Akshardham Delhi.',1656),
+          ('iskcon-temple-delhi','ISKCON Temple Delhi','more','✨','1,025 prompts for ISKCON Temple Delhi.',1657),
+          ('lotus-temple','Lotus Temple','more','✨','1,025 prompts for Lotus Temple.',1658),
+          ('solah-somvar-vrat','Solah Somvar Vrat','more','✨','1,025 prompts for Solah Somvar Vrat.',1659),
+          ('mangal-vrat','Mangal Vrat','more','✨','1,025 prompts for Mangal Vrat.',1660),
+          ('shani-vrat','Shani Vrat','more','✨','1,025 prompts for Shani Vrat.',1661),
+          ('santoshi-mata-vrat','Santoshi Mata Vrat','more','✨','1,025 prompts for Santoshi Mata Vrat.',1662),
+          ('vaibhav-lakshmi-vrat','Vaibhav Lakshmi Vrat','more','✨','1,025 prompts for Vaibhav Lakshmi Vrat.',1663),
+          ('jaya-parvati-vrat','Jaya Parvati Vrat','more','✨','1,025 prompts for Jaya Parvati Vrat.',1664),
+          ('gauri-vrat','Gauri Vrat','more','✨','1,025 prompts for Gauri Vrat.',1665),
+          ('purnima-vrat','Purnima Vrat','more','✨','1,025 prompts for Purnima Vrat.',1666),
+          ('amavasya-puja','Amavasya Puja','more','✨','1,025 prompts for Amavasya Puja.',1667),
+          ('somvati-amavasya','Somvati Amavasya','more','✨','1,025 prompts for Somvati Amavasya.',1668),
+          ('shraddha-rituals','Shraddha Rituals','more','✨','1,025 prompts for Shraddha Rituals.',1669),
+          ('pind-daan','Pind Daan','more','✨','1,025 prompts for Pind Daan.',1670),
+          ('tarpan','Tarpan','more','✨','1,025 prompts for Tarpan.',1671),
+          ('mundan-ceremony','Mundan Ceremony','more','✨','1,025 prompts for Mundan Ceremony.',1672),
+          ('vidyarambham','Vidyarambham','more','✨','1,025 prompts for Vidyarambham.',1673),
+          ('antyeshti','Antyeshti','more','✨','1,025 prompts for Antyeshti.',1674),
+          ('terahvi-ritual','Terahvi Ritual','more','✨','1,025 prompts for Terahvi Ritual.',1675) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave67_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('maya-devi-temple','neelkanth-mahadev-temple','kalkaji-temple','chhatarpur-temple','birla-mandir-delhi','akshardham-delhi','iskcon-temple-delhi','lotus-temple','solah-somvar-vrat','mangal-vrat','shani-vrat','santoshi-mata-vrat','vaibhav-lakshmi-vrat','jaya-parvati-vrat','gauri-vrat','purnima-vrat','amavasya-puja','somvati-amavasya','shraddha-rituals','pind-daan','tarpan','mundan-ceremony','vidyarambham','antyeshti','terahvi-ritual');
           COMMIT;
           EOSQL
