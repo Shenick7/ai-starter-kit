@@ -1,0 +1,45 @@
+name: insert-wave-52
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 52 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 52 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('challah','Challah','more','✨','1,025 prompts for Challah.',1276),
+          ('pita-bread','Pita Bread','more','✨','1,025 prompts for Pita Bread.',1277),
+          ('corn-tortilla','Corn Tortilla','more','✨','1,025 prompts for Corn Tortilla.',1278),
+          ('bagel','Bagel','more','✨','1,025 prompts for Bagel.',1279),
+          ('lavash','Lavash','more','✨','1,025 prompts for Lavash.',1280),
+          ('cinnamon-rolls','Cinnamon Rolls','more','✨','1,025 prompts for Cinnamon Rolls.',1281),
+          ('doughnuts','Doughnuts','more','✨','1,025 prompts for Doughnuts.',1282),
+          ('zeppole','Zeppole','more','✨','1,025 prompts for Zeppole.',1283),
+          ('malasadas','Malasadas','more','✨','1,025 prompts for Malasadas.',1284),
+          ('beignets','Beignets','more','✨','1,025 prompts for Beignets.',1285),
+          ('aebleskiver','Aebleskiver','more','✨','1,025 prompts for Aebleskiver.',1286),
+          ('arroz-con-leche','Arroz con Leche','more','✨','1,025 prompts for Arroz con Leche.',1287),
+          ('mango-sorbet','Mango Sorbet','more','✨','1,025 prompts for Mango Sorbet.',1288),
+          ('affogato','Affogato','more','✨','1,025 prompts for Affogato.',1289),
+          ('dulce-de-leche','Dulce de Leche','more','✨','1,025 prompts for Dulce de Leche.',1290),
+          ('alfajores','Alfajores','more','✨','1,025 prompts for Alfajores.',1291),
+          ('quindim','Quindim','more','✨','1,025 prompts for Quindim.',1292),
+          ('pastel-de-nata','Pastel de Nata','more','✨','1,025 prompts for Pastel de Nata.',1293),
+          ('lamington','Lamington','more','✨','1,025 prompts for Lamington.',1294),
+          ('sticky-toffee-pudding','Sticky Toffee Pudding','more','✨','1,025 prompts for Sticky Toffee Pudding.',1295),
+          ('eton-mess','Eton Mess','more','✨','1,025 prompts for Eton Mess.',1296),
+          ('espresso','Espresso','more','✨','1,025 prompts for Espresso.',1297),
+          ('cappuccino','Cappuccino','more','✨','1,025 prompts for Cappuccino.',1298),
+          ('caffe-latte','Caffe Latte','more','✨','1,025 prompts for Caffe Latte.',1299),
+          ('flat-white','Flat White','more','✨','1,025 prompts for Flat White.',1300) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave52_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('challah','pita-bread','corn-tortilla','bagel','lavash','cinnamon-rolls','doughnuts','zeppole','malasadas','beignets','aebleskiver','arroz-con-leche','mango-sorbet','affogato','dulce-de-leche','alfajores','quindim','pastel-de-nata','lamington','sticky-toffee-pudding','eton-mess','espresso','cappuccino','caffe-latte','flat-white');
+          COMMIT;
+          EOSQL
