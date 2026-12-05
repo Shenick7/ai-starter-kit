@@ -1,0 +1,45 @@
+name: insert-wave-307
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 307 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 307 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('states-of-matter','States of Matter','more','✨','1,025 prompts for States of Matter.',7651),
+          ('mass-weight','Mass & Weight','health-body','💪','1,025 prompts for Mass & Weight.',7652),
+          ('measurement','Measurement','more','✨','1,025 prompts for Measurement.',7653),
+          ('scientific-method','The Scientific Method','more','✨','1,025 prompts for The Scientific Method.',7654),
+          ('lab-safety','Lab Safety','life','🌱','1,025 prompts for Lab Safety.',7655),
+          ('microscopes','Microscopes','more','✨','1,025 prompts for Microscopes.',7656),
+          ('electric-circuits','Electric Circuits','home','🏠','1,025 prompts for Electric Circuits.',7657),
+          ('static-electricity','Static Electricity','home','🏠','1,025 prompts for Static Electricity.',7658),
+          ('batteries','Batteries','more','✨','1,025 prompts for Batteries.',7659),
+          ('inclined-planes','Inclined Planes','more','✨','1,025 prompts for Inclined Planes.',7660),
+          ('solutions-mixtures','Solutions & Mixtures','more','✨','1,025 prompts for Solutions & Mixtures.',7661),
+          ('rock-types','Rock Types','more','✨','1,025 prompts for Rock Types.',7662),
+          ('soil-types','Soil Types','more','✨','1,025 prompts for Soil Types.',7663),
+          ('soil-erosion','Soil Erosion','more','✨','1,025 prompts for Soil Erosion.',7664),
+          ('mountains-of-india','Mountains of India','more','✨','1,025 prompts for Mountains of India.',7665),
+          ('himalayas','The Himalayas','more','✨','1,025 prompts for The Himalayas.',7666),
+          ('western-ghats','Western Ghats','more','✨','1,025 prompts for Western Ghats.',7667),
+          ('caves-of-india','Caves of India','more','✨','1,025 prompts for Caves of India.',7668),
+          ('fossils','Fossils','more','✨','1,025 prompts for Fossils.',7669),
+          ('dinosaurs','Dinosaurs','more','✨','1,025 prompts for Dinosaurs.',7670),
+          ('tides','Tides','more','✨','1,025 prompts for Tides.',7671),
+          ('ocean-currents','Ocean Currents','more','✨','1,025 prompts for Ocean Currents.',7672),
+          ('coral-reefs','Coral Reefs','more','✨','1,025 prompts for Coral Reefs.',7673),
+          ('plate-tectonics','Plate Tectonics','more','✨','1,025 prompts for Plate Tectonics.',7674),
+          ('earths-layers','Layers of the Earth','create','🎨','1,025 prompts for Layers of the Earth.',7675) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave307_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('states-of-matter','mass-weight','measurement','scientific-method','lab-safety','microscopes','electric-circuits','static-electricity','batteries','inclined-planes','solutions-mixtures','rock-types','soil-types','soil-erosion','mountains-of-india','himalayas','western-ghats','caves-of-india','fossils','dinosaurs','tides','ocean-currents','coral-reefs','plate-tectonics','earths-layers');
+          COMMIT;
+          EOSQL
