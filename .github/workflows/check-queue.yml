@@ -1,0 +1,45 @@
+name: insert-wave-38
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 38 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 38 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('keema-naan','Keema Naan','more','✨','1,025 prompts for Keema Naan.',926),
+          ('peshawari-naan','Peshawari Naan','more','✨','1,025 prompts for Peshawari Naan.',927),
+          ('egg-appam','Egg Appam','more','✨','1,025 prompts for Egg Appam.',928),
+          ('palak-dal','Palak Dal','more','✨','1,025 prompts for Palak Dal.',929),
+          ('methi-dal','Methi Dal','more','✨','1,025 prompts for Methi Dal.',930),
+          ('masoor-dal','Masoor Dal','more','✨','1,025 prompts for Masoor Dal.',931),
+          ('urad-dal','Urad Dal','more','✨','1,025 prompts for Urad Dal.',932),
+          ('chana-dal','Chana Dal','more','✨','1,025 prompts for Chana Dal.',933),
+          ('tur-dal','Tur Dal','more','✨','1,025 prompts for Tur Dal.',934),
+          ('moong-dal','Moong Dal','more','✨','1,025 prompts for Moong Dal.',935),
+          ('kulith-dal','Kulith Dal','more','✨','1,025 prompts for Kulith Dal.',936),
+          ('tomato-rasam','Tomato Rasam','more','✨','1,025 prompts for Tomato Rasam.',937),
+          ('pepper-rasam','Pepper Rasam','more','✨','1,025 prompts for Pepper Rasam.',938),
+          ('mysore-rasam','Mysore Rasam','more','✨','1,025 prompts for Mysore Rasam.',939),
+          ('drumstick-rasam','Drumstick Rasam','create','🎨','1,025 prompts for Drumstick Rasam.',940),
+          ('veg-biryani','Veg Biryani','more','✨','1,025 prompts for Veg Biryani.',941),
+          ('mushroom-biryani','Mushroom Biryani','more','✨','1,025 prompts for Mushroom Biryani.',942),
+          ('paneer-biryani','Paneer Biryani','more','✨','1,025 prompts for Paneer Biryani.',943),
+          ('egg-biryani','Egg Biryani','more','✨','1,025 prompts for Egg Biryani.',944),
+          ('soya-biryani','Soya Biryani','more','✨','1,025 prompts for Soya Biryani.',945),
+          ('kathal-ki-sabzi','Kathal Ki Sabzi','more','✨','1,025 prompts for Kathal Ki Sabzi.',946),
+          ('aloo-baingan','Aloo Baingan','more','✨','1,025 prompts for Aloo Baingan.',947),
+          ('ethiopian-cuisine','Ethiopian Cooking','food','🍳','1,025 prompts for Ethiopian Cooking.',948),
+          ('eritrean-cuisine','Eritrean Cooking','food','🍳','1,025 prompts for Eritrean Cooking.',949),
+          ('somali-cuisine','Somali Cooking','food','🍳','1,025 prompts for Somali Cooking.',950) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave38_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('keema-naan','peshawari-naan','egg-appam','palak-dal','methi-dal','masoor-dal','urad-dal','chana-dal','tur-dal','moong-dal','kulith-dal','tomato-rasam','pepper-rasam','mysore-rasam','drumstick-rasam','veg-biryani','mushroom-biryani','paneer-biryani','egg-biryani','soya-biryani','kathal-ki-sabzi','aloo-baingan','ethiopian-cuisine','eritrean-cuisine','somali-cuisine');
+          COMMIT;
+          EOSQL
