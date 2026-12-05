@@ -1,10 +1,11 @@
-name: Insert pothohari-language category row (one-off INSERT)
+name: Insert zomi-language category row (one-off INSERT)
 
-# One-off INSERT: add pothohari-language (wave 3, entry 69) to prompt_categories.
-# The file now passes auto-check (exit 0) after repair but has no category row,
-# so publish-one-category.py refuses it. parent_slug 'learn' per groupForSlug
-# (all -language slugs map to learn). Uses ON CONFLICT DO NOTHING so re-running
-# is safe. Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+# One-off INSERT: add zomi-language (wave 3, entry 95) to prompt_categories.
+# The file now passes auto-check (exit 0, full-pairwise max 0.4932) after repair
+# but has no category row, so publish-one-category.py refuses it.
+# parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
+# Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
+# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
   push:
@@ -12,18 +13,18 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-pothohari:
+  insert-zomi:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert pothohari-language category row
+      - name: Insert zomi-language category row
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order)
-          VALUES ('pothohari-language', 'Pothohari Language', 'learn', '🗣️', 'Learn the language spoken on the Pothohar plateau in Punjab, Pakistan.', 69)
+          VALUES ('zomi-language', 'Zomi Language', 'learn', '🗣️', 'Learn the language spoken by Zomi people in Manipur and Myanmar.', 95)
           ON CONFLICT (slug) DO NOTHING;
-          SELECT 'pothohari_inserted=' || count(*) FROM prompt_categories WHERE slug = 'pothohari-language';
-          SELECT 'pothohari_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'pothohari-language';
+          SELECT 'zomi_inserted=' || count(*) FROM prompt_categories WHERE slug = 'zomi-language';
+          SELECT 'zomi_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'zomi-language';
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
