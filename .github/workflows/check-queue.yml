@@ -1,0 +1,45 @@
+name: insert-wave-32
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 32 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 32 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('aab-gosht','Aab Gosht','more','✨','1,025 prompts for Aab Gosht.',776),
+          ('haakh','Haakh','more','✨','1,025 prompts for Haakh.',777),
+          ('nadru-yakhni','Nadru Yakhni','more','✨','1,025 prompts for Nadru Yakhni.',778),
+          ('chaman-kaliyan','Chaman Kaliyan','more','✨','1,025 prompts for Chaman Kaliyan.',779),
+          ('kahwa','Kahwa','more','✨','1,025 prompts for Kahwa.',780),
+          ('noon-chai','Noon Chai','more','✨','1,025 prompts for Noon Chai.',781),
+          ('modur-pulao','Modur Pulao','more','✨','1,025 prompts for Modur Pulao.',782),
+          ('litti-chokha','Litti Chokha','more','✨','1,025 prompts for Litti Chokha.',783),
+          ('sattu-paratha','Sattu Paratha','more','✨','1,025 prompts for Sattu Paratha.',784),
+          ('dal-pitha','Dal Pitha','more','✨','1,025 prompts for Dal Pitha.',785),
+          ('thekua','Thekua','more','✨','1,025 prompts for Thekua.',786),
+          ('balushahi','Balushahi','more','✨','1,025 prompts for Balushahi.',787),
+          ('khurma','Khurma','more','✨','1,025 prompts for Khurma.',788),
+          ('chiniya-badam','Chiniya Badam','more','✨','1,025 prompts for Chiniya Badam.',789),
+          ('mithila-makhana','Mithila Makhana','more','✨','1,025 prompts for Mithila Makhana.',790),
+          ('makhana-kheer','Makhana Kheer','more','✨','1,025 prompts for Makhana Kheer.',791),
+          ('chana-ghugni','Chana Ghugni','more','✨','1,025 prompts for Chana Ghugni.',792),
+          ('kadhi-bari','Kadhi Bari','more','✨','1,025 prompts for Kadhi Bari.',793),
+          ('bhungra-batasha','Bhungra Batasha','more','✨','1,025 prompts for Bhungra Batasha.',794),
+          ('bagiya','Bagiya','more','✨','1,025 prompts for Bagiya.',795),
+          ('dhuska','Dhuska','more','✨','1,025 prompts for Dhuska.',796),
+          ('chilka-roti','Chilka Roti','more','✨','1,025 prompts for Chilka Roti.',797),
+          ('rugra-curry','Rugra Curry','more','✨','1,025 prompts for Rugra Curry.',798),
+          ('marua-roti','Marua Roti','more','✨','1,025 prompts for Marua Roti.',799),
+          ('tilkut','Tilkut','more','✨','1,025 prompts for Tilkut.',800) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave32_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('aab-gosht','haakh','nadru-yakhni','chaman-kaliyan','kahwa','noon-chai','modur-pulao','litti-chokha','sattu-paratha','dal-pitha','thekua','balushahi','khurma','chiniya-badam','mithila-makhana','makhana-kheer','chana-ghugni','kadhi-bari','bhungra-batasha','bagiya','dhuska','chilka-roti','rugra-curry','marua-roti','tilkut');
+          COMMIT;
+          EOSQL
