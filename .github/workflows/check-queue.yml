@@ -1,0 +1,45 @@
+name: insert-wave-65
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 65 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 65 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('thiksey-monastery','Thiksey Monastery','more','✨','1,025 prompts for Thiksey Monastery.',1601),
+          ('diskit-monastery','Diskit Monastery','more','✨','1,025 prompts for Diskit Monastery.',1602),
+          ('spituk-monastery','Spituk Monastery','more','✨','1,025 prompts for Spituk Monastery.',1603),
+          ('lamayuru-monastery','Lamayuru Monastery','health-body','💪','1,025 prompts for Lamayuru Monastery.',1604),
+          ('alchi-monastery','Alchi Monastery','more','✨','1,025 prompts for Alchi Monastery.',1605),
+          ('key-monastery','Key Monastery','more','✨','1,025 prompts for Key Monastery.',1606),
+          ('tabo-monastery','Tabo Monastery','more','✨','1,025 prompts for Tabo Monastery.',1607),
+          ('dhankar-monastery','Dhankar Monastery','more','✨','1,025 prompts for Dhankar Monastery.',1608),
+          ('namgyal-monastery','Namgyal Monastery','more','✨','1,025 prompts for Namgyal Monastery.',1609),
+          ('enchey-monastery','Enchey Monastery','more','✨','1,025 prompts for Enchey Monastery.',1610),
+          ('pemayangtse-monastery','Pemayangtse Monastery','more','✨','1,025 prompts for Pemayangtse Monastery.',1611),
+          ('tashiding-monastery','Tashiding Monastery','more','✨','1,025 prompts for Tashiding Monastery.',1612),
+          ('ghoom-monastery','Ghoom Monastery','more','✨','1,025 prompts for Ghoom Monastery.',1613),
+          ('bomdila-monastery','Bomdila Monastery','more','✨','1,025 prompts for Bomdila Monastery.',1614),
+          ('basilica-of-bom-jesus','Basilica of Bom Jesus','more','✨','1,025 prompts for Basilica of Bom Jesus.',1615),
+          ('se-cathedral-goa','Se Cathedral Goa','more','✨','1,025 prompts for Se Cathedral Goa.',1616),
+          ('mount-mary-church','Mount Mary Church','more','✨','1,025 prompts for Mount Mary Church.',1617),
+          ('st-thomas-basilica','St Thomas Basilica','more','✨','1,025 prompts for St Thomas Basilica.',1618),
+          ('santa-cruz-basilica','Santa Cruz Basilica','more','✨','1,025 prompts for Santa Cruz Basilica.',1619),
+          ('edapally-church','Edapally Church','more','✨','1,025 prompts for Edapally Church.',1620),
+          ('parumala-church','Parumala Church','more','✨','1,025 prompts for Parumala Church.',1621),
+          ('medak-cathedral','Medak Cathedral','more','✨','1,025 prompts for Medak Cathedral.',1622),
+          ('st-philomenas-church','St Philomena''s Church','more','✨','1,025 prompts for St Philomena''s Church.',1623),
+          ('infant-jesus-shrine','Infant Jesus Shrine','more','✨','1,025 prompts for Infant Jesus Shrine.',1624),
+          ('st-marys-basilica-bangalore','St Mary''s Basilica Bangalore','more','✨','1,025 prompts for St Mary''s Basilica Bangalore.',1625) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave65_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('thiksey-monastery','diskit-monastery','spituk-monastery','lamayuru-monastery','alchi-monastery','key-monastery','tabo-monastery','dhankar-monastery','namgyal-monastery','enchey-monastery','pemayangtse-monastery','tashiding-monastery','ghoom-monastery','bomdila-monastery','basilica-of-bom-jesus','se-cathedral-goa','mount-mary-church','st-thomas-basilica','santa-cruz-basilica','edapally-church','parumala-church','medak-cathedral','st-philomenas-church','infant-jesus-shrine','st-marys-basilica-bangalore');
+          COMMIT;
+          EOSQL
