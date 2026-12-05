@@ -1,0 +1,45 @@
+name: insert-wave-110
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 110 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 110 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('tgt-exam','TGT Exam','learn','📚','1,025 prompts for TGT Exam.',2726),
+          ('pgt-exam','PGT Exam','learn','📚','1,025 prompts for PGT Exam.',2727),
+          ('kvs-teacher','KVS Teacher Recruitment','learn','📚','1,025 prompts for KVS Teacher Recruitment.',2728),
+          ('nvs-teacher','NVS Teacher Recruitment','learn','📚','1,025 prompts for NVS Teacher Recruitment.',2729),
+          ('dsssb-teacher','DSSSB Teacher Exam','learn','📚','1,025 prompts for DSSSB Teacher Exam.',2730),
+          ('ugc-net','UGC NET','more','✨','1,025 prompts for UGC NET.',2731),
+          ('csir-net','CSIR NET','more','✨','1,025 prompts for CSIR NET.',2732),
+          ('set-exam','SET Exam','learn','📚','1,025 prompts for SET Exam.',2733),
+          ('bed-entrance','BEd Entrance Exam','more','✨','1,025 prompts for BEd Entrance Exam.',2734),
+          ('assistant-professor-exam','Assistant Professor Exam','learn','📚','1,025 prompts for Assistant Professor Exam.',2735),
+          ('jee-main','JEE Main','more','✨','1,025 prompts for JEE Main.',2736),
+          ('jee-advanced','JEE Advanced','more','✨','1,025 prompts for JEE Advanced.',2737),
+          ('bitsat','BITSAT','more','✨','1,025 prompts for BITSAT.',2738),
+          ('viteee','VITEEE','more','✨','1,025 prompts for VITEEE.',2739),
+          ('srmjeee','SRMJEEE','more','✨','1,025 prompts for SRMJEEE.',2740),
+          ('comedk','COMEDK','more','✨','1,025 prompts for COMEDK.',2741),
+          ('mht-cet','MHT CET','more','✨','1,025 prompts for MHT CET.',2742),
+          ('kcet','KCET','more','✨','1,025 prompts for KCET.',2743),
+          ('wbjee','WBJEE','more','✨','1,025 prompts for WBJEE.',2744),
+          ('keam','KEAM','more','✨','1,025 prompts for KEAM.',2745),
+          ('neet-ug','NEET UG','more','✨','1,025 prompts for NEET UG.',2746),
+          ('neet-pg','NEET PG','more','✨','1,025 prompts for NEET PG.',2747),
+          ('aiims-exam','AIIMS Exam','learn','📚','1,025 prompts for AIIMS Exam.',2748),
+          ('cuet-ug','CUET UG','more','✨','1,025 prompts for CUET UG.',2749),
+          ('clat-ug','CLAT UG','more','✨','1,025 prompts for CLAT UG.',2750) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave110_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('tgt-exam','pgt-exam','kvs-teacher','nvs-teacher','dsssb-teacher','ugc-net','csir-net','set-exam','bed-entrance','assistant-professor-exam','jee-main','jee-advanced','bitsat','viteee','srmjeee','comedk','mht-cet','kcet','wbjee','keam','neet-ug','neet-pg','aiims-exam','cuet-ug','clat-ug');
+          COMMIT;
+          EOSQL
