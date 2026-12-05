@@ -1,0 +1,45 @@
+name: insert-wave-233
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 233 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 233 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('saving-challenges','Saving Challenges','more','✨','1,025 prompts for Saving Challenges.',5801),
+          ('money-mindset','Money Mindset Basics','more','✨','1,025 prompts for Money Mindset Basics.',5802),
+          ('money-habits','Money Habits Basics','more','✨','1,025 prompts for Money Habits Basics.',5803),
+          ('pay-yourself-first','Pay Yourself First Basics','more','✨','1,025 prompts for Pay Yourself First Basics.',5804),
+          ('sinking-funds','Sinking Funds Basics','more','✨','1,025 prompts for Sinking Funds Basics.',5805),
+          ('cash-stuffing','Cash Stuffing Method','more','✨','1,025 prompts for Cash Stuffing Method.',5806),
+          ('fifty-thirty-twenty-rule','50 30 20 Rule Basics','more','✨','1,025 prompts for 50 30 20 Rule Basics.',5807),
+          ('impulse-buying','Impulse Buying Control','more','✨','1,025 prompts for Impulse Buying Control.',5808),
+          ('lifestyle-inflation','Lifestyle Inflation Basics','more','✨','1,025 prompts for Lifestyle Inflation Basics.',5809),
+          ('frugal-living','Frugal Living Basics','more','✨','1,025 prompts for Frugal Living Basics.',5810),
+          ('minimalism-money','Minimalist Money Habits','more','✨','1,025 prompts for Minimalist Money Habits.',5811),
+          ('money-and-marriage','Money and Marriage Basics','more','✨','1,025 prompts for Money and Marriage Basics.',5812),
+          ('money-and-kids','Money Lessons for Kids','more','✨','1,025 prompts for Money Lessons for Kids.',5813),
+          ('teen-money','Teen Money Basics','more','✨','1,025 prompts for Teen Money Basics.',5814),
+          ('first-salary-guide','First Salary Guide','more','✨','1,025 prompts for First Salary Guide.',5815),
+          ('pay-slip-reading','Pay Slip Reading Guide','more','✨','1,025 prompts for Pay Slip Reading Guide.',5816),
+          ('ctc-breakdown','CTC Breakdown Basics','more','✨','1,025 prompts for CTC Breakdown Basics.',5817),
+          ('salary-savings-plan','Salary Savings Plan','more','✨','1,025 prompts for Salary Savings Plan.',5818),
+          ('debt-snowball','Debt Snowball Method','more','✨','1,025 prompts for Debt Snowball Method.',5819),
+          ('debt-avalanche','Debt Avalanche Method','more','✨','1,025 prompts for Debt Avalanche Method.',5820),
+          ('credit-card-debt','Credit Card Debt Basics','more','✨','1,025 prompts for Credit Card Debt Basics.',5821),
+          ('emi-management','EMI Management Basics','more','✨','1,025 prompts for EMI Management Basics.',5822),
+          ('bnpl-basics','Buy Now Pay Later Basics','more','✨','1,025 prompts for Buy Now Pay Later Basics.',5823),
+          ('credit-utilisation','Credit Utilisation Basics','more','✨','1,025 prompts for Credit Utilisation Basics.',5824),
+          ('credit-report-reading','Credit Report Reading Guide','more','✨','1,025 prompts for Credit Report Reading Guide.',5825) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave233_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('saving-challenges','money-mindset','money-habits','pay-yourself-first','sinking-funds','cash-stuffing','fifty-thirty-twenty-rule','impulse-buying','lifestyle-inflation','frugal-living','minimalism-money','money-and-marriage','money-and-kids','teen-money','first-salary-guide','pay-slip-reading','ctc-breakdown','salary-savings-plan','debt-snowball','debt-avalanche','credit-card-debt','emi-management','bnpl-basics','credit-utilisation','credit-report-reading');
+          COMMIT;
+          EOSQL
