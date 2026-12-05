@@ -1,4 +1,4 @@
-name: insert-wave-248
+name: insert-wave-350
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 248 category rows
+      - name: Insert Wave 350 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 248 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 350 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('armed-forces-tribunal','Armed Forces Tribunal','more','✨','1,025 prompts for Armed Forces Tribunal.',6176),
-          ('electricity-ombudsman','Electricity Ombudsman','home','🏠','1,025 prompts for Electricity Ombudsman.',6177),
-          ('insurance-ombudsman','Insurance Ombudsman','money','💰','1,025 prompts for Insurance Ombudsman.',6178),
-          ('railway-claims-tribunal','Railway Claims Tribunal','more','✨','1,025 prompts for Railway Claims Tribunal.',6179),
-          ('public-interest-litigation','Public Interest Litigation','more','✨','1,025 prompts for Public Interest Litigation.',6180),
-          ('writ-petitions','Writ Petitions','life','🌱','1,025 prompts for Writ Petitions.',6181),
-          ('habeas-corpus','Habeas Corpus','more','✨','1,025 prompts for Habeas Corpus.',6182),
-          ('parole','Parole','more','✨','1,025 prompts for Parole.',6183),
-          ('professional-tax','Professional Tax','money','💰','1,025 prompts for Professional Tax.',6184),
-          ('stamp-duty','Stamp Duty','more','✨','1,025 prompts for Stamp Duty.',6185),
-          ('income-tax-refund','Income Tax Refund','money','💰','1,025 prompts for Income Tax Refund.',6186),
-          ('income-tax-notice','Income Tax Notice','money','💰','1,025 prompts for Income Tax Notice.',6187),
-          ('advance-tax','Advance Tax','money','💰','1,025 prompts for Advance Tax.',6188),
-          ('form-26as','Form 26AS','more','✨','1,025 prompts for Form 26AS.',6189),
-          ('ais-statement','AIS Statement','more','✨','1,025 prompts for AIS Statement.',6190),
-          ('customs-duty','Customs Duty','more','✨','1,025 prompts for Customs Duty.',6191),
-          ('gift-tax','Gift Tax','money','💰','1,025 prompts for Gift Tax.',6192),
-          ('road-tax','Road Tax','money','💰','1,025 prompts for Road Tax.',6193),
-          ('tax-on-fd-interest','Tax on FD Interest','money','💰','1,025 prompts for Tax on FD Interest.',6194),
-          ('tax-on-mutual-funds','Tax on Mutual Funds','money','💰','1,025 prompts for Tax on Mutual Funds.',6195),
-          ('tax-on-gold','Tax on Gold','money','💰','1,025 prompts for Tax on Gold.',6196),
-          ('old-vs-new-tax-regime','Old vs New Tax Regime','money','💰','1,025 prompts for Old vs New Tax Regime.',6197),
-          ('section-80d','Section 80D','more','✨','1,025 prompts for Section 80D.',6198),
-          ('section-80g-donations','Section 80G Donations','health-body','💪','1,025 prompts for Section 80G Donations.',6199),
-          ('umang-app','UMANG App','more','✨','1,025 prompts for UMANG App.',6200) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave248_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('armed-forces-tribunal','electricity-ombudsman','insurance-ombudsman','railway-claims-tribunal','public-interest-litigation','writ-petitions','habeas-corpus','parole','professional-tax','stamp-duty','income-tax-refund','income-tax-notice','advance-tax','form-26as','ais-statement','customs-duty','gift-tax','road-tax','tax-on-fd-interest','tax-on-mutual-funds','tax-on-gold','old-vs-new-tax-regime','section-80d','section-80g-donations','umang-app');
+          ('second-world-war','World War II','more','✨','1,025 prompts for World War II.',8726),
+          ('french-revolution','French Revolution','learn','📚','1,025 prompts for French Revolution.',8727),
+          ('russian-revolution','Russian Revolution','learn','📚','1,025 prompts for Russian Revolution.',8728),
+          ('roman-empire','Roman Empire','more','✨','1,025 prompts for Roman Empire.',8729),
+          ('greek-civilization','Ancient Greek Civilisation','more','✨','1,025 prompts for Ancient Greek Civilisation.',8730),
+          ('egyptian-civilization','Ancient Egyptian Civilisation','more','✨','1,025 prompts for Ancient Egyptian Civilisation.',8731),
+          ('mesopotamian-civilization','Mesopotamian Civilisation','more','✨','1,025 prompts for Mesopotamian Civilisation.',8732),
+          ('ottoman-empire','Ottoman Empire','more','✨','1,025 prompts for Ottoman Empire.',8733),
+          ('persian-empire','Persian Empire','more','✨','1,025 prompts for Persian Empire.',8734),
+          ('mongol-empire','Mongol Empire','more','✨','1,025 prompts for Mongol Empire.',8735),
+          ('cold-war','Cold War','more','✨','1,025 prompts for Cold War.',8736),
+          ('ashoka-the-great','Emperor Ashoka','more','✨','1,025 prompts for Emperor Ashoka.',8737),
+          ('akbar-the-great','Emperor Akbar','more','✨','1,025 prompts for Emperor Akbar.',8738),
+          ('shivaji-maharaj','Chhatrapati Shivaji Maharaj','more','✨','1,025 prompts for Chhatrapati Shivaji Maharaj.',8739),
+          ('rani-lakshmibai','Rani Lakshmibai','more','✨','1,025 prompts for Rani Lakshmibai.',8740),
+          ('maharana-pratap','Maharana Pratap','more','✨','1,025 prompts for Maharana Pratap.',8741),
+          ('tipu-sultan','Tipu Sultan','more','✨','1,025 prompts for Tipu Sultan.',8742),
+          ('mahatma-gandhi','Mahatma Gandhi','more','✨','1,025 prompts for Mahatma Gandhi.',8743),
+          ('bhagat-singh','Bhagat Singh','more','✨','1,025 prompts for Bhagat Singh.',8744),
+          ('subhas-chandra-bose','Subhas Chandra Bose','more','✨','1,025 prompts for Subhas Chandra Bose.',8745),
+          ('sardar-patel','Sardar Vallabhbhai Patel','more','✨','1,025 prompts for Sardar Vallabhbhai Patel.',8746),
+          ('jawaharlal-nehru','Jawaharlal Nehru','more','✨','1,025 prompts for Jawaharlal Nehru.',8747),
+          ('chandragupta-maurya','Chandragupta Maurya','more','✨','1,025 prompts for Chandragupta Maurya.',8748),
+          ('samudragupta','Samudragupta','more','✨','1,025 prompts for Samudragupta.',8749),
+          ('rajaraja-chola','Rajaraja Chola I','more','✨','1,025 prompts for Rajaraja Chola I.',8750) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave350_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('second-world-war','french-revolution','russian-revolution','roman-empire','greek-civilization','egyptian-civilization','mesopotamian-civilization','ottoman-empire','persian-empire','mongol-empire','cold-war','ashoka-the-great','akbar-the-great','shivaji-maharaj','rani-lakshmibai','maharana-pratap','tipu-sultan','mahatma-gandhi','bhagat-singh','subhas-chandra-bose','sardar-patel','jawaharlal-nehru','chandragupta-maurya','samudragupta','rajaraja-chola');
           COMMIT;
           EOSQL
