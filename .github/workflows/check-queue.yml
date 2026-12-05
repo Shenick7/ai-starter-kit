@@ -1,4 +1,4 @@
-name: insert-wave-39
+name: insert-wave-123
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 39 category rows
+      - name: Insert Wave 123 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 39 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 123 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('kenyan-cuisine','Kenyan Cooking','food','🍳','1,025 prompts for Kenyan Cooking.',951),
-          ('ghanaian-cuisine','Ghanaian Cooking','food','🍳','1,025 prompts for Ghanaian Cooking.',952),
-          ('nigerian-cuisine','Nigerian Cooking','food','🍳','1,025 prompts for Nigerian Cooking.',953),
-          ('senegalese-cuisine','Senegalese Cooking','food','🍳','1,025 prompts for Senegalese Cooking.',954),
-          ('moroccan-cuisine','Moroccan Cooking','food','🍳','1,025 prompts for Moroccan Cooking.',955),
-          ('algerian-cuisine','Algerian Cooking','food','🍳','1,025 prompts for Algerian Cooking.',956),
-          ('tunisian-cuisine','Tunisian Cooking','food','🍳','1,025 prompts for Tunisian Cooking.',957),
-          ('egyptian-cuisine','Egyptian Cooking','food','🍳','1,025 prompts for Egyptian Cooking.',958),
-          ('south-african-cuisine','South African Cooking','food','🍳','1,025 prompts for South African Cooking.',959),
-          ('peruvian-cuisine','Peruvian Cooking','food','🍳','1,025 prompts for Peruvian Cooking.',960),
-          ('brazilian-cuisine','Brazilian Cooking','food','🍳','1,025 prompts for Brazilian Cooking.',961),
-          ('argentinian-cuisine','Argentinian Cooking','food','🍳','1,025 prompts for Argentinian Cooking.',962),
-          ('chilean-cuisine','Chilean Cooking','food','🍳','1,025 prompts for Chilean Cooking.',963),
-          ('colombian-cuisine','Colombian Cooking','food','🍳','1,025 prompts for Colombian Cooking.',964),
-          ('venezuelan-cuisine','Venezuelan Cooking','food','🍳','1,025 prompts for Venezuelan Cooking.',965),
-          ('cuban-cuisine','Cuban Cooking','food','🍳','1,025 prompts for Cuban Cooking.',966),
-          ('jamaican-cuisine','Jamaican Cooking','food','🍳','1,025 prompts for Jamaican Cooking.',967),
-          ('haitian-cuisine','Haitian Cooking','food','🍳','1,025 prompts for Haitian Cooking.',968),
-          ('filipino-cuisine','Filipino Cooking','food','🍳','1,025 prompts for Filipino Cooking.',969),
-          ('cambodian-cuisine','Cambodian Cooking','food','🍳','1,025 prompts for Cambodian Cooking.',970),
-          ('laotian-cuisine','Laotian Cooking','food','🍳','1,025 prompts for Laotian Cooking.',971),
-          ('mongolian-cuisine','Mongolian Cooking','food','🍳','1,025 prompts for Mongolian Cooking.',972),
-          ('russian-cuisine','Russian Cooking','food','🍳','1,025 prompts for Russian Cooking.',973),
-          ('ukrainian-cuisine','Ukrainian Cooking','food','🍳','1,025 prompts for Ukrainian Cooking.',974),
-          ('polish-cuisine','Polish Cooking','food','🍳','1,025 prompts for Polish Cooking.',975) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave39_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kenyan-cuisine','ghanaian-cuisine','nigerian-cuisine','senegalese-cuisine','moroccan-cuisine','algerian-cuisine','tunisian-cuisine','egyptian-cuisine','south-african-cuisine','peruvian-cuisine','brazilian-cuisine','argentinian-cuisine','chilean-cuisine','colombian-cuisine','venezuelan-cuisine','cuban-cuisine','jamaican-cuisine','haitian-cuisine','filipino-cuisine','cambodian-cuisine','laotian-cuisine','mongolian-cuisine','russian-cuisine','ukrainian-cuisine','polish-cuisine');
+          ('vallam-kali','Vallam Kali','more','✨','1,025 prompts for Vallam Kali.',3051),
+          ('aadu-puli-aatam','Aadu Puli Aatam','more','✨','1,025 prompts for Aadu Puli Aatam.',3052),
+          ('pallankuzhi','Pallankuzhi','more','✨','1,025 prompts for Pallankuzhi.',3053),
+          ('paramapadam','Paramapadam','more','✨','1,025 prompts for Paramapadam.',3054),
+          ('dayakattai','Dayakattai','more','✨','1,025 prompts for Dayakattai.',3055),
+          ('pachisi','Pachisi','more','✨','1,025 prompts for Pachisi.',3056),
+          ('carrom','Carrom','more','✨','1,025 prompts for Carrom.',3057),
+          ('nondi','Nondi','more','✨','1,025 prompts for Nondi.',3058),
+          ('pambaram','Pambaram','more','✨','1,025 prompts for Pambaram.',3059),
+          ('checkers','Checkers','more','✨','1,025 prompts for Checkers.',3060),
+          ('backgammon','Backgammon','more','✨','1,025 prompts for Backgammon.',3061),
+          ('go-game','Go','more','✨','1,025 prompts for Go.',3062),
+          ('othello','Othello','more','✨','1,025 prompts for Othello.',3063),
+          ('battleship','Battleship','more','✨','1,025 prompts for Battleship.',3064),
+          ('connect-four','Connect Four','more','✨','1,025 prompts for Connect Four.',3065),
+          ('clue','Clue','more','✨','1,025 prompts for Clue.',3066),
+          ('risk-game','Risk','more','✨','1,025 prompts for Risk.',3067),
+          ('catan','Catan','more','✨','1,025 prompts for Catan.',3068),
+          ('ticket-to-ride','Ticket to Ride','more','✨','1,025 prompts for Ticket to Ride.',3069),
+          ('pandemic-game','Pandemic','more','✨','1,025 prompts for Pandemic.',3070),
+          ('carcassonne','Carcassonne','more','✨','1,025 prompts for Carcassonne.',3071),
+          ('azul','Azul','more','✨','1,025 prompts for Azul.',3072),
+          ('codenames','Codenames','more','✨','1,025 prompts for Codenames.',3073),
+          ('pictionary','Pictionary','more','✨','1,025 prompts for Pictionary.',3074),
+          ('taboo-game','Taboo','more','✨','1,025 prompts for Taboo.',3075) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave123_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('vallam-kali','aadu-puli-aatam','pallankuzhi','paramapadam','dayakattai','pachisi','carrom','nondi','pambaram','checkers','backgammon','go-game','othello','battleship','connect-four','clue','risk-game','catan','ticket-to-ride','pandemic-game','carcassonne','azul','codenames','pictionary','taboo-game');
           COMMIT;
           EOSQL
