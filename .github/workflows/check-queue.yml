@@ -1,4 +1,4 @@
-name: insert-wave-242
+name: insert-wave-344
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 242 category rows
+      - name: Insert Wave 344 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 242 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 344 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('jharkhand-mukhyamantri-kanyadan','Mukhyamantri Kanyadan','more','✨','1,025 prompts for Mukhyamantri Kanyadan.',6026),
-          ('punjab-bebe-nanki-ladli-beti','Bebe Nanki Ladli Beti','more','✨','1,025 prompts for Bebe Nanki Ladli Beti.',6027),
-          ('tamil-nadu-marriage-assistance','Tamil Nadu Marriage Assistance','learn','📚','1,025 prompts for Tamil Nadu Marriage Assistance.',6028),
-          ('maharashtra-aanandacha-shidha','Aanandacha Shidha','more','✨','1,025 prompts for Aanandacha Shidha.',6029),
-          ('gujarat-kanya-kelavani','Kanya Kelavani','more','✨','1,025 prompts for Kanya Kelavani.',6030),
-          ('oci-card','OCI Card','more','✨','1,025 prompts for OCI Card.',6031),
-          ('abha-health-id','ABHA Health ID','health-body','💪','1,025 prompts for ABHA Health ID.',6032),
-          ('eshram-card','eShram Card','more','✨','1,025 prompts for eShram Card.',6033),
-          ('udid-card','UDID Card','more','✨','1,025 prompts for UDID Card.',6034),
-          ('obc-certificate','OBC Certificate','life','🌱','1,025 prompts for OBC Certificate.',6035),
-          ('ews-certificate','EWS Certificate','life','🌱','1,025 prompts for EWS Certificate.',6036),
-          ('non-creamy-layer-certificate','Non-Creamy Layer Certificate','life','🌱','1,025 prompts for Non-Creamy Layer Certificate.',6037),
-          ('legal-heir-certificate','Legal Heir Certificate','work','💼','1,025 prompts for Legal Heir Certificate.',6038),
-          ('succession-certificate','Succession Certificate','life','🌱','1,025 prompts for Succession Certificate.',6039),
-          ('encumbrance-certificate','Encumbrance Certificate','life','🌱','1,025 prompts for Encumbrance Certificate.',6040),
-          ('patta-chitta','Patta and Chitta','more','✨','1,025 prompts for Patta and Chitta.',6041),
-          ('khata-certificate','Khata Certificate','life','🌱','1,025 prompts for Khata Certificate.',6042),
-          ('khata-extract','Khata Extract','more','✨','1,025 prompts for Khata Extract.',6043),
-          ('occupancy-certificate','Occupancy Certificate','life','🌱','1,025 prompts for Occupancy Certificate.',6044),
-          ('completion-certificate','Completion Certificate','life','🌱','1,025 prompts for Completion Certificate.',6045),
-          ('shop-establishment-licence','Shops and Establishment Licence','money','💰','1,025 prompts for Shops and Establishment Licence.',6046),
-          ('affidavit','Affidavit','more','✨','1,025 prompts for Affidavit.',6047),
-          ('power-of-attorney','Power of Attorney','more','✨','1,025 prompts for Power of Attorney.',6048),
-          ('name-change-india','Name Change in India','more','✨','1,025 prompts for Name Change in India.',6049),
-          ('notary-services','Notary Services','more','✨','1,025 prompts for Notary Services.',6050) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave242_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('jharkhand-mukhyamantri-kanyadan','punjab-bebe-nanki-ladli-beti','tamil-nadu-marriage-assistance','maharashtra-aanandacha-shidha','gujarat-kanya-kelavani','oci-card','abha-health-id','eshram-card','udid-card','obc-certificate','ews-certificate','non-creamy-layer-certificate','legal-heir-certificate','succession-certificate','encumbrance-certificate','patta-chitta','khata-certificate','khata-extract','occupancy-certificate','completion-certificate','shop-establishment-licence','affidavit','power-of-attorney','name-change-india','notary-services');
+          ('skincare-for-dry-skin','Skincare for Dry Skin','more','✨','1,025 prompts for Skincare for Dry Skin.',8576),
+          ('skincare-for-sensitive-skin','Skincare for Sensitive Skin','more','✨','1,025 prompts for Skincare for Sensitive Skin.',8577),
+          ('skincare-for-combination-skin','Skincare for Combination Skin','more','✨','1,025 prompts for Skincare for Combination Skin.',8578),
+          ('skincare-in-summer','Skincare in Summer','more','✨','1,025 prompts for Skincare in Summer.',8579),
+          ('skincare-in-winter','Skincare in Winter','more','✨','1,025 prompts for Skincare in Winter.',8580),
+          ('skincare-in-monsoon','Skincare in Monsoon','more','✨','1,025 prompts for Skincare in Monsoon.',8581),
+          ('sunscreen-guide','Sunscreen Guide','more','✨','1,025 prompts for Sunscreen Guide.',8582),
+          ('moisturiser-guide','Moisturiser Guide','more','✨','1,025 prompts for Moisturiser Guide.',8583),
+          ('face-wash-guide','Face Wash Guide','more','✨','1,025 prompts for Face Wash Guide.',8584),
+          ('toner-guide','Toner Guide','more','✨','1,025 prompts for Toner Guide.',8585),
+          ('serum-guide','Serum Guide','more','✨','1,025 prompts for Serum Guide.',8586),
+          ('exfoliation-guide','Exfoliation Guide','more','✨','1,025 prompts for Exfoliation Guide.',8587),
+          ('skin-brightening-tips','Skin Brightening Tips','more','✨','1,025 prompts for Skin Brightening Tips.',8588),
+          ('dark-spots-care','Dark Spots Care','health-body','💪','1,025 prompts for Dark Spots Care.',8589),
+          ('skin-hydration-tips','Skin Hydration Tips','more','✨','1,025 prompts for Skin Hydration Tips.',8590),
+          ('natural-skincare','Natural Skincare','health-body','💪','1,025 prompts for Natural Skincare.',8591),
+          ('hair-care-basics','Hair Care Basics','more','✨','1,025 prompts for Hair Care Basics.',8592),
+          ('hair-oiling-guide','Hair Oiling Guide','more','✨','1,025 prompts for Hair Oiling Guide.',8593),
+          ('hair-care-for-oily-hair','Hair Care for Oily Hair','more','✨','1,025 prompts for Hair Care for Oily Hair.',8594),
+          ('hair-care-for-dry-hair','Hair Care for Dry Hair','more','✨','1,025 prompts for Hair Care for Dry Hair.',8595),
+          ('hair-care-for-curly-hair','Hair Care for Curly Hair','more','✨','1,025 prompts for Hair Care for Curly Hair.',8596),
+          ('hair-care-for-straight-hair','Hair Care for Straight Hair','more','✨','1,025 prompts for Hair Care for Straight Hair.',8597),
+          ('hair-care-for-frizzy-hair','Hair Care for Frizzy Hair','more','✨','1,025 prompts for Hair Care for Frizzy Hair.',8598),
+          ('hair-care-for-coloured-hair','Hair Care for Coloured Hair','more','✨','1,025 prompts for Hair Care for Coloured Hair.',8599),
+          ('hair-growth-tips','Hair Growth Tips','more','✨','1,025 prompts for Hair Growth Tips.',8600) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave344_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('skincare-for-dry-skin','skincare-for-sensitive-skin','skincare-for-combination-skin','skincare-in-summer','skincare-in-winter','skincare-in-monsoon','sunscreen-guide','moisturiser-guide','face-wash-guide','toner-guide','serum-guide','exfoliation-guide','skin-brightening-tips','dark-spots-care','skin-hydration-tips','natural-skincare','hair-care-basics','hair-oiling-guide','hair-care-for-oily-hair','hair-care-for-dry-hair','hair-care-for-curly-hair','hair-care-for-straight-hair','hair-care-for-frizzy-hair','hair-care-for-coloured-hair','hair-growth-tips');
           COMMIT;
           EOSQL
