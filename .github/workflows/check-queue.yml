@@ -1,4 +1,4 @@
-name: insert-wave-139
+name: insert-wave-223
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 139 category rows
+      - name: Insert Wave 223 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 139 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 223 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('patchwork-bag-making','Patchwork Bags','more','✨','1,025 prompts for Patchwork Bags.',3451),
-          ('shibori-dyeing','Shibori Dyeing','more','✨','1,025 prompts for Shibori Dyeing.',3452),
-          ('indigo-dyeing','Indigo Dyeing','more','✨','1,025 prompts for Indigo Dyeing.',3453),
-          ('natural-dyeing','Natural Fabric Dyeing','more','✨','1,025 prompts for Natural Fabric Dyeing.',3454),
-          ('eco-printing','Eco Printing','more','✨','1,025 prompts for Eco Printing.',3455),
-          ('ajrakh-printing','Ajrakh Printing','more','✨','1,025 prompts for Ajrakh Printing.',3456),
-          ('bagru-printing','Bagru Printing','more','✨','1,025 prompts for Bagru Printing.',3457),
-          ('dabu-printing','Dabu Printing','more','✨','1,025 prompts for Dabu Printing.',3458),
-          ('sanganeri-printing','Sanganeri Printing','more','✨','1,025 prompts for Sanganeri Printing.',3459),
-          ('foil-printing-fabric','Foil Printing on Fabric','more','✨','1,025 prompts for Foil Printing on Fabric.',3460),
-          ('fabric-marbling','Fabric Marbling','more','✨','1,025 prompts for Fabric Marbling.',3461),
-          ('stencil-printing-fabric','Stencil Printing on Fabric','more','✨','1,025 prompts for Stencil Printing on Fabric.',3462),
-          ('cyanotype-fabric','Cyanotype on Fabric','more','✨','1,025 prompts for Cyanotype on Fabric.',3463),
-          ('fabric-stamping','Fabric Stamping','more','✨','1,025 prompts for Fabric Stamping.',3464),
-          ('wheel-throwing','Wheel Throwing','more','✨','1,025 prompts for Wheel Throwing.',3465),
-          ('coil-pottery','Coil Pottery','create','🎨','1,025 prompts for Coil Pottery.',3466),
-          ('slab-pottery','Slab Pottery','create','🎨','1,025 prompts for Slab Pottery.',3467),
-          ('pinch-pottery','Pinch Pottery','create','🎨','1,025 prompts for Pinch Pottery.',3468),
-          ('blue-pottery','Blue Pottery','create','🎨','1,025 prompts for Blue Pottery.',3469),
-          ('longpi-pottery','Longpi Black Pottery','create','🎨','1,025 prompts for Longpi Black Pottery.',3470),
-          ('ceramic-glazing','Ceramic Glazing','more','✨','1,025 prompts for Ceramic Glazing.',3471),
-          ('raku-firing','Raku Firing','more','✨','1,025 prompts for Raku Firing.',3472),
-          ('terracotta-sculpture','Terracotta Sculpture','more','✨','1,025 prompts for Terracotta Sculpture.',3473),
-          ('terracotta-jewellery','Terracotta Jewellery','more','✨','1,025 prompts for Terracotta Jewellery.',3474),
-          ('polymer-clay-craft','Polymer Clay Craft','more','✨','1,025 prompts for Polymer Clay Craft.',3475) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave139_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('patchwork-bag-making','shibori-dyeing','indigo-dyeing','natural-dyeing','eco-printing','ajrakh-printing','bagru-printing','dabu-printing','sanganeri-printing','foil-printing-fabric','fabric-marbling','stencil-printing-fabric','cyanotype-fabric','fabric-stamping','wheel-throwing','coil-pottery','slab-pottery','pinch-pottery','blue-pottery','longpi-pottery','ceramic-glazing','raku-firing','terracotta-sculpture','terracotta-jewellery','polymer-clay-craft');
+          ('real-estate-agency','Real Estate Agency Business','life','🌱','1,025 prompts for Real Estate Agency Business.',5551),
+          ('interior-design-business','Interior Design Business','work','💼','1,025 prompts for Interior Design Business.',5552),
+          ('construction-business','Construction Business','work','💼','1,025 prompts for Construction Business.',5553),
+          ('renovation-business','Renovation Business','work','💼','1,025 prompts for Renovation Business.',5554),
+          ('gardening-service-business','Gardening Service Business','home','🏠','1,025 prompts for Gardening Service Business.',5555),
+          ('car-wash-business','Car Wash Business','work','💼','1,025 prompts for Car Wash Business.',5556),
+          ('car-detailing-business','Car Detailing Business','work','💼','1,025 prompts for Car Detailing Business.',5557),
+          ('bike-mechanic-business','Bike Mechanic Business','work','💼','1,025 prompts for Bike Mechanic Business.',5558),
+          ('car-mechanic-business','Car Mechanic Business','work','💼','1,025 prompts for Car Mechanic Business.',5559),
+          ('appliance-repair-business','Appliance Repair Business','home','🏠','1,025 prompts for Appliance Repair Business.',5560),
+          ('tv-repair-business','TV Repair Business','home','🏠','1,025 prompts for TV Repair Business.',5561),
+          ('dropshipping-business','Dropshipping Business','work','💼','1,025 prompts for Dropshipping Business.',5562),
+          ('print-on-demand-business','Print on Demand Business','work','💼','1,025 prompts for Print on Demand Business.',5563),
+          ('affiliate-marketing-business','Affiliate Marketing Business','work','💼','1,025 prompts for Affiliate Marketing Business.',5564),
+          ('amazon-seller-business','Amazon Seller Business','work','💼','1,025 prompts for Amazon Seller Business.',5565),
+          ('flipkart-seller-business','Flipkart Seller Business','work','💼','1,025 prompts for Flipkart Seller Business.',5566),
+          ('meesho-seller-business','Meesho Seller Business','work','💼','1,025 prompts for Meesho Seller Business.',5567),
+          ('etsy-seller-business','Etsy Seller Business','work','💼','1,025 prompts for Etsy Seller Business.',5568),
+          ('instagram-shop-business','Instagram Shop Business','money','💰','1,025 prompts for Instagram Shop Business.',5569),
+          ('whatsapp-business-store','WhatsApp Store Business','work','💼','1,025 prompts for WhatsApp Store Business.',5570),
+          ('facebook-shop-business','Facebook Shop Business','money','💰','1,025 prompts for Facebook Shop Business.',5571),
+          ('online-reselling-business','Online Reselling Business','work','💼','1,025 prompts for Online Reselling Business.',5572),
+          ('digital-products-business','Digital Products Business','work','💼','1,025 prompts for Digital Products Business.',5573),
+          ('ebook-selling-business','Ebook Selling Business','work','💼','1,025 prompts for Ebook Selling Business.',5574),
+          ('online-course-business','Online Course Business','work','💼','1,025 prompts for Online Course Business.',5575) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave223_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('real-estate-agency','interior-design-business','construction-business','renovation-business','gardening-service-business','car-wash-business','car-detailing-business','bike-mechanic-business','car-mechanic-business','appliance-repair-business','tv-repair-business','dropshipping-business','print-on-demand-business','affiliate-marketing-business','amazon-seller-business','flipkart-seller-business','meesho-seller-business','etsy-seller-business','instagram-shop-business','whatsapp-business-store','facebook-shop-business','online-reselling-business','digital-products-business','ebook-selling-business','online-course-business');
           COMMIT;
           EOSQL
