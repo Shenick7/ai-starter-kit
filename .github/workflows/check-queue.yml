@@ -1,4 +1,4 @@
-name: insert-wave-106
+name: insert-wave-239
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 106 category rows
+      - name: Insert Wave 239 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 106 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 239 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('english-tenses','English Tenses','learn','📚','1,025 prompts for English Tenses.',2626),
-          ('english-idioms','English Idioms','learn','📚','1,025 prompts for English Idioms.',2627),
-          ('english-synonyms-antonyms','Synonyms and Antonyms','learn','📚','1,025 prompts for Synonyms and Antonyms.',2628),
-          ('english-reading-skills','English Reading Skills','learn','📚','1,025 prompts for English Reading Skills.',2629),
-          ('english-speaking-practice','English Speaking Practice','learn','📚','1,025 prompts for English Speaking Practice.',2630),
-          ('english-one-word-substitution','One Word Substitution','learn','📚','1,025 prompts for One Word Substitution.',2631),
-          ('english-error-spotting','Error Spotting','learn','📚','1,025 prompts for Error Spotting.',2632),
-          ('upsc-prelims','UPSC Prelims','more','✨','1,025 prompts for UPSC Prelims.',2633),
-          ('upsc-mains','UPSC Mains','more','✨','1,025 prompts for UPSC Mains.',2634),
-          ('upsc-interview','UPSC Interview','more','✨','1,025 prompts for UPSC Interview.',2635),
-          ('upsc-optional-subjects','UPSC Optional Subjects','more','✨','1,025 prompts for UPSC Optional Subjects.',2636),
-          ('upsc-essay-paper','UPSC Essay Paper','more','✨','1,025 prompts for UPSC Essay Paper.',2637),
-          ('upsc-ethics','UPSC Ethics','more','✨','1,025 prompts for UPSC Ethics.',2638),
-          ('upsc-current-affairs','UPSC Current Affairs','more','✨','1,025 prompts for UPSC Current Affairs.',2639),
-          ('upsc-answer-writing','UPSC Answer Writing','work','💼','1,025 prompts for UPSC Answer Writing.',2640),
-          ('upsc-csat','UPSC CSAT','more','✨','1,025 prompts for UPSC CSAT.',2641),
-          ('upsc-eligibility','UPSC Eligibility','more','✨','1,025 prompts for UPSC Eligibility.',2642),
-          ('ifs-exam','Indian Forest Service Exam','learn','📚','1,025 prompts for Indian Forest Service Exam.',2643),
-          ('ies-exam','Indian Engineering Services Exam','learn','📚','1,025 prompts for Indian Engineering Services Exam.',2644),
-          ('upsc-mock-tests','UPSC Mock Tests','more','✨','1,025 prompts for UPSC Mock Tests.',2645),
-          ('tnpsc','TNPSC Exams','more','✨','1,025 prompts for TNPSC Exams.',2646),
-          ('mpsc','MPSC Exams','more','✨','1,025 prompts for MPSC Exams.',2647),
-          ('uppsc','UPPSC Exams','more','✨','1,025 prompts for UPPSC Exams.',2648),
-          ('bpsc','BPSC Exams','more','✨','1,025 prompts for BPSC Exams.',2649),
-          ('rpsc','RPSC Exams','more','✨','1,025 prompts for RPSC Exams.',2650) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave106_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('english-tenses','english-idioms','english-synonyms-antonyms','english-reading-skills','english-speaking-practice','english-one-word-substitution','english-error-spotting','upsc-prelims','upsc-mains','upsc-interview','upsc-optional-subjects','upsc-essay-paper','upsc-ethics','upsc-current-affairs','upsc-answer-writing','upsc-csat','upsc-eligibility','ifs-exam','ies-exam','upsc-mock-tests','tnpsc','mpsc','uppsc','bpsc','rpsc');
+          ('rashtriya-swasthya-bima','Rashtriya Swasthya Bima','more','✨','1,025 prompts for Rashtriya Swasthya Bima.',5951),
+          ('cgtmse','CGTMSE','more','✨','1,025 prompts for CGTMSE.',5952),
+          ('sfurti','SFURTI','more','✨','1,025 prompts for SFURTI.',5953),
+          ('aspire-scheme','ASPIRE Scheme','more','✨','1,025 prompts for ASPIRE Scheme.',5954),
+          ('rashtriya-krishi-vikas-yojana','Rashtriya Krishi Vikas Yojana','more','✨','1,025 prompts for Rashtriya Krishi Vikas Yojana.',5955),
+          ('paramparagat-krishi','Paramparagat Krishi','more','✨','1,025 prompts for Paramparagat Krishi.',5956),
+          ('mission-horticulture','Mission for Integrated Horticulture','more','✨','1,025 prompts for Mission for Integrated Horticulture.',5957),
+          ('national-bamboo-mission','National Bamboo Mission','more','✨','1,025 prompts for National Bamboo Mission.',5958),
+          ('animal-husbandry-fund','Animal Husbandry Infrastructure Fund','more','✨','1,025 prompts for Animal Husbandry Infrastructure Fund.',5959),
+          ('rashtriya-gokul-mission','Rashtriya Gokul Mission','more','✨','1,025 prompts for Rashtriya Gokul Mission.',5960),
+          ('national-livestock-mission','National Livestock Mission','more','✨','1,025 prompts for National Livestock Mission.',5961),
+          ('pm-kusum','PM Kusum','more','✨','1,025 prompts for PM Kusum.',5962),
+          ('micro-irrigation','Micro Irrigation','more','✨','1,025 prompts for Micro Irrigation.',5963),
+          ('dairy-infrastructure-fund','Dairy Infrastructure Fund','more','✨','1,025 prompts for Dairy Infrastructure Fund.',5964),
+          ('pm-surya-ghar','PM Surya Ghar','more','✨','1,025 prompts for PM Surya Ghar.',5965),
+          ('ujala-scheme','UJALA Scheme','more','✨','1,025 prompts for UJALA Scheme.',5966),
+          ('fame-india','FAME India','more','✨','1,025 prompts for FAME India.',5967),
+          ('namami-gange','Namami Gange','more','✨','1,025 prompts for Namami Gange.',5968),
+          ('national-solar-mission','National Solar Mission','home','🏠','1,025 prompts for National Solar Mission.',5969),
+          ('green-hydrogen-mission','National Green Hydrogen Mission','more','✨','1,025 prompts for National Green Hydrogen Mission.',5970),
+          ('kanyashree','Kanyashree','more','✨','1,025 prompts for Kanyashree.',5971),
+          ('ladli-behna','Ladli Behna','more','✨','1,025 prompts for Ladli Behna.',5972),
+          ('gruha-lakshmi','Gruha Lakshmi','more','✨','1,025 prompts for Gruha Lakshmi.',5973),
+          ('kanya-sumangala','Kanya Sumangala','more','✨','1,025 prompts for Kanya Sumangala.',5974),
+          ('mazi-ladki-bahin','Mazi Ladki Bahin','more','✨','1,025 prompts for Mazi Ladki Bahin.',5975) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave239_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('rashtriya-swasthya-bima','cgtmse','sfurti','aspire-scheme','rashtriya-krishi-vikas-yojana','paramparagat-krishi','mission-horticulture','national-bamboo-mission','animal-husbandry-fund','rashtriya-gokul-mission','national-livestock-mission','pm-kusum','micro-irrigation','dairy-infrastructure-fund','pm-surya-ghar','ujala-scheme','fame-india','namami-gange','national-solar-mission','green-hydrogen-mission','kanyashree','ladli-behna','gruha-lakshmi','kanya-sumangala','mazi-ladki-bahin');
           COMMIT;
           EOSQL
