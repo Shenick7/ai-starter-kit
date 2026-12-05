@@ -1,4 +1,4 @@
-name: sweeper-0345-followup
+name: sweeper-0400-queue
 
 on:
   workflow_dispatch:
@@ -13,7 +13,10 @@ jobs:
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
-          SELECT 'fullbatch=' || batch_id::text || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE category IN ('vishwakarma-puja','tiramisu') ORDER BY updated_at DESC;
-          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('vishwakarma-puja','tiramisu') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE category IN ('breakfast-centre','lunch-home-business','electrician-business','fan-repair-business','plumbing-business','cleaning-service','welding-business','fridge-repair-business','housekeeping-service','washing-machine-service','salon-business','carpentry-business','ac-service-business','tailoring-business','painting-business','food-delivery-business','laundry-business','birthday-planning-business','decoration-business','wedding-planning-business') ORDER BY updated_at DESC;
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('breakfast-centre','lunch-home-business','electrician-business','fan-repair-business','plumbing-business','cleaning-service','welding-business','fridge-repair-business','housekeeping-service','washing-machine-service','salon-business','carpentry-business','ac-service-business','tailoring-business','painting-business','food-delivery-business','laundry-business','birthday-planning-business','decoration-business','wedding-planning-business','bba','ba-economics','intuitive-eating','soy-free-diet','dash-diet') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
           ROLLBACK;
           EOSQL
