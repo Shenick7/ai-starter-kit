@@ -1,0 +1,45 @@
+name: insert-wave-8
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 8 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 8 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('hausa-language','Hausa Language','learn','📚','1,025 prompts for Hausa Language.',176),
+          ('igbo-language','Igbo Language','learn','📚','1,025 prompts for Igbo Language.',177),
+          ('yoruba-language','Yoruba Language','learn','📚','1,025 prompts for Yoruba Language.',178),
+          ('swahili-language','Swahili Language','learn','📚','1,025 prompts for Swahili Language.',179),
+          ('somali-language','Somali Language','learn','📚','1,025 prompts for Somali Language.',180),
+          ('zulu-language','Zulu Language','learn','📚','1,025 prompts for Zulu Language.',181),
+          ('xhosa-language','Xhosa Language','learn','📚','1,025 prompts for Xhosa Language.',182),
+          ('shona-language','Shona Language','learn','📚','1,025 prompts for Shona Language.',183),
+          ('sesotho-language','Sesotho Language','learn','📚','1,025 prompts for Sesotho Language.',184),
+          ('tswana-language','Tswana Language','learn','📚','1,025 prompts for Tswana Language.',185),
+          ('venda-language','Venda Language','learn','📚','1,025 prompts for Venda Language.',186),
+          ('tsonga-language','Tsonga Language','learn','📚','1,025 prompts for Tsonga Language.',187),
+          ('ndebele-language','Ndebele Language','learn','📚','1,025 prompts for Ndebele Language.',188),
+          ('akan-language','Akan Language','learn','📚','1,025 prompts for Akan Language.',189),
+          ('ewe-language','Ewe Language','learn','📚','1,025 prompts for Ewe Language.',190),
+          ('wolof-language','Wolof Language','learn','📚','1,025 prompts for Wolof Language.',191),
+          ('bambara-language','Bambara Language','learn','📚','1,025 prompts for Bambara Language.',192),
+          ('fulani-language','Fulani Language','learn','📚','1,025 prompts for Fulani Language.',193),
+          ('kanuri-language','Kanuri Language','learn','📚','1,025 prompts for Kanuri Language.',194),
+          ('tigrinya-language','Tigrinya Language','learn','📚','1,025 prompts for Tigrinya Language.',195),
+          ('oromo-language','Oromo Language','learn','📚','1,025 prompts for Oromo Language.',196),
+          ('afar-language','Afar Language','learn','📚','1,025 prompts for Afar Language.',197),
+          ('luganda-language','Luganda Language','learn','📚','1,025 prompts for Luganda Language.',198),
+          ('kikuyu-language','Kikuyu Language','learn','📚','1,025 prompts for Kikuyu Language.',199),
+          ('luo-language','Luo Language','learn','📚','1,025 prompts for Luo Language.',200) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave8_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('hausa-language','igbo-language','yoruba-language','swahili-language','somali-language','zulu-language','xhosa-language','shona-language','sesotho-language','tswana-language','venda-language','tsonga-language','ndebele-language','akan-language','ewe-language','wolof-language','bambara-language','fulani-language','kanuri-language','tigrinya-language','oromo-language','afar-language','luganda-language','kikuyu-language','luo-language');
+          COMMIT;
+          EOSQL
