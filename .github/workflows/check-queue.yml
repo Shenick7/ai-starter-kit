@@ -1,0 +1,45 @@
+name: insert-wave-43
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 43 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 43 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('takoyaki','Takoyaki','more','✨','1,025 prompts for Takoyaki.',1051),
+          ('udon-noodles','Udon Noodles','more','✨','1,025 prompts for Udon Noodles.',1052),
+          ('soba-noodles','Soba Noodles','more','✨','1,025 prompts for Soba Noodles.',1053),
+          ('miso-soup','Miso Soup','more','✨','1,025 prompts for Miso Soup.',1054),
+          ('gyoza','Gyoza','more','✨','1,025 prompts for Gyoza.',1055),
+          ('teriyaki-chicken','Teriyaki Chicken','more','✨','1,025 prompts for Teriyaki Chicken.',1056),
+          ('yakitori','Yakitori','more','✨','1,025 prompts for Yakitori.',1057),
+          ('onigiri','Onigiri','more','✨','1,025 prompts for Onigiri.',1058),
+          ('bibimbap','Bibimbap','more','✨','1,025 prompts for Bibimbap.',1059),
+          ('kimchi','Kimchi','more','✨','1,025 prompts for Kimchi.',1060),
+          ('bulgogi','Bulgogi','more','✨','1,025 prompts for Bulgogi.',1061),
+          ('korean-fried-chicken','Korean Fried Chicken','learn','📚','1,025 prompts for Korean Fried Chicken.',1062),
+          ('tteokbokki','Tteokbokki','more','✨','1,025 prompts for Tteokbokki.',1063),
+          ('japchae','Japchae','more','✨','1,025 prompts for Japchae.',1064),
+          ('kimbap','Kimbap','more','✨','1,025 prompts for Kimbap.',1065),
+          ('samgyeopsal','Samgyeopsal','more','✨','1,025 prompts for Samgyeopsal.',1066),
+          ('korean-bbq','Korean BBQ','learn','📚','1,025 prompts for Korean BBQ.',1067),
+          ('sundubu-jjigae','Sundubu Jjigae','more','✨','1,025 prompts for Sundubu Jjigae.',1068),
+          ('pho','Pho','more','✨','1,025 prompts for Pho.',1069),
+          ('banh-mi','Banh Mi','more','✨','1,025 prompts for Banh Mi.',1070),
+          ('bun-cha','Bun Cha','more','✨','1,025 prompts for Bun Cha.',1071),
+          ('banh-xeo','Banh Xeo','more','✨','1,025 prompts for Banh Xeo.',1072),
+          ('vietnamese-spring-rolls','Vietnamese Spring Rolls','more','✨','1,025 prompts for Vietnamese Spring Rolls.',1073),
+          ('bun-bo-hue','Bun Bo Hue','more','✨','1,025 prompts for Bun Bo Hue.',1074),
+          ('cao-lau','Cao Lau','more','✨','1,025 prompts for Cao Lau.',1075) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave43_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('takoyaki','udon-noodles','soba-noodles','miso-soup','gyoza','teriyaki-chicken','yakitori','onigiri','bibimbap','kimchi','bulgogi','korean-fried-chicken','tteokbokki','japchae','kimbap','samgyeopsal','korean-bbq','sundubu-jjigae','pho','banh-mi','bun-cha','banh-xeo','vietnamese-spring-rolls','bun-bo-hue','cao-lau');
+          COMMIT;
+          EOSQL
