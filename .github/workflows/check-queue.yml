@@ -1,0 +1,45 @@
+name: insert-wave-42
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 42 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 42 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('massaman-curry','Massaman Curry','more','✨','1,025 prompts for Massaman Curry.',1026),
+          ('som-tam','Som Tam','more','✨','1,025 prompts for Som Tam.',1027),
+          ('mango-sticky-rice','Mango Sticky Rice','more','✨','1,025 prompts for Mango Sticky Rice.',1028),
+          ('pad-see-ew','Pad See Ew','more','✨','1,025 prompts for Pad See Ew.',1029),
+          ('thai-fried-rice','Thai Fried Rice','more','✨','1,025 prompts for Thai Fried Rice.',1030),
+          ('thai-basil-chicken','Thai Basil Chicken','more','✨','1,025 prompts for Thai Basil Chicken.',1031),
+          ('khao-soi','Khao Soi','more','✨','1,025 prompts for Khao Soi.',1032),
+          ('dim-sum','Dim Sum','more','✨','1,025 prompts for Dim Sum.',1033),
+          ('jiaozi-dumplings','Jiaozi Dumplings','more','✨','1,025 prompts for Jiaozi Dumplings.',1034),
+          ('mapo-tofu','Mapo Tofu','more','✨','1,025 prompts for Mapo Tofu.',1035),
+          ('kung-pao-chicken','Kung Pao Chicken','more','✨','1,025 prompts for Kung Pao Chicken.',1036),
+          ('peking-duck','Peking Duck','more','✨','1,025 prompts for Peking Duck.',1037),
+          ('hot-pot','Hot Pot','more','✨','1,025 prompts for Hot Pot.',1038),
+          ('chow-mein','Chow Mein','more','✨','1,025 prompts for Chow Mein.',1039),
+          ('spring-rolls','Spring Rolls','more','✨','1,025 prompts for Spring Rolls.',1040),
+          ('wonton-soup','Wonton Soup','more','✨','1,025 prompts for Wonton Soup.',1041),
+          ('char-siu','Char Siu','more','✨','1,025 prompts for Char Siu.',1042),
+          ('dan-dan-noodles','Dan Dan Noodles','more','✨','1,025 prompts for Dan Dan Noodles.',1043),
+          ('xiao-long-bao','Xiao Long Bao','more','✨','1,025 prompts for Xiao Long Bao.',1044),
+          ('sushi','Sushi','more','✨','1,025 prompts for Sushi.',1045),
+          ('sashimi','Sashimi','more','✨','1,025 prompts for Sashimi.',1046),
+          ('ramen','Ramen','more','✨','1,025 prompts for Ramen.',1047),
+          ('tonkatsu','Tonkatsu','more','✨','1,025 prompts for Tonkatsu.',1048),
+          ('tempura','Tempura','more','✨','1,025 prompts for Tempura.',1049),
+          ('okonomiyaki','Okonomiyaki','more','✨','1,025 prompts for Okonomiyaki.',1050) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave42_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('massaman-curry','som-tam','mango-sticky-rice','pad-see-ew','thai-fried-rice','thai-basil-chicken','khao-soi','dim-sum','jiaozi-dumplings','mapo-tofu','kung-pao-chicken','peking-duck','hot-pot','chow-mein','spring-rolls','wonton-soup','char-siu','dan-dan-noodles','xiao-long-bao','sushi','sashimi','ramen','tonkatsu','tempura','okonomiyaki');
+          COMMIT;
+          EOSQL
