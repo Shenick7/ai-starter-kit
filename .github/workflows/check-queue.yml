@@ -1,4 +1,4 @@
-name: insert-wave-89
+name: insert-wave-155
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 89 category rows
+      - name: Insert Wave 155 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 89 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 155 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('weaver','Weaver','more','✨','1,025 prompts for Weaver.',2201),
-          ('dyer','Dyer','more','✨','1,025 prompts for Dyer.',2202),
-          ('printer','Printer','more','✨','1,025 prompts for Printer.',2203),
-          ('bookbinder','Bookbinder','life','🌱','1,025 prompts for Bookbinder.',2204),
-          ('screen-printer','Screen Printer','more','✨','1,025 prompts for Screen Printer.',2205),
-          ('glass-worker','Glass Worker','more','✨','1,025 prompts for Glass Worker.',2206),
-          ('marble-worker','Marble Worker','more','✨','1,025 prompts for Marble Worker.',2207),
-          ('tile-worker','Tile Worker','more','✨','1,025 prompts for Tile Worker.',2208),
-          ('roofing-worker','Roofing Worker','more','✨','1,025 prompts for Roofing Worker.',2209),
-          ('scaffolder','Scaffolder','more','✨','1,025 prompts for Scaffolder.',2210),
-          ('crane-operator','Crane Operator','more','✨','1,025 prompts for Crane Operator.',2211),
-          ('jcb-operator','JCB Operator','more','✨','1,025 prompts for JCB Operator.',2212),
-          ('forklift-operator','Forklift Operator','more','✨','1,025 prompts for Forklift Operator.',2213),
-          ('tractor-mechanic','Tractor Mechanic','more','✨','1,025 prompts for Tractor Mechanic.',2214),
-          ('truck-mechanic','Truck Mechanic','more','✨','1,025 prompts for Truck Mechanic.',2215),
-          ('bus-mechanic','Bus Mechanic','more','✨','1,025 prompts for Bus Mechanic.',2216),
-          ('diesel-mechanic','Diesel Mechanic','more','✨','1,025 prompts for Diesel Mechanic.',2217),
-          ('generator-operator','Generator Operator','more','✨','1,025 prompts for Generator Operator.',2218),
-          ('boiler-operator','Boiler Operator','more','✨','1,025 prompts for Boiler Operator.',2219),
-          ('machine-operator','Machine Operator','more','✨','1,025 prompts for Machine Operator.',2220),
-          ('factory-worker','Factory Worker','more','✨','1,025 prompts for Factory Worker.',2221),
-          ('packaging-worker','Packaging Worker','more','✨','1,025 prompts for Packaging Worker.',2222),
-          ('warehouse-worker','Warehouse Worker','more','✨','1,025 prompts for Warehouse Worker.',2223),
-          ('taxi-driver','Taxi Driver','money','💰','1,025 prompts for Taxi Driver.',2224),
-          ('truck-driver','Truck Driver','more','✨','1,025 prompts for Truck Driver.',2225) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave89_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('weaver','dyer','printer','bookbinder','screen-printer','glass-worker','marble-worker','tile-worker','roofing-worker','scaffolder','crane-operator','jcb-operator','forklift-operator','tractor-mechanic','truck-mechanic','bus-mechanic','diesel-mechanic','generator-operator','boiler-operator','machine-operator','factory-worker','packaging-worker','warehouse-worker','taxi-driver','truck-driver');
+          ('ear-infection','Ear Infection','more','✨','1,025 prompts for Ear Infection.',3851),
+          ('earwax','Earwax','more','✨','1,025 prompts for Earwax.',3852),
+          ('hearing-loss','Hearing Loss','more','✨','1,025 prompts for Hearing Loss.',3853),
+          ('tinnitus','Tinnitus (Ringing in Ears)','more','✨','1,025 prompts for Tinnitus (Ringing in Ears).',3854),
+          ('vertigo','Vertigo (Dizziness)','more','✨','1,025 prompts for Vertigo (Dizziness).',3855),
+          ('ear-pain','Ear Pain','health-body','💪','1,025 prompts for Ear Pain.',3856),
+          ('deviated-septum','Deviated Septum','more','✨','1,025 prompts for Deviated Septum.',3857),
+          ('osteoporosis','Osteoporosis','more','✨','1,025 prompts for Osteoporosis.',3858),
+          ('shoulder-pain','Shoulder Pain','health-body','💪','1,025 prompts for Shoulder Pain.',3859),
+          ('neck-pain','Neck Pain','health-body','💪','1,025 prompts for Neck Pain.',3860),
+          ('ankle-pain','Ankle Pain','health-body','💪','1,025 prompts for Ankle Pain.',3861),
+          ('wrist-pain','Wrist Pain','health-body','💪','1,025 prompts for Wrist Pain.',3862),
+          ('hip-pain','Hip Pain','health-body','💪','1,025 prompts for Hip Pain.',3863),
+          ('elbow-pain','Elbow Pain','health-body','💪','1,025 prompts for Elbow Pain.',3864),
+          ('frozen-shoulder','Frozen Shoulder','more','✨','1,025 prompts for Frozen Shoulder.',3865),
+          ('tennis-elbow','Tennis Elbow','sports-fitness','🏅','1,025 prompts for Tennis Elbow.',3866),
+          ('carpal-tunnel','Carpal Tunnel Syndrome','more','✨','1,025 prompts for Carpal Tunnel Syndrome.',3867),
+          ('sciatica','Sciatica','more','✨','1,025 prompts for Sciatica.',3868),
+          ('slipped-disc','Slipped Disc','more','✨','1,025 prompts for Slipped Disc.',3869),
+          ('cervical-spondylosis','Cervical Spondylosis','more','✨','1,025 prompts for Cervical Spondylosis.',3870),
+          ('lumbar-spondylosis','Lumbar Spondylosis','more','✨','1,025 prompts for Lumbar Spondylosis.',3871),
+          ('gout','Gout','more','✨','1,025 prompts for Gout.',3872),
+          ('bursitis','Bursitis','more','✨','1,025 prompts for Bursitis.',3873),
+          ('fibromyalgia','Fibromyalgia','more','✨','1,025 prompts for Fibromyalgia.',3874),
+          ('sprains','Sprains','more','✨','1,025 prompts for Sprains.',3875) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave155_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('ear-infection','earwax','hearing-loss','tinnitus','vertigo','ear-pain','deviated-septum','osteoporosis','shoulder-pain','neck-pain','ankle-pain','wrist-pain','hip-pain','elbow-pain','frozen-shoulder','tennis-elbow','carpal-tunnel','sciatica','slipped-disc','cervical-spondylosis','lumbar-spondylosis','gout','bursitis','fibromyalgia','sprains');
           COMMIT;
           EOSQL
