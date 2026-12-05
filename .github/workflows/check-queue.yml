@@ -1,0 +1,45 @@
+name: insert-wave-115
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 115 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 115 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('paramedical-courses','Paramedical Courses','more','✨','1,025 prompts for Paramedical Courses.',2851),
+          ('hotel-management-course','Hotel Management Course','more','✨','1,025 prompts for Hotel Management Course.',2852),
+          ('fashion-design-course','Fashion Design Course','create','🎨','1,025 prompts for Fashion Design Course.',2853),
+          ('test-cricket','Test Cricket','sports-fitness','🏅','1,025 prompts for Test Cricket.',2854),
+          ('one-day-cricket','One Day Cricket','sports-fitness','🏅','1,025 prompts for One Day Cricket.',2855),
+          ('t20-cricket','T20 Cricket','sports-fitness','🏅','1,025 prompts for T20 Cricket.',2856),
+          ('womens-cricket','Women''s Cricket','sports-fitness','🏅','1,025 prompts for Women''s Cricket.',2857),
+          ('ipl','IPL','more','✨','1,025 prompts for IPL.',2858),
+          ('cricket-world-cup','Cricket World Cup','sports-fitness','🏅','1,025 prompts for Cricket World Cup.',2859),
+          ('t20-world-cup','T20 World Cup','more','✨','1,025 prompts for T20 World Cup.',2860),
+          ('champions-trophy','Champions Trophy','more','✨','1,025 prompts for Champions Trophy.',2861),
+          ('asia-cup','Asia Cup','more','✨','1,025 prompts for Asia Cup.',2862),
+          ('ranji-trophy','Ranji Trophy','more','✨','1,025 prompts for Ranji Trophy.',2863),
+          ('domestic-cricket','Domestic Cricket','sports-fitness','🏅','1,025 prompts for Domestic Cricket.',2864),
+          ('street-cricket','Street Cricket','sports-fitness','🏅','1,025 prompts for Street Cricket.',2865),
+          ('tennis-ball-cricket','Tennis Ball Cricket','sports-fitness','🏅','1,025 prompts for Tennis Ball Cricket.',2866),
+          ('box-cricket','Box Cricket','sports-fitness','🏅','1,025 prompts for Box Cricket.',2867),
+          ('blind-cricket','Blind Cricket','sports-fitness','🏅','1,025 prompts for Blind Cricket.',2868),
+          ('tape-ball-cricket','Tape Ball Cricket','sports-fitness','🏅','1,025 prompts for Tape Ball Cricket.',2869),
+          ('batting','Batting','more','✨','1,025 prompts for Batting.',2870),
+          ('fast-bowling','Fast Bowling','sports-fitness','🏅','1,025 prompts for Fast Bowling.',2871),
+          ('spin-bowling','Spin Bowling','sports-fitness','🏅','1,025 prompts for Spin Bowling.',2872),
+          ('wicketkeeping','Wicketkeeping','more','✨','1,025 prompts for Wicketkeeping.',2873),
+          ('fielding','Fielding','more','✨','1,025 prompts for Fielding.',2874),
+          ('slip-catching','Slip Catching','more','✨','1,025 prompts for Slip Catching.',2875) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave115_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('paramedical-courses','hotel-management-course','fashion-design-course','test-cricket','one-day-cricket','t20-cricket','womens-cricket','ipl','cricket-world-cup','t20-world-cup','champions-trophy','asia-cup','ranji-trophy','domestic-cricket','street-cricket','tennis-ball-cricket','box-cricket','blind-cricket','tape-ball-cricket','batting','fast-bowling','spin-bowling','wicketkeeping','fielding','slip-catching');
+          COMMIT;
+          EOSQL
