@@ -1,0 +1,45 @@
+name: insert-wave-219
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 219 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 219 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('pickle-business','Pickle Business','food','🍳','1,025 prompts for Pickle Business.',5451),
+          ('papad-business','Papad Making Business','work','💼','1,025 prompts for Papad Making Business.',5452),
+          ('masala-business','Masala Making Business','work','💼','1,025 prompts for Masala Making Business.',5453),
+          ('snack-business','Snack Making Business','food','🍳','1,025 prompts for Snack Making Business.',5454),
+          ('ice-business','Ice Business','work','💼','1,025 prompts for Ice Business.',5455),
+          ('cake-business','Home Cake Business','work','💼','1,025 prompts for Home Cake Business.',5456),
+          ('chocolate-business','Chocolate Making Business','work','💼','1,025 prompts for Chocolate Making Business.',5457),
+          ('cookie-business','Cookie Business','food','🍳','1,025 prompts for Cookie Business.',5458),
+          ('bread-business','Bread Making Business','work','💼','1,025 prompts for Bread Making Business.',5459),
+          ('jam-business','Jam Making Business','work','💼','1,025 prompts for Jam Making Business.',5460),
+          ('sauce-business','Sauce Making Business','work','💼','1,025 prompts for Sauce Making Business.',5461),
+          ('ready-to-eat-business','Ready To Eat Food Business','work','💼','1,025 prompts for Ready To Eat Food Business.',5462),
+          ('frozen-food-business','Frozen Food Business','food','🍳','1,025 prompts for Frozen Food Business.',5463),
+          ('dairy-products-business','Dairy Products Business','work','💼','1,025 prompts for Dairy Products Business.',5464),
+          ('paneer-business','Paneer Business','work','💼','1,025 prompts for Paneer Business.',5465),
+          ('ghee-business','Ghee Business','work','💼','1,025 prompts for Ghee Business.',5466),
+          ('honey-business','Honey Business','work','💼','1,025 prompts for Honey Business.',5467),
+          ('jaggery-business','Jaggery Business','work','💼','1,025 prompts for Jaggery Business.',5468),
+          ('flour-mill-business','Flour Mill Business','work','💼','1,025 prompts for Flour Mill Business.',5469),
+          ('rice-mill-business','Rice Mill Business','work','💼','1,025 prompts for Rice Mill Business.',5470),
+          ('oil-mill-business','Oil Mill Business','work','💼','1,025 prompts for Oil Mill Business.',5471),
+          ('food-packaging-business','Food Packaging Business','food','🍳','1,025 prompts for Food Packaging Business.',5472),
+          ('meal-prep-business','Meal Prep Business','learn','📚','1,025 prompts for Meal Prep Business.',5473),
+          ('salad-business','Salad Business','work','💼','1,025 prompts for Salad Business.',5474),
+          ('organic-food-business','Organic Food Business','food','🍳','1,025 prompts for Organic Food Business.',5475) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave219_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('pickle-business','papad-business','masala-business','snack-business','ice-business','cake-business','chocolate-business','cookie-business','bread-business','jam-business','sauce-business','ready-to-eat-business','frozen-food-business','dairy-products-business','paneer-business','ghee-business','honey-business','jaggery-business','flour-mill-business','rice-mill-business','oil-mill-business','food-packaging-business','meal-prep-business','salad-business','organic-food-business');
+          COMMIT;
+          EOSQL
