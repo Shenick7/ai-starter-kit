@@ -1,4 +1,4 @@
-name: insert-wave-78
+name: insert-wave-245
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 78 category rows
+      - name: Insert Wave 245 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 78 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 245 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('isro-scientist','ISRO Scientist','more','✨','1,025 prompts for ISRO Scientist.',1926),
-          ('drdo-scientist','DRDO Scientist','more','✨','1,025 prompts for DRDO Scientist.',1927),
-          ('barc-scientist','BARC Scientist','more','✨','1,025 prompts for BARC Scientist.',1928),
-          ('csir-scientist','CSIR Scientist','more','✨','1,025 prompts for CSIR Scientist.',1929),
-          ('icmr-researcher','ICMR Researcher','more','✨','1,025 prompts for ICMR Researcher.',1930),
-          ('psu-engineer','PSU Engineer','more','✨','1,025 prompts for PSU Engineer.',1931),
-          ('psu-clerk','PSU Clerk','more','✨','1,025 prompts for PSU Clerk.',1932),
-          ('ongc-officer','ONGC Officer','more','✨','1,025 prompts for ONGC Officer.',1933),
-          ('ntpc-officer','NTPC Officer','more','✨','1,025 prompts for NTPC Officer.',1934),
-          ('sail-officer','SAIL Officer','more','✨','1,025 prompts for SAIL Officer.',1935),
-          ('bhel-officer','BHEL Officer','more','✨','1,025 prompts for BHEL Officer.',1936),
-          ('census-officer','Census Officer','more','✨','1,025 prompts for Census Officer.',1937),
-          ('election-officer','Election Officer','more','✨','1,025 prompts for Election Officer.',1938),
-          ('statistical-officer','Statistical Officer','more','✨','1,025 prompts for Statistical Officer.',1939),
-          ('pharmacist','Pharmacist','more','✨','1,025 prompts for Pharmacist.',1940),
-          ('dentist','Dentist','more','✨','1,025 prompts for Dentist.',1941),
-          ('physiotherapist','Physiotherapist','more','✨','1,025 prompts for Physiotherapist.',1942),
-          ('occupational-therapist','Occupational Therapist','more','✨','1,025 prompts for Occupational Therapist.',1943),
-          ('speech-therapist','Speech Therapist','more','✨','1,025 prompts for Speech Therapist.',1944),
-          ('dietitian','Dietitian','health-body','💪','1,025 prompts for Dietitian.',1945),
-          ('lab-technician','Lab Technician','more','✨','1,025 prompts for Lab Technician.',1946),
-          ('xray-technician','X-Ray Technician','more','✨','1,025 prompts for X-Ray Technician.',1947),
-          ('radiologist','Radiologist','more','✨','1,025 prompts for Radiologist.',1948),
-          ('anaesthetist','Anaesthetist','more','✨','1,025 prompts for Anaesthetist.',1949),
-          ('surgeon','Surgeon','more','✨','1,025 prompts for Surgeon.',1950) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave78_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('isro-scientist','drdo-scientist','barc-scientist','csir-scientist','icmr-researcher','psu-engineer','psu-clerk','ongc-officer','ntpc-officer','sail-officer','bhel-officer','census-officer','election-officer','statistical-officer','pharmacist','dentist','physiotherapist','occupational-therapist','speech-therapist','dietitian','lab-technician','xray-technician','radiologist','anaesthetist','surgeon');
+          ('epfo-grievance','EPFO Grievance','more','✨','1,025 prompts for EPFO Grievance.',6101),
+          ('income-tax-grievance','Income Tax Grievance','money','💰','1,025 prompts for Income Tax Grievance.',6102),
+          ('gst-grievance','GST Grievance','money','💰','1,025 prompts for GST Grievance.',6103),
+          ('post-office-complaint','Post Office Complaint','more','✨','1,025 prompts for Post Office Complaint.',6104),
+          ('railway-complaint','Railway Complaint','more','✨','1,025 prompts for Railway Complaint.',6105),
+          ('airline-complaint','Airline Complaint','more','✨','1,025 prompts for Airline Complaint.',6106),
+          ('telecom-complaint','Telecom Complaint','more','✨','1,025 prompts for Telecom Complaint.',6107),
+          ('bank-complaint','Bank Complaint','more','✨','1,025 prompts for Bank Complaint.',6108),
+          ('ecommerce-complaint','E-commerce Complaint','work','💼','1,025 prompts for E-commerce Complaint.',6109),
+          ('food-delivery-complaint','Food Delivery Complaint','food','🍳','1,025 prompts for Food Delivery Complaint.',6110),
+          ('hospital-complaint','Hospital Complaint','more','✨','1,025 prompts for Hospital Complaint.',6111),
+          ('school-fee-complaint','School Fee Complaint','more','✨','1,025 prompts for School Fee Complaint.',6112),
+          ('sebi-complaint','SEBI Complaint','more','✨','1,025 prompts for SEBI Complaint.',6113),
+          ('rbi-complaint','RBI Complaint','more','✨','1,025 prompts for RBI Complaint.',6114),
+          ('rera-complaint','RERA Complaint','more','✨','1,025 prompts for RERA Complaint.',6115),
+          ('consumer-forum','Consumer Forum','more','✨','1,025 prompts for Consumer Forum.',6116),
+          ('tenant-rights','Tenant Rights','more','✨','1,025 prompts for Tenant Rights.',6117),
+          ('landlord-rights','Landlord Rights','more','✨','1,025 prompts for Landlord Rights.',6118),
+          ('rent-agreement','Rent Agreement','more','✨','1,025 prompts for Rent Agreement.',6119),
+          ('rental-deposit','Rental Deposit','more','✨','1,025 prompts for Rental Deposit.',6120),
+          ('eviction-process','Eviction Process','more','✨','1,025 prompts for Eviction Process.',6121),
+          ('bail-basics','Bail Basics','more','✨','1,025 prompts for Bail Basics.',6122),
+          ('anticipatory-bail','Anticipatory Bail','more','✨','1,025 prompts for Anticipatory Bail.',6123),
+          ('fir-guide','FIR Guide','more','✨','1,025 prompts for FIR Guide.',6124),
+          ('charge-sheet','Charge Sheet','more','✨','1,025 prompts for Charge Sheet.',6125) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave245_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('epfo-grievance','income-tax-grievance','gst-grievance','post-office-complaint','railway-complaint','airline-complaint','telecom-complaint','bank-complaint','ecommerce-complaint','food-delivery-complaint','hospital-complaint','school-fee-complaint','sebi-complaint','rbi-complaint','rera-complaint','consumer-forum','tenant-rights','landlord-rights','rent-agreement','rental-deposit','eviction-process','bail-basics','anticipatory-bail','fir-guide','charge-sheet');
           COMMIT;
           EOSQL
