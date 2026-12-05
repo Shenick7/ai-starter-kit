@@ -1,0 +1,45 @@
+name: insert-wave-57
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 57 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 57 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('nandotsav','Nandotsav','more','✨','1,025 prompts for Nandotsav.',1401),
+          ('gopashtami','Gopashtami','more','✨','1,025 prompts for Gopashtami.',1402),
+          ('tulsi-vivah','Tulsi Vivah','more','✨','1,025 prompts for Tulsi Vivah.',1403),
+          ('dev-deepawali','Dev Deepawali','more','✨','1,025 prompts for Dev Deepawali.',1404),
+          ('kartik-purnima','Kartik Purnima','create','🎨','1,025 prompts for Kartik Purnima.',1405),
+          ('guru-nanak-jayanti','Guru Nanak Jayanti','more','✨','1,025 prompts for Guru Nanak Jayanti.',1406),
+          ('bandi-chhor-divas','Bandi Chhor Divas','more','✨','1,025 prompts for Bandi Chhor Divas.',1407),
+          ('hola-mohalla','Hola Mohalla','more','✨','1,025 prompts for Hola Mohalla.',1408),
+          ('maghi','Maghi','more','✨','1,025 prompts for Maghi.',1409),
+          ('sangrand','Sangrand','more','✨','1,025 prompts for Sangrand.',1410),
+          ('eid-ul-fitr','Eid-ul-Fitr','faith','🪔','1,025 prompts for Eid-ul-Fitr.',1411),
+          ('eid-ul-adha','Eid-ul-Adha','faith','🪔','1,025 prompts for Eid-ul-Adha.',1412),
+          ('eid-milad-un-nabi','Eid Milad-un-Nabi','faith','🪔','1,025 prompts for Eid Milad-un-Nabi.',1413),
+          ('muharram','Muharram','more','✨','1,025 prompts for Muharram.',1414),
+          ('shab-e-barat','Shab-e-Barat','more','✨','1,025 prompts for Shab-e-Barat.',1415),
+          ('shab-e-qadr','Shab-e-Qadr','more','✨','1,025 prompts for Shab-e-Qadr.',1416),
+          ('good-friday','Good Friday','more','✨','1,025 prompts for Good Friday.',1417),
+          ('easter','Easter','more','✨','1,025 prompts for Easter.',1418),
+          ('palm-sunday','Palm Sunday','more','✨','1,025 prompts for Palm Sunday.',1419),
+          ('lent','Lent','more','✨','1,025 prompts for Lent.',1420),
+          ('advent','Advent','more','✨','1,025 prompts for Advent.',1421),
+          ('all-saints-day','All Saints'' Day','more','✨','1,025 prompts for All Saints'' Day.',1422),
+          ('epiphany','Epiphany','more','✨','1,025 prompts for Epiphany.',1423),
+          ('maundy-thursday','Maundy Thursday','more','✨','1,025 prompts for Maundy Thursday.',1424),
+          ('ash-wednesday','Ash Wednesday','more','✨','1,025 prompts for Ash Wednesday.',1425) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave57_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('nandotsav','gopashtami','tulsi-vivah','dev-deepawali','kartik-purnima','guru-nanak-jayanti','bandi-chhor-divas','hola-mohalla','maghi','sangrand','eid-ul-fitr','eid-ul-adha','eid-milad-un-nabi','muharram','shab-e-barat','shab-e-qadr','good-friday','easter','palm-sunday','lent','advent','all-saints-day','epiphany','maundy-thursday','ash-wednesday');
+          COMMIT;
+          EOSQL
