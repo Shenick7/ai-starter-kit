@@ -1,0 +1,45 @@
+name: insert-wave-63
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 63 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 63 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('kamadgiri-temple','Kamadgiri Temple','more','✨','1,025 prompts for Kamadgiri Temple.',1551),
+          ('maihar-devi-temple','Maihar Devi Temple','more','✨','1,025 prompts for Maihar Devi Temple.',1552),
+          ('salkanpur-devi-temple','Salkanpur Devi Temple','more','✨','1,025 prompts for Salkanpur Devi Temple.',1553),
+          ('harsiddhi-temple','Harsiddhi Temple','more','✨','1,025 prompts for Harsiddhi Temple.',1554),
+          ('kal-bhairav-temple-ujjain','Kal Bhairav Temple Ujjain','more','✨','1,025 prompts for Kal Bhairav Temple Ujjain.',1555),
+          ('chintaman-ganesh-temple','Chintaman Ganesh Temple','faith','🪔','1,025 prompts for Chintaman Ganesh Temple.',1556),
+          ('nageshwar-temple','Nageshwar Temple','more','✨','1,025 prompts for Nageshwar Temple.',1557),
+          ('bhimashankar-temple','Bhimashankar Temple','more','✨','1,025 prompts for Bhimashankar Temple.',1558),
+          ('grishneshwar-temple','Grishneshwar Temple','more','✨','1,025 prompts for Grishneshwar Temple.',1559),
+          ('baidyanath-temple','Baidyanath Temple','more','✨','1,025 prompts for Baidyanath Temple.',1560),
+          ('triyuginarayan-temple','Triyuginarayan Temple','more','✨','1,025 prompts for Triyuginarayan Temple.',1561),
+          ('tungnath-temple','Tungnath Temple','more','✨','1,025 prompts for Tungnath Temple.',1562),
+          ('rudranath-temple','Rudranath Temple','more','✨','1,025 prompts for Rudranath Temple.',1563),
+          ('madhyamaheshwar-temple','Madhyamaheshwar Temple','more','✨','1,025 prompts for Madhyamaheshwar Temple.',1564),
+          ('kalpeshwar-temple','Kalpeshwar Temple','more','✨','1,025 prompts for Kalpeshwar Temple.',1565),
+          ('hemkund-sahib','Hemkund Sahib','more','✨','1,025 prompts for Hemkund Sahib.',1566),
+          ('gurudwara-bangla-sahib','Gurudwara Bangla Sahib','more','✨','1,025 prompts for Gurudwara Bangla Sahib.',1567),
+          ('gurudwara-sis-ganj-sahib','Gurudwara Sis Ganj Sahib','more','✨','1,025 prompts for Gurudwara Sis Ganj Sahib.',1568),
+          ('gurudwara-rakab-ganj-sahib','Gurudwara Rakab Ganj Sahib','more','✨','1,025 prompts for Gurudwara Rakab Ganj Sahib.',1569),
+          ('gurudwara-majnu-ka-tilla','Gurudwara Majnu Ka Tilla','more','✨','1,025 prompts for Gurudwara Majnu Ka Tilla.',1570),
+          ('patna-sahib','Patna Sahib','more','✨','1,025 prompts for Patna Sahib.',1571),
+          ('takht-sri-keshgarh-sahib','Takht Sri Keshgarh Sahib','more','✨','1,025 prompts for Takht Sri Keshgarh Sahib.',1572),
+          ('takht-sri-damdama-sahib','Takht Sri Damdama Sahib','more','✨','1,025 prompts for Takht Sri Damdama Sahib.',1573),
+          ('takht-sri-hazur-sahib','Takht Sri Hazur Sahib','more','✨','1,025 prompts for Takht Sri Hazur Sahib.',1574),
+          ('gurudwara-ber-sahib','Gurudwara Ber Sahib','more','✨','1,025 prompts for Gurudwara Ber Sahib.',1575) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave63_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kamadgiri-temple','maihar-devi-temple','salkanpur-devi-temple','harsiddhi-temple','kal-bhairav-temple-ujjain','chintaman-ganesh-temple','nageshwar-temple','bhimashankar-temple','grishneshwar-temple','baidyanath-temple','triyuginarayan-temple','tungnath-temple','rudranath-temple','madhyamaheshwar-temple','kalpeshwar-temple','hemkund-sahib','gurudwara-bangla-sahib','gurudwara-sis-ganj-sahib','gurudwara-rakab-ganj-sahib','gurudwara-majnu-ka-tilla','patna-sahib','takht-sri-keshgarh-sahib','takht-sri-damdama-sahib','takht-sri-hazur-sahib','gurudwara-ber-sahib');
+          COMMIT;
+          EOSQL
