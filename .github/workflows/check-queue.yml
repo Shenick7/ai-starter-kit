@@ -1,0 +1,45 @@
+name: insert-wave-113
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 113 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 113 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('bpt','BPT','more','✨','1,025 prompts for BPT.',2801),
+          ('bed-degree','BEd Degree','more','✨','1,025 prompts for BEd Degree.',2802),
+          ('revision-techniques','Revision Techniques','more','✨','1,025 prompts for Revision Techniques.',2803),
+          ('flashcards','Flashcards','more','✨','1,025 prompts for Flashcards.',2804),
+          ('pomodoro-technique','Pomodoro Technique','more','✨','1,025 prompts for Pomodoro Technique.',2805),
+          ('study-timetable','Study Timetable','more','✨','1,025 prompts for Study Timetable.',2806),
+          ('mock-tests','Mock Tests','more','✨','1,025 prompts for Mock Tests.',2807),
+          ('previous-year-papers','Previous Year Papers','more','✨','1,025 prompts for Previous Year Papers.',2808),
+          ('exam-day-tips','Exam Day Tips','learn','📚','1,025 prompts for Exam Day Tips.',2809),
+          ('concentration-tips','Concentration Tips','more','✨','1,025 prompts for Concentration Tips.',2810),
+          ('study-motivation','Study Motivation','more','✨','1,025 prompts for Study Motivation.',2811),
+          ('group-study','Group Study','more','✨','1,025 prompts for Group Study.',2812),
+          ('self-study','Self Study','more','✨','1,025 prompts for Self Study.',2813),
+          ('smart-study-tips','Smart Study Tips','create','🎨','1,025 prompts for Smart Study Tips.',2814),
+          ('last-minute-revision','Last Minute Revision','more','✨','1,025 prompts for Last Minute Revision.',2815),
+          ('time-management-students','Time Management for Students','more','✨','1,025 prompts for Time Management for Students.',2816),
+          ('mind-maps','Mind Maps','more','✨','1,025 prompts for Mind Maps.',2817),
+          ('active-recall','Active Recall','more','✨','1,025 prompts for Active Recall.',2818),
+          ('nsp-scholarship','NSP Scholarship','life','🌱','1,025 prompts for NSP Scholarship.',2819),
+          ('pm-scholarship','PM Scholarship','life','🌱','1,025 prompts for PM Scholarship.',2820),
+          ('merit-scholarship','Merit Scholarship','life','🌱','1,025 prompts for Merit Scholarship.',2821),
+          ('sports-quota-admission','Sports Quota Admission','life','🌱','1,025 prompts for Sports Quota Admission.',2822),
+          ('ews-scholarship','EWS Scholarship','life','🌱','1,025 prompts for EWS Scholarship.',2823),
+          ('minority-scholarship','Minority Scholarship','life','🌱','1,025 prompts for Minority Scholarship.',2824),
+          ('state-scholarship','State Scholarship','life','🌱','1,025 prompts for State Scholarship.',2825) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave113_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('bpt','bed-degree','revision-techniques','flashcards','pomodoro-technique','study-timetable','mock-tests','previous-year-papers','exam-day-tips','concentration-tips','study-motivation','group-study','self-study','smart-study-tips','last-minute-revision','time-management-students','mind-maps','active-recall','nsp-scholarship','pm-scholarship','merit-scholarship','sports-quota-admission','ews-scholarship','minority-scholarship','state-scholarship');
+          COMMIT;
+          EOSQL
