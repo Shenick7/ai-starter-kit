@@ -1,0 +1,45 @@
+name: insert-wave-193
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 193 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 193 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('baratang-island','Baratang Island','more','✨','1,025 prompts for Baratang Island.',4801),
+          ('little-andaman','Little Andaman','more','✨','1,025 prompts for Little Andaman.',4802),
+          ('diglipur-island','Diglipur','more','✨','1,025 prompts for Diglipur.',4803),
+          ('long-island-andaman','Long Island','more','✨','1,025 prompts for Long Island.',4804),
+          ('jolly-buoy-island','Jolly Buoy Island','more','✨','1,025 prompts for Jolly Buoy Island.',4805),
+          ('red-skin-island','Red Skin Island','more','✨','1,025 prompts for Red Skin Island.',4806),
+          ('cinque-island','Cinque Island','more','✨','1,025 prompts for Cinque Island.',4807),
+          ('barren-island','Barren Island','more','✨','1,025 prompts for Barren Island.',4808),
+          ('diu-island','Diu Island','more','✨','1,025 prompts for Diu Island.',4809),
+          ('agatti-island','Agatti Island','more','✨','1,025 prompts for Agatti Island.',4810),
+          ('minicoy-island','Minicoy Island','more','✨','1,025 prompts for Minicoy Island.',4811),
+          ('bangaram-island','Bangaram Island','more','✨','1,025 prompts for Bangaram Island.',4812),
+          ('kadmat-island','Kadmat Island','more','✨','1,025 prompts for Kadmat Island.',4813),
+          ('kalpeni-island','Kalpeni Island','more','✨','1,025 prompts for Kalpeni Island.',4814),
+          ('st-marys-island','St. Mary''s Island','more','✨','1,025 prompts for St. Mary''s Island.',4815),
+          ('munroe-island','Munroe Island','more','✨','1,025 prompts for Munroe Island.',4816),
+          ('mumbai-goa-road-trip','Mumbai to Goa Road Trip','travel-trips','✈️','1,025 prompts for Mumbai to Goa Road Trip.',4817),
+          ('delhi-manali-road-trip','Delhi to Manali Road Trip','travel-trips','✈️','1,025 prompts for Delhi to Manali Road Trip.',4818),
+          ('delhi-leh-road-trip','Delhi to Leh Road Trip','travel-trips','✈️','1,025 prompts for Delhi to Leh Road Trip.',4819),
+          ('manali-leh-road-trip','Manali to Leh Road Trip','travel-trips','✈️','1,025 prompts for Manali to Leh Road Trip.',4820),
+          ('srinagar-leh-road-trip','Srinagar to Leh Road Trip','travel-trips','✈️','1,025 prompts for Srinagar to Leh Road Trip.',4821),
+          ('bangalore-coorg-road-trip','Bengaluru to Coorg Road Trip','travel-trips','✈️','1,025 prompts for Bengaluru to Coorg Road Trip.',4822),
+          ('chennai-pondicherry-road-trip','Chennai to Puducherry Road Trip','travel-trips','✈️','1,025 prompts for Chennai to Puducherry Road Trip.',4823),
+          ('mumbai-mahabaleshwar-road-trip','Mumbai to Mahabaleshwar Road Trip','travel-trips','✈️','1,025 prompts for Mumbai to Mahabaleshwar Road Trip.',4824),
+          ('pune-goa-road-trip','Pune to Goa Road Trip','travel-trips','✈️','1,025 prompts for Pune to Goa Road Trip.',4825) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave193_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('baratang-island','little-andaman','diglipur-island','long-island-andaman','jolly-buoy-island','red-skin-island','cinque-island','barren-island','diu-island','agatti-island','minicoy-island','bangaram-island','kadmat-island','kalpeni-island','st-marys-island','munroe-island','mumbai-goa-road-trip','delhi-manali-road-trip','delhi-leh-road-trip','manali-leh-road-trip','srinagar-leh-road-trip','bangalore-coorg-road-trip','chennai-pondicherry-road-trip','mumbai-mahabaleshwar-road-trip','pune-goa-road-trip');
+          COMMIT;
+          EOSQL
