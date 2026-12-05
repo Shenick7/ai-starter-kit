@@ -1,0 +1,45 @@
+name: insert-wave-218
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 218 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 218 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('coaching-centre','Coaching Centre Business','more','✨','1,025 prompts for Coaching Centre Business.',5426),
+          ('bakery-business','Bakery Business','food','🍳','1,025 prompts for Bakery Business.',5427),
+          ('catering-business','Catering Business','work','💼','1,025 prompts for Catering Business.',5428),
+          ('tiffin-service','Tiffin Service Business','food','🍳','1,025 prompts for Tiffin Service Business.',5429),
+          ('tea-stall','Tea Stall Business','more','✨','1,025 prompts for Tea Stall Business.',5430),
+          ('food-truck','Food Truck Business','food','🍳','1,025 prompts for Food Truck Business.',5431),
+          ('cloud-kitchen','Cloud Kitchen Business','more','✨','1,025 prompts for Cloud Kitchen Business.',5432),
+          ('restaurant-business','Restaurant Business','food','🍳','1,025 prompts for Restaurant Business.',5433),
+          ('dhaba-business','Dhaba Business','work','💼','1,025 prompts for Dhaba Business.',5434),
+          ('cafe-business','Cafe Business','work','💼','1,025 prompts for Cafe Business.',5435),
+          ('juice-centre','Juice Centre Business','food','🍳','1,025 prompts for Juice Centre Business.',5436),
+          ('ice-cream-parlour','Ice Cream Parlour Business','more','✨','1,025 prompts for Ice Cream Parlour Business.',5437),
+          ('chaat-stall','Chaat Stall Business','more','✨','1,025 prompts for Chaat Stall Business.',5438),
+          ('dosa-stall','Dosa Stall Business','more','✨','1,025 prompts for Dosa Stall Business.',5439),
+          ('sandwich-stall','Sandwich Stall Business','more','✨','1,025 prompts for Sandwich Stall Business.',5440),
+          ('momo-stall','Momo Stall Business','more','✨','1,025 prompts for Momo Stall Business.',5441),
+          ('pizza-outlet','Pizza Outlet Business','more','✨','1,025 prompts for Pizza Outlet Business.',5442),
+          ('biryani-outlet','Biryani Outlet Business','more','✨','1,025 prompts for Biryani Outlet Business.',5443),
+          ('fast-food-outlet','Fast Food Outlet Business','food','🍳','1,025 prompts for Fast Food Outlet Business.',5444),
+          ('south-indian-restaurant','South Indian Restaurant Business','food','🍳','1,025 prompts for South Indian Restaurant Business.',5445),
+          ('north-indian-restaurant','North Indian Restaurant Business','food','🍳','1,025 prompts for North Indian Restaurant Business.',5446),
+          ('chinese-restaurant','Chinese Restaurant Business','food','🍳','1,025 prompts for Chinese Restaurant Business.',5447),
+          ('veg-restaurant','Pure Veg Restaurant Business','food','🍳','1,025 prompts for Pure Veg Restaurant Business.',5448),
+          ('jain-restaurant','Jain Restaurant Business','food','🍳','1,025 prompts for Jain Restaurant Business.',5449),
+          ('sweets-business','Sweets Making Business','food','🍳','1,025 prompts for Sweets Making Business.',5450) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave218_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('coaching-centre','bakery-business','catering-business','tiffin-service','tea-stall','food-truck','cloud-kitchen','restaurant-business','dhaba-business','cafe-business','juice-centre','ice-cream-parlour','chaat-stall','dosa-stall','sandwich-stall','momo-stall','pizza-outlet','biryani-outlet','fast-food-outlet','south-indian-restaurant','north-indian-restaurant','chinese-restaurant','veg-restaurant','jain-restaurant','sweets-business');
+          COMMIT;
+          EOSQL
