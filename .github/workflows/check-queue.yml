@@ -1,4 +1,4 @@
-name: insert-wave-308
+name: insert-wave-44
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 308 category rows
+      - name: Insert Wave 44 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 308 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 44 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('magnetic-field','Earth''s Magnetic Field','more','✨','1,025 prompts for Earth''s Magnetic Field.',7676),
-          ('geysers','Geysers','more','✨','1,025 prompts for Geysers.',7677),
-          ('hot-springs','Hot Springs','more','✨','1,025 prompts for Hot Springs.',7678),
-          ('waterfalls','Waterfalls','more','✨','1,025 prompts for Waterfalls.',7679),
-          ('lakes-of-india','Lakes of India','more','✨','1,025 prompts for Lakes of India.',7680),
-          ('groundwater','Groundwater','more','✨','1,025 prompts for Groundwater.',7681),
-          ('water-cycle','The Water Cycle','more','✨','1,025 prompts for The Water Cycle.',7682),
-          ('rock-cycle','The Rock Cycle','more','✨','1,025 prompts for The Rock Cycle.',7683),
-          ('carbon-cycle','The Carbon Cycle','more','✨','1,025 prompts for The Carbon Cycle.',7684),
-          ('nitrogen-cycle','The Nitrogen Cycle','more','✨','1,025 prompts for The Nitrogen Cycle.',7685),
-          ('food-chain','Food Chains','food','🍳','1,025 prompts for Food Chains.',7686),
-          ('food-web','Food Webs','food','🍳','1,025 prompts for Food Webs.',7687),
-          ('ecosystems','Ecosystems','more','✨','1,025 prompts for Ecosystems.',7688),
-          ('biomes','Biomes','more','✨','1,025 prompts for Biomes.',7689),
-          ('wetlands','Wetlands','more','✨','1,025 prompts for Wetlands.',7690),
-          ('mangroves','Mangroves','more','✨','1,025 prompts for Mangroves.',7691),
-          ('grasslands','Grasslands','more','✨','1,025 prompts for Grasslands.',7692),
-          ('savanna','Savanna','more','✨','1,025 prompts for Savanna.',7693),
-          ('tundra','Tundra','more','✨','1,025 prompts for Tundra.',7694),
-          ('rainforests','Rainforests','more','✨','1,025 prompts for Rainforests.',7695),
-          ('human-brain','The Human Brain','more','✨','1,025 prompts for The Human Brain.',7696),
-          ('skeleton-system','The Skeleton','more','✨','1,025 prompts for The Skeleton.',7697),
-          ('muscular-system','Muscles','more','✨','1,025 prompts for Muscles.',7698),
-          ('respiratory-system','The Respiratory System','more','✨','1,025 prompts for The Respiratory System.',7699),
-          ('endocrine-system','The Endocrine System','more','✨','1,025 prompts for The Endocrine System.',7700) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave308_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('magnetic-field','geysers','hot-springs','waterfalls','lakes-of-india','groundwater','water-cycle','rock-cycle','carbon-cycle','nitrogen-cycle','food-chain','food-web','ecosystems','biomes','wetlands','mangroves','grasslands','savanna','tundra','rainforests','human-brain','skeleton-system','muscular-system','respiratory-system','endocrine-system');
+          ('com-tam','Com Tam','more','✨','1,025 prompts for Com Tam.',1076),
+          ('nasi-goreng','Nasi Goreng','more','✨','1,025 prompts for Nasi Goreng.',1077),
+          ('rendang','Rendang','more','✨','1,025 prompts for Rendang.',1078),
+          ('satay','Satay','more','✨','1,025 prompts for Satay.',1079),
+          ('gado-gado','Gado Gado','more','✨','1,025 prompts for Gado Gado.',1080),
+          ('mie-goreng','Mie Goreng','more','✨','1,025 prompts for Mie Goreng.',1081),
+          ('soto-ayam','Soto Ayam','more','✨','1,025 prompts for Soto Ayam.',1082),
+          ('tempeh','Tempeh','more','✨','1,025 prompts for Tempeh.',1083),
+          ('nasi-padang','Nasi Padang','more','✨','1,025 prompts for Nasi Padang.',1084),
+          ('nasi-lemak','Nasi Lemak','more','✨','1,025 prompts for Nasi Lemak.',1085),
+          ('laksa','Laksa','more','✨','1,025 prompts for Laksa.',1086),
+          ('roti-canai','Roti Canai','more','✨','1,025 prompts for Roti Canai.',1087),
+          ('char-kway-teow','Char Kway Teow','more','✨','1,025 prompts for Char Kway Teow.',1088),
+          ('hainanese-chicken-rice','Hainanese Chicken Rice','more','✨','1,025 prompts for Hainanese Chicken Rice.',1089),
+          ('murtabak','Murtabak','more','✨','1,025 prompts for Murtabak.',1090),
+          ('adobo','Adobo','more','✨','1,025 prompts for Adobo.',1091),
+          ('lumpia','Lumpia','more','✨','1,025 prompts for Lumpia.',1092),
+          ('sinigang','Sinigang','more','✨','1,025 prompts for Sinigang.',1093),
+          ('lechon','Lechon','more','✨','1,025 prompts for Lechon.',1094),
+          ('pancit','Pancit','more','✨','1,025 prompts for Pancit.',1095),
+          ('halo-halo','Halo Halo','more','✨','1,025 prompts for Halo Halo.',1096),
+          ('hoppers','Hoppers','more','✨','1,025 prompts for Hoppers.',1097),
+          ('kottu-roti','Kottu Roti','more','✨','1,025 prompts for Kottu Roti.',1098),
+          ('lamprais','Lamprais','more','✨','1,025 prompts for Lamprais.',1099),
+          ('hilsa-curry','Hilsa Curry','more','✨','1,025 prompts for Hilsa Curry.',1100) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave44_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('com-tam','nasi-goreng','rendang','satay','gado-gado','mie-goreng','soto-ayam','tempeh','nasi-padang','nasi-lemak','laksa','roti-canai','char-kway-teow','hainanese-chicken-rice','murtabak','adobo','lumpia','sinigang','lechon','pancit','halo-halo','hoppers','kottu-roti','lamprais','hilsa-curry');
           COMMIT;
           EOSQL
