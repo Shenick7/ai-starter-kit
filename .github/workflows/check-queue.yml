@@ -1,8 +1,9 @@
-name: Insert 2 repaired category rows (one-off INSERT)
+name: Insert 4 repaired category rows (one-off INSERT)
 
-# One-off INSERT: add 2 repaired waves 2/3/4 categories (chambeali, saraiki)
-# to prompt_categories. Both pass auto-check (exit 0, both modes) after
-# repair but have no category rows, so publish-one-category.py refuses them.
+# One-off INSERT: add 4 repaired waves 2/3/4 categories (garhwali, nagamese,
+# pashto, hindko) to prompt_categories. All pass auto-check (exit 0, both
+# modes) after repair but have no category rows, so
+# publish-one-category.py refuses them.
 # parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
 # Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
 # Uses DATABASE_URL_UNPOOLED (repo secret; masked).
@@ -13,19 +14,21 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-2repairs:
+  insert-4repairs2:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert 2 repaired category rows
+      - name: Insert 4 repaired category rows
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('chambeali-language', 'Chambeali Language', 'learn', '🗣️', 'Learn the language spoken in the Chamba district of Himachal Pradesh.', 34),
-          ('saraiki-language', 'Saraiki Language', 'learn', '🗣️', 'Learn the language spoken in southern Punjab in Pakistan.', 71)
+          ('garhwali-language', 'Garhwali Language', 'learn', '🗣️', 'Learn the mountain language spoken in the Garhwal hills of Uttarakhand.', 29),
+          ('nagamese-language', 'Nagamese Language', 'learn', '🗣️', 'Learn the common link language spoken across Nagaland.', 45),
+          ('pashto-language', 'Pashto Language', 'learn', '🗣️', 'Learn the language spoken in Afghanistan and north-west Pakistan.', 56),
+          ('hindko-language', 'Hindko Language', 'learn', '🗣️', 'Learn the language spoken in north-west Pakistan around Peshawar.', 70)
           ON CONFLICT (slug) DO NOTHING;
-          SELECT 'repairs2_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('chambeali-language','saraiki-language');
-          SELECT 'repairs2_parents=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug IN ('chambeali-language','saraiki-language') ORDER BY slug;
+          SELECT 'repairs4_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('garhwali-language','nagamese-language','pashto-language','hindko-language');
+          SELECT 'repairs4_parents=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug IN ('garhwali-language','nagamese-language','pashto-language','hindko-language') ORDER BY slug;
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
