@@ -1,0 +1,45 @@
+name: insert-wave-31
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 31 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 31 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('kelli-chana','Kelli Chana','more','✨','1,025 prompts for Kelli Chana.',751),
+          ('prawn-curry-goan','Goan Prawn Curry','more','✨','1,025 prompts for Goan Prawn Curry.',752),
+          ('vindaloo','Vindaloo','more','✨','1,025 prompts for Vindaloo.',753),
+          ('sorpotel','Sorpotel','more','✨','1,025 prompts for Sorpotel.',754),
+          ('xacuti','Xacuti','more','✨','1,025 prompts for Xacuti.',755),
+          ('cafreal','Cafreal','more','✨','1,025 prompts for Cafreal.',756),
+          ('recheado-fish','Recheado Fish','more','✨','1,025 prompts for Recheado Fish.',757),
+          ('bebinca','Bebinca','more','✨','1,025 prompts for Bebinca.',758),
+          ('dodol','Dodol','more','✨','1,025 prompts for Dodol.',759),
+          ('bolinhas','Bolinhas','more','✨','1,025 prompts for Bolinhas.',760),
+          ('kulkuls','Kulkuls','more','✨','1,025 prompts for Kulkuls.',761),
+          ('ros-omelette','Ros Omelette','more','✨','1,025 prompts for Ros Omelette.',762),
+          ('poi','Poi','more','✨','1,025 prompts for Poi.',763),
+          ('fish-thali-goan','Goan Fish Thali','more','✨','1,025 prompts for Goan Fish Thali.',764),
+          ('ambotik','Ambotik','more','✨','1,025 prompts for Ambotik.',765),
+          ('caldin','Caldin','more','✨','1,025 prompts for Caldin.',766),
+          ('samarachi-kodi','Samarachi Kodi','more','✨','1,025 prompts for Samarachi Kodi.',767),
+          ('tisreo-sukke','Tisreo Sukke','more','✨','1,025 prompts for Tisreo Sukke.',768),
+          ('kismur','Kismur','more','✨','1,025 prompts for Kismur.',769),
+          ('rogan-josh','Rogan Josh','more','✨','1,025 prompts for Rogan Josh.',770),
+          ('yakhni','Yakhni','more','✨','1,025 prompts for Yakhni.',771),
+          ('rista','Rista','more','✨','1,025 prompts for Rista.',772),
+          ('gushtaba','Gushtaba','more','✨','1,025 prompts for Gushtaba.',773),
+          ('tabak-maaz','Tabak Maaz','more','✨','1,025 prompts for Tabak Maaz.',774),
+          ('marchwangan-korma','Marchwangan Korma','more','✨','1,025 prompts for Marchwangan Korma.',775) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave31_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kelli-chana','prawn-curry-goan','vindaloo','sorpotel','xacuti','cafreal','recheado-fish','bebinca','dodol','bolinhas','kulkuls','ros-omelette','poi','fish-thali-goan','ambotik','caldin','samarachi-kodi','tisreo-sukke','kismur','rogan-josh','yakhni','rista','gushtaba','tabak-maaz','marchwangan-korma');
+          COMMIT;
+          EOSQL
