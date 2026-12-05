@@ -1,0 +1,45 @@
+name: insert-wave-299
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 299 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 299 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('sitcoms','Sitcoms','more','✨','1,025 prompts for Sitcoms.',7451),
+          ('talent-shows','Talent Shows','more','✨','1,025 prompts for Talent Shows.',7452),
+          ('tv-anchors','TV Anchors','more','✨','1,025 prompts for TV Anchors.',7453),
+          ('dubbing-artists','Dubbing Artists','create','🎨','1,025 prompts for Dubbing Artists.',7454),
+          ('voice-acting','Voice Acting','more','✨','1,025 prompts for Voice Acting.',7455),
+          ('radio-shows','Radio Shows','more','✨','1,025 prompts for Radio Shows.',7456),
+          ('audio-dramas','Audio Dramas','more','✨','1,025 prompts for Audio Dramas.',7457),
+          ('film-direction','Film Direction','more','✨','1,025 prompts for Film Direction.',7458),
+          ('cinematography','Cinematography','more','✨','1,025 prompts for Cinematography.',7459),
+          ('dialogue-writing','Dialogue Writing','work','💼','1,025 prompts for Dialogue Writing.',7460),
+          ('storyboarding','Storyboarding','life','🌱','1,025 prompts for Storyboarding.',7461),
+          ('film-production','Film Production','more','✨','1,025 prompts for Film Production.',7462),
+          ('art-direction','Art Direction','create','🎨','1,025 prompts for Art Direction.',7463),
+          ('set-design','Set Design','create','🎨','1,025 prompts for Set Design.',7464),
+          ('costume-design','Costume Design','create','🎨','1,025 prompts for Costume Design.',7465),
+          ('special-effects','Special Effects','more','✨','1,025 prompts for Special Effects.',7466),
+          ('vfx-art','VFX Art','create','🎨','1,025 prompts for VFX Art.',7467),
+          ('sound-design','Sound Design','create','🎨','1,025 prompts for Sound Design.',7468),
+          ('film-music-composing','Film Music Composing','create','🎨','1,025 prompts for Film Music Composing.',7469),
+          ('choreography','Choreography','more','✨','1,025 prompts for Choreography.',7470),
+          ('casting','Casting','more','✨','1,025 prompts for Casting.',7471),
+          ('location-scouting','Location Scouting','more','✨','1,025 prompts for Location Scouting.',7472),
+          ('film-distribution','Film Distribution','more','✨','1,025 prompts for Film Distribution.',7473),
+          ('film-marketing','Film Marketing','work','💼','1,025 prompts for Film Marketing.',7474),
+          ('short-film-making','Short Film Making','more','✨','1,025 prompts for Short Film Making.',7475) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave299_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('sitcoms','talent-shows','tv-anchors','dubbing-artists','voice-acting','radio-shows','audio-dramas','film-direction','cinematography','dialogue-writing','storyboarding','film-production','art-direction','set-design','costume-design','special-effects','vfx-art','sound-design','film-music-composing','choreography','casting','location-scouting','film-distribution','film-marketing','short-film-making');
+          COMMIT;
+          EOSQL
