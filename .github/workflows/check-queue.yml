@@ -1,8 +1,8 @@
-name: Priority-2 replacement counts (one-off READ ONLY)
+name: Prompts table columns + missing slots (one-off READ ONLY)
 
-# One-off READ ONLY check: verify live prompt counts for the 5 Priority-2
-# replacement categories. Read-only: BEGIN READ ONLY ... ROLLBACK.
-# Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+# One-off READ ONLY: list prompts table columns, then find which public_id
+# numbers are missing per Priority-2 category (the gap tells us which sort
+# the replacement prompt must fill). Read-only: BEGIN READ ONLY ... ROLLBACK.
 
 on:
   push:
@@ -10,18 +10,19 @@ on:
       - check-queue-20261203
 
 jobs:
-  p2-counts:
+  p2-slots:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Priority-2 counts (read only)
+      - name: Prompts columns + missing slots (read only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'p2_' || slug || '=' || COALESCE(prompt_count,0) || '/' || COALESCE(free_count,0) FROM prompt_categories WHERE slug IN ('khmer-script','shan-language','child-vaccination','zumba','multilingual-kids') ORDER BY slug;
-          SELECT 'p2_prompts_' || category || '=' || count(*) FROM prompts WHERE category IN ('khmer-script','shan-language','child-vaccination','zumba','multilingual-kids') AND retired IS NOT TRUE GROUP BY category ORDER BY category;
-          SELECT 'p2_retired_' || category || '=' || count(*) FROM prompts WHERE category IN ('khmer-script','shan-language','child-vaccination','zumba','multilingual-kids') AND retired IS TRUE GROUP BY category ORDER BY category;
-          SELECT 'p2_maxsort_' || category || '=' || max(sort) FROM prompts WHERE category IN ('khmer-script','shan-language','child-vaccination','zumba','multilingual-kids') GROUP BY category ORDER BY category;
+          SELECT 'col_' || column_name || ':' || data_type FROM information_schema.columns WHERE table_name='prompts' ORDER BY ordinal_position;
+          SELECT 'gap_khmer=' || s.n FROM generate_series(1,1025) s(n) WHERE NOT EXISTS (SELECT 1 FROM prompts p WHERE p.category='khmer-script' AND p.public_id='khmer-script-' || s.n AND p.retired IS NOT TRUE);
+          SELECT 'gap_shan=' || s.n FROM generate_series(1,1025) s(n) WHERE NOT EXISTS (SELECT 1 FROM prompts p WHERE p.category='shan-language' AND p.public_id='shan-language-' || s.n AND p.retired IS NOT TRUE);
+          SELECT 'gap_childvacc=' || s.n FROM generate_series(1,1025) s(n) WHERE NOT EXISTS (SELECT 1 FROM prompts p WHERE p.category='child-vaccination' AND p.public_id='child-vaccination-' || s.n AND p.retired IS NOT TRUE);
+          SELECT 'gap_zumba=' || s.n FROM generate_series(1,1025) s(n) WHERE NOT EXISTS (SELECT 1 FROM prompts p WHERE p.category='zumba' AND p.public_id='zumba-' || s.n AND p.retired IS NOT TRUE);
           ROLLBACK;
           SQL
         env:
