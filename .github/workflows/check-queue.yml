@@ -1,0 +1,22 @@
+name: sweeper-2115-eidcheck2
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check-queue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Drain check (read-only)
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          SELECT 'eid_any=' || count(*) FROM prompts WHERE category LIKE '%eid%';
+          SELECT 'eid_exact=' || count(*) FROM prompts WHERE category = 'eid-ul-fitr';
+          SELECT 'eid_exact_retired=' || count(*) FROM prompts WHERE category = 'eid-ul-fitr' AND retired;
+          SELECT 'qcat=' || LEFT(batch_id::text,8) || ' status=' || status || ' attempts=' || attempts || ' err=' || COALESCE(LEFT(error,120),'') FROM ingest_queue WHERE category = 'eid-ul-fitr';
+          SELECT 'qbatch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status FROM ingest_queue WHERE batch_id::text LIKE '%12f8aec1%';
+          ROLLBACK;
+          EOSQL
