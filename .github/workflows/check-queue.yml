@@ -1,0 +1,45 @@
+name: insert-wave-145
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 145 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 145 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('diy-bookshelf','DIY Bookshelf','life','🌱','1,025 prompts for DIY Bookshelf.',3601),
+          ('diy-welcome-signs','DIY Welcome Signs','more','✨','1,025 prompts for DIY Welcome Signs.',3602),
+          ('diy-storage-boxes','DIY Storage Boxes','more','✨','1,025 prompts for DIY Storage Boxes.',3603),
+          ('diy-wall-art','DIY Wall Art','create','🎨','1,025 prompts for DIY Wall Art.',3604),
+          ('bottle-upcycling','Bottle Upcycling','sports-fitness','🏅','1,025 prompts for Bottle Upcycling.',3605),
+          ('denim-upcycling','Denim Upcycling','sports-fitness','🏅','1,025 prompts for Denim Upcycling.',3606),
+          ('jar-upcycling','Jar Upcycling','sports-fitness','🏅','1,025 prompts for Jar Upcycling.',3607),
+          ('tyre-upcycling','Tyre Upcycling','sports-fitness','🏅','1,025 prompts for Tyre Upcycling.',3608),
+          ('diy-garden-furniture','DIY Garden Furniture','home','🏠','1,025 prompts for DIY Garden Furniture.',3609),
+          ('diy-fairy-lights','DIY Fairy Light Decor','more','✨','1,025 prompts for DIY Fairy Light Decor.',3610),
+          ('diy-photo-frames','DIY Photo Frames','create','🎨','1,025 prompts for DIY Photo Frames.',3611),
+          ('diy-key-holders','DIY Key Holders','more','✨','1,025 prompts for DIY Key Holders.',3612),
+          ('diy-desk-organiser','DIY Desk Organiser','more','✨','1,025 prompts for DIY Desk Organiser.',3613),
+          ('diy-curtain-making','DIY Curtain Making','more','✨','1,025 prompts for DIY Curtain Making.',3614),
+          ('diy-table-centrepieces','DIY Table Centrepieces','more','✨','1,025 prompts for DIY Table Centrepieces.',3615),
+          ('diy-terrace-decor','DIY Terrace Decor','more','✨','1,025 prompts for DIY Terrace Decor.',3616),
+          ('antique-restoration','Antique Restoration','more','✨','1,025 prompts for Antique Restoration.',3617),
+          ('clock-repair-hobby','Clock Repair as a Hobby','home','🏠','1,025 prompts for Clock Repair as a Hobby.',3618),
+          ('bicycle-restoration','Bicycle Restoration','more','✨','1,025 prompts for Bicycle Restoration.',3619),
+          ('toy-repair-hobby','Toy Repair','home','🏠','1,025 prompts for Toy Repair.',3620),
+          ('radio-restoration','Vintage Radio Restoration','more','✨','1,025 prompts for Vintage Radio Restoration.',3621),
+          ('diy-speaker-building','DIY Speaker Building','more','✨','1,025 prompts for DIY Speaker Building.',3622),
+          ('diy-wooden-toys','DIY Wooden Toys','more','✨','1,025 prompts for DIY Wooden Toys.',3623),
+          ('diy-kite-making','DIY Kite Making','more','✨','1,025 prompts for DIY Kite Making.',3624),
+          ('diy-wind-chimes','DIY Wind Chimes','more','✨','1,025 prompts for DIY Wind Chimes.',3625) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave145_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('diy-bookshelf','diy-welcome-signs','diy-storage-boxes','diy-wall-art','bottle-upcycling','denim-upcycling','jar-upcycling','tyre-upcycling','diy-garden-furniture','diy-fairy-lights','diy-photo-frames','diy-key-holders','diy-desk-organiser','diy-curtain-making','diy-table-centrepieces','diy-terrace-decor','antique-restoration','clock-repair-hobby','bicycle-restoration','toy-repair-hobby','radio-restoration','diy-speaker-building','diy-wooden-toys','diy-kite-making','diy-wind-chimes');
+          COMMIT;
+          EOSQL
