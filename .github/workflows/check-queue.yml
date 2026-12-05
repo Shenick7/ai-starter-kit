@@ -1,22 +1,36 @@
-name: sweeper-queue-check-1425
+name: Insert 6 repaired category rows (one-off INSERT)
+
+# One-off INSERT: add 6 repaired waves 2/3/4 categories (mishmi, kangri,
+# sindhi, adi, manipuri, nyishi) to prompt_categories. All pass auto-check
+# (exit 0, both modes) after repair but have no category rows, so
+# publish-one-category.py refuses them.
+# parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
+# Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
+# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - check-queue-20261203
 
 jobs:
-  check-queue:
+  insert-6repairs:
     runs-on: ubuntu-latest
     steps:
-      - name: Queue + batch status (read-only)
+      - uses: actions/checkout@v4
+      - name: Insert 6 repaired category rows
+        run: |
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('mishmi-language', 'Mishmi Language', 'learn', '🗣️', 'Learn the language spoken by Mishmi people in Arunachal Pradesh.', 99),
+          ('kangri-language', 'Kangri Language', 'learn', '🗣️', 'Learn the language spoken in the Kangra valley of Himachal Pradesh.', 32),
+          ('sindhi-language', 'Sindhi Language', 'learn', '🗣️', 'Learn the language of Sindh spoken by Sindhi families across India.', 55),
+          ('adi-language', 'Adi Language', 'learn', '🗣️', 'Learn the language spoken by Adi people in Arunachal Pradesh.', 98),
+          ('manipuri-language', 'Manipuri Language', 'learn', '🗣️', 'Learn the language of Manipur also known as Meitei.', 43),
+          ('nyishi-language', 'Nyishi Language', 'learn', '🗣️', 'Learn the language spoken by Nyishi people in Arunachal Pradesh.', 97)
+          ON CONFLICT (slug) DO NOTHING;
+          SELECT 'repairs6_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('mishmi-language','kangri-language','sindhi-language','adi-language','manipuri-language','nyishi-language');
+          SELECT 'repairs6_parents=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug IN ('mishmi-language','kangri-language','sindhi-language','adi-language','manipuri-language','nyishi-language') ORDER BY slug;
+          SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
-        run: |
-          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
-          BEGIN READ ONLY;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id::text LIKE 'a88034ff%' OR batch_id::text LIKE '2a922cac%' ORDER BY updated_at DESC;
-          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('panch-kailash','buddhist-circuit','jain-circuit','sikh-circuit','sufi-circuit') AND NOT retired GROUP BY category ORDER BY category;
-          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
-          SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
-          ROLLBACK;
-          EOSQL
