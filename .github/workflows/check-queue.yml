@@ -1,0 +1,45 @@
+name: insert-wave-120
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 120 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 120 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('10000m-race','10000m Race','more','✨','1,025 prompts for 10000m Race.',2976),
+          ('hurdles','Hurdles','more','✨','1,025 prompts for Hurdles.',2977),
+          ('steeplechase','Steeplechase','more','✨','1,025 prompts for Steeplechase.',2978),
+          ('5k-race','5K Race','more','✨','1,025 prompts for 5K Race.',2979),
+          ('10k-race','10K Race','more','✨','1,025 prompts for 10K Race.',2980),
+          ('cross-country-racing','Cross Country Racing','more','✨','1,025 prompts for Cross Country Racing.',2981),
+          ('trail-racing','Trail Racing','more','✨','1,025 prompts for Trail Racing.',2982),
+          ('ultra-racing','Ultra Racing','more','✨','1,025 prompts for Ultra Racing.',2983),
+          ('race-walking','Race Walking','more','✨','1,025 prompts for Race Walking.',2984),
+          ('shot-put','Shot Put','more','✨','1,025 prompts for Shot Put.',2985),
+          ('discus-throw','Discus Throw','more','✨','1,025 prompts for Discus Throw.',2986),
+          ('javelin-throw','Javelin Throw','more','✨','1,025 prompts for Javelin Throw.',2987),
+          ('hammer-throw','Hammer Throw','more','✨','1,025 prompts for Hammer Throw.',2988),
+          ('long-jump','Long Jump','more','✨','1,025 prompts for Long Jump.',2989),
+          ('triple-jump','Triple Jump','more','✨','1,025 prompts for Triple Jump.',2990),
+          ('high-jump','High Jump','more','✨','1,025 prompts for High Jump.',2991),
+          ('pole-vault','Pole Vault','more','✨','1,025 prompts for Pole Vault.',2992),
+          ('decathlon','Decathlon','more','✨','1,025 prompts for Decathlon.',2993),
+          ('heptathlon','Heptathlon','more','✨','1,025 prompts for Heptathlon.',2994),
+          ('relay-races','Relay Races','more','✨','1,025 prompts for Relay Races.',2995),
+          ('sprint-start','Sprint Start','create','🎨','1,025 prompts for Sprint Start.',2996),
+          ('marathon','Marathon','sports-fitness','🏅','1,025 prompts for Marathon.',2997),
+          ('half-marathon','Half Marathon','sports-fitness','🏅','1,025 prompts for Half Marathon.',2998),
+          ('freestyle-swimming','Freestyle Swimming','sports-fitness','🏅','1,025 prompts for Freestyle Swimming.',2999),
+          ('backstroke','Backstroke','more','✨','1,025 prompts for Backstroke.',3000) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave120_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('10000m-race','hurdles','steeplechase','5k-race','10k-race','cross-country-racing','trail-racing','ultra-racing','race-walking','shot-put','discus-throw','javelin-throw','hammer-throw','long-jump','triple-jump','high-jump','pole-vault','decathlon','heptathlon','relay-races','sprint-start','marathon','half-marathon','freestyle-swimming','backstroke');
+          COMMIT;
+          EOSQL
