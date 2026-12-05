@@ -1,0 +1,45 @@
+name: insert-wave-231
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 231 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 231 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('brokerage-charges','Brokerage Charges Explained','more','✨','1,025 prompts for Brokerage Charges Explained.',5751),
+          ('stock-broker-selection','Stock Broker Selection Guide','more','✨','1,025 prompts for Stock Broker Selection Guide.',5752),
+          ('direct-stocks-vs-mutual-funds','Direct Stocks vs Mutual Funds','more','✨','1,025 prompts for Direct Stocks vs Mutual Funds.',5753),
+          ('active-vs-passive-investing','Active vs Passive Investing','money','💰','1,025 prompts for Active vs Passive Investing.',5754),
+          ('investment-goals','Investment Goals Basics','money','💰','1,025 prompts for Investment Goals Basics.',5755),
+          ('financial-advisor','Financial Advisor Guide','more','✨','1,025 prompts for Financial Advisor Guide.',5756),
+          ('robo-advisor','Robo Advisor Basics','more','✨','1,025 prompts for Robo Advisor Basics.',5757),
+          ('government-bonds','Government Bonds Basics','life','🌱','1,025 prompts for Government Bonds Basics.',5758),
+          ('corporate-bonds','Corporate Bonds Basics','more','✨','1,025 prompts for Corporate Bonds Basics.',5759),
+          ('debentures','Debentures Basics','more','✨','1,025 prompts for Debentures Basics.',5760),
+          ('treasury-bills','Treasury Bills Basics','more','✨','1,025 prompts for Treasury Bills Basics.',5761),
+          ('nsc-investing','NSC Investing Basics','money','💰','1,025 prompts for NSC Investing Basics.',5762),
+          ('kvp-investing','KVP Investing Basics','money','💰','1,025 prompts for KVP Investing Basics.',5763),
+          ('monthly-income-scheme','Monthly Income Scheme Basics','more','✨','1,025 prompts for Monthly Income Scheme Basics.',5764),
+          ('fd-laddering','FD Laddering Basics','more','✨','1,025 prompts for FD Laddering Basics.',5765),
+          ('corporate-fd','Corporate FD Basics','more','✨','1,025 prompts for Corporate FD Basics.',5766),
+          ('nre-fd','NRE FD Basics','more','✨','1,025 prompts for NRE FD Basics.',5767),
+          ('nro-fd','NRO FD Basics','more','✨','1,025 prompts for NRO FD Basics.',5768),
+          ('savings-account-interest','Savings Account Interest Basics','money','💰','1,025 prompts for Savings Account Interest Basics.',5769),
+          ('sweep-in-fd','Sweep In FD Basics','more','✨','1,025 prompts for Sweep In FD Basics.',5770),
+          ('inflation-investing','Inflation and Investing','money','💰','1,025 prompts for Inflation and Investing.',5771),
+          ('dividend-income','Dividend Income Basics','more','✨','1,025 prompts for Dividend Income Basics.',5772),
+          ('rental-income','Rental Income Basics','more','✨','1,025 prompts for Rental Income Basics.',5773),
+          ('passive-income','Passive Income Basics','more','✨','1,025 prompts for Passive Income Basics.',5774),
+          ('royalty-income','Royalty Income Basics','more','✨','1,025 prompts for Royalty Income Basics.',5775) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave231_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('brokerage-charges','stock-broker-selection','direct-stocks-vs-mutual-funds','active-vs-passive-investing','investment-goals','financial-advisor','robo-advisor','government-bonds','corporate-bonds','debentures','treasury-bills','nsc-investing','kvp-investing','monthly-income-scheme','fd-laddering','corporate-fd','nre-fd','nro-fd','savings-account-interest','sweep-in-fd','inflation-investing','dividend-income','rental-income','passive-income','royalty-income');
+          COMMIT;
+          EOSQL
