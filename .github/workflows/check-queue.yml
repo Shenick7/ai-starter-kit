@@ -1,0 +1,45 @@
+name: insert-wave-132
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 132 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 132 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('show-jumping','Show Jumping','more','✨','1,025 prompts for Show Jumping.',3276),
+          ('dressage','Dressage','more','✨','1,025 prompts for Dressage.',3277),
+          ('eventing','Eventing','more','✨','1,025 prompts for Eventing.',3278),
+          ('horse-racing','Horse Racing','more','✨','1,025 prompts for Horse Racing.',3279),
+          ('tent-pegging','Tent Pegging','more','✨','1,025 prompts for Tent Pegging.',3280),
+          ('agility-training','Agility Training','sports-fitness','🏅','1,025 prompts for Agility Training.',3281),
+          ('speed-training','Speed Training','sports-fitness','🏅','1,025 prompts for Speed Training.',3282),
+          ('endurance-training','Endurance Training','sports-fitness','🏅','1,025 prompts for Endurance Training.',3283),
+          ('plyometrics','Plyometrics','more','✨','1,025 prompts for Plyometrics.',3284),
+          ('core-training','Core Training','sports-fitness','🏅','1,025 prompts for Core Training.',3285),
+          ('balance-training','Balance Training','sports-fitness','🏅','1,025 prompts for Balance Training.',3286),
+          ('reaction-training','Reaction Training','sports-fitness','🏅','1,025 prompts for Reaction Training.',3287),
+          ('hand-eye-coordination','Hand Eye Coordination','more','✨','1,025 prompts for Hand Eye Coordination.',3288),
+          ('strength-for-athletes','Strength for Athletes','more','✨','1,025 prompts for Strength for Athletes.',3289),
+          ('sports-recovery','Sports Recovery','life','🌱','1,025 prompts for Sports Recovery.',3290),
+          ('injury-prevention','Injury Prevention','more','✨','1,025 prompts for Injury Prevention.',3291),
+          ('sports-physiotherapy','Sports Physiotherapy','life','🌱','1,025 prompts for Sports Physiotherapy.',3292),
+          ('sports-psychology','Sports Psychology','life','🌱','1,025 prompts for Sports Psychology.',3293),
+          ('sports-visualisation','Sports Visualisation','life','🌱','1,025 prompts for Sports Visualisation.',3294),
+          ('sports-coaching','Sports Coaching','life','🌱','1,025 prompts for Sports Coaching.',3295),
+          ('sports-refereeing','Sports Refereeing','life','🌱','1,025 prompts for Sports Refereeing.',3296),
+          ('sports-commentary','Sports Commentary','life','🌱','1,025 prompts for Sports Commentary.',3297),
+          ('sports-journalism','Sports Journalism','life','🌱','1,025 prompts for Sports Journalism.',3298),
+          ('sports-management','Sports Management','life','🌱','1,025 prompts for Sports Management.',3299),
+          ('sports-marketing','Sports Marketing','work','💼','1,025 prompts for Sports Marketing.',3300) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave132_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('show-jumping','dressage','eventing','horse-racing','tent-pegging','agility-training','speed-training','endurance-training','plyometrics','core-training','balance-training','reaction-training','hand-eye-coordination','strength-for-athletes','sports-recovery','injury-prevention','sports-physiotherapy','sports-psychology','sports-visualisation','sports-coaching','sports-refereeing','sports-commentary','sports-journalism','sports-management','sports-marketing');
+          COMMIT;
+          EOSQL
