@@ -1,4 +1,4 @@
-name: insert-wave-288
+name: insert-wave-9
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 288 category rows
+      - name: Insert Wave 9 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 288 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 9 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('online-dating-safety','Online Dating Safety','life','🌱','1,025 prompts for Online Dating Safety.',7176),
-          ('internet-plans','Internet Plans','more','✨','1,025 prompts for Internet Plans.',7177),
-          ('broadband-installation','Broadband Installation','more','✨','1,025 prompts for Broadband Installation.',7178),
-          ('mobile-data-saving','Mobile Data Saving','more','✨','1,025 prompts for Mobile Data Saving.',7179),
-          ('roaming-guide','Mobile Roaming','more','✨','1,025 prompts for Mobile Roaming.',7180),
-          ('wifi-password-sharing','WiFi Password Sharing','more','✨','1,025 prompts for WiFi Password Sharing.',7181),
-          ('router-setup','Router Setup','more','✨','1,025 prompts for Router Setup.',7182),
-          ('bluetooth-basics','Bluetooth Basics','more','✨','1,025 prompts for Bluetooth Basics.',7183),
-          ('nfc-payments','NFC Payments','more','✨','1,025 prompts for NFC Payments.',7184),
-          ('airdrop-sharing','AirDrop Sharing','more','✨','1,025 prompts for AirDrop Sharing.',7185),
-          ('nearby-share','Nearby Share','more','✨','1,025 prompts for Nearby Share.',7186),
-          ('google-account-basics','Google Account Basics','money','💰','1,025 prompts for Google Account Basics.',7187),
-          ('apple-id-basics','Apple ID Basics','more','✨','1,025 prompts for Apple ID Basics.',7188),
-          ('microsoft-account','Microsoft Account','money','💰','1,025 prompts for Microsoft Account.',7189),
-          ('facebook-account-basics','Facebook Account Basics','money','💰','1,025 prompts for Facebook Account Basics.',7190),
-          ('instagram-account-basics','Instagram Account Basics','money','💰','1,025 prompts for Instagram Account Basics.',7191),
-          ('x-account-basics','X Account Basics','money','💰','1,025 prompts for X Account Basics.',7192),
-          ('snapchat-basics','Snapchat Basics','more','✨','1,025 prompts for Snapchat Basics.',7193),
-          ('pinterest-basics','Pinterest Basics','more','✨','1,025 prompts for Pinterest Basics.',7194),
-          ('reddit-basics','Reddit Basics','more','✨','1,025 prompts for Reddit Basics.',7195),
-          ('threads-basics','Threads Basics','more','✨','1,025 prompts for Threads Basics.',7196),
-          ('quora-basics','Quora Basics','more','✨','1,025 prompts for Quora Basics.',7197),
-          ('podcast-listening','Podcast Listening','work','💼','1,025 prompts for Podcast Listening.',7198),
-          ('video-calling-apps','Video Calling Apps','create','🎨','1,025 prompts for Video Calling Apps.',7199),
-          ('messaging-apps','Messaging Apps','more','✨','1,025 prompts for Messaging Apps.',7200) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave288_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('online-dating-safety','internet-plans','broadband-installation','mobile-data-saving','roaming-guide','wifi-password-sharing','router-setup','bluetooth-basics','nfc-payments','airdrop-sharing','nearby-share','google-account-basics','apple-id-basics','microsoft-account','facebook-account-basics','instagram-account-basics','x-account-basics','snapchat-basics','pinterest-basics','reddit-basics','threads-basics','quora-basics','podcast-listening','video-calling-apps','messaging-apps');
+          ('lingala-language','Lingala Language','learn','📚','1,025 prompts for Lingala Language.',201),
+          ('kongo-language','Kongo Language','learn','📚','1,025 prompts for Kongo Language.',202),
+          ('bemba-language','Bemba Language','learn','📚','1,025 prompts for Bemba Language.',203),
+          ('lozi-language','Lozi Language','learn','📚','1,025 prompts for Lozi Language.',204),
+          ('herero-language','Herero Language','learn','📚','1,025 prompts for Herero Language.',205),
+          ('ovambo-language','Ovambo Language','learn','📚','1,025 prompts for Ovambo Language.',206),
+          ('chichewa-language','Chichewa Language','learn','📚','1,025 prompts for Chichewa Language.',207),
+          ('malagasy-language','Malagasy Language','learn','📚','1,025 prompts for Malagasy Language.',208),
+          ('kinyarwanda-language','Kinyarwanda Language','learn','📚','1,025 prompts for Kinyarwanda Language.',209),
+          ('kirundi-language','Kirundi Language','learn','📚','1,025 prompts for Kirundi Language.',210),
+          ('berber-language','Berber Language','learn','📚','1,025 prompts for Berber Language.',211),
+          ('kabyle-language','Kabyle Language','learn','📚','1,025 prompts for Kabyle Language.',212),
+          ('tamasheq-language','Tamasheq Language','learn','📚','1,025 prompts for Tamasheq Language.',213),
+          ('songhai-language','Songhai Language','learn','📚','1,025 prompts for Songhai Language.',214),
+          ('dogon-language','Dogon Language','learn','📚','1,025 prompts for Dogon Language.',215),
+          ('mende-language','Mende Language','learn','📚','1,025 prompts for Mende Language.',216),
+          ('burmese-language','Burmese Language','learn','📚','1,025 prompts for Burmese Language.',217),
+          ('thai-language','Thai Language','learn','📚','1,025 prompts for Thai Language.',218),
+          ('lao-language','Lao Language','learn','📚','1,025 prompts for Lao Language.',219),
+          ('khmer-language','Khmer Language','learn','📚','1,025 prompts for Khmer Language.',220),
+          ('vietnamese-language','Vietnamese Language','learn','📚','1,025 prompts for Vietnamese Language.',221),
+          ('indonesian-language','Indonesian Language','learn','📚','1,025 prompts for Indonesian Language.',222),
+          ('malay-language','Malay Language','learn','📚','1,025 prompts for Malay Language.',223),
+          ('javanese-language','Javanese Language','learn','📚','1,025 prompts for Javanese Language.',224),
+          ('sundanese-language','Sundanese Language','learn','📚','1,025 prompts for Sundanese Language.',225) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave9_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('lingala-language','kongo-language','bemba-language','lozi-language','herero-language','ovambo-language','chichewa-language','malagasy-language','kinyarwanda-language','kirundi-language','berber-language','kabyle-language','tamasheq-language','songhai-language','dogon-language','mende-language','burmese-language','thai-language','lao-language','khmer-language','vietnamese-language','indonesian-language','malay-language','javanese-language','sundanese-language');
           COMMIT;
           EOSQL
