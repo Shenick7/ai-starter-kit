@@ -1,9 +1,13 @@
-name: Check ingest queue (one-off read-only)
+name: Insert 4 held repaired categories (one-off INSERT)
 
-# One-off read-only check: ingest_queue status counts + prompt_stats.
-# Temp branch only — delete the branch (and this file) after the run.
-# Uses DATABASE_URL_UNPOOLED (repo secret; GitHub masks it in logs).
-# Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
+# One-off INSERT: add the 4 repaired held categories (lovable-ai, ai-summariser,
+# ai-photo-restore, java-language) to prompt_categories. These passed auto-check
+# after targeted grammar repairs but were held from the waves 272-286 row insert,
+# so they have no category rows and publish-one-category.py refuses them.
+# parent_slug computed by the exact groupForSlug regexes (lovable-ai -> more,
+# ai-summariser -> more, ai-photo-restore -> create [photo], java-language ->
+# learn [language]). Uses ON CONFLICT DO NOTHING so re-running is safe.
+# Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
   push:
@@ -11,24 +15,22 @@ on:
       - check-queue-20261203
 
 jobs:
-  check-queue:
+  insert-held4:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check ingest_queue status counts (read-only)
+      - name: Insert 4 held category rows
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
-          BEGIN READ ONLY;
-          SELECT 'queue_status=' || COALESCE(status,'<null>') || ' count=' || count(*) FROM ingest_queue GROUP BY status ORDER BY status;
-          SELECT 'queue_total=' || count(*) FROM ingest_queue;
-          SELECT 'queue_done=' || count(*) FROM ingest_queue WHERE status = 'done';
-          SELECT 'queue_pending=' || count(*) FROM ingest_queue WHERE status = 'pending';
-          SELECT 'queue_processing=' || count(*) FROM ingest_queue WHERE status = 'processing';
-          SELECT 'queue_failed=' || count(*) FROM ingest_queue WHERE status = 'failed';
-          SELECT 'queue_parked=' || count(*) FROM ingest_queue WHERE status = 'parked';
-          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
-          SELECT 'prompts_rows=' || count(*) FROM prompts;
-          ROLLBACK;
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
+          -- 4 held repaired category rows. parent_slug per groupForSlug.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('lovable-ai','Lovable AI Apps','more','💜','Create apps by describing them with Lovable.',6791),
+          ('ai-summariser','AI Summariser Tools','more','📝','Shorten long articles into clear summaries with AI.',6796),
+          ('ai-photo-restore','AI Photo Restoration','create','🖼️','Repair old and damaged photos with AI.',6809),
+          ('java-language','Java Language','learn','☕','Learn Java for apps, Android and office software.',6825)
+          ON CONFLICT (slug) DO NOTHING;
+          SELECT 'held4_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('lovable-ai','ai-summariser','ai-photo-restore','java-language');
+          SELECT 'held4_parents=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug IN ('lovable-ai','ai-summariser','ai-photo-restore','java-language') ORDER BY slug;
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
