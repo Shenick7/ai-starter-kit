@@ -1,7 +1,7 @@
-name: Wave 6 drain check (one-off READ ONLY)
+name: Priority-2 replacement counts (one-off READ ONLY)
 
-# One-off READ ONLY check: verify the 25 wave-6 category rows and their live
-# prompt counts in the DB. Read-only: BEGIN READ ONLY ... ROLLBACK.
+# One-off READ ONLY check: verify live prompt counts for the 5 Priority-2
+# replacement categories. Read-only: BEGIN READ ONLY ... ROLLBACK.
 # Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
@@ -10,18 +10,18 @@ on:
       - check-queue-20261203
 
 jobs:
-  wave6-drain-check:
+  p2-counts:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Wave 6 drain check (read only)
+      - name: Priority-2 counts (read only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'w6_' || slug || '=' || COALESCE(prompt_count,0) || '/' || COALESCE(free_count,0) FROM prompt_categories WHERE slug IN ('belarusian-language','bosnian-language','bulgarian-language','catalan-language','croatian-language','czech-language','danish-language','dutch-language','esperanto-language','estonian-language','finnish-language','galician-language','georgian-language','greek-language','hungarian-language','icelandic-language','irish-language','latvian-language','lithuanian-language','luxembourgish-language','macedonian-language','maltese-language','norwegian-language','polish-language','romanian-language') ORDER BY slug;
-          SELECT 'w6_rows=' || count(*) FROM prompt_categories WHERE slug IN ('belarusian-language','bosnian-language','bulgarian-language','catalan-language','croatian-language','czech-language','danish-language','dutch-language','esperanto-language','estonian-language','finnish-language','galician-language','georgian-language','greek-language','hungarian-language','icelandic-language','irish-language','latvian-language','lithuanian-language','luxembourgish-language','macedonian-language','maltese-language','norwegian-language','polish-language','romanian-language');
-          SELECT 'w6_complete=' || count(*) FROM prompt_categories WHERE slug IN ('belarusian-language','bosnian-language','bulgarian-language','catalan-language','croatian-language','czech-language','danish-language','dutch-language','esperanto-language','estonian-language','finnish-language','galician-language','georgian-language','greek-language','hungarian-language','icelandic-language','irish-language','latvian-language','lithuanian-language','luxembourgish-language','macedonian-language','maltese-language','norwegian-language','polish-language','romanian-language') AND prompt_count >= 1025 AND free_count >= 25;
-          SELECT 'w6_prompts_rows=' || count(*) FROM prompts WHERE category IN ('belarusian-language','bosnian-language','bulgarian-language','catalan-language','croatian-language','czech-language','danish-language','dutch-language','esperanto-language','estonian-language','finnish-language','galician-language','georgian-language','greek-language','hungarian-language','icelandic-language','irish-language','latvian-language','lithuanian-language','luxembourgish-language','macedonian-language','maltese-language','norwegian-language','polish-language','romanian-language') AND retired IS NOT TRUE;
+          SELECT 'p2_' || slug || '=' || COALESCE(prompt_count,0) || '/' || COALESCE(free_count,0) FROM prompt_categories WHERE slug IN ('khmer-script','shan-language','child-vaccination','zumba','multilingual-kids') ORDER BY slug;
+          SELECT 'p2_prompts_' || category || '=' || count(*) FROM prompts WHERE category IN ('khmer-script','shan-language','child-vaccination','zumba','multilingual-kids') AND retired IS NOT TRUE GROUP BY category ORDER BY category;
+          SELECT 'p2_retired_' || category || '=' || count(*) FROM prompts WHERE category IN ('khmer-script','shan-language','child-vaccination','zumba','multilingual-kids') AND retired IS TRUE GROUP BY category ORDER BY category;
+          SELECT 'p2_maxsort_' || category || '=' || max(sort) FROM prompts WHERE category IN ('khmer-script','shan-language','child-vaccination','zumba','multilingual-kids') GROUP BY category ORDER BY category;
           ROLLBACK;
           SQL
         env:
