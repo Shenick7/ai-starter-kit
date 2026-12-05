@@ -1,4 +1,4 @@
-name: insert-wave-152
+name: insert-wave-253
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 152 category rows
+      - name: Insert Wave 253 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 152 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 253 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('singing-for-beginners','Singing for Beginners','more','✨','1,025 prompts for Singing for Beginners.',3776),
-          ('vocal-exercises','Vocal Exercises','more','✨','1,025 prompts for Vocal Exercises.',3777),
-          ('song-cover-singing','Song Cover Singing','more','✨','1,025 prompts for Song Cover Singing.',3778),
-          ('lip-sync-performing','Lip Sync Performing','more','✨','1,025 prompts for Lip Sync Performing.',3779),
-          ('paper-plane-making','Paper Plane Making','more','✨','1,025 prompts for Paper Plane Making.',3780),
-          ('diabolo','Diabolo','more','✨','1,025 prompts for Diabolo.',3781),
-          ('unicycle-riding','Unicycle Riding','more','✨','1,025 prompts for Unicycle Riding.',3782),
-          ('tightrope-walking','Tightrope Walking','more','✨','1,025 prompts for Tightrope Walking.',3783),
-          ('aerial-silks','Aerial Silks','more','✨','1,025 prompts for Aerial Silks.',3784),
-          ('trapeze-basics','Trapeze Basics','more','✨','1,025 prompts for Trapeze Basics.',3785),
-          ('stilt-walking','Stilt Walking','more','✨','1,025 prompts for Stilt Walking.',3786),
-          ('face-painting-hobby','Face Painting','create','🎨','1,025 prompts for Face Painting.',3787),
-          ('party-decor-making','Party Decor Making','create','🎨','1,025 prompts for Party Decor Making.',3788),
-          ('talent-show-hosting','Talent Show Hosting','more','✨','1,025 prompts for Talent Show Hosting.',3789),
-          ('eczema','Eczema','more','✨','1,025 prompts for Eczema.',3790),
-          ('psoriasis','Psoriasis','more','✨','1,025 prompts for Psoriasis.',3791),
-          ('vitiligo','Vitiligo','more','✨','1,025 prompts for Vitiligo.',3792),
-          ('rosacea','Rosacea','more','✨','1,025 prompts for Rosacea.',3793),
-          ('fungal-infection','Fungal Skin Infection','more','✨','1,025 prompts for Fungal Skin Infection.',3794),
-          ('ringworm','Ringworm','more','✨','1,025 prompts for Ringworm.',3795),
-          ('scabies','Scabies','more','✨','1,025 prompts for Scabies.',3796),
-          ('warts','Warts','create','🎨','1,025 prompts for Warts.',3797),
-          ('boils','Boils','more','✨','1,025 prompts for Boils.',3798),
-          ('skin-rash','Skin Rashes','more','✨','1,025 prompts for Skin Rashes.',3799),
-          ('hives','Hives','more','✨','1,025 prompts for Hives.',3800) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave152_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('singing-for-beginners','vocal-exercises','song-cover-singing','lip-sync-performing','paper-plane-making','diabolo','unicycle-riding','tightrope-walking','aerial-silks','trapeze-basics','stilt-walking','face-painting-hobby','party-decor-making','talent-show-hosting','eczema','psoriasis','vitiligo','rosacea','fungal-infection','ringworm','scabies','warts','boils','skin-rash','hives');
+          ('pet-supply-organisation','Pet Supply Organisation','life','🌱','1,025 prompts for Pet Supply Organisation.',6301),
+          ('car-organisation','Car Organisation','life','🌱','1,025 prompts for Car Organisation.',6302),
+          ('school-bag-organisation','School Bag Organisation','more','✨','1,025 prompts for School Bag Organisation.',6303),
+          ('minimalist-home','Minimalist Home','home','🏠','1,025 prompts for Minimalist Home.',6304),
+          ('kitchen-routines','Kitchen Routines','more','✨','1,025 prompts for Kitchen Routines.',6305),
+          ('meal-planning','Meal Planning','more','✨','1,025 prompts for Meal Planning.',6306),
+          ('grocery-shopping','Grocery Shopping','money','💰','1,025 prompts for Grocery Shopping.',6307),
+          ('grocery-list-making','Grocery List Making','more','✨','1,025 prompts for Grocery List Making.',6308),
+          ('vegetable-shopping','Vegetable Shopping','money','💰','1,025 prompts for Vegetable Shopping.',6309),
+          ('fruit-shopping','Fruit Shopping','money','💰','1,025 prompts for Fruit Shopping.',6310),
+          ('bulk-buying','Bulk Buying','more','✨','1,025 prompts for Bulk Buying.',6311),
+          ('kitchen-budget','Kitchen Budget','more','✨','1,025 prompts for Kitchen Budget.',6312),
+          ('cooking-for-family','Cooking for the Family','food','🍳','1,025 prompts for Cooking for the Family.',6313),
+          ('quick-weeknight-dinners','Quick Weeknight Dinners','more','✨','1,025 prompts for Quick Weeknight Dinners.',6314),
+          ('one-pot-meals','One-Pot Meals','more','✨','1,025 prompts for One-Pot Meals.',6315),
+          ('batch-cooking','Batch Cooking','food','🍳','1,025 prompts for Batch Cooking.',6316),
+          ('breakfast-routine','Breakfast Routine','more','✨','1,025 prompts for Breakfast Routine.',6317),
+          ('school-lunch-ideas','School Lunch Ideas','more','✨','1,025 prompts for School Lunch Ideas.',6318),
+          ('office-lunch-ideas','Office Lunch Ideas','more','✨','1,025 prompts for Office Lunch Ideas.',6319),
+          ('dinner-routine','Dinner Routine','more','✨','1,025 prompts for Dinner Routine.',6320),
+          ('snack-prep','Snack Prep','food','🍳','1,025 prompts for Snack Prep.',6321),
+          ('tea-time-snacks','Tea-Time Snacks','food','🍳','1,025 prompts for Tea-Time Snacks.',6322),
+          ('kitchen-hacks','Kitchen Hacks','more','✨','1,025 prompts for Kitchen Hacks.',6323),
+          ('knife-care','Knife Care','health-body','💪','1,025 prompts for Knife Care.',6324),
+          ('cutting-board-care','Cutting Board Care','health-body','💪','1,025 prompts for Cutting Board Care.',6325) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave253_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('pet-supply-organisation','car-organisation','school-bag-organisation','minimalist-home','kitchen-routines','meal-planning','grocery-shopping','grocery-list-making','vegetable-shopping','fruit-shopping','bulk-buying','kitchen-budget','cooking-for-family','quick-weeknight-dinners','one-pot-meals','batch-cooking','breakfast-routine','school-lunch-ideas','office-lunch-ideas','dinner-routine','snack-prep','tea-time-snacks','kitchen-hacks','knife-care','cutting-board-care');
           COMMIT;
           EOSQL
