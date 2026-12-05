@@ -1,11 +1,7 @@
-name: Insert zomi-language category row (one-off INSERT)
+name: Check ingest queue + drain verification (one-off read-only)
 
-# One-off INSERT: add zomi-language (wave 3, entry 95) to prompt_categories.
-# The file now passes auto-check (exit 0, full-pairwise max 0.4932) after repair
-# but has no category row, so publish-one-category.py refuses it.
-# parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
-# Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
-# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+# Sweeper drain re-check: queue totals + per-category live counts for this run's 20 uploads.
+# Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
 on:
   push:
@@ -13,18 +9,18 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-zomi:
+  check-queue:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert zomi-language category row
+      - name: Queue totals + per-category drain check (read-only)
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order)
-          VALUES ('zomi-language', 'Zomi Language', 'learn', '🗣️', 'Learn the language spoken by Zomi people in Manipur and Myanmar.', 95)
-          ON CONFLICT (slug) DO NOTHING;
-          SELECT 'zomi_inserted=' || count(*) FROM prompt_categories WHERE slug = 'zomi-language';
-          SELECT 'zomi_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'zomi-language';
-          SQL
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'prompts_rows=' || count(*) FROM prompts WHERE NOT retired;
+          SELECT 'cat=' || category || ' live=' || count(*) FILTER (WHERE NOT retired) || ' retired=' || count(*) FILTER (WHERE retired) || ' free=' || count(*) FILTER (WHERE is_free AND NOT retired) FROM prompts WHERE category IN ('zanskar-road-trip','munroe-island','shillong-cherrapunji-road-trip','gangtok-nathula-road-trip','kochi-munnar-road-trip','kochi-alleppey-road-trip','visakhapatnam-araku-road-trip','indore-mandu-road-trip','bhopal-pachmarhi-road-trip','kolkata-digha-road-trip','kolkata-darjeeling-road-trip','dehradun-mussoorie-road-trip','chandigarh-shimla-road-trip','arunachal-travel','manipur-travel','mizoram-travel','nagaland-travel','tripura-travel','uttar-pradesh-travel','daman-diu-travel') GROUP BY category ORDER BY category;
+          ROLLBACK;
+          EOSQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
