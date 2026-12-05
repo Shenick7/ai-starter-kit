@@ -1,4 +1,4 @@
-name: sweeper-0315-queue
+name: sweeper-0330-queue
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ jobs:
           BEGIN READ ONLY;
           SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
           SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id::text LIKE '2f07b207%' ORDER BY updated_at DESC;
-          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('se-cathedral-goa','honey-business','food-packaging-business','chocolate-business','ice-business','intuitive-eating','soy-free-diet','dash-diet') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('medak-cathedral','st-philomenas-church','infant-jesus-shrine','st-marys-basilica-bangalore','ba-english','food-delivery-business','intuitive-eating','soy-free-diet','dash-diet') AND NOT retired GROUP BY category ORDER BY category;
           SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
           SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
           ROLLBACK;
