@@ -1,0 +1,45 @@
+name: insert-wave-216
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 216 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 216 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('snacks-shop','Snacks Shop Business','food','🍳','1,025 prompts for Snacks Shop Business.',5376),
+          ('milk-shop','Milk Shop Business','money','💰','1,025 prompts for Milk Shop Business.',5377),
+          ('pan-shop','Pan Shop Business','money','💰','1,025 prompts for Pan Shop Business.',5378),
+          ('cash-and-carry-business','Cash and Carry Business','work','💼','1,025 prompts for Cash and Carry Business.',5379),
+          ('fancy-store','Fancy Store Business','more','✨','1,025 prompts for Fancy Store Business.',5380),
+          ('mini-mart','Mini Mart Business','create','🎨','1,025 prompts for Mini Mart Business.',5381),
+          ('ayurvedic-shop','Ayurvedic Products Shop','money','💰','1,025 prompts for Ayurvedic Products Shop.',5382),
+          ('surgical-shop','Surgical Goods Shop','money','💰','1,025 prompts for Surgical Goods Shop.',5383),
+          ('brass-items-shop','Brass Items Shop','money','💰','1,025 prompts for Brass Items Shop.',5384),
+          ('pooja-items-shop','Pooja Items Shop','money','💰','1,025 prompts for Pooja Items Shop.',5385),
+          ('candle-shop','Candle Shop Business','money','💰','1,025 prompts for Candle Shop Business.',5386),
+          ('handicraft-shop','Handicraft Shop Business','money','💰','1,025 prompts for Handicraft Shop Business.',5387),
+          ('art-supplies-shop','Art Supplies Shop','money','💰','1,025 prompts for Art Supplies Shop.',5388),
+          ('musical-instruments-shop','Musical Instruments Shop','money','💰','1,025 prompts for Musical Instruments Shop.',5389),
+          ('pet-shop','Pet Shop Business','money','💰','1,025 prompts for Pet Shop Business.',5390),
+          ('aquarium-shop','Aquarium Shop Business','money','💰','1,025 prompts for Aquarium Shop Business.',5391),
+          ('bonsai-shop','Bonsai Shop Business','money','💰','1,025 prompts for Bonsai Shop Business.',5392),
+          ('seed-shop','Seed Shop Business','money','💰','1,025 prompts for Seed Shop Business.',5393),
+          ('tractor-shop','Tractor Shop Business','money','💰','1,025 prompts for Tractor Shop Business.',5394),
+          ('agri-input-shop','Agri Input Shop Business','money','💰','1,025 prompts for Agri Input Shop Business.',5395),
+          ('liquor-shop','Liquor Shop Business','money','💰','1,025 prompts for Liquor Shop Business.',5396),
+          ('perfume-shop','Perfume Shop Business','money','💰','1,025 prompts for Perfume Shop Business.',5397),
+          ('mobile-repair-shop','Mobile Repair Shop','money','💰','1,025 prompts for Mobile Repair Shop.',5398),
+          ('laptop-repair-shop','Laptop Repair Shop','money','💰','1,025 prompts for Laptop Repair Shop.',5399),
+          ('watch-repair-shop','Watch Repair Shop','money','💰','1,025 prompts for Watch Repair Shop.',5400) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave216_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('snacks-shop','milk-shop','pan-shop','cash-and-carry-business','fancy-store','mini-mart','ayurvedic-shop','surgical-shop','brass-items-shop','pooja-items-shop','candle-shop','handicraft-shop','art-supplies-shop','musical-instruments-shop','pet-shop','aquarium-shop','bonsai-shop','seed-shop','tractor-shop','agri-input-shop','liquor-shop','perfume-shop','mobile-repair-shop','laptop-repair-shop','watch-repair-shop');
+          COMMIT;
+          EOSQL
