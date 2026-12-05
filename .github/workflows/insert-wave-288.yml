@@ -1,0 +1,45 @@
+name: insert-wave-288
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 288 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 288 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('online-dating-safety','Online Dating Safety','life','🌱','1,025 prompts for Online Dating Safety.',7176),
+          ('internet-plans','Internet Plans','more','✨','1,025 prompts for Internet Plans.',7177),
+          ('broadband-installation','Broadband Installation','more','✨','1,025 prompts for Broadband Installation.',7178),
+          ('mobile-data-saving','Mobile Data Saving','more','✨','1,025 prompts for Mobile Data Saving.',7179),
+          ('roaming-guide','Mobile Roaming','more','✨','1,025 prompts for Mobile Roaming.',7180),
+          ('wifi-password-sharing','WiFi Password Sharing','more','✨','1,025 prompts for WiFi Password Sharing.',7181),
+          ('router-setup','Router Setup','more','✨','1,025 prompts for Router Setup.',7182),
+          ('bluetooth-basics','Bluetooth Basics','more','✨','1,025 prompts for Bluetooth Basics.',7183),
+          ('nfc-payments','NFC Payments','more','✨','1,025 prompts for NFC Payments.',7184),
+          ('airdrop-sharing','AirDrop Sharing','more','✨','1,025 prompts for AirDrop Sharing.',7185),
+          ('nearby-share','Nearby Share','more','✨','1,025 prompts for Nearby Share.',7186),
+          ('google-account-basics','Google Account Basics','money','💰','1,025 prompts for Google Account Basics.',7187),
+          ('apple-id-basics','Apple ID Basics','more','✨','1,025 prompts for Apple ID Basics.',7188),
+          ('microsoft-account','Microsoft Account','money','💰','1,025 prompts for Microsoft Account.',7189),
+          ('facebook-account-basics','Facebook Account Basics','money','💰','1,025 prompts for Facebook Account Basics.',7190),
+          ('instagram-account-basics','Instagram Account Basics','money','💰','1,025 prompts for Instagram Account Basics.',7191),
+          ('x-account-basics','X Account Basics','money','💰','1,025 prompts for X Account Basics.',7192),
+          ('snapchat-basics','Snapchat Basics','more','✨','1,025 prompts for Snapchat Basics.',7193),
+          ('pinterest-basics','Pinterest Basics','more','✨','1,025 prompts for Pinterest Basics.',7194),
+          ('reddit-basics','Reddit Basics','more','✨','1,025 prompts for Reddit Basics.',7195),
+          ('threads-basics','Threads Basics','more','✨','1,025 prompts for Threads Basics.',7196),
+          ('quora-basics','Quora Basics','more','✨','1,025 prompts for Quora Basics.',7197),
+          ('podcast-listening','Podcast Listening','work','💼','1,025 prompts for Podcast Listening.',7198),
+          ('video-calling-apps','Video Calling Apps','create','🎨','1,025 prompts for Video Calling Apps.',7199),
+          ('messaging-apps','Messaging Apps','more','✨','1,025 prompts for Messaging Apps.',7200) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave288_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('online-dating-safety','internet-plans','broadband-installation','mobile-data-saving','roaming-guide','wifi-password-sharing','router-setup','bluetooth-basics','nfc-payments','airdrop-sharing','nearby-share','google-account-basics','apple-id-basics','microsoft-account','facebook-account-basics','instagram-account-basics','x-account-basics','snapchat-basics','pinterest-basics','reddit-basics','threads-basics','quora-basics','podcast-listening','video-calling-apps','messaging-apps');
+          COMMIT;
+          EOSQL
