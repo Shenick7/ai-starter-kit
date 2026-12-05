@@ -1,0 +1,45 @@
+name: insert-wave-309
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 309 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 309 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('human-skin','Human Skin','more','✨','1,025 prompts for Human Skin.',7701),
+          ('human-cells','Human Cells','more','✨','1,025 prompts for Human Cells.',7702),
+          ('human-senses','The Five Senses','more','✨','1,025 prompts for The Five Senses.',7703),
+          ('sense-of-taste','Sense of Taste','more','✨','1,025 prompts for Sense of Taste.',7704),
+          ('sense-of-smell','Sense of Smell','more','✨','1,025 prompts for Sense of Smell.',7705),
+          ('sense-of-touch','Sense of Touch','more','✨','1,025 prompts for Sense of Touch.',7706),
+          ('sense-of-hearing','Sense of Hearing','more','✨','1,025 prompts for Sense of Hearing.',7707),
+          ('blood-groups','Blood Groups','more','✨','1,025 prompts for Blood Groups.',7708),
+          ('human-lungs','Human Lungs','more','✨','1,025 prompts for Human Lungs.',7709),
+          ('human-stomach','The Human Stomach','more','✨','1,025 prompts for The Human Stomach.',7710),
+          ('human-intestines','The Intestines','more','✨','1,025 prompts for The Intestines.',7711),
+          ('fingerprints','Fingerprints','more','✨','1,025 prompts for Fingerprints.',7712),
+          ('human-growth','Human Growth','more','✨','1,025 prompts for Human Growth.',7713),
+          ('human-ageing','Human Ageing','more','✨','1,025 prompts for Human Ageing.',7714),
+          ('human-reflexes','Human Reflexes','more','✨','1,025 prompts for Human Reflexes.',7715),
+          ('human-balance','Human Balance','more','✨','1,025 prompts for Human Balance.',7716),
+          ('human-voice','The Human Voice','more','✨','1,025 prompts for The Human Voice.',7717),
+          ('body-temperature','Body Temperature','more','✨','1,025 prompts for Body Temperature.',7718),
+          ('human-ears','Human Ears','more','✨','1,025 prompts for Human Ears.',7719),
+          ('human-nose','The Human Nose','more','✨','1,025 prompts for The Human Nose.',7720),
+          ('human-tongue','The Human Tongue','more','✨','1,025 prompts for The Human Tongue.',7721),
+          ('human-spine','The Human Spine','more','✨','1,025 prompts for The Human Spine.',7722),
+          ('human-joints','Human Joints','more','✨','1,025 prompts for Human Joints.',7723),
+          ('labrador-retriever','Labrador Retriever','more','✨','1,025 prompts for Labrador Retriever.',7724),
+          ('german-shepherd','German Shepherd','learn','📚','1,025 prompts for German Shepherd.',7725) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave309_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('human-skin','human-cells','human-senses','sense-of-taste','sense-of-smell','sense-of-touch','sense-of-hearing','blood-groups','human-lungs','human-stomach','human-intestines','fingerprints','human-growth','human-ageing','human-reflexes','human-balance','human-voice','body-temperature','human-ears','human-nose','human-tongue','human-spine','human-joints','labrador-retriever','german-shepherd');
+          COMMIT;
+          EOSQL
