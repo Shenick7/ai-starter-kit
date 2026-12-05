@@ -1,4 +1,4 @@
-name: insert-wave-81
+name: insert-wave-248
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 81 category rows
+      - name: Insert Wave 248 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 81 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 248 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('health-insurance-advisor','Health Insurance Advisor','money','💰','1,025 prompts for Health Insurance Advisor.',2001),
-          ('medical-writer','Medical Writer','more','✨','1,025 prompts for Medical Writer.',2002),
-          ('telemedicine-doctor','Telemedicine Doctor','more','✨','1,025 prompts for Telemedicine Doctor.',2003),
-          ('rural-health-worker','Rural Health Worker','health-body','💪','1,025 prompts for Rural Health Worker.',2004),
-          ('nutritionist','Nutritionist','more','✨','1,025 prompts for Nutritionist.',2005),
-          ('radio-producer','Radio Producer','more','✨','1,025 prompts for Radio Producer.',2006),
-          ('epidemiologist','Epidemiologist','more','✨','1,025 prompts for Epidemiologist.',2007),
-          ('public-health-officer','Public Health Officer','health-body','💪','1,025 prompts for Public Health Officer.',2008),
-          ('medical-laboratory-scientist','Medical Laboratory Scientist','more','✨','1,025 prompts for Medical Laboratory Scientist.',2009),
-          ('ecg-technician','ECG Technician','more','✨','1,025 prompts for ECG Technician.',2010),
-          ('ultrasound-technician','Ultrasound Technician','more','✨','1,025 prompts for Ultrasound Technician.',2011),
-          ('mri-technician','MRI Technician','more','✨','1,025 prompts for MRI Technician.',2012),
-          ('ct-scan-technician','CT Scan Technician','more','✨','1,025 prompts for CT Scan Technician.',2013),
-          ('anaesthesia-technician','Anaesthesia Technician','more','✨','1,025 prompts for Anaesthesia Technician.',2014),
-          ('prosthetist','Prosthetist','more','✨','1,025 prompts for Prosthetist.',2015),
-          ('orthotist','Orthotist','more','✨','1,025 prompts for Orthotist.',2016),
-          ('respiratory-therapist','Respiratory Therapist','more','✨','1,025 prompts for Respiratory Therapist.',2017),
-          ('cardiac-technician','Cardiac Technician','more','✨','1,025 prompts for Cardiac Technician.',2018),
-          ('neuro-technician','Neuro Technician','more','✨','1,025 prompts for Neuro Technician.',2019),
-          ('diet-counsellor','Diet Counsellor','health-body','💪','1,025 prompts for Diet Counsellor.',2020),
-          ('lactation-consultant','Lactation Consultant','more','✨','1,025 prompts for Lactation Consultant.',2021),
-          ('geriatric-care-nurse','Geriatric Care Nurse','more','✨','1,025 prompts for Geriatric Care Nurse.',2022),
-          ('palliative-care-nurse','Palliative Care Nurse','more','✨','1,025 prompts for Palliative Care Nurse.',2023),
-          ('psychiatric-nurse','Psychiatric Nurse','more','✨','1,025 prompts for Psychiatric Nurse.',2024),
-          ('infection-control-nurse','Infection Control Nurse','more','✨','1,025 prompts for Infection Control Nurse.',2025) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave81_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('health-insurance-advisor','medical-writer','telemedicine-doctor','rural-health-worker','nutritionist','radio-producer','epidemiologist','public-health-officer','medical-laboratory-scientist','ecg-technician','ultrasound-technician','mri-technician','ct-scan-technician','anaesthesia-technician','prosthetist','orthotist','respiratory-therapist','cardiac-technician','neuro-technician','diet-counsellor','lactation-consultant','geriatric-care-nurse','palliative-care-nurse','psychiatric-nurse','infection-control-nurse');
+          ('armed-forces-tribunal','Armed Forces Tribunal','more','✨','1,025 prompts for Armed Forces Tribunal.',6176),
+          ('electricity-ombudsman','Electricity Ombudsman','home','🏠','1,025 prompts for Electricity Ombudsman.',6177),
+          ('insurance-ombudsman','Insurance Ombudsman','money','💰','1,025 prompts for Insurance Ombudsman.',6178),
+          ('railway-claims-tribunal','Railway Claims Tribunal','more','✨','1,025 prompts for Railway Claims Tribunal.',6179),
+          ('public-interest-litigation','Public Interest Litigation','more','✨','1,025 prompts for Public Interest Litigation.',6180),
+          ('writ-petitions','Writ Petitions','life','🌱','1,025 prompts for Writ Petitions.',6181),
+          ('habeas-corpus','Habeas Corpus','more','✨','1,025 prompts for Habeas Corpus.',6182),
+          ('parole','Parole','more','✨','1,025 prompts for Parole.',6183),
+          ('professional-tax','Professional Tax','money','💰','1,025 prompts for Professional Tax.',6184),
+          ('stamp-duty','Stamp Duty','more','✨','1,025 prompts for Stamp Duty.',6185),
+          ('income-tax-refund','Income Tax Refund','money','💰','1,025 prompts for Income Tax Refund.',6186),
+          ('income-tax-notice','Income Tax Notice','money','💰','1,025 prompts for Income Tax Notice.',6187),
+          ('advance-tax','Advance Tax','money','💰','1,025 prompts for Advance Tax.',6188),
+          ('form-26as','Form 26AS','more','✨','1,025 prompts for Form 26AS.',6189),
+          ('ais-statement','AIS Statement','more','✨','1,025 prompts for AIS Statement.',6190),
+          ('customs-duty','Customs Duty','more','✨','1,025 prompts for Customs Duty.',6191),
+          ('gift-tax','Gift Tax','money','💰','1,025 prompts for Gift Tax.',6192),
+          ('road-tax','Road Tax','money','💰','1,025 prompts for Road Tax.',6193),
+          ('tax-on-fd-interest','Tax on FD Interest','money','💰','1,025 prompts for Tax on FD Interest.',6194),
+          ('tax-on-mutual-funds','Tax on Mutual Funds','money','💰','1,025 prompts for Tax on Mutual Funds.',6195),
+          ('tax-on-gold','Tax on Gold','money','💰','1,025 prompts for Tax on Gold.',6196),
+          ('old-vs-new-tax-regime','Old vs New Tax Regime','money','💰','1,025 prompts for Old vs New Tax Regime.',6197),
+          ('section-80d','Section 80D','more','✨','1,025 prompts for Section 80D.',6198),
+          ('section-80g-donations','Section 80G Donations','health-body','💪','1,025 prompts for Section 80G Donations.',6199),
+          ('umang-app','UMANG App','more','✨','1,025 prompts for UMANG App.',6200) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave248_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('armed-forces-tribunal','electricity-ombudsman','insurance-ombudsman','railway-claims-tribunal','public-interest-litigation','writ-petitions','habeas-corpus','parole','professional-tax','stamp-duty','income-tax-refund','income-tax-notice','advance-tax','form-26as','ais-statement','customs-duty','gift-tax','road-tax','tax-on-fd-interest','tax-on-mutual-funds','tax-on-gold','old-vs-new-tax-regime','section-80d','section-80g-donations','umang-app');
           COMMIT;
           EOSQL
