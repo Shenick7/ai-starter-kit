@@ -1,0 +1,45 @@
+name: insert-wave-100
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 100 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 100 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('cbse-sample-papers','CBSE Sample Papers','more','✨','1,025 prompts for CBSE Sample Papers.',2476),
+          ('board-exam-timetable','Board Exam Timetable','learn','📚','1,025 prompts for Board Exam Timetable.',2477),
+          ('board-exam-results','Board Exam Results','learn','📚','1,025 prompts for Board Exam Results.',2478),
+          ('compartment-exams','Compartment Exams','learn','📚','1,025 prompts for Compartment Exams.',2479),
+          ('algebra','Algebra','more','✨','1,025 prompts for Algebra.',2480),
+          ('geometry','Geometry','more','✨','1,025 prompts for Geometry.',2481),
+          ('trigonometry','Trigonometry','more','✨','1,025 prompts for Trigonometry.',2482),
+          ('calculus','Calculus','more','✨','1,025 prompts for Calculus.',2483),
+          ('arithmetic','Arithmetic','more','✨','1,025 prompts for Arithmetic.',2484),
+          ('mensuration','Mensuration','more','✨','1,025 prompts for Mensuration.',2485),
+          ('number-system','Number System','more','✨','1,025 prompts for Number System.',2486),
+          ('probability','Probability','more','✨','1,025 prompts for Probability.',2487),
+          ('linear-equations','Linear Equations','more','✨','1,025 prompts for Linear Equations.',2488),
+          ('quadratic-equations','Quadratic Equations','more','✨','1,025 prompts for Quadratic Equations.',2489),
+          ('coordinate-geometry','Coordinate Geometry','more','✨','1,025 prompts for Coordinate Geometry.',2490),
+          ('vectors','Vectors','more','✨','1,025 prompts for Vectors.',2491),
+          ('matrices','Matrices','more','✨','1,025 prompts for Matrices.',2492),
+          ('differential-equations','Differential Equations','more','✨','1,025 prompts for Differential Equations.',2493),
+          ('integral-calculus','Integral Calculus','more','✨','1,025 prompts for Integral Calculus.',2494),
+          ('sets-functions','Sets and Functions','more','✨','1,025 prompts for Sets and Functions.',2495),
+          ('logarithms','Logarithms','more','✨','1,025 prompts for Logarithms.',2496),
+          ('sequences-series','Sequences and Series','more','✨','1,025 prompts for Sequences and Series.',2497),
+          ('fractions-decimals','Fractions and Decimals','more','✨','1,025 prompts for Fractions and Decimals.',2498),
+          ('ratio-proportion','Ratio and Proportion','more','✨','1,025 prompts for Ratio and Proportion.',2499),
+          ('percentages','Percentages','more','✨','1,025 prompts for Percentages.',2500) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave100_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('cbse-sample-papers','board-exam-timetable','board-exam-results','compartment-exams','algebra','geometry','trigonometry','calculus','arithmetic','mensuration','number-system','probability','linear-equations','quadratic-equations','coordinate-geometry','vectors','matrices','differential-equations','integral-calculus','sets-functions','logarithms','sequences-series','fractions-decimals','ratio-proportion','percentages');
+          COMMIT;
+          EOSQL
