@@ -1,0 +1,45 @@
+name: insert-wave-64
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 64 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 64 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('fatehgarh-sahib','Fatehgarh Sahib','more','✨','1,025 prompts for Fatehgarh Sahib.',1576),
+          ('paonta-sahib','Paonta Sahib','more','✨','1,025 prompts for Paonta Sahib.',1577),
+          ('manikaran-sahib','Manikaran Sahib','more','✨','1,025 prompts for Manikaran Sahib.',1578),
+          ('palitana-temples','Palitana Temples','travel-trips','✈️','1,025 prompts for Palitana Temples.',1579),
+          ('girnar-jain-temple','Girnar Jain Temple','more','✨','1,025 prompts for Girnar Jain Temple.',1580),
+          ('ranakpur-jain-temple','Ranakpur Jain Temple','more','✨','1,025 prompts for Ranakpur Jain Temple.',1581),
+          ('dilwara-temples','Dilwara Temples','travel-trips','✈️','1,025 prompts for Dilwara Temples.',1582),
+          ('shravanabelagola','Shravanabelagola','more','✨','1,025 prompts for Shravanabelagola.',1583),
+          ('shankheshwar-jain-temple','Shankheshwar Jain Temple','more','✨','1,025 prompts for Shankheshwar Jain Temple.',1584),
+          ('taranga-jain-temple','Taranga Jain Temple','more','✨','1,025 prompts for Taranga Jain Temple.',1585),
+          ('hastinapur-jain-temple','Hastinapur Jain Temple','more','✨','1,025 prompts for Hastinapur Jain Temple.',1586),
+          ('mahavirji-temple','Mahavirji Temple','more','✨','1,025 prompts for Mahavirji Temple.',1587),
+          ('sonagiri-jain-temple','Sonagiri Jain Temple','more','✨','1,025 prompts for Sonagiri Jain Temple.',1588),
+          ('kundalpur-jain-temple','Kundalpur Jain Temple','more','✨','1,025 prompts for Kundalpur Jain Temple.',1589),
+          ('pawapuri-jain-temple','Pawapuri Jain Temple','more','✨','1,025 prompts for Pawapuri Jain Temple.',1590),
+          ('sammed-shikharji','Sammed Shikharji','more','✨','1,025 prompts for Sammed Shikharji.',1591),
+          ('kolanpak-jain-temple','Kolanpak Jain Temple','more','✨','1,025 prompts for Kolanpak Jain Temple.',1592),
+          ('moodabidri-jain-temple','Moodabidri Jain Temple','more','✨','1,025 prompts for Moodabidri Jain Temple.',1593),
+          ('sarnath','Sarnath','more','✨','1,025 prompts for Sarnath.',1594),
+          ('kushinagar','Kushinagar','more','✨','1,025 prompts for Kushinagar.',1595),
+          ('rajgir','Rajgir','more','✨','1,025 prompts for Rajgir.',1596),
+          ('nalanda','Nalanda','more','✨','1,025 prompts for Nalanda.',1597),
+          ('tawang-monastery','Tawang Monastery','more','✨','1,025 prompts for Tawang Monastery.',1598),
+          ('rumtek-monastery','Rumtek Monastery','more','✨','1,025 prompts for Rumtek Monastery.',1599),
+          ('hemis-monastery','Hemis Monastery','more','✨','1,025 prompts for Hemis Monastery.',1600) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave64_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('fatehgarh-sahib','paonta-sahib','manikaran-sahib','palitana-temples','girnar-jain-temple','ranakpur-jain-temple','dilwara-temples','shravanabelagola','shankheshwar-jain-temple','taranga-jain-temple','hastinapur-jain-temple','mahavirji-temple','sonagiri-jain-temple','kundalpur-jain-temple','pawapuri-jain-temple','sammed-shikharji','kolanpak-jain-temple','moodabidri-jain-temple','sarnath','kushinagar','rajgir','nalanda','tawang-monastery','rumtek-monastery','hemis-monastery');
+          COMMIT;
+          EOSQL
