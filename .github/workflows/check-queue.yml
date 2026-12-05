@@ -1,0 +1,45 @@
+name: insert-wave-212
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 212 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 212 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('kitzbuhel-ski','Kitzbuhel Ski','more','✨','1,025 prompts for Kitzbuhel Ski.',5276),
+          ('vatican-pilgrimage','Vatican Pilgrimage','more','✨','1,025 prompts for Vatican Pilgrimage.',5277),
+          ('lourdes-pilgrimage','Lourdes Pilgrimage','more','✨','1,025 prompts for Lourdes Pilgrimage.',5278),
+          ('fatima-pilgrimage','Fatima Pilgrimage','more','✨','1,025 prompts for Fatima Pilgrimage.',5279),
+          ('lumbini-pilgrimage','Lumbini Pilgrimage','more','✨','1,025 prompts for Lumbini Pilgrimage.',5280),
+          ('jerusalem-pilgrimage','Jerusalem Pilgrimage','more','✨','1,025 prompts for Jerusalem Pilgrimage.',5281),
+          ('bethlehem-pilgrimage','Bethlehem Pilgrimage','more','✨','1,025 prompts for Bethlehem Pilgrimage.',5282),
+          ('mount-athos-pilgrimage','Mount Athos Pilgrimage','more','✨','1,025 prompts for Mount Athos Pilgrimage.',5283),
+          ('medjugorje-pilgrimage','Medjugorje Pilgrimage','more','✨','1,025 prompts for Medjugorje Pilgrimage.',5284),
+          ('honeymoon-abroad','Honeymoon Abroad','travel-trips','✈️','1,025 prompts for Honeymoon Abroad.',5285),
+          ('backpacking-world','Backpacking the World','more','✨','1,025 prompts for Backpacking the World.',5286),
+          ('budget-europe-trip','Budget Europe Trip','more','✨','1,025 prompts for Budget Europe Trip.',5287),
+          ('budget-southeast-asia','Budget Southeast Asia','more','✨','1,025 prompts for Budget Southeast Asia.',5288),
+          ('cheap-flights-abroad','Cheap Flights Abroad','more','✨','1,025 prompts for Cheap Flights Abroad.',5289),
+          ('hostels-abroad','Hostels Abroad','more','✨','1,025 prompts for Hostels Abroad.',5290),
+          ('house-sitting-abroad','House Sitting Abroad','more','✨','1,025 prompts for House Sitting Abroad.',5291),
+          ('gap-year-abroad','Gap Year Abroad','more','✨','1,025 prompts for Gap Year Abroad.',5292),
+          ('digital-nomad-abroad','Digital Nomad Abroad','more','✨','1,025 prompts for Digital Nomad Abroad.',5293),
+          ('packing-for-abroad','Packing for Abroad','more','✨','1,025 prompts for Packing for Abroad.',5294),
+          ('carry-on-packing','Carry On Packing','more','✨','1,025 prompts for Carry On Packing.',5295),
+          ('airport-lounges','Airport Lounges','more','✨','1,025 prompts for Airport Lounges.',5296),
+          ('layover-guide','Layover Guide','more','✨','1,025 prompts for Layover Guide.',5297),
+          ('long-haul-flights','Long Haul Flights','more','✨','1,025 prompts for Long Haul Flights.',5298),
+          ('jet-lag-tips','Jet Lag Tips','more','✨','1,025 prompts for Jet Lag Tips.',5299),
+          ('forex-for-travel','Forex for Travel','travel-trips','✈️','1,025 prompts for Forex for Travel.',5300) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave212_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kitzbuhel-ski','vatican-pilgrimage','lourdes-pilgrimage','fatima-pilgrimage','lumbini-pilgrimage','jerusalem-pilgrimage','bethlehem-pilgrimage','mount-athos-pilgrimage','medjugorje-pilgrimage','honeymoon-abroad','backpacking-world','budget-europe-trip','budget-southeast-asia','cheap-flights-abroad','hostels-abroad','house-sitting-abroad','gap-year-abroad','digital-nomad-abroad','packing-for-abroad','carry-on-packing','airport-lounges','layover-guide','long-haul-flights','jet-lag-tips','forex-for-travel');
+          COMMIT;
+          EOSQL
