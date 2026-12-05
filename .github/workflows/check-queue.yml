@@ -1,0 +1,45 @@
+name: insert-wave-301
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 301 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 301 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('autobiography-books','Autobiography Books','life','🌱','1,025 prompts for Autobiography Books.',7501),
+          ('childrens-books','Children''s Books','life','🌱','1,025 prompts for Children''s Books.',7502),
+          ('comics-books','Comics Books','life','🌱','1,025 prompts for Comics Books.',7503),
+          ('graphic-novels','Graphic Novels','more','✨','1,025 prompts for Graphic Novels.',7504),
+          ('mystery-books','Mystery Books','life','🌱','1,025 prompts for Mystery Books.',7505),
+          ('thriller-books','Thriller Books','life','🌱','1,025 prompts for Thriller Books.',7506),
+          ('romance-books','Romance Books','life','🌱','1,025 prompts for Romance Books.',7507),
+          ('horror-books','Horror Books','life','🌱','1,025 prompts for Horror Books.',7508),
+          ('fantasy-books','Fantasy Books','life','🌱','1,025 prompts for Fantasy Books.',7509),
+          ('sci-fi-books','Sci-Fi Books','life','🌱','1,025 prompts for Sci-Fi Books.',7510),
+          ('historical-fiction','Historical Fiction','more','✨','1,025 prompts for Historical Fiction.',7511),
+          ('mythology-books','Mythology Books','life','🌱','1,025 prompts for Mythology Books.',7512),
+          ('self-help-books','Self-Help Books','life','🌱','1,025 prompts for Self-Help Books.',7513),
+          ('motivational-books','Motivational Books','life','🌱','1,025 prompts for Motivational Books.',7514),
+          ('business-books','Business Books','work','💼','1,025 prompts for Business Books.',7515),
+          ('cookbooks','Cookbooks','food','🍳','1,025 prompts for Cookbooks.',7516),
+          ('travel-books','Travel Books','travel-trips','✈️','1,025 prompts for Travel Books.',7517),
+          ('classic-literature','Classic Literature','more','✨','1,025 prompts for Classic Literature.',7518),
+          ('indian-literature','Indian Literature','more','✨','1,025 prompts for Indian Literature.',7519),
+          ('world-literature','World Literature','more','✨','1,025 prompts for World Literature.',7520),
+          ('short-stories','Short Stories','more','✨','1,025 prompts for Short Stories.',7521),
+          ('essays','Essays','more','✨','1,025 prompts for Essays.',7522),
+          ('reading-habits','Reading Habits','more','✨','1,025 prompts for Reading Habits.',7523),
+          ('book-reviews','Book Reviews','life','🌱','1,025 prompts for Book Reviews.',7524),
+          ('audiobooks','Audiobooks','life','🌱','1,025 prompts for Audiobooks.',7525) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave301_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('autobiography-books','childrens-books','comics-books','graphic-novels','mystery-books','thriller-books','romance-books','horror-books','fantasy-books','sci-fi-books','historical-fiction','mythology-books','self-help-books','motivational-books','business-books','cookbooks','travel-books','classic-literature','indian-literature','world-literature','short-stories','essays','reading-habits','book-reviews','audiobooks');
+          COMMIT;
+          EOSQL
