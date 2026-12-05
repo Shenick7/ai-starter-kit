@@ -1,0 +1,45 @@
+name: insert-wave-138
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 138 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 138 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('jamdani-weaving','Jamdani Weaving','more','✨','1,025 prompts for Jamdani Weaving.',3426),
+          ('ikat-weaving','Ikat Weaving','more','✨','1,025 prompts for Ikat Weaving.',3427),
+          ('patola-weaving','Patola Weaving','more','✨','1,025 prompts for Patola Weaving.',3428),
+          ('banarasi-weaving','Banarasi Weaving','more','✨','1,025 prompts for Banarasi Weaving.',3429),
+          ('chanderi-weaving','Chanderi Weaving','more','✨','1,025 prompts for Chanderi Weaving.',3430),
+          ('rag-rug-weaving','Rag Rug Weaving','more','✨','1,025 prompts for Rag Rug Weaving.',3431),
+          ('pin-loom-weaving','Pin Loom Weaving','more','✨','1,025 prompts for Pin Loom Weaving.',3432),
+          ('saori-weaving','Saori Weaving','more','✨','1,025 prompts for Saori Weaving.',3433),
+          ('khadi-spinning','Khadi Spinning','more','✨','1,025 prompts for Khadi Spinning.',3434),
+          ('finger-weaving','Finger Weaving','more','✨','1,025 prompts for Finger Weaving.',3435),
+          ('shuttle-tatting','Shuttle Tatting','more','✨','1,025 prompts for Shuttle Tatting.',3436),
+          ('needle-tatting','Needle Tatting','more','✨','1,025 prompts for Needle Tatting.',3437),
+          ('tatted-earrings','Tatted Earrings','more','✨','1,025 prompts for Tatted Earrings.',3438),
+          ('tatted-doilies','Tatted Doilies','more','✨','1,025 prompts for Tatted Doilies.',3439),
+          ('bobbin-lace','Bobbin Lace','more','✨','1,025 prompts for Bobbin Lace.',3440),
+          ('chemical-lace','Chemical Lace','more','✨','1,025 prompts for Chemical Lace.',3441),
+          ('raw-edge-applique','Raw Edge Appliqué','more','✨','1,025 prompts for Raw Edge Appliqué.',3442),
+          ('reverse-applique','Reverse Appliqué','more','✨','1,025 prompts for Reverse Appliqué.',3443),
+          ('english-paper-piecing','English Paper Piecing','learn','📚','1,025 prompts for English Paper Piecing.',3444),
+          ('crazy-patchwork','Crazy Patchwork','more','✨','1,025 prompts for Crazy Patchwork.',3445),
+          ('cathedral-window-patchwork','Cathedral Window Patchwork','more','✨','1,025 prompts for Cathedral Window Patchwork.',3446),
+          ('hexagon-patchwork','Hexagon Patchwork','more','✨','1,025 prompts for Hexagon Patchwork.',3447),
+          ('foundation-paper-piecing','Foundation Paper Piecing','more','✨','1,025 prompts for Foundation Paper Piecing.',3448),
+          ('bargello-needlepoint','Bargello Needlepoint','more','✨','1,025 prompts for Bargello Needlepoint.',3449),
+          ('applique-cushion-making','Appliqué Cushions','more','✨','1,025 prompts for Appliqué Cushions.',3450) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave138_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('jamdani-weaving','ikat-weaving','patola-weaving','banarasi-weaving','chanderi-weaving','rag-rug-weaving','pin-loom-weaving','saori-weaving','khadi-spinning','finger-weaving','shuttle-tatting','needle-tatting','tatted-earrings','tatted-doilies','bobbin-lace','chemical-lace','raw-edge-applique','reverse-applique','english-paper-piecing','crazy-patchwork','cathedral-window-patchwork','hexagon-patchwork','foundation-paper-piecing','bargello-needlepoint','applique-cushion-making');
+          COMMIT;
+          EOSQL
