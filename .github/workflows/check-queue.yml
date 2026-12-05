@@ -1,0 +1,45 @@
+name: insert-wave-20
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 20 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 20 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('hyderabadi-biryani','Hyderabadi Biryani','more','✨','1,025 prompts for Hyderabadi Biryani.',476),
+          ('mirchi-ka-salan','Mirchi Ka Salan','more','✨','1,025 prompts for Mirchi Ka Salan.',477),
+          ('bagara-baingan','Bagara Baingan','more','✨','1,025 prompts for Bagara Baingan.',478),
+          ('double-ka-meetha','Double Ka Meetha','more','✨','1,025 prompts for Double Ka Meetha.',479),
+          ('qubani-ka-meetha','Qubani Ka Meetha','more','✨','1,025 prompts for Qubani Ka Meetha.',480),
+          ('haleem','Haleem','more','✨','1,025 prompts for Haleem.',481),
+          ('pathar-ka-gosht','Pathar Ka Gosht','more','✨','1,025 prompts for Pathar Ka Gosht.',482),
+          ('dum-ka-keema','Dum Ka Keema','more','✨','1,025 prompts for Dum Ka Keema.',483),
+          ('khatti-dal','Khatti Dal','more','✨','1,025 prompts for Khatti Dal.',484),
+          ('kalyani-biryani','Kalyani Biryani','more','✨','1,025 prompts for Kalyani Biryani.',485),
+          ('gatte-ki-sabzi','Gatte Ki Sabzi','more','✨','1,025 prompts for Gatte Ki Sabzi.',486),
+          ('ker-sangri','Ker Sangri','more','✨','1,025 prompts for Ker Sangri.',487),
+          ('laal-maas','Laal Maas','more','✨','1,025 prompts for Laal Maas.',488),
+          ('safed-maas','Safed Maas','more','✨','1,025 prompts for Safed Maas.',489),
+          ('dal-baati-churma','Dal Baati Churma','more','✨','1,025 prompts for Dal Baati Churma.',490),
+          ('panchmel-dal','Panchmel Dal','more','✨','1,025 prompts for Panchmel Dal.',491),
+          ('ghevar','Ghevar','more','✨','1,025 prompts for Ghevar.',492),
+          ('mewa-kachori','Mewa Kachori','more','✨','1,025 prompts for Mewa Kachori.',493),
+          ('pyaz-ki-kachori','Pyaz Ki Kachori','more','✨','1,025 prompts for Pyaz Ki Kachori.',494),
+          ('mirchi-bada','Mirchi Bada','more','✨','1,025 prompts for Mirchi Bada.',495),
+          ('bikaneri-bhujia','Bikaneri Bhujia','more','✨','1,025 prompts for Bikaneri Bhujia.',496),
+          ('papad-ki-sabzi','Papad Ki Sabzi','more','✨','1,025 prompts for Papad Ki Sabzi.',497),
+          ('gujia','Gujia','more','✨','1,025 prompts for Gujia.',498),
+          ('dhokla','Dhokla','more','✨','1,025 prompts for Dhokla.',499),
+          ('khandvi','Khandvi','more','✨','1,025 prompts for Khandvi.',500) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave20_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('hyderabadi-biryani','mirchi-ka-salan','bagara-baingan','double-ka-meetha','qubani-ka-meetha','haleem','pathar-ka-gosht','dum-ka-keema','khatti-dal','kalyani-biryani','gatte-ki-sabzi','ker-sangri','laal-maas','safed-maas','dal-baati-churma','panchmel-dal','ghevar','mewa-kachori','pyaz-ki-kachori','mirchi-bada','bikaneri-bhujia','papad-ki-sabzi','gujia','dhokla','khandvi');
+          COMMIT;
+          EOSQL
