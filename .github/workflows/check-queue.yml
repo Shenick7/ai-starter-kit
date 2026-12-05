@@ -1,0 +1,45 @@
+name: insert-wave-228
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 228 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 228 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('business-ideas-small-town','Small Town Business Ideas','work','💼','1,025 prompts for Small Town Business Ideas.',5676),
+          ('seasonal-business','Seasonal Business Ideas','work','💼','1,025 prompts for Seasonal Business Ideas.',5677),
+          ('festival-business','Festival Business Ideas','work','💼','1,025 prompts for Festival Business Ideas.',5678),
+          ('wedding-season-business','Wedding Season Business','work','💼','1,025 prompts for Wedding Season Business.',5679),
+          ('monsoon-business','Monsoon Business Ideas','work','💼','1,025 prompts for Monsoon Business Ideas.',5680),
+          ('summer-business','Summer Business Ideas','work','💼','1,025 prompts for Summer Business Ideas.',5681),
+          ('business-bank-account','Business Bank Account Guide','money','💰','1,025 prompts for Business Bank Account Guide.',5682),
+          ('business-pan-card','Business PAN Card Guide','work','💼','1,025 prompts for Business PAN Card Guide.',5683),
+          ('business-website','Business Website Basics','work','💼','1,025 prompts for Business Website Basics.',5684),
+          ('google-business-profile','Google Business Profile Guide','work','💼','1,025 prompts for Google Business Profile Guide.',5685),
+          ('business-reviews','Business Reviews Guide','work','💼','1,025 prompts for Business Reviews Guide.',5686),
+          ('customer-retention','Customer Retention Basics','more','✨','1,025 prompts for Customer Retention Basics.',5687),
+          ('customer-feedback','Customer Feedback Basics','more','✨','1,025 prompts for Customer Feedback Basics.',5688),
+          ('branding-small-business','Branding for Small Business','work','💼','1,025 prompts for Branding for Small Business.',5689),
+          ('packaging-design-business','Packaging Design Basics','work','💼','1,025 prompts for Packaging Design Basics.',5690),
+          ('product-photography-business','Product Photography Business','work','💼','1,025 prompts for Product Photography Business.',5691),
+          ('local-marketing','Local Marketing Basics','work','💼','1,025 prompts for Local Marketing Basics.',5692),
+          ('whatsapp-marketing','WhatsApp Marketing Basics','work','💼','1,025 prompts for WhatsApp Marketing Basics.',5693),
+          ('word-of-mouth-marketing','Word of Mouth Marketing Basics','work','💼','1,025 prompts for Word of Mouth Marketing Basics.',5694),
+          ('business-referrals','Business Referrals Basics','work','💼','1,025 prompts for Business Referrals Basics.',5695),
+          ('b2b-sales','B2B Sales Basics','more','✨','1,025 prompts for B2B Sales Basics.',5696),
+          ('b2c-sales','B2C Sales Basics','more','✨','1,025 prompts for B2C Sales Basics.',5697),
+          ('retail-sales','Retail Sales Basics','more','✨','1,025 prompts for Retail Sales Basics.',5698),
+          ('wholesale-sales','Wholesale Sales Basics','more','✨','1,025 prompts for Wholesale Sales Basics.',5699),
+          ('sales-target','Sales Target Planning','more','✨','1,025 prompts for Sales Target Planning.',5700) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave228_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('business-ideas-small-town','seasonal-business','festival-business','wedding-season-business','monsoon-business','summer-business','business-bank-account','business-pan-card','business-website','google-business-profile','business-reviews','customer-retention','customer-feedback','branding-small-business','packaging-design-business','product-photography-business','local-marketing','whatsapp-marketing','word-of-mouth-marketing','business-referrals','b2b-sales','b2c-sales','retail-sales','wholesale-sales','sales-target');
+          COMMIT;
+          EOSQL
