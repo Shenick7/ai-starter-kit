@@ -1,0 +1,45 @@
+name: insert-wave-329
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 329 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 329 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('lemon-squeezer','Lemon Squeezer','more','✨','1,025 prompts for Lemon Squeezer.',8201),
+          ('potato-masher','Potato Masher','more','✨','1,025 prompts for Potato Masher.',8202),
+          ('chopping-knife-skills','Knife Skills','more','✨','1,025 prompts for Knife Skills.',8203),
+          ('sharpening-stone','Sharpening Stone','more','✨','1,025 prompts for Sharpening Stone.',8204),
+          ('honing-rod','Honing Rod','more','✨','1,025 prompts for Honing Rod.',8205),
+          ('cooking-for-one','Cooking for One','food','🍳','1,025 prompts for Cooking for One.',8206),
+          ('cooking-for-two','Cooking for Two','food','🍳','1,025 prompts for Cooking for Two.',8207),
+          ('cooking-for-large-families','Cooking for Large Families','food','🍳','1,025 prompts for Cooking for Large Families.',8208),
+          ('cooking-for-kids','Cooking for Kids','food','🍳','1,025 prompts for Cooking for Kids.',8209),
+          ('teaching-kids-to-cook','Teaching Kids to Cook','food','🍳','1,025 prompts for Teaching Kids to Cook.',8210),
+          ('quick-weeknight-cooking','Quick Weeknight Cooking','food','🍳','1,025 prompts for Quick Weeknight Cooking.',8211),
+          ('one-pan-meals','One-Pan Meals','more','✨','1,025 prompts for One-Pan Meals.',8212),
+          ('budget-cooking','Budget Cooking','food','🍳','1,025 prompts for Budget Cooking.',8213),
+          ('pantry-staples','Pantry Staples','more','✨','1,025 prompts for Pantry Staples.',8214),
+          ('weekly-grocery-planning','Weekly Grocery Planning','more','✨','1,025 prompts for Weekly Grocery Planning.',8215),
+          ('serving-sizes','Serving Sizes','more','✨','1,025 prompts for Serving Sizes.',8216),
+          ('cooking-for-guests','Cooking for Guests','food','🍳','1,025 prompts for Cooking for Guests.',8217),
+          ('cooking-for-festivals','Cooking for Festivals','food','🍳','1,025 prompts for Cooking for Festivals.',8218),
+          ('cooking-for-fussy-eaters','Cooking for Fussy Eaters','food','🍳','1,025 prompts for Cooking for Fussy Eaters.',8219),
+          ('cooking-for-toddlers','Cooking for Toddlers','food','🍳','1,025 prompts for Cooking for Toddlers.',8220),
+          ('cooking-for-elders','Cooking for Elders','food','🍳','1,025 prompts for Cooking for Elders.',8221),
+          ('cooking-for-babies','Cooking for Babies','food','🍳','1,025 prompts for Cooking for Babies.',8222),
+          ('make-ahead-breakfasts','Make-Ahead Breakfasts','more','✨','1,025 prompts for Make-Ahead Breakfasts.',8223),
+          ('cooking-with-leftovers','Cooking with Leftovers','food','🍳','1,025 prompts for Cooking with Leftovers.',8224),
+          ('reheating-food','Reheating Food','food','🍳','1,025 prompts for Reheating Food.',8225) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave329_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('lemon-squeezer','potato-masher','chopping-knife-skills','sharpening-stone','honing-rod','cooking-for-one','cooking-for-two','cooking-for-large-families','cooking-for-kids','teaching-kids-to-cook','quick-weeknight-cooking','one-pan-meals','budget-cooking','pantry-staples','weekly-grocery-planning','serving-sizes','cooking-for-guests','cooking-for-festivals','cooking-for-fussy-eaters','cooking-for-toddlers','cooking-for-elders','cooking-for-babies','make-ahead-breakfasts','cooking-with-leftovers','reheating-food');
+          COMMIT;
+          EOSQL
