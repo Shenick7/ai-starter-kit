@@ -1,4 +1,4 @@
-name: insert-wave287
+name: check-drain-27286
 
 on:
   workflow_dispatch:
@@ -7,37 +7,12 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert wave 287 category rows
+      - name: Check drain
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
-          -- Wave 287 category rows (25). parent_slug via groupForSlug (exact regexes).
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('sim-swap-fraud','SIM Swap Fraud','more','📱','Protect your number from SIM swap fraud.',7151),
-          ('identity-theft','Identity Theft','more','🪪','Protect your ID from misuse online.',7152),
-          ('privacy-settings','Privacy Settings','more','🔒','Control who sees your posts and data online.',7153),
-          ('two-factor-auth','Two-Factor Authentication','more','🔐','Add a second lock to your accounts with 2FA.',7154),
-          ('password-managers','Password Managers','more','🔑','Store passwords safely with a password manager.',7155),
-          ('account-recovery','Account Recovery','money','🔑','Get back into a locked account safely.',7156),
-          ('safe-browsing','Safe Browsing','more','🌐','Browse safely and avoid harmful websites.',7157),
-          ('public-wifi-safety','Public WiFi Safety','life','📶','Use free WiFi without risking your data.',7158),
-          ('child-online-safety','Child Online Safety','life','👶','Keep children safe on phones and the internet.',7159),
-          ('screen-time-kids','Screen Time for Kids','more','⏰','Set healthy screen limits for children.',7160),
-          ('cyberbullying-help','Cyberbullying Help','more','💬','Handle online bullying safely and get support.',7161),
-          ('online-gaming-safety','Online Gaming Safety','life','🎮','Play online games safely without overspending.',7162),
-          ('digital-payments-safety','Digital Payments Safety','life','💳','Pay online safely with UPI, cards and wallets.',7163),
-          ('online-shopping-safety','Online Shopping Safety','money','🛍️','Shop online safely and avoid fake sellers.',7164),
-          ('qr-code-scams','QR Code Scams','more','🔲','Check QR codes before you scan and pay.',7165),
-          ('fake-news-online','Fake News Online','more','📰','Spot fake news and forwarded messages quickly.',7166),
-          ('deepfake-awareness','Deepfake Awareness','more','🎭','Spot fake AI videos and photos online.',7167),
-          ('ai-scam-calls','AI Scam Calls','more','📞','Recognise AI voice-clone scam calls.',7168),
-          ('spam-calls','Spam Calls','more','📵','Block spam and telemarketing calls.',7169),
-          ('email-spam','Email Spam','more','📧','Stop spam emails and keep your inbox clean.',7170),
-          ('whatsapp-scams','WhatsApp Scams','more','💬','Spot scams and fake forwards on WhatsApp.',7171),
-          ('instagram-scams','Instagram Scams','more','📸','Avoid fake giveaways and hacked accounts on Instagram.',7172),
-          ('facebook-scams','Facebook Scams','life','👍','Spot fake profiles and scams on Facebook.',7173),
-          ('telegram-scams','Telegram Scams','more','📣','Avoid fake investment groups on Telegram.',7174),
-          ('linkedin-scams','LinkedIn Scams','more','💼','Spot fake recruiters on LinkedIn.',7175)
-          ON CONFLICT (slug) DO NOTHING;
+          BEGIN READ ONLY;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          ROLLBACK;
           EOSQL
