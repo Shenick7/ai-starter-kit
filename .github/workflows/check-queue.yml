@@ -1,0 +1,45 @@
+name: insert-wave-330
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 330 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 330 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('cooking-without-recipe','Cooking Without a Recipe','food','🍳','1,025 prompts for Cooking Without a Recipe.',8226),
+          ('multitasking-in-kitchen','Multitasking in the Kitchen','more','✨','1,025 prompts for Multitasking in the Kitchen.',8227),
+          ('timing-cooking','Timing Your Cooking','food','🍳','1,025 prompts for Timing Your Cooking.',8228),
+          ('first-kitchen-setup','First Kitchen Setup','more','✨','1,025 prompts for First Kitchen Setup.',8229),
+          ('cooking-in-hostel','Cooking in a Hostel','food','🍳','1,025 prompts for Cooking in a Hostel.',8230),
+          ('cooking-without-gas','Cooking Without Gas','food','🍳','1,025 prompts for Cooking Without Gas.',8231),
+          ('cooking-during-power-cut','Cooking During a Power Cut','food','🍳','1,025 prompts for Cooking During a Power Cut.',8232),
+          ('shared-kitchen-cooking','Shared Kitchen Cooking','food','🍳','1,025 prompts for Shared Kitchen Cooking.',8233),
+          ('cooking-for-roommates','Cooking for Roommates','food','🍳','1,025 prompts for Cooking for Roommates.',8234),
+          ('cooking-for-newlyweds','Cooking for Newlyweds','food','🍳','1,025 prompts for Cooking for Newlyweds.',8235),
+          ('cooking-after-work','Cooking After Work','food','🍳','1,025 prompts for Cooking After Work.',8236),
+          ('cooking-in-small-kitchens','Cooking in Small Kitchens','food','🍳','1,025 prompts for Cooking in Small Kitchens.',8237),
+          ('fire-safety-kitchen','Kitchen Fire Safety','life','🌱','1,025 prompts for Kitchen Fire Safety.',8238),
+          ('knife-safety','Knife Safety','life','🌱','1,025 prompts for Knife Safety.',8239),
+          ('food-hygiene','Food Hygiene','food','🍳','1,025 prompts for Food Hygiene.',8240),
+          ('hand-washing-kitchen','Hand Washing in the Kitchen','more','✨','1,025 prompts for Hand Washing in the Kitchen.',8241),
+          ('cleaning-vegetables','Cleaning Vegetables','more','✨','1,025 prompts for Cleaning Vegetables.',8242),
+          ('washing-fruits','Washing Fruits','more','✨','1,025 prompts for Washing Fruits.',8243),
+          ('avoiding-cross-contamination','Avoiding Cross-Contamination','more','✨','1,025 prompts for Avoiding Cross-Contamination.',8244),
+          ('handling-hot-oil','Handling Hot Oil','more','✨','1,025 prompts for Handling Hot Oil.',8245),
+          ('gas-safety','Gas Safety','life','🌱','1,025 prompts for Gas Safety.',8246),
+          ('pressure-cooker-safety','Pressure Cooker Safety','food','🍳','1,025 prompts for Pressure Cooker Safety.',8247),
+          ('microwave-safety','Microwave Safety','life','🌱','1,025 prompts for Microwave Safety.',8248),
+          ('kitchen-first-aid','Kitchen First Aid','more','✨','1,025 prompts for Kitchen First Aid.',8249),
+          ('burns-first-aid','Burns First Aid','more','✨','1,025 prompts for Burns First Aid.',8250) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave330_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('cooking-without-recipe','multitasking-in-kitchen','timing-cooking','first-kitchen-setup','cooking-in-hostel','cooking-without-gas','cooking-during-power-cut','shared-kitchen-cooking','cooking-for-roommates','cooking-for-newlyweds','cooking-after-work','cooking-in-small-kitchens','fire-safety-kitchen','knife-safety','food-hygiene','hand-washing-kitchen','cleaning-vegetables','washing-fruits','avoiding-cross-contamination','handling-hot-oil','gas-safety','pressure-cooker-safety','microwave-safety','kitchen-first-aid','burns-first-aid');
+          COMMIT;
+          EOSQL
