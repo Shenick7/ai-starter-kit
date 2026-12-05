@@ -1,0 +1,45 @@
+name: insert-wave-112
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 112 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 112 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('bba','BBA','more','✨','1,025 prompts for BBA.',2776),
+          ('bca','BCA','more','✨','1,025 prompts for BCA.',2777),
+          ('btech-cse','BTech CSE','more','✨','1,025 prompts for BTech CSE.',2778),
+          ('btech-ece','BTech ECE','more','✨','1,025 prompts for BTech ECE.',2779),
+          ('btech-mechanical','BTech Mechanical','more','✨','1,025 prompts for BTech Mechanical.',2780),
+          ('btech-civil','BTech Civil','more','✨','1,025 prompts for BTech Civil.',2781),
+          ('btech-electrical','BTech Electrical','home','🏠','1,025 prompts for BTech Electrical.',2782),
+          ('btech-it','BTech IT','more','✨','1,025 prompts for BTech IT.',2783),
+          ('mbbs','MBBS','more','✨','1,025 prompts for MBBS.',2784),
+          ('bds','BDS','more','✨','1,025 prompts for BDS.',2785),
+          ('bams','BAMS','more','✨','1,025 prompts for BAMS.',2786),
+          ('bhms','BHMS','more','✨','1,025 prompts for BHMS.',2787),
+          ('mba','MBA','more','✨','1,025 prompts for MBA.',2788),
+          ('mcom','MCom','more','✨','1,025 prompts for MCom.',2789),
+          ('msc-maths','MSc Maths','learn','📚','1,025 prompts for MSc Maths.',2790),
+          ('msc-physics','MSc Physics','learn','📚','1,025 prompts for MSc Physics.',2791),
+          ('ma-english','MA English','learn','📚','1,025 prompts for MA English.',2792),
+          ('mca','MCA','more','✨','1,025 prompts for MCA.',2793),
+          ('mtech','MTech','more','✨','1,025 prompts for MTech.',2794),
+          ('llb','LLB','more','✨','1,025 prompts for LLB.',2795),
+          ('ba-llb','BA LLB','more','✨','1,025 prompts for BA LLB.',2796),
+          ('barch','BArch','more','✨','1,025 prompts for BArch.',2797),
+          ('bdes','BDes','more','✨','1,025 prompts for BDes.',2798),
+          ('bfa','BFA','more','✨','1,025 prompts for BFA.',2799),
+          ('bpharm','BPharm','more','✨','1,025 prompts for BPharm.',2800) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave112_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('bba','bca','btech-cse','btech-ece','btech-mechanical','btech-civil','btech-electrical','btech-it','mbbs','bds','bams','bhms','mba','mcom','msc-maths','msc-physics','ma-english','mca','mtech','llb','ba-llb','barch','bdes','bfa','bpharm');
+          COMMIT;
+          EOSQL
