@@ -1,0 +1,45 @@
+name: insert-wave-302
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 302 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 302 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('shakespeare','Shakespeare','more','✨','1,025 prompts for Shakespeare.',7526),
+          ('tagore-literature','Tagore Literature','more','✨','1,025 prompts for Tagore Literature.',7527),
+          ('premchand','Premchand','more','✨','1,025 prompts for Premchand.',7528),
+          ('ruskin-bond','Ruskin Bond','more','✨','1,025 prompts for Ruskin Bond.',7529),
+          ('r-k-narayan','R. K. Narayan','more','✨','1,025 prompts for R. K. Narayan.',7530),
+          ('chetan-bhagat','Chetan Bhagat','more','✨','1,025 prompts for Chetan Bhagat.',7531),
+          ('amish-tripathi','Amish Tripathi','more','✨','1,025 prompts for Amish Tripathi.',7532),
+          ('j-k-rowling','J. K. Rowling','more','✨','1,025 prompts for J. K. Rowling.',7533),
+          ('agatha-christie','Agatha Christie','faith','🪔','1,025 prompts for Agatha Christie.',7534),
+          ('jane-austen','Jane Austen','more','✨','1,025 prompts for Jane Austen.',7535),
+          ('charles-dickens','Charles Dickens','more','✨','1,025 prompts for Charles Dickens.',7536),
+          ('leo-tolstoy','Leo Tolstoy','more','✨','1,025 prompts for Leo Tolstoy.',7537),
+          ('mark-twain','Mark Twain','more','✨','1,025 prompts for Mark Twain.',7538),
+          ('enid-blyton','Enid Blyton','more','✨','1,025 prompts for Enid Blyton.',7539),
+          ('roald-dahl','Roald Dahl','more','✨','1,025 prompts for Roald Dahl.',7540),
+          ('sudha-murty','Sudha Murty','more','✨','1,025 prompts for Sudha Murty.',7541),
+          ('khushwant-singh','Khushwant Singh','more','✨','1,025 prompts for Khushwant Singh.',7542),
+          ('salman-rushdie','Salman Rushdie','more','✨','1,025 prompts for Salman Rushdie.',7543),
+          ('arundhati-roy','Arundhati Roy','more','✨','1,025 prompts for Arundhati Roy.',7544),
+          ('gulzar-poetry','Gulzar Poetry','more','✨','1,025 prompts for Gulzar Poetry.',7545),
+          ('stage-theatre','Stage Theatre','more','✨','1,025 prompts for Stage Theatre.',7546),
+          ('musical-theatre','Musical Theatre','create','🎨','1,025 prompts for Musical Theatre.',7547),
+          ('one-act-plays','One-Act Plays','more','✨','1,025 prompts for One-Act Plays.',7548),
+          ('monologues','Monologues','more','✨','1,025 prompts for Monologues.',7549),
+          ('theatre-direction','Theatre Direction','more','✨','1,025 prompts for Theatre Direction.',7550) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave302_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('shakespeare','tagore-literature','premchand','ruskin-bond','r-k-narayan','chetan-bhagat','amish-tripathi','j-k-rowling','agatha-christie','jane-austen','charles-dickens','leo-tolstoy','mark-twain','enid-blyton','roald-dahl','sudha-murty','khushwant-singh','salman-rushdie','arundhati-roy','gulzar-poetry','stage-theatre','musical-theatre','one-act-plays','monologues','theatre-direction');
+          COMMIT;
+          EOSQL
