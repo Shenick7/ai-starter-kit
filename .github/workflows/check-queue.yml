@@ -1,0 +1,45 @@
+name: insert-wave-208
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 208 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 208 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('neuschwanstein-castle','Neuschwanstein Castle','more','✨','1,025 prompts for Neuschwanstein Castle.',5176),
+          ('edinburgh-castle','Edinburgh Castle','more','✨','1,025 prompts for Edinburgh Castle.',5177),
+          ('versailles-palace','Palace of Versailles','more','✨','1,025 prompts for Palace of Versailles.',5178),
+          ('forbidden-city','Forbidden City','more','✨','1,025 prompts for Forbidden City.',5179),
+          ('terracotta-army','Terracotta Army','more','✨','1,025 prompts for Terracotta Army.',5180),
+          ('hagia-sophia','Hagia Sophia','more','✨','1,025 prompts for Hagia Sophia.',5181),
+          ('blue-mosque','Blue Mosque','more','✨','1,025 prompts for Blue Mosque.',5182),
+          ('sydney-opera-house','Sydney Opera House','more','✨','1,025 prompts for Sydney Opera House.',5183),
+          ('uluru','Uluru','more','✨','1,025 prompts for Uluru.',5184),
+          ('victoria-falls','Victoria Falls','more','✨','1,025 prompts for Victoria Falls.',5185),
+          ('table-mountain','Table Mountain','more','✨','1,025 prompts for Table Mountain.',5186),
+          ('dead-sea','Dead Sea','more','✨','1,025 prompts for Dead Sea.',5187),
+          ('western-wall','Western Wall','more','✨','1,025 prompts for Western Wall.',5188),
+          ('stonehenge','Stonehenge','more','✨','1,025 prompts for Stonehenge.',5189),
+          ('easter-island','Easter Island','more','✨','1,025 prompts for Easter Island.',5190),
+          ('galapagos-islands','Galapagos Islands','more','✨','1,025 prompts for Galapagos Islands.',5191),
+          ('banff-national-park','Banff National Park','more','✨','1,025 prompts for Banff National Park.',5192),
+          ('santorini-island','Santorini Island','more','✨','1,025 prompts for Santorini Island.',5193),
+          ('mykonos-island','Mykonos Island','more','✨','1,025 prompts for Mykonos Island.',5194),
+          ('boracay-island','Boracay Island','more','✨','1,025 prompts for Boracay Island.',5195),
+          ('palawan-island','Palawan Island','more','✨','1,025 prompts for Palawan Island.',5196),
+          ('phuket-island','Phuket Island','more','✨','1,025 prompts for Phuket Island.',5197),
+          ('koh-samui','Koh Samui','more','✨','1,025 prompts for Koh Samui.',5198),
+          ('langkawi-island','Langkawi Island','more','✨','1,025 prompts for Langkawi Island.',5199),
+          ('ibiza-island','Ibiza Island','more','✨','1,025 prompts for Ibiza Island.',5200) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave208_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('neuschwanstein-castle','edinburgh-castle','versailles-palace','forbidden-city','terracotta-army','hagia-sophia','blue-mosque','sydney-opera-house','uluru','victoria-falls','table-mountain','dead-sea','western-wall','stonehenge','easter-island','galapagos-islands','banff-national-park','santorini-island','mykonos-island','boracay-island','palawan-island','phuket-island','koh-samui','langkawi-island','ibiza-island');
+          COMMIT;
+          EOSQL
