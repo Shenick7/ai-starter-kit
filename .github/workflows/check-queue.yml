@@ -1,4 +1,4 @@
-name: insert-wave-255
+name: insert-wave-89
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 255 category rows
+      - name: Insert Wave 89 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 255 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 89 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('woollen-care','Woollen Care','health-body','💪','1,025 prompts for Woollen Care.',6351),
-          ('silk-care','Silk Care','health-body','💪','1,025 prompts for Silk Care.',6352),
-          ('cotton-care','Cotton Care','health-body','💪','1,025 prompts for Cotton Care.',6353),
-          ('jeans-care','Jeans Care','health-body','💪','1,025 prompts for Jeans Care.',6354),
-          ('sandal-care','Sandal Care','health-body','💪','1,025 prompts for Sandal Care.',6355),
-          ('saree-care','Saree Care','health-body','💪','1,025 prompts for Saree Care.',6356),
-          ('blanket-care','Blanket Care','health-body','💪','1,025 prompts for Blanket Care.',6357),
-          ('towel-care','Towel Care','health-body','💪','1,025 prompts for Towel Care.',6358),
-          ('bedsheet-washing','Bedsheet Washing','more','✨','1,025 prompts for Bedsheet Washing.',6359),
-          ('pillow-care','Pillow Care','health-body','💪','1,025 prompts for Pillow Care.',6360),
-          ('quilt-care','Quilt Care','health-body','💪','1,025 prompts for Quilt Care.',6361),
-          ('monsoon-laundry','Monsoon Laundry','home','🏠','1,025 prompts for Monsoon Laundry.',6362),
-          ('laundry-detergent','Laundry Detergent Guide','home','🏠','1,025 prompts for Laundry Detergent Guide.',6363),
-          ('fabric-softener','Fabric Softener Guide','more','✨','1,025 prompts for Fabric Softener Guide.',6364),
-          ('clothes-drying-rack','Clothes Drying Rack','more','✨','1,025 prompts for Clothes Drying Rack.',6365),
-          ('ironing-board-setup','Ironing Board Setup','more','✨','1,025 prompts for Ironing Board Setup.',6366),
-          ('steam-ironing','Steam Ironing','more','✨','1,025 prompts for Steam Ironing.',6367),
-          ('wrinkle-removal','Wrinkle Removal','more','✨','1,025 prompts for Wrinkle Removal.',6368),
-          ('clothes-mending','Clothes Mending','more','✨','1,025 prompts for Clothes Mending.',6369),
-          ('button-sewing','Button Sewing','more','✨','1,025 prompts for Button Sewing.',6370),
-          ('hem-repair','Hem Repair','home','🏠','1,025 prompts for Hem Repair.',6371),
-          ('zip-repair','Zip Repair','home','🏠','1,025 prompts for Zip Repair.',6372),
-          ('clothes-alteration','Clothes Alteration','more','✨','1,025 prompts for Clothes Alteration.',6373),
-          ('seasonal-wardrobe','Seasonal Wardrobe','more','✨','1,025 prompts for Seasonal Wardrobe.',6374),
-          ('capsule-wardrobe','Capsule Wardrobe','more','✨','1,025 prompts for Capsule Wardrobe.',6375) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave255_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('woollen-care','silk-care','cotton-care','jeans-care','sandal-care','saree-care','blanket-care','towel-care','bedsheet-washing','pillow-care','quilt-care','monsoon-laundry','laundry-detergent','fabric-softener','clothes-drying-rack','ironing-board-setup','steam-ironing','wrinkle-removal','clothes-mending','button-sewing','hem-repair','zip-repair','clothes-alteration','seasonal-wardrobe','capsule-wardrobe');
+          ('weaver','Weaver','more','✨','1,025 prompts for Weaver.',2201),
+          ('dyer','Dyer','more','✨','1,025 prompts for Dyer.',2202),
+          ('printer','Printer','more','✨','1,025 prompts for Printer.',2203),
+          ('bookbinder','Bookbinder','life','🌱','1,025 prompts for Bookbinder.',2204),
+          ('screen-printer','Screen Printer','more','✨','1,025 prompts for Screen Printer.',2205),
+          ('glass-worker','Glass Worker','more','✨','1,025 prompts for Glass Worker.',2206),
+          ('marble-worker','Marble Worker','more','✨','1,025 prompts for Marble Worker.',2207),
+          ('tile-worker','Tile Worker','more','✨','1,025 prompts for Tile Worker.',2208),
+          ('roofing-worker','Roofing Worker','more','✨','1,025 prompts for Roofing Worker.',2209),
+          ('scaffolder','Scaffolder','more','✨','1,025 prompts for Scaffolder.',2210),
+          ('crane-operator','Crane Operator','more','✨','1,025 prompts for Crane Operator.',2211),
+          ('jcb-operator','JCB Operator','more','✨','1,025 prompts for JCB Operator.',2212),
+          ('forklift-operator','Forklift Operator','more','✨','1,025 prompts for Forklift Operator.',2213),
+          ('tractor-mechanic','Tractor Mechanic','more','✨','1,025 prompts for Tractor Mechanic.',2214),
+          ('truck-mechanic','Truck Mechanic','more','✨','1,025 prompts for Truck Mechanic.',2215),
+          ('bus-mechanic','Bus Mechanic','more','✨','1,025 prompts for Bus Mechanic.',2216),
+          ('diesel-mechanic','Diesel Mechanic','more','✨','1,025 prompts for Diesel Mechanic.',2217),
+          ('generator-operator','Generator Operator','more','✨','1,025 prompts for Generator Operator.',2218),
+          ('boiler-operator','Boiler Operator','more','✨','1,025 prompts for Boiler Operator.',2219),
+          ('machine-operator','Machine Operator','more','✨','1,025 prompts for Machine Operator.',2220),
+          ('factory-worker','Factory Worker','more','✨','1,025 prompts for Factory Worker.',2221),
+          ('packaging-worker','Packaging Worker','more','✨','1,025 prompts for Packaging Worker.',2222),
+          ('warehouse-worker','Warehouse Worker','more','✨','1,025 prompts for Warehouse Worker.',2223),
+          ('taxi-driver','Taxi Driver','money','💰','1,025 prompts for Taxi Driver.',2224),
+          ('truck-driver','Truck Driver','more','✨','1,025 prompts for Truck Driver.',2225) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave89_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('weaver','dyer','printer','bookbinder','screen-printer','glass-worker','marble-worker','tile-worker','roofing-worker','scaffolder','crane-operator','jcb-operator','forklift-operator','tractor-mechanic','truck-mechanic','bus-mechanic','diesel-mechanic','generator-operator','boiler-operator','machine-operator','factory-worker','packaging-worker','warehouse-worker','taxi-driver','truck-driver');
           COMMIT;
           EOSQL
