@@ -1,0 +1,45 @@
+name: insert-wave-130
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 130 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 130 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('ultimate-frisbee','Ultimate Frisbee','more','✨','1,025 prompts for Ultimate Frisbee.',3226),
+          ('lacrosse','Lacrosse','more','✨','1,025 prompts for Lacrosse.',3227),
+          ('american-football','American Football','sports-fitness','🏅','1,025 prompts for American Football.',3228),
+          ('australian-rules-football','Australian Rules Football','sports-fitness','🏅','1,025 prompts for Australian Rules Football.',3229),
+          ('gaelic-football','Gaelic Football','sports-fitness','🏅','1,025 prompts for Gaelic Football.',3230),
+          ('hurling','Hurling','more','✨','1,025 prompts for Hurling.',3231),
+          ('shinty','Shinty','more','✨','1,025 prompts for Shinty.',3232),
+          ('floorball','Floorball','more','✨','1,025 prompts for Floorball.',3233),
+          ('tchoukball','Tchoukball','more','✨','1,025 prompts for Tchoukball.',3234),
+          ('petanque','Petanque','life','🌱','1,025 prompts for Petanque.',3235),
+          ('bocce','Bocce','more','✨','1,025 prompts for Bocce.',3236),
+          ('lawn-bowls','Lawn Bowls','more','✨','1,025 prompts for Lawn Bowls.',3237),
+          ('croquet','Croquet','more','✨','1,025 prompts for Croquet.',3238),
+          ('polo','Polo','more','✨','1,025 prompts for Polo.',3239),
+          ('rowing','Rowing','more','✨','1,025 prompts for Rowing.',3240),
+          ('canoeing','Canoeing','more','✨','1,025 prompts for Canoeing.',3241),
+          ('dragon-boat-racing','Dragon Boat Racing','more','✨','1,025 prompts for Dragon Boat Racing.',3242),
+          ('sailing','Sailing','more','✨','1,025 prompts for Sailing.',3243),
+          ('flyboarding','Flyboarding','more','✨','1,025 prompts for Flyboarding.',3244),
+          ('powerboating','Powerboating','more','✨','1,025 prompts for Powerboating.',3245),
+          ('paintball','Paintball','more','✨','1,025 prompts for Paintball.',3246),
+          ('airsoft','Airsoft','more','✨','1,025 prompts for Airsoft.',3247),
+          ('laser-tag','Laser Tag','more','✨','1,025 prompts for Laser Tag.',3248),
+          ('bubble-football','Bubble Football','sports-fitness','🏅','1,025 prompts for Bubble Football.',3249),
+          ('disc-golf','Disc Golf','sports-fitness','🏅','1,025 prompts for Disc Golf.',3250) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave130_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('ultimate-frisbee','lacrosse','american-football','australian-rules-football','gaelic-football','hurling','shinty','floorball','tchoukball','petanque','bocce','lawn-bowls','croquet','polo','rowing','canoeing','dragon-boat-racing','sailing','flyboarding','powerboating','paintball','airsoft','laser-tag','bubble-football','disc-golf');
+          COMMIT;
+          EOSQL
