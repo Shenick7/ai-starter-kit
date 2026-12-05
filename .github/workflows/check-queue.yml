@@ -1,4 +1,4 @@
-name: insert-wave-336
+name: insert-wave-68
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 336 category rows
+      - name: Insert Wave 68 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 336 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 68 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('oven-mitts','Oven Mitts','more','✨','1,025 prompts for Oven Mitts.',8376),
-          ('kitchen-ventilation','Kitchen Ventilation','more','✨','1,025 prompts for Kitchen Ventilation.',8377),
-          ('kitchen-exhaust-fan','Kitchen Exhaust Fan','more','✨','1,025 prompts for Kitchen Exhaust Fan.',8378),
-          ('kitchen-bins','Kitchen Bins','more','✨','1,025 prompts for Kitchen Bins.',8379),
-          ('segregating-kitchen-waste','Segregating Kitchen Waste','more','✨','1,025 prompts for Segregating Kitchen Waste.',8380),
-          ('energy-saving-cooking','Energy-Saving Cooking','food','🍳','1,025 prompts for Energy-Saving Cooking.',8381),
-          ('cooking-for-weekends','Cooking for Weekends','food','🍳','1,025 prompts for Cooking for Weekends.',8382),
-          ('cooking-for-picnic','Cooking for a Picnic','food','🍳','1,025 prompts for Cooking for a Picnic.',8383),
-          ('cooking-while-travelling','Cooking While Travelling','food','🍳','1,025 prompts for Cooking While Travelling.',8384),
-          ('no-cook-cooking','No-Cook Cooking','food','🍳','1,025 prompts for No-Cook Cooking.',8385),
-          ('raw-food-prep','Raw Food Prep','food','🍳','1,025 prompts for Raw Food Prep.',8386),
-          ('dressing-making','Dressing Making','more','✨','1,025 prompts for Dressing Making.',8387),
-          ('making-spreads','Making Spreads','more','✨','1,025 prompts for Making Spreads.',8388),
-          ('making-soup-stock','Making Soup Stock','more','✨','1,025 prompts for Making Soup Stock.',8389),
-          ('making-breadcrumbs','Making Breadcrumbs','more','✨','1,025 prompts for Making Breadcrumbs.',8390),
-          ('making-hung-curd','Making Hung Curd','more','✨','1,025 prompts for Making Hung Curd.',8391),
-          ('making-cream-cheese','Making Cream Cheese','more','✨','1,025 prompts for Making Cream Cheese.',8392),
-          ('making-ricotta','Making Ricotta','more','✨','1,025 prompts for Making Ricotta.',8393),
-          ('making-flavoured-butter','Making Flavoured Butter','more','✨','1,025 prompts for Making Flavoured Butter.',8394),
-          ('storing-fresh-herbs-in-oil','Storing Fresh Herbs in Oil','more','✨','1,025 prompts for Storing Fresh Herbs in Oil.',8395),
-          ('saree-draping-styles','Saree Draping Styles','more','✨','1,025 prompts for Saree Draping Styles.',8396),
-          ('nivi-saree-drape','Nivi Saree Drape','more','✨','1,025 prompts for Nivi Saree Drape.',8397),
-          ('bengali-saree-drape','Bengali Saree Drape','more','✨','1,025 prompts for Bengali Saree Drape.',8398),
-          ('gujarati-saree-drape','Gujarati Saree Drape','more','✨','1,025 prompts for Gujarati Saree Drape.',8399),
-          ('maharashtrian-nauvari-drape','Maharashtrian Nauvari Drape','more','✨','1,025 prompts for Maharashtrian Nauvari Drape.',8400) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave336_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('oven-mitts','kitchen-ventilation','kitchen-exhaust-fan','kitchen-bins','segregating-kitchen-waste','energy-saving-cooking','cooking-for-weekends','cooking-for-picnic','cooking-while-travelling','no-cook-cooking','raw-food-prep','dressing-making','making-spreads','making-soup-stock','making-breadcrumbs','making-hung-curd','making-cream-cheese','making-ricotta','making-flavoured-butter','storing-fresh-herbs-in-oil','saree-draping-styles','nivi-saree-drape','bengali-saree-drape','gujarati-saree-drape','maharashtrian-nauvari-drape');
+          ('asthi-visarjan','Asthi Visarjan','travel-trips','✈️','1,025 prompts for Asthi Visarjan.',1676),
+          ('rudrabhishek','Rudrabhishek','more','✨','1,025 prompts for Rudrabhishek.',1677),
+          ('maha-mrityunjaya-jap','Maha Mrityunjaya Jap','more','✨','1,025 prompts for Maha Mrityunjaya Jap.',1678),
+          ('navagraha-puja','Navagraha Puja','more','✨','1,025 prompts for Navagraha Puja.',1679),
+          ('sudarshana-homam','Sudarshana Homam','more','✨','1,025 prompts for Sudarshana Homam.',1680),
+          ('ganapati-homam','Ganapati Homam','more','✨','1,025 prompts for Ganapati Homam.',1681),
+          ('chandi-homam','Chandi Homam','more','✨','1,025 prompts for Chandi Homam.',1682),
+          ('ayush-homam','Ayush Homam','more','✨','1,025 prompts for Ayush Homam.',1683),
+          ('kumbhabhishekam','Kumbhabhishekam','more','✨','1,025 prompts for Kumbhabhishekam.',1684),
+          ('prana-pratishtha','Prana Pratishtha','more','✨','1,025 prompts for Prana Pratishtha.',1685),
+          ('abhishek-ritual','Abhishek Ritual','more','✨','1,025 prompts for Abhishek Ritual.',1686),
+          ('aarti','Aarti','create','🎨','1,025 prompts for Aarti.',1687),
+          ('pushpanjali','Pushpanjali','more','✨','1,025 prompts for Pushpanjali.',1688),
+          ('archana','Archana','more','✨','1,025 prompts for Archana.',1689),
+          ('sankalpam','Sankalpam','more','✨','1,025 prompts for Sankalpam.',1690),
+          ('pradakshina','Pradakshina','more','✨','1,025 prompts for Pradakshina.',1691),
+          ('shodashopachara-puja','Shodashopachara Puja','money','💰','1,025 prompts for Shodashopachara Puja.',1692),
+          ('panchopachara-puja','Panchopachara Puja','more','✨','1,025 prompts for Panchopachara Puja.',1693),
+          ('havan','Havan','more','✨','1,025 prompts for Havan.',1694),
+          ('agnihotra','Agnihotra','more','✨','1,025 prompts for Agnihotra.',1695),
+          ('sandhyavandanam','Sandhyavandanam','more','✨','1,025 prompts for Sandhyavandanam.',1696),
+          ('gayatri-mantra-jap','Gayatri Mantra Jap','faith','🪔','1,025 prompts for Gayatri Mantra Jap.',1697),
+          ('hanuman-chalisa','Hanuman Chalisa','more','✨','1,025 prompts for Hanuman Chalisa.',1698),
+          ('sundarkand','Sundarkand','more','✨','1,025 prompts for Sundarkand.',1699),
+          ('ramayana-path','Ramayana Path','more','✨','1,025 prompts for Ramayana Path.',1700) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave68_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('asthi-visarjan','rudrabhishek','maha-mrityunjaya-jap','navagraha-puja','sudarshana-homam','ganapati-homam','chandi-homam','ayush-homam','kumbhabhishekam','prana-pratishtha','abhishek-ritual','aarti','pushpanjali','archana','sankalpam','pradakshina','shodashopachara-puja','panchopachara-puja','havan','agnihotra','sandhyavandanam','gayatri-mantra-jap','hanuman-chalisa','sundarkand','ramayana-path');
           COMMIT;
           EOSQL
