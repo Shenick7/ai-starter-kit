@@ -1,0 +1,45 @@
+name: insert-wave-125
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 125 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 125 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('old-maid','Old Maid','more','✨','1,025 prompts for Old Maid.',3101),
+          ('president-card-game','President','more','✨','1,025 prompts for President.',3102),
+          ('durak','Durak','more','✨','1,025 prompts for Durak.',3103),
+          ('belote','Belote','more','✨','1,025 prompts for Belote.',3104),
+          ('skat','Skat','more','✨','1,025 prompts for Skat.',3105),
+          ('call-break','Call Break','more','✨','1,025 prompts for Call Break.',3106),
+          ('bluff','Bluff','more','✨','1,025 prompts for Bluff.',3107),
+          ('twenty-nine-card-game','Twenty Nine','more','✨','1,025 prompts for Twenty Nine.',3108),
+          ('seep','Seep','more','✨','1,025 prompts for Seep.',3109),
+          ('mendikot','Mendikot','more','✨','1,025 prompts for Mendikot.',3110),
+          ('dehla-pakad','Dehla Pakad','more','✨','1,025 prompts for Dehla Pakad.',3111),
+          ('war-card-game','War','more','✨','1,025 prompts for War.',3112),
+          ('jigsaw-puzzles','Jigsaw Puzzles','more','✨','1,025 prompts for Jigsaw Puzzles.',3113),
+          ('rubiks-cube','Rubik''s Cube','more','✨','1,025 prompts for Rubik''s Cube.',3114),
+          ('brain-teasers','Brain Teasers','more','✨','1,025 prompts for Brain Teasers.',3115),
+          ('riddles','Riddles','more','✨','1,025 prompts for Riddles.',3116),
+          ('tangram','Tangram','more','✨','1,025 prompts for Tangram.',3117),
+          ('nonograms','Nonograms','more','✨','1,025 prompts for Nonograms.',3118),
+          ('kakuro','Kakuro','more','✨','1,025 prompts for Kakuro.',3119),
+          ('kenken','KenKen','more','✨','1,025 prompts for KenKen.',3120),
+          ('logic-puzzles','Logic Puzzles','more','✨','1,025 prompts for Logic Puzzles.',3121),
+          ('word-search','Word Search','more','✨','1,025 prompts for Word Search.',3122),
+          ('anagrams','Anagrams','more','✨','1,025 prompts for Anagrams.',3123),
+          ('minesweeper','Minesweeper','more','✨','1,025 prompts for Minesweeper.',3124),
+          ('tetris','Tetris','more','✨','1,025 prompts for Tetris.',3125) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave125_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('old-maid','president-card-game','durak','belote','skat','call-break','bluff','twenty-nine-card-game','seep','mendikot','dehla-pakad','war-card-game','jigsaw-puzzles','rubiks-cube','brain-teasers','riddles','tangram','nonograms','kakuro','kenken','logic-puzzles','word-search','anagrams','minesweeper','tetris');
+          COMMIT;
+          EOSQL
