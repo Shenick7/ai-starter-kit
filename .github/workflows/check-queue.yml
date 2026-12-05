@@ -1,0 +1,45 @@
+name: insert-wave-34
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 34 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 34 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('lauki-halwa','Lauki Halwa','more','✨','1,025 prompts for Lauki Halwa.',826),
+          ('kaju-katli','Kaju Katli','more','✨','1,025 prompts for Kaju Katli.',827),
+          ('badam-barfi','Badam Barfi','more','✨','1,025 prompts for Badam Barfi.',828),
+          ('besan-barfi','Besan Barfi','more','✨','1,025 prompts for Besan Barfi.',829),
+          ('coconut-barfi','Coconut Barfi','more','✨','1,025 prompts for Coconut Barfi.',830),
+          ('milk-cake','Milk Cake','more','✨','1,025 prompts for Milk Cake.',831),
+          ('kalakand','Kalakand','more','✨','1,025 prompts for Kalakand.',832),
+          ('petha','Petha','life','🌱','1,025 prompts for Petha.',833),
+          ('sandesh-nolen','Nolen Sandesh','more','✨','1,025 prompts for Nolen Sandesh.',834),
+          ('rasmalai','Rasmalai','more','✨','1,025 prompts for Rasmalai.',835),
+          ('rasbhari','Rasbhari','more','✨','1,025 prompts for Rasbhari.',836),
+          ('angoor-rabri','Angoor Rabri','more','✨','1,025 prompts for Angoor Rabri.',837),
+          ('siddu','Siddu','more','✨','1,025 prompts for Siddu.',838),
+          ('babru','Babru','more','✨','1,025 prompts for Babru.',839),
+          ('patande','Patande','more','✨','1,025 prompts for Patande.',840),
+          ('kullu-trout','Kullu Trout','more','✨','1,025 prompts for Kullu Trout.',841),
+          ('chha-gosht','Chha Gosht','more','✨','1,025 prompts for Chha Gosht.',842),
+          ('madra','Madra','more','✨','1,025 prompts for Madra.',843),
+          ('bhey','Bhey','more','✨','1,025 prompts for Bhey.',844),
+          ('sepu-vadi','Sepu Vadi','more','✨','1,025 prompts for Sepu Vadi.',845),
+          ('aktori','Aktori','more','✨','1,025 prompts for Aktori.',846),
+          ('kafuli','Kafuli','more','✨','1,025 prompts for Kafuli.',847),
+          ('bhang-ki-chutney','Bhang Ki Chutney','more','✨','1,025 prompts for Bhang Ki Chutney.',848),
+          ('bhatt-ki-churkani','Bhatt Ki Churkani','more','✨','1,025 prompts for Bhatt Ki Churkani.',849),
+          ('aloo-ke-gutke','Aloo Ke Gutke','more','✨','1,025 prompts for Aloo Ke Gutke.',850) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave34_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('lauki-halwa','kaju-katli','badam-barfi','besan-barfi','coconut-barfi','milk-cake','kalakand','petha','sandesh-nolen','rasmalai','rasbhari','angoor-rabri','siddu','babru','patande','kullu-trout','chha-gosht','madra','bhey','sepu-vadi','aktori','kafuli','bhang-ki-chutney','bhatt-ki-churkani','aloo-ke-gutke');
+          COMMIT;
+          EOSQL
