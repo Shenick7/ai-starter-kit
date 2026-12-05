@@ -1,0 +1,45 @@
+name: insert-wave-25
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 25 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 25 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('pongal-ven','Ven Pongal','faith','🪔','1,025 prompts for Ven Pongal.',601),
+          ('sakkarai-pongal','Sakkarai Pongal','faith','🪔','1,025 prompts for Sakkarai Pongal.',602),
+          ('curd-rice','Curd Rice','more','✨','1,025 prompts for Curd Rice.',603),
+          ('lemon-rice','Lemon Rice','more','✨','1,025 prompts for Lemon Rice.',604),
+          ('tamarind-rice','Tamarind Rice','more','✨','1,025 prompts for Tamarind Rice.',605),
+          ('tomato-rice','Tomato Rice','more','✨','1,025 prompts for Tomato Rice.',606),
+          ('coconut-rice','Coconut Rice','more','✨','1,025 prompts for Coconut Rice.',607),
+          ('bisibele-bath','Bisibele Bath','more','✨','1,025 prompts for Bisibele Bath.',608),
+          ('vangi-bath','Vangi Bath','more','✨','1,025 prompts for Vangi Bath.',609),
+          ('mangalore-buns','Mangalore Buns','more','✨','1,025 prompts for Mangalore Buns.',610),
+          ('neer-dosa','Neer Dosa','more','✨','1,025 prompts for Neer Dosa.',611),
+          ('kori-rotti','Kori Rotti','more','✨','1,025 prompts for Kori Rotti.',612),
+          ('kundapur-chicken','Kundapur Chicken','more','✨','1,025 prompts for Kundapur Chicken.',613),
+          ('ghee-roast-dosa','Ghee Roast Dosa','more','✨','1,025 prompts for Ghee Roast Dosa.',614),
+          ('mysore-pak','Mysore Pak','more','✨','1,025 prompts for Mysore Pak.',615),
+          ('mysore-bonda','Mysore Bonda','more','✨','1,025 prompts for Mysore Bonda.',616),
+          ('chow-chow-bath','Chow Chow Bath','more','✨','1,025 prompts for Chow Chow Bath.',617),
+          ('rava-upma','Rava Upma','more','✨','1,025 prompts for Rava Upma.',618),
+          ('semiya-upma','Semiya Upma','more','✨','1,025 prompts for Semiya Upma.',619),
+          ('pongal-upma','Pongal Upma','faith','🪔','1,025 prompts for Pongal Upma.',620),
+          ('rava-kesari','Rava Kesari','more','✨','1,025 prompts for Rava Kesari.',621),
+          ('badam-halwa','Badam Halwa','more','✨','1,025 prompts for Badam Halwa.',622),
+          ('ashoka-halwa','Ashoka Halwa','more','✨','1,025 prompts for Ashoka Halwa.',623),
+          ('kasi-halwa','Kasi Halwa','more','✨','1,025 prompts for Kasi Halwa.',624),
+          ('tirunelveli-halwa','Tirunelveli Halwa','more','✨','1,025 prompts for Tirunelveli Halwa.',625) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave25_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('pongal-ven','sakkarai-pongal','curd-rice','lemon-rice','tamarind-rice','tomato-rice','coconut-rice','bisibele-bath','vangi-bath','mangalore-buns','neer-dosa','kori-rotti','kundapur-chicken','ghee-roast-dosa','mysore-pak','mysore-bonda','chow-chow-bath','rava-upma','semiya-upma','pongal-upma','rava-kesari','badam-halwa','ashoka-halwa','kasi-halwa','tirunelveli-halwa');
+          COMMIT;
+          EOSQL
