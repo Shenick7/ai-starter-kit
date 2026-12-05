@@ -1,0 +1,45 @@
+name: insert-wave-232
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 232 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 232 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('fire-movement','FIRE Movement Basics','more','✨','1,025 prompts for FIRE Movement Basics.',5776),
+          ('investment-mistakes','Investment Mistakes to Avoid','money','💰','1,025 prompts for Investment Mistakes to Avoid.',5777),
+          ('stock-market-scams','Stock Market Scams to Avoid','work','💼','1,025 prompts for Stock Market Scams to Avoid.',5778),
+          ('ponzi-schemes','Ponzi Schemes Awareness','life','🌱','1,025 prompts for Ponzi Schemes Awareness.',5779),
+          ('kyc-investing','KYC for Investing Guide','money','💰','1,025 prompts for KYC for Investing Guide.',5780),
+          ('nominee-investing','Nominee for Investments Guide','money','💰','1,025 prompts for Nominee for Investments Guide.',5781),
+          ('joint-investment-account','Joint Investment Account Guide','money','💰','1,025 prompts for Joint Investment Account Guide.',5782),
+          ('minor-investment-account','Minor Investment Account Guide','money','💰','1,025 prompts for Minor Investment Account Guide.',5783),
+          ('nri-investing','NRI Investing Basics','money','💰','1,025 prompts for NRI Investing Basics.',5784),
+          ('value-averaging','Value Averaging Basics','more','✨','1,025 prompts for Value Averaging Basics.',5785),
+          ('short-term-investing','Short Term Investing Basics','money','💰','1,025 prompts for Short Term Investing Basics.',5786),
+          ('long-term-investing','Long Term Investing Basics','money','💰','1,025 prompts for Long Term Investing Basics.',5787),
+          ('wealth-creation','Wealth Creation Basics','more','✨','1,025 prompts for Wealth Creation Basics.',5788),
+          ('net-worth-tracking','Net Worth Tracking Basics','more','✨','1,025 prompts for Net Worth Tracking Basics.',5789),
+          ('portfolio-review','Portfolio Review Basics','more','✨','1,025 prompts for Portfolio Review Basics.',5790),
+          ('portfolio-rebalancing','Portfolio Rebalancing Basics','more','✨','1,025 prompts for Portfolio Rebalancing Basics.',5791),
+          ('investment-journal','Investment Journal Basics','money','💰','1,025 prompts for Investment Journal Basics.',5792),
+          ('bonus-shares','Bonus Shares Basics','more','✨','1,025 prompts for Bonus Shares Basics.',5793),
+          ('stock-splits','Stock Splits Basics','more','✨','1,025 prompts for Stock Splits Basics.',5794),
+          ('rights-issues','Rights Issues Basics','more','✨','1,025 prompts for Rights Issues Basics.',5795),
+          ('buyback-shares','Share Buyback Basics','more','✨','1,025 prompts for Share Buyback Basics.',5796),
+          ('money-management','Money Management Basics','more','✨','1,025 prompts for Money Management Basics.',5797),
+          ('financial-milestones','Financial Milestones Basics','more','✨','1,025 prompts for Financial Milestones Basics.',5798),
+          ('financial-literacy','Financial Literacy Basics','more','✨','1,025 prompts for Financial Literacy Basics.',5799),
+          ('expense-tracking','Expense Tracking Basics','more','✨','1,025 prompts for Expense Tracking Basics.',5800) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave232_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('fire-movement','investment-mistakes','stock-market-scams','ponzi-schemes','kyc-investing','nominee-investing','joint-investment-account','minor-investment-account','nri-investing','value-averaging','short-term-investing','long-term-investing','wealth-creation','net-worth-tracking','portfolio-review','portfolio-rebalancing','investment-journal','bonus-shares','stock-splits','rights-issues','buyback-shares','money-management','financial-milestones','financial-literacy','expense-tracking');
+          COMMIT;
+          EOSQL
