@@ -1,19 +1,25 @@
-name: sweeper-1615-verify
-
+name: check-rangeA-partials-20261205
 on:
   workflow_dispatch:
-
 jobs:
-  check-queue:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify newly-live categories
+      - name: Check Range A 43 gap slugs live counts + prompts schema
         env:
-          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
-          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'EOSQL'
+          -- BEGIN READ ONLY
           BEGIN READ ONLY;
-          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('bed-entrance','tv-anchors','sitcoms','set-exam','korean-dramas','ott-platforms','game-shows','kids-tv-shows') AND NOT retired GROUP BY category ORDER BY category;
-          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts FROM ingest_queue WHERE category IN ('bed-entrance','tv-anchors','sitcoms','set-exam','korean-dramas','ott-platforms','game-shows','kids-tv-shows') ORDER BY updated_at DESC LIMIT 12;
+          SELECT 'SCHEMA_PROMPTS' AS section, column_name, data_type
+          FROM information_schema.columns
+          WHERE table_name = 'prompts'
+          ORDER BY ordinal_position;
+          SELECT 'CATS43' AS section, slug, prompt_count, free_count
+          FROM prompt_categories
+          WHERE slug IN ('awadhi-language','bagheli-language','braj-language','bundeli-language','chhattisgarhi-language','marwari-language','mewari-language','shekhawati-language','dhundhari-language','harauti-language','mewati-language','wagdi-language','bagri-language','malvi-language','nimadi-language','haryanvi-language','khari-boli-language','magahi-language','angika-language','vajjika-language','santali-language','mundari-language','ho-language','kurukh-language','kharia-language','catalan-language','irish-language','latvian-language','sicilian-language','xhosa-language','sesotho-language','tswana-language','tsonga-language','ewe-language','wolof-language','bambara-language','oromo-language','herero-language','malagasy-language','kirundi-language','burmese-language','georgian-script','spaced-repetition')
+          ORDER BY slug;
           ROLLBACK;
+          -- END READ ONLY
           EOSQL
