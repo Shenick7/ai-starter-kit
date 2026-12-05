@@ -1,4 +1,4 @@
-name: insert-wave-253
+name: insert-wave-355
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 253 category rows
+      - name: Insert Wave 355 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 253 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 355 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('pet-supply-organisation','Pet Supply Organisation','life','🌱','1,025 prompts for Pet Supply Organisation.',6301),
-          ('car-organisation','Car Organisation','life','🌱','1,025 prompts for Car Organisation.',6302),
-          ('school-bag-organisation','School Bag Organisation','more','✨','1,025 prompts for School Bag Organisation.',6303),
-          ('minimalist-home','Minimalist Home','home','🏠','1,025 prompts for Minimalist Home.',6304),
-          ('kitchen-routines','Kitchen Routines','more','✨','1,025 prompts for Kitchen Routines.',6305),
-          ('meal-planning','Meal Planning','more','✨','1,025 prompts for Meal Planning.',6306),
-          ('grocery-shopping','Grocery Shopping','money','💰','1,025 prompts for Grocery Shopping.',6307),
-          ('grocery-list-making','Grocery List Making','more','✨','1,025 prompts for Grocery List Making.',6308),
-          ('vegetable-shopping','Vegetable Shopping','money','💰','1,025 prompts for Vegetable Shopping.',6309),
-          ('fruit-shopping','Fruit Shopping','money','💰','1,025 prompts for Fruit Shopping.',6310),
-          ('bulk-buying','Bulk Buying','more','✨','1,025 prompts for Bulk Buying.',6311),
-          ('kitchen-budget','Kitchen Budget','more','✨','1,025 prompts for Kitchen Budget.',6312),
-          ('cooking-for-family','Cooking for the Family','food','🍳','1,025 prompts for Cooking for the Family.',6313),
-          ('quick-weeknight-dinners','Quick Weeknight Dinners','more','✨','1,025 prompts for Quick Weeknight Dinners.',6314),
-          ('one-pot-meals','One-Pot Meals','more','✨','1,025 prompts for One-Pot Meals.',6315),
-          ('batch-cooking','Batch Cooking','food','🍳','1,025 prompts for Batch Cooking.',6316),
-          ('breakfast-routine','Breakfast Routine','more','✨','1,025 prompts for Breakfast Routine.',6317),
-          ('school-lunch-ideas','School Lunch Ideas','more','✨','1,025 prompts for School Lunch Ideas.',6318),
-          ('office-lunch-ideas','Office Lunch Ideas','more','✨','1,025 prompts for Office Lunch Ideas.',6319),
-          ('dinner-routine','Dinner Routine','more','✨','1,025 prompts for Dinner Routine.',6320),
-          ('snack-prep','Snack Prep','food','🍳','1,025 prompts for Snack Prep.',6321),
-          ('tea-time-snacks','Tea-Time Snacks','food','🍳','1,025 prompts for Tea-Time Snacks.',6322),
-          ('kitchen-hacks','Kitchen Hacks','more','✨','1,025 prompts for Kitchen Hacks.',6323),
-          ('knife-care','Knife Care','health-body','💪','1,025 prompts for Knife Care.',6324),
-          ('cutting-board-care','Cutting Board Care','health-body','💪','1,025 prompts for Cutting Board Care.',6325) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave253_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('pet-supply-organisation','car-organisation','school-bag-organisation','minimalist-home','kitchen-routines','meal-planning','grocery-shopping','grocery-list-making','vegetable-shopping','fruit-shopping','bulk-buying','kitchen-budget','cooking-for-family','quick-weeknight-dinners','one-pot-meals','batch-cooking','breakfast-routine','school-lunch-ideas','office-lunch-ideas','dinner-routine','snack-prep','tea-time-snacks','kitchen-hacks','knife-care','cutting-board-care');
+          ('time-zones-of-india','Time Zones of India','more','✨','1,025 prompts for Time Zones of India.',8851),
+          ('coromandel-coast','Coromandel Coast','more','✨','1,025 prompts for Coromandel Coast.',8852),
+          ('punjabi-culture','Punjabi Culture','more','✨','1,025 prompts for Punjabi Culture.',8853),
+          ('tamil-culture','Tamil Culture','learn','📚','1,025 prompts for Tamil Culture.',8854),
+          ('bengali-culture','Bengali Culture','more','✨','1,025 prompts for Bengali Culture.',8855),
+          ('gujarati-culture','Gujarati Culture','more','✨','1,025 prompts for Gujarati Culture.',8856),
+          ('marathi-culture','Marathi Culture','learn','📚','1,025 prompts for Marathi Culture.',8857),
+          ('rajasthani-culture','Rajasthani Culture','more','✨','1,025 prompts for Rajasthani Culture.',8858),
+          ('kerala-culture','Kerala Culture','more','✨','1,025 prompts for Kerala Culture.',8859),
+          ('assamese-culture','Assamese Culture','more','✨','1,025 prompts for Assamese Culture.',8860),
+          ('odia-culture','Odia Culture','more','✨','1,025 prompts for Odia Culture.',8861),
+          ('karnataka-culture','Karnataka Culture','more','✨','1,025 prompts for Karnataka Culture.',8862),
+          ('andhra-culture','Andhra Culture','more','✨','1,025 prompts for Andhra Culture.',8863),
+          ('bihar-culture','Bihar Culture','more','✨','1,025 prompts for Bihar Culture.',8864),
+          ('kashmiri-culture','Kashmiri Culture','more','✨','1,025 prompts for Kashmiri Culture.',8865),
+          ('ladakhi-culture','Ladakhi Culture','more','✨','1,025 prompts for Ladakhi Culture.',8866),
+          ('manipuri-culture','Manipuri Culture','more','✨','1,025 prompts for Manipuri Culture.',8867),
+          ('naga-culture','Naga Culture','more','✨','1,025 prompts for Naga Culture.',8868),
+          ('goan-culture','Goan Culture','more','✨','1,025 prompts for Goan Culture.',8869),
+          ('haryanvi-culture','Haryanvi Culture','more','✨','1,025 prompts for Haryanvi Culture.',8870),
+          ('coorg-culture','Coorg Culture','more','✨','1,025 prompts for Coorg Culture.',8871),
+          ('tribal-culture-of-india','Tribal Cultures of India','more','✨','1,025 prompts for Tribal Cultures of India.',8872),
+          ('folk-tales-of-india','Folk Tales of India','more','✨','1,025 prompts for Folk Tales of India.',8873),
+          ('panchatantra-stories','Panchatantra Stories','more','✨','1,025 prompts for Panchatantra Stories.',8874),
+          ('akbar-birbal-stories','Akbar-Birbal Stories','more','✨','1,025 prompts for Akbar-Birbal Stories.',8875) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave355_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('time-zones-of-india','coromandel-coast','punjabi-culture','tamil-culture','bengali-culture','gujarati-culture','marathi-culture','rajasthani-culture','kerala-culture','assamese-culture','odia-culture','karnataka-culture','andhra-culture','bihar-culture','kashmiri-culture','ladakhi-culture','manipuri-culture','naga-culture','goan-culture','haryanvi-culture','coorg-culture','tribal-culture-of-india','folk-tales-of-india','panchatantra-stories','akbar-birbal-stories');
           COMMIT;
           EOSQL
