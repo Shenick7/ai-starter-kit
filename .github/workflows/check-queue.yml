@@ -1,4 +1,4 @@
-name: insert-wave-83
+name: insert-wave-250
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 83 category rows
+      - name: Insert Wave 250 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 83 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 250 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('ux-designer','UX Designer','create','🎨','1,025 prompts for UX Designer.',2051),
-          ('product-manager','Product Manager','more','✨','1,025 prompts for Product Manager.',2052),
-          ('scrum-master','Scrum Master','more','✨','1,025 prompts for Scrum Master.',2053),
-          ('data-annotation-specialist','Data Annotation Specialist','more','✨','1,025 prompts for Data Annotation Specialist.',2054),
-          ('software-tester','Software Tester','more','✨','1,025 prompts for Software Tester.',2055),
-          ('automation-tester','Automation Tester','more','✨','1,025 prompts for Automation Tester.',2056),
-          ('game-developer','Game Developer','more','✨','1,025 prompts for Game Developer.',2057),
-          ('ai-engineer','AI Engineer','more','✨','1,025 prompts for AI Engineer.',2058),
-          ('machine-learning-engineer','Machine Learning Engineer','learn','📚','1,025 prompts for Machine Learning Engineer.',2059),
-          ('data-engineer','Data Engineer','more','✨','1,025 prompts for Data Engineer.',2060),
-          ('embedded-engineer','Embedded Engineer','more','✨','1,025 prompts for Embedded Engineer.',2061),
-          ('robotics-engineer','Robotics Engineer','more','✨','1,025 prompts for Robotics Engineer.',2062),
-          ('hardware-engineer','Hardware Engineer','more','✨','1,025 prompts for Hardware Engineer.',2063),
-          ('it-support','IT Support Executive','more','✨','1,025 prompts for IT Support Executive.',2064),
-          ('helpdesk-technician','Helpdesk Technician','more','✨','1,025 prompts for Helpdesk Technician.',2065),
-          ('technical-writer','Technical Writer','more','✨','1,025 prompts for Technical Writer.',2066),
-          ('ai-content-reviewer','AI Content Reviewer','more','✨','1,025 prompts for AI Content Reviewer.',2067),
-          ('social-media-manager','Social Media Manager','work','💼','1,025 prompts for Social Media Manager.',2068),
-          ('content-writer','Content Writer','more','✨','1,025 prompts for Content Writer.',2069),
-          ('digital-marketer','Digital Marketer','work','💼','1,025 prompts for Digital Marketer.',2070),
-          ('email-marketer','Email Marketer','work','💼','1,025 prompts for Email Marketer.',2071),
-          ('ppc-specialist','PPC Specialist','more','✨','1,025 prompts for PPC Specialist.',2072),
-          ('web-designer','Web Designer','create','🎨','1,025 prompts for Web Designer.',2073),
-          ('graphic-designer','Graphic Designer','create','🎨','1,025 prompts for Graphic Designer.',2074),
-          ('motion-designer','Motion Designer','create','🎨','1,025 prompts for Motion Designer.',2075) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave83_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('ux-designer','product-manager','scrum-master','data-annotation-specialist','software-tester','automation-tester','game-developer','ai-engineer','machine-learning-engineer','data-engineer','embedded-engineer','robotics-engineer','hardware-engineer','it-support','helpdesk-technician','technical-writer','ai-content-reviewer','social-media-manager','content-writer','digital-marketer','email-marketer','ppc-specialist','web-designer','graphic-designer','motion-designer');
+          ('terrace-cleaning','Terrace Cleaning','more','✨','1,025 prompts for Terrace Cleaning.',6226),
+          ('garage-cleaning','Garage Cleaning','more','✨','1,025 prompts for Garage Cleaning.',6227),
+          ('store-room-cleaning','Store Room Cleaning','more','✨','1,025 prompts for Store Room Cleaning.',6228),
+          ('pooja-room-cleaning','Pooja Room Cleaning','more','✨','1,025 prompts for Pooja Room Cleaning.',6229),
+          ('shoe-cleaning','Shoe Cleaning','more','✨','1,025 prompts for Shoe Cleaning.',6230),
+          ('bag-cleaning','Bag Cleaning','more','✨','1,025 prompts for Bag Cleaning.',6231),
+          ('toy-cleaning','Toy Cleaning','more','✨','1,025 prompts for Toy Cleaning.',6232),
+          ('pet-area-cleaning','Pet Area Cleaning','life','🌱','1,025 prompts for Pet Area Cleaning.',6233),
+          ('drain-cleaning','Drain Cleaning','more','✨','1,025 prompts for Drain Cleaning.',6234),
+          ('chimney-cleaning','Kitchen Chimney Cleaning','more','✨','1,025 prompts for Kitchen Chimney Cleaning.',6235),
+          ('exhaust-fan-cleaning','Exhaust Fan Cleaning','more','✨','1,025 prompts for Exhaust Fan Cleaning.',6236),
+          ('switch-board-cleaning','Switch Board Cleaning','more','✨','1,025 prompts for Switch Board Cleaning.',6237),
+          ('door-cleaning','Door Cleaning','more','✨','1,025 prompts for Door Cleaning.',6238),
+          ('wardrobe-cleaning','Wardrobe Cleaning','more','✨','1,025 prompts for Wardrobe Cleaning.',6239),
+          ('bookshelf-cleaning','Bookshelf Cleaning','life','🌱','1,025 prompts for Bookshelf Cleaning.',6240),
+          ('tv-cleaning','TV Screen Cleaning','more','✨','1,025 prompts for TV Screen Cleaning.',6241),
+          ('ac-filter-cleaning','AC Filter Cleaning','more','✨','1,025 prompts for AC Filter Cleaning.',6242),
+          ('water-purifier-cleaning','Water Purifier Cleaning','more','✨','1,025 prompts for Water Purifier Cleaning.',6243),
+          ('gas-cylinder-safety','Gas Cylinder Safety','life','🌱','1,025 prompts for Gas Cylinder Safety.',6244),
+          ('kitchen-safety','Kitchen Safety','life','🌱','1,025 prompts for Kitchen Safety.',6245),
+          ('home-first-aid','Home First Aid','home','🏠','1,025 prompts for Home First Aid.',6246),
+          ('monsoon-home-care','Monsoon Home Care','health-body','💪','1,025 prompts for Monsoon Home Care.',6247),
+          ('summer-home-care','Summer Home Care','health-body','💪','1,025 prompts for Summer Home Care.',6248),
+          ('winter-home-care','Winter Home Care','health-body','💪','1,025 prompts for Winter Home Care.',6249),
+          ('festival-cleaning','Festival Cleaning','faith','🪔','1,025 prompts for Festival Cleaning.',6250) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave250_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('terrace-cleaning','garage-cleaning','store-room-cleaning','pooja-room-cleaning','shoe-cleaning','bag-cleaning','toy-cleaning','pet-area-cleaning','drain-cleaning','chimney-cleaning','exhaust-fan-cleaning','switch-board-cleaning','door-cleaning','wardrobe-cleaning','bookshelf-cleaning','tv-cleaning','ac-filter-cleaning','water-purifier-cleaning','gas-cylinder-safety','kitchen-safety','home-first-aid','monsoon-home-care','summer-home-care','winter-home-care','festival-cleaning');
           COMMIT;
           EOSQL
