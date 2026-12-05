@@ -1,0 +1,45 @@
+name: insert-wave-147
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 147 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 147 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('shell-collecting','Shell Collecting','more','✨','1,025 prompts for Shell Collecting.',3651),
+          ('rock-collecting','Rock Collecting','more','✨','1,025 prompts for Rock Collecting.',3652),
+          ('fossil-collecting','Fossil Collecting','more','✨','1,025 prompts for Fossil Collecting.',3653),
+          ('badge-collecting','Badge Collecting','more','✨','1,025 prompts for Badge Collecting.',3654),
+          ('fridge-magnet-collecting','Fridge Magnet Collecting','more','✨','1,025 prompts for Fridge Magnet Collecting.',3655),
+          ('bookmark-collecting','Bookmark Collecting','life','🌱','1,025 prompts for Bookmark Collecting.',3656),
+          ('tea-cup-collecting','Teacup Collecting','more','✨','1,025 prompts for Teacup Collecting.',3657),
+          ('miniature-collecting','Miniature Collecting','more','✨','1,025 prompts for Miniature Collecting.',3658),
+          ('snow-globe-collecting','Snow Globe Collecting','more','✨','1,025 prompts for Snow Globe Collecting.',3659),
+          ('matchbox-collecting','Matchbox Collecting','more','✨','1,025 prompts for Matchbox Collecting.',3660),
+          ('bus-ticket-collecting','Bus Ticket Collecting','more','✨','1,025 prompts for Bus Ticket Collecting.',3661),
+          ('cricket-memorabilia-collecting','Cricket Memorabilia Collecting','sports-fitness','🏅','1,025 prompts for Cricket Memorabilia Collecting.',3662),
+          ('film-memorabilia-collecting','Film Memorabilia Collecting','more','✨','1,025 prompts for Film Memorabilia Collecting.',3663),
+          ('card-tricks','Card Tricks','more','✨','1,025 prompts for Card Tricks.',3664),
+          ('ventriloquism','Ventriloquism','more','✨','1,025 prompts for Ventriloquism.',3665),
+          ('amateur-theatre','Amateur Theatre','more','✨','1,025 prompts for Amateur Theatre.',3666),
+          ('radio-drama-performing','Radio Drama Performing','more','✨','1,025 prompts for Radio Drama Performing.',3667),
+          ('street-theatre','Street Theatre','more','✨','1,025 prompts for Street Theatre.',3668),
+          ('puppetry','Puppetry','life','🌱','1,025 prompts for Puppetry.',3669),
+          ('shadow-puppetry','Shadow Puppetry','life','🌱','1,025 prompts for Shadow Puppetry.',3670),
+          ('improv-comedy','Improv Comedy','more','✨','1,025 prompts for Improv Comedy.',3671),
+          ('stand-up-comedy','Stand-Up Comedy','more','✨','1,025 prompts for Stand-Up Comedy.',3672),
+          ('karaoke','Karaoke','more','✨','1,025 prompts for Karaoke.',3673),
+          ('choir-singing','Choir Singing','more','✨','1,025 prompts for Choir Singing.',3674),
+          ('scat-singing','Scat Singing','more','✨','1,025 prompts for Scat Singing.',3675) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave147_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('shell-collecting','rock-collecting','fossil-collecting','badge-collecting','fridge-magnet-collecting','bookmark-collecting','tea-cup-collecting','miniature-collecting','snow-globe-collecting','matchbox-collecting','bus-ticket-collecting','cricket-memorabilia-collecting','film-memorabilia-collecting','card-tricks','ventriloquism','amateur-theatre','radio-drama-performing','street-theatre','puppetry','shadow-puppetry','improv-comedy','stand-up-comedy','karaoke','choir-singing','scat-singing');
+          COMMIT;
+          EOSQL
