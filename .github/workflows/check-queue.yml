@@ -1,0 +1,45 @@
+name: insert-wave-12
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 12 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 12 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('maori-language','Maori Language','learn','📚','1,025 prompts for Maori Language.',276),
+          ('samoan-language','Samoan Language','learn','📚','1,025 prompts for Samoan Language.',277),
+          ('tongan-language','Tongan Language','learn','📚','1,025 prompts for Tongan Language.',278),
+          ('fijian-language','Fijian Language','learn','📚','1,025 prompts for Fijian Language.',279),
+          ('inuktitut-language','Inuktitut Language','learn','📚','1,025 prompts for Inuktitut Language.',280),
+          ('devanagari-script','Devanagari Script','more','✨','1,025 prompts for Devanagari Script.',281),
+          ('bengali-script','Bengali Script','more','✨','1,025 prompts for Bengali Script.',282),
+          ('tamil-script','Tamil Script','learn','📚','1,025 prompts for Tamil Script.',283),
+          ('telugu-script','Telugu Script','learn','📚','1,025 prompts for Telugu Script.',284),
+          ('kannada-script','Kannada Script','learn','📚','1,025 prompts for Kannada Script.',285),
+          ('malayalam-script','Malayalam Script','learn','📚','1,025 prompts for Malayalam Script.',286),
+          ('gujarati-script','Gujarati Script','more','✨','1,025 prompts for Gujarati Script.',287),
+          ('gurmukhi-script','Gurmukhi Script','more','✨','1,025 prompts for Gurmukhi Script.',288),
+          ('odia-script','Odia Script','more','✨','1,025 prompts for Odia Script.',289),
+          ('arabic-script','Arabic Script','learn','📚','1,025 prompts for Arabic Script.',290),
+          ('cyrillic-script','Cyrillic Script','more','✨','1,025 prompts for Cyrillic Script.',291),
+          ('greek-script','Greek Script','more','✨','1,025 prompts for Greek Script.',292),
+          ('latin-script','Latin Script','more','✨','1,025 prompts for Latin Script.',293),
+          ('hebrew-script','Hebrew Script','more','✨','1,025 prompts for Hebrew Script.',294),
+          ('armenian-script','Armenian Script','more','✨','1,025 prompts for Armenian Script.',295),
+          ('georgian-script','Georgian Script','more','✨','1,025 prompts for Georgian Script.',296),
+          ('hangul-script','Hangul Script','more','✨','1,025 prompts for Hangul Script.',297),
+          ('hiragana-script','Hiragana Script','more','✨','1,025 prompts for Hiragana Script.',298),
+          ('katakana-script','Katakana Script','more','✨','1,025 prompts for Katakana Script.',299),
+          ('kanji-script','Kanji Script','more','✨','1,025 prompts for Kanji Script.',300) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave12_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('maori-language','samoan-language','tongan-language','fijian-language','inuktitut-language','devanagari-script','bengali-script','tamil-script','telugu-script','kannada-script','malayalam-script','gujarati-script','gurmukhi-script','odia-script','arabic-script','cyrillic-script','greek-script','latin-script','hebrew-script','armenian-script','georgian-script','hangul-script','hiragana-script','katakana-script','kanji-script');
+          COMMIT;
+          EOSQL
