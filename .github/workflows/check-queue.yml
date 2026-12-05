@@ -1,22 +1,41 @@
-name: sweeper-0000-queue
+name: Refresh prompt stats + category counts (one-off UPDATE)
+
+# One-off: recompute prompt_stats (total/free) and per-category prompt_count
+# / free_count from the prompts table, after the refill load. This is the
+# same SQL the live code runs in refreshPromptStats / refreshCategoryCounts
+# (lib/prompt-schema.ts). Single transaction; verifies the totals after.
+# Temp branch only — delete the branch (and this file) after the run.
+# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
   workflow_dispatch:
 
 jobs:
-  check-queue:
+  refresh-stats:
     runs-on: ubuntu-latest
     steps:
-      - name: Queue + batch status (read-only)
+      - uses: actions/checkout@v4
+      - name: Refresh prompt_stats + category counts
+        run: |
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
+          BEGIN;
+          insert into prompt_stats (id, total_count, free_count)
+          select 1, count(*), count(*) filter (where is_free) from prompts where not retired
+          on conflict (id) do update set
+            total_count = excluded.total_count,
+            free_count = excluded.free_count,
+            updated_at = now();
+          update prompt_categories c set
+            prompt_count = coalesce(s.n, 0),
+            free_count = coalesce(s.f, 0)
+          from (
+            select category, count(*)::int as n, count(*) filter (where is_free)::int as f
+            from prompts where not retired group by category
+          ) s
+          where c.parent_slug is not null and c.slug = s.category;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'prompts_live=' || count(*) FROM prompts WHERE NOT retired;
+          COMMIT;
+          SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
-        run: |
-          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
-          BEGIN READ ONLY;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('basara-temple','lingaraj-temple','mukteswara-temple','rajarani-temple','ananta-vasudeva-temple','taratarini-temple','sarala-temple','biraja-temple','kamakhya-temple','intuitive-eating','soy-free-diet','dash-diet') AND NOT retired GROUP BY category ORDER BY category;
-          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
-          SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
-          SELECT 'wedge=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE category IN ('intuitive-eating','soy-free-diet','dash-diet') ORDER BY category;
-          ROLLBACK;
-          EOSQL
