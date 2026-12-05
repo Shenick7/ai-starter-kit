@@ -1,0 +1,45 @@
+name: insert-wave-296
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 296 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 296 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('dandiya-dance','Dandiya Dance','create','🎨','1,025 prompts for Dandiya Dance.',7376),
+          ('raas-dance','Raas Dance','create','🎨','1,025 prompts for Raas Dance.',7377),
+          ('therukoothu','Therukoothu','more','✨','1,025 prompts for Therukoothu.',7378),
+          ('koodiyattam','Koodiyattam','more','✨','1,025 prompts for Koodiyattam.',7379),
+          ('bhand-pather','Bhand Pather','more','✨','1,025 prompts for Bhand Pather.',7380),
+          ('nautanki','Nautanki','more','✨','1,025 prompts for Nautanki.',7381),
+          ('tamasha','Tamasha','more','✨','1,025 prompts for Tamasha.',7382),
+          ('jatra-dance','Jatra Dance','create','🎨','1,025 prompts for Jatra Dance.',7383),
+          ('bhavai-dance','Bhavai Dance','create','🎨','1,025 prompts for Bhavai Dance.',7384),
+          ('pandavani','Pandavani','more','✨','1,025 prompts for Pandavani.',7385),
+          ('gotipua-dance','Gotipua Dance','create','🎨','1,025 prompts for Gotipua Dance.',7386),
+          ('pung-cholam','Pung Cholam','more','✨','1,025 prompts for Pung Cholam.',7387),
+          ('rai-dance','Rai Dance','create','🎨','1,025 prompts for Rai Dance.',7388),
+          ('karma-dance','Karma Dance','create','🎨','1,025 prompts for Karma Dance.',7389),
+          ('domkach-dance','Domkach Dance','create','🎨','1,025 prompts for Domkach Dance.',7390),
+          ('jhumar-dance','Jhumar Dance','create','🎨','1,025 prompts for Jhumar Dance.',7391),
+          ('gond-dance','Gond Dance','create','🎨','1,025 prompts for Gond Dance.',7392),
+          ('samba-dance','Samba Dance','create','🎨','1,025 prompts for Samba Dance.',7393),
+          ('rumba-dance','Rumba Dance','create','🎨','1,025 prompts for Rumba Dance.',7394),
+          ('cha-cha-dance','Cha Cha Dance','create','🎨','1,025 prompts for Cha Cha Dance.',7395),
+          ('jive-dance','Jive Dance','create','🎨','1,025 prompts for Jive Dance.',7396),
+          ('foxtrot-dance','Foxtrot Dance','create','🎨','1,025 prompts for Foxtrot Dance.',7397),
+          ('quickstep-dance','Quickstep Dance','create','🎨','1,025 prompts for Quickstep Dance.',7398),
+          ('bollywood-cinema','Bollywood Cinema','more','✨','1,025 prompts for Bollywood Cinema.',7399),
+          ('tollywood-cinema','Tollywood Cinema','more','✨','1,025 prompts for Tollywood Cinema.',7400) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave296_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('dandiya-dance','raas-dance','therukoothu','koodiyattam','bhand-pather','nautanki','tamasha','jatra-dance','bhavai-dance','pandavani','gotipua-dance','pung-cholam','rai-dance','karma-dance','domkach-dance','jhumar-dance','gond-dance','samba-dance','rumba-dance','cha-cha-dance','jive-dance','foxtrot-dance','quickstep-dance','bollywood-cinema','tollywood-cinema');
+          COMMIT;
+          EOSQL
