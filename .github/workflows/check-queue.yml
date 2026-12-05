@@ -1,4 +1,4 @@
-name: insert-wave-354
+name: insert-wave-86
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 354 category rows
+      - name: Insert Wave 86 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 354 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 86 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('gobi-desert','Gobi Desert','more','✨','1,025 prompts for Gobi Desert.',8826),
-          ('kalahari-desert','Kalahari Desert','more','✨','1,025 prompts for Kalahari Desert.',8827),
-          ('atacama-desert','Atacama Desert','more','✨','1,025 prompts for Atacama Desert.',8828),
-          ('arabian-desert','Arabian Desert','more','✨','1,025 prompts for Arabian Desert.',8829),
-          ('mojave-desert','Mojave Desert','more','✨','1,025 prompts for Mojave Desert.',8830),
-          ('namib-desert','Namib Desert','more','✨','1,025 prompts for Namib Desert.',8831),
-          ('tropical-climate','Tropical Climate','more','✨','1,025 prompts for Tropical Climate.',8832),
-          ('temperate-climate','Temperate Climate','more','✨','1,025 prompts for Temperate Climate.',8833),
-          ('polar-climate','Polar Climate','more','✨','1,025 prompts for Polar Climate.',8834),
-          ('desert-climate','Desert Climate','more','✨','1,025 prompts for Desert Climate.',8835),
-          ('mediterranean-climate','Mediterranean Climate','more','✨','1,025 prompts for Mediterranean Climate.',8836),
-          ('alpine-climate','Alpine Climate','more','✨','1,025 prompts for Alpine Climate.',8837),
-          ('equatorial-climate','Equatorial Climate','more','✨','1,025 prompts for Equatorial Climate.',8838),
-          ('pushkar-lake','Pushkar Lake','more','✨','1,025 prompts for Pushkar Lake.',8839),
-          ('deccan-plateau','Deccan Plateau','more','✨','1,025 prompts for Deccan Plateau.',8840),
-          ('chota-nagpur-plateau','Chota Nagpur Plateau','more','✨','1,025 prompts for Chota Nagpur Plateau.',8841),
-          ('malwa-plateau','Malwa Plateau','more','✨','1,025 prompts for Malwa Plateau.',8842),
-          ('sundarbans-delta','Sundarbans Delta','more','✨','1,025 prompts for Sundarbans Delta.',8843),
-          ('rajasthan-geography','Geography of Rajasthan','learn','📚','1,025 prompts for Geography of Rajasthan.',8844),
-          ('kerala-geography','Geography of Kerala','learn','📚','1,025 prompts for Geography of Kerala.',8845),
-          ('ladakh-geography','Geography of Ladakh','learn','📚','1,025 prompts for Geography of Ladakh.',8846),
-          ('assam-geography','Geography of Assam','learn','📚','1,025 prompts for Geography of Assam.',8847),
-          ('gujarat-geography','Geography of Gujarat','learn','📚','1,025 prompts for Geography of Gujarat.',8848),
-          ('tamil-nadu-geography','Geography of Tamil Nadu','learn','📚','1,025 prompts for Geography of Tamil Nadu.',8849),
-          ('latitudes-longitudes','Latitudes & Longitudes','more','✨','1,025 prompts for Latitudes & Longitudes.',8850) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave354_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('gobi-desert','kalahari-desert','atacama-desert','arabian-desert','mojave-desert','namib-desert','tropical-climate','temperate-climate','polar-climate','desert-climate','mediterranean-climate','alpine-climate','equatorial-climate','pushkar-lake','deccan-plateau','chota-nagpur-plateau','malwa-plateau','sundarbans-delta','rajasthan-geography','kerala-geography','ladakh-geography','assam-geography','gujarat-geography','tamil-nadu-geography','latitudes-longitudes');
+          ('e-commerce-manager','E-Commerce Manager','more','✨','1,025 prompts for E-Commerce Manager.',2126),
+          ('influencer','Influencer','more','✨','1,025 prompts for Influencer.',2127),
+          ('brand-manager','Brand Manager','more','✨','1,025 prompts for Brand Manager.',2128),
+          ('caption-writer','Caption Writer','more','✨','1,025 prompts for Caption Writer.',2129),
+          ('actor','Actor','more','✨','1,025 prompts for Actor.',2130),
+          ('singer','Singer','more','✨','1,025 prompts for Singer.',2131),
+          ('music-composer','Music Composer','create','🎨','1,025 prompts for Music Composer.',2132),
+          ('lyricist','Lyricist','more','✨','1,025 prompts for Lyricist.',2133),
+          ('journalist','Journalist','more','✨','1,025 prompts for Journalist.',2134),
+          ('news-anchor','News Anchor','more','✨','1,025 prompts for News Anchor.',2135),
+          ('radio-jockey','Radio Jockey','more','✨','1,025 prompts for Radio Jockey.',2136),
+          ('voice-artist','Voice Artist','create','🎨','1,025 prompts for Voice Artist.',2137),
+          ('dubbing-artist','Dubbing Artist','create','🎨','1,025 prompts for Dubbing Artist.',2138),
+          ('cinematographer','Cinematographer','more','✨','1,025 prompts for Cinematographer.',2139),
+          ('film-director','Film Director','more','✨','1,025 prompts for Film Director.',2140),
+          ('screenwriter','Screenwriter','more','✨','1,025 prompts for Screenwriter.',2141),
+          ('film-editor','Film Editor','more','✨','1,025 prompts for Film Editor.',2142),
+          ('fashion-designer','Fashion Designer','create','🎨','1,025 prompts for Fashion Designer.',2143),
+          ('textile-designer','Textile Designer','create','🎨','1,025 prompts for Textile Designer.',2144),
+          ('jewellery-designer','Jewellery Designer','create','🎨','1,025 prompts for Jewellery Designer.',2145),
+          ('makeup-artist','Makeup Artist','create','🎨','1,025 prompts for Makeup Artist.',2146),
+          ('hairstylist','Hairstylist','more','✨','1,025 prompts for Hairstylist.',2147),
+          ('nail-artist','Nail Artist','create','🎨','1,025 prompts for Nail Artist.',2148),
+          ('tattoo-artist','Tattoo Artist','create','🎨','1,025 prompts for Tattoo Artist.',2149),
+          ('animator','Animator','more','✨','1,025 prompts for Animator.',2150) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave86_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('e-commerce-manager','influencer','brand-manager','caption-writer','actor','singer','music-composer','lyricist','journalist','news-anchor','radio-jockey','voice-artist','dubbing-artist','cinematographer','film-director','screenwriter','film-editor','fashion-designer','textile-designer','jewellery-designer','makeup-artist','hairstylist','nail-artist','tattoo-artist','animator');
           COMMIT;
           EOSQL
