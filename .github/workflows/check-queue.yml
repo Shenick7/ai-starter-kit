@@ -1,8 +1,9 @@
-name: Insert 2 repaired category rows (one-off INSERT)
+name: Insert mizo repaired category row (one-off INSERT)
 
-# One-off INSERT: add 2 repaired waves 2/3/4 categories (khasi, shina)
-# to prompt_categories. Both pass auto-check (exit 0, both modes) after
-# repair but have no category rows, so publish-one-category.py refuses them.
+# One-off INSERT: add repaired wave-2 category mizo-language to
+# prompt_categories. Passes auto-check (exit 0, both modes, max Jaccard
+# 0.4921) after repair but has no category row, so
+# publish-one-category.py refuses it.
 # parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
 # Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
 # Uses DATABASE_URL_UNPOOLED (repo secret; masked).
@@ -13,19 +14,18 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-2repairs:
+  insert-mizo:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert 2 repaired category rows
+      - name: Insert mizo repaired category row
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('khasi-language', 'Khasi Language', 'learn', '🗣️', 'Learn the language spoken by Khasi people in Meghalaya.', 46),
-          ('shina-language', 'Shina Language', 'learn', '🗣️', 'Learn the language spoken in Gilgit and parts of Ladakh and Jammu.', 40)
+          ('mizo-language', 'Mizo Language', 'learn', '🗣️', 'Learn the language spoken across Mizoram and the Chin hills.', 44)
           ON CONFLICT (slug) DO NOTHING;
-          SELECT 'repairs2_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('khasi-language','shina-language');
-          SELECT 'repairs2_parents=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug IN ('khasi-language','shina-language') ORDER BY slug;
+          SELECT 'mizo_inserted=' || count(*) FROM prompt_categories WHERE slug = 'mizo-language';
+          SELECT 'mizo_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'mizo-language';
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
