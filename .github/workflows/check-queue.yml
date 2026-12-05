@@ -1,4 +1,4 @@
-name: insert-wave-342
+name: insert-wave-74
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 342 category rows
+      - name: Insert Wave 74 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 342 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 74 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('handbag-on-budget','Handbag on a Budget','more','✨','1,025 prompts for Handbag on a Budget.',8526),
-          ('sunglasses-basics','Sunglasses Basics','more','✨','1,025 prompts for Sunglasses Basics.',8527),
-          ('sunglasses-for-face-shape','Sunglasses for Your Face Shape','more','✨','1,025 prompts for Sunglasses for Your Face Shape.',8528),
-          ('aviator-sunglasses','Aviator Sunglasses','more','✨','1,025 prompts for Aviator Sunglasses.',8529),
-          ('wayfarer-sunglasses','Wayfarer Sunglasses','more','✨','1,025 prompts for Wayfarer Sunglasses.',8530),
-          ('round-sunglasses','Round Sunglasses','more','✨','1,025 prompts for Round Sunglasses.',8531),
-          ('cat-eye-sunglasses','Cat-Eye Sunglasses','more','✨','1,025 prompts for Cat-Eye Sunglasses.',8532),
-          ('sunglasses-for-driving','Sunglasses for Driving','life','🌱','1,025 prompts for Sunglasses for Driving.',8533),
-          ('sunglasses-for-summer','Sunglasses for Summer','more','✨','1,025 prompts for Sunglasses for Summer.',8534),
-          ('sunglasses-care','Sunglasses Care','health-body','💪','1,025 prompts for Sunglasses Care.',8535),
-          ('sunglasses-on-budget','Sunglasses on a Budget','more','✨','1,025 prompts for Sunglasses on a Budget.',8536),
-          ('watches-as-fashion','Watches as Fashion','create','🎨','1,025 prompts for Watches as Fashion.',8537),
-          ('watch-styles-men','Watch Styles for Men','more','✨','1,025 prompts for Watch Styles for Men.',8538),
-          ('watch-styles-women','Watch Styles for Women','more','✨','1,025 prompts for Watch Styles for Women.',8539),
-          ('leather-strap-watches','Leather Strap Watches','more','✨','1,025 prompts for Leather Strap Watches.',8540),
-          ('metal-strap-watches','Metal Strap Watches','more','✨','1,025 prompts for Metal Strap Watches.',8541),
-          ('smartwatch-styling','Smartwatch Styling','create','🎨','1,025 prompts for Smartwatch Styling.',8542),
-          ('watch-for-casual-wear','Watch for Casual Wear','more','✨','1,025 prompts for Watch for Casual Wear.',8543),
-          ('vintage-watches-guide','Vintage Watches Guide','more','✨','1,025 prompts for Vintage Watches Guide.',8544),
-          ('school-uniform-styling','School Uniform Styling','more','✨','1,025 prompts for School Uniform Styling.',8545),
-          ('office-uniforms','Office Uniforms','more','✨','1,025 prompts for Office Uniforms.',8546),
-          ('hotel-uniforms','Hotel Uniforms','more','✨','1,025 prompts for Hotel Uniforms.',8547),
-          ('hospital-uniforms','Hospital Uniforms','more','✨','1,025 prompts for Hospital Uniforms.',8548),
-          ('airline-uniforms','Airline Uniforms','more','✨','1,025 prompts for Airline Uniforms.',8549),
-          ('police-uniform-styling','Police Uniform Styling','more','✨','1,025 prompts for Police Uniform Styling.',8550) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave342_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('handbag-on-budget','sunglasses-basics','sunglasses-for-face-shape','aviator-sunglasses','wayfarer-sunglasses','round-sunglasses','cat-eye-sunglasses','sunglasses-for-driving','sunglasses-for-summer','sunglasses-care','sunglasses-on-budget','watches-as-fashion','watch-styles-men','watch-styles-women','leather-strap-watches','metal-strap-watches','smartwatch-styling','watch-for-casual-wear','vintage-watches-guide','school-uniform-styling','office-uniforms','hotel-uniforms','hospital-uniforms','airline-uniforms','police-uniform-styling');
+          ('isha-foundation','Isha Foundation','more','✨','1,025 prompts for Isha Foundation.',1826),
+          ('brahma-kumaris','Brahma Kumaris','more','✨','1,025 prompts for Brahma Kumaris.',1827),
+          ('radha-soami','Radha Soami','more','✨','1,025 prompts for Radha Soami.',1828),
+          ('nirankari','Nirankari','more','✨','1,025 prompts for Nirankari.',1829),
+          ('swaminarayan-sampradaya','Swaminarayan Sampradaya','more','✨','1,025 prompts for Swaminarayan Sampradaya.',1830),
+          ('pushtimarg','Pushtimarg','more','✨','1,025 prompts for Pushtimarg.',1831),
+          ('kabir-panth','Kabir Panth','more','✨','1,025 prompts for Kabir Panth.',1832),
+          ('sufism','Sufism','more','✨','1,025 prompts for Sufism.',1833),
+          ('ias-officer','IAS Officer','more','✨','1,025 prompts for IAS Officer.',1834),
+          ('ips-officer','IPS Officer','more','✨','1,025 prompts for IPS Officer.',1835),
+          ('ifs-diplomat','IFS Diplomat','more','✨','1,025 prompts for IFS Diplomat.',1836),
+          ('irs-officer','IRS Officer','more','✨','1,025 prompts for IRS Officer.',1837),
+          ('indian-forest-service','Indian Forest Service','more','✨','1,025 prompts for Indian Forest Service.',1838),
+          ('ssc-cgl-officer','SSC CGL Officer','more','✨','1,025 prompts for SSC CGL Officer.',1839),
+          ('ssc-chsl-clerk','SSC CHSL Clerk','more','✨','1,025 prompts for SSC CHSL Clerk.',1840),
+          ('ssc-mts','SSC MTS Staff','more','✨','1,025 prompts for SSC MTS Staff.',1841),
+          ('ssc-stenographer','SSC Stenographer','more','✨','1,025 prompts for SSC Stenographer.',1842),
+          ('ssc-gd-constable','SSC GD Constable','more','✨','1,025 prompts for SSC GD Constable.',1843),
+          ('rbi-grade-b','RBI Grade B Officer','more','✨','1,025 prompts for RBI Grade B Officer.',1844),
+          ('rbi-assistant','RBI Assistant','more','✨','1,025 prompts for RBI Assistant.',1845),
+          ('nabard-officer','NABARD Officer','more','✨','1,025 prompts for NABARD Officer.',1846),
+          ('sebi-officer','SEBI Officer','more','✨','1,025 prompts for SEBI Officer.',1847),
+          ('lic-ado','LIC ADO','more','✨','1,025 prompts for LIC ADO.',1848),
+          ('lic-agent','LIC Agent','more','✨','1,025 prompts for LIC Agent.',1849),
+          ('bank-po','Bank Probationary Officer','more','✨','1,025 prompts for Bank Probationary Officer.',1850) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave74_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('isha-foundation','brahma-kumaris','radha-soami','nirankari','swaminarayan-sampradaya','pushtimarg','kabir-panth','sufism','ias-officer','ips-officer','ifs-diplomat','irs-officer','indian-forest-service','ssc-cgl-officer','ssc-chsl-clerk','ssc-mts','ssc-stenographer','ssc-gd-constable','rbi-grade-b','rbi-assistant','nabard-officer','sebi-officer','lic-ado','lic-agent','bank-po');
           COMMIT;
           EOSQL
