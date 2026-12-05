@@ -1,4 +1,4 @@
-name: insert-wave-153
+name: insert-wave-254
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 153 category rows
+      - name: Insert Wave 254 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 153 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 254 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('sunburn','Sunburn','more','✨','1,025 prompts for Sunburn.',3801),
-          ('pigmentation','Skin Pigmentation','more','✨','1,025 prompts for Skin Pigmentation.',3802),
-          ('melasma','Melasma','more','✨','1,025 prompts for Melasma.',3803),
-          ('contact-dermatitis','Contact Dermatitis','more','✨','1,025 prompts for Contact Dermatitis.',3804),
-          ('athlete-foot','Athlete''s Foot','more','✨','1,025 prompts for Athlete''s Foot.',3805),
-          ('nail-fungus','Nail Fungus','more','✨','1,025 prompts for Nail Fungus.',3806),
-          ('cellulitis','Cellulitis','more','✨','1,025 prompts for Cellulitis.',3807),
-          ('keloid-scars','Keloid Scars','more','✨','1,025 prompts for Keloid Scars.',3808),
-          ('skin-tags','Skin Tags','more','✨','1,025 prompts for Skin Tags.',3809),
-          ('dust-allergy','Dust Allergy','more','✨','1,025 prompts for Dust Allergy.',3810),
-          ('pollen-allergy','Pollen Allergy','more','✨','1,025 prompts for Pollen Allergy.',3811),
-          ('food-allergy','Food Allergy','food','🍳','1,025 prompts for Food Allergy.',3812),
-          ('pet-allergy','Pet Allergy','life','🌱','1,025 prompts for Pet Allergy.',3813),
-          ('drug-allergy','Drug Allergy','more','✨','1,025 prompts for Drug Allergy.',3814),
-          ('latex-allergy','Latex Allergy','more','✨','1,025 prompts for Latex Allergy.',3815),
-          ('insect-bite-allergy','Insect Bite Allergy','more','✨','1,025 prompts for Insect Bite Allergy.',3816),
-          ('piles','Piles (Haemorrhoids)','more','✨','1,025 prompts for Piles (Haemorrhoids).',3817),
-          ('acidity','Acidity','more','✨','1,025 prompts for Acidity.',3818),
-          ('constipation','Constipation','more','✨','1,025 prompts for Constipation.',3819),
-          ('gastritis','Gastritis','more','✨','1,025 prompts for Gastritis.',3820),
-          ('peptic-ulcer','Peptic Ulcer','more','✨','1,025 prompts for Peptic Ulcer.',3821),
-          ('ibs','IBS (Irritable Bowel Syndrome)','more','✨','1,025 prompts for IBS (Irritable Bowel Syndrome).',3822),
-          ('diarrhoea','Diarrhoea','more','✨','1,025 prompts for Diarrhoea.',3823),
-          ('food-poisoning','Food Poisoning','food','🍳','1,025 prompts for Food Poisoning.',3824),
-          ('bloating','Bloating','more','✨','1,025 prompts for Bloating.',3825) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave153_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('sunburn','pigmentation','melasma','contact-dermatitis','athlete-foot','nail-fungus','cellulitis','keloid-scars','skin-tags','dust-allergy','pollen-allergy','food-allergy','pet-allergy','drug-allergy','latex-allergy','insect-bite-allergy','piles','acidity','constipation','gastritis','peptic-ulcer','ibs','diarrhoea','food-poisoning','bloating');
+          ('steel-utensil-care','Steel Utensil Care','health-body','💪','1,025 prompts for Steel Utensil Care.',6326),
+          ('cast-iron-care','Cast Iron Care','health-body','💪','1,025 prompts for Cast Iron Care.',6327),
+          ('kitchen-garden','Kitchen Garden','home','🏠','1,025 prompts for Kitchen Garden.',6328),
+          ('herb-garden','Herb Garden','home','🏠','1,025 prompts for Herb Garden.',6329),
+          ('growing-vegetables','Growing Vegetables','more','✨','1,025 prompts for Growing Vegetables.',6330),
+          ('composting-at-home','Home Composting','home','🏠','1,025 prompts for Home Composting.',6331),
+          ('pickle-making','Pickle Making','food','🍳','1,025 prompts for Pickle Making.',6332),
+          ('papad-making','Papad Making','more','✨','1,025 prompts for Papad Making.',6333),
+          ('masala-making','Homemade Masalas','more','✨','1,025 prompts for Homemade Masalas.',6334),
+          ('ghee-making','Ghee Making','more','✨','1,025 prompts for Ghee Making.',6335),
+          ('curd-making','Curd Making','more','✨','1,025 prompts for Curd Making.',6336),
+          ('paneer-making','Paneer Making','more','✨','1,025 prompts for Paneer Making.',6337),
+          ('bread-making-at-home','Bread Making at Home','home','🏠','1,025 prompts for Bread Making at Home.',6338),
+          ('roti-making','Roti Making','more','✨','1,025 prompts for Roti Making.',6339),
+          ('dosa-making','Dosa Making','more','✨','1,025 prompts for Dosa Making.',6340),
+          ('rice-cooking','Rice Cooking','food','🍳','1,025 prompts for Rice Cooking.',6341),
+          ('dal-cooking','Dal Cooking','food','🍳','1,025 prompts for Dal Cooking.',6342),
+          ('sabzi-cooking','Sabzi Cooking','food','🍳','1,025 prompts for Sabzi Cooking.',6343),
+          ('kitchen-waste','Kitchen Waste Management','more','✨','1,025 prompts for Kitchen Waste Management.',6344),
+          ('leftover-recipes','Leftover Recipes','more','✨','1,025 prompts for Leftover Recipes.',6345),
+          ('stain-removal','Stain Removal','more','✨','1,025 prompts for Stain Removal.',6346),
+          ('washing-clothes','Washing Clothes','more','✨','1,025 prompts for Washing Clothes.',6347),
+          ('drying-clothes','Drying Clothes','more','✨','1,025 prompts for Drying Clothes.',6348),
+          ('folding-clothes','Folding Clothes','more','✨','1,025 prompts for Folding Clothes.',6349),
+          ('clothes-care','Clothes Care','health-body','💪','1,025 prompts for Clothes Care.',6350) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave254_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('steel-utensil-care','cast-iron-care','kitchen-garden','herb-garden','growing-vegetables','composting-at-home','pickle-making','papad-making','masala-making','ghee-making','curd-making','paneer-making','bread-making-at-home','roti-making','dosa-making','rice-cooking','dal-cooking','sabzi-cooking','kitchen-waste','leftover-recipes','stain-removal','washing-clothes','drying-clothes','folding-clothes','clothes-care');
           COMMIT;
           EOSQL
