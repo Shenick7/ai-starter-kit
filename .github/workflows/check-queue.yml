@@ -1,11 +1,4 @@
-name: Insert 3 repaired category rows (one-off INSERT)
-
-# One-off INSERT: add 3 repaired waves 2/3/4 categories (garo, paite, rongmei)
-# to prompt_categories. All pass auto-check (exit 0) after repair but have no
-# category rows, so publish-one-category.py refuses them.
-# parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
-# Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
-# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+name: Verify sweeper uploads (read-only)
 
 on:
   push:
@@ -13,20 +6,18 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-3repairs:
+  check-queue:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert 3 repaired category rows
+      - name: Queue + per-category counts (read-only)
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('garo-language', 'Garo Language', 'learn', '🗣️', 'Learn the language spoken by Garo people in Meghalaya and Assam.', 47),
-          ('paite-language', 'Paite Language', 'learn', '🗣️', 'Learn the language spoken by Paite people in Manipur and Mizoram.', 92),
-          ('rongmei-language', 'Rongmei Language', 'learn', '🗣️', 'Learn the Naga language spoken by Rongmei people in Manipur and Nagaland.', 90)
-          ON CONFLICT (slug) DO NOTHING;
-          SELECT 'repairs3_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('garo-language','paite-language','rongmei-language');
-          SELECT 'repairs3_parents=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug IN ('garo-language','paite-language','rongmei-language') ORDER BY slug;
-          SQL
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          SELECT 'batch=' || batch_id || ' category=' || category || ' status=' || status FROM ingest_queue WHERE batch_id IN ('a88034ff-10e3-46ba-a6af-1acf2824e9ab','2a922cac-61c7-448b-ae45-4bb27cc86fa8');
+          SELECT 'cat=' || category || ' live=' || count(*) FILTER (WHERE NOT retired) || ' free=' || count(*) FILTER (WHERE NOT retired AND id LIKE '%-1' OR NOT retired AND CAST(SPLIT_PART(id,'-',-1) AS INTEGER) <= 25) FROM prompts WHERE category IN ('panch-kailash','buddhist-circuit') GROUP BY category;
+          SELECT 'queue_total=' || count(*) || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') FROM ingest_queue;
+          ROLLBACK;
+          EOSQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
