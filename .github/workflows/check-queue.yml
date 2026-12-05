@@ -1,0 +1,45 @@
+name: insert-wave-310
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 310 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 310 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('golden-retriever','Golden Retriever','money','💰','1,025 prompts for Golden Retriever.',7726),
+          ('pug','Pug','more','✨','1,025 prompts for Pug.',7727),
+          ('beagle','Beagle','more','✨','1,025 prompts for Beagle.',7728),
+          ('dachshund','Dachshund','more','✨','1,025 prompts for Dachshund.',7729),
+          ('siberian-husky','Siberian Husky','more','✨','1,025 prompts for Siberian Husky.',7730),
+          ('pomeranian','Pomeranian','more','✨','1,025 prompts for Pomeranian.',7731),
+          ('shih-tzu','Shih Tzu','more','✨','1,025 prompts for Shih Tzu.',7732),
+          ('rottweiler','Rottweiler','more','✨','1,025 prompts for Rottweiler.',7733),
+          ('boxer-dog','Boxer Dog','more','✨','1,025 prompts for Boxer Dog.',7734),
+          ('dalmatian','Dalmatian','more','✨','1,025 prompts for Dalmatian.',7735),
+          ('cocker-spaniel','Cocker Spaniel','more','✨','1,025 prompts for Cocker Spaniel.',7736),
+          ('bulldog','Bulldog','more','✨','1,025 prompts for Bulldog.',7737),
+          ('chihuahua','Chihuahua','more','✨','1,025 prompts for Chihuahua.',7738),
+          ('persian-cat','Persian Cat','more','✨','1,025 prompts for Persian Cat.',7739),
+          ('siamese-cat','Siamese Cat','more','✨','1,025 prompts for Siamese Cat.',7740),
+          ('bengal-cat','Bengal Cat','more','✨','1,025 prompts for Bengal Cat.',7741),
+          ('maine-coon','Maine Coon','more','✨','1,025 prompts for Maine Coon.',7742),
+          ('ragdoll-cat','Ragdoll Cat','more','✨','1,025 prompts for Ragdoll Cat.',7743),
+          ('british-shorthair','British Shorthair','more','✨','1,025 prompts for British Shorthair.',7744),
+          ('sphynx-cat','Sphynx Cat','more','✨','1,025 prompts for Sphynx Cat.',7745),
+          ('abyssinian-cat','Abyssinian Cat','more','✨','1,025 prompts for Abyssinian Cat.',7746),
+          ('scottish-fold','Scottish Fold','more','✨','1,025 prompts for Scottish Fold.',7747),
+          ('burmese-cat','Burmese Cat','more','✨','1,025 prompts for Burmese Cat.',7748),
+          ('russian-blue','Russian Blue','learn','📚','1,025 prompts for Russian Blue.',7749),
+          ('munchkin-cat','Munchkin Cat','more','✨','1,025 prompts for Munchkin Cat.',7750) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave310_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('golden-retriever','pug','beagle','dachshund','siberian-husky','pomeranian','shih-tzu','rottweiler','boxer-dog','dalmatian','cocker-spaniel','bulldog','chihuahua','persian-cat','siamese-cat','bengal-cat','maine-coon','ragdoll-cat','british-shorthair','sphynx-cat','abyssinian-cat','scottish-fold','burmese-cat','russian-blue','munchkin-cat');
+          COMMIT;
+          EOSQL
