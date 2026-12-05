@@ -1,0 +1,45 @@
+name: insert-wave-326
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 326 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 326 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('baking-measurements','Baking Measurements','food','🍳','1,025 prompts for Baking Measurements.',8126),
+          ('baking-substitutions','Baking Substitutions','food','🍳','1,025 prompts for Baking Substitutions.',8127),
+          ('fondant-work','Fondant Work','more','✨','1,025 prompts for Fondant Work.',8128),
+          ('bread-shaping','Bread Shaping','more','✨','1,025 prompts for Bread Shaping.',8129),
+          ('dough-proofing','Dough Proofing','more','✨','1,025 prompts for Dough Proofing.',8130),
+          ('cake-baking-basics','Cake Baking Basics','food','🍳','1,025 prompts for Cake Baking Basics.',8131),
+          ('baking-in-kadai','Baking in a Kadai','food','🍳','1,025 prompts for Baking in a Kadai.',8132),
+          ('baking-in-pressure-cooker','Baking in a Pressure Cooker','food','🍳','1,025 prompts for Baking in a Pressure Cooker.',8133),
+          ('cookie-decorating','Cookie Decorating','food','🍳','1,025 prompts for Cookie Decorating.',8134),
+          ('sourdough-basics','Sourdough Basics','more','✨','1,025 prompts for Sourdough Basics.',8135),
+          ('mixer-grinder','Mixer Grinder','more','✨','1,025 prompts for Mixer Grinder.',8136),
+          ('pressure-cooker','Pressure Cooker','food','🍳','1,025 prompts for Pressure Cooker.',8137),
+          ('air-fryer','Air Fryer','more','✨','1,025 prompts for Air Fryer.',8138),
+          ('microwave-oven','Microwave Oven','more','✨','1,025 prompts for Microwave Oven.',8139),
+          ('induction-cooktop','Induction Cooktop','food','🍳','1,025 prompts for Induction Cooktop.',8140),
+          ('gas-stove','Gas Stove','more','✨','1,025 prompts for Gas Stove.',8141),
+          ('tawa','Tawa','more','✨','1,025 prompts for Tawa.',8142),
+          ('kadai','Kadai','more','✨','1,025 prompts for Kadai.',8143),
+          ('wok','Wok','more','✨','1,025 prompts for Wok.',8144),
+          ('saucepan','Saucepan','more','✨','1,025 prompts for Saucepan.',8145),
+          ('stockpot','Stockpot','more','✨','1,025 prompts for Stockpot.',8146),
+          ('frying-pan','Frying Pan','more','✨','1,025 prompts for Frying Pan.',8147),
+          ('nonstick-cookware','Nonstick Cookware','food','🍳','1,025 prompts for Nonstick Cookware.',8148),
+          ('cast-iron-cookware','Cast Iron Cookware','food','🍳','1,025 prompts for Cast Iron Cookware.',8149),
+          ('stainless-steel-cookware','Stainless Steel Cookware','food','🍳','1,025 prompts for Stainless Steel Cookware.',8150) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave326_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('baking-measurements','baking-substitutions','fondant-work','bread-shaping','dough-proofing','cake-baking-basics','baking-in-kadai','baking-in-pressure-cooker','cookie-decorating','sourdough-basics','mixer-grinder','pressure-cooker','air-fryer','microwave-oven','induction-cooktop','gas-stove','tawa','kadai','wok','saucepan','stockpot','frying-pan','nonstick-cookware','cast-iron-cookware','stainless-steel-cookware');
+          COMMIT;
+          EOSQL
