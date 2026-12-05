@@ -1,0 +1,45 @@
+name: insert-wave-305
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 305 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 305 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('gaganyaan','Gaganyaan','more','✨','1,025 prompts for Gaganyaan.',7601),
+          ('astronauts','Astronauts','faith','🪔','1,025 prompts for Astronauts.',7602),
+          ('space-stations','Space Stations','more','✨','1,025 prompts for Space Stations.',7603),
+          ('rockets','Rockets','more','✨','1,025 prompts for Rockets.',7604),
+          ('satellites','Satellites','more','✨','1,025 prompts for Satellites.',7605),
+          ('space-tourism','Space Tourism','more','✨','1,025 prompts for Space Tourism.',7606),
+          ('aliens','Aliens & Life Beyond Earth','more','✨','1,025 prompts for Aliens & Life Beyond Earth.',7607),
+          ('exoplanets','Exoplanets','more','✨','1,025 prompts for Exoplanets.',7608),
+          ('dwarf-planets','Dwarf Planets','more','✨','1,025 prompts for Dwarf Planets.',7609),
+          ('kuiper-belt','Kuiper Belt','more','✨','1,025 prompts for Kuiper Belt.',7610),
+          ('dark-matter','Dark Matter','more','✨','1,025 prompts for Dark Matter.',7611),
+          ('big-bang','The Big Bang','more','✨','1,025 prompts for The Big Bang.',7612),
+          ('universe','The Universe','more','✨','1,025 prompts for The Universe.',7613),
+          ('space-suits','Space Suits','more','✨','1,025 prompts for Space Suits.',7614),
+          ('moon-missions','Moon Missions','more','✨','1,025 prompts for Moon Missions.',7615),
+          ('mars-missions','Mars Missions','more','✨','1,025 prompts for Mars Missions.',7616),
+          ('space-debris','Space Debris','more','✨','1,025 prompts for Space Debris.',7617),
+          ('indian-astronauts','Indian Astronauts','faith','🪔','1,025 prompts for Indian Astronauts.',7618),
+          ('sky-watching','Sky Watching','more','✨','1,025 prompts for Sky Watching.',7619),
+          ('planetarium','Planetarium Visits','more','✨','1,025 prompts for Planetarium Visits.',7620),
+          ('gravity','Gravity','more','✨','1,025 prompts for Gravity.',7621),
+          ('friction','Friction','more','✨','1,025 prompts for Friction.',7622),
+          ('motion','Motion','more','✨','1,025 prompts for Motion.',7623),
+          ('force','Force','more','✨','1,025 prompts for Force.',7624),
+          ('energy','Energy','more','✨','1,025 prompts for Energy.',7625) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave305_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('gaganyaan','astronauts','space-stations','rockets','satellites','space-tourism','aliens','exoplanets','dwarf-planets','kuiper-belt','dark-matter','big-bang','universe','space-suits','moon-missions','mars-missions','space-debris','indian-astronauts','sky-watching','planetarium','gravity','friction','motion','force','energy');
+          COMMIT;
+          EOSQL
