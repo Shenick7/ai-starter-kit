@@ -1,0 +1,45 @@
+name: insert-wave-211
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 211 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 211 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('danube-river-cruise','Danube River Cruise','more','✨','1,025 prompts for Danube River Cruise.',5251),
+          ('rhine-river-cruise','Rhine River Cruise','more','✨','1,025 prompts for Rhine River Cruise.',5252),
+          ('mekong-river-cruise','Mekong River Cruise','more','✨','1,025 prompts for Mekong River Cruise.',5253),
+          ('amazon-river-cruise','Amazon River Cruise','more','✨','1,025 prompts for Amazon River Cruise.',5254),
+          ('antarctica-cruise','Antarctica Cruise','more','✨','1,025 prompts for Antarctica Cruise.',5255),
+          ('greek-islands-cruise','Greek Islands Cruise','more','✨','1,025 prompts for Greek Islands Cruise.',5256),
+          ('disney-world-florida','Disney World Florida','more','✨','1,025 prompts for Disney World Florida.',5257),
+          ('disneyland-california','Disneyland California','more','✨','1,025 prompts for Disneyland California.',5258),
+          ('universal-orlando','Universal Orlando','more','✨','1,025 prompts for Universal Orlando.',5259),
+          ('universal-japan','Universal Studios Japan','more','✨','1,025 prompts for Universal Studios Japan.',5260),
+          ('legoland-billund','Legoland Billund','more','✨','1,025 prompts for Legoland Billund.',5261),
+          ('europa-park','Europa Park','more','✨','1,025 prompts for Europa Park.',5262),
+          ('efteling-park','Efteling Park','more','✨','1,025 prompts for Efteling Park.',5263),
+          ('portaventura-park','PortAventura Park','more','✨','1,025 prompts for PortAventura Park.',5264),
+          ('gardaland-park','Gardaland Park','more','✨','1,025 prompts for Gardaland Park.',5265),
+          ('ferrari-world-abu-dhabi','Ferrari World Abu Dhabi','more','✨','1,025 prompts for Ferrari World Abu Dhabi.',5266),
+          ('zermatt-ski','Zermatt Ski','more','✨','1,025 prompts for Zermatt Ski.',5267),
+          ('st-moritz-ski','St Moritz Ski','more','✨','1,025 prompts for St Moritz Ski.',5268),
+          ('courchevel-ski','Courchevel Ski','more','✨','1,025 prompts for Courchevel Ski.',5269),
+          ('chamonix-ski','Chamonix Ski','more','✨','1,025 prompts for Chamonix Ski.',5270),
+          ('whistler-ski','Whistler Ski','more','✨','1,025 prompts for Whistler Ski.',5271),
+          ('aspen-ski','Aspen Ski','more','✨','1,025 prompts for Aspen Ski.',5272),
+          ('niseko-ski','Niseko Ski','more','✨','1,025 prompts for Niseko Ski.',5273),
+          ('hakuba-ski','Hakuba Ski','more','✨','1,025 prompts for Hakuba Ski.',5274),
+          ('cortina-ski','Cortina Ski','more','✨','1,025 prompts for Cortina Ski.',5275) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave211_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('danube-river-cruise','rhine-river-cruise','mekong-river-cruise','amazon-river-cruise','antarctica-cruise','greek-islands-cruise','disney-world-florida','disneyland-california','universal-orlando','universal-japan','legoland-billund','europa-park','efteling-park','portaventura-park','gardaland-park','ferrari-world-abu-dhabi','zermatt-ski','st-moritz-ski','courchevel-ski','chamonix-ski','whistler-ski','aspen-ski','niseko-ski','hakuba-ski','cortina-ski');
+          COMMIT;
+          EOSQL
