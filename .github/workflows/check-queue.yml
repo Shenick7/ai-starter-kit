@@ -1,0 +1,45 @@
+name: insert-wave-108
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 108 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 108 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('ibps-po','IBPS PO','more','✨','1,025 prompts for IBPS PO.',2676),
+          ('ibps-clerk','IBPS Clerk','more','✨','1,025 prompts for IBPS Clerk.',2677),
+          ('sbi-po','SBI PO','more','✨','1,025 prompts for SBI PO.',2678),
+          ('sbi-clerk','SBI Clerk','more','✨','1,025 prompts for SBI Clerk.',2679),
+          ('nabard-grade-a','NABARD Grade A','more','✨','1,025 prompts for NABARD Grade A.',2680),
+          ('lic-aao','LIC AAO','more','✨','1,025 prompts for LIC AAO.',2681),
+          ('ibps-rrb-po','IBPS RRB PO','more','✨','1,025 prompts for IBPS RRB PO.',2682),
+          ('ibps-so','IBPS SO','more','✨','1,025 prompts for IBPS SO.',2683),
+          ('banking-awareness','Banking Awareness','more','✨','1,025 prompts for Banking Awareness.',2684),
+          ('bank-interview','Bank Interview','more','✨','1,025 prompts for Bank Interview.',2685),
+          ('bank-mains-exam','Bank Mains Exam','learn','📚','1,025 prompts for Bank Mains Exam.',2686),
+          ('rrb-ntpc','RRB NTPC','more','✨','1,025 prompts for RRB NTPC.',2687),
+          ('rrb-group-d','RRB Group D','more','✨','1,025 prompts for RRB Group D.',2688),
+          ('rrb-alp','RRB ALP','more','✨','1,025 prompts for RRB ALP.',2689),
+          ('rrb-je','RRB JE','more','✨','1,025 prompts for RRB JE.',2690),
+          ('rpf-constable','RPF Constable','more','✨','1,025 prompts for RPF Constable.',2691),
+          ('rrb-technician','RRB Technician','more','✨','1,025 prompts for RRB Technician.',2692),
+          ('railway-apprentice','Railway Apprentice','more','✨','1,025 prompts for Railway Apprentice.',2693),
+          ('metro-rail-jobs','Metro Rail Jobs','more','✨','1,025 prompts for Metro Rail Jobs.',2694),
+          ('railway-mock-tests','Railway Mock Tests','more','✨','1,025 prompts for Railway Mock Tests.',2695),
+          ('railway-previous-papers','Railway Previous Papers','more','✨','1,025 prompts for Railway Previous Papers.',2696),
+          ('nda-entrance','NDA Entrance Exam','more','✨','1,025 prompts for NDA Entrance Exam.',2697),
+          ('cds-exam','CDS Exam','learn','📚','1,025 prompts for CDS Exam.',2698),
+          ('afcat','AFCAT Exam','more','✨','1,025 prompts for AFCAT Exam.',2699),
+          ('capf-exam','CAPF Exam','learn','📚','1,025 prompts for CAPF Exam.',2700) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave108_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('ibps-po','ibps-clerk','sbi-po','sbi-clerk','nabard-grade-a','lic-aao','ibps-rrb-po','ibps-so','banking-awareness','bank-interview','bank-mains-exam','rrb-ntpc','rrb-group-d','rrb-alp','rrb-je','rpf-constable','rrb-technician','railway-apprentice','metro-rail-jobs','railway-mock-tests','railway-previous-papers','nda-entrance','cds-exam','afcat','capf-exam');
+          COMMIT;
+          EOSQL
