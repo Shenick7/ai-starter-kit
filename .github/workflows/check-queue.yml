@@ -1,0 +1,45 @@
+name: insert-wave-124
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 124 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 124 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('jenga','Jenga','more','✨','1,025 prompts for Jenga.',3076),
+          ('dominoes','Dominoes','more','✨','1,025 prompts for Dominoes.',3077),
+          ('mahjong','Mahjong','more','✨','1,025 prompts for Mahjong.',3078),
+          ('rummikub','Rummikub','more','✨','1,025 prompts for Rummikub.',3079),
+          ('uno','Uno','more','✨','1,025 prompts for Uno.',3080),
+          ('exploding-kittens','Exploding Kittens','more','✨','1,025 prompts for Exploding Kittens.',3081),
+          ('sequence-game','Sequence','more','✨','1,025 prompts for Sequence.',3082),
+          ('stratego','Stratego','more','✨','1,025 prompts for Stratego.',3083),
+          ('yahtzee','Yahtzee','more','✨','1,025 prompts for Yahtzee.',3084),
+          ('boggle','Boggle','more','✨','1,025 prompts for Boggle.',3085),
+          ('trivial-pursuit','Trivial Pursuit','more','✨','1,025 prompts for Trivial Pursuit.',3086),
+          ('life-game','The Game of Life','more','✨','1,025 prompts for The Game of Life.',3087),
+          ('operation-game','Operation','more','✨','1,025 prompts for Operation.',3088),
+          ('twister','Twister','more','✨','1,025 prompts for Twister.',3089),
+          ('bridge','Bridge','more','✨','1,025 prompts for Bridge.',3090),
+          ('blackjack','Blackjack','more','✨','1,025 prompts for Blackjack.',3091),
+          ('solitaire','Solitaire','more','✨','1,025 prompts for Solitaire.',3092),
+          ('hearts','Hearts','create','🎨','1,025 prompts for Hearts.',3093),
+          ('spades','Spades','more','✨','1,025 prompts for Spades.',3094),
+          ('crazy-eights','Crazy Eights','more','✨','1,025 prompts for Crazy Eights.',3095),
+          ('canasta','Canasta','more','✨','1,025 prompts for Canasta.',3096),
+          ('pinochle','Pinochle','more','✨','1,025 prompts for Pinochle.',3097),
+          ('euchre','Euchre','more','✨','1,025 prompts for Euchre.',3098),
+          ('baccarat','Baccarat','more','✨','1,025 prompts for Baccarat.',3099),
+          ('go-fish','Go Fish','more','✨','1,025 prompts for Go Fish.',3100) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave124_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('jenga','dominoes','mahjong','rummikub','uno','exploding-kittens','sequence-game','stratego','yahtzee','boggle','trivial-pursuit','life-game','operation-game','twister','bridge','blackjack','solitaire','hearts','spades','crazy-eights','canasta','pinochle','euchre','baccarat','go-fish');
+          COMMIT;
+          EOSQL
