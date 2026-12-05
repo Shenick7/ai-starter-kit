@@ -1,0 +1,45 @@
+name: insert-wave-221
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 221 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 221 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('cctv-installation-business','CCTV Installation Business','work','💼','1,025 prompts for CCTV Installation Business.',5501),
+          ('solar-installation-business','Solar Installation Business','home','🏠','1,025 prompts for Solar Installation Business.',5502),
+          ('water-purifier-business','Water Purifier Business','work','💼','1,025 prompts for Water Purifier Business.',5503),
+          ('pest-control-business','Pest Control Business','home','🏠','1,025 prompts for Pest Control Business.',5504),
+          ('manpower-agency','Manpower Agency Business','more','✨','1,025 prompts for Manpower Agency Business.',5505),
+          ('placement-agency','Placement Agency Business','more','✨','1,025 prompts for Placement Agency Business.',5506),
+          ('event-management-business','Event Management Business','work','💼','1,025 prompts for Event Management Business.',5507),
+          ('wedding-planning-business','Wedding Planning Business','work','💼','1,025 prompts for Wedding Planning Business.',5508),
+          ('birthday-planning-business','Birthday Planning Business','work','💼','1,025 prompts for Birthday Planning Business.',5509),
+          ('decoration-business','Decoration Business','work','💼','1,025 prompts for Decoration Business.',5510),
+          ('photography-business','Photography Business','work','💼','1,025 prompts for Photography Business.',5511),
+          ('videography-business','Videography Business','work','💼','1,025 prompts for Videography Business.',5512),
+          ('sound-system-business','Sound System Rental Business','work','💼','1,025 prompts for Sound System Rental Business.',5513),
+          ('tent-house-business','Tent House Business','work','💼','1,025 prompts for Tent House Business.',5514),
+          ('catering-equipment-rental','Catering Equipment Rental','more','✨','1,025 prompts for Catering Equipment Rental.',5515),
+          ('car-rental-business','Car Rental Business','work','💼','1,025 prompts for Car Rental Business.',5516),
+          ('bike-rental-business','Bike Rental Business','work','💼','1,025 prompts for Bike Rental Business.',5517),
+          ('taxi-business','Taxi Business','money','💰','1,025 prompts for Taxi Business.',5518),
+          ('tempo-business','Tempo Business','work','💼','1,025 prompts for Tempo Business.',5519),
+          ('truck-business','Truck Business','work','💼','1,025 prompts for Truck Business.',5520),
+          ('transport-business','Transport Business','work','💼','1,025 prompts for Transport Business.',5521),
+          ('packers-movers-business','Packers and Movers Business','work','💼','1,025 prompts for Packers and Movers Business.',5522),
+          ('courier-business','Courier Business','work','💼','1,025 prompts for Courier Business.',5523),
+          ('logistics-business','Logistics Business','work','💼','1,025 prompts for Logistics Business.',5524),
+          ('warehouse-business','Warehouse Business','work','💼','1,025 prompts for Warehouse Business.',5525) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave221_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('cctv-installation-business','solar-installation-business','water-purifier-business','pest-control-business','manpower-agency','placement-agency','event-management-business','wedding-planning-business','birthday-planning-business','decoration-business','photography-business','videography-business','sound-system-business','tent-house-business','catering-equipment-rental','car-rental-business','bike-rental-business','taxi-business','tempo-business','truck-business','transport-business','packers-movers-business','courier-business','logistics-business','warehouse-business');
+          COMMIT;
+          EOSQL
