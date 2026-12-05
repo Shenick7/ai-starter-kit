@@ -1,0 +1,45 @@
+name: insert-wave-10
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 10 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 10 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('balinese-language','Balinese Language','learn','📚','1,025 prompts for Balinese Language.',226),
+          ('madurese-language','Madurese Language','learn','📚','1,025 prompts for Madurese Language.',227),
+          ('batak-language','Batak Language','learn','📚','1,025 prompts for Batak Language.',228),
+          ('minangkabau-language','Minangkabau Language','learn','📚','1,025 prompts for Minangkabau Language.',229),
+          ('acehnese-language','Acehnese Language','learn','📚','1,025 prompts for Acehnese Language.',230),
+          ('bugis-language','Bugis Language','learn','📚','1,025 prompts for Bugis Language.',231),
+          ('tagalog-language','Tagalog Language','learn','📚','1,025 prompts for Tagalog Language.',232),
+          ('cebuano-language','Cebuano Language','learn','📚','1,025 prompts for Cebuano Language.',233),
+          ('ilocano-language','Ilocano Language','learn','📚','1,025 prompts for Ilocano Language.',234),
+          ('hiligaynon-language','Hiligaynon Language','learn','📚','1,025 prompts for Hiligaynon Language.',235),
+          ('bikol-language','Bikol Language','learn','📚','1,025 prompts for Bikol Language.',236),
+          ('waray-language','Waray Language','learn','📚','1,025 prompts for Waray Language.',237),
+          ('kapampangan-language','Kapampangan Language','learn','📚','1,025 prompts for Kapampangan Language.',238),
+          ('pangasinan-language','Pangasinan Language','learn','📚','1,025 prompts for Pangasinan Language.',239),
+          ('tausug-language','Tausug Language','learn','📚','1,025 prompts for Tausug Language.',240),
+          ('maguindanaon-language','Maguindanaon Language','learn','📚','1,025 prompts for Maguindanaon Language.',241),
+          ('maranao-language','Maranao Language','learn','📚','1,025 prompts for Maranao Language.',242),
+          ('chavacano-language','Chavacano Language','learn','📚','1,025 prompts for Chavacano Language.',243),
+          ('mongolian-language','Mongolian Language','learn','📚','1,025 prompts for Mongolian Language.',244),
+          ('tibetan-language','Tibetan Language','learn','📚','1,025 prompts for Tibetan Language.',245),
+          ('dzongkha-language','Dzongkha Language','learn','📚','1,025 prompts for Dzongkha Language.',246),
+          ('kazakh-language','Kazakh Language','learn','📚','1,025 prompts for Kazakh Language.',247),
+          ('kyrgyz-language','Kyrgyz Language','learn','📚','1,025 prompts for Kyrgyz Language.',248),
+          ('tajik-language','Tajik Language','learn','📚','1,025 prompts for Tajik Language.',249),
+          ('turkmen-language','Turkmen Language','learn','📚','1,025 prompts for Turkmen Language.',250) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave10_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('balinese-language','madurese-language','batak-language','minangkabau-language','acehnese-language','bugis-language','tagalog-language','cebuano-language','ilocano-language','hiligaynon-language','bikol-language','waray-language','kapampangan-language','pangasinan-language','tausug-language','maguindanaon-language','maranao-language','chavacano-language','mongolian-language','tibetan-language','dzongkha-language','kazakh-language','kyrgyz-language','tajik-language','turkmen-language');
+          COMMIT;
+          EOSQL
