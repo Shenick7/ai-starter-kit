@@ -1,4 +1,4 @@
-name: insert-wave-107
+name: insert-wave-240
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 107 category rows
+      - name: Insert Wave 240 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 107 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 240 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('wbcs-exam','WBCS Exam','learn','📚','1,025 prompts for WBCS Exam.',2651),
-          ('kpsc','KPSC Exams','more','✨','1,025 prompts for KPSC Exams.',2652),
-          ('appsc','APPSC Exams','more','✨','1,025 prompts for APPSC Exams.',2653),
-          ('tspsc','TSPSC Exams','more','✨','1,025 prompts for TSPSC Exams.',2654),
-          ('mppsc','MPPSC Exams','more','✨','1,025 prompts for MPPSC Exams.',2655),
-          ('hpsc','HPSC Exams','more','✨','1,025 prompts for HPSC Exams.',2656),
-          ('ppsc','PPSC Exams','more','✨','1,025 prompts for PPSC Exams.',2657),
-          ('gpsc','GPSC Exams','more','✨','1,025 prompts for GPSC Exams.',2658),
-          ('jpsc','JPSC Exams','more','✨','1,025 prompts for JPSC Exams.',2659),
-          ('ukpsc','UKPSC Exams','more','✨','1,025 prompts for UKPSC Exams.',2660),
-          ('hppsc','HPPSC Exams','more','✨','1,025 prompts for HPPSC Exams.',2661),
-          ('opsc','OPSC Exams','more','✨','1,025 prompts for OPSC Exams.',2662),
-          ('apsc','APSC Exams','more','✨','1,025 prompts for APSC Exams.',2663),
-          ('kerala-psc','Kerala PSC Exams','more','✨','1,025 prompts for Kerala PSC Exams.',2664),
-          ('ssc-cgl','SSC CGL','more','✨','1,025 prompts for SSC CGL.',2665),
-          ('ssc-chsl','SSC CHSL','more','✨','1,025 prompts for SSC CHSL.',2666),
-          ('ssc-je','SSC JE','more','✨','1,025 prompts for SSC JE.',2667),
-          ('ssc-cpo','SSC CPO','more','✨','1,025 prompts for SSC CPO.',2668),
-          ('ssc-selection-post','SSC Selection Post','more','✨','1,025 prompts for SSC Selection Post.',2669),
-          ('ssc-jht','SSC JHT','more','✨','1,025 prompts for SSC JHT.',2670),
-          ('ssc-quantitative-aptitude','SSC Quantitative Aptitude','more','✨','1,025 prompts for SSC Quantitative Aptitude.',2671),
-          ('ssc-reasoning','SSC Reasoning','more','✨','1,025 prompts for SSC Reasoning.',2672),
-          ('ssc-general-awareness','SSC General Awareness','more','✨','1,025 prompts for SSC General Awareness.',2673),
-          ('ssc-english-section','SSC English Section','learn','📚','1,025 prompts for SSC English Section.',2674),
-          ('ssc-previous-papers','SSC Previous Papers','more','✨','1,025 prompts for SSC Previous Papers.',2675) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave107_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('wbcs-exam','kpsc','appsc','tspsc','mppsc','hpsc','ppsc','gpsc','jpsc','ukpsc','hppsc','opsc','apsc','kerala-psc','ssc-cgl','ssc-chsl','ssc-je','ssc-cpo','ssc-selection-post','ssc-jht','ssc-quantitative-aptitude','ssc-reasoning','ssc-general-awareness','ssc-english-section','ssc-previous-papers');
+          ('amma-vodi','Amma Vodi','more','✨','1,025 prompts for Amma Vodi.',5976),
+          ('rythu-bharosa','Rythu Bharosa','more','✨','1,025 prompts for Rythu Bharosa.',5977),
+          ('kalia-yojana','KALIA Yojana','more','✨','1,025 prompts for KALIA Yojana.',5978),
+          ('biju-swasthya-kalyan','Biju Swasthya Kalyan','more','✨','1,025 prompts for Biju Swasthya Kalyan.',5979),
+          ('chiranjeevi-yojana','Mukhyamantri Chiranjeevi Yojana','more','✨','1,025 prompts for Mukhyamantri Chiranjeevi Yojana.',5980),
+          ('jyotiba-phule-arogya','Mahatma Jyotiba Phule Jan Arogya','more','✨','1,025 prompts for Mahatma Jyotiba Phule Jan Arogya.',5981),
+          ('aarogyasri','Aarogyasri','more','✨','1,025 prompts for Aarogyasri.',5982),
+          ('magalir-urimai-thogai','Magalir Urimai Thogai','more','✨','1,025 prompts for Magalir Urimai Thogai.',5983),
+          ('pudhumai-penn','Pudhumai Penn','more','✨','1,025 prompts for Pudhumai Penn.',5984),
+          ('tamil-pudhalvan','Tamil Pudhalvan','learn','📚','1,025 prompts for Tamil Pudhalvan.',5985),
+          ('naan-mudhalvan','Naan Mudhalvan','more','✨','1,025 prompts for Naan Mudhalvan.',5986),
+          ('mhada-lottery','MHADA Lottery','more','✨','1,025 prompts for MHADA Lottery.',5987),
+          ('dda-housing-scheme','DDA Housing Scheme','more','✨','1,025 prompts for DDA Housing Scheme.',5988),
+          ('tamil-nadu-housing-board','Tamil Nadu Housing Board','learn','📚','1,025 prompts for Tamil Nadu Housing Board.',5989),
+          ('gruha-jyothi','Gruha Jyothi','more','✨','1,025 prompts for Gruha Jyothi.',5990),
+          ('anna-bhagya','Anna Bhagya','more','✨','1,025 prompts for Anna Bhagya.',5991),
+          ('shakti-scheme','Shakti Scheme','more','✨','1,025 prompts for Shakti Scheme.',5992),
+          ('yuva-nidhi','Yuva Nidhi','more','✨','1,025 prompts for Yuva Nidhi.',5993),
+          ('delhi-mahila-samman','Delhi Mahila Samman','more','✨','1,025 prompts for Delhi Mahila Samman.',5994),
+          ('gujarat-mukhyamantri-amrutam','Mukhyamantri Amrutam','more','✨','1,025 prompts for Mukhyamantri Amrutam.',5995),
+          ('odisha-mamata-scheme','Mamata Scheme','more','✨','1,025 prompts for Mamata Scheme.',5996),
+          ('west-bengal-lakshmir-bhandar','Lakshmir Bhandar','more','✨','1,025 prompts for Lakshmir Bhandar.',5997),
+          ('assam-arunodoi','Arunodoi','more','✨','1,025 prompts for Arunodoi.',5998),
+          ('bihar-mukhyamantri-kanya-utthan','Mukhyamantri Kanya Utthan','more','✨','1,025 prompts for Mukhyamantri Kanya Utthan.',5999),
+          ('kerala-life-mission','LIFE Mission','more','✨','1,025 prompts for LIFE Mission.',6000) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave240_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('amma-vodi','rythu-bharosa','kalia-yojana','biju-swasthya-kalyan','chiranjeevi-yojana','jyotiba-phule-arogya','aarogyasri','magalir-urimai-thogai','pudhumai-penn','tamil-pudhalvan','naan-mudhalvan','mhada-lottery','dda-housing-scheme','tamil-nadu-housing-board','gruha-jyothi','anna-bhagya','shakti-scheme','yuva-nidhi','delhi-mahila-samman','gujarat-mukhyamantri-amrutam','odisha-mamata-scheme','west-bengal-lakshmir-bhandar','assam-arunodoi','bihar-mukhyamantri-kanya-utthan','kerala-life-mission');
           COMMIT;
           EOSQL
