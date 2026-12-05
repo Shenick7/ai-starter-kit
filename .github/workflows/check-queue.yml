@@ -1,0 +1,45 @@
+name: insert-wave-39
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 39 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 39 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('kenyan-cuisine','Kenyan Cooking','food','🍳','1,025 prompts for Kenyan Cooking.',951),
+          ('ghanaian-cuisine','Ghanaian Cooking','food','🍳','1,025 prompts for Ghanaian Cooking.',952),
+          ('nigerian-cuisine','Nigerian Cooking','food','🍳','1,025 prompts for Nigerian Cooking.',953),
+          ('senegalese-cuisine','Senegalese Cooking','food','🍳','1,025 prompts for Senegalese Cooking.',954),
+          ('moroccan-cuisine','Moroccan Cooking','food','🍳','1,025 prompts for Moroccan Cooking.',955),
+          ('algerian-cuisine','Algerian Cooking','food','🍳','1,025 prompts for Algerian Cooking.',956),
+          ('tunisian-cuisine','Tunisian Cooking','food','🍳','1,025 prompts for Tunisian Cooking.',957),
+          ('egyptian-cuisine','Egyptian Cooking','food','🍳','1,025 prompts for Egyptian Cooking.',958),
+          ('south-african-cuisine','South African Cooking','food','🍳','1,025 prompts for South African Cooking.',959),
+          ('peruvian-cuisine','Peruvian Cooking','food','🍳','1,025 prompts for Peruvian Cooking.',960),
+          ('brazilian-cuisine','Brazilian Cooking','food','🍳','1,025 prompts for Brazilian Cooking.',961),
+          ('argentinian-cuisine','Argentinian Cooking','food','🍳','1,025 prompts for Argentinian Cooking.',962),
+          ('chilean-cuisine','Chilean Cooking','food','🍳','1,025 prompts for Chilean Cooking.',963),
+          ('colombian-cuisine','Colombian Cooking','food','🍳','1,025 prompts for Colombian Cooking.',964),
+          ('venezuelan-cuisine','Venezuelan Cooking','food','🍳','1,025 prompts for Venezuelan Cooking.',965),
+          ('cuban-cuisine','Cuban Cooking','food','🍳','1,025 prompts for Cuban Cooking.',966),
+          ('jamaican-cuisine','Jamaican Cooking','food','🍳','1,025 prompts for Jamaican Cooking.',967),
+          ('haitian-cuisine','Haitian Cooking','food','🍳','1,025 prompts for Haitian Cooking.',968),
+          ('filipino-cuisine','Filipino Cooking','food','🍳','1,025 prompts for Filipino Cooking.',969),
+          ('cambodian-cuisine','Cambodian Cooking','food','🍳','1,025 prompts for Cambodian Cooking.',970),
+          ('laotian-cuisine','Laotian Cooking','food','🍳','1,025 prompts for Laotian Cooking.',971),
+          ('mongolian-cuisine','Mongolian Cooking','food','🍳','1,025 prompts for Mongolian Cooking.',972),
+          ('russian-cuisine','Russian Cooking','food','🍳','1,025 prompts for Russian Cooking.',973),
+          ('ukrainian-cuisine','Ukrainian Cooking','food','🍳','1,025 prompts for Ukrainian Cooking.',974),
+          ('polish-cuisine','Polish Cooking','food','🍳','1,025 prompts for Polish Cooking.',975) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave39_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kenyan-cuisine','ghanaian-cuisine','nigerian-cuisine','senegalese-cuisine','moroccan-cuisine','algerian-cuisine','tunisian-cuisine','egyptian-cuisine','south-african-cuisine','peruvian-cuisine','brazilian-cuisine','argentinian-cuisine','chilean-cuisine','colombian-cuisine','venezuelan-cuisine','cuban-cuisine','jamaican-cuisine','haitian-cuisine','filipino-cuisine','cambodian-cuisine','laotian-cuisine','mongolian-cuisine','russian-cuisine','ukrainian-cuisine','polish-cuisine');
+          COMMIT;
+          EOSQL
