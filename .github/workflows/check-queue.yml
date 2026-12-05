@@ -1,0 +1,45 @@
+name: insert-wave-295
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 295 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 295 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('steel-drums','Steel Drums','create','🎨','1,025 prompts for Steel Drums.',7351),
+          ('didgeridoo','Didgeridoo','more','✨','1,025 prompts for Didgeridoo.',7352),
+          ('ektara','Ektara','more','✨','1,025 prompts for Ektara.',7353),
+          ('dotara','Dotara','more','✨','1,025 prompts for Dotara.',7354),
+          ('ravanahatha','Ravanahatha','more','✨','1,025 prompts for Ravanahatha.',7355),
+          ('khartal','Khartal','create','🎨','1,025 prompts for Khartal.',7356),
+          ('manjira','Manjira','more','✨','1,025 prompts for Manjira.',7357),
+          ('ghungroo','Ghungroo','more','✨','1,025 prompts for Ghungroo.',7358),
+          ('algoza','Algoza','more','✨','1,025 prompts for Algoza.',7359),
+          ('tumbi','Tumbi','more','✨','1,025 prompts for Tumbi.',7360),
+          ('chimta','Chimta','more','✨','1,025 prompts for Chimta.',7361),
+          ('pakhawaj','Pakhawaj','more','✨','1,025 prompts for Pakhawaj.',7362),
+          ('dafli','Dafli','more','✨','1,025 prompts for Dafli.',7363),
+          ('tambourine','Tambourine','more','✨','1,025 prompts for Tambourine.',7364),
+          ('castanets','Castanets','more','✨','1,025 prompts for Castanets.',7365),
+          ('swarmandal','Swarmandal','more','✨','1,025 prompts for Swarmandal.',7366),
+          ('dilruba','Dilruba','more','✨','1,025 prompts for Dilruba.',7367),
+          ('esraj','Esraj','more','✨','1,025 prompts for Esraj.',7368),
+          ('sattriya-dance','Sattriya Dance','create','🎨','1,025 prompts for Sattriya Dance.',7369),
+          ('chhau-dance','Chhau Dance','create','🎨','1,025 prompts for Chhau Dance.',7370),
+          ('yakshagana','Yakshagana','more','✨','1,025 prompts for Yakshagana.',7371),
+          ('theyyam-dance','Theyyam Dance','create','🎨','1,025 prompts for Theyyam Dance.',7372),
+          ('bihu-dance','Bihu Dance','create','🎨','1,025 prompts for Bihu Dance.',7373),
+          ('ghoomar-dance','Ghoomar Dance','create','🎨','1,025 prompts for Ghoomar Dance.',7374),
+          ('kalbeliya-dance','Kalbeliya Dance','create','🎨','1,025 prompts for Kalbeliya Dance.',7375) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave295_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('steel-drums','didgeridoo','ektara','dotara','ravanahatha','khartal','manjira','ghungroo','algoza','tumbi','chimta','pakhawaj','dafli','tambourine','castanets','swarmandal','dilruba','esraj','sattriya-dance','chhau-dance','yakshagana','theyyam-dance','bihu-dance','ghoomar-dance','kalbeliya-dance');
+          COMMIT;
+          EOSQL
