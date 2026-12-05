@@ -1,8 +1,10 @@
-name: Check Range A 30 held drain (one-off READ ONLY)
+name: Check Range A 30 held drain v2 (one-off READ ONLY)
 
-# One-off READ ONLY: verify the 30 Range A held categories (published
-# ~15:36-15:41 IST, 5 Dec) have drained into the prompts table, and get the
-# overall complete-category count. No writes. Temp branch only.
+# One-off READ ONLY (v2 — fixed: prompts table has no sort_order column;
+# free counts come from prompt_categories.free_count, updated by stats
+# refresh). Verify the 30 Range A held categories (published ~15:36-15:41
+# IST, 5 Dec) have drained into the prompts table, and get the overall
+# complete-category count. No writes. Temp branch only.
 # Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
@@ -11,7 +13,7 @@ on:
       - check-queue-20261203
 
 jobs:
-  check-held30-drain:
+  check-held30-drain-v2:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,9 +22,10 @@ jobs:
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
           -- BEGIN READ ONLY
           BEGIN READ ONLY;
-          SELECT 'held30=' || category || '|' || count(*) || '|free=' || count(*) FILTER (WHERE sort_order <= 25) FROM prompts WHERE category IN ('thadou-language','lotha-language','pali-language','kullui-language','bhilali-language','sylheti-language','prakrit-language','kokborok-language','dari-language','balochi-language','mandeali-language','rangpuri-language','irula-language','angami-language','ladakhi-language','vaiphei-language','paniya-language','badaga-language','malvani-language','chittagonian-language','dakhini-language','rajbanshi-language','kathiawadi-language','monpa-language','kandeshi-language','tulu-language','brahui-language','varhadi-language','kodava-language','beary-language') GROUP BY category ORDER BY category;
+          SELECT 'held30=' || category || '|' || count(*) FROM prompts WHERE category IN ('thadou-language','lotha-language','pali-language','kullui-language','bhilali-language','sylheti-language','prakrit-language','kokborok-language','dari-language','balochi-language','mandeali-language','rangpuri-language','irula-language','angami-language','ladakhi-language','vaiphei-language','paniya-language','badaga-language','malvani-language','chittagonian-language','dakhini-language','rajbanshi-language','kathiawadi-language','monpa-language','kandeshi-language','tulu-language','brahui-language','varhadi-language','kodava-language','beary-language') GROUP BY category ORDER BY category;
           SELECT 'held30_complete=' || count(*) FROM (SELECT category FROM prompts WHERE category IN ('thadou-language','lotha-language','pali-language','kullui-language','bhilali-language','sylheti-language','prakrit-language','kokborok-language','dari-language','balochi-language','mandeali-language','rangpuri-language','irula-language','angami-language','ladakhi-language','vaiphei-language','paniya-language','badaga-language','malvani-language','chittagonian-language','dakhini-language','rajbanshi-language','kathiawadi-language','monpa-language','kandeshi-language','tulu-language','brahui-language','varhadi-language','kodava-language','beary-language') GROUP BY category HAVING count(*) >= 1025) t;
           SELECT 'held30_total_prompts=' || count(*) FROM prompts WHERE category IN ('thadou-language','lotha-language','pali-language','kullui-language','bhilali-language','sylheti-language','prakrit-language','kokborok-language','dari-language','balochi-language','mandeali-language','rangpuri-language','irula-language','angami-language','ladakhi-language','vaiphei-language','paniya-language','badaga-language','malvani-language','chittagonian-language','dakhini-language','rajbanshi-language','kathiawadi-language','monpa-language','kandeshi-language','tulu-language','brahui-language','varhadi-language','kodava-language','beary-language');
+          SELECT 'held30_stats=' || slug || '|pc=' || prompt_count || '|fc=' || free_count FROM prompt_categories WHERE slug IN ('thadou-language','lotha-language','pali-language','kullui-language','bhilali-language','sylheti-language','prakrit-language','kokborok-language','dari-language','balochi-language','mandeali-language','rangpuri-language','irula-language','angami-language','ladakhi-language','vaiphei-language','paniya-language','badaga-language','malvani-language','chittagonian-language','dakhini-language','rajbanshi-language','kathiawadi-language','monpa-language','kandeshi-language','tulu-language','brahui-language','varhadi-language','kodava-language','beary-language') ORDER BY slug;
           SELECT 'complete_cats=' || count(*) FROM prompt_categories WHERE prompt_count >= 1025 AND free_count >= 25;
           SELECT 'prompts_rows=' || count(*) FROM prompts;
           SELECT 'queue_by_status=' || status || ':' || count(*) FROM ingest_queue GROUP BY status ORDER BY status;
