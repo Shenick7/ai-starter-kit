@@ -1,4 +1,4 @@
-name: insert-wave-90
+name: insert-wave-156
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 90 category rows
+      - name: Insert Wave 156 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 90 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 156 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('bus-driver','Bus Driver','more','✨','1,025 prompts for Bus Driver.',2226),
-          ('auto-driver','Auto Driver','more','✨','1,025 prompts for Auto Driver.',2227),
-          ('delivery-driver','Delivery Driver','more','✨','1,025 prompts for Delivery Driver.',2228),
-          ('cab-driver','Cab Driver','more','✨','1,025 prompts for Cab Driver.',2229),
-          ('school-bus-driver','School Bus Driver','more','✨','1,025 prompts for School Bus Driver.',2230),
-          ('tractor-driver','Tractor Driver','more','✨','1,025 prompts for Tractor Driver.',2231),
-          ('security-guard','Security Guard','home','🏠','1,025 prompts for Security Guard.',2232),
-          ('watchman','Watchman','more','✨','1,025 prompts for Watchman.',2233),
-          ('housekeeping-staff','Housekeeping Staff','more','✨','1,025 prompts for Housekeeping Staff.',2234),
-          ('hotel-receptionist','Hotel Receptionist','more','✨','1,025 prompts for Hotel Receptionist.',2235),
-          ('waiter','Waiter','more','✨','1,025 prompts for Waiter.',2236),
-          ('bartender','Bartender','create','🎨','1,025 prompts for Bartender.',2237),
-          ('housekeeper','Housekeeper','more','✨','1,025 prompts for Housekeeper.',2238),
-          ('gardener','Gardener','home','🏠','1,025 prompts for Gardener.',2239),
-          ('farm-worker','Farm Worker','life','🌱','1,025 prompts for Farm Worker.',2240),
-          ('farm-supervisor','Farm Supervisor','life','🌱','1,025 prompts for Farm Supervisor.',2241),
-          ('dairy-worker','Dairy Worker','more','✨','1,025 prompts for Dairy Worker.',2242),
-          ('poultry-worker','Poultry Worker','more','✨','1,025 prompts for Poultry Worker.',2243),
-          ('fisherman','Fisherman','more','✨','1,025 prompts for Fisherman.',2244),
-          ('shepherd','Shepherd','more','✨','1,025 prompts for Shepherd.',2245),
-          ('dhobi','Dhobi','more','✨','1,025 prompts for Dhobi.',2246),
-          ('dry-cleaner','Dry Cleaner','more','✨','1,025 prompts for Dry Cleaner.',2247),
-          ('laundry-worker','Laundry Worker','home','🏠','1,025 prompts for Laundry Worker.',2248),
-          ('petrol-pump-attendant','Petrol Pump Attendant','life','🌱','1,025 prompts for Petrol Pump Attendant.',2249),
-          ('parking-attendant','Parking Attendant','more','✨','1,025 prompts for Parking Attendant.',2250) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave90_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('bus-driver','auto-driver','delivery-driver','cab-driver','school-bus-driver','tractor-driver','security-guard','watchman','housekeeping-staff','hotel-receptionist','waiter','bartender','housekeeper','gardener','farm-worker','farm-supervisor','dairy-worker','poultry-worker','fisherman','shepherd','dhobi','dry-cleaner','laundry-worker','petrol-pump-attendant','parking-attendant');
+          ('fractures','Fractures (Broken Bones)','more','✨','1,025 prompts for Fractures (Broken Bones).',3876),
+          ('plantar-fasciitis','Plantar Fasciitis','more','✨','1,025 prompts for Plantar Fasciitis.',3877),
+          ('pcos','PCOS','more','✨','1,025 prompts for PCOS.',3878),
+          ('menopause','Menopause','more','✨','1,025 prompts for Menopause.',3879),
+          ('perimenopause','Perimenopause','more','✨','1,025 prompts for Perimenopause.',3880),
+          ('menstrual-health','Menstrual Health','health-body','💪','1,025 prompts for Menstrual Health.',3881),
+          ('irregular-periods','Irregular Periods','more','✨','1,025 prompts for Irregular Periods.',3882),
+          ('period-pain','Period Pain','health-body','💪','1,025 prompts for Period Pain.',3883),
+          ('heavy-periods','Heavy Periods','more','✨','1,025 prompts for Heavy Periods.',3884),
+          ('pms','PMS','more','✨','1,025 prompts for PMS.',3885),
+          ('endometriosis','Endometriosis','more','✨','1,025 prompts for Endometriosis.',3886),
+          ('fibroids','Fibroids','more','✨','1,025 prompts for Fibroids.',3887),
+          ('ovarian-cysts','Ovarian Cysts','more','✨','1,025 prompts for Ovarian Cysts.',3888),
+          ('breast-health','Breast Health','health-body','💪','1,025 prompts for Breast Health.',3889),
+          ('cervical-health','Cervical Health','health-body','💪','1,025 prompts for Cervical Health.',3890),
+          ('vaginal-health','Vaginal Health','health-body','💪','1,025 prompts for Vaginal Health.',3891),
+          ('female-infertility','Female Infertility','more','✨','1,025 prompts for Female Infertility.',3892),
+          ('prostate-health','Prostate Health','health-body','💪','1,025 prompts for Prostate Health.',3893),
+          ('male-infertility','Male Infertility','more','✨','1,025 prompts for Male Infertility.',3894),
+          ('low-testosterone','Low Testosterone','more','✨','1,025 prompts for Low Testosterone.',3895),
+          ('erectile-dysfunction','Erectile Dysfunction','more','✨','1,025 prompts for Erectile Dysfunction.',3896),
+          ('premature-ejaculation','Premature Ejaculation','more','✨','1,025 prompts for Premature Ejaculation.',3897),
+          ('testicular-health','Testicular Health','health-body','💪','1,025 prompts for Testicular Health.',3898),
+          ('varicocele','Varicocele','more','✨','1,025 prompts for Varicocele.',3899),
+          ('andropause','Andropause (Male Menopause)','more','✨','1,025 prompts for Andropause (Male Menopause).',3900) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave156_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('fractures','plantar-fasciitis','pcos','menopause','perimenopause','menstrual-health','irregular-periods','period-pain','heavy-periods','pms','endometriosis','fibroids','ovarian-cysts','breast-health','cervical-health','vaginal-health','female-infertility','prostate-health','male-infertility','low-testosterone','erectile-dysfunction','premature-ejaculation','testicular-health','varicocele','andropause');
           COMMIT;
           EOSQL
