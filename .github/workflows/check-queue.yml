@@ -1,0 +1,45 @@
+name: insert-wave-119
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 119 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 119 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('tennis-doubles','Tennis Doubles','sports-fitness','🏅','1,025 prompts for Tennis Doubles.',2951),
+          ('tennis-serve','Tennis Serve','sports-fitness','🏅','1,025 prompts for Tennis Serve.',2952),
+          ('tennis-backhand','Tennis Backhand','sports-fitness','🏅','1,025 prompts for Tennis Backhand.',2953),
+          ('tennis-forehand','Tennis Forehand','sports-fitness','🏅','1,025 prompts for Tennis Forehand.',2954),
+          ('tennis-volley','Tennis Volley','sports-fitness','🏅','1,025 prompts for Tennis Volley.',2955),
+          ('wimbledon','Wimbledon','more','✨','1,025 prompts for Wimbledon.',2956),
+          ('french-open','French Open','learn','📚','1,025 prompts for French Open.',2957),
+          ('us-open-tennis','US Open Tennis','sports-fitness','🏅','1,025 prompts for US Open Tennis.',2958),
+          ('australian-open','Australian Open','more','✨','1,025 prompts for Australian Open.',2959),
+          ('padel','Padel','more','✨','1,025 prompts for Padel.',2960),
+          ('pickleball','Pickleball','food','🍳','1,025 prompts for Pickleball.',2961),
+          ('beach-tennis','Beach Tennis','travel-trips','✈️','1,025 prompts for Beach Tennis.',2962),
+          ('tennis-coaching','Tennis Coaching','sports-fitness','🏅','1,025 prompts for Tennis Coaching.',2963),
+          ('tennis-umpiring','Tennis Umpiring','sports-fitness','🏅','1,025 prompts for Tennis Umpiring.',2964),
+          ('racquetball','Racquetball','more','✨','1,025 prompts for Racquetball.',2965),
+          ('platform-tennis','Platform Tennis','sports-fitness','🏅','1,025 prompts for Platform Tennis.',2966),
+          ('soft-tennis','Soft Tennis','sports-fitness','🏅','1,025 prompts for Soft Tennis.',2967),
+          ('speedminton','Speedminton','more','✨','1,025 prompts for Speedminton.',2968),
+          ('frescobol','Frescobol','more','✨','1,025 prompts for Frescobol.',2969),
+          ('100m-sprint','100m Sprint','more','✨','1,025 prompts for 100m Sprint.',2970),
+          ('200m-sprint','200m Sprint','more','✨','1,025 prompts for 200m Sprint.',2971),
+          ('400m-sprint','400m Sprint','more','✨','1,025 prompts for 400m Sprint.',2972),
+          ('800m-race','800m Race','more','✨','1,025 prompts for 800m Race.',2973),
+          ('1500m-race','1500m Race','more','✨','1,025 prompts for 1500m Race.',2974),
+          ('5000m-race','5000m Race','more','✨','1,025 prompts for 5000m Race.',2975) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave119_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('tennis-doubles','tennis-serve','tennis-backhand','tennis-forehand','tennis-volley','wimbledon','french-open','us-open-tennis','australian-open','padel','pickleball','beach-tennis','tennis-coaching','tennis-umpiring','racquetball','platform-tennis','soft-tennis','speedminton','frescobol','100m-sprint','200m-sprint','400m-sprint','800m-race','1500m-race','5000m-race');
+          COMMIT;
+          EOSQL
