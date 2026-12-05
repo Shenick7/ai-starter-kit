@@ -1,4 +1,4 @@
-name: insert-wave-235
+name: insert-wave-337
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 235 category rows
+      - name: Insert Wave 337 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 235 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 337 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('bank-account-types','Bank Account Types Guide','money','💰','1,025 prompts for Bank Account Types Guide.',5851),
-          ('nre-account','NRE Account Guide','money','💰','1,025 prompts for NRE Account Guide.',5852),
-          ('nro-account','NRO Account Guide','money','💰','1,025 prompts for NRO Account Guide.',5853),
-          ('minor-bank-account','Minor Bank Account Guide','money','💰','1,025 prompts for Minor Bank Account Guide.',5854),
-          ('senior-citizen-banking','Senior Citizen Banking Basics','more','✨','1,025 prompts for Senior Citizen Banking Basics.',5855),
-          ('women-banking','Women Banking Benefits','more','✨','1,025 prompts for Women Banking Benefits.',5856),
-          ('student-banking','Student Banking Basics','more','✨','1,025 prompts for Student Banking Basics.',5857),
-          ('zero-balance-account','Zero Balance Account Guide','money','💰','1,025 prompts for Zero Balance Account Guide.',5858),
-          ('banking-ombudsman','Banking Ombudsman Guide','more','✨','1,025 prompts for Banking Ombudsman Guide.',5859),
-          ('cheque-bounce','Cheque Bounce Guide','more','✨','1,025 prompts for Cheque Bounce Guide.',5860),
-          ('dormant-account','Dormant Account Guide','money','💰','1,025 prompts for Dormant Account Guide.',5861),
-          ('bank-charges','Bank Charges Explained','more','✨','1,025 prompts for Bank Charges Explained.',5862),
-          ('sms-alerts-banking','SMS Alerts Banking Basics','more','✨','1,025 prompts for SMS Alerts Banking Basics.',5863),
-          ('demand-draft','Demand Draft Guide','more','✨','1,025 prompts for Demand Draft Guide.',5864),
-          ('locker-rental','Bank Locker Rental Guide','more','✨','1,025 prompts for Bank Locker Rental Guide.',5865),
-          ('forex-card','Forex Card Guide','more','✨','1,025 prompts for Forex Card Guide.',5866),
-          ('international-payments','International Payments Basics','more','✨','1,025 prompts for International Payments Basics.',5867),
-          ('prepaid-card-basics','Prepaid Card Basics','learn','📚','1,025 prompts for Prepaid Card Basics.',5868),
-          ('currency-exchange','Currency Exchange Basics','more','✨','1,025 prompts for Currency Exchange Basics.',5869),
-          ('silver-investment','Silver Investment Basics','money','💰','1,025 prompts for Silver Investment Basics.',5870),
-          ('platinum-investment','Platinum Investment Basics','money','💰','1,025 prompts for Platinum Investment Basics.',5871),
-          ('real-estate-investing','Real Estate Investing Basics','money','💰','1,025 prompts for Real Estate Investing Basics.',5872),
-          ('land-investment','Land Investment Basics','money','💰','1,025 prompts for Land Investment Basics.',5873),
-          ('commercial-property-investing','Commercial Property Investing','money','💰','1,025 prompts for Commercial Property Investing.',5874),
-          ('home-buying-guide','Home Buying Guide','home','🏠','1,025 prompts for Home Buying Guide.',5875) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave235_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('bank-account-types','nre-account','nro-account','minor-bank-account','senior-citizen-banking','women-banking','student-banking','zero-balance-account','banking-ombudsman','cheque-bounce','dormant-account','bank-charges','sms-alerts-banking','demand-draft','locker-rental','forex-card','international-payments','prepaid-card-basics','currency-exchange','silver-investment','platinum-investment','real-estate-investing','land-investment','commercial-property-investing','home-buying-guide');
+          ('coorg-saree-drape','Coorg Saree Drape','more','✨','1,025 prompts for Coorg Saree Drape.',8401),
+          ('seedha-pallu-drape','Seedha Pallu Drape','more','✨','1,025 prompts for Seedha Pallu Drape.',8402),
+          ('ulta-pallu-drape','Ulta Pallu Drape','more','✨','1,025 prompts for Ulta Pallu Drape.',8403),
+          ('lehenga-saree-drape','Lehenga Saree Drape','more','✨','1,025 prompts for Lehenga Saree Drape.',8404),
+          ('pre-stitched-saree','Pre-Stitched Saree','more','✨','1,025 prompts for Pre-Stitched Saree.',8405),
+          ('saree-blouse-styles','Saree Blouse Styles','more','✨','1,025 prompts for Saree Blouse Styles.',8406),
+          ('saree-pleating-tips','Saree Pleating Tips','more','✨','1,025 prompts for Saree Pleating Tips.',8407),
+          ('saree-for-petite-women','Saree for Petite Women','life','🌱','1,025 prompts for Saree for Petite Women.',8408),
+          ('cotton-saree-styling','Cotton Saree Styling','more','✨','1,025 prompts for Cotton Saree Styling.',8409),
+          ('silk-saree-styling','Silk Saree Styling','more','✨','1,025 prompts for Silk Saree Styling.',8410),
+          ('chiffon-saree-styling','Chiffon Saree Styling','more','✨','1,025 prompts for Chiffon Saree Styling.',8411),
+          ('georgette-saree-styling','Georgette Saree Styling','more','✨','1,025 prompts for Georgette Saree Styling.',8412),
+          ('handloom-saree-guide','Handloom Saree Guide','more','✨','1,025 prompts for Handloom Saree Guide.',8413),
+          ('saree-accessories','Saree Accessories','more','✨','1,025 prompts for Saree Accessories.',8414),
+          ('kurta-styles','Kurta Styles','more','✨','1,025 prompts for Kurta Styles.',8415),
+          ('anarkali-kurta','Anarkali Kurta','more','✨','1,025 prompts for Anarkali Kurta.',8416),
+          ('straight-kurta','Straight Kurta','more','✨','1,025 prompts for Straight Kurta.',8417),
+          ('a-line-kurta','A-Line Kurta','more','✨','1,025 prompts for A-Line Kurta.',8418),
+          ('angrakha-kurta','Angrakha Kurta','more','✨','1,025 prompts for Angrakha Kurta.',8419),
+          ('short-kurta','Short Kurta','more','✨','1,025 prompts for Short Kurta.',8420),
+          ('long-kurta','Long Kurta','more','✨','1,025 prompts for Long Kurta.',8421),
+          ('kurti-styling','Kurti Styling','more','✨','1,025 prompts for Kurti Styling.',8422),
+          ('pathani-kurta','Pathani Kurta','more','✨','1,025 prompts for Pathani Kurta.',8423),
+          ('kurta-fabrics','Kurta Fabrics','more','✨','1,025 prompts for Kurta Fabrics.',8424),
+          ('kurta-for-summer','Kurta for Summer','more','✨','1,025 prompts for Kurta for Summer.',8425) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave337_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('coorg-saree-drape','seedha-pallu-drape','ulta-pallu-drape','lehenga-saree-drape','pre-stitched-saree','saree-blouse-styles','saree-pleating-tips','saree-for-petite-women','cotton-saree-styling','silk-saree-styling','chiffon-saree-styling','georgette-saree-styling','handloom-saree-guide','saree-accessories','kurta-styles','anarkali-kurta','straight-kurta','a-line-kurta','angrakha-kurta','short-kurta','long-kurta','kurti-styling','pathani-kurta','kurta-fabrics','kurta-for-summer');
           COMMIT;
           EOSQL
