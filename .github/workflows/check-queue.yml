@@ -1,8 +1,8 @@
-name: Insert hindustani repaired category row (one-off INSERT)
+name: Insert jaunsari repaired category row (one-off INSERT)
 
-# One-off INSERT: add repaired wave-3 category hindustani-language to
+# One-off INSERT: add repaired wave-2 category jaunsari-language to
 # prompt_categories. Passes auto-check (exit 0, both modes, max Jaccard
-# 0.4906) after repair but has no category row, so
+# 0.4407) after repair but has no category row, so
 # publish-one-category.py refuses it.
 # parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
 # Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
@@ -14,18 +14,18 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-hindustani:
+  insert-jaunsari:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert hindustani repaired category row
+      - name: Insert jaunsari repaired category row
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('hindustani-language', 'Hindustani Language', 'learn', '🗣️', 'Learn the shared Hindi-Urdu language understood across north India.', 73)
+          ('jaunsari-language', 'Jaunsari Language', 'learn', '🗣️', 'Learn the language spoken in the Jaunsar-Bawar region of Uttarakhand.', 31)
           ON CONFLICT (slug) DO NOTHING;
-          SELECT 'hindustani_inserted=' || count(*) FROM prompt_categories WHERE slug = 'hindustani-language';
-          SELECT 'hindustani_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'hindustani-language';
+          SELECT 'jaunsari_inserted=' || count(*) FROM prompt_categories WHERE slug = 'jaunsari-language';
+          SELECT 'jaunsari_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'jaunsari-language';
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
