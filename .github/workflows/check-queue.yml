@@ -1,0 +1,45 @@
+name: insert-wave-28
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 28 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 28 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('doi-machh','Doi Machh','more','✨','1,025 prompts for Doi Machh.',676),
+          ('katal-kalia','Katal Kalia','more','✨','1,025 prompts for Katal Kalia.',677),
+          ('pabda-jhol','Pabda Jhol','more','✨','1,025 prompts for Pabda Jhol.',678),
+          ('tangra-jhol','Tangra Jhol','more','✨','1,025 prompts for Tangra Jhol.',679),
+          ('moong-dal-dosa','Moong Dal Dosa','more','✨','1,025 prompts for Moong Dal Dosa.',680),
+          ('ghugni','Ghugni','more','✨','1,025 prompts for Ghugni.',681),
+          ('jhalmuri','Jhalmuri','more','✨','1,025 prompts for Jhalmuri.',682),
+          ('aloo-kabli','Aloo Kabli','more','✨','1,025 prompts for Aloo Kabli.',683),
+          ('chicken-kathi-roll','Chicken Kathi Roll','more','✨','1,025 prompts for Chicken Kathi Roll.',684),
+          ('egg-kathi-roll','Egg Kathi Roll','more','✨','1,025 prompts for Egg Kathi Roll.',685),
+          ('fish-fry-kolkata','Kolkata Fish Fry','more','✨','1,025 prompts for Kolkata Fish Fry.',686),
+          ('fish-kabiraji','Fish Kabiraji','more','✨','1,025 prompts for Fish Kabiraji.',687),
+          ('mutton-chaap','Mutton Chaap','more','✨','1,025 prompts for Mutton Chaap.',688),
+          ('rezala','Rezala','more','✨','1,025 prompts for Rezala.',689),
+          ('biryani-kolkata','Kolkata Biryani','more','✨','1,025 prompts for Kolkata Biryani.',690),
+          ('pakala-bhata','Pakhala Bhata','more','✨','1,025 prompts for Pakhala Bhata.',691),
+          ('dahi-pakhala','Dahi Pakhala','more','✨','1,025 prompts for Dahi Pakhala.',692),
+          ('dalma','Dalma','more','✨','1,025 prompts for Dalma.',693),
+          ('santula','Santula','more','✨','1,025 prompts for Santula.',694),
+          ('besara','Besara','more','✨','1,025 prompts for Besara.',695),
+          ('mahura','Mahura','more','✨','1,025 prompts for Mahura.',696),
+          ('kanika','Kanika','more','✨','1,025 prompts for Kanika.',697),
+          ('khichdi-odia','Odia Khichdi','more','✨','1,025 prompts for Odia Khichdi.',698),
+          ('chhena-poda','Chhena Poda','more','✨','1,025 prompts for Chhena Poda.',699),
+          ('rasabali','Rasabali','more','✨','1,025 prompts for Rasabali.',700) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave28_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('doi-machh','katal-kalia','pabda-jhol','tangra-jhol','moong-dal-dosa','ghugni','jhalmuri','aloo-kabli','chicken-kathi-roll','egg-kathi-roll','fish-fry-kolkata','fish-kabiraji','mutton-chaap','rezala','biryani-kolkata','pakala-bhata','dahi-pakhala','dalma','santula','besara','mahura','kanika','khichdi-odia','chhena-poda','rasabali');
+          COMMIT;
+          EOSQL
