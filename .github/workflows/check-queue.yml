@@ -1,0 +1,45 @@
+name: insert-wave-192
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 192 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 192 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('karla-caves','Karla Caves','more','✨','1,025 prompts for Karla Caves.',4776),
+          ('bhaja-caves','Bhaja Caves','more','✨','1,025 prompts for Bhaja Caves.',4777),
+          ('bedse-caves','Bedse Caves','more','✨','1,025 prompts for Bedse Caves.',4778),
+          ('pandavleni-caves','Pandavleni Caves','more','✨','1,025 prompts for Pandavleni Caves.',4779),
+          ('mahakali-caves','Mahakali Caves','more','✨','1,025 prompts for Mahakali Caves.',4780),
+          ('mandapeshwar-caves','Mandapeshwar Caves','more','✨','1,025 prompts for Mandapeshwar Caves.',4781),
+          ('pataleshwar-caves','Pataleshwar Cave Temple','more','✨','1,025 prompts for Pataleshwar Cave Temple.',4782),
+          ('lomas-rishi-cave','Lomas Rishi Cave','more','✨','1,025 prompts for Lomas Rishi Cave.',4783),
+          ('barabar-caves','Barabar Caves','more','✨','1,025 prompts for Barabar Caves.',4784),
+          ('udayagiri-caves-mp','Udayagiri Caves','more','✨','1,025 prompts for Udayagiri Caves.',4785),
+          ('khandagiri-caves','Khandagiri Caves','more','✨','1,025 prompts for Khandagiri Caves.',4786),
+          ('udayagiri-caves-odisha','Udayagiri Caves Odisha','more','✨','1,025 prompts for Udayagiri Caves Odisha.',4787),
+          ('badami-caves','Badami Caves','more','✨','1,025 prompts for Badami Caves.',4788),
+          ('borra-caves','Borra Caves','more','✨','1,025 prompts for Borra Caves.',4789),
+          ('arvalem-caves','Arvalem Caves','more','✨','1,025 prompts for Arvalem Caves.',4790),
+          ('mawsmai-cave','Mawsmai Cave','more','✨','1,025 prompts for Mawsmai Cave.',4791),
+          ('krem-liat-prah','Krem Liat Prah Cave','more','✨','1,025 prompts for Krem Liat Prah Cave.',4792),
+          ('patal-bhuvaneshwar-cave','Patal Bhuvaneshwar Cave','more','✨','1,025 prompts for Patal Bhuvaneshwar Cave.',4793),
+          ('junagadh-caves','Junagadh Buddhist Caves','more','✨','1,025 prompts for Junagadh Buddhist Caves.',4794),
+          ('khapra-kodiya-caves','Khapra Kodiya Caves','more','✨','1,025 prompts for Khapra Kodiya Caves.',4795),
+          ('baba-pyare-caves','Baba Pyare Caves','more','✨','1,025 prompts for Baba Pyare Caves.',4796),
+          ('havelock-island','Havelock Island','more','✨','1,025 prompts for Havelock Island.',4797),
+          ('neil-island','Neil Island','more','✨','1,025 prompts for Neil Island.',4798),
+          ('ross-island','Ross Island','more','✨','1,025 prompts for Ross Island.',4799),
+          ('north-bay-island','North Bay Island','more','✨','1,025 prompts for North Bay Island.',4800) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave192_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('karla-caves','bhaja-caves','bedse-caves','pandavleni-caves','mahakali-caves','mandapeshwar-caves','pataleshwar-caves','lomas-rishi-cave','barabar-caves','udayagiri-caves-mp','khandagiri-caves','udayagiri-caves-odisha','badami-caves','borra-caves','arvalem-caves','mawsmai-cave','krem-liat-prah','patal-bhuvaneshwar-cave','junagadh-caves','khapra-kodiya-caves','baba-pyare-caves','havelock-island','neil-island','ross-island','north-bay-island');
+          COMMIT;
+          EOSQL
