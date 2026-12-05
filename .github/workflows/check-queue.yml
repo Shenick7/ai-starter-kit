@@ -1,12 +1,8 @@
-name: Insert multilingual-kids category row (one-off INSERT)
+name: Check ingest queue (one-off read-only)
 
-# One-off INSERT: add multilingual-kids (entry 341, wave 14) to
-# prompt_categories. File now PASSES auto-check (both modes, max Jaccard
-# 0.4902) after repair; it has no category row yet, so
-# publish-one-category.py refuses it. parent_slug='more' per exact
-# groupForSlug regexes (no rule matches 'multilingual-kids').
-# Uses ON CONFLICT DO NOTHING so re-running is safe.
-# Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+# Sweeper queue check: generic totals only. Temp branch only.
+# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+# Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
 on:
   push:
@@ -14,18 +10,19 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-multilingual-kids:
+  check-queue:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert multilingual-kids category row
+      - name: Queue totals + prompts rows (read-only)
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('multilingual-kids','Multilingual Kids','more','👧','Help your child grow up speaking more than one language.',341)
-          ON CONFLICT (slug) DO NOTHING;
-          SELECT 'mk_inserted=' || count(*) FROM prompt_categories WHERE slug='multilingual-kids';
-          SELECT 'mk_parent=' || parent_slug FROM prompt_categories WHERE slug='multilingual-kids';
-          SQL
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'prompts_rows=' || count(*) FROM prompts WHERE NOT retired;
+          SELECT 'failed_recent=' || batch_id || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          ROLLBACK;
+          EOSQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
