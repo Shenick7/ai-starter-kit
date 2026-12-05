@@ -1,0 +1,45 @@
+name: insert-wave-109
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 109 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 109 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('agniveer-army','Agniveer Army','more','✨','1,025 prompts for Agniveer Army.',2701),
+          ('agniveer-navy','Agniveer Navy','more','✨','1,025 prompts for Agniveer Navy.',2702),
+          ('agniveer-airforce','Agniveer Air Force','more','✨','1,025 prompts for Agniveer Air Force.',2703),
+          ('coast-guard-exam','Coast Guard Exam','learn','📚','1,025 prompts for Coast Guard Exam.',2704),
+          ('ssb-interview','SSB Interview','more','✨','1,025 prompts for SSB Interview.',2705),
+          ('territorial-army','Territorial Army','more','✨','1,025 prompts for Territorial Army.',2706),
+          ('ncc-certificate','NCC Certificate','life','🌱','1,025 prompts for NCC Certificate.',2707),
+          ('navy-mr-exam','Navy MR Exam','learn','📚','1,025 prompts for Navy MR Exam.',2708),
+          ('airforce-xy-group','Air Force X and Y Group','more','✨','1,025 prompts for Air Force X and Y Group.',2709),
+          ('police-constable-exam','Police Constable Exam','learn','📚','1,025 prompts for Police Constable Exam.',2710),
+          ('police-si-exam','Police SI Exam','learn','📚','1,025 prompts for Police SI Exam.',2711),
+          ('delhi-police-exam','Delhi Police Exam','learn','📚','1,025 prompts for Delhi Police Exam.',2712),
+          ('up-police-exam','UP Police Exam','learn','📚','1,025 prompts for UP Police Exam.',2713),
+          ('forest-guard-exam','Forest Guard Exam','learn','📚','1,025 prompts for Forest Guard Exam.',2714),
+          ('post-office-jobs','Post Office Jobs','more','✨','1,025 prompts for Post Office Jobs.',2715),
+          ('fci-exam','FCI Exam','learn','📚','1,025 prompts for FCI Exam.',2716),
+          ('epfo-exam','EPFO Exam','learn','📚','1,025 prompts for EPFO Exam.',2717),
+          ('esic-exam','ESIC Exam','learn','📚','1,025 prompts for ESIC Exam.',2718),
+          ('intelligence-bureau-exam','Intelligence Bureau Exam','learn','📚','1,025 prompts for Intelligence Bureau Exam.',2719),
+          ('income-tax-exam','Income Tax Exam','money','💰','1,025 prompts for Income Tax Exam.',2720),
+          ('customs-exam','Customs Exam','learn','📚','1,025 prompts for Customs Exam.',2721),
+          ('ctet-exam','CTET Exam','learn','📚','1,025 prompts for CTET Exam.',2722),
+          ('tet-exam','TET Exam','learn','📚','1,025 prompts for TET Exam.',2723),
+          ('uptet','UPTET','more','✨','1,025 prompts for UPTET.',2724),
+          ('tntet','TNTET','more','✨','1,025 prompts for TNTET.',2725) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave109_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('agniveer-army','agniveer-navy','agniveer-airforce','coast-guard-exam','ssb-interview','territorial-army','ncc-certificate','navy-mr-exam','airforce-xy-group','police-constable-exam','police-si-exam','delhi-police-exam','up-police-exam','forest-guard-exam','post-office-jobs','fci-exam','epfo-exam','esic-exam','intelligence-bureau-exam','income-tax-exam','customs-exam','ctet-exam','tet-exam','uptet','tntet');
+          COMMIT;
+          EOSQL
