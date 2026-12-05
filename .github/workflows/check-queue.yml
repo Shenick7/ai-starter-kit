@@ -1,0 +1,45 @@
+name: insert-wave-144
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 144 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 144 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('bamboo-flute-making','Bamboo Flute Making','create','🎨','1,025 prompts for Bamboo Flute Making.',3576),
+          ('bamboo-wall-art','Bamboo Wall Art','create','🎨','1,025 prompts for Bamboo Wall Art.',3577),
+          ('rag-doll-making','Rag Doll Making','more','✨','1,025 prompts for Rag Doll Making.',3578),
+          ('waldorf-doll-making','Waldorf Doll Making','more','✨','1,025 prompts for Waldorf Doll Making.',3579),
+          ('peg-doll-making','Peg Doll Making','more','✨','1,025 prompts for Peg Doll Making.',3580),
+          ('sock-doll-making','Sock Doll Making','more','✨','1,025 prompts for Sock Doll Making.',3581),
+          ('finger-puppet-making','Finger Puppet Making','life','🌱','1,025 prompts for Finger Puppet Making.',3582),
+          ('glove-puppet-making','Glove Puppet Making','life','🌱','1,025 prompts for Glove Puppet Making.',3583),
+          ('shadow-puppet-making','Shadow Puppet Making','life','🌱','1,025 prompts for Shadow Puppet Making.',3584),
+          ('marionette-making','Marionette Making','more','✨','1,025 prompts for Marionette Making.',3585),
+          ('rod-puppet-making','Rod Puppet Making','life','🌱','1,025 prompts for Rod Puppet Making.',3586),
+          ('teddy-bear-making','Teddy Bear Making','more','✨','1,025 prompts for Teddy Bear Making.',3587),
+          ('soft-toy-animal-making','Soft Toy Animals','more','✨','1,025 prompts for Soft Toy Animals.',3588),
+          ('yarn-doll-making','Yarn Doll Making','more','✨','1,025 prompts for Yarn Doll Making.',3589),
+          ('cloth-doll-making','Cloth Doll Making','more','✨','1,025 prompts for Cloth Doll Making.',3590),
+          ('paper-doll-making','Paper Doll Making','more','✨','1,025 prompts for Paper Doll Making.',3591),
+          ('furniture-restoration','Furniture Restoration','more','✨','1,025 prompts for Furniture Restoration.',3592),
+          ('pallet-furniture','Pallet Furniture Projects','more','✨','1,025 prompts for Pallet Furniture Projects.',3593),
+          ('furniture-upcycling','Furniture Upcycling','sports-fitness','🏅','1,025 prompts for Furniture Upcycling.',3594),
+          ('decoupage-craft','Decoupage','more','✨','1,025 prompts for Decoupage.',3595),
+          ('diy-wall-shelves','DIY Wall Shelves','more','✨','1,025 prompts for DIY Wall Shelves.',3596),
+          ('diy-home-decor','DIY Home Decor','home','🏠','1,025 prompts for DIY Home Decor.',3597),
+          ('diy-lamps','DIY Lamps','more','✨','1,025 prompts for DIY Lamps.',3598),
+          ('diy-planters','DIY Planters','more','✨','1,025 prompts for DIY Planters.',3599),
+          ('diy-birdhouses','DIY Birdhouses','more','✨','1,025 prompts for DIY Birdhouses.',3600) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave144_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('bamboo-flute-making','bamboo-wall-art','rag-doll-making','waldorf-doll-making','peg-doll-making','sock-doll-making','finger-puppet-making','glove-puppet-making','shadow-puppet-making','marionette-making','rod-puppet-making','teddy-bear-making','soft-toy-animal-making','yarn-doll-making','cloth-doll-making','paper-doll-making','furniture-restoration','pallet-furniture','furniture-upcycling','decoupage-craft','diy-wall-shelves','diy-home-decor','diy-lamps','diy-planters','diy-birdhouses');
+          COMMIT;
+          EOSQL
