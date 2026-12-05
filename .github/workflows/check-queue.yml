@@ -1,6 +1,6 @@
-name: Check category rows (one-off read-only)
+name: Check ingest queue (one-off read-only)
 
-# Sweeper rows check: count prompt_categories rows for frontier waves.
+# One-off read-only: wave-7 drain check + queue totals.
 # Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 # Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
@@ -14,17 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Category rows per wave (read-only)
+      - name: Wave 7 categories + queue (read-only)
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
-          SELECT 'wave100_rows=' || count(*) FROM prompt_categories WHERE slug IN ('cbse-sample-papers','board-exam-timetable','board-exam-results','compartment-exams','algebra','geometry','trigonometry','calculus','arithmetic','mensuration','number-system','probability','linear-equations','quadratic-equations','coordinate-geometry','vectors','matrices','differential-equations','integral-calculus','sets-functions','logarithms','sequences-series','fractions-decimals','ratio-proportion','percentages');
-          SELECT 'wave101_rows=' || count(*) FROM prompt_categories WHERE slug IN ('profit-loss','simple-interest','compound-interest','averages','mechanics','optics','electricity-magnetism','modern-physics','waves-sound','heat-thermodynamics','gravitation','current-electricity','magnetic-effects','semiconductors','atomic-structure','laws-of-motion','work-energy-power','light-reflection','refraction-lenses','electrostatics','kinematics','rotational-motion','organic-chemistry','inorganic-chemistry','physical-chemistry');
-          SELECT 'wave102_rows=' || count(*) FROM prompt_categories WHERE slug IN ('chemical-bonding','periodic-table','carbon-compounds','electrochemistry','chemical-reactions','mole-concept','solutions-chemistry','hydrocarbons','alcohols-ethers','aldehydes-ketones','polymers','environmental-chemistry','chemical-equilibrium','human-anatomy','cell-biology','plant-biology','human-physiology','ecology','microbiology','biotechnology','reproduction-biology','heredity','life-processes','control-coordination','photosynthesis');
-          SELECT 'wave28_rows=' || count(*) FROM prompt_categories WHERE slug IN ('doi-machh','katal-kalia','pabda-jhol','tangra-jhol','moong-dal-dosa','ghugni','jhalmuri','aloo-kabli','chicken-kathi-roll','egg-kathi-roll','fish-fry-kolkata','fish-kabiraji','mutton-chaap','rezala','biryani-kolkata','pakala-bhata','dahi-pakhala','dalma','santula','besara','mahura','kanika','khichdi-odia','chhena-poda','rasabali');
-          SELECT 'wave112_rows=' || count(*) FROM prompt_categories WHERE slug IN ('bba','bca','btech-cse','btech-ece','btech-mechanical','btech-civil','btech-electrical','btech-it','mbbs','bds','bams','bhms','mba','mcom','msc-maths','msc-physics','ma-english','mca','mtech','llb','ba-llb','barch','bdes','bfa','bpharm');
-          SELECT 'wave195_rows=' || count(*) FROM prompt_categories WHERE slug IN ('tripura-travel','uttar-pradesh-travel','daman-diu-travel','lakshadweep-travel','dadra-nagar-haveli-travel','malabar-travel','vidarbha-travel','marathwada-travel','rayalaseema-travel','coastal-andhra-travel','bundelkhand-travel','avadh-travel','purvanchal-travel','shekhawati-travel','mewar-travel','marwar-travel','panch-kedar','panch-badri','panch-prayag','sapta-puri','shakti-peetha-yatra','navagraha-temples-tamil-nadu','pancha-bhoota-sthalam','panch-kailash','buddhist-circuit');
-          SELECT 'wave297_rows=' || count(*) FROM prompt_categories WHERE slug IN ('kollywood-cinema','mollywood-cinema','sandalwood-cinema','hollywood-cinema','bengali-cinema','marathi-cinema','punjabi-cinema','gujarati-cinema','bhojpuri-cinema','odia-cinema','assamese-cinema','south-indian-cinema','indian-cinema-history','world-cinema','korean-cinema','japanese-cinema','chinese-cinema','french-cinema','british-cinema','documentary-films','short-films','animated-films','horror-films','thriller-films','romantic-films');
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('ukrainian-language','slovak-language','ladino-language','breton-language','neapolitan-language','faroese-language','scottish-gaelic-language','manx-language','latin-language','sicilian-language','frisian-language','low-german-language','romani-language') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'failed_recent=' || batch_id || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
           ROLLBACK;
           EOSQL
         env:
