@@ -1,4 +1,4 @@
-name: insert-wave-352
+name: insert-wave-84
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 352 category rows
+      - name: Insert Wave 84 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 352 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 84 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('betwa-river','River Betwa','more','✨','1,025 prompts for River Betwa.',8776),
-          ('ghaghra-river','River Ghaghra','more','✨','1,025 prompts for River Ghaghra.',8777),
-          ('gandak-river','River Gandak','more','✨','1,025 prompts for River Gandak.',8778),
-          ('kosi-river','River Kosi','more','✨','1,025 prompts for River Kosi.',8779),
-          ('jhelum-river','River Jhelum','more','✨','1,025 prompts for River Jhelum.',8780),
-          ('chenab-river','River Chenab','more','✨','1,025 prompts for River Chenab.',8781),
-          ('ravi-river','River Ravi','more','✨','1,025 prompts for River Ravi.',8782),
-          ('beas-river','River Beas','more','✨','1,025 prompts for River Beas.',8783),
-          ('sutlej-river','River Sutlej','more','✨','1,025 prompts for River Sutlej.',8784),
-          ('luni-river','River Luni','more','✨','1,025 prompts for River Luni.',8785),
-          ('vaigai-river','River Vaigai','more','✨','1,025 prompts for River Vaigai.',8786),
-          ('tungabhadra-river','River Tungabhadra','more','✨','1,025 prompts for River Tungabhadra.',8787),
-          ('damodar-river','River Damodar','more','✨','1,025 prompts for River Damodar.',8788),
-          ('teesta-river','River Teesta','more','✨','1,025 prompts for River Teesta.',8789),
-          ('periyar-river','River Periyar','more','✨','1,025 prompts for River Periyar.',8790),
-          ('mahi-river','River Mahi','more','✨','1,025 prompts for River Mahi.',8791),
-          ('penna-river','River Penna','more','✨','1,025 prompts for River Penna.',8792),
-          ('zanskar-range','Zanskar Range','more','✨','1,025 prompts for Zanskar Range.',8793),
-          ('baba-budan-hills','Baba Budan Hills','more','✨','1,025 prompts for Baba Budan Hills.',8794),
-          ('eastern-ghats','Eastern Ghats','more','✨','1,025 prompts for Eastern Ghats.',8795),
-          ('aravalli-range','Aravalli Range','more','✨','1,025 prompts for Aravalli Range.',8796),
-          ('vindhya-range','Vindhya Range','more','✨','1,025 prompts for Vindhya Range.',8797),
-          ('satpura-range','Satpura Range','more','✨','1,025 prompts for Satpura Range.',8798),
-          ('karakoram-range','Karakoram Range','more','✨','1,025 prompts for Karakoram Range.',8799),
-          ('pir-panjal-range','Pir Panjal Range','more','✨','1,025 prompts for Pir Panjal Range.',8800) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave352_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('betwa-river','ghaghra-river','gandak-river','kosi-river','jhelum-river','chenab-river','ravi-river','beas-river','sutlej-river','luni-river','vaigai-river','tungabhadra-river','damodar-river','teesta-river','periyar-river','mahi-river','penna-river','zanskar-range','baba-budan-hills','eastern-ghats','aravalli-range','vindhya-range','satpura-range','karakoram-range','pir-panjal-range');
+          ('3d-artist','3D Artist','create','🎨','1,025 prompts for 3D Artist.',2076),
+          ('vfx-artist','VFX Artist','create','🎨','1,025 prompts for VFX Artist.',2077),
+          ('video-editor','Video Editor','create','🎨','1,025 prompts for Video Editor.',2078),
+          ('sound-designer','Sound Designer','create','🎨','1,025 prompts for Sound Designer.',2079),
+          ('it-trainer','IT Trainer','more','✨','1,025 prompts for IT Trainer.',2080),
+          ('computer-operator','Computer Operator','more','✨','1,025 prompts for Computer Operator.',2081),
+          ('data-entry-operator','Data Entry Operator','more','✨','1,025 prompts for Data Entry Operator.',2082),
+          ('network-administrator','Network Administrator','more','✨','1,025 prompts for Network Administrator.',2083),
+          ('system-administrator','System Administrator','more','✨','1,025 prompts for System Administrator.',2084),
+          ('cloud-architect','Cloud Architect','more','✨','1,025 prompts for Cloud Architect.',2085),
+          ('solutions-architect','Solutions Architect','more','✨','1,025 prompts for Solutions Architect.',2086),
+          ('security-engineer','Security Engineer','home','🏠','1,025 prompts for Security Engineer.',2087),
+          ('site-reliability-engineer','Site Reliability Engineer','more','✨','1,025 prompts for Site Reliability Engineer.',2088),
+          ('blockchain-developer','Blockchain Developer','more','✨','1,025 prompts for Blockchain Developer.',2089),
+          ('ar-vr-developer','AR VR Developer','more','✨','1,025 prompts for AR VR Developer.',2090),
+          ('ios-developer','iOS Developer','more','✨','1,025 prompts for iOS Developer.',2091),
+          ('android-developer','Android Developer','more','✨','1,025 prompts for Android Developer.',2092),
+          ('flutter-developer','Flutter Developer','more','✨','1,025 prompts for Flutter Developer.',2093),
+          ('react-developer','React Developer','more','✨','1,025 prompts for React Developer.',2094),
+          ('python-developer','Python Developer','more','✨','1,025 prompts for Python Developer.',2095),
+          ('java-developer','Java Developer','more','✨','1,025 prompts for Java Developer.',2096),
+          ('dotnet-developer','.NET Developer','more','✨','1,025 prompts for .NET Developer.',2097),
+          ('php-developer','PHP Developer','more','✨','1,025 prompts for PHP Developer.',2098),
+          ('wordpress-developer','WordPress Developer','more','✨','1,025 prompts for WordPress Developer.',2099),
+          ('shopify-developer','Shopify Developer','money','💰','1,025 prompts for Shopify Developer.',2100) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave84_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('3d-artist','vfx-artist','video-editor','sound-designer','it-trainer','computer-operator','data-entry-operator','network-administrator','system-administrator','cloud-architect','solutions-architect','security-engineer','site-reliability-engineer','blockchain-developer','ar-vr-developer','ios-developer','android-developer','flutter-developer','react-developer','python-developer','java-developer','dotnet-developer','php-developer','wordpress-developer','shopify-developer');
           COMMIT;
           EOSQL
