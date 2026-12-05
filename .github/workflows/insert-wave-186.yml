@@ -1,0 +1,45 @@
+name: insert-wave-186
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 186 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 186 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('tso-moriri-lake','Tso Moriri Lake','more','✨','1,025 prompts for Tso Moriri Lake.',4626),
+          ('chandratal-lake','Chandratal Lake','more','✨','1,025 prompts for Chandratal Lake.',4627),
+          ('gurudongmar-lake','Gurudongmar Lake','more','✨','1,025 prompts for Gurudongmar Lake.',4628),
+          ('tsomgo-lake','Tsomgo Lake','more','✨','1,025 prompts for Tsomgo Lake.',4629),
+          ('khecheopalri-lake','Khecheopalri Lake','more','✨','1,025 prompts for Khecheopalri Lake.',4630),
+          ('loktak-lake','Loktak Lake','more','✨','1,025 prompts for Loktak Lake.',4631),
+          ('chilika-lake','Chilika Lake','more','✨','1,025 prompts for Chilika Lake.',4632),
+          ('kolleru-lake','Kolleru Lake','more','✨','1,025 prompts for Kolleru Lake.',4633),
+          ('pulicat-lake','Pulicat Lake','more','✨','1,025 prompts for Pulicat Lake.',4634),
+          ('vembanad-lake','Vembanad Lake','more','✨','1,025 prompts for Vembanad Lake.',4635),
+          ('ashtamudi-lake','Ashtamudi Lake','more','✨','1,025 prompts for Ashtamudi Lake.',4636),
+          ('periyar-lake','Periyar Lake','more','✨','1,025 prompts for Periyar Lake.',4637),
+          ('vellayani-lake','Vellayani Lake','more','✨','1,025 prompts for Vellayani Lake.',4638),
+          ('bhojtal-lake','Bhojtal Lake','more','✨','1,025 prompts for Bhojtal Lake.',4639),
+          ('upper-lake-bhopal','Upper Lake Bhopal','more','✨','1,025 prompts for Upper Lake Bhopal.',4640),
+          ('nalsarovar-lake','Nalsarovar Lake','more','✨','1,025 prompts for Nalsarovar Lake.',4641),
+          ('nakki-lake','Nakki Lake','more','✨','1,025 prompts for Nakki Lake.',4642),
+          ('fateh-sagar-lake','Fateh Sagar Lake','more','✨','1,025 prompts for Fateh Sagar Lake.',4643),
+          ('pichola-lake','Lake Pichola','more','✨','1,025 prompts for Lake Pichola.',4644),
+          ('jaisamand-lake','Jaisamand Lake','more','✨','1,025 prompts for Jaisamand Lake.',4645),
+          ('raj-samand-lake','Rajsamand Lake','more','✨','1,025 prompts for Rajsamand Lake.',4646),
+          ('ana-sagar-lake','Ana Sagar Lake','more','✨','1,025 prompts for Ana Sagar Lake.',4647),
+          ('sambhar-lake','Sambhar Lake','more','✨','1,025 prompts for Sambhar Lake.',4648),
+          ('naini-lake','Naini Lake','more','✨','1,025 prompts for Naini Lake.',4649),
+          ('bhimtal-lake','Bhimtal Lake','more','✨','1,025 prompts for Bhimtal Lake.',4650) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave186_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('tso-moriri-lake','chandratal-lake','gurudongmar-lake','tsomgo-lake','khecheopalri-lake','loktak-lake','chilika-lake','kolleru-lake','pulicat-lake','vembanad-lake','ashtamudi-lake','periyar-lake','vellayani-lake','bhojtal-lake','upper-lake-bhopal','nalsarovar-lake','nakki-lake','fateh-sagar-lake','pichola-lake','jaisamand-lake','raj-samand-lake','ana-sagar-lake','sambhar-lake','naini-lake','bhimtal-lake');
+          COMMIT;
+          EOSQL
