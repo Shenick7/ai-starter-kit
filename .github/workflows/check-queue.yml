@@ -1,0 +1,45 @@
+name: insert-wave-198
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 198 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 198 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('cycling-kerala','Cycling in Kerala','sports-fitness','🏅','1,025 prompts for Cycling in Kerala.',4926),
+          ('heritage-walk-delhi','Delhi Heritage Walk','more','✨','1,025 prompts for Delhi Heritage Walk.',4927),
+          ('heritage-walk-mumbai','Mumbai Heritage Walk','more','✨','1,025 prompts for Mumbai Heritage Walk.',4928),
+          ('heritage-walk-jaipur','Jaipur Heritage Walk','more','✨','1,025 prompts for Jaipur Heritage Walk.',4929),
+          ('heritage-walk-ahmedabad','Ahmedabad Heritage Walk','more','✨','1,025 prompts for Ahmedabad Heritage Walk.',4930),
+          ('heritage-walk-kolkata','Kolkata Heritage Walk','more','✨','1,025 prompts for Kolkata Heritage Walk.',4931),
+          ('heritage-walk-chennai','Chennai Heritage Walk','more','✨','1,025 prompts for Chennai Heritage Walk.',4932),
+          ('heritage-walk-varanasi','Varanasi Heritage Walk','more','✨','1,025 prompts for Varanasi Heritage Walk.',4933),
+          ('tirathgarh-falls','Tirathgarh Falls','more','✨','1,025 prompts for Tirathgarh Falls.',4934),
+          ('new-york-city','New York City','more','✨','1,025 prompts for New York City.',4935),
+          ('tokyo-city','Tokyo','more','✨','1,025 prompts for Tokyo.',4936),
+          ('bangkok-city','Bangkok','more','✨','1,025 prompts for Bangkok.',4937),
+          ('rome-city','Rome','more','✨','1,025 prompts for Rome.',4938),
+          ('sydney-city','Sydney','more','✨','1,025 prompts for Sydney.',4939),
+          ('barcelona-city','Barcelona','more','✨','1,025 prompts for Barcelona.',4940),
+          ('amsterdam-city','Amsterdam','more','✨','1,025 prompts for Amsterdam.',4941),
+          ('berlin-city','Berlin','more','✨','1,025 prompts for Berlin.',4942),
+          ('vienna-city','Vienna','more','✨','1,025 prompts for Vienna.',4943),
+          ('prague-city','Prague','more','✨','1,025 prompts for Prague.',4944),
+          ('venice-city','Venice','more','✨','1,025 prompts for Venice.',4945),
+          ('florence-city','Florence','more','✨','1,025 prompts for Florence.',4946),
+          ('madrid-city','Madrid','more','✨','1,025 prompts for Madrid.',4947),
+          ('lisbon-city','Lisbon','more','✨','1,025 prompts for Lisbon.',4948),
+          ('athens-city','Athens','more','✨','1,025 prompts for Athens.',4949),
+          ('cairo-city','Cairo','more','✨','1,025 prompts for Cairo.',4950) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave198_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('cycling-kerala','heritage-walk-delhi','heritage-walk-mumbai','heritage-walk-jaipur','heritage-walk-ahmedabad','heritage-walk-kolkata','heritage-walk-chennai','heritage-walk-varanasi','tirathgarh-falls','new-york-city','tokyo-city','bangkok-city','rome-city','sydney-city','barcelona-city','amsterdam-city','berlin-city','vienna-city','prague-city','venice-city','florence-city','madrid-city','lisbon-city','athens-city','cairo-city');
+          COMMIT;
+          EOSQL
