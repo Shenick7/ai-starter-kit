@@ -1,0 +1,45 @@
+name: insert-wave-209
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 209 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 209 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('mallorca-island','Mallorca Island','more','✨','1,025 prompts for Mallorca Island.',5201),
+          ('tenerife-island','Tenerife Island','more','✨','1,025 prompts for Tenerife Island.',5202),
+          ('lanzarote-island','Lanzarote Island','more','✨','1,025 prompts for Lanzarote Island.',5203),
+          ('madeira-island','Madeira Island','more','✨','1,025 prompts for Madeira Island.',5204),
+          ('azores-islands','Azores Islands','more','✨','1,025 prompts for Azores Islands.',5205),
+          ('sardinia-island','Sardinia Island','more','✨','1,025 prompts for Sardinia Island.',5206),
+          ('crete-island','Crete Island','more','✨','1,025 prompts for Crete Island.',5207),
+          ('bora-bora','Bora Bora','more','✨','1,025 prompts for Bora Bora.',5208),
+          ('maui-island','Maui Island','more','✨','1,025 prompts for Maui Island.',5209),
+          ('oahu-island','Oahu Island','more','✨','1,025 prompts for Oahu Island.',5210),
+          ('aruba-island','Aruba Island','more','✨','1,025 prompts for Aruba Island.',5211),
+          ('barbados-island','Barbados Island','more','✨','1,025 prompts for Barbados Island.',5212),
+          ('gozo-island','Gozo Island','more','✨','1,025 prompts for Gozo Island.',5213),
+          ('zanzibar-island','Zanzibar Island','more','✨','1,025 prompts for Zanzibar Island.',5214),
+          ('el-nido-beaches','El Nido Beaches','travel-trips','✈️','1,025 prompts for El Nido Beaches.',5215),
+          ('coron-island','Coron Island','more','✨','1,025 prompts for Coron Island.',5216),
+          ('gili-islands','Gili Islands','more','✨','1,025 prompts for Gili Islands.',5217),
+          ('nusa-penida','Nusa Penida','more','✨','1,025 prompts for Nusa Penida.',5218),
+          ('komodo-island','Komodo Island','more','✨','1,025 prompts for Komodo Island.',5219),
+          ('raja-ampat','Raja Ampat','more','✨','1,025 prompts for Raja Ampat.',5220),
+          ('whitsunday-islands','Whitsunday Islands','more','✨','1,025 prompts for Whitsunday Islands.',5221),
+          ('waikiki-beach','Waikiki Beach','travel-trips','✈️','1,025 prompts for Waikiki Beach.',5222),
+          ('copacabana-beach','Copacabana Beach','travel-trips','✈️','1,025 prompts for Copacabana Beach.',5223),
+          ('seven-mile-beach','Seven Mile Beach','travel-trips','✈️','1,025 prompts for Seven Mile Beach.',5224),
+          ('grace-bay-beach','Grace Bay Beach','travel-trips','✈️','1,025 prompts for Grace Bay Beach.',5225) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave209_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('mallorca-island','tenerife-island','lanzarote-island','madeira-island','azores-islands','sardinia-island','crete-island','bora-bora','maui-island','oahu-island','aruba-island','barbados-island','gozo-island','zanzibar-island','el-nido-beaches','coron-island','gili-islands','nusa-penida','komodo-island','raja-ampat','whitsunday-islands','waikiki-beach','copacabana-beach','seven-mile-beach','grace-bay-beach');
+          COMMIT;
+          EOSQL
