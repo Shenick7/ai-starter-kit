@@ -1,0 +1,45 @@
+name: insert-wave-36
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 36 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 36 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('anglo-indian-ding-dong','Ding Dong','more','✨','1,025 prompts for Ding Dong.',876),
+          ('anglo-indian-plum-cake','Anglo-Indian Plum Cake','more','✨','1,025 prompts for Anglo-Indian Plum Cake.',877),
+          ('jain-pav-bhaji','Jain Pav Bhaji','more','✨','1,025 prompts for Jain Pav Bhaji.',878),
+          ('jain-pizza','Jain Pizza','more','✨','1,025 prompts for Jain Pizza.',879),
+          ('jain-pani-puri','Jain Pani Puri','more','✨','1,025 prompts for Jain Pani Puri.',880),
+          ('jain-dhokla','Jain Dhokla','more','✨','1,025 prompts for Jain Dhokla.',881),
+          ('jain-khichdi','Jain Khichdi','more','✨','1,025 prompts for Jain Khichdi.',882),
+          ('jain-rotla','Jain Rotla','more','✨','1,025 prompts for Jain Rotla.',883),
+          ('jain-churma-ladoo','Jain Churma Ladoo','more','✨','1,025 prompts for Jain Churma Ladoo.',884),
+          ('jain-sukhdi','Jain Sukhdi','more','✨','1,025 prompts for Jain Sukhdi.',885),
+          ('jain-farsi-puri','Jain Farsi Puri','more','✨','1,025 prompts for Jain Farsi Puri.',886),
+          ('jain-kheer','Jain Kheer','more','✨','1,025 prompts for Jain Kheer.',887),
+          ('tirupati-laddu','Tirupati Laddu','more','✨','1,025 prompts for Tirupati Laddu.',888),
+          ('palani-panchamirtham','Palani Panchamirtham','more','✨','1,025 prompts for Palani Panchamirtham.',889),
+          ('sabudana-thalipeeth','Sabudana Thalipeeth','more','✨','1,025 prompts for Sabudana Thalipeeth.',890),
+          ('rajgira-puri','Rajgira Puri','more','✨','1,025 prompts for Rajgira Puri.',891),
+          ('kuttu-puri','Kuttu Puri','more','✨','1,025 prompts for Kuttu Puri.',892),
+          ('singhara-halwa','Singhara Halwa','more','✨','1,025 prompts for Singhara Halwa.',893),
+          ('samak-rice','Samak Rice','more','✨','1,025 prompts for Samak Rice.',894),
+          ('vrat-aloo','Vrat Aloo','more','✨','1,025 prompts for Vrat Aloo.',895),
+          ('farali-chivda','Farali Chivda','more','✨','1,025 prompts for Farali Chivda.',896),
+          ('shakarkandi-chaat','Shakarkandi Chaat','more','✨','1,025 prompts for Shakarkandi Chaat.',897),
+          ('aloo-chaat','Aloo Chaat','more','✨','1,025 prompts for Aloo Chaat.',898),
+          ('dahi-bhalla','Dahi Bhalla','more','✨','1,025 prompts for Dahi Bhalla.',899),
+          ('papdi-chaat','Papdi Chaat','more','✨','1,025 prompts for Papdi Chaat.',900) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave36_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('anglo-indian-ding-dong','anglo-indian-plum-cake','jain-pav-bhaji','jain-pizza','jain-pani-puri','jain-dhokla','jain-khichdi','jain-rotla','jain-churma-ladoo','jain-sukhdi','jain-farsi-puri','jain-kheer','tirupati-laddu','palani-panchamirtham','sabudana-thalipeeth','rajgira-puri','kuttu-puri','singhara-halwa','samak-rice','vrat-aloo','farali-chivda','shakarkandi-chaat','aloo-chaat','dahi-bhalla','papdi-chaat');
+          COMMIT;
+          EOSQL
