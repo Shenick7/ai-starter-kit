@@ -1,4 +1,4 @@
-name: insert-wave-337
+name: insert-wave-69
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 337 category rows
+      - name: Insert Wave 69 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 337 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 69 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('coorg-saree-drape','Coorg Saree Drape','more','✨','1,025 prompts for Coorg Saree Drape.',8401),
-          ('seedha-pallu-drape','Seedha Pallu Drape','more','✨','1,025 prompts for Seedha Pallu Drape.',8402),
-          ('ulta-pallu-drape','Ulta Pallu Drape','more','✨','1,025 prompts for Ulta Pallu Drape.',8403),
-          ('lehenga-saree-drape','Lehenga Saree Drape','more','✨','1,025 prompts for Lehenga Saree Drape.',8404),
-          ('pre-stitched-saree','Pre-Stitched Saree','more','✨','1,025 prompts for Pre-Stitched Saree.',8405),
-          ('saree-blouse-styles','Saree Blouse Styles','more','✨','1,025 prompts for Saree Blouse Styles.',8406),
-          ('saree-pleating-tips','Saree Pleating Tips','more','✨','1,025 prompts for Saree Pleating Tips.',8407),
-          ('saree-for-petite-women','Saree for Petite Women','life','🌱','1,025 prompts for Saree for Petite Women.',8408),
-          ('cotton-saree-styling','Cotton Saree Styling','more','✨','1,025 prompts for Cotton Saree Styling.',8409),
-          ('silk-saree-styling','Silk Saree Styling','more','✨','1,025 prompts for Silk Saree Styling.',8410),
-          ('chiffon-saree-styling','Chiffon Saree Styling','more','✨','1,025 prompts for Chiffon Saree Styling.',8411),
-          ('georgette-saree-styling','Georgette Saree Styling','more','✨','1,025 prompts for Georgette Saree Styling.',8412),
-          ('handloom-saree-guide','Handloom Saree Guide','more','✨','1,025 prompts for Handloom Saree Guide.',8413),
-          ('saree-accessories','Saree Accessories','more','✨','1,025 prompts for Saree Accessories.',8414),
-          ('kurta-styles','Kurta Styles','more','✨','1,025 prompts for Kurta Styles.',8415),
-          ('anarkali-kurta','Anarkali Kurta','more','✨','1,025 prompts for Anarkali Kurta.',8416),
-          ('straight-kurta','Straight Kurta','more','✨','1,025 prompts for Straight Kurta.',8417),
-          ('a-line-kurta','A-Line Kurta','more','✨','1,025 prompts for A-Line Kurta.',8418),
-          ('angrakha-kurta','Angrakha Kurta','more','✨','1,025 prompts for Angrakha Kurta.',8419),
-          ('short-kurta','Short Kurta','more','✨','1,025 prompts for Short Kurta.',8420),
-          ('long-kurta','Long Kurta','more','✨','1,025 prompts for Long Kurta.',8421),
-          ('kurti-styling','Kurti Styling','more','✨','1,025 prompts for Kurti Styling.',8422),
-          ('pathani-kurta','Pathani Kurta','more','✨','1,025 prompts for Pathani Kurta.',8423),
-          ('kurta-fabrics','Kurta Fabrics','more','✨','1,025 prompts for Kurta Fabrics.',8424),
-          ('kurta-for-summer','Kurta for Summer','more','✨','1,025 prompts for Kurta for Summer.',8425) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave337_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('coorg-saree-drape','seedha-pallu-drape','ulta-pallu-drape','lehenga-saree-drape','pre-stitched-saree','saree-blouse-styles','saree-pleating-tips','saree-for-petite-women','cotton-saree-styling','silk-saree-styling','chiffon-saree-styling','georgette-saree-styling','handloom-saree-guide','saree-accessories','kurta-styles','anarkali-kurta','straight-kurta','a-line-kurta','angrakha-kurta','short-kurta','long-kurta','kurti-styling','pathani-kurta','kurta-fabrics','kurta-for-summer');
+          ('gita-path','Gita Path','more','✨','1,025 prompts for Gita Path.',1701),
+          ('vishnu-sahasranamam','Vishnu Sahasranamam','more','✨','1,025 prompts for Vishnu Sahasranamam.',1702),
+          ('lalita-sahasranamam','Lalita Sahasranamam','more','✨','1,025 prompts for Lalita Sahasranamam.',1703),
+          ('durga-saptashati','Durga Saptashati','more','✨','1,025 prompts for Durga Saptashati.',1704),
+          ('jagran','Jagran','more','✨','1,025 prompts for Jagran.',1705),
+          ('mata-ki-chowki','Mata Ki Chowki','more','✨','1,025 prompts for Mata Ki Chowki.',1706),
+          ('bhandara','Bhandara','more','✨','1,025 prompts for Bhandara.',1707),
+          ('langar','Langar','more','✨','1,025 prompts for Langar.',1708),
+          ('annadanam','Annadanam','more','✨','1,025 prompts for Annadanam.',1709),
+          ('kanyadaan','Kanyadaan','more','✨','1,025 prompts for Kanyadaan.',1710),
+          ('vidaai','Vidaai','more','✨','1,025 prompts for Vidaai.',1711),
+          ('pheras','Pheras','more','✨','1,025 prompts for Pheras.',1712),
+          ('bhoomi-pujan','Bhoomi Pujan','more','✨','1,025 prompts for Bhoomi Pujan.',1713),
+          ('kalash-sthapana','Kalash Sthapana','more','✨','1,025 prompts for Kalash Sthapana.',1714),
+          ('shravan-vrat','Shravan Vrat','more','✨','1,025 prompts for Shravan Vrat.',1715),
+          ('chaturmas','Chaturmas','more','✨','1,025 prompts for Chaturmas.',1716),
+          ('adhik-maas','Adhik Maas','more','✨','1,025 prompts for Adhik Maas.',1717),
+          ('guru-dakshina','Guru Dakshina','more','✨','1,025 prompts for Guru Dakshina.',1718),
+          ('kanwar-yatra','Kanwar Yatra','travel-trips','✈️','1,025 prompts for Kanwar Yatra.',1719),
+          ('narmada-parikrama','Narmada Parikrama','more','✨','1,025 prompts for Narmada Parikrama.',1720),
+          ('govardhan-parikrama','Govardhan Parikrama','more','✨','1,025 prompts for Govardhan Parikrama.',1721),
+          ('braj-parikrama','Braj Parikrama','more','✨','1,025 prompts for Braj Parikrama.',1722),
+          ('panchkroshi-yatra','Panchkroshi Yatra','travel-trips','✈️','1,025 prompts for Panchkroshi Yatra.',1723),
+          ('chaurasi-kosi-parikrama','Chaurasi Kosi Parikrama','more','✨','1,025 prompts for Chaurasi Kosi Parikrama.',1724),
+          ('pandharpur-wari','Pandharpur Wari','more','✨','1,025 prompts for Pandharpur Wari.',1725) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave69_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('gita-path','vishnu-sahasranamam','lalita-sahasranamam','durga-saptashati','jagran','mata-ki-chowki','bhandara','langar','annadanam','kanyadaan','vidaai','pheras','bhoomi-pujan','kalash-sthapana','shravan-vrat','chaturmas','adhik-maas','guru-dakshina','kanwar-yatra','narmada-parikrama','govardhan-parikrama','braj-parikrama','panchkroshi-yatra','chaurasi-kosi-parikrama','pandharpur-wari');
           COMMIT;
           EOSQL
