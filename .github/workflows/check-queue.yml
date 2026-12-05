@@ -1,0 +1,45 @@
+name: insert-wave-298
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 298 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 298 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('comedy-films','Comedy Films','more','✨','1,025 prompts for Comedy Films.',7426),
+          ('action-films','Action Films','more','✨','1,025 prompts for Action Films.',7427),
+          ('sci-fi-films','Sci-Fi Films','more','✨','1,025 prompts for Sci-Fi Films.',7428),
+          ('superhero-films','Superhero Films','more','✨','1,025 prompts for Superhero Films.',7429),
+          ('biopic-films','Biopic Films','more','✨','1,025 prompts for Biopic Films.',7430),
+          ('film-festivals','Film Festivals','faith','🪔','1,025 prompts for Film Festivals.',7431),
+          ('film-awards','Film Awards','more','✨','1,025 prompts for Film Awards.',7432),
+          ('box-office','Box Office','more','✨','1,025 prompts for Box Office.',7433),
+          ('tv-serials','TV Serials','more','✨','1,025 prompts for TV Serials.',7434),
+          ('reality-tv','Reality TV','more','✨','1,025 prompts for Reality TV.',7435),
+          ('tv-news','TV News','more','✨','1,025 prompts for TV News.',7436),
+          ('web-series','Web Series','more','✨','1,025 prompts for Web Series.',7437),
+          ('ott-platforms','OTT Platforms','more','✨','1,025 prompts for OTT Platforms.',7438),
+          ('korean-dramas','Korean Dramas','learn','📚','1,025 prompts for Korean Dramas.',7439),
+          ('anime-series','Anime Series','more','✨','1,025 prompts for Anime Series.',7440),
+          ('cartoon-shows','Cartoon Shows','create','🎨','1,025 prompts for Cartoon Shows.',7441),
+          ('crime-shows','Crime Shows','more','✨','1,025 prompts for Crime Shows.',7442),
+          ('talk-shows','Talk Shows','more','✨','1,025 prompts for Talk Shows.',7443),
+          ('game-shows','Game Shows','more','✨','1,025 prompts for Game Shows.',7444),
+          ('cooking-shows','Cooking Shows','food','🍳','1,025 prompts for Cooking Shows.',7445),
+          ('travel-shows','Travel Shows','travel-trips','✈️','1,025 prompts for Travel Shows.',7446),
+          ('sports-tv','Sports on TV','life','🌱','1,025 prompts for Sports on TV.',7447),
+          ('kids-tv-shows','Kids TV Shows','more','✨','1,025 prompts for Kids TV Shows.',7448),
+          ('mythology-shows','Mythology Shows','more','✨','1,025 prompts for Mythology Shows.',7449),
+          ('historical-dramas','Historical Dramas','more','✨','1,025 prompts for Historical Dramas.',7450) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave298_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('comedy-films','action-films','sci-fi-films','superhero-films','biopic-films','film-festivals','film-awards','box-office','tv-serials','reality-tv','tv-news','web-series','ott-platforms','korean-dramas','anime-series','cartoon-shows','crime-shows','talk-shows','game-shows','cooking-shows','travel-shows','sports-tv','kids-tv-shows','mythology-shows','historical-dramas');
+          COMMIT;
+          EOSQL
