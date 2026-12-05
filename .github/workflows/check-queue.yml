@@ -1,0 +1,45 @@
+name: insert-wave-304
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 304 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 304 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('sun','The Sun','more','✨','1,025 prompts for The Sun.',7576),
+          ('mercury','Mercury','more','✨','1,025 prompts for Mercury.',7577),
+          ('venus','Venus','more','✨','1,025 prompts for Venus.',7578),
+          ('earth','Planet Earth','create','🎨','1,025 prompts for Planet Earth.',7579),
+          ('jupiter','Jupiter','money','💰','1,025 prompts for Jupiter.',7580),
+          ('saturn','Saturn','more','✨','1,025 prompts for Saturn.',7581),
+          ('uranus','Uranus','more','✨','1,025 prompts for Uranus.',7582),
+          ('neptune','Neptune','more','✨','1,025 prompts for Neptune.',7583),
+          ('pluto','Pluto','more','✨','1,025 prompts for Pluto.',7584),
+          ('comets','Comets','more','✨','1,025 prompts for Comets.',7585),
+          ('asteroids','Asteroids','more','✨','1,025 prompts for Asteroids.',7586),
+          ('meteors','Meteors & Shooting Stars','more','✨','1,025 prompts for Meteors & Shooting Stars.',7587),
+          ('meteor-showers','Meteor Showers','more','✨','1,025 prompts for Meteor Showers.',7588),
+          ('constellations','Constellations','more','✨','1,025 prompts for Constellations.',7589),
+          ('galaxies','Galaxies','more','✨','1,025 prompts for Galaxies.',7590),
+          ('milky-way','The Milky Way','more','✨','1,025 prompts for The Milky Way.',7591),
+          ('nebulae','Nebulae','more','✨','1,025 prompts for Nebulae.',7592),
+          ('stars','Stars','more','✨','1,025 prompts for Stars.',7593),
+          ('supernovae','Supernovae','more','✨','1,025 prompts for Supernovae.',7594),
+          ('solar-eclipse','Solar Eclipse','home','🏠','1,025 prompts for Solar Eclipse.',7595),
+          ('lunar-eclipse','Lunar Eclipse','more','✨','1,025 prompts for Lunar Eclipse.',7596),
+          ('telescopes','Telescopes','more','✨','1,025 prompts for Telescopes.',7597),
+          ('isro','ISRO','more','✨','1,025 prompts for ISRO.',7598),
+          ('chandrayaan','Chandrayaan Missions','more','✨','1,025 prompts for Chandrayaan Missions.',7599),
+          ('mangalyaan','Mangalyaan','more','✨','1,025 prompts for Mangalyaan.',7600) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave304_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('sun','mercury','venus','earth','jupiter','saturn','uranus','neptune','pluto','comets','asteroids','meteors','meteor-showers','constellations','galaxies','milky-way','nebulae','stars','supernovae','solar-eclipse','lunar-eclipse','telescopes','isro','chandrayaan','mangalyaan');
+          COMMIT;
+          EOSQL
