@@ -1,22 +1,45 @@
-name: sweeper-1930-verify
+name: insert-wave-56
 
 on:
   workflow_dispatch:
 
 jobs:
-  check-queue:
+  run:
     runs-on: ubuntu-latest
     steps:
-      - name: Drain check (read-only)
+      - name: Insert Wave 56 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
-          BEGIN READ ONLY;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id::text LIKE '00000000%' ORDER BY updated_at DESC;
-          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('childrens-books','mystery-books','thriller-books','fiction-books','mythology-books','self-help-books','sci-fi-books','business-books') AND NOT retired GROUP BY category ORDER BY category;
-          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
-          SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
-          ROLLBACK;
+          BEGIN;
+          -- Wave 56 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('portion-control','Portion Control','more','✨','1,025 prompts for Portion Control.',1376),
+          ('mindful-eating','Mindful Eating','more','✨','1,025 prompts for Mindful Eating.',1377),
+          ('intuitive-eating','Intuitive Eating','more','✨','1,025 prompts for Intuitive Eating.',1378),
+          ('meal-prep','Meal Prep','learn','📚','1,025 prompts for Meal Prep.',1379),
+          ('bento-box','Bento Box','more','✨','1,025 prompts for Bento Box.',1380),
+          ('fruitarian-diet','Fruitarian Diet','health-body','💪','1,025 prompts for Fruitarian Diet.',1381),
+          ('macrobiotic-diet','Macrobiotic Diet','health-body','💪','1,025 prompts for Macrobiotic Diet.',1382),
+          ('blood-type-diet','Blood Type Diet','health-body','💪','1,025 prompts for Blood Type Diet.',1383),
+          ('primal-diet','Primal Diet','health-body','💪','1,025 prompts for Primal Diet.',1384),
+          ('vegetarian-diet','Vegetarian Diet','health-body','💪','1,025 prompts for Vegetarian Diet.',1385),
+          ('halal-diet','Halal Diet','health-body','💪','1,025 prompts for Halal Diet.',1386),
+          ('kosher-diet','Kosher Diet','health-body','💪','1,025 prompts for Kosher Diet.',1387),
+          ('sustainable-eating','Sustainable Eating','more','✨','1,025 prompts for Sustainable Eating.',1388),
+          ('seasonal-eating','Seasonal Eating','more','✨','1,025 prompts for Seasonal Eating.',1389),
+          ('basant-panchami','Basant Panchami','more','✨','1,025 prompts for Basant Panchami.',1390),
+          ('hanuman-jayanti','Hanuman Jayanti','more','✨','1,025 prompts for Hanuman Jayanti.',1391),
+          ('ram-navami','Ram Navami','more','✨','1,025 prompts for Ram Navami.',1392),
+          ('govardhan-puja','Govardhan Puja','more','✨','1,025 prompts for Govardhan Puja.',1393),
+          ('anant-chaturdashi','Anant Chaturdashi','more','✨','1,025 prompts for Anant Chaturdashi.',1394),
+          ('ganesh-jayanti','Ganesh Jayanti','faith','🪔','1,025 prompts for Ganesh Jayanti.',1395),
+          ('varalakshmi-vratam','Varalakshmi Vratam','more','✨','1,025 prompts for Varalakshmi Vratam.',1396),
+          ('mangala-gauri-vrat','Mangala Gauri Vrat','more','✨','1,025 prompts for Mangala Gauri Vrat.',1397),
+          ('madhushravani','Madhushravani','more','✨','1,025 prompts for Madhushravani.',1398),
+          ('jhulan-yatra','Jhulan Yatra','travel-trips','✈️','1,025 prompts for Jhulan Yatra.',1399),
+          ('radha-ashtami','Radha Ashtami','more','✨','1,025 prompts for Radha Ashtami.',1400) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave56_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('portion-control','mindful-eating','intuitive-eating','meal-prep','bento-box','fruitarian-diet','macrobiotic-diet','blood-type-diet','primal-diet','vegetarian-diet','halal-diet','kosher-diet','sustainable-eating','seasonal-eating','basant-panchami','hanuman-jayanti','ram-navami','govardhan-puja','anant-chaturdashi','ganesh-jayanti','varalakshmi-vratam','mangala-gauri-vrat','madhushravani','jhulan-yatra','radha-ashtami');
+          COMMIT;
           EOSQL
