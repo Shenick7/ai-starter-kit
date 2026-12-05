@@ -1,4 +1,4 @@
-name: insert-wave-246
+name: insert-wave-348
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 246 category rows
+      - name: Insert Wave 348 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 246 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 348 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('court-fees','Court Fees','more','✨','1,025 prompts for Court Fees.',6126),
-          ('legal-aid-india','Legal Aid in India','work','💼','1,025 prompts for Legal Aid in India.',6127),
-          ('lok-adalat','Lok Adalat','more','✨','1,025 prompts for Lok Adalat.',6128),
-          ('mediation-india','Mediation in India','more','✨','1,025 prompts for Mediation in India.',6129),
-          ('arbitration-india','Arbitration in India','more','✨','1,025 prompts for Arbitration in India.',6130),
-          ('maintenance-alimony','Maintenance and Alimony','more','✨','1,025 prompts for Maintenance and Alimony.',6131),
-          ('child-custody','Child Custody','more','✨','1,025 prompts for Child Custody.',6132),
-          ('domestic-violence-complaint','Domestic Violence Complaint','more','✨','1,025 prompts for Domestic Violence Complaint.',6133),
-          ('posh-complaint','POSH Complaint','more','✨','1,025 prompts for POSH Complaint.',6134),
-          ('dowry-complaint','Dowry Complaint','more','✨','1,025 prompts for Dowry Complaint.',6135),
-          ('senior-citizen-maintenance','Senior Citizen Maintenance','more','✨','1,025 prompts for Senior Citizen Maintenance.',6136),
-          ('motor-accident-claim','Motor Accident Claim','more','✨','1,025 prompts for Motor Accident Claim.',6137),
-          ('insurance-claim-rejection','Insurance Claim Rejection','money','💰','1,025 prompts for Insurance Claim Rejection.',6138),
-          ('gratuity-india','Gratuity in India','more','✨','1,025 prompts for Gratuity in India.',6139),
-          ('labour-law-basics','Labour Law Basics','more','✨','1,025 prompts for Labour Law Basics.',6140),
-          ('minimum-wage','Minimum Wage','more','✨','1,025 prompts for Minimum Wage.',6141),
-          ('workmen-compensation','Workmen Compensation','more','✨','1,025 prompts for Workmen Compensation.',6142),
-          ('maternity-leave-rights','Maternity Leave Rights','more','✨','1,025 prompts for Maternity Leave Rights.',6143),
-          ('paternity-leave','Paternity Leave','more','✨','1,025 prompts for Paternity Leave.',6144),
-          ('surrogacy-law','Surrogacy Law','more','✨','1,025 prompts for Surrogacy Law.',6145),
-          ('special-marriage-act','Special Marriage Act','more','✨','1,025 prompts for Special Marriage Act.',6146),
-          ('hindu-marriage-act','Hindu Marriage Act','faith','🪔','1,025 prompts for Hindu Marriage Act.',6147),
-          ('muslim-marriage-law','Muslim Marriage Law','more','✨','1,025 prompts for Muslim Marriage Law.',6148),
-          ('inter-caste-marriage','Inter-Caste Marriage','more','✨','1,025 prompts for Inter-Caste Marriage.',6149),
-          ('interfaith-marriage','Interfaith Marriage','more','✨','1,025 prompts for Interfaith Marriage.',6150) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave246_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('court-fees','legal-aid-india','lok-adalat','mediation-india','arbitration-india','maintenance-alimony','child-custody','domestic-violence-complaint','posh-complaint','dowry-complaint','senior-citizen-maintenance','motor-accident-claim','insurance-claim-rejection','gratuity-india','labour-law-basics','minimum-wage','workmen-compensation','maternity-leave-rights','paternity-leave','surrogacy-law','special-marriage-act','hindu-marriage-act','muslim-marriage-law','inter-caste-marriage','interfaith-marriage');
+          ('chandela-dynasty','Chandela Dynasty','more','✨','1,025 prompts for Chandela Dynasty.',8676),
+          ('gurjara-pratihara','Gurjara-Pratihara Dynasty','more','✨','1,025 prompts for Gurjara-Pratihara Dynasty.',8677),
+          ('pala-dynasty','Pala Dynasty','more','✨','1,025 prompts for Pala Dynasty.',8678),
+          ('sena-dynasty','Sena Dynasty','more','✨','1,025 prompts for Sena Dynasty.',8679),
+          ('yadava-dynasty','Yadava Dynasty','more','✨','1,025 prompts for Yadava Dynasty.',8680),
+          ('bahmani-sultanate','Bahmani Sultanate','more','✨','1,025 prompts for Bahmani Sultanate.',8681),
+          ('mamluk-dynasty','Mamluk Dynasty','more','✨','1,025 prompts for Mamluk Dynasty.',8682),
+          ('indus-valley-civilization','Indus Valley Civilisation','more','✨','1,025 prompts for Indus Valley Civilisation.',8683),
+          ('harappan-cities','Harappan Cities','more','✨','1,025 prompts for Harappan Cities.',8684),
+          ('rigvedic-age','Rigvedic Age','more','✨','1,025 prompts for Rigvedic Age.',8685),
+          ('mahajanapadas','Mahajanapadas','more','✨','1,025 prompts for Mahajanapadas.',8686),
+          ('sangam-age','Sangam Age','more','✨','1,025 prompts for Sangam Age.',8687),
+          ('ancient-india','Ancient India','more','✨','1,025 prompts for Ancient India.',8688),
+          ('medieval-india','Medieval India','more','✨','1,025 prompts for Medieval India.',8689),
+          ('modern-india-history','Modern India','learn','📚','1,025 prompts for Modern India.',8690),
+          ('ashoka-edicts','Ashoka''s Edicts','more','✨','1,025 prompts for Ashoka''s Edicts.',8691),
+          ('nalanda-university','Nalanda University','more','✨','1,025 prompts for Nalanda University.',8692),
+          ('takshashila-university','Takshashila University','more','✨','1,025 prompts for Takshashila University.',8693),
+          ('golden-age-of-india','Golden Age of India','money','💰','1,025 prompts for Golden Age of India.',8694),
+          ('independence-movement','Indian Independence Movement','more','✨','1,025 prompts for Indian Independence Movement.',8695),
+          ('revolt-of-1857','Revolt of 1857','more','✨','1,025 prompts for Revolt of 1857.',8696),
+          ('swadeshi-movement','Swadeshi Movement','more','✨','1,025 prompts for Swadeshi Movement.',8697),
+          ('non-cooperation-movement','Non-Cooperation Movement','more','✨','1,025 prompts for Non-Cooperation Movement.',8698),
+          ('civil-disobedience-movement','Civil Disobedience Movement','more','✨','1,025 prompts for Civil Disobedience Movement.',8699),
+          ('quit-india-movement','Quit India Movement','more','✨','1,025 prompts for Quit India Movement.',8700) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave348_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('chandela-dynasty','gurjara-pratihara','pala-dynasty','sena-dynasty','yadava-dynasty','bahmani-sultanate','mamluk-dynasty','indus-valley-civilization','harappan-cities','rigvedic-age','mahajanapadas','sangam-age','ancient-india','medieval-india','modern-india-history','ashoka-edicts','nalanda-university','takshashila-university','golden-age-of-india','independence-movement','revolt-of-1857','swadeshi-movement','non-cooperation-movement','civil-disobedience-movement','quit-india-movement');
           COMMIT;
           EOSQL
