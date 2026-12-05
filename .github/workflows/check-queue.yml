@@ -1,0 +1,45 @@
+name: insert-wave-220
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 220 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 220 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('farm-to-home-business','Farm To Home Delivery Business','home','🏠','1,025 prompts for Farm To Home Delivery Business.',5476),
+          ('vegetable-vending-business','Vegetable Vending Business','work','💼','1,025 prompts for Vegetable Vending Business.',5477),
+          ('fruit-vending-business','Fruit Vending Business','work','💼','1,025 prompts for Fruit Vending Business.',5478),
+          ('egg-business','Egg Business','work','💼','1,025 prompts for Egg Business.',5479),
+          ('fish-business','Fish Selling Business','work','💼','1,025 prompts for Fish Selling Business.',5480),
+          ('meat-shop-business','Meat Shop Business','money','💰','1,025 prompts for Meat Shop Business.',5481),
+          ('snack-cart-business','Snack Cart Business','food','🍳','1,025 prompts for Snack Cart Business.',5482),
+          ('breakfast-centre','Breakfast Centre Business','more','✨','1,025 prompts for Breakfast Centre Business.',5483),
+          ('lunch-home-business','Lunch Home Business','home','🏠','1,025 prompts for Lunch Home Business.',5484),
+          ('mess-business','Mess Business','work','💼','1,025 prompts for Mess Business.',5485),
+          ('food-delivery-business','Food Delivery Business','food','🍳','1,025 prompts for Food Delivery Business.',5486),
+          ('salon-business','Salon Business','work','💼','1,025 prompts for Salon Business.',5487),
+          ('laundry-business','Laundry Business','home','🏠','1,025 prompts for Laundry Business.',5488),
+          ('tailoring-business','Tailoring Business','work','💼','1,025 prompts for Tailoring Business.',5489),
+          ('cleaning-service','Cleaning Service Business','more','✨','1,025 prompts for Cleaning Service Business.',5490),
+          ('housekeeping-service','Housekeeping Service Business','more','✨','1,025 prompts for Housekeeping Service Business.',5491),
+          ('plumbing-business','Plumbing Business','home','🏠','1,025 prompts for Plumbing Business.',5492),
+          ('electrician-business','Electrician Business','home','🏠','1,025 prompts for Electrician Business.',5493),
+          ('carpentry-business','Carpentry Business','home','🏠','1,025 prompts for Carpentry Business.',5494),
+          ('painting-business','Painting Business','work','💼','1,025 prompts for Painting Business.',5495),
+          ('welding-business','Welding Business','work','💼','1,025 prompts for Welding Business.',5496),
+          ('ac-service-business','AC Service Business','work','💼','1,025 prompts for AC Service Business.',5497),
+          ('fridge-repair-business','Fridge Repair Business','home','🏠','1,025 prompts for Fridge Repair Business.',5498),
+          ('washing-machine-service','Washing Machine Service Business','more','✨','1,025 prompts for Washing Machine Service Business.',5499),
+          ('fan-repair-business','Fan Repair Business','home','🏠','1,025 prompts for Fan Repair Business.',5500) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave220_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('farm-to-home-business','vegetable-vending-business','fruit-vending-business','egg-business','fish-business','meat-shop-business','snack-cart-business','breakfast-centre','lunch-home-business','mess-business','food-delivery-business','salon-business','laundry-business','tailoring-business','cleaning-service','housekeeping-service','plumbing-business','electrician-business','carpentry-business','painting-business','welding-business','ac-service-business','fridge-repair-business','washing-machine-service','fan-repair-business');
+          COMMIT;
+          EOSQL
