@@ -1,0 +1,45 @@
+name: insert-wave-44
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 44 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 44 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('com-tam','Com Tam','more','✨','1,025 prompts for Com Tam.',1076),
+          ('nasi-goreng','Nasi Goreng','more','✨','1,025 prompts for Nasi Goreng.',1077),
+          ('rendang','Rendang','more','✨','1,025 prompts for Rendang.',1078),
+          ('satay','Satay','more','✨','1,025 prompts for Satay.',1079),
+          ('gado-gado','Gado Gado','more','✨','1,025 prompts for Gado Gado.',1080),
+          ('mie-goreng','Mie Goreng','more','✨','1,025 prompts for Mie Goreng.',1081),
+          ('soto-ayam','Soto Ayam','more','✨','1,025 prompts for Soto Ayam.',1082),
+          ('tempeh','Tempeh','more','✨','1,025 prompts for Tempeh.',1083),
+          ('nasi-padang','Nasi Padang','more','✨','1,025 prompts for Nasi Padang.',1084),
+          ('nasi-lemak','Nasi Lemak','more','✨','1,025 prompts for Nasi Lemak.',1085),
+          ('laksa','Laksa','more','✨','1,025 prompts for Laksa.',1086),
+          ('roti-canai','Roti Canai','more','✨','1,025 prompts for Roti Canai.',1087),
+          ('char-kway-teow','Char Kway Teow','more','✨','1,025 prompts for Char Kway Teow.',1088),
+          ('hainanese-chicken-rice','Hainanese Chicken Rice','more','✨','1,025 prompts for Hainanese Chicken Rice.',1089),
+          ('murtabak','Murtabak','more','✨','1,025 prompts for Murtabak.',1090),
+          ('adobo','Adobo','more','✨','1,025 prompts for Adobo.',1091),
+          ('lumpia','Lumpia','more','✨','1,025 prompts for Lumpia.',1092),
+          ('sinigang','Sinigang','more','✨','1,025 prompts for Sinigang.',1093),
+          ('lechon','Lechon','more','✨','1,025 prompts for Lechon.',1094),
+          ('pancit','Pancit','more','✨','1,025 prompts for Pancit.',1095),
+          ('halo-halo','Halo Halo','more','✨','1,025 prompts for Halo Halo.',1096),
+          ('hoppers','Hoppers','more','✨','1,025 prompts for Hoppers.',1097),
+          ('kottu-roti','Kottu Roti','more','✨','1,025 prompts for Kottu Roti.',1098),
+          ('lamprais','Lamprais','more','✨','1,025 prompts for Lamprais.',1099),
+          ('hilsa-curry','Hilsa Curry','more','✨','1,025 prompts for Hilsa Curry.',1100) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave44_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('com-tam','nasi-goreng','rendang','satay','gado-gado','mie-goreng','soto-ayam','tempeh','nasi-padang','nasi-lemak','laksa','roti-canai','char-kway-teow','hainanese-chicken-rice','murtabak','adobo','lumpia','sinigang','lechon','pancit','halo-halo','hoppers','kottu-roti','lamprais','hilsa-curry');
+          COMMIT;
+          EOSQL
