@@ -1,0 +1,45 @@
+name: insert-wave-189
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 189 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 189 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('kumbhalgarh-wildlife','Kumbhalgarh Wildlife Sanctuary','more','✨','1,025 prompts for Kumbhalgarh Wildlife Sanctuary.',4701),
+          ('phulwari-ki-nal','Phulwari Ki Nal Wildlife Sanctuary','more','✨','1,025 prompts for Phulwari Ki Nal Wildlife Sanctuary.',4702),
+          ('ramgarh-vishdhari','Ramgarh Vishdhari Tiger Reserve','more','✨','1,025 prompts for Ramgarh Vishdhari Tiger Reserve.',4703),
+          ('mukundra-hills','Mukundra Hills Tiger Reserve','more','✨','1,025 prompts for Mukundra Hills Tiger Reserve.',4704),
+          ('dudhwa','Dudhwa National Park','more','✨','1,025 prompts for Dudhwa National Park.',4705),
+          ('kishanpur-wildlife','Kishanpur Wildlife Sanctuary','more','✨','1,025 prompts for Kishanpur Wildlife Sanctuary.',4706),
+          ('katarniaghat','Katarniaghat Wildlife Sanctuary','more','✨','1,025 prompts for Katarniaghat Wildlife Sanctuary.',4707),
+          ('pilibhit-tiger-reserve','Pilibhit Tiger Reserve','more','✨','1,025 prompts for Pilibhit Tiger Reserve.',4708),
+          ('chandraprabha','Chandraprabha Wildlife Sanctuary','more','✨','1,025 prompts for Chandraprabha Wildlife Sanctuary.',4709),
+          ('kaimur-wildlife','Kaimur Wildlife Sanctuary','more','✨','1,025 prompts for Kaimur Wildlife Sanctuary.',4710),
+          ('valmiki','Valmiki National Park','more','✨','1,025 prompts for Valmiki National Park.',4711),
+          ('bhimbandh-wildlife','Bhimbandh Wildlife Sanctuary','more','✨','1,025 prompts for Bhimbandh Wildlife Sanctuary.',4712),
+          ('rajgir-wildlife','Rajgir Wildlife Sanctuary','more','✨','1,025 prompts for Rajgir Wildlife Sanctuary.',4713),
+          ('kanwar-lake-bird-sanctuary','Kanwar Lake Bird Sanctuary','more','✨','1,025 prompts for Kanwar Lake Bird Sanctuary.',4714),
+          ('manas','Manas National Park','more','✨','1,025 prompts for Manas National Park.',4715),
+          ('nameri','Nameri National Park','more','✨','1,025 prompts for Nameri National Park.',4716),
+          ('red-fort','Red Fort','more','✨','1,025 prompts for Red Fort.',4717),
+          ('agra-fort','Agra Fort','more','✨','1,025 prompts for Agra Fort.',4718),
+          ('amber-fort','Amber Fort','more','✨','1,025 prompts for Amber Fort.',4719),
+          ('mehrangarh-fort','Mehrangarh Fort','more','✨','1,025 prompts for Mehrangarh Fort.',4720),
+          ('jaisalmer-fort','Jaisalmer Fort','more','✨','1,025 prompts for Jaisalmer Fort.',4721),
+          ('chittorgarh-fort','Chittorgarh Fort','more','✨','1,025 prompts for Chittorgarh Fort.',4722),
+          ('kumbhalgarh-fort','Kumbhalgarh Fort','more','✨','1,025 prompts for Kumbhalgarh Fort.',4723),
+          ('raigad-fort','Raigad Fort','more','✨','1,025 prompts for Raigad Fort.',4724),
+          ('pratapgad-fort','Pratapgad Fort','more','✨','1,025 prompts for Pratapgad Fort.',4725) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave189_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kumbhalgarh-wildlife','phulwari-ki-nal','ramgarh-vishdhari','mukundra-hills','dudhwa','kishanpur-wildlife','katarniaghat','pilibhit-tiger-reserve','chandraprabha','kaimur-wildlife','valmiki','bhimbandh-wildlife','rajgir-wildlife','kanwar-lake-bird-sanctuary','manas','nameri','red-fort','agra-fort','amber-fort','mehrangarh-fort','jaisalmer-fort','chittorgarh-fort','kumbhalgarh-fort','raigad-fort','pratapgad-fort');
+          COMMIT;
+          EOSQL
