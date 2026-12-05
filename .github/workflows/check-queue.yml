@@ -1,0 +1,45 @@
+name: insert-wave-197
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 197 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 197 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('maharajas-express','Maharajas'' Express','more','✨','1,025 prompts for Maharajas'' Express.',4901),
+          ('golden-chariot','Golden Chariot','money','💰','1,025 prompts for Golden Chariot.',4902),
+          ('toy-train-darjeeling','Darjeeling Toy Train','more','✨','1,025 prompts for Darjeeling Toy Train.',4903),
+          ('nilgiri-mountain-railway','Nilgiri Mountain Railway','more','✨','1,025 prompts for Nilgiri Mountain Railway.',4904),
+          ('kalka-shimla-railway','Kalka Shimla Railway','more','✨','1,025 prompts for Kalka Shimla Railway.',4905),
+          ('matheran-toy-train','Matheran Toy Train','learn','📚','1,025 prompts for Matheran Toy Train.',4906),
+          ('kangra-valley-railway','Kangra Valley Railway','more','✨','1,025 prompts for Kangra Valley Railway.',4907),
+          ('konkan-railway','Konkan Railway','more','✨','1,025 prompts for Konkan Railway.',4908),
+          ('vivek-express','Vivek Express','more','✨','1,025 prompts for Vivek Express.',4909),
+          ('vande-bharat','Vande Bharat Express','more','✨','1,025 prompts for Vande Bharat Express.',4910),
+          ('tejas-express','Tejas Express','more','✨','1,025 prompts for Tejas Express.',4911),
+          ('shatabdi-express','Shatabdi Express','more','✨','1,025 prompts for Shatabdi Express.',4912),
+          ('rajdhani-express','Rajdhani Express','more','✨','1,025 prompts for Rajdhani Express.',4913),
+          ('gatimaan-express','Gatimaan Express','more','✨','1,025 prompts for Gatimaan Express.',4914),
+          ('bharat-gaurav-trains','Bharat Gaurav Trains','more','✨','1,025 prompts for Bharat Gaurav Trains.',4915),
+          ('ramayana-express','Shri Ramayana Express','more','✨','1,025 prompts for Shri Ramayana Express.',4916),
+          ('heritage-trains-india','Heritage Trains of India','more','✨','1,025 prompts for Heritage Trains of India.',4917),
+          ('houseboat-kerala','Kerala Houseboats','more','✨','1,025 prompts for Kerala Houseboats.',4918),
+          ('shikara-ride','Shikara Ride in Srinagar','more','✨','1,025 prompts for Shikara Ride in Srinagar.',4919),
+          ('desert-safari-jaisalmer','Jaisalmer Desert Safari','more','✨','1,025 prompts for Jaisalmer Desert Safari.',4920),
+          ('camel-safari-thar','Thar Camel Safari','more','✨','1,025 prompts for Thar Camel Safari.',4921),
+          ('hot-air-balloon-jaipur','Hot Air Balloon in Jaipur','more','✨','1,025 prompts for Hot Air Balloon in Jaipur.',4922),
+          ('river-rafting-rishikesh','River Rafting in Rishikesh','sports-fitness','🏅','1,025 prompts for River Rafting in Rishikesh.',4923),
+          ('river-rafting-zanskar','River Rafting in Zanskar','sports-fitness','🏅','1,025 prompts for River Rafting in Zanskar.',4924),
+          ('cycling-ladakh','Cycling in Ladakh','sports-fitness','🏅','1,025 prompts for Cycling in Ladakh.',4925) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave197_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('maharajas-express','golden-chariot','toy-train-darjeeling','nilgiri-mountain-railway','kalka-shimla-railway','matheran-toy-train','kangra-valley-railway','konkan-railway','vivek-express','vande-bharat','tejas-express','shatabdi-express','rajdhani-express','gatimaan-express','bharat-gaurav-trains','ramayana-express','heritage-trains-india','houseboat-kerala','shikara-ride','desert-safari-jaisalmer','camel-safari-thar','hot-air-balloon-jaipur','river-rafting-rishikesh','river-rafting-zanskar','cycling-ladakh');
+          COMMIT;
+          EOSQL
