@@ -1,0 +1,45 @@
+name: insert-wave-313
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 313 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 313 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('gorilla','Gorilla','more','✨','1,025 prompts for Gorilla.',7801),
+          ('orangutan','Orangutan','more','✨','1,025 prompts for Orangutan.',7802),
+          ('gibbon','Gibbon','more','✨','1,025 prompts for Gibbon.',7803),
+          ('baboon','Baboon','more','✨','1,025 prompts for Baboon.',7804),
+          ('hyena','Hyena','more','✨','1,025 prompts for Hyena.',7805),
+          ('jackal','Jackal','more','✨','1,025 prompts for Jackal.',7806),
+          ('lynx','Lynx','more','✨','1,025 prompts for Lynx.',7807),
+          ('puma','Puma','more','✨','1,025 prompts for Puma.',7808),
+          ('capybara','Capybara','more','✨','1,025 prompts for Capybara.',7809),
+          ('pangolin','Pangolin','more','✨','1,025 prompts for Pangolin.',7810),
+          ('blue-whale','Blue Whale','more','✨','1,025 prompts for Blue Whale.',7811),
+          ('humpback-whale','Humpback Whale','more','✨','1,025 prompts for Humpback Whale.',7812),
+          ('sperm-whale','Sperm Whale','more','✨','1,025 prompts for Sperm Whale.',7813),
+          ('dolphin','Dolphin','more','✨','1,025 prompts for Dolphin.',7814),
+          ('great-white-shark','Great White Shark','more','✨','1,025 prompts for Great White Shark.',7815),
+          ('whale-shark','Whale Shark','more','✨','1,025 prompts for Whale Shark.',7816),
+          ('hammerhead-shark','Hammerhead Shark','more','✨','1,025 prompts for Hammerhead Shark.',7817),
+          ('octopus','Octopus','more','✨','1,025 prompts for Octopus.',7818),
+          ('squid','Squid','more','✨','1,025 prompts for Squid.',7819),
+          ('jellyfish','Jellyfish','more','✨','1,025 prompts for Jellyfish.',7820),
+          ('seahorse','Seahorse','more','✨','1,025 prompts for Seahorse.',7821),
+          ('starfish','Starfish','more','✨','1,025 prompts for Starfish.',7822),
+          ('clownfish','Clownfish','more','✨','1,025 prompts for Clownfish.',7823),
+          ('crab','Crab','more','✨','1,025 prompts for Crab.',7824),
+          ('lobster','Lobster','more','✨','1,025 prompts for Lobster.',7825) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave313_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('gorilla','orangutan','gibbon','baboon','hyena','jackal','lynx','puma','capybara','pangolin','blue-whale','humpback-whale','sperm-whale','dolphin','great-white-shark','whale-shark','hammerhead-shark','octopus','squid','jellyfish','seahorse','starfish','clownfish','crab','lobster');
+          COMMIT;
+          EOSQL
