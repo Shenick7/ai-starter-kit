@@ -1,0 +1,45 @@
+name: insert-wave-327
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 327 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 327 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('copper-vessels','Copper Vessels','more','✨','1,025 prompts for Copper Vessels.',8151),
+          ('brass-vessels','Brass Vessels','more','✨','1,025 prompts for Brass Vessels.',8152),
+          ('earthen-cookware','Earthen Cookware','food','🍳','1,025 prompts for Earthen Cookware.',8153),
+          ('choosing-tawa','Choosing a Tawa','more','✨','1,025 prompts for Choosing a Tawa.',8154),
+          ('choosing-kadai','Choosing a Kadai','more','✨','1,025 prompts for Choosing a Kadai.',8155),
+          ('choosing-cookware','Choosing Cookware','food','🍳','1,025 prompts for Choosing Cookware.',8156),
+          ('nonstick-vs-steel','Nonstick vs Steel','more','✨','1,025 prompts for Nonstick vs Steel.',8157),
+          ('induction-cookware','Induction Cookware','food','🍳','1,025 prompts for Induction Cookware.',8158),
+          ('microwave-safe-containers','Microwave-Safe Containers','more','✨','1,025 prompts for Microwave-Safe Containers.',8159),
+          ('glass-containers','Glass Containers','more','✨','1,025 prompts for Glass Containers.',8160),
+          ('steel-containers','Steel Containers','more','✨','1,025 prompts for Steel Containers.',8161),
+          ('airtight-containers','Airtight Containers','more','✨','1,025 prompts for Airtight Containers.',8162),
+          ('masala-dabba','Masala Dabba','more','✨','1,025 prompts for Masala Dabba.',8163),
+          ('spice-boxes','Spice Boxes','food','🍳','1,025 prompts for Spice Boxes.',8164),
+          ('rice-cooker','Rice Cooker','food','🍳','1,025 prompts for Rice Cooker.',8165),
+          ('slow-cooker','Slow Cooker','food','🍳','1,025 prompts for Slow Cooker.',8166),
+          ('electric-kettle','Electric Kettle','home','🏠','1,025 prompts for Electric Kettle.',8167),
+          ('toaster','Toaster','more','✨','1,025 prompts for Toaster.',8168),
+          ('sandwich-maker','Sandwich Maker','more','✨','1,025 prompts for Sandwich Maker.',8169),
+          ('otg-oven','OTG Oven','more','✨','1,025 prompts for OTG Oven.',8170),
+          ('convection-oven','Convection Oven','more','✨','1,025 prompts for Convection Oven.',8171),
+          ('food-processor','Food Processor','food','🍳','1,025 prompts for Food Processor.',8172),
+          ('hand-blender','Hand Blender','more','✨','1,025 prompts for Hand Blender.',8173),
+          ('stand-mixer','Stand Mixer','more','✨','1,025 prompts for Stand Mixer.',8174),
+          ('instant-pot','Instant Pot','more','✨','1,025 prompts for Instant Pot.',8175) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave327_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('copper-vessels','brass-vessels','earthen-cookware','choosing-tawa','choosing-kadai','choosing-cookware','nonstick-vs-steel','induction-cookware','microwave-safe-containers','glass-containers','steel-containers','airtight-containers','masala-dabba','spice-boxes','rice-cooker','slow-cooker','electric-kettle','toaster','sandwich-maker','otg-oven','convection-oven','food-processor','hand-blender','stand-mixer','instant-pot');
+          COMMIT;
+          EOSQL
