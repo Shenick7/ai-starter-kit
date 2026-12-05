@@ -1,4 +1,4 @@
-name: insert-wave-252
+name: insert-wave-354
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 252 category rows
+      - name: Insert Wave 354 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 252 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 354 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('bathroom-organisation','Bathroom Organisation','more','✨','1,025 prompts for Bathroom Organisation.',6276),
-          ('balcony-organisation','Balcony Organisation','more','✨','1,025 prompts for Balcony Organisation.',6277),
-          ('fridge-organisation','Fridge Organisation','more','✨','1,025 prompts for Fridge Organisation.',6278),
-          ('freezer-organisation','Freezer Organisation','more','✨','1,025 prompts for Freezer Organisation.',6279),
-          ('laundry-organisation','Laundry Organisation','home','🏠','1,025 prompts for Laundry Organisation.',6280),
-          ('linen-organisation','Linen Organisation','more','✨','1,025 prompts for Linen Organisation.',6281),
-          ('gift-organisation','Gift Organisation','more','✨','1,025 prompts for Gift Organisation.',6282),
-          ('seasonal-storage','Seasonal Storage','more','✨','1,025 prompts for Seasonal Storage.',6283),
-          ('under-bed-storage','Under-Bed Storage','more','✨','1,025 prompts for Under-Bed Storage.',6284),
-          ('drawer-organisation','Drawer Organisation','more','✨','1,025 prompts for Drawer Organisation.',6285),
-          ('cupboard-organisation','Cupboard Organisation','more','✨','1,025 prompts for Cupboard Organisation.',6286),
-          ('entryway-organisation','Entryway Organisation','more','✨','1,025 prompts for Entryway Organisation.',6287),
-          ('key-organisation','Key Organisation','more','✨','1,025 prompts for Key Organisation.',6288),
-          ('remote-organisation','Remote Control Organisation','more','✨','1,025 prompts for Remote Control Organisation.',6289),
-          ('charging-station','Home Charging Station','more','✨','1,025 prompts for Home Charging Station.',6290),
-          ('home-office-organisation','Home Office Organisation','home','🏠','1,025 prompts for Home Office Organisation.',6291),
-          ('craft-supply-organisation','Craft Supply Organisation','more','✨','1,025 prompts for Craft Supply Organisation.',6292),
-          ('photo-organisation','Photo Organisation','create','🎨','1,025 prompts for Photo Organisation.',6293),
-          ('document-organisation','Document Organisation','more','✨','1,025 prompts for Document Organisation.',6294),
-          ('bill-organisation','Bill Organisation','more','✨','1,025 prompts for Bill Organisation.',6295),
-          ('grocery-organisation','Grocery Organisation','more','✨','1,025 prompts for Grocery Organisation.',6296),
-          ('leftover-organisation','Leftover Food Organisation','more','✨','1,025 prompts for Leftover Food Organisation.',6297),
-          ('container-organisation','Container Organisation','more','✨','1,025 prompts for Container Organisation.',6298),
-          ('plastic-bag-organisation','Plastic Bag Organisation','more','✨','1,025 prompts for Plastic Bag Organisation.',6299),
-          ('cleaning-supply-organisation','Cleaning Supply Organisation','more','✨','1,025 prompts for Cleaning Supply Organisation.',6300) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave252_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('bathroom-organisation','balcony-organisation','fridge-organisation','freezer-organisation','laundry-organisation','linen-organisation','gift-organisation','seasonal-storage','under-bed-storage','drawer-organisation','cupboard-organisation','entryway-organisation','key-organisation','remote-organisation','charging-station','home-office-organisation','craft-supply-organisation','photo-organisation','document-organisation','bill-organisation','grocery-organisation','leftover-organisation','container-organisation','plastic-bag-organisation','cleaning-supply-organisation');
+          ('gobi-desert','Gobi Desert','more','✨','1,025 prompts for Gobi Desert.',8826),
+          ('kalahari-desert','Kalahari Desert','more','✨','1,025 prompts for Kalahari Desert.',8827),
+          ('atacama-desert','Atacama Desert','more','✨','1,025 prompts for Atacama Desert.',8828),
+          ('arabian-desert','Arabian Desert','more','✨','1,025 prompts for Arabian Desert.',8829),
+          ('mojave-desert','Mojave Desert','more','✨','1,025 prompts for Mojave Desert.',8830),
+          ('namib-desert','Namib Desert','more','✨','1,025 prompts for Namib Desert.',8831),
+          ('tropical-climate','Tropical Climate','more','✨','1,025 prompts for Tropical Climate.',8832),
+          ('temperate-climate','Temperate Climate','more','✨','1,025 prompts for Temperate Climate.',8833),
+          ('polar-climate','Polar Climate','more','✨','1,025 prompts for Polar Climate.',8834),
+          ('desert-climate','Desert Climate','more','✨','1,025 prompts for Desert Climate.',8835),
+          ('mediterranean-climate','Mediterranean Climate','more','✨','1,025 prompts for Mediterranean Climate.',8836),
+          ('alpine-climate','Alpine Climate','more','✨','1,025 prompts for Alpine Climate.',8837),
+          ('equatorial-climate','Equatorial Climate','more','✨','1,025 prompts for Equatorial Climate.',8838),
+          ('pushkar-lake','Pushkar Lake','more','✨','1,025 prompts for Pushkar Lake.',8839),
+          ('deccan-plateau','Deccan Plateau','more','✨','1,025 prompts for Deccan Plateau.',8840),
+          ('chota-nagpur-plateau','Chota Nagpur Plateau','more','✨','1,025 prompts for Chota Nagpur Plateau.',8841),
+          ('malwa-plateau','Malwa Plateau','more','✨','1,025 prompts for Malwa Plateau.',8842),
+          ('sundarbans-delta','Sundarbans Delta','more','✨','1,025 prompts for Sundarbans Delta.',8843),
+          ('rajasthan-geography','Geography of Rajasthan','learn','📚','1,025 prompts for Geography of Rajasthan.',8844),
+          ('kerala-geography','Geography of Kerala','learn','📚','1,025 prompts for Geography of Kerala.',8845),
+          ('ladakh-geography','Geography of Ladakh','learn','📚','1,025 prompts for Geography of Ladakh.',8846),
+          ('assam-geography','Geography of Assam','learn','📚','1,025 prompts for Geography of Assam.',8847),
+          ('gujarat-geography','Geography of Gujarat','learn','📚','1,025 prompts for Geography of Gujarat.',8848),
+          ('tamil-nadu-geography','Geography of Tamil Nadu','learn','📚','1,025 prompts for Geography of Tamil Nadu.',8849),
+          ('latitudes-longitudes','Latitudes & Longitudes','more','✨','1,025 prompts for Latitudes & Longitudes.',8850) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave354_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('gobi-desert','kalahari-desert','atacama-desert','arabian-desert','mojave-desert','namib-desert','tropical-climate','temperate-climate','polar-climate','desert-climate','mediterranean-climate','alpine-climate','equatorial-climate','pushkar-lake','deccan-plateau','chota-nagpur-plateau','malwa-plateau','sundarbans-delta','rajasthan-geography','kerala-geography','ladakh-geography','assam-geography','gujarat-geography','tamil-nadu-geography','latitudes-longitudes');
           COMMIT;
           EOSQL
