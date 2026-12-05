@@ -1,4 +1,4 @@
-name: insert-wave-71
+name: insert-wave-238
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 71 category rows
+      - name: Insert Wave 238 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 71 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 238 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('gita-study','Gita Study','more','✨','1,025 prompts for Gita Study.',1751),
-          ('upanishads','Upanishads','more','✨','1,025 prompts for Upanishads.',1752),
-          ('vedanta','Vedanta','more','✨','1,025 prompts for Vedanta.',1753),
-          ('ramayana-reading','Ramayana Reading','more','✨','1,025 prompts for Ramayana Reading.',1754),
-          ('mahabharata-reading','Mahabharata Reading','more','✨','1,025 prompts for Mahabharata Reading.',1755),
-          ('naam-japa','Naam Japa','more','✨','1,025 prompts for Naam Japa.',1756),
-          ('mala-japa','Mala Japa','more','✨','1,025 prompts for Mala Japa.',1757),
-          ('rudraksha','Rudraksha','faith','🪔','1,025 prompts for Rudraksha.',1758),
-          ('yantra','Yantra','more','✨','1,025 prompts for Yantra.',1759),
-          ('seva','Seva','more','✨','1,025 prompts for Seva.',1760),
-          ('ashram-life','Ashram Life','more','✨','1,025 prompts for Ashram Life.',1761),
-          ('sannyasa','Sannyasa','more','✨','1,025 prompts for Sannyasa.',1762),
-          ('brahmacharya','Brahmacharya','more','✨','1,025 prompts for Brahmacharya.',1763),
-          ('grihastha-dharma','Grihastha Dharma','more','✨','1,025 prompts for Grihastha Dharma.',1764),
-          ('ahimsa','Ahimsa','more','✨','1,025 prompts for Ahimsa.',1765),
-          ('aparigraha','Aparigraha','more','✨','1,025 prompts for Aparigraha.',1766),
-          ('tapasya','Tapasya','more','✨','1,025 prompts for Tapasya.',1767),
-          ('mauna-vrat','Mauna Vrat','more','✨','1,025 prompts for Mauna Vrat.',1768),
-          ('satvik-food','Satvik Food','food','🍳','1,025 prompts for Satvik Food.',1769),
-          ('prasad','Prasad','more','✨','1,025 prompts for Prasad.',1770),
-          ('panchamrit','Panchamrit','more','✨','1,025 prompts for Panchamrit.',1771),
-          ('theertham','Theertham','more','✨','1,025 prompts for Theertham.',1772),
-          ('vibhuti','Vibhuti','more','✨','1,025 prompts for Vibhuti.',1773),
-          ('kumkum','Kumkum','more','✨','1,025 prompts for Kumkum.',1774),
-          ('chandan','Chandan','more','✨','1,025 prompts for Chandan.',1775) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave71_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('gita-study','upanishads','vedanta','ramayana-reading','mahabharata-reading','naam-japa','mala-japa','rudraksha','yantra','seva','ashram-life','sannyasa','brahmacharya','grihastha-dharma','ahimsa','aparigraha','tapasya','mauna-vrat','satvik-food','prasad','panchamrit','theertham','vibhuti','kumkum','chandan');
+          ('enam','eNAM','more','✨','1,025 prompts for eNAM.',5926),
+          ('pm-krishi-sinchayee','PM Krishi Sinchayee','more','✨','1,025 prompts for PM Krishi Sinchayee.',5927),
+          ('pm-kisan-maan-dhan','PM Kisan Maan Dhan','more','✨','1,025 prompts for PM Kisan Maan Dhan.',5928),
+          ('pm-shram-yogi-maan-dhan','PM Shram Yogi Maan Dhan','more','✨','1,025 prompts for PM Shram Yogi Maan Dhan.',5929),
+          ('janani-suraksha-yojana','Janani Suraksha Yojana','faith','🪔','1,025 prompts for Janani Suraksha Yojana.',5930),
+          ('pm-matru-vandana','PM Matru Vandana Yojana','more','✨','1,025 prompts for PM Matru Vandana Yojana.',5931),
+          ('mission-shakti','Mission Shakti','more','✨','1,025 prompts for Mission Shakti.',5932),
+          ('one-stop-centre','One Stop Centre','more','✨','1,025 prompts for One Stop Centre.',5933),
+          ('lakhpati-didi','Lakhpati Didi','more','✨','1,025 prompts for Lakhpati Didi.',5934),
+          ('mahila-samman-savings','Mahila Samman Savings','more','✨','1,025 prompts for Mahila Samman Savings.',5935),
+          ('pm-yasasvi','PM YASASVI','more','✨','1,025 prompts for PM YASASVI.',5936),
+          ('pm-vidyalaxmi','PM Vidyalaxmi','more','✨','1,025 prompts for PM Vidyalaxmi.',5937),
+          ('central-sector-scholarship','Central Sector Scholarship','life','🌱','1,025 prompts for Central Sector Scholarship.',5938),
+          ('aicte-pragati','AICTE Pragati Scholarship','more','✨','1,025 prompts for AICTE Pragati Scholarship.',5939),
+          ('aicte-saksham','AICTE Saksham Scholarship','more','✨','1,025 prompts for AICTE Saksham Scholarship.',5940),
+          ('inspire-scholarship','INSPIRE Scholarship','life','🌱','1,025 prompts for INSPIRE Scholarship.',5941),
+          ('pm-shri-schools','PM SHRI Schools','more','✨','1,025 prompts for PM SHRI Schools.',5942),
+          ('samagra-shiksha','Samagra Shiksha','more','✨','1,025 prompts for Samagra Shiksha.',5943),
+          ('pm-poshan','PM Poshan','more','✨','1,025 prompts for PM Poshan.',5944),
+          ('national-education-policy','National Education Policy','more','✨','1,025 prompts for National Education Policy.',5945),
+          ('cghs','CGHS','more','✨','1,025 prompts for CGHS.',5946),
+          ('esi-scheme','ESI Scheme','more','✨','1,025 prompts for ESI Scheme.',5947),
+          ('jan-aushadhi','Jan Aushadhi','more','✨','1,025 prompts for Jan Aushadhi.',5948),
+          ('pm-national-dialysis','PM National Dialysis','more','✨','1,025 prompts for PM National Dialysis.',5949),
+          ('mission-indradhanush','Mission Indradhanush','more','✨','1,025 prompts for Mission Indradhanush.',5950) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave238_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('enam','pm-krishi-sinchayee','pm-kisan-maan-dhan','pm-shram-yogi-maan-dhan','janani-suraksha-yojana','pm-matru-vandana','mission-shakti','one-stop-centre','lakhpati-didi','mahila-samman-savings','pm-yasasvi','pm-vidyalaxmi','central-sector-scholarship','aicte-pragati','aicte-saksham','inspire-scholarship','pm-shri-schools','samagra-shiksha','pm-poshan','national-education-policy','cghs','esi-scheme','jan-aushadhi','pm-national-dialysis','mission-indradhanush');
           COMMIT;
           EOSQL
