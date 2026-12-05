@@ -1,0 +1,45 @@
+name: insert-wave-30
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 30 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 30 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('payasam-assamese','Assamese Payasam','more','✨','1,025 prompts for Assamese Payasam.',726),
+          ('duck-curry-assamese','Assamese Duck Curry','more','✨','1,025 prompts for Assamese Duck Curry.',727),
+          ('thukpa','Thukpa','more','✨','1,025 prompts for Thukpa.',728),
+          ('momos','Momos','more','✨','1,025 prompts for Momos.',729),
+          ('thenthuk','Thenthuk','more','✨','1,025 prompts for Thenthuk.',730),
+          ('gyathuk','Gyathuk','more','✨','1,025 prompts for Gyathuk.',731),
+          ('sha-phaley','Sha Phaley','more','✨','1,025 prompts for Sha Phaley.',732),
+          ('sel-roti','Sel Roti','more','✨','1,025 prompts for Sel Roti.',733),
+          ('gundruk','Gundruk','more','✨','1,025 prompts for Gundruk.',734),
+          ('kinema','Kinema','more','✨','1,025 prompts for Kinema.',735),
+          ('chhurpi','Chhurpi','more','✨','1,025 prompts for Chhurpi.',736),
+          ('bamboo-shoot-curry','Bamboo Shoot Curry','more','✨','1,025 prompts for Bamboo Shoot Curry.',737),
+          ('smoked-pork','Smoked Pork','more','✨','1,025 prompts for Smoked Pork.',738),
+          ('galho','Galho','more','✨','1,025 prompts for Galho.',739),
+          ('zutho','Zutho','more','✨','1,025 prompts for Zutho.',740),
+          ('jadoh','Jadoh','more','✨','1,025 prompts for Jadoh.',741),
+          ('dohneiiong','Dohneiiong','more','✨','1,025 prompts for Dohneiiong.',742),
+          ('pukhlein','Pukhlein','more','✨','1,025 prompts for Pukhlein.',743),
+          ('pu-maloi','Pu Maloi','more','✨','1,025 prompts for Pu Maloi.',744),
+          ('bamboo-shoot-pickle','Bamboo Shoot Pickle','food','🍳','1,025 prompts for Bamboo Shoot Pickle.',745),
+          ('eromba','Eromba','more','✨','1,025 prompts for Eromba.',746),
+          ('singju','Singju','more','✨','1,025 prompts for Singju.',747),
+          ('kangsoi','Kangsoi','more','✨','1,025 prompts for Kangsoi.',748),
+          ('morok-metpa','Morok Metpa','more','✨','1,025 prompts for Morok Metpa.',749),
+          ('ooti','Ooti','more','✨','1,025 prompts for Ooti.',750) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave30_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('payasam-assamese','duck-curry-assamese','thukpa','momos','thenthuk','gyathuk','sha-phaley','sel-roti','gundruk','kinema','chhurpi','bamboo-shoot-curry','smoked-pork','galho','zutho','jadoh','dohneiiong','pukhlein','pu-maloi','bamboo-shoot-pickle','eromba','singju','kangsoi','morok-metpa','ooti');
+          COMMIT;
+          EOSQL
