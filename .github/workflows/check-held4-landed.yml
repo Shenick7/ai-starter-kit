@@ -1,0 +1,23 @@
+name: check-held4-landed
+
+on:
+  push:
+    branches:
+      - check-queue-20261203
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check held 4 categories landed
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
+          BEGIN READ ONLY;
+          SELECT batch_id, category, result->>'accepted' AS accepted, result->>'rejected' AS rejected, result->>'received' AS received FROM ingest_queue WHERE batch_id IN ('85216b91-2b2e-4a87-a5b5-e1fb245fc98f','a0068406-1653-4511-a0c8-b9e51cefb346','89ea396b-2d9f-4172-b4c6-2d334413b24c','bb5b2381-8981-4e6a-8e8e-0d8fdf45d38f');
+          SELECT category, count(*) AS live_prompts, count(*) FILTER (WHERE is_free) AS free_prompts FROM prompts WHERE category IN ('lovable-ai','ai-summariser','ai-photo-restore','java-language') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'prompts_total_live=' || count(*) FROM prompts WHERE NOT retired;
+          ROLLBACK;
+          SQL
