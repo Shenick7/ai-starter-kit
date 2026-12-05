@@ -1,4 +1,11 @@
-name: Verify sweeper uploads (read-only)
+name: Insert 2 repaired category rows (one-off INSERT)
+
+# One-off INSERT: add 2 repaired waves 2/3/4 categories (khasi, shina)
+# to prompt_categories. Both pass auto-check (exit 0, both modes) after
+# repair but have no category rows, so publish-one-category.py refuses them.
+# parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
+# Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
+# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
   push:
@@ -6,18 +13,19 @@ on:
       - check-queue-20261203
 
 jobs:
-  check-queue:
+  insert-2repairs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Queue + per-category counts (read-only)
+      - name: Insert 2 repaired category rows
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
-          BEGIN READ ONLY;
-          SELECT 'batch=' || batch_id || ' category=' || category || ' status=' || status FROM ingest_queue WHERE batch_id IN ('a88034ff-10e3-46ba-a6af-1acf2824e9ab','2a922cac-61c7-448b-ae45-4bb27cc86fa8');
-          SELECT 'cat=' || category || ' live=' || count(*) FROM prompts WHERE category IN ('panch-kailash','buddhist-circuit') AND NOT retired GROUP BY category;
-          SELECT 'queue_total=' || count(*) || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          ROLLBACK;
-          EOSQL
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('khasi-language', 'Khasi Language', 'learn', '🗣️', 'Learn the language spoken by Khasi people in Meghalaya.', 46),
+          ('shina-language', 'Shina Language', 'learn', '🗣️', 'Learn the language spoken in Gilgit and parts of Ladakh and Jammu.', 40)
+          ON CONFLICT (slug) DO NOTHING;
+          SELECT 'repairs2_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('khasi-language','shina-language');
+          SELECT 'repairs2_parents=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug IN ('khasi-language','shina-language') ORDER BY slug;
+          SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
