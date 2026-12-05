@@ -1,0 +1,45 @@
+name: insert-wave-224
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 224 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 224 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('webinar-business','Webinar Business','work','💼','1,025 prompts for Webinar Business.',5576),
+          ('membership-site-business','Membership Site Business','work','💼','1,025 prompts for Membership Site Business.',5577),
+          ('subscription-box-business','Subscription Box Business','work','💼','1,025 prompts for Subscription Box Business.',5578),
+          ('stock-photo-business','Stock Photo Business','work','💼','1,025 prompts for Stock Photo Business.',5579),
+          ('freelance-writing-business','Freelance Writing Business','work','💼','1,025 prompts for Freelance Writing Business.',5580),
+          ('graphic-design-business','Graphic Design Business','work','💼','1,025 prompts for Graphic Design Business.',5581),
+          ('web-design-business','Web Design Business','work','💼','1,025 prompts for Web Design Business.',5582),
+          ('app-development-business','App Development Business','work','💼','1,025 prompts for App Development Business.',5583),
+          ('seo-agency-business','SEO Agency Business','work','💼','1,025 prompts for SEO Agency Business.',5584),
+          ('social-media-agency','Social Media Agency Business','work','💼','1,025 prompts for Social Media Agency Business.',5585),
+          ('digital-marketing-agency','Digital Marketing Agency Business','work','💼','1,025 prompts for Digital Marketing Agency Business.',5586),
+          ('content-writing-agency','Content Writing Agency Business','work','💼','1,025 prompts for Content Writing Agency Business.',5587),
+          ('video-editing-business','Video Editing Business','work','💼','1,025 prompts for Video Editing Business.',5588),
+          ('youtube-channel-business','YouTube Channel Business','work','💼','1,025 prompts for YouTube Channel Business.',5589),
+          ('podcast-business','Podcast Business','work','💼','1,025 prompts for Podcast Business.',5590),
+          ('blogging-business','Blogging Business','work','💼','1,025 prompts for Blogging Business.',5591),
+          ('online-tutoring-business','Online Tutoring Business','work','💼','1,025 prompts for Online Tutoring Business.',5592),
+          ('virtual-assistant-business','Virtual Assistant Business','work','💼','1,025 prompts for Virtual Assistant Business.',5593),
+          ('data-entry-business','Data Entry Business','work','💼','1,025 prompts for Data Entry Business.',5594),
+          ('transcription-business','Transcription Business','work','💼','1,025 prompts for Transcription Business.',5595),
+          ('translation-business','Translation Business','work','💼','1,025 prompts for Translation Business.',5596),
+          ('online-astrology-business','Online Astrology Business','work','💼','1,025 prompts for Online Astrology Business.',5597),
+          ('online-consulting-business','Online Consulting Business','work','💼','1,025 prompts for Online Consulting Business.',5598),
+          ('handmade-products-online','Handmade Products Online Business','more','✨','1,025 prompts for Handmade Products Online Business.',5599),
+          ('virtual-event-business','Virtual Event Business','work','💼','1,025 prompts for Virtual Event Business.',5600) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave224_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('webinar-business','membership-site-business','subscription-box-business','stock-photo-business','freelance-writing-business','graphic-design-business','web-design-business','app-development-business','seo-agency-business','social-media-agency','digital-marketing-agency','content-writing-agency','video-editing-business','youtube-channel-business','podcast-business','blogging-business','online-tutoring-business','virtual-assistant-business','data-entry-business','transcription-business','translation-business','online-astrology-business','online-consulting-business','handmade-products-online','virtual-event-business');
+          COMMIT;
+          EOSQL
