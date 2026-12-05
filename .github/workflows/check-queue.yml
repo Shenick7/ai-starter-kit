@@ -1,0 +1,45 @@
+name: insert-wave-289
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 289 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 289 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('email-apps','Email Apps','more','✨','1,025 prompts for Email Apps.',7201),
+          ('browser-basics','Browser Basics','more','✨','1,025 prompts for Browser Basics.',7202),
+          ('chrome-browser','Chrome Browser','more','✨','1,025 prompts for Chrome Browser.',7203),
+          ('safari-browser','Safari Browser','more','✨','1,025 prompts for Safari Browser.',7204),
+          ('firefox-browser','Firefox Browser','more','✨','1,025 prompts for Firefox Browser.',7205),
+          ('edge-browser','Edge Browser','more','✨','1,025 prompts for Edge Browser.',7206),
+          ('search-tips','Search Tips','more','✨','1,025 prompts for Search Tips.',7207),
+          ('google-search-basics','Google Search Basics','work','💼','1,025 prompts for Google Search Basics.',7208),
+          ('maps-navigation','Maps Navigation','more','✨','1,025 prompts for Maps Navigation.',7209),
+          ('voice-assistants','Voice Assistants','animals','🐾','1,025 prompts for Voice Assistants.',7210),
+          ('siri-basics','Siri Basics','more','✨','1,025 prompts for Siri Basics.',7211),
+          ('google-assistant-basics','Google Assistant Basics','work','💼','1,025 prompts for Google Assistant Basics.',7212),
+          ('alexa-basics','Alexa Basics','more','✨','1,025 prompts for Alexa Basics.',7213),
+          ('smart-tv-apps','Smart TV Apps','create','🎨','1,025 prompts for Smart TV Apps.',7214),
+          ('computer-repair-basics','Computer Repair Basics','home','🏠','1,025 prompts for Computer Repair Basics.',7215),
+          ('phone-screen-repair','Phone Screen Repair','home','🏠','1,025 prompts for Phone Screen Repair.',7216),
+          ('pastel-painting','Pastel Painting','create','🎨','1,025 prompts for Pastel Painting.',7217),
+          ('pen-and-ink-art','Pen and Ink Art','create','🎨','1,025 prompts for Pen and Ink Art.',7218),
+          ('spray-painting','Spray Painting','create','🎨','1,025 prompts for Spray Painting.',7219),
+          ('finger-painting','Finger Painting','create','🎨','1,025 prompts for Finger Painting.',7220),
+          ('mixed-media-art','Mixed Media Art','create','🎨','1,025 prompts for Mixed Media Art.',7221),
+          ('collage-art','Collage Art','create','🎨','1,025 prompts for Collage Art.',7222),
+          ('printmaking','Printmaking','more','✨','1,025 prompts for Printmaking.',7223),
+          ('linocut-printing','Linocut Printing','more','✨','1,025 prompts for Linocut Printing.',7224),
+          ('etching-art','Etching Art','create','🎨','1,025 prompts for Etching Art.',7225) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave289_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('email-apps','browser-basics','chrome-browser','safari-browser','firefox-browser','edge-browser','search-tips','google-search-basics','maps-navigation','voice-assistants','siri-basics','google-assistant-basics','alexa-basics','smart-tv-apps','computer-repair-basics','phone-screen-repair','pastel-painting','pen-and-ink-art','spray-painting','finger-painting','mixed-media-art','collage-art','printmaking','linocut-printing','etching-art');
+          COMMIT;
+          EOSQL
