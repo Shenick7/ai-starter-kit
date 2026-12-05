@@ -1,4 +1,4 @@
-name: insert-wave-236
+name: insert-wave-338
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 236 category rows
+      - name: Insert Wave 338 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 236 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 338 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('export-business','Export Business Basics','work','💼','1,025 prompts for Export Business Basics.',5876),
-          ('spice-export-business','Spice Export Business','food','🍳','1,025 prompts for Spice Export Business.',5877),
-          ('textile-export-business','Textile Export Business','work','💼','1,025 prompts for Textile Export Business.',5878),
-          ('handicraft-export-business','Handicraft Export Business','work','💼','1,025 prompts for Handicraft Export Business.',5879),
-          ('basmati-export-business','Basmati Export Business','work','💼','1,025 prompts for Basmati Export Business.',5880),
-          ('mango-export-business','Mango Export Business','work','💼','1,025 prompts for Mango Export Business.',5881),
-          ('banana-export-business','Banana Export Business','work','💼','1,025 prompts for Banana Export Business.',5882),
-          ('onion-export-business','Onion Export Business','work','💼','1,025 prompts for Onion Export Business.',5883),
-          ('marine-export-business','Marine Export Business','work','💼','1,025 prompts for Marine Export Business.',5884),
-          ('pharma-export-business','Pharma Export Business','work','💼','1,025 prompts for Pharma Export Business.',5885),
-          ('engineering-export-business','Engineering Export Business','work','💼','1,025 prompts for Engineering Export Business.',5886),
-          ('gem-export-business','Gem Export Business','work','💼','1,025 prompts for Gem Export Business.',5887),
-          ('leather-export-business','Leather Export Business','work','💼','1,025 prompts for Leather Export Business.',5888),
-          ('carpet-export-business','Carpet Export Business','work','💼','1,025 prompts for Carpet Export Business.',5889),
-          ('tea-export-business','Tea Export Business','work','💼','1,025 prompts for Tea Export Business.',5890),
-          ('coffee-export-business','Coffee Export Business','work','💼','1,025 prompts for Coffee Export Business.',5891),
-          ('cashew-export-business','Cashew Export Business','work','💼','1,025 prompts for Cashew Export Business.',5892),
-          ('groundnut-export-business','Groundnut Export Business','work','💼','1,025 prompts for Groundnut Export Business.',5893),
-          ('import-business','Import Business Basics','work','💼','1,025 prompts for Import Business Basics.',5894),
-          ('goat-farming-business','Goat Farming Business','work','💼','1,025 prompts for Goat Farming Business.',5895),
-          ('sheep-farming-business','Sheep Farming Business','work','💼','1,025 prompts for Sheep Farming Business.',5896),
-          ('rabbit-farming-business','Rabbit Farming Business','work','💼','1,025 prompts for Rabbit Farming Business.',5897),
-          ('pig-farming-business','Pig Farming Business','work','💼','1,025 prompts for Pig Farming Business.',5898),
-          ('duck-farming-business','Duck Farming Business','work','💼','1,025 prompts for Duck Farming Business.',5899),
-          ('quail-farming-business','Quail Farming Business','work','💼','1,025 prompts for Quail Farming Business.',5900) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave236_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('export-business','spice-export-business','textile-export-business','handicraft-export-business','basmati-export-business','mango-export-business','banana-export-business','onion-export-business','marine-export-business','pharma-export-business','engineering-export-business','gem-export-business','leather-export-business','carpet-export-business','tea-export-business','coffee-export-business','cashew-export-business','groundnut-export-business','import-business','goat-farming-business','sheep-farming-business','rabbit-farming-business','pig-farming-business','duck-farming-business','quail-farming-business');
+          ('kurta-for-winter','Kurta for Winter','more','✨','1,025 prompts for Kurta for Winter.',8426),
+          ('mens-fashion-basics','Men''s Fashion Basics','create','🎨','1,025 prompts for Men''s Fashion Basics.',8427),
+          ('mens-casual-wear','Men''s Casual Wear','more','✨','1,025 prompts for Men''s Casual Wear.',8428),
+          ('mens-formal-wear','Men''s Formal Wear','more','✨','1,025 prompts for Men''s Formal Wear.',8429),
+          ('mens-ethnic-wear','Men''s Ethnic Wear','more','✨','1,025 prompts for Men''s Ethnic Wear.',8430),
+          ('mens-tshirts','Men''s T-Shirts','more','✨','1,025 prompts for Men''s T-Shirts.',8431),
+          ('mens-shirts','Men''s Shirts','more','✨','1,025 prompts for Men''s Shirts.',8432),
+          ('mens-jeans','Men''s Jeans','more','✨','1,025 prompts for Men''s Jeans.',8433),
+          ('mens-trousers','Men''s Trousers','more','✨','1,025 prompts for Men''s Trousers.',8434),
+          ('mens-blazers','Men''s Blazers','more','✨','1,025 prompts for Men''s Blazers.',8435),
+          ('mens-suits','Men''s Suits','more','✨','1,025 prompts for Men''s Suits.',8436),
+          ('mens-jackets','Men''s Jackets','more','✨','1,025 prompts for Men''s Jackets.',8437),
+          ('mens-hoodies','Men''s Hoodies','more','✨','1,025 prompts for Men''s Hoodies.',8438),
+          ('mens-shorts','Men''s Shorts','more','✨','1,025 prompts for Men''s Shorts.',8439),
+          ('mens-kurta-pyjama','Men''s Kurta Pyjama','more','✨','1,025 prompts for Men''s Kurta Pyjama.',8440),
+          ('mens-sherwani','Men''s Sherwani','more','✨','1,025 prompts for Men''s Sherwani.',8441),
+          ('mens-dhoti-kurta','Men''s Dhoti Kurta','more','✨','1,025 prompts for Men''s Dhoti Kurta.',8442),
+          ('mens-fashion-on-budget','Men''s Fashion on a Budget','create','🎨','1,025 prompts for Men''s Fashion on a Budget.',8443),
+          ('kids-fashion-basics','Kids'' Fashion Basics','create','🎨','1,025 prompts for Kids'' Fashion Basics.',8444),
+          ('kids-ethnic-wear','Kids'' Ethnic Wear','more','✨','1,025 prompts for Kids'' Ethnic Wear.',8445),
+          ('kids-party-wear','Kids'' Party Wear','create','🎨','1,025 prompts for Kids'' Party Wear.',8446),
+          ('kids-casual-wear','Kids'' Casual Wear','more','✨','1,025 prompts for Kids'' Casual Wear.',8447),
+          ('kids-festive-wear','Kids'' Festive Wear','more','✨','1,025 prompts for Kids'' Festive Wear.',8448),
+          ('kids-wedding-outfits','Kids'' Wedding Outfits','family','👨‍👩‍👧','1,025 prompts for Kids'' Wedding Outfits.',8449),
+          ('baby-boy-outfits','Baby Boy Outfits','health-body','💪','1,025 prompts for Baby Boy Outfits.',8450) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave338_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kurta-for-winter','mens-fashion-basics','mens-casual-wear','mens-formal-wear','mens-ethnic-wear','mens-tshirts','mens-shirts','mens-jeans','mens-trousers','mens-blazers','mens-suits','mens-jackets','mens-hoodies','mens-shorts','mens-kurta-pyjama','mens-sherwani','mens-dhoti-kurta','mens-fashion-on-budget','kids-fashion-basics','kids-ethnic-wear','kids-party-wear','kids-casual-wear','kids-festive-wear','kids-wedding-outfits','baby-boy-outfits');
           COMMIT;
           EOSQL
