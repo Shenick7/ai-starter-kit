@@ -1,4 +1,4 @@
-name: sweeper-2212-batches
+name: sweeper-queue-check
 
 on:
   workflow_dispatch:
@@ -7,20 +7,16 @@ jobs:
   check-queue:
     runs-on: ubuntu-latest
     steps:
-      - name: Drain check (read-only)
+      - name: Queue + batch status (read-only)
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
           SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id IN ('0e8d1bbe-08b2-4480-992c-0372a160b6e9','f9cce51a-4428-4c19-bac7-f9dbc99b2203','2cb9e3bd-c1bf-43d7-98eb-62eba7e49140','370fe7ea-bce1-401d-b888-ed24b89614af','5f9c4b32-bd1a-4830-bb76-79ea46b8d512','edabef9a-d27d-4b70-a5d6-dfc5f70a321c','c98fcf38-51a7-48a3-b243-506fd3efd8cf','db13f968-ae27-4202-afa3-4a4ac50e12bd') ORDER BY updated_at DESC;
-          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('meal-prep','bento-box','portion-control','mindful-eating','intuitive-eating','moatsu','bihu','kali-puja','thai-pusam') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id::text LIKE 'a88034ff%' OR batch_id::text LIKE '2a922cac%' OR batch_id::text LIKE '0b5f98c8%' OR batch_id::text LIKE 'be393a7e%' OR batch_id::text LIKE '8957a3cf%' ORDER BY updated_at DESC;
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('panch-kailash','buddhist-circuit','jain-circuit','sikh-circuit','sufi-circuit') AND NOT retired GROUP BY category ORDER BY category;
           SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
           SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
-          SELECT 'rows_w57=' || count(*) FROM prompt_categories WHERE slug IN ('nandotsav','gopashtami','tulsi-vivah','dev-deepawali','kartik-purnima','guru-nanak-jayanti','bandi-chhor-divas','hola-mohalla','maghi','sangrand','eid-ul-fitr','eid-ul-adha','eid-milad-un-nabi','muharram','shab-e-barat','shab-e-qadr','good-friday','easter','palm-sunday','lent','advent','all-saints-day','epiphany','maundy-thursday','ash-wednesday');
-          SELECT 'rows_w140=' || count(*) FROM prompt_categories WHERE slug IN ('air-dry-clay-craft','cold-porcelain-craft','paper-clay-craft','terracotta-diya-painting','modular-origami','kusudama-origami','action-origami','money-origami','origami-jewellery','kirigami','paper-flower-making','crepe-paper-flowers','quilled-jewellery','quilled-cards','paper-bead-making','paper-lantern-making','paper-bag-making','iris-folding','tea-bag-folding','parchment-craft','paper-embroidery','pop-up-card-making','easel-card-making','shutter-card-making','coptic-bookbinding');
-          SELECT 'rows_w224=' || count(*) FROM prompt_categories WHERE slug IN ('webinar-business','membership-site-business','subscription-box-business','stock-photo-business','freelance-writing-business','graphic-design-business','web-design-business','app-development-business','seo-agency-business','social-media-agency','digital-marketing-agency','content-writing-agency','video-editing-business','youtube-channel-business','podcast-business','blogging-business','online-tutoring-business','virtual-assistant-business','data-entry-business','transcription-business','translation-business','online-astrology-business','online-consulting-business','handmade-products-online','virtual-event-business');
-          SELECT 'rows_w326=' || count(*) FROM prompt_categories WHERE slug IN ('baking-measurements','baking-substitutions','fondant-work','bread-shaping','dough-proofing','cake-baking-basics','baking-in-kadai','baking-in-pressure-cooker','cookie-decorating','sourdough-basics','mixer-grinder','pressure-cooker','air-fryer','microwave-oven','induction-cooktop','gas-stove','tawa','kadai','wok','saucepan','stockpot','frying-pan','nonstick-cookware','cast-iron-cookware','stainless-steel-cookware');
           ROLLBACK;
           EOSQL
