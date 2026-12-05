@@ -1,4 +1,4 @@
-name: insert-wave-82
+name: insert-wave-249
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 82 category rows
+      - name: Insert Wave 249 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 82 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 249 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('hospital-pharmacist','Hospital Pharmacist','more','✨','1,025 prompts for Hospital Pharmacist.',2026),
-          ('clinical-pharmacist','Clinical Pharmacist','more','✨','1,025 prompts for Clinical Pharmacist.',2027),
-          ('pharma-sales-manager','Pharma Sales Manager','more','✨','1,025 prompts for Pharma Sales Manager.',2028),
-          ('biomedical-engineer','Biomedical Engineer','more','✨','1,025 prompts for Biomedical Engineer.',2029),
-          ('medical-device-technician','Medical Device Technician','more','✨','1,025 prompts for Medical Device Technician.',2030),
-          ('ayush-doctor','AYUSH Doctor','more','✨','1,025 prompts for AYUSH Doctor.',2031),
-          ('mural-artist','Mural Artist','create','🎨','1,025 prompts for Mural Artist.',2032),
-          ('software-developer','Software Developer','more','✨','1,025 prompts for Software Developer.',2033),
-          ('web-developer','Web Developer','more','✨','1,025 prompts for Web Developer.',2034),
-          ('mobile-app-developer','Mobile App Developer','more','✨','1,025 prompts for Mobile App Developer.',2035),
-          ('frontend-developer','Frontend Developer','more','✨','1,025 prompts for Frontend Developer.',2036),
-          ('backend-developer','Backend Developer','more','✨','1,025 prompts for Backend Developer.',2037),
-          ('full-stack-developer','Full Stack Developer','more','✨','1,025 prompts for Full Stack Developer.',2038),
-          ('data-scientist','Data Scientist','more','✨','1,025 prompts for Data Scientist.',2039),
-          ('data-analyst','Data Analyst','more','✨','1,025 prompts for Data Analyst.',2040),
-          ('business-analyst','Business Analyst','work','💼','1,025 prompts for Business Analyst.',2041),
-          ('system-analyst','System Analyst','more','✨','1,025 prompts for System Analyst.',2042),
-          ('database-administrator','Database Administrator','more','✨','1,025 prompts for Database Administrator.',2043),
-          ('network-engineer','Network Engineer','more','✨','1,025 prompts for Network Engineer.',2044),
-          ('cloud-engineer','Cloud Engineer','more','✨','1,025 prompts for Cloud Engineer.',2045),
-          ('devops-engineer','DevOps Engineer','more','✨','1,025 prompts for DevOps Engineer.',2046),
-          ('cybersecurity-analyst','Cybersecurity Analyst','home','🏠','1,025 prompts for Cybersecurity Analyst.',2047),
-          ('ethical-hacker','Ethical Hacker','more','✨','1,025 prompts for Ethical Hacker.',2048),
-          ('penetration-tester','Penetration Tester','more','✨','1,025 prompts for Penetration Tester.',2049),
-          ('ui-designer','UI Designer','create','🎨','1,025 prompts for UI Designer.',2050) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave82_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('hospital-pharmacist','clinical-pharmacist','pharma-sales-manager','biomedical-engineer','medical-device-technician','ayush-doctor','mural-artist','software-developer','web-developer','mobile-app-developer','frontend-developer','backend-developer','full-stack-developer','data-scientist','data-analyst','business-analyst','system-analyst','database-administrator','network-engineer','cloud-engineer','devops-engineer','cybersecurity-analyst','ethical-hacker','penetration-tester','ui-designer');
+          ('mygov','MyGov','more','✨','1,025 prompts for MyGov.',6201),
+          ('jan-samarth-portal','Jan Samarth Portal','create','🎨','1,025 prompts for Jan Samarth Portal.',6202),
+          ('national-scholarship-portal','National Scholarship Portal','life','🌱','1,025 prompts for National Scholarship Portal.',6203),
+          ('mparivahan-app','mParivahan App','more','✨','1,025 prompts for mParivahan App.',6204),
+          ('bbps','Bharat Bill Payment System','more','✨','1,025 prompts for Bharat Bill Payment System.',6205),
+          ('daily-cleaning','Daily Cleaning Routine','more','✨','1,025 prompts for Daily Cleaning Routine.',6206),
+          ('weekly-deep-clean','Weekly Deep Cleaning','more','✨','1,025 prompts for Weekly Deep Cleaning.',6207),
+          ('kitchen-cleaning','Kitchen Cleaning Routine','more','✨','1,025 prompts for Kitchen Cleaning Routine.',6208),
+          ('bathroom-cleaning','Bathroom Cleaning Routine','more','✨','1,025 prompts for Bathroom Cleaning Routine.',6209),
+          ('floor-cleaning','Floor Cleaning Guide','more','✨','1,025 prompts for Floor Cleaning Guide.',6210),
+          ('dusting-tips','Dusting Tips','more','✨','1,025 prompts for Dusting Tips.',6211),
+          ('window-cleaning','Window Cleaning','more','✨','1,025 prompts for Window Cleaning.',6212),
+          ('sofa-cleaning','Sofa Cleaning','more','✨','1,025 prompts for Sofa Cleaning.',6213),
+          ('mattress-cleaning','Mattress Cleaning','more','✨','1,025 prompts for Mattress Cleaning.',6214),
+          ('curtain-cleaning','Curtain Cleaning','more','✨','1,025 prompts for Curtain Cleaning.',6215),
+          ('fan-cleaning','Ceiling Fan Cleaning','more','✨','1,025 prompts for Ceiling Fan Cleaning.',6216),
+          ('fridge-cleaning','Fridge Cleaning','more','✨','1,025 prompts for Fridge Cleaning.',6217),
+          ('microwave-cleaning','Microwave Cleaning','more','✨','1,025 prompts for Microwave Cleaning.',6218),
+          ('stove-cleaning','Stove Cleaning','more','✨','1,025 prompts for Stove Cleaning.',6219),
+          ('sink-cleaning','Sink Cleaning','more','✨','1,025 prompts for Sink Cleaning.',6220),
+          ('toilet-cleaning','Toilet Cleaning','more','✨','1,025 prompts for Toilet Cleaning.',6221),
+          ('tile-cleaning','Tile Cleaning','more','✨','1,025 prompts for Tile Cleaning.',6222),
+          ('carpet-cleaning','Carpet Cleaning','life','🌱','1,025 prompts for Carpet Cleaning.',6223),
+          ('rug-cleaning','Rug Care','more','✨','1,025 prompts for Rug Care.',6224),
+          ('balcony-cleaning','Balcony Cleaning','more','✨','1,025 prompts for Balcony Cleaning.',6225) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave249_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('mygov','jan-samarth-portal','national-scholarship-portal','mparivahan-app','bbps','daily-cleaning','weekly-deep-clean','kitchen-cleaning','bathroom-cleaning','floor-cleaning','dusting-tips','window-cleaning','sofa-cleaning','mattress-cleaning','curtain-cleaning','fan-cleaning','fridge-cleaning','microwave-cleaning','stove-cleaning','sink-cleaning','toilet-cleaning','tile-cleaning','carpet-cleaning','rug-cleaning','balcony-cleaning');
           COMMIT;
           EOSQL
