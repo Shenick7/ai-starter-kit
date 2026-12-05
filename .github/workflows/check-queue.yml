@@ -1,8 +1,11 @@
-name: Check ingest queue (one-off read-only)
+name: Insert 4 repaired category rows (one-off INSERT)
 
-# One-off read-only: wave-7 drain check + queue totals.
-# Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
-# Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
+# One-off INSERT: add 4 repaired waves 2/3/4 categories (sumi, balti, khowar,
+# kurumba) to prompt_categories. All pass auto-check (exit 0) after repair but
+# have no category rows, so publish-one-category.py refuses them.
+# parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
+# Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
+# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
   push:
@@ -10,19 +13,21 @@ on:
       - check-queue-20261203
 
 jobs:
-  check-queue:
+  insert-4repairs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Wave 7 categories + queue (read-only)
+      - name: Insert 4 repaired category rows
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
-          BEGIN READ ONLY;
-          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('ukrainian-language','slovak-language','ladino-language','breton-language','neapolitan-language','faroese-language','scottish-gaelic-language','manx-language','latin-language','sicilian-language','frisian-language','low-german-language','romani-language') AND NOT retired GROUP BY category ORDER BY category;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT 'failed_recent=' || batch_id || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
-          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
-          ROLLBACK;
-          EOSQL
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('sumi-language', 'Sumi Language', 'learn', '🗣️', 'Learn the Naga language spoken by Sumi people in Nagaland.', 84),
+          ('balti-language', 'Balti Language', 'learn', '🗣️', 'Learn the Tibetan-related language spoken in Baltistan and Kargil.', 38),
+          ('khowar-language', 'Khowar Language', 'learn', '🗣️', 'Learn the language spoken in Chitral and the northern mountains.', 42),
+          ('kurumba-language', 'Kurumba Language', 'learn', '🗣️', 'Learn the Nilgiri tribal language spoken by Kurumba people.', 79)
+          ON CONFLICT (slug) DO NOTHING;
+          SELECT 'repairs4_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('sumi-language','balti-language','khowar-language','kurumba-language');
+          SELECT 'repairs4_parents=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug IN ('sumi-language','balti-language','khowar-language','kurumba-language') ORDER BY slug;
+          SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
