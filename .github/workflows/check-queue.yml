@@ -1,0 +1,45 @@
+name: insert-wave-315
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 315 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 315 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('stick-insect','Stick Insect','more','✨','1,025 prompts for Stick Insect.',7851),
+          ('cicada','Cicada','more','✨','1,025 prompts for Cicada.',7852),
+          ('moth','Moth','more','✨','1,025 prompts for Moth.',7853),
+          ('silkworm','Silkworm','more','✨','1,025 prompts for Silkworm.',7854),
+          ('caterpillar','Caterpillar','more','✨','1,025 prompts for Caterpillar.',7855),
+          ('earthworm','Earthworm','create','🎨','1,025 prompts for Earthworm.',7856),
+          ('snail','Snail','more','✨','1,025 prompts for Snail.',7857),
+          ('centipede','Centipede','more','✨','1,025 prompts for Centipede.',7858),
+          ('millipede','Millipede','more','✨','1,025 prompts for Millipede.',7859),
+          ('scorpion','Scorpion','more','✨','1,025 prompts for Scorpion.',7860),
+          ('aphid','Aphid','more','✨','1,025 prompts for Aphid.',7861),
+          ('flea','Flea','more','✨','1,025 prompts for Flea.',7862),
+          ('tick','Tick','more','✨','1,025 prompts for Tick.',7863),
+          ('bed-bug','Bed Bug','more','✨','1,025 prompts for Bed Bug.',7864),
+          ('water-strider','Water Strider','more','✨','1,025 prompts for Water Strider.',7865),
+          ('cobra','Cobra','more','✨','1,025 prompts for Cobra.',7866),
+          ('python','Python','more','✨','1,025 prompts for Python.',7867),
+          ('viper','Viper','more','✨','1,025 prompts for Viper.',7868),
+          ('rattlesnake','Rattlesnake','more','✨','1,025 prompts for Rattlesnake.',7869),
+          ('krait','Krait','more','✨','1,025 prompts for Krait.',7870),
+          ('gharial','Gharial','more','✨','1,025 prompts for Gharial.',7871),
+          ('chameleon','Chameleon','more','✨','1,025 prompts for Chameleon.',7872),
+          ('gecko','Gecko','more','✨','1,025 prompts for Gecko.',7873),
+          ('komodo-dragon','Komodo Dragon','more','✨','1,025 prompts for Komodo Dragon.',7874),
+          ('iguana','Iguana','more','✨','1,025 prompts for Iguana.',7875) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave315_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('stick-insect','cicada','moth','silkworm','caterpillar','earthworm','snail','centipede','millipede','scorpion','aphid','flea','tick','bed-bug','water-strider','cobra','python','viper','rattlesnake','krait','gharial','chameleon','gecko','komodo-dragon','iguana');
+          COMMIT;
+          EOSQL
