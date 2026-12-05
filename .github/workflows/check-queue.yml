@@ -1,4 +1,4 @@
-name: insert-wave-151
+name: insert-wave-252
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 151 category rows
+      - name: Insert Wave 252 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 151 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 252 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('seed-saving','Seed Saving','more','✨','1,025 prompts for Seed Saving.',3751),
-          ('plant-propagation','Plant Propagation','more','✨','1,025 prompts for Plant Propagation.',3752),
-          ('topiary','Topiary','more','✨','1,025 prompts for Topiary.',3753),
-          ('rock-gardens','Rock Gardens','home','🏠','1,025 prompts for Rock Gardens.',3754),
-          ('butterfly-gardening','Butterfly Gardening','home','🏠','1,025 prompts for Butterfly Gardening.',3755),
-          ('water-gardens','Water Gardens','home','🏠','1,025 prompts for Water Gardens.',3756),
-          ('fairy-gardens','Fairy Gardens','home','🏠','1,025 prompts for Fairy Gardens.',3757),
-          ('vertical-gardening','Vertical Gardening','home','🏠','1,025 prompts for Vertical Gardening.',3758),
-          ('kokedama','Kokedama','more','✨','1,025 prompts for Kokedama.',3759),
-          ('leaf-pressing','Leaf Pressing','more','✨','1,025 prompts for Leaf Pressing.',3760),
-          ('flower-pressing','Flower Pressing','create','🎨','1,025 prompts for Flower Pressing.',3761),
-          ('wildflower-identification','Wildflower Identification','create','🎨','1,025 prompts for Wildflower Identification.',3762),
-          ('tree-identification','Tree Identification','more','✨','1,025 prompts for Tree Identification.',3763),
-          ('mushroom-foraging','Mushroom Foraging','more','✨','1,025 prompts for Mushroom Foraging.',3764),
-          ('food-tasting','Food Tasting','food','🍳','1,025 prompts for Food Tasting.',3765),
-          ('cheese-tasting','Cheese Tasting','more','✨','1,025 prompts for Cheese Tasting.',3766),
-          ('chocolate-tasting','Chocolate Tasting','more','✨','1,025 prompts for Chocolate Tasting.',3767),
-          ('tea-tasting','Tea Tasting','more','✨','1,025 prompts for Tea Tasting.',3768),
-          ('coffee-tasting','Coffee Tasting','more','✨','1,025 prompts for Coffee Tasting.',3769),
-          ('spice-tasting','Spice Tasting','food','🍳','1,025 prompts for Spice Tasting.',3770),
-          ('mango-tasting','Mango Tasting','more','✨','1,025 prompts for Mango Tasting.',3771),
-          ('street-food-tasting','Street Food Tasting','food','🍳','1,025 prompts for Street Food Tasting.',3772),
-          ('ice-cream-tasting','Ice Cream Tasting','more','✨','1,025 prompts for Ice Cream Tasting.',3773),
-          ('potluck-hosting','Potluck Hosting','more','✨','1,025 prompts for Potluck Hosting.',3774),
-          ('dessert-tasting','Dessert Tasting','more','✨','1,025 prompts for Dessert Tasting.',3775) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave151_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('seed-saving','plant-propagation','topiary','rock-gardens','butterfly-gardening','water-gardens','fairy-gardens','vertical-gardening','kokedama','leaf-pressing','flower-pressing','wildflower-identification','tree-identification','mushroom-foraging','food-tasting','cheese-tasting','chocolate-tasting','tea-tasting','coffee-tasting','spice-tasting','mango-tasting','street-food-tasting','ice-cream-tasting','potluck-hosting','dessert-tasting');
+          ('bathroom-organisation','Bathroom Organisation','more','✨','1,025 prompts for Bathroom Organisation.',6276),
+          ('balcony-organisation','Balcony Organisation','more','✨','1,025 prompts for Balcony Organisation.',6277),
+          ('fridge-organisation','Fridge Organisation','more','✨','1,025 prompts for Fridge Organisation.',6278),
+          ('freezer-organisation','Freezer Organisation','more','✨','1,025 prompts for Freezer Organisation.',6279),
+          ('laundry-organisation','Laundry Organisation','home','🏠','1,025 prompts for Laundry Organisation.',6280),
+          ('linen-organisation','Linen Organisation','more','✨','1,025 prompts for Linen Organisation.',6281),
+          ('gift-organisation','Gift Organisation','more','✨','1,025 prompts for Gift Organisation.',6282),
+          ('seasonal-storage','Seasonal Storage','more','✨','1,025 prompts for Seasonal Storage.',6283),
+          ('under-bed-storage','Under-Bed Storage','more','✨','1,025 prompts for Under-Bed Storage.',6284),
+          ('drawer-organisation','Drawer Organisation','more','✨','1,025 prompts for Drawer Organisation.',6285),
+          ('cupboard-organisation','Cupboard Organisation','more','✨','1,025 prompts for Cupboard Organisation.',6286),
+          ('entryway-organisation','Entryway Organisation','more','✨','1,025 prompts for Entryway Organisation.',6287),
+          ('key-organisation','Key Organisation','more','✨','1,025 prompts for Key Organisation.',6288),
+          ('remote-organisation','Remote Control Organisation','more','✨','1,025 prompts for Remote Control Organisation.',6289),
+          ('charging-station','Home Charging Station','more','✨','1,025 prompts for Home Charging Station.',6290),
+          ('home-office-organisation','Home Office Organisation','home','🏠','1,025 prompts for Home Office Organisation.',6291),
+          ('craft-supply-organisation','Craft Supply Organisation','more','✨','1,025 prompts for Craft Supply Organisation.',6292),
+          ('photo-organisation','Photo Organisation','create','🎨','1,025 prompts for Photo Organisation.',6293),
+          ('document-organisation','Document Organisation','more','✨','1,025 prompts for Document Organisation.',6294),
+          ('bill-organisation','Bill Organisation','more','✨','1,025 prompts for Bill Organisation.',6295),
+          ('grocery-organisation','Grocery Organisation','more','✨','1,025 prompts for Grocery Organisation.',6296),
+          ('leftover-organisation','Leftover Food Organisation','more','✨','1,025 prompts for Leftover Food Organisation.',6297),
+          ('container-organisation','Container Organisation','more','✨','1,025 prompts for Container Organisation.',6298),
+          ('plastic-bag-organisation','Plastic Bag Organisation','more','✨','1,025 prompts for Plastic Bag Organisation.',6299),
+          ('cleaning-supply-organisation','Cleaning Supply Organisation','more','✨','1,025 prompts for Cleaning Supply Organisation.',6300) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave252_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('bathroom-organisation','balcony-organisation','fridge-organisation','freezer-organisation','laundry-organisation','linen-organisation','gift-organisation','seasonal-storage','under-bed-storage','drawer-organisation','cupboard-organisation','entryway-organisation','key-organisation','remote-organisation','charging-station','home-office-organisation','craft-supply-organisation','photo-organisation','document-organisation','bill-organisation','grocery-organisation','leftover-organisation','container-organisation','plastic-bag-organisation','cleaning-supply-organisation');
           COMMIT;
           EOSQL
