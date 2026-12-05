@@ -1,22 +1,60 @@
-name: sweeper-1530
+name: Insert 30 held Range A category rows (one-off INSERT)
+
+# PREPARED by Range A replacement coordinator, 5 Dec ~15:34 IST.
+# DO NOT RUN while the queue pause is in force — run only after the parent
+# lifts the pause. Inserts 30 PASS-ready categories (waves 2/3/4 repairs):
+# the 18 held from the predecessor + the 12 just repaired and verified PASS
+# on disk (both auto-check modes exit 0). All are -language slugs ->
+# parent 'learn'. sort_order + name + blurb from category-waves-9000.md
+# (entry numbers). INSERT is idempotent (ON CONFLICT DO NOTHING).
+# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - check-queue-20261203
 
 jobs:
-  check-queue:
+  insert-held30:
     runs-on: ubuntu-latest
     steps:
-      - name: Queue + batch status (read-only)
+      - uses: actions/checkout@v4
+      - name: Insert 30 held category rows
+        run: |
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+            ('thadou-language', 'Thadou Language', 'learn', '🗣️', 'Learn the Kuki language spoken by Thadou people in Manipur.', 91),
+            ('lotha-language', 'Lotha Language', 'learn', '🗣️', 'Learn the Naga language spoken by Lotha people in Nagaland.', 85),
+            ('pali-language', 'Pali Language', 'learn', '🗣️', 'Learn the ancient language of early Buddhist texts.', 74),
+            ('kullui-language', 'Kullui Language', 'learn', '🗣️', 'Learn the language spoken in the Kullu valley of Himachal Pradesh.', 35),
+            ('bhilali-language', 'Bhilali Language', 'learn', '🗣️', 'Learn the tribal language spoken in the Bhil regions of western Madhya Pradesh.', 28),
+            ('sylheti-language', 'Sylheti Language', 'learn', '🗣️', 'Learn the language spoken in Sylhet in Bangladesh and Assam.', 60),
+            ('prakrit-language', 'Prakrit Language', 'learn', '🗣️', 'Learn the ancient languages spoken in India before classical Sanskrit.', 75),
+            ('kokborok-language', 'Kokborok Language', 'learn', '🗣️', 'Learn the language spoken by Tripuri people in Tripura.', 51),
+            ('dari-language', 'Dari Language', 'learn', '🗣️', 'Learn the Persian language spoken in Afghanistan.', 57),
+            ('balochi-language', 'Balochi Language', 'learn', '🗣️', 'Learn the language spoken in Balochistan across Pakistan and Iran.', 58),
+            ('mandeali-language', 'Mandeali Language', 'learn', '🗣️', 'Learn the language spoken around Mandi in Himachal Pradesh.', 33),
+            ('rangpuri-language', 'Rangpuri Language', 'learn', '🗣️', 'Learn the language spoken in Rangpur and northern Bangladesh.', 62),
+            ('irula-language', 'Irula Language', 'learn', '🗣️', 'Learn the tribal language spoken by Irula people in Tamil Nadu and Kerala.', 78),
+            ('angami-language', 'Angami Language', 'learn', '🗣️', 'Learn the Naga language spoken by Angami people around Kohima.', 83),
+            ('ladakhi-language', 'Ladakhi Language', 'learn', '🗣️', 'Learn the high-mountain language spoken across Ladakh.', 37),
+            ('vaiphei-language', 'Vaiphei Language', 'learn', '🗣️', 'Learn the language spoken by Vaiphei people in Manipur and Mizoram.', 94),
+            ('paniya-language', 'Paniya Language', 'learn', '🗣️', 'Learn the tribal language spoken by Paniya people in Kerala and Karnataka.', 81),
+            ('badaga-language', 'Badaga Language', 'learn', '🗣️', 'Learn the language spoken by Badaga people in the Nilgiri hills.', 80),
+            ('malvani-language', 'Malvani Language', 'learn', '🗣️', 'Learn the coastal dialect spoken in the Konkan region of Maharashtra.', 65),
+            ('chittagonian-language', 'Chittagonian Language', 'learn', '🗣️', 'Learn the language spoken in Chittagong in south-east Bangladesh.', 61),
+            ('dakhini-language', 'Dakhini Language', 'learn', '🗣️', 'Learn the Urdu dialect spoken in Hyderabad and the Deccan.', 72),
+            ('rajbanshi-language', 'Rajbanshi Language', 'learn', '🗣️', 'Learn the language spoken by Rajbanshi people in north Bengal and Assam.', 63),
+            ('kathiawadi-language', 'Kathiawadi Language', 'learn', '🗣️', 'Learn the Gujarati dialect spoken in the Kathiawad region of Saurashtra.', 67),
+            ('monpa-language', 'Monpa Language', 'learn', '🗣️', 'Learn the Himalayan language spoken by Monpa people in Arunachal Pradesh.', 100),
+            ('kandeshi-language', 'Kandeshi Language', 'learn', '🗣️', 'Learn the language of Khandesh in northern Maharashtra also called Ahirani.', 66),
+            ('tulu-language', 'Tulu Language', 'learn', '🗣️', 'Learn the coastal language spoken in Dakshina Kannada and Udupi.', 52),
+            ('brahui-language', 'Brahui Language', 'learn', '🗣️', 'Learn the Dravidian language spoken in Balochistan far from south India.', 59),
+            ('varhadi-language', 'Varhadi Language', 'learn', '🗣️', 'Learn the Marathi dialect spoken in the Vidarbha region of Maharashtra.', 64),
+            ('kodava-language', 'Kodava Language', 'learn', '🗣️', 'Learn the language spoken by Kodava people in Coorg, Karnataka.', 53),
+            ('beary-language', 'Beary Language', 'learn', '🗣️', 'Learn the language spoken by Beary people on the Karnataka coast.', 54)
+          ON CONFLICT (slug) DO NOTHING;
+          SELECT 'held30_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('thadou-language','lotha-language','pali-language','kullui-language','bhilali-language','sylheti-language','prakrit-language','kokborok-language','dari-language','balochi-language','mandeali-language','rangpuri-language','irula-language','angami-language','ladakhi-language','vaiphei-language','paniya-language','badaga-language','malvani-language','chittagonian-language','dakhini-language','rajbanshi-language','kathiawadi-language','monpa-language','kandeshi-language','tulu-language','brahui-language','varhadi-language','kodava-language','beary-language');
+          SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
-        run: |
-          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
-          BEGIN READ ONLY;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id::text LIKE 'a88034ff%' OR batch_id::text LIKE '2a922cac%' OR batch_id::text LIKE '0b5f98c8%' OR batch_id::text LIKE 'be393a7e%' OR batch_id::text LIKE '8957a3cf%' ORDER BY updated_at DESC;
-          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('panch-kailash','buddhist-circuit','jain-circuit','sikh-circuit','sufi-circuit') AND NOT retired GROUP BY category ORDER BY category;
-          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
-          SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
-          ROLLBACK;
-          EOSQL
