@@ -1,0 +1,45 @@
+name: insert-wave-111
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 111 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 111 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('clat-pg','CLAT PG','more','✨','1,025 prompts for CLAT PG.',2751),
+          ('ailet','AILET','more','✨','1,025 prompts for AILET.',2752),
+          ('lsat-india','LSAT India','more','✨','1,025 prompts for LSAT India.',2753),
+          ('mh-cet-law','MH CET Law','more','✨','1,025 prompts for MH CET Law.',2754),
+          ('cat-quant','CAT Quant','more','✨','1,025 prompts for CAT Quant.',2755),
+          ('cat-verbal','CAT Verbal','more','✨','1,025 prompts for CAT Verbal.',2756),
+          ('cat-dilr','CAT DILR','more','✨','1,025 prompts for CAT DILR.',2757),
+          ('xat','XAT','more','✨','1,025 prompts for XAT.',2758),
+          ('snap','SNAP','more','✨','1,025 prompts for SNAP.',2759),
+          ('nmat','NMAT','more','✨','1,025 prompts for NMAT.',2760),
+          ('mat-exam','MAT Exam','learn','📚','1,025 prompts for MAT Exam.',2761),
+          ('cmat','CMAT','more','✨','1,025 prompts for CMAT.',2762),
+          ('gmat','GMAT','more','✨','1,025 prompts for GMAT.',2763),
+          ('gre-exam','GRE Exam','learn','📚','1,025 prompts for GRE Exam.',2764),
+          ('cuet-pg','CUET PG','more','✨','1,025 prompts for CUET PG.',2765),
+          ('nchm-jee','NCHM JEE','more','✨','1,025 prompts for NCHM JEE.',2766),
+          ('nift-entrance','NIFT Entrance','more','✨','1,025 prompts for NIFT Entrance.',2767),
+          ('bcom','BCom','more','✨','1,025 prompts for BCom.',2768),
+          ('bsc-maths','BSc Maths','learn','📚','1,025 prompts for BSc Maths.',2769),
+          ('bsc-physics','BSc Physics','learn','📚','1,025 prompts for BSc Physics.',2770),
+          ('bsc-chemistry','BSc Chemistry','learn','📚','1,025 prompts for BSc Chemistry.',2771),
+          ('bsc-biology','BSc Biology','learn','📚','1,025 prompts for BSc Biology.',2772),
+          ('ba-english','BA English','learn','📚','1,025 prompts for BA English.',2773),
+          ('ba-history','BA History','learn','📚','1,025 prompts for BA History.',2774),
+          ('ba-economics','BA Economics','learn','📚','1,025 prompts for BA Economics.',2775) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave111_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('clat-pg','ailet','lsat-india','mh-cet-law','cat-quant','cat-verbal','cat-dilr','xat','snap','nmat','mat-exam','cmat','gmat','gre-exam','cuet-pg','nchm-jee','nift-entrance','bcom','bsc-maths','bsc-physics','bsc-chemistry','bsc-biology','ba-english','ba-history','ba-economics');
+          COMMIT;
+          EOSQL
