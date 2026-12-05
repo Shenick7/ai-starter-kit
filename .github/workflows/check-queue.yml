@@ -1,4 +1,4 @@
-name: insert-wave-245
+name: insert-wave-347
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 245 category rows
+      - name: Insert Wave 347 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 245 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 347 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('epfo-grievance','EPFO Grievance','more','✨','1,025 prompts for EPFO Grievance.',6101),
-          ('income-tax-grievance','Income Tax Grievance','money','💰','1,025 prompts for Income Tax Grievance.',6102),
-          ('gst-grievance','GST Grievance','money','💰','1,025 prompts for GST Grievance.',6103),
-          ('post-office-complaint','Post Office Complaint','more','✨','1,025 prompts for Post Office Complaint.',6104),
-          ('railway-complaint','Railway Complaint','more','✨','1,025 prompts for Railway Complaint.',6105),
-          ('airline-complaint','Airline Complaint','more','✨','1,025 prompts for Airline Complaint.',6106),
-          ('telecom-complaint','Telecom Complaint','more','✨','1,025 prompts for Telecom Complaint.',6107),
-          ('bank-complaint','Bank Complaint','more','✨','1,025 prompts for Bank Complaint.',6108),
-          ('ecommerce-complaint','E-commerce Complaint','work','💼','1,025 prompts for E-commerce Complaint.',6109),
-          ('food-delivery-complaint','Food Delivery Complaint','food','🍳','1,025 prompts for Food Delivery Complaint.',6110),
-          ('hospital-complaint','Hospital Complaint','more','✨','1,025 prompts for Hospital Complaint.',6111),
-          ('school-fee-complaint','School Fee Complaint','more','✨','1,025 prompts for School Fee Complaint.',6112),
-          ('sebi-complaint','SEBI Complaint','more','✨','1,025 prompts for SEBI Complaint.',6113),
-          ('rbi-complaint','RBI Complaint','more','✨','1,025 prompts for RBI Complaint.',6114),
-          ('rera-complaint','RERA Complaint','more','✨','1,025 prompts for RERA Complaint.',6115),
-          ('consumer-forum','Consumer Forum','more','✨','1,025 prompts for Consumer Forum.',6116),
-          ('tenant-rights','Tenant Rights','more','✨','1,025 prompts for Tenant Rights.',6117),
-          ('landlord-rights','Landlord Rights','more','✨','1,025 prompts for Landlord Rights.',6118),
-          ('rent-agreement','Rent Agreement','more','✨','1,025 prompts for Rent Agreement.',6119),
-          ('rental-deposit','Rental Deposit','more','✨','1,025 prompts for Rental Deposit.',6120),
-          ('eviction-process','Eviction Process','more','✨','1,025 prompts for Eviction Process.',6121),
-          ('bail-basics','Bail Basics','more','✨','1,025 prompts for Bail Basics.',6122),
-          ('anticipatory-bail','Anticipatory Bail','more','✨','1,025 prompts for Anticipatory Bail.',6123),
-          ('fir-guide','FIR Guide','more','✨','1,025 prompts for FIR Guide.',6124),
-          ('charge-sheet','Charge Sheet','more','✨','1,025 prompts for Charge Sheet.',6125) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave245_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('epfo-grievance','income-tax-grievance','gst-grievance','post-office-complaint','railway-complaint','airline-complaint','telecom-complaint','bank-complaint','ecommerce-complaint','food-delivery-complaint','hospital-complaint','school-fee-complaint','sebi-complaint','rbi-complaint','rera-complaint','consumer-forum','tenant-rights','landlord-rights','rent-agreement','rental-deposit','eviction-process','bail-basics','anticipatory-bail','fir-guide','charge-sheet');
+          ('hand-care-basics','Hand Care Basics','more','✨','1,025 prompts for Hand Care Basics.',8651),
+          ('manicure-at-home','Manicure at Home','home','🏠','1,025 prompts for Manicure at Home.',8652),
+          ('mughal-empire','Mughal Empire','more','✨','1,025 prompts for Mughal Empire.',8653),
+          ('maurya-empire','Maurya Empire','more','✨','1,025 prompts for Maurya Empire.',8654),
+          ('indo-greek-kingdom','Indo-Greek Kingdom','more','✨','1,025 prompts for Indo-Greek Kingdom.',8655),
+          ('chola-dynasty','Chola Dynasty','more','✨','1,025 prompts for Chola Dynasty.',8656),
+          ('tughlaq-dynasty','Tughlaq Dynasty','more','✨','1,025 prompts for Tughlaq Dynasty.',8657),
+          ('maratha-empire','Maratha Empire','more','✨','1,025 prompts for Maratha Empire.',8658),
+          ('lodhi-dynasty','Lodhi Dynasty','more','✨','1,025 prompts for Lodhi Dynasty.',8659),
+          ('sikh-empire','Sikh Empire','faith','🪔','1,025 prompts for Sikh Empire.',8660),
+          ('pallava-dynasty','Pallava Dynasty','more','✨','1,025 prompts for Pallava Dynasty.',8661),
+          ('chalukya-dynasty','Chalukya Dynasty','more','✨','1,025 prompts for Chalukya Dynasty.',8662),
+          ('rashtrakuta-dynasty','Rashtrakuta Dynasty','more','✨','1,025 prompts for Rashtrakuta Dynasty.',8663),
+          ('pandya-dynasty','Pandya Dynasty','more','✨','1,025 prompts for Pandya Dynasty.',8664),
+          ('chera-dynasty','Chera Dynasty','more','✨','1,025 prompts for Chera Dynasty.',8665),
+          ('hoysala-dynasty','Hoysala Dynasty','more','✨','1,025 prompts for Hoysala Dynasty.',8666),
+          ('kakatiya-dynasty','Kakatiya Dynasty','more','✨','1,025 prompts for Kakatiya Dynasty.',8667),
+          ('satavahana-dynasty','Satavahana Dynasty','more','✨','1,025 prompts for Satavahana Dynasty.',8668),
+          ('kushan-empire','Kushan Empire','more','✨','1,025 prompts for Kushan Empire.',8669),
+          ('harsha-empire','Harsha Empire','more','✨','1,025 prompts for Harsha Empire.',8670),
+          ('ahom-kingdom','Ahom Kingdom','more','✨','1,025 prompts for Ahom Kingdom.',8671),
+          ('travancore-kingdom','Travancore Kingdom','more','✨','1,025 prompts for Travancore Kingdom.',8672),
+          ('mysore-kingdom','Mysore Kingdom','more','✨','1,025 prompts for Mysore Kingdom.',8673),
+          ('kalinga-kingdom','Kalinga Kingdom','more','✨','1,025 prompts for Kalinga Kingdom.',8674),
+          ('shunga-dynasty','Shunga Dynasty','more','✨','1,025 prompts for Shunga Dynasty.',8675) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave347_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('hand-care-basics','manicure-at-home','mughal-empire','maurya-empire','indo-greek-kingdom','chola-dynasty','tughlaq-dynasty','maratha-empire','lodhi-dynasty','sikh-empire','pallava-dynasty','chalukya-dynasty','rashtrakuta-dynasty','pandya-dynasty','chera-dynasty','hoysala-dynasty','kakatiya-dynasty','satavahana-dynasty','kushan-empire','harsha-empire','ahom-kingdom','travancore-kingdom','mysore-kingdom','kalinga-kingdom','shunga-dynasty');
           COMMIT;
           EOSQL
