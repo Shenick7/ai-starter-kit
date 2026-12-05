@@ -1,4 +1,4 @@
-name: insert-wave-155
+name: insert-wave-256
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 155 category rows
+      - name: Insert Wave 256 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 155 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 256 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('ear-infection','Ear Infection','more','✨','1,025 prompts for Ear Infection.',3851),
-          ('earwax','Earwax','more','✨','1,025 prompts for Earwax.',3852),
-          ('hearing-loss','Hearing Loss','more','✨','1,025 prompts for Hearing Loss.',3853),
-          ('tinnitus','Tinnitus (Ringing in Ears)','more','✨','1,025 prompts for Tinnitus (Ringing in Ears).',3854),
-          ('vertigo','Vertigo (Dizziness)','more','✨','1,025 prompts for Vertigo (Dizziness).',3855),
-          ('ear-pain','Ear Pain','health-body','💪','1,025 prompts for Ear Pain.',3856),
-          ('deviated-septum','Deviated Septum','more','✨','1,025 prompts for Deviated Septum.',3857),
-          ('osteoporosis','Osteoporosis','more','✨','1,025 prompts for Osteoporosis.',3858),
-          ('shoulder-pain','Shoulder Pain','health-body','💪','1,025 prompts for Shoulder Pain.',3859),
-          ('neck-pain','Neck Pain','health-body','💪','1,025 prompts for Neck Pain.',3860),
-          ('ankle-pain','Ankle Pain','health-body','💪','1,025 prompts for Ankle Pain.',3861),
-          ('wrist-pain','Wrist Pain','health-body','💪','1,025 prompts for Wrist Pain.',3862),
-          ('hip-pain','Hip Pain','health-body','💪','1,025 prompts for Hip Pain.',3863),
-          ('elbow-pain','Elbow Pain','health-body','💪','1,025 prompts for Elbow Pain.',3864),
-          ('frozen-shoulder','Frozen Shoulder','more','✨','1,025 prompts for Frozen Shoulder.',3865),
-          ('tennis-elbow','Tennis Elbow','sports-fitness','🏅','1,025 prompts for Tennis Elbow.',3866),
-          ('carpal-tunnel','Carpal Tunnel Syndrome','more','✨','1,025 prompts for Carpal Tunnel Syndrome.',3867),
-          ('sciatica','Sciatica','more','✨','1,025 prompts for Sciatica.',3868),
-          ('slipped-disc','Slipped Disc','more','✨','1,025 prompts for Slipped Disc.',3869),
-          ('cervical-spondylosis','Cervical Spondylosis','more','✨','1,025 prompts for Cervical Spondylosis.',3870),
-          ('lumbar-spondylosis','Lumbar Spondylosis','more','✨','1,025 prompts for Lumbar Spondylosis.',3871),
-          ('gout','Gout','more','✨','1,025 prompts for Gout.',3872),
-          ('bursitis','Bursitis','more','✨','1,025 prompts for Bursitis.',3873),
-          ('fibromyalgia','Fibromyalgia','more','✨','1,025 prompts for Fibromyalgia.',3874),
-          ('sprains','Sprains','more','✨','1,025 prompts for Sprains.',3875) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave155_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('ear-infection','earwax','hearing-loss','tinnitus','vertigo','ear-pain','deviated-septum','osteoporosis','shoulder-pain','neck-pain','ankle-pain','wrist-pain','hip-pain','elbow-pain','frozen-shoulder','tennis-elbow','carpal-tunnel','sciatica','slipped-disc','cervical-spondylosis','lumbar-spondylosis','gout','bursitis','fibromyalgia','sprains');
+          ('wardrobe-essentials','Wardrobe Essentials','more','✨','1,025 prompts for Wardrobe Essentials.',6376),
+          ('kids-clothes-care','Kids Clothes Care','health-body','💪','1,025 prompts for Kids Clothes Care.',6377),
+          ('baby-clothes-washing','Baby Clothes Washing','health-body','💪','1,025 prompts for Baby Clothes Washing.',6378),
+          ('uniform-ironing','Uniform Ironing','more','✨','1,025 prompts for Uniform Ironing.',6379),
+          ('clothes-donation','Clothes Donation','health-body','💪','1,025 prompts for Clothes Donation.',6380),
+          ('old-clothes-reuse','Old Clothes Reuse','more','✨','1,025 prompts for Old Clothes Reuse.',6381),
+          ('moth-protection','Moth Protection','more','✨','1,025 prompts for Moth Protection.',6382),
+          ('wardrobe-freshener','Wardrobe Freshener','more','✨','1,025 prompts for Wardrobe Freshener.',6383),
+          ('sock-organisation','Sock Organisation','more','✨','1,025 prompts for Sock Organisation.',6384),
+          ('underwear-organisation','Underwear Organisation','more','✨','1,025 prompts for Underwear Organisation.',6385),
+          ('accessory-organisation','Accessory Organisation','more','✨','1,025 prompts for Accessory Organisation.',6386),
+          ('winter-clothes-storage','Winter Clothes Storage','more','✨','1,025 prompts for Winter Clothes Storage.',6387),
+          ('evening-routine','Evening Routine','more','✨','1,025 prompts for Evening Routine.',6388),
+          ('night-routine','Night Routine','more','✨','1,025 prompts for Night Routine.',6389),
+          ('bedtime-routine','Bedtime Routine','more','✨','1,025 prompts for Bedtime Routine.',6390),
+          ('wake-up-routine','Wake Up Routine','more','✨','1,025 prompts for Wake Up Routine.',6391),
+          ('school-morning-routine','School Morning Routine','more','✨','1,025 prompts for School Morning Routine.',6392),
+          ('work-morning-routine','Work Morning Routine','more','✨','1,025 prompts for Work Morning Routine.',6393),
+          ('weekend-routine','Weekend Routine','more','✨','1,025 prompts for Weekend Routine.',6394),
+          ('weekly-routine','Weekly Routine','more','✨','1,025 prompts for Weekly Routine.',6395),
+          ('sunday-reset','Sunday Reset','more','✨','1,025 prompts for Sunday Reset.',6396),
+          ('monthly-routine','Monthly Routine','more','✨','1,025 prompts for Monthly Routine.',6397),
+          ('daily-schedule','Daily Schedule','more','✨','1,025 prompts for Daily Schedule.',6398),
+          ('family-calendar','Family Calendar','family','👨‍👩‍👧','1,025 prompts for Family Calendar.',6399),
+          ('time-management-home','Time Management at Home','home','🏠','1,025 prompts for Time Management at Home.',6400) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave256_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('wardrobe-essentials','kids-clothes-care','baby-clothes-washing','uniform-ironing','clothes-donation','old-clothes-reuse','moth-protection','wardrobe-freshener','sock-organisation','underwear-organisation','accessory-organisation','winter-clothes-storage','evening-routine','night-routine','bedtime-routine','wake-up-routine','school-morning-routine','work-morning-routine','weekend-routine','weekly-routine','sunday-reset','monthly-routine','daily-schedule','family-calendar','time-management-home');
           COMMIT;
           EOSQL
