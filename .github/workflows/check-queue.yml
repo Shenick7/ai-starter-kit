@@ -1,0 +1,45 @@
+name: insert-wave-149
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 149 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 149 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('riddle-writing','Riddle Writing','work','💼','1,025 prompts for Riddle Writing.',3701),
+          ('slogan-writing','Slogan Writing','work','💼','1,025 prompts for Slogan Writing.',3702),
+          ('caption-writing','Caption Writing','work','💼','1,025 prompts for Caption Writing.',3703),
+          ('radio-story-writing','Radio Story Writing','work','💼','1,025 prompts for Radio Story Writing.',3704),
+          ('birthday-poem-writing','Birthday Poem Writing','work','💼','1,025 prompts for Birthday Poem Writing.',3705),
+          ('thank-you-note-writing','Thank You Note Writing','work','💼','1,025 prompts for Thank You Note Writing.',3706),
+          ('pen-pal-writing','Pen Pal Writing','work','💼','1,025 prompts for Pen Pal Writing.',3707),
+          ('signature-design','Signature Design','create','🎨','1,025 prompts for Signature Design.',3708),
+          ('name-writing-art','Name Writing Art','work','💼','1,025 prompts for Name Writing Art.',3709),
+          ('affirmation-writing','Affirmation Writing','work','💼','1,025 prompts for Affirmation Writing.',3710),
+          ('list-making','List Making','more','✨','1,025 prompts for List Making.',3711),
+          ('conga-basics','Conga Basics','more','✨','1,025 prompts for Conga Basics.',3712),
+          ('bongo-basics','Bongo Basics','more','✨','1,025 prompts for Bongo Basics.',3713),
+          ('bagpipe-basics','Bagpipe Basics','more','✨','1,025 prompts for Bagpipe Basics.',3714),
+          ('khol-basics','Khol Basics','more','✨','1,025 prompts for Khol Basics.',3715),
+          ('pungi-basics','Pungi Basics','more','✨','1,025 prompts for Pungi Basics.',3716),
+          ('snakes-and-ladders','Snakes and Ladders','animals','🐾','1,025 prompts for Snakes and Ladders.',3717),
+          ('dominion-board-game','Dominion','more','✨','1,025 prompts for Dominion.',3718),
+          ('reversi','Reversi','more','✨','1,025 prompts for Reversi.',3719),
+          ('nonogram-puzzles','Nonogram Puzzles','more','✨','1,025 prompts for Nonogram Puzzles.',3720),
+          ('riddle-solving','Riddle Solving','more','✨','1,025 prompts for Riddle Solving.',3721),
+          ('maze-puzzles','Maze Puzzles','more','✨','1,025 prompts for Maze Puzzles.',3722),
+          ('anagram-games','Anagram Games','life','🌱','1,025 prompts for Anagram Games.',3723),
+          ('board-game-nights','Board Game Nights','more','✨','1,025 prompts for Board Game Nights.',3724),
+          ('dice-games','Dice Games','life','🌱','1,025 prompts for Dice Games.',3725) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave149_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('riddle-writing','slogan-writing','caption-writing','radio-story-writing','birthday-poem-writing','thank-you-note-writing','pen-pal-writing','signature-design','name-writing-art','affirmation-writing','list-making','conga-basics','bongo-basics','bagpipe-basics','khol-basics','pungi-basics','snakes-and-ladders','dominion-board-game','reversi','nonogram-puzzles','riddle-solving','maze-puzzles','anagram-games','board-game-nights','dice-games');
+          COMMIT;
+          EOSQL
