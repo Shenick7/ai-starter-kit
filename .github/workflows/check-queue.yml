@@ -1,4 +1,4 @@
-name: insert-wave-339
+name: insert-wave-71
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 339 category rows
+      - name: Insert Wave 71 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 339 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 71 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('baby-girl-outfits','Baby Girl Outfits','health-body','💪','1,025 prompts for Baby Girl Outfits.',8451),
-          ('kids-denim-styling','Kids'' Denim Styling','more','✨','1,025 prompts for Kids'' Denim Styling.',8452),
-          ('kids-winter-wear','Kids'' Winter Wear','more','✨','1,025 prompts for Kids'' Winter Wear.',8453),
-          ('kids-summer-wear','Kids'' Summer Wear','more','✨','1,025 prompts for Kids'' Summer Wear.',8454),
-          ('kids-traditional-wear','Kids'' Traditional Wear','more','✨','1,025 prompts for Kids'' Traditional Wear.',8455),
-          ('kids-fashion-on-budget','Kids'' Fashion on a Budget','create','🎨','1,025 prompts for Kids'' Fashion on a Budget.',8456),
-          ('kids-hair-styling','Kids'' Hair Styling','more','✨','1,025 prompts for Kids'' Hair Styling.',8457),
-          ('kids-grooming-basics','Kids'' Grooming Basics','more','✨','1,025 prompts for Kids'' Grooming Basics.',8458),
-          ('office-wear-women','Office Wear for Women','more','✨','1,025 prompts for Office Wear for Women.',8459),
-          ('office-wear-men','Office Wear for Men','more','✨','1,025 prompts for Office Wear for Men.',8460),
-          ('business-casual-women','Business Casual for Women','work','💼','1,025 prompts for Business Casual for Women.',8461),
-          ('business-casual-men','Business Casual for Men','work','💼','1,025 prompts for Business Casual for Men.',8462),
-          ('formal-shirts-women','Formal Shirts for Women','more','✨','1,025 prompts for Formal Shirts for Women.',8463),
-          ('formal-trousers-women','Formal Trousers for Women','more','✨','1,025 prompts for Formal Trousers for Women.',8464),
-          ('office-blazers-women','Office Blazers for Women','more','✨','1,025 prompts for Office Blazers for Women.',8465),
-          ('office-skirts','Office Skirts','more','✨','1,025 prompts for Office Skirts.',8466),
-          ('office-dresses','Office Dresses','more','✨','1,025 prompts for Office Dresses.',8467),
-          ('office-footwear','Office Footwear','more','✨','1,025 prompts for Office Footwear.',8468),
-          ('office-accessories','Office Accessories','more','✨','1,025 prompts for Office Accessories.',8469),
-          ('office-wear-in-summer','Office Wear in Summer','more','✨','1,025 prompts for Office Wear in Summer.',8470),
-          ('office-wear-in-winter','Office Wear in Winter','more','✨','1,025 prompts for Office Wear in Winter.',8471),
-          ('office-wear-on-budget','Office Wear on a Budget','more','✨','1,025 prompts for Office Wear on a Budget.',8472),
-          ('office-wear-for-interviews','Office Wear for Interviews','more','✨','1,025 prompts for Office Wear for Interviews.',8473),
-          ('wedding-outfits-bride','Wedding Outfits for the Bride','family','👨‍👩‍👧','1,025 prompts for Wedding Outfits for the Bride.',8474),
-          ('wedding-outfits-groom','Wedding Outfits for the Groom','family','👨‍👩‍👧','1,025 prompts for Wedding Outfits for the Groom.',8475) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave339_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('baby-girl-outfits','kids-denim-styling','kids-winter-wear','kids-summer-wear','kids-traditional-wear','kids-fashion-on-budget','kids-hair-styling','kids-grooming-basics','office-wear-women','office-wear-men','business-casual-women','business-casual-men','formal-shirts-women','formal-trousers-women','office-blazers-women','office-skirts','office-dresses','office-footwear','office-accessories','office-wear-in-summer','office-wear-in-winter','office-wear-on-budget','office-wear-for-interviews','wedding-outfits-bride','wedding-outfits-groom');
+          ('gita-study','Gita Study','more','✨','1,025 prompts for Gita Study.',1751),
+          ('upanishads','Upanishads','more','✨','1,025 prompts for Upanishads.',1752),
+          ('vedanta','Vedanta','more','✨','1,025 prompts for Vedanta.',1753),
+          ('ramayana-reading','Ramayana Reading','more','✨','1,025 prompts for Ramayana Reading.',1754),
+          ('mahabharata-reading','Mahabharata Reading','more','✨','1,025 prompts for Mahabharata Reading.',1755),
+          ('naam-japa','Naam Japa','more','✨','1,025 prompts for Naam Japa.',1756),
+          ('mala-japa','Mala Japa','more','✨','1,025 prompts for Mala Japa.',1757),
+          ('rudraksha','Rudraksha','faith','🪔','1,025 prompts for Rudraksha.',1758),
+          ('yantra','Yantra','more','✨','1,025 prompts for Yantra.',1759),
+          ('seva','Seva','more','✨','1,025 prompts for Seva.',1760),
+          ('ashram-life','Ashram Life','more','✨','1,025 prompts for Ashram Life.',1761),
+          ('sannyasa','Sannyasa','more','✨','1,025 prompts for Sannyasa.',1762),
+          ('brahmacharya','Brahmacharya','more','✨','1,025 prompts for Brahmacharya.',1763),
+          ('grihastha-dharma','Grihastha Dharma','more','✨','1,025 prompts for Grihastha Dharma.',1764),
+          ('ahimsa','Ahimsa','more','✨','1,025 prompts for Ahimsa.',1765),
+          ('aparigraha','Aparigraha','more','✨','1,025 prompts for Aparigraha.',1766),
+          ('tapasya','Tapasya','more','✨','1,025 prompts for Tapasya.',1767),
+          ('mauna-vrat','Mauna Vrat','more','✨','1,025 prompts for Mauna Vrat.',1768),
+          ('satvik-food','Satvik Food','food','🍳','1,025 prompts for Satvik Food.',1769),
+          ('prasad','Prasad','more','✨','1,025 prompts for Prasad.',1770),
+          ('panchamrit','Panchamrit','more','✨','1,025 prompts for Panchamrit.',1771),
+          ('theertham','Theertham','more','✨','1,025 prompts for Theertham.',1772),
+          ('vibhuti','Vibhuti','more','✨','1,025 prompts for Vibhuti.',1773),
+          ('kumkum','Kumkum','more','✨','1,025 prompts for Kumkum.',1774),
+          ('chandan','Chandan','more','✨','1,025 prompts for Chandan.',1775) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave71_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('gita-study','upanishads','vedanta','ramayana-reading','mahabharata-reading','naam-japa','mala-japa','rudraksha','yantra','seva','ashram-life','sannyasa','brahmacharya','grihastha-dharma','ahimsa','aparigraha','tapasya','mauna-vrat','satvik-food','prasad','panchamrit','theertham','vibhuti','kumkum','chandan');
           COMMIT;
           EOSQL
