@@ -1,0 +1,45 @@
+name: insert-wave-217
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 217 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 217 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('shoe-repair-shop','Shoe Repair Shop','money','💰','1,025 prompts for Shoe Repair Shop.',5401),
+          ('photocopy-shop','Photocopy Shop Business','money','💰','1,025 prompts for Photocopy Shop Business.',5402),
+          ('printing-shop','Printing Shop Business','money','💰','1,025 prompts for Printing Shop Business.',5403),
+          ('flex-printing-shop','Flex Printing Shop','money','💰','1,025 prompts for Flex Printing Shop.',5404),
+          ('gift-wrapping-shop','Gift Wrapping Shop','money','💰','1,025 prompts for Gift Wrapping Shop.',5405),
+          ('travel-agency-shop','Travel Agency Business','travel-trips','✈️','1,025 prompts for Travel Agency Business.',5406),
+          ('internet-cafe','Internet Cafe Business','more','✨','1,025 prompts for Internet Cafe Business.',5407),
+          ('gaming-cafe','Gaming Cafe Business','life','🌱','1,025 prompts for Gaming Cafe Business.',5408),
+          ('recharge-shop','Mobile Recharge Shop','money','💰','1,025 prompts for Mobile Recharge Shop.',5409),
+          ('sim-card-shop','SIM Card Shop','money','💰','1,025 prompts for SIM Card Shop.',5410),
+          ('dth-shop','DTH Recharge Shop','money','💰','1,025 prompts for DTH Recharge Shop.',5411),
+          ('fastag-shop','FASTag Shop','money','💰','1,025 prompts for FASTag Shop.',5412),
+          ('rto-agent-business','RTO Agent Business','work','💼','1,025 prompts for RTO Agent Business.',5413),
+          ('driving-school-business','Driving School Business','work','💼','1,025 prompts for Driving School Business.',5414),
+          ('fitness-centre-business','Fitness Centre Business','health-body','💪','1,025 prompts for Fitness Centre Business.',5415),
+          ('yoga-centre-business','Yoga Centre Business','health-body','💪','1,025 prompts for Yoga Centre Business.',5416),
+          ('dance-academy-business','Dance Academy Business','work','💼','1,025 prompts for Dance Academy Business.',5417),
+          ('music-academy-business','Music Academy Business','work','💼','1,025 prompts for Music Academy Business.',5418),
+          ('art-academy-business','Art Academy Business','work','💼','1,025 prompts for Art Academy Business.',5419),
+          ('language-academy-business','Language Academy Business','learn','📚','1,025 prompts for Language Academy Business.',5420),
+          ('computer-academy-business','Computer Academy Business','work','💼','1,025 prompts for Computer Academy Business.',5421),
+          ('abacus-academy-business','Abacus Academy Business','work','💼','1,025 prompts for Abacus Academy Business.',5422),
+          ('playschool-business','Playschool Business','work','💼','1,025 prompts for Playschool Business.',5423),
+          ('daycare-business','Daycare Business','work','💼','1,025 prompts for Daycare Business.',5424),
+          ('tuition-centre-business','Tuition Centre Business','work','💼','1,025 prompts for Tuition Centre Business.',5425) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave217_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('shoe-repair-shop','photocopy-shop','printing-shop','flex-printing-shop','gift-wrapping-shop','travel-agency-shop','internet-cafe','gaming-cafe','recharge-shop','sim-card-shop','dth-shop','fastag-shop','rto-agent-business','driving-school-business','fitness-centre-business','yoga-centre-business','dance-academy-business','music-academy-business','art-academy-business','language-academy-business','computer-academy-business','abacus-academy-business','playschool-business','daycare-business','tuition-centre-business');
+          COMMIT;
+          EOSQL
