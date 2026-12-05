@@ -1,4 +1,4 @@
-name: Check madurese row count (one-off read-only)
+name: Check 9 slugs row counts (one-off read-only)
 
 # One-off read-only check: ingest_queue status counts + prompt_stats.
 # Temp branch only — delete the branch (and this file) after the run.
@@ -11,7 +11,7 @@ on:
       - check-queue-20261203
 
 jobs:
-  check-madurese:
+  check-9slugs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,10 +19,7 @@ jobs:
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'mad_count=' || count(*) FROM prompts WHERE category = 'madurese-language';
-          SELECT 'mad_free=' || count(*) FROM prompts WHERE category = 'madurese-language' AND id <= 25;
-          SELECT 'mad_maxid=' || COALESCE(max(id),0) FROM prompts WHERE category = 'madurese-language';
-          SELECT 'mad_cat_row=' || count(*) FROM prompt_categories WHERE slug = 'madurese-language';
+          SELECT 'cnt_' || category || '=' || count(*) FROM prompts WHERE category IN ('armenian-script','bengali-script','devanagari-script','fijian-language','kanji-script','katakana-script','samoan-language','ssc-jht','ssc-selection-post','madurese-language','bombil-fry','vatha-kuzhambu') GROUP BY category ORDER BY category;
           ROLLBACK;
           SQL
         env:
