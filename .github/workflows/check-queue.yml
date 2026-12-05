@@ -1,0 +1,45 @@
+name: insert-wave-314
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 314 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 314 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('shrimp','Shrimp','more','✨','1,025 prompts for Shrimp.',7826),
+          ('oyster','Oyster','more','✨','1,025 prompts for Oyster.',7827),
+          ('seal','Seal','more','✨','1,025 prompts for Seal.',7828),
+          ('sea-lion','Sea Lion','more','✨','1,025 prompts for Sea Lion.',7829),
+          ('walrus','Walrus','more','✨','1,025 prompts for Walrus.',7830),
+          ('manatee','Manatee','more','✨','1,025 prompts for Manatee.',7831),
+          ('eel','Eel','more','✨','1,025 prompts for Eel.',7832),
+          ('pufferfish','Pufferfish','more','✨','1,025 prompts for Pufferfish.',7833),
+          ('manta-ray','Manta Ray','more','✨','1,025 prompts for Manta Ray.',7834),
+          ('stingray','Stingray','more','✨','1,025 prompts for Stingray.',7835),
+          ('sea-anemone','Sea Anemone','more','✨','1,025 prompts for Sea Anemone.',7836),
+          ('plankton','Plankton','more','✨','1,025 prompts for Plankton.',7837),
+          ('krill','Krill','more','✨','1,025 prompts for Krill.',7838),
+          ('anglerfish','Anglerfish','more','✨','1,025 prompts for Anglerfish.',7839),
+          ('coral','Coral','more','✨','1,025 prompts for Coral.',7840),
+          ('ladybug','Ladybug','more','✨','1,025 prompts for Ladybug.',7841),
+          ('firefly','Firefly','more','✨','1,025 prompts for Firefly.',7842),
+          ('dragonfly','Dragonfly','more','✨','1,025 prompts for Dragonfly.',7843),
+          ('grasshopper','Grasshopper','money','💰','1,025 prompts for Grasshopper.',7844),
+          ('mosquito','Mosquito','more','✨','1,025 prompts for Mosquito.',7845),
+          ('housefly','Housefly','more','✨','1,025 prompts for Housefly.',7846),
+          ('cockroach','Cockroach','more','✨','1,025 prompts for Cockroach.',7847),
+          ('beetle','Beetle','more','✨','1,025 prompts for Beetle.',7848),
+          ('stag-beetle','Stag Beetle','more','✨','1,025 prompts for Stag Beetle.',7849),
+          ('praying-mantis','Praying Mantis','more','✨','1,025 prompts for Praying Mantis.',7850) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave314_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('shrimp','oyster','seal','sea-lion','walrus','manatee','eel','pufferfish','manta-ray','stingray','sea-anemone','plankton','krill','anglerfish','coral','ladybug','firefly','dragonfly','grasshopper','mosquito','housefly','cockroach','beetle','stag-beetle','praying-mantis');
+          COMMIT;
+          EOSQL
