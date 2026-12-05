@@ -1,0 +1,45 @@
+name: insert-wave-47
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 47 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 47 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('baguette','Baguette','more','✨','1,025 prompts for Baguette.',1151),
+          ('escargot','Escargot','more','✨','1,025 prompts for Escargot.',1152),
+          ('schnitzel','Schnitzel','more','✨','1,025 prompts for Schnitzel.',1153),
+          ('bratwurst','Bratwurst','more','✨','1,025 prompts for Bratwurst.',1154),
+          ('pretzel','Pretzel','more','✨','1,025 prompts for Pretzel.',1155),
+          ('sauerbraten','Sauerbraten','more','✨','1,025 prompts for Sauerbraten.',1156),
+          ('sauerkraut','Sauerkraut','more','✨','1,025 prompts for Sauerkraut.',1157),
+          ('spaetzle','Spaetzle','more','✨','1,025 prompts for Spaetzle.',1158),
+          ('black-forest-cake','Black Forest Cake','more','✨','1,025 prompts for Black Forest Cake.',1159),
+          ('stollen','Stollen','more','✨','1,025 prompts for Stollen.',1160),
+          ('fish-and-chips','Fish and Chips','more','✨','1,025 prompts for Fish and Chips.',1161),
+          ('shepherds-pie','Shepherds Pie','more','✨','1,025 prompts for Shepherds Pie.',1162),
+          ('haggis','Haggis','more','✨','1,025 prompts for Haggis.',1163),
+          ('irish-stew','Irish Stew','more','✨','1,025 prompts for Irish Stew.',1164),
+          ('scotch-eggs','Scotch Eggs','more','✨','1,025 prompts for Scotch Eggs.',1165),
+          ('cornish-pasty','Cornish Pasty','more','✨','1,025 prompts for Cornish Pasty.',1166),
+          ('swedish-meatballs','Swedish Meatballs','more','✨','1,025 prompts for Swedish Meatballs.',1167),
+          ('gravlax','Gravlax','more','✨','1,025 prompts for Gravlax.',1168),
+          ('fondue','Fondue','more','✨','1,025 prompts for Fondue.',1169),
+          ('raclette','Raclette','more','✨','1,025 prompts for Raclette.',1170),
+          ('belgian-waffles','Belgian Waffles','more','✨','1,025 prompts for Belgian Waffles.',1171),
+          ('stroopwafel','Stroopwafel','more','✨','1,025 prompts for Stroopwafel.',1172),
+          ('goulash','Goulash','more','✨','1,025 prompts for Goulash.',1173),
+          ('pierogi','Pierogi','more','✨','1,025 prompts for Pierogi.',1174),
+          ('borscht','Borscht','more','✨','1,025 prompts for Borscht.',1175) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave47_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('baguette','escargot','schnitzel','bratwurst','pretzel','sauerbraten','sauerkraut','spaetzle','black-forest-cake','stollen','fish-and-chips','shepherds-pie','haggis','irish-stew','scotch-eggs','cornish-pasty','swedish-meatballs','gravlax','fondue','raclette','belgian-waffles','stroopwafel','goulash','pierogi','borscht');
+          COMMIT;
+          EOSQL
