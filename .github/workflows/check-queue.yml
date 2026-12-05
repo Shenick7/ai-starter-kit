@@ -1,0 +1,45 @@
+name: insert-wave-319
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 319 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 319 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('garden-tools','Garden Tools','home','🏠','1,025 prompts for Garden Tools.',7951),
+          ('garden-design','Garden Design','home','🏠','1,025 prompts for Garden Design.',7952),
+          ('greenhouse-gardening','Greenhouse Gardening','home','🏠','1,025 prompts for Greenhouse Gardening.',7953),
+          ('shade-gardening','Shade Gardening','home','🏠','1,025 prompts for Shade Gardening.',7954),
+          ('monsoon-gardening','Monsoon Gardening','home','🏠','1,025 prompts for Monsoon Gardening.',7955),
+          ('summer-gardening','Summer Gardening','home','🏠','1,025 prompts for Summer Gardening.',7956),
+          ('winter-gardening','Winter Gardening','home','🏠','1,025 prompts for Winter Gardening.',7957),
+          ('plant-cuttings','Plant Cuttings','more','✨','1,025 prompts for Plant Cuttings.',7958),
+          ('hanging-baskets','Hanging Baskets','more','✨','1,025 prompts for Hanging Baskets.',7959),
+          ('garden-ponds','Garden Ponds','home','🏠','1,025 prompts for Garden Ponds.',7960),
+          ('salad-garden','Salad Garden','home','🏠','1,025 prompts for Salad Garden.',7961),
+          ('recycling','Recycling','sports-fitness','🏅','1,025 prompts for Recycling.',7962),
+          ('plastic-free-living','Plastic-Free Living','more','✨','1,025 prompts for Plastic-Free Living.',7963),
+          ('air-pollution','Air Pollution','more','✨','1,025 prompts for Air Pollution.',7964),
+          ('tree-planting','Tree Planting','more','✨','1,025 prompts for Tree Planting.',7965),
+          ('water-pollution','Water Pollution','more','✨','1,025 prompts for Water Pollution.',7966),
+          ('soil-pollution','Soil Pollution','more','✨','1,025 prompts for Soil Pollution.',7967),
+          ('noise-pollution','Noise Pollution','more','✨','1,025 prompts for Noise Pollution.',7968),
+          ('global-warming','Global Warming','more','✨','1,025 prompts for Global Warming.',7969),
+          ('ozone-layer','The Ozone Layer','more','✨','1,025 prompts for The Ozone Layer.',7970),
+          ('carbon-footprint','Carbon Footprint','more','✨','1,025 prompts for Carbon Footprint.',7971),
+          ('renewable-energy','Renewable Energy','more','✨','1,025 prompts for Renewable Energy.',7972),
+          ('wind-energy','Wind Energy','more','✨','1,025 prompts for Wind Energy.',7973),
+          ('biogas','Biogas','more','✨','1,025 prompts for Biogas.',7974),
+          ('e-waste','E-Waste','more','✨','1,025 prompts for E-Waste.',7975) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave319_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('garden-tools','garden-design','greenhouse-gardening','shade-gardening','monsoon-gardening','summer-gardening','winter-gardening','plant-cuttings','hanging-baskets','garden-ponds','salad-garden','recycling','plastic-free-living','air-pollution','tree-planting','water-pollution','soil-pollution','noise-pollution','global-warming','ozone-layer','carbon-footprint','renewable-energy','wind-energy','biogas','e-waste');
+          COMMIT;
+          EOSQL
