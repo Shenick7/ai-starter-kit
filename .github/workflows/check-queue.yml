@@ -1,4 +1,4 @@
-name: insert-wave-247
+name: insert-wave-349
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 247 category rows
+      - name: Insert Wave 349 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 247 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 349 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('transgender-rights','Transgender Rights','more','✨','1,025 prompts for Transgender Rights.',6151),
-          ('senior-citizen-rights','Senior Citizen Rights','more','✨','1,025 prompts for Senior Citizen Rights.',6152),
-          ('child-labour-law','Child Labour Law','more','✨','1,025 prompts for Child Labour Law.',6153),
-          ('bonded-labour','Bonded Labour','more','✨','1,025 prompts for Bonded Labour.',6154),
-          ('human-trafficking-law','Human Trafficking Law','more','✨','1,025 prompts for Human Trafficking Law.',6155),
-          ('pocso-act','POCSO Act','more','✨','1,025 prompts for POCSO Act.',6156),
-          ('juvenile-justice','Juvenile Justice','more','✨','1,025 prompts for Juvenile Justice.',6157),
-          ('right-to-education','Right to Education','more','✨','1,025 prompts for Right to Education.',6158),
-          ('how-laws-are-made','How Laws Are Made','more','✨','1,025 prompts for How Laws Are Made.',6159),
-          ('municipal-governance','Municipal Governance','more','✨','1,025 prompts for Municipal Governance.',6160),
-          ('model-code-of-conduct','Model Code of Conduct','more','✨','1,025 prompts for Model Code of Conduct.',6161),
-          ('anti-defection-law','Anti-Defection Law','more','✨','1,025 prompts for Anti-Defection Law.',6162),
-          ('defamation-law','Defamation Law','more','✨','1,025 prompts for Defamation Law.',6163),
-          ('contempt-of-court','Contempt of Court','more','✨','1,025 prompts for Contempt of Court.',6164),
-          ('family-court','Family Court','family','👨‍👩‍👧','1,025 prompts for Family Court.',6165),
-          ('motor-accident-tribunal','Motor Accident Tribunal','more','✨','1,025 prompts for Motor Accident Tribunal.',6166),
-          ('debt-recovery-tribunal','Debt Recovery Tribunal','more','✨','1,025 prompts for Debt Recovery Tribunal.',6167),
-          ('labour-court','Labour Court','more','✨','1,025 prompts for Labour Court.',6168),
-          ('rent-control-court','Rent Control Court','more','✨','1,025 prompts for Rent Control Court.',6169),
-          ('small-causes-court','Small Causes Court','more','✨','1,025 prompts for Small Causes Court.',6170),
-          ('ecourts-services','eCourts Services','more','✨','1,025 prompts for eCourts Services.',6171),
-          ('district-legal-services','District Legal Services','work','💼','1,025 prompts for District Legal Services.',6172),
-          ('national-green-tribunal','National Green Tribunal','more','✨','1,025 prompts for National Green Tribunal.',6173),
-          ('income-tax-tribunal','Income Tax Tribunal','money','💰','1,025 prompts for Income Tax Tribunal.',6174),
-          ('central-administrative-tribunal','Central Administrative Tribunal','more','✨','1,025 prompts for Central Administrative Tribunal.',6175) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave247_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('transgender-rights','senior-citizen-rights','child-labour-law','bonded-labour','human-trafficking-law','pocso-act','juvenile-justice','right-to-education','how-laws-are-made','municipal-governance','model-code-of-conduct','anti-defection-law','defamation-law','contempt-of-court','family-court','motor-accident-tribunal','debt-recovery-tribunal','labour-court','rent-control-court','small-causes-court','ecourts-services','district-legal-services','national-green-tribunal','income-tax-tribunal','central-administrative-tribunal');
+          ('salt-march','Dandi Salt March','more','✨','1,025 prompts for Dandi Salt March.',8701),
+          ('jallianwala-bagh','Jallianwala Bagh Massacre','more','✨','1,025 prompts for Jallianwala Bagh Massacre.',8702),
+          ('partition-of-india','Partition of India','create','🎨','1,025 prompts for Partition of India.',8703),
+          ('british-raj','British Raj','more','✨','1,025 prompts for British Raj.',8704),
+          ('indian-national-army','Indian National Army','more','✨','1,025 prompts for Indian National Army.',8705),
+          ('home-rule-movement','Home Rule Movement','home','🏠','1,025 prompts for Home Rule Movement.',8706),
+          ('khilafat-movement','Khilafat Movement','more','✨','1,025 prompts for Khilafat Movement.',8707),
+          ('simon-commission','Simon Commission','more','✨','1,025 prompts for Simon Commission.',8708),
+          ('round-table-conferences','Round Table Conferences','more','✨','1,025 prompts for Round Table Conferences.',8709),
+          ('cabinet-mission','Cabinet Mission','more','✨','1,025 prompts for Cabinet Mission.',8710),
+          ('indian-constitution-history','Making of the Indian Constitution','learn','📚','1,025 prompts for Making of the Indian Constitution.',8711),
+          ('first-general-election','India''s First General Election','more','✨','1,025 prompts for India''s First General Election.',8712),
+          ('battle-of-plassey','Battle of Plassey','more','✨','1,025 prompts for Battle of Plassey.',8713),
+          ('battle-of-panipat','Battles of Panipat','more','✨','1,025 prompts for Battles of Panipat.',8714),
+          ('battle-of-haldighati','Battle of Haldighati','more','✨','1,025 prompts for Battle of Haldighati.',8715),
+          ('battle-of-buxar','Battle of Buxar','more','✨','1,025 prompts for Battle of Buxar.',8716),
+          ('battle-of-tarain','Battles of Tarain','more','✨','1,025 prompts for Battles of Tarain.',8717),
+          ('battle-of-khanwa','Battle of Khanwa','more','✨','1,025 prompts for Battle of Khanwa.',8718),
+          ('kalinga-war','Kalinga War','more','✨','1,025 prompts for Kalinga War.',8719),
+          ('anglo-mysore-wars','Anglo-Mysore Wars','more','✨','1,025 prompts for Anglo-Mysore Wars.',8720),
+          ('anglo-maratha-wars','Anglo-Maratha Wars','more','✨','1,025 prompts for Anglo-Maratha Wars.',8721),
+          ('anglo-sikh-wars','Anglo-Sikh Wars','faith','🪔','1,025 prompts for Anglo-Sikh Wars.',8722),
+          ('kargil-war','Kargil War','more','✨','1,025 prompts for Kargil War.',8723),
+          ('indo-pak-war-1971','Indo-Pak War of 1971','more','✨','1,025 prompts for Indo-Pak War of 1971.',8724),
+          ('first-world-war','World War I','more','✨','1,025 prompts for World War I.',8725) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave349_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('salt-march','jallianwala-bagh','partition-of-india','british-raj','indian-national-army','home-rule-movement','khilafat-movement','simon-commission','round-table-conferences','cabinet-mission','indian-constitution-history','first-general-election','battle-of-plassey','battle-of-panipat','battle-of-haldighati','battle-of-buxar','battle-of-tarain','battle-of-khanwa','kalinga-war','anglo-mysore-wars','anglo-maratha-wars','anglo-sikh-wars','kargil-war','indo-pak-war-1971','first-world-war');
           COMMIT;
           EOSQL
