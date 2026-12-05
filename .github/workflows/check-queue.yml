@@ -1,4 +1,4 @@
-name: insert-wave-338
+name: insert-wave-70
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 338 category rows
+      - name: Insert Wave 70 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 338 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 70 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('kurta-for-winter','Kurta for Winter','more','✨','1,025 prompts for Kurta for Winter.',8426),
-          ('mens-fashion-basics','Men''s Fashion Basics','create','🎨','1,025 prompts for Men''s Fashion Basics.',8427),
-          ('mens-casual-wear','Men''s Casual Wear','more','✨','1,025 prompts for Men''s Casual Wear.',8428),
-          ('mens-formal-wear','Men''s Formal Wear','more','✨','1,025 prompts for Men''s Formal Wear.',8429),
-          ('mens-ethnic-wear','Men''s Ethnic Wear','more','✨','1,025 prompts for Men''s Ethnic Wear.',8430),
-          ('mens-tshirts','Men''s T-Shirts','more','✨','1,025 prompts for Men''s T-Shirts.',8431),
-          ('mens-shirts','Men''s Shirts','more','✨','1,025 prompts for Men''s Shirts.',8432),
-          ('mens-jeans','Men''s Jeans','more','✨','1,025 prompts for Men''s Jeans.',8433),
-          ('mens-trousers','Men''s Trousers','more','✨','1,025 prompts for Men''s Trousers.',8434),
-          ('mens-blazers','Men''s Blazers','more','✨','1,025 prompts for Men''s Blazers.',8435),
-          ('mens-suits','Men''s Suits','more','✨','1,025 prompts for Men''s Suits.',8436),
-          ('mens-jackets','Men''s Jackets','more','✨','1,025 prompts for Men''s Jackets.',8437),
-          ('mens-hoodies','Men''s Hoodies','more','✨','1,025 prompts for Men''s Hoodies.',8438),
-          ('mens-shorts','Men''s Shorts','more','✨','1,025 prompts for Men''s Shorts.',8439),
-          ('mens-kurta-pyjama','Men''s Kurta Pyjama','more','✨','1,025 prompts for Men''s Kurta Pyjama.',8440),
-          ('mens-sherwani','Men''s Sherwani','more','✨','1,025 prompts for Men''s Sherwani.',8441),
-          ('mens-dhoti-kurta','Men''s Dhoti Kurta','more','✨','1,025 prompts for Men''s Dhoti Kurta.',8442),
-          ('mens-fashion-on-budget','Men''s Fashion on a Budget','create','🎨','1,025 prompts for Men''s Fashion on a Budget.',8443),
-          ('kids-fashion-basics','Kids'' Fashion Basics','create','🎨','1,025 prompts for Kids'' Fashion Basics.',8444),
-          ('kids-ethnic-wear','Kids'' Ethnic Wear','more','✨','1,025 prompts for Kids'' Ethnic Wear.',8445),
-          ('kids-party-wear','Kids'' Party Wear','create','🎨','1,025 prompts for Kids'' Party Wear.',8446),
-          ('kids-casual-wear','Kids'' Casual Wear','more','✨','1,025 prompts for Kids'' Casual Wear.',8447),
-          ('kids-festive-wear','Kids'' Festive Wear','more','✨','1,025 prompts for Kids'' Festive Wear.',8448),
-          ('kids-wedding-outfits','Kids'' Wedding Outfits','family','👨‍👩‍👧','1,025 prompts for Kids'' Wedding Outfits.',8449),
-          ('baby-boy-outfits','Baby Boy Outfits','health-body','💪','1,025 prompts for Baby Boy Outfits.',8450) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave338_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kurta-for-winter','mens-fashion-basics','mens-casual-wear','mens-formal-wear','mens-ethnic-wear','mens-tshirts','mens-shirts','mens-jeans','mens-trousers','mens-blazers','mens-suits','mens-jackets','mens-hoodies','mens-shorts','mens-kurta-pyjama','mens-sherwani','mens-dhoti-kurta','mens-fashion-on-budget','kids-fashion-basics','kids-ethnic-wear','kids-party-wear','kids-casual-wear','kids-festive-wear','kids-wedding-outfits','baby-boy-outfits');
+          ('palani-padayatra','Palani Padayatra','travel-trips','✈️','1,025 prompts for Palani Padayatra.',1726),
+          ('kailash-mansarovar-yatra','Kailash Mansarovar Yatra','travel-trips','✈️','1,025 prompts for Kailash Mansarovar Yatra.',1727),
+          ('adi-kailash-yatra','Adi Kailash Yatra','travel-trips','✈️','1,025 prompts for Adi Kailash Yatra.',1728),
+          ('kinnaur-kailash-yatra','Kinnaur Kailash Yatra','travel-trips','✈️','1,025 prompts for Kinnaur Kailash Yatra.',1729),
+          ('machail-yatra','Machail Yatra','travel-trips','✈️','1,025 prompts for Machail Yatra.',1730),
+          ('sindhu-darshan','Sindhu Darshan','more','✨','1,025 prompts for Sindhu Darshan.',1731),
+          ('gangasagar-mela','Gangasagar Mela','more','✨','1,025 prompts for Gangasagar Mela.',1732),
+          ('sonpur-mela','Sonpur Mela','more','✨','1,025 prompts for Sonpur Mela.',1733),
+          ('medaram-jatara','Medaram Jatara','more','✨','1,025 prompts for Medaram Jatara.',1734),
+          ('hajj','Hajj','more','✨','1,025 prompts for Hajj.',1735),
+          ('umrah','Umrah','more','✨','1,025 prompts for Umrah.',1736),
+          ('ziyarat','Ziyarat','more','✨','1,025 prompts for Ziyarat.',1737),
+          ('jyotirlinga-yatra','Jyotirlinga Yatra','travel-trips','✈️','1,025 prompts for Jyotirlinga Yatra.',1738),
+          ('shakti-peeth-yatra','Shakti Peeth Yatra','travel-trips','✈️','1,025 prompts for Shakti Peeth Yatra.',1739),
+          ('navagraha-yatra','Navagraha Yatra','travel-trips','✈️','1,025 prompts for Navagraha Yatra.',1740),
+          ('arupadai-veedu','Arupadai Veedu','more','✨','1,025 prompts for Arupadai Veedu.',1741),
+          ('divya-desam','Divya Desam','more','✨','1,025 prompts for Divya Desam.',1742),
+          ('paadal-petra-sthalams','Paadal Petra Sthalams','life','🌱','1,025 prompts for Paadal Petra Sthalams.',1743),
+          ('pancha-bhoota-sthalams','Pancha Bhoota Sthalams','more','✨','1,025 prompts for Pancha Bhoota Sthalams.',1744),
+          ('pranayama','Pranayama','more','✨','1,025 prompts for Pranayama.',1745),
+          ('vipassana','Vipassana','more','✨','1,025 prompts for Vipassana.',1746),
+          ('anapanasati','Anapanasati','more','✨','1,025 prompts for Anapanasati.',1747),
+          ('trataka','Trataka','more','✨','1,025 prompts for Trataka.',1748),
+          ('satsang','Satsang','more','✨','1,025 prompts for Satsang.',1749),
+          ('pravachan','Pravachan','more','✨','1,025 prompts for Pravachan.',1750) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave70_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('palani-padayatra','kailash-mansarovar-yatra','adi-kailash-yatra','kinnaur-kailash-yatra','machail-yatra','sindhu-darshan','gangasagar-mela','sonpur-mela','medaram-jatara','hajj','umrah','ziyarat','jyotirlinga-yatra','shakti-peeth-yatra','navagraha-yatra','arupadai-veedu','divya-desam','paadal-petra-sthalams','pancha-bhoota-sthalams','pranayama','vipassana','anapanasati','trataka','satsang','pravachan');
           COMMIT;
           EOSQL
