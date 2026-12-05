@@ -1,4 +1,4 @@
-name: insert-wave-214
+name: insert-wave-316
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 214 category rows
+      - name: Insert Wave 316 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 214 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 316 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('hot-air-balloon-abroad','Hot Air Balloon Abroad','more','✨','1,025 prompts for Hot Air Balloon Abroad.',5326),
-          ('solo-woman-travel-abroad','Solo Woman Travel Abroad','travel-trips','✈️','1,025 prompts for Solo Woman Travel Abroad.',5327),
-          ('kirana-store','Kirana Store Business','more','✨','1,025 prompts for Kirana Store Business.',5328),
-          ('textile-shop','Textile Shop Business','money','💰','1,025 prompts for Textile Shop Business.',5329),
-          ('jewellery-shop','Jewellery Shop Business','money','💰','1,025 prompts for Jewellery Shop Business.',5330),
-          ('electronics-shop','Electronics Shop Business','money','💰','1,025 prompts for Electronics Shop Business.',5331),
-          ('pharmacy-business','Pharmacy Business','work','💼','1,025 prompts for Pharmacy Business.',5332),
-          ('stationery-shop','Stationery Shop Business','money','💰','1,025 prompts for Stationery Shop Business.',5333),
-          ('hardware-shop','Hardware Shop Business','money','💰','1,025 prompts for Hardware Shop Business.',5334),
-          ('gift-shop','Gift Shop Business','money','💰','1,025 prompts for Gift Shop Business.',5335),
-          ('flower-shop','Flower Shop Business','money','💰','1,025 prompts for Flower Shop Business.',5336),
-          ('sweet-shop','Sweet Shop Business','food','🍳','1,025 prompts for Sweet Shop Business.',5337),
-          ('footwear-shop','Footwear Shop Business','money','💰','1,025 prompts for Footwear Shop Business.',5338),
-          ('optical-shop','Optical Shop Business','money','💰','1,025 prompts for Optical Shop Business.',5339),
-          ('toy-shop','Toy Shop Business','money','💰','1,025 prompts for Toy Shop Business.',5340),
-          ('bookstore-business','Bookshop Business','work','💼','1,025 prompts for Bookshop Business.',5341),
-          ('furniture-shop','Furniture Shop Business','money','💰','1,025 prompts for Furniture Shop Business.',5342),
-          ('paint-shop','Paint Shop Business','money','💰','1,025 prompts for Paint Shop Business.',5343),
-          ('cycle-shop','Cycle Shop Business','money','💰','1,025 prompts for Cycle Shop Business.',5344),
-          ('mobile-accessories-shop','Mobile Accessories Shop','money','💰','1,025 prompts for Mobile Accessories Shop.',5345),
-          ('computer-shop','Computer Shop Business','money','💰','1,025 prompts for Computer Shop Business.',5346),
-          ('grocery-supermarket','Supermarket Business','work','💼','1,025 prompts for Supermarket Business.',5347),
-          ('cosmetics-shop','Cosmetics Shop Business','money','💰','1,025 prompts for Cosmetics Shop Business.',5348),
-          ('garment-shop','Garment Shop Business','money','💰','1,025 prompts for Garment Shop Business.',5349),
-          ('saree-shop','Saree Shop Business','money','💰','1,025 prompts for Saree Shop Business.',5350) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave214_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('hot-air-balloon-abroad','solo-woman-travel-abroad','kirana-store','textile-shop','jewellery-shop','electronics-shop','pharmacy-business','stationery-shop','hardware-shop','gift-shop','flower-shop','sweet-shop','footwear-shop','optical-shop','toy-shop','bookstore-business','furniture-shop','paint-shop','cycle-shop','mobile-accessories-shop','computer-shop','grocery-supermarket','cosmetics-shop','garment-shop','saree-shop');
+          ('olive-ridley-turtle','Olive Ridley Turtle','more','✨','1,025 prompts for Olive Ridley Turtle.',7876),
+          ('green-sea-turtle','Green Sea Turtle','more','✨','1,025 prompts for Green Sea Turtle.',7877),
+          ('leatherback-turtle','Leatherback Turtle','more','✨','1,025 prompts for Leatherback Turtle.',7878),
+          ('tortoise','Tortoise','more','✨','1,025 prompts for Tortoise.',7879),
+          ('salamander','Salamander','more','✨','1,025 prompts for Salamander.',7880),
+          ('sapota-tree','Sapota Tree','more','✨','1,025 prompts for Sapota Tree.',7881),
+          ('fig-tree','Fig Tree','more','✨','1,025 prompts for Fig Tree.',7882),
+          ('palm-tree','Palm Tree','more','✨','1,025 prompts for Palm Tree.',7883),
+          ('banyan-tree','Banyan Tree','more','✨','1,025 prompts for Banyan Tree.',7884),
+          ('peepal-tree','Peepal Tree','more','✨','1,025 prompts for Peepal Tree.',7885),
+          ('teak-tree','Teak Tree','more','✨','1,025 prompts for Teak Tree.',7886),
+          ('sandalwood-tree','Sandalwood Tree','more','✨','1,025 prompts for Sandalwood Tree.',7887),
+          ('bamboo-plant','Bamboo Plant','more','✨','1,025 prompts for Bamboo Plant.',7888),
+          ('eucalyptus-tree','Eucalyptus Tree','more','✨','1,025 prompts for Eucalyptus Tree.',7889),
+          ('gulmohar-tree','Gulmohar Tree','more','✨','1,025 prompts for Gulmohar Tree.',7890),
+          ('rain-tree','Rain Tree','more','✨','1,025 prompts for Rain Tree.',7891),
+          ('tamarind-tree','Tamarind Tree','more','✨','1,025 prompts for Tamarind Tree.',7892),
+          ('jackfruit-tree','Jackfruit Tree','more','✨','1,025 prompts for Jackfruit Tree.',7893),
+          ('papaya-tree','Papaya Tree','more','✨','1,025 prompts for Papaya Tree.',7894),
+          ('guava-tree','Guava Tree','more','✨','1,025 prompts for Guava Tree.',7895),
+          ('pomegranate-tree','Pomegranate Tree','more','✨','1,025 prompts for Pomegranate Tree.',7896),
+          ('lemon-tree','Lemon Tree','more','✨','1,025 prompts for Lemon Tree.',7897),
+          ('orange-tree','Orange Tree','more','✨','1,025 prompts for Orange Tree.',7898),
+          ('apple-tree','Apple Tree','more','✨','1,025 prompts for Apple Tree.',7899),
+          ('grapevine','Grapevine','more','✨','1,025 prompts for Grapevine.',7900) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave316_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('olive-ridley-turtle','green-sea-turtle','leatherback-turtle','tortoise','salamander','sapota-tree','fig-tree','palm-tree','banyan-tree','peepal-tree','teak-tree','sandalwood-tree','bamboo-plant','eucalyptus-tree','gulmohar-tree','rain-tree','tamarind-tree','jackfruit-tree','papaya-tree','guava-tree','pomegranate-tree','lemon-tree','orange-tree','apple-tree','grapevine');
           COMMIT;
           EOSQL
