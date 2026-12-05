@@ -1,0 +1,45 @@
+name: insert-wave-321
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 321 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 321 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('mustard-farming','Mustard Farming','life','🌱','1,025 prompts for Mustard Farming.',8001),
+          ('sunflower-farming','Sunflower Farming','create','🎨','1,025 prompts for Sunflower Farming.',8002),
+          ('coconut-farming','Coconut Farming','life','🌱','1,025 prompts for Coconut Farming.',8003),
+          ('banana-farming','Banana Farming','life','🌱','1,025 prompts for Banana Farming.',8004),
+          ('mango-farming','Mango Farming','life','🌱','1,025 prompts for Mango Farming.',8005),
+          ('tea-farming','Tea Farming','life','🌱','1,025 prompts for Tea Farming.',8006),
+          ('coffee-farming','Coffee Farming','life','🌱','1,025 prompts for Coffee Farming.',8007),
+          ('rubber-farming','Rubber Farming','life','🌱','1,025 prompts for Rubber Farming.',8008),
+          ('jute-farming','Jute Farming','life','🌱','1,025 prompts for Jute Farming.',8009),
+          ('turmeric-farming','Turmeric Farming','life','🌱','1,025 prompts for Turmeric Farming.',8010),
+          ('chilli-farming','Chilli Farming','life','🌱','1,025 prompts for Chilli Farming.',8011),
+          ('onion-farming','Onion Farming','life','🌱','1,025 prompts for Onion Farming.',8012),
+          ('potato-farming','Potato Farming','life','🌱','1,025 prompts for Potato Farming.',8013),
+          ('tomato-farming','Tomato Farming','life','🌱','1,025 prompts for Tomato Farming.',8014),
+          ('floriculture','Floriculture','more','✨','1,025 prompts for Floriculture.',8015),
+          ('sericulture','Sericulture','more','✨','1,025 prompts for Sericulture.',8016),
+          ('horticulture','Horticulture','more','✨','1,025 prompts for Horticulture.',8017),
+          ('crop-rotation','Crop Rotation','more','✨','1,025 prompts for Crop Rotation.',8018),
+          ('drip-irrigation','Drip Irrigation','more','✨','1,025 prompts for Drip Irrigation.',8019),
+          ('sprinkler-irrigation','Sprinkler Irrigation','more','✨','1,025 prompts for Sprinkler Irrigation.',8020),
+          ('mixed-cropping','Mixed Cropping','more','✨','1,025 prompts for Mixed Cropping.',8021),
+          ('intercropping','Intercropping','more','✨','1,025 prompts for Intercropping.',8022),
+          ('seed-treatment','Seed Treatment','more','✨','1,025 prompts for Seed Treatment.',8023),
+          ('natural-farming','Natural Farming','life','🌱','1,025 prompts for Natural Farming.',8024),
+          ('zero-budget-farming','Zero Budget Farming','life','🌱','1,025 prompts for Zero Budget Farming.',8025) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave321_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('mustard-farming','sunflower-farming','coconut-farming','banana-farming','mango-farming','tea-farming','coffee-farming','rubber-farming','jute-farming','turmeric-farming','chilli-farming','onion-farming','potato-farming','tomato-farming','floriculture','sericulture','horticulture','crop-rotation','drip-irrigation','sprinkler-irrigation','mixed-cropping','intercropping','seed-treatment','natural-farming','zero-budget-farming');
+          COMMIT;
+          EOSQL
