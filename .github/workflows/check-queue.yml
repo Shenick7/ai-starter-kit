@@ -1,4 +1,4 @@
-name: insert-wave-239
+name: insert-wave-341
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 239 category rows
+      - name: Insert Wave 341 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 239 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 341 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('rashtriya-swasthya-bima','Rashtriya Swasthya Bima','more','✨','1,025 prompts for Rashtriya Swasthya Bima.',5951),
-          ('cgtmse','CGTMSE','more','✨','1,025 prompts for CGTMSE.',5952),
-          ('sfurti','SFURTI','more','✨','1,025 prompts for SFURTI.',5953),
-          ('aspire-scheme','ASPIRE Scheme','more','✨','1,025 prompts for ASPIRE Scheme.',5954),
-          ('rashtriya-krishi-vikas-yojana','Rashtriya Krishi Vikas Yojana','more','✨','1,025 prompts for Rashtriya Krishi Vikas Yojana.',5955),
-          ('paramparagat-krishi','Paramparagat Krishi','more','✨','1,025 prompts for Paramparagat Krishi.',5956),
-          ('mission-horticulture','Mission for Integrated Horticulture','more','✨','1,025 prompts for Mission for Integrated Horticulture.',5957),
-          ('national-bamboo-mission','National Bamboo Mission','more','✨','1,025 prompts for National Bamboo Mission.',5958),
-          ('animal-husbandry-fund','Animal Husbandry Infrastructure Fund','more','✨','1,025 prompts for Animal Husbandry Infrastructure Fund.',5959),
-          ('rashtriya-gokul-mission','Rashtriya Gokul Mission','more','✨','1,025 prompts for Rashtriya Gokul Mission.',5960),
-          ('national-livestock-mission','National Livestock Mission','more','✨','1,025 prompts for National Livestock Mission.',5961),
-          ('pm-kusum','PM Kusum','more','✨','1,025 prompts for PM Kusum.',5962),
-          ('micro-irrigation','Micro Irrigation','more','✨','1,025 prompts for Micro Irrigation.',5963),
-          ('dairy-infrastructure-fund','Dairy Infrastructure Fund','more','✨','1,025 prompts for Dairy Infrastructure Fund.',5964),
-          ('pm-surya-ghar','PM Surya Ghar','more','✨','1,025 prompts for PM Surya Ghar.',5965),
-          ('ujala-scheme','UJALA Scheme','more','✨','1,025 prompts for UJALA Scheme.',5966),
-          ('fame-india','FAME India','more','✨','1,025 prompts for FAME India.',5967),
-          ('namami-gange','Namami Gange','more','✨','1,025 prompts for Namami Gange.',5968),
-          ('national-solar-mission','National Solar Mission','home','🏠','1,025 prompts for National Solar Mission.',5969),
-          ('green-hydrogen-mission','National Green Hydrogen Mission','more','✨','1,025 prompts for National Green Hydrogen Mission.',5970),
-          ('kanyashree','Kanyashree','more','✨','1,025 prompts for Kanyashree.',5971),
-          ('ladli-behna','Ladli Behna','more','✨','1,025 prompts for Ladli Behna.',5972),
-          ('gruha-lakshmi','Gruha Lakshmi','more','✨','1,025 prompts for Gruha Lakshmi.',5973),
-          ('kanya-sumangala','Kanya Sumangala','more','✨','1,025 prompts for Kanya Sumangala.',5974),
-          ('mazi-ladki-bahin','Mazi Ladki Bahin','more','✨','1,025 prompts for Mazi Ladki Bahin.',5975) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave239_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('rashtriya-swasthya-bima','cgtmse','sfurti','aspire-scheme','rashtriya-krishi-vikas-yojana','paramparagat-krishi','mission-horticulture','national-bamboo-mission','animal-husbandry-fund','rashtriya-gokul-mission','national-livestock-mission','pm-kusum','micro-irrigation','dairy-infrastructure-fund','pm-surya-ghar','ujala-scheme','fame-india','namami-gange','national-solar-mission','green-hydrogen-mission','kanyashree','ladli-behna','gruha-lakshmi','kanya-sumangala','mazi-ladki-bahin');
+          ('boots-styling','Boots Styling','more','✨','1,025 prompts for Boots Styling.',8501),
+          ('loafers-styling','Loafers Styling','more','✨','1,025 prompts for Loafers Styling.',8502),
+          ('kolhapuri-chappal','Kolhapuri Chappal','more','✨','1,025 prompts for Kolhapuri Chappal.',8503),
+          ('juttis-styling','Juttis Styling','more','✨','1,025 prompts for Juttis Styling.',8504),
+          ('mojari-styling','Mojari Styling','more','✨','1,025 prompts for Mojari Styling.',8505),
+          ('sports-shoes-styling','Sports Shoes Styling','life','🌱','1,025 prompts for Sports Shoes Styling.',8506),
+          ('formal-shoes-men','Formal Shoes for Men','more','✨','1,025 prompts for Formal Shoes for Men.',8507),
+          ('wedding-footwear','Wedding Footwear','family','👨‍👩‍👧','1,025 prompts for Wedding Footwear.',8508),
+          ('monsoon-footwear','Monsoon Footwear','more','✨','1,025 prompts for Monsoon Footwear.',8509),
+          ('summer-footwear','Summer Footwear','more','✨','1,025 prompts for Summer Footwear.',8510),
+          ('winter-footwear','Winter Footwear','more','✨','1,025 prompts for Winter Footwear.',8511),
+          ('footwear-care','Footwear Care','health-body','💪','1,025 prompts for Footwear Care.',8512),
+          ('footwear-on-budget','Footwear on a Budget','more','✨','1,025 prompts for Footwear on a Budget.',8513),
+          ('handbags-basics','Handbags Basics','more','✨','1,025 prompts for Handbags Basics.',8514),
+          ('tote-bags','Tote Bags','more','✨','1,025 prompts for Tote Bags.',8515),
+          ('sling-bags','Sling Bags','more','✨','1,025 prompts for Sling Bags.',8516),
+          ('clutch-bags','Clutch Bags','more','✨','1,025 prompts for Clutch Bags.',8517),
+          ('handbag-for-travel','Handbag for Travel','travel-trips','✈️','1,025 prompts for Handbag for Travel.',8518),
+          ('potli-bags','Potli Bags','more','✨','1,025 prompts for Potli Bags.',8519),
+          ('backpack-styling','Backpack Styling','more','✨','1,025 prompts for Backpack Styling.',8520),
+          ('wallet-styling','Wallet Styling','more','✨','1,025 prompts for Wallet Styling.',8521),
+          ('handbag-care','Handbag Care','health-body','💪','1,025 prompts for Handbag Care.',8522),
+          ('handbag-colours','Handbag Colours','more','✨','1,025 prompts for Handbag Colours.',8523),
+          ('handbag-for-everyday','Handbag for Everyday Use','more','✨','1,025 prompts for Handbag for Everyday Use.',8524),
+          ('ethnic-handbags','Ethnic Handbags','more','✨','1,025 prompts for Ethnic Handbags.',8525) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave341_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('boots-styling','loafers-styling','kolhapuri-chappal','juttis-styling','mojari-styling','sports-shoes-styling','formal-shoes-men','wedding-footwear','monsoon-footwear','summer-footwear','winter-footwear','footwear-care','footwear-on-budget','handbags-basics','tote-bags','sling-bags','clutch-bags','handbag-for-travel','potli-bags','backpack-styling','wallet-styling','handbag-care','handbag-colours','handbag-for-everyday','ethnic-handbags');
           COMMIT;
           EOSQL
