@@ -1,0 +1,45 @@
+name: insert-wave-188
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 188 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 188 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('indira-gandhi-wildlife','Indira Gandhi Wildlife Sanctuary','more','✨','1,025 prompts for Indira Gandhi Wildlife Sanctuary.',4676),
+          ('wayanad-wildlife','Wayanad Wildlife Sanctuary','more','✨','1,025 prompts for Wayanad Wildlife Sanctuary.',4677),
+          ('silent-valley','Silent Valley National Park','more','✨','1,025 prompts for Silent Valley National Park.',4678),
+          ('eravikulam','Eravikulam National Park','more','✨','1,025 prompts for Eravikulam National Park.',4679),
+          ('parambikulam','Parambikulam Tiger Reserve','more','✨','1,025 prompts for Parambikulam Tiger Reserve.',4680),
+          ('chinnar-wildlife','Chinnar Wildlife Sanctuary','more','✨','1,025 prompts for Chinnar Wildlife Sanctuary.',4681),
+          ('thattekad-bird-sanctuary','Thattekad Bird Sanctuary','more','✨','1,025 prompts for Thattekad Bird Sanctuary.',4682),
+          ('kumarakom-bird-sanctuary','Kumarakom Bird Sanctuary','more','✨','1,025 prompts for Kumarakom Bird Sanctuary.',4683),
+          ('mangalavanam-bird-sanctuary','Mangalavanam Bird Sanctuary','more','✨','1,025 prompts for Mangalavanam Bird Sanctuary.',4684),
+          ('pench','Pench National Park','more','✨','1,025 prompts for Pench National Park.',4685),
+          ('satpura','Satpura National Park','more','✨','1,025 prompts for Satpura National Park.',4686),
+          ('panna','Panna National Park','more','✨','1,025 prompts for Panna National Park.',4687),
+          ('sanjay-dubri','Sanjay Dubri National Park','more','✨','1,025 prompts for Sanjay Dubri National Park.',4688),
+          ('van-vihar','Van Vihar National Park','more','✨','1,025 prompts for Van Vihar National Park.',4689),
+          ('ratapani','Ratapani Tiger Reserve','more','✨','1,025 prompts for Ratapani Tiger Reserve.',4690),
+          ('kanger-valley','Kanger Valley National Park','more','✨','1,025 prompts for Kanger Valley National Park.',4691),
+          ('indravati','Indravati National Park','more','✨','1,025 prompts for Indravati National Park.',4692),
+          ('barnawapara','Barnawapara Wildlife Sanctuary','more','✨','1,025 prompts for Barnawapara Wildlife Sanctuary.',4693),
+          ('achanakmar','Achanakmar Wildlife Sanctuary','more','✨','1,025 prompts for Achanakmar Wildlife Sanctuary.',4694),
+          ('sariska','Sariska Tiger Reserve','more','✨','1,025 prompts for Sariska Tiger Reserve.',4695),
+          ('keoladeo','Keoladeo National Park','more','✨','1,025 prompts for Keoladeo National Park.',4696),
+          ('desert-national-park','Desert National Park','more','✨','1,025 prompts for Desert National Park.',4697),
+          ('tal-chhapar','Tal Chhapar Sanctuary','more','✨','1,025 prompts for Tal Chhapar Sanctuary.',4698),
+          ('jaisamand-wildlife','Jaisamand Wildlife Sanctuary','more','✨','1,025 prompts for Jaisamand Wildlife Sanctuary.',4699),
+          ('mount-abu-wildlife','Mount Abu Wildlife Sanctuary','more','✨','1,025 prompts for Mount Abu Wildlife Sanctuary.',4700) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave188_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('indira-gandhi-wildlife','wayanad-wildlife','silent-valley','eravikulam','parambikulam','chinnar-wildlife','thattekad-bird-sanctuary','kumarakom-bird-sanctuary','mangalavanam-bird-sanctuary','pench','satpura','panna','sanjay-dubri','van-vihar','ratapani','kanger-valley','indravati','barnawapara','achanakmar','sariska','keoladeo','desert-national-park','tal-chhapar','jaisamand-wildlife','mount-abu-wildlife');
+          COMMIT;
+          EOSQL
