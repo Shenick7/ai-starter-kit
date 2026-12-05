@@ -1,0 +1,45 @@
+name: insert-wave-133
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 133 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 133 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('sports-photography','Sports Photography','create','🎨','1,025 prompts for Sports Photography.',3301),
+          ('free-throws','Free Throws','more','✨','1,025 prompts for Free Throws.',3302),
+          ('three-point-shooting','Three Point Shooting','sports-fitness','🏅','1,025 prompts for Three Point Shooting.',3303),
+          ('tug-of-war','Tug of War','more','✨','1,025 prompts for Tug of War.',3304),
+          ('sack-race','Sack Race','more','✨','1,025 prompts for Sack Race.',3305),
+          ('lemon-spoon-race','Lemon Spoon Race','more','✨','1,025 prompts for Lemon Spoon Race.',3306),
+          ('three-legged-race','Three Legged Race','more','✨','1,025 prompts for Three Legged Race.',3307),
+          ('musical-chairs','Musical Chairs','create','🎨','1,025 prompts for Musical Chairs.',3308),
+          ('freeze-tag','Freeze Tag','more','✨','1,025 prompts for Freeze Tag.',3309),
+          ('capture-the-flag','Capture the Flag','more','✨','1,025 prompts for Capture the Flag.',3310),
+          ('red-light-green-light','Red Light Green Light','more','✨','1,025 prompts for Red Light Green Light.',3311),
+          ('simon-says','Simon Says','more','✨','1,025 prompts for Simon Says.',3312),
+          ('duck-duck-goose','Duck Duck Goose','more','✨','1,025 prompts for Duck Duck Goose.',3313),
+          ('blind-mans-buff','Blind Man''s Buff','more','✨','1,025 prompts for Blind Man''s Buff.',3314),
+          ('tag-game','Tag','more','✨','1,025 prompts for Tag.',3315),
+          ('olympics','Olympics','more','✨','1,025 prompts for Olympics.',3316),
+          ('paralympics','Paralympics','more','✨','1,025 prompts for Paralympics.',3317),
+          ('winter-olympics','Winter Olympics','more','✨','1,025 prompts for Winter Olympics.',3318),
+          ('youth-olympics','Youth Olympics','more','✨','1,025 prompts for Youth Olympics.',3319),
+          ('special-olympics','Special Olympics','more','✨','1,025 prompts for Special Olympics.',3320),
+          ('asian-games','Asian Games','life','🌱','1,025 prompts for Asian Games.',3321),
+          ('commonwealth-games','Commonwealth Games','life','🌱','1,025 prompts for Commonwealth Games.',3322),
+          ('super-bowl','Super Bowl','more','✨','1,025 prompts for Super Bowl.',3323),
+          ('nba','NBA','more','✨','1,025 prompts for NBA.',3324),
+          ('europa-league','Europa League','more','✨','1,025 prompts for Europa League.',3325) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave133_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('sports-photography','free-throws','three-point-shooting','tug-of-war','sack-race','lemon-spoon-race','three-legged-race','musical-chairs','freeze-tag','capture-the-flag','red-light-green-light','simon-says','duck-duck-goose','blind-mans-buff','tag-game','olympics','paralympics','winter-olympics','youth-olympics','special-olympics','asian-games','commonwealth-games','super-bowl','nba','europa-league');
+          COMMIT;
+          EOSQL
