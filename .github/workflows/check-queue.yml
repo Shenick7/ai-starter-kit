@@ -1,4 +1,4 @@
-name: insert-wave-249
+name: insert-wave-351
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 249 category rows
+      - name: Insert Wave 351 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 249 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 351 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('mygov','MyGov','more','✨','1,025 prompts for MyGov.',6201),
-          ('jan-samarth-portal','Jan Samarth Portal','create','🎨','1,025 prompts for Jan Samarth Portal.',6202),
-          ('national-scholarship-portal','National Scholarship Portal','life','🌱','1,025 prompts for National Scholarship Portal.',6203),
-          ('mparivahan-app','mParivahan App','more','✨','1,025 prompts for mParivahan App.',6204),
-          ('bbps','Bharat Bill Payment System','more','✨','1,025 prompts for Bharat Bill Payment System.',6205),
-          ('daily-cleaning','Daily Cleaning Routine','more','✨','1,025 prompts for Daily Cleaning Routine.',6206),
-          ('weekly-deep-clean','Weekly Deep Cleaning','more','✨','1,025 prompts for Weekly Deep Cleaning.',6207),
-          ('kitchen-cleaning','Kitchen Cleaning Routine','more','✨','1,025 prompts for Kitchen Cleaning Routine.',6208),
-          ('bathroom-cleaning','Bathroom Cleaning Routine','more','✨','1,025 prompts for Bathroom Cleaning Routine.',6209),
-          ('floor-cleaning','Floor Cleaning Guide','more','✨','1,025 prompts for Floor Cleaning Guide.',6210),
-          ('dusting-tips','Dusting Tips','more','✨','1,025 prompts for Dusting Tips.',6211),
-          ('window-cleaning','Window Cleaning','more','✨','1,025 prompts for Window Cleaning.',6212),
-          ('sofa-cleaning','Sofa Cleaning','more','✨','1,025 prompts for Sofa Cleaning.',6213),
-          ('mattress-cleaning','Mattress Cleaning','more','✨','1,025 prompts for Mattress Cleaning.',6214),
-          ('curtain-cleaning','Curtain Cleaning','more','✨','1,025 prompts for Curtain Cleaning.',6215),
-          ('fan-cleaning','Ceiling Fan Cleaning','more','✨','1,025 prompts for Ceiling Fan Cleaning.',6216),
-          ('fridge-cleaning','Fridge Cleaning','more','✨','1,025 prompts for Fridge Cleaning.',6217),
-          ('microwave-cleaning','Microwave Cleaning','more','✨','1,025 prompts for Microwave Cleaning.',6218),
-          ('stove-cleaning','Stove Cleaning','more','✨','1,025 prompts for Stove Cleaning.',6219),
-          ('sink-cleaning','Sink Cleaning','more','✨','1,025 prompts for Sink Cleaning.',6220),
-          ('toilet-cleaning','Toilet Cleaning','more','✨','1,025 prompts for Toilet Cleaning.',6221),
-          ('tile-cleaning','Tile Cleaning','more','✨','1,025 prompts for Tile Cleaning.',6222),
-          ('carpet-cleaning','Carpet Cleaning','life','🌱','1,025 prompts for Carpet Cleaning.',6223),
-          ('rug-cleaning','Rug Care','more','✨','1,025 prompts for Rug Care.',6224),
-          ('balcony-cleaning','Balcony Cleaning','more','✨','1,025 prompts for Balcony Cleaning.',6225) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave249_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('mygov','jan-samarth-portal','national-scholarship-portal','mparivahan-app','bbps','daily-cleaning','weekly-deep-clean','kitchen-cleaning','bathroom-cleaning','floor-cleaning','dusting-tips','window-cleaning','sofa-cleaning','mattress-cleaning','curtain-cleaning','fan-cleaning','fridge-cleaning','microwave-cleaning','stove-cleaning','sink-cleaning','toilet-cleaning','tile-cleaning','carpet-cleaning','rug-cleaning','balcony-cleaning');
+          ('krishnadevaraya','Krishnadevaraya','more','✨','1,025 prompts for Krishnadevaraya.',8751),
+          ('prithviraj-chauhan','Prithviraj Chauhan','more','✨','1,025 prompts for Prithviraj Chauhan.',8752),
+          ('rana-sanga','Rana Sanga','more','✨','1,025 prompts for Rana Sanga.',8753),
+          ('ahilyabai-holkar','Ahilyabai Holkar','more','✨','1,025 prompts for Ahilyabai Holkar.',8754),
+          ('rani-durgavati','Rani Durgavati','more','✨','1,025 prompts for Rani Durgavati.',8755),
+          ('rani-chennamma','Rani Chennamma','more','✨','1,025 prompts for Rani Chennamma.',8756),
+          ('chandrashekhar-azad','Chandrashekhar Azad','more','✨','1,025 prompts for Chandrashekhar Azad.',8757),
+          ('bal-gangadhar-tilak','Bal Gangadhar Tilak','more','✨','1,025 prompts for Bal Gangadhar Tilak.',8758),
+          ('sarojini-naidu','Sarojini Naidu','more','✨','1,025 prompts for Sarojini Naidu.',8759),
+          ('gopal-krishna-gokhale','Gopal Krishna Gokhale','more','✨','1,025 prompts for Gopal Krishna Gokhale.',8760),
+          ('dadabhai-naoroji','Dadabhai Naoroji','more','✨','1,025 prompts for Dadabhai Naoroji.',8761),
+          ('lala-lajpat-rai','Lala Lajpat Rai','more','✨','1,025 prompts for Lala Lajpat Rai.',8762),
+          ('ganga-river','River Ganga','more','✨','1,025 prompts for River Ganga.',8763),
+          ('yamuna-river','River Yamuna','more','✨','1,025 prompts for River Yamuna.',8764),
+          ('brahmaputra-river','River Brahmaputra','more','✨','1,025 prompts for River Brahmaputra.',8765),
+          ('narmada-river','River Narmada','more','✨','1,025 prompts for River Narmada.',8766),
+          ('godavari-river','River Godavari','more','✨','1,025 prompts for River Godavari.',8767),
+          ('krishna-river','River Krishna','more','✨','1,025 prompts for River Krishna.',8768),
+          ('kaveri-river','River Kaveri','more','✨','1,025 prompts for River Kaveri.',8769),
+          ('tapti-river','River Tapti','more','✨','1,025 prompts for River Tapti.',8770),
+          ('indus-river','River Indus','more','✨','1,025 prompts for River Indus.',8771),
+          ('chambal-river','River Chambal','more','✨','1,025 prompts for River Chambal.',8772),
+          ('mahanadi-river','River Mahanadi','more','✨','1,025 prompts for River Mahanadi.',8773),
+          ('sabarmati-river','River Sabarmati','more','✨','1,025 prompts for River Sabarmati.',8774),
+          ('son-river','River Son','more','✨','1,025 prompts for River Son.',8775) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave351_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('krishnadevaraya','prithviraj-chauhan','rana-sanga','ahilyabai-holkar','rani-durgavati','rani-chennamma','chandrashekhar-azad','bal-gangadhar-tilak','sarojini-naidu','gopal-krishna-gokhale','dadabhai-naoroji','lala-lajpat-rai','ganga-river','yamuna-river','brahmaputra-river','narmada-river','godavari-river','krishna-river','kaveri-river','tapti-river','indus-river','chambal-river','mahanadi-river','sabarmati-river','son-river');
           COMMIT;
           EOSQL
