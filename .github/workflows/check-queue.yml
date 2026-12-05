@@ -1,0 +1,45 @@
+name: insert-wave-206
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 206 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 206 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('dominican-republic-travel','Dominican Republic Travel','travel-trips','✈️','1,025 prompts for Dominican Republic Travel.',5126),
+          ('philippines-travel','Philippines Travel','travel-trips','✈️','1,025 prompts for Philippines Travel.',5127),
+          ('indonesia-travel','Indonesia Travel','travel-trips','✈️','1,025 prompts for Indonesia Travel.',5128),
+          ('cambodia-travel','Cambodia Travel','travel-trips','✈️','1,025 prompts for Cambodia Travel.',5129),
+          ('laos-travel','Laos Travel','travel-trips','✈️','1,025 prompts for Laos Travel.',5130),
+          ('myanmar-travel','Myanmar Travel','travel-trips','✈️','1,025 prompts for Myanmar Travel.',5131),
+          ('bangladesh-travel','Bangladesh Travel','travel-trips','✈️','1,025 prompts for Bangladesh Travel.',5132),
+          ('pakistan-travel','Pakistan Travel','travel-trips','✈️','1,025 prompts for Pakistan Travel.',5133),
+          ('cyprus-travel','Cyprus Travel','travel-trips','✈️','1,025 prompts for Cyprus Travel.',5134),
+          ('malta-travel','Malta Travel','travel-trips','✈️','1,025 prompts for Malta Travel.',5135),
+          ('estonia-travel','Estonia Travel','travel-trips','✈️','1,025 prompts for Estonia Travel.',5136),
+          ('latvia-travel','Latvia Travel','travel-trips','✈️','1,025 prompts for Latvia Travel.',5137),
+          ('lithuania-travel','Lithuania Travel','travel-trips','✈️','1,025 prompts for Lithuania Travel.',5138),
+          ('slovenia-travel','Slovenia Travel','travel-trips','✈️','1,025 prompts for Slovenia Travel.',5139),
+          ('slovakia-travel','Slovakia Travel','travel-trips','✈️','1,025 prompts for Slovakia Travel.',5140),
+          ('montenegro-travel','Montenegro Travel','travel-trips','✈️','1,025 prompts for Montenegro Travel.',5141),
+          ('albania-travel','Albania Travel','travel-trips','✈️','1,025 prompts for Albania Travel.',5142),
+          ('luxembourg-travel','Luxembourg Travel','travel-trips','✈️','1,025 prompts for Luxembourg Travel.',5143),
+          ('greenland-travel','Greenland Travel','travel-trips','✈️','1,025 prompts for Greenland Travel.',5144),
+          ('scandinavia-travel','Scandinavia Travel','travel-trips','✈️','1,025 prompts for Scandinavia Travel.',5145),
+          ('balkans-travel','Balkans Travel','travel-trips','✈️','1,025 prompts for Balkans Travel.',5146),
+          ('mediterranean-travel','Mediterranean Travel','travel-trips','✈️','1,025 prompts for Mediterranean Travel.',5147),
+          ('caribbean-travel','Caribbean Travel','travel-trips','✈️','1,025 prompts for Caribbean Travel.',5148),
+          ('southeast-asia-travel','Southeast Asia Travel','travel-trips','✈️','1,025 prompts for Southeast Asia Travel.',5149),
+          ('central-asia-travel','Central Asia Travel','travel-trips','✈️','1,025 prompts for Central Asia Travel.',5150) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave206_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('dominican-republic-travel','philippines-travel','indonesia-travel','cambodia-travel','laos-travel','myanmar-travel','bangladesh-travel','pakistan-travel','cyprus-travel','malta-travel','estonia-travel','latvia-travel','lithuania-travel','slovenia-travel','slovakia-travel','montenegro-travel','albania-travel','luxembourg-travel','greenland-travel','scandinavia-travel','balkans-travel','mediterranean-travel','caribbean-travel','southeast-asia-travel','central-asia-travel');
+          COMMIT;
+          EOSQL
