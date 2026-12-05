@@ -1,0 +1,45 @@
+name: insert-wave-311
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 311 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 311 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('peacock','Peacock','more','✨','1,025 prompts for Peacock.',7751),
+          ('flamingo','Flamingo','more','✨','1,025 prompts for Flamingo.',7752),
+          ('ostrich','Ostrich','more','✨','1,025 prompts for Ostrich.',7753),
+          ('penguin','Penguin','more','✨','1,025 prompts for Penguin.',7754),
+          ('sparrow','Sparrow','more','✨','1,025 prompts for Sparrow.',7755),
+          ('crow','Crow','more','✨','1,025 prompts for Crow.',7756),
+          ('myna','Myna','more','✨','1,025 prompts for Myna.',7757),
+          ('kingfisher','Kingfisher','more','✨','1,025 prompts for Kingfisher.',7758),
+          ('woodpecker','Woodpecker','more','✨','1,025 prompts for Woodpecker.',7759),
+          ('hummingbird','Hummingbird','more','✨','1,025 prompts for Hummingbird.',7760),
+          ('swan','Swan','more','✨','1,025 prompts for Swan.',7761),
+          ('crane','Crane','more','✨','1,025 prompts for Crane.',7762),
+          ('stork','Stork','more','✨','1,025 prompts for Stork.',7763),
+          ('heron','Heron','more','✨','1,025 prompts for Heron.',7764),
+          ('egret','Egret','more','✨','1,025 prompts for Egret.',7765),
+          ('pelican','Pelican','more','✨','1,025 prompts for Pelican.',7766),
+          ('seagull','Seagull','more','✨','1,025 prompts for Seagull.',7767),
+          ('cuckoo','Cuckoo','more','✨','1,025 prompts for Cuckoo.',7768),
+          ('bulbul','Bulbul','more','✨','1,025 prompts for Bulbul.',7769),
+          ('robin','Robin','more','✨','1,025 prompts for Robin.',7770),
+          ('bald-eagle','Bald Eagle','more','✨','1,025 prompts for Bald Eagle.',7771),
+          ('golden-eagle','Golden Eagle','money','💰','1,025 prompts for Golden Eagle.',7772),
+          ('falcon','Falcon','more','✨','1,025 prompts for Falcon.',7773),
+          ('vulture','Vulture','more','✨','1,025 prompts for Vulture.',7774),
+          ('black-kite','Black Kite','more','✨','1,025 prompts for Black Kite.',7775) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave311_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('peacock','flamingo','ostrich','penguin','sparrow','crow','myna','kingfisher','woodpecker','hummingbird','swan','crane','stork','heron','egret','pelican','seagull','cuckoo','bulbul','robin','bald-eagle','golden-eagle','falcon','vulture','black-kite');
+          COMMIT;
+          EOSQL
