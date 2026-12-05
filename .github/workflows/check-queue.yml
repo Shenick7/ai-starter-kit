@@ -44,4 +44,4 @@ jobs:
           -- END READ ONLY
           SQL
         env:
-          DATABASE_URL_UNPOOLED: ${ secrets.DATABASE_URL_UNPOOLED }
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
