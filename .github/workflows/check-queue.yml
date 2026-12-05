@@ -1,4 +1,4 @@
-name: insert-wave-72
+name: insert-wave-106
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 72 category rows
+      - name: Insert Wave 106 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 72 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 106 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('akshata','Akshata','more','✨','1,025 prompts for Akshata.',1776),
-          ('deepam','Deepam','more','✨','1,025 prompts for Deepam.',1777),
-          ('shankh','Shankh','more','✨','1,025 prompts for Shankh.',1778),
-          ('dhoop','Dhoop','more','✨','1,025 prompts for Dhoop.',1779),
-          ('naivedya','Naivedya','more','✨','1,025 prompts for Naivedya.',1780),
-          ('bel-patra','Bel Patra','more','✨','1,025 prompts for Bel Patra.',1781),
-          ('durva-grass','Durva Grass','more','✨','1,025 prompts for Durva Grass.',1782),
-          ('coconut-offering','Coconut Offering','more','✨','1,025 prompts for Coconut Offering.',1783),
-          ('swastika','Swastika','more','✨','1,025 prompts for Swastika.',1784),
-          ('om','Om','more','✨','1,025 prompts for Om.',1785),
-          ('tilak','Tilak','more','✨','1,025 prompts for Tilak.',1786),
-          ('mudras','Mudras','more','✨','1,025 prompts for Mudras.',1787),
-          ('chakras','Chakras','more','✨','1,025 prompts for Chakras.',1788),
-          ('kundalini','Kundalini','more','✨','1,025 prompts for Kundalini.',1789),
-          ('reiki','Reiki','more','✨','1,025 prompts for Reiki.',1790),
-          ('pranic-healing','Pranic Healing','more','✨','1,025 prompts for Pranic Healing.',1791),
-          ('karma','Karma','more','✨','1,025 prompts for Karma.',1792),
-          ('dharma','Dharma','more','✨','1,025 prompts for Dharma.',1793),
-          ('moksha','Moksha','more','✨','1,025 prompts for Moksha.',1794),
-          ('samsara','Samsara','more','✨','1,025 prompts for Samsara.',1795),
-          ('atman','Atman','more','✨','1,025 prompts for Atman.',1796),
-          ('brahman','Brahman','more','✨','1,025 prompts for Brahman.',1797),
-          ('maya','Maya','more','✨','1,025 prompts for Maya.',1798),
-          ('advaita-vedanta','Advaita Vedanta','more','✨','1,025 prompts for Advaita Vedanta.',1799),
-          ('dvaita-vedanta','Dvaita Vedanta','more','✨','1,025 prompts for Dvaita Vedanta.',1800) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave72_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('akshata','deepam','shankh','dhoop','naivedya','bel-patra','durva-grass','coconut-offering','swastika','om','tilak','mudras','chakras','kundalini','reiki','pranic-healing','karma','dharma','moksha','samsara','atman','brahman','maya','advaita-vedanta','dvaita-vedanta');
+          ('english-tenses','English Tenses','learn','📚','1,025 prompts for English Tenses.',2626),
+          ('english-idioms','English Idioms','learn','📚','1,025 prompts for English Idioms.',2627),
+          ('english-synonyms-antonyms','Synonyms and Antonyms','learn','📚','1,025 prompts for Synonyms and Antonyms.',2628),
+          ('english-reading-skills','English Reading Skills','learn','📚','1,025 prompts for English Reading Skills.',2629),
+          ('english-speaking-practice','English Speaking Practice','learn','📚','1,025 prompts for English Speaking Practice.',2630),
+          ('english-one-word-substitution','One Word Substitution','learn','📚','1,025 prompts for One Word Substitution.',2631),
+          ('english-error-spotting','Error Spotting','learn','📚','1,025 prompts for Error Spotting.',2632),
+          ('upsc-prelims','UPSC Prelims','more','✨','1,025 prompts for UPSC Prelims.',2633),
+          ('upsc-mains','UPSC Mains','more','✨','1,025 prompts for UPSC Mains.',2634),
+          ('upsc-interview','UPSC Interview','more','✨','1,025 prompts for UPSC Interview.',2635),
+          ('upsc-optional-subjects','UPSC Optional Subjects','more','✨','1,025 prompts for UPSC Optional Subjects.',2636),
+          ('upsc-essay-paper','UPSC Essay Paper','more','✨','1,025 prompts for UPSC Essay Paper.',2637),
+          ('upsc-ethics','UPSC Ethics','more','✨','1,025 prompts for UPSC Ethics.',2638),
+          ('upsc-current-affairs','UPSC Current Affairs','more','✨','1,025 prompts for UPSC Current Affairs.',2639),
+          ('upsc-answer-writing','UPSC Answer Writing','work','💼','1,025 prompts for UPSC Answer Writing.',2640),
+          ('upsc-csat','UPSC CSAT','more','✨','1,025 prompts for UPSC CSAT.',2641),
+          ('upsc-eligibility','UPSC Eligibility','more','✨','1,025 prompts for UPSC Eligibility.',2642),
+          ('ifs-exam','Indian Forest Service Exam','learn','📚','1,025 prompts for Indian Forest Service Exam.',2643),
+          ('ies-exam','Indian Engineering Services Exam','learn','📚','1,025 prompts for Indian Engineering Services Exam.',2644),
+          ('upsc-mock-tests','UPSC Mock Tests','more','✨','1,025 prompts for UPSC Mock Tests.',2645),
+          ('tnpsc','TNPSC Exams','more','✨','1,025 prompts for TNPSC Exams.',2646),
+          ('mpsc','MPSC Exams','more','✨','1,025 prompts for MPSC Exams.',2647),
+          ('uppsc','UPPSC Exams','more','✨','1,025 prompts for UPPSC Exams.',2648),
+          ('bpsc','BPSC Exams','more','✨','1,025 prompts for BPSC Exams.',2649),
+          ('rpsc','RPSC Exams','more','✨','1,025 prompts for RPSC Exams.',2650) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave106_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('english-tenses','english-idioms','english-synonyms-antonyms','english-reading-skills','english-speaking-practice','english-one-word-substitution','english-error-spotting','upsc-prelims','upsc-mains','upsc-interview','upsc-optional-subjects','upsc-essay-paper','upsc-ethics','upsc-current-affairs','upsc-answer-writing','upsc-csat','upsc-eligibility','ifs-exam','ies-exam','upsc-mock-tests','tnpsc','mpsc','uppsc','bpsc','rpsc');
           COMMIT;
           EOSQL
