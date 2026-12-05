@@ -1,8 +1,8 @@
-name: Insert tangkhul-language category row (one-off INSERT)
+name: Insert 3 repaired category rows (one-off INSERT)
 
-# One-off INSERT: add tangkhul-language (wave 3, entry 89) to prompt_categories.
-# The file now passes auto-check (exit 0, full-pairwise max 0.4789) after repair
-# but has no category row, so publish-one-category.py refuses it.
+# One-off INSERT: add 3 repaired waves 2/3/4 categories (garo, paite, rongmei)
+# to prompt_categories. All pass auto-check (exit 0) after repair but have no
+# category rows, so publish-one-category.py refuses them.
 # parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
 # Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
 # Uses DATABASE_URL_UNPOOLED (repo secret; masked).
@@ -13,18 +13,20 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-tangkhul:
+  insert-3repairs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert tangkhul-language category row
+      - name: Insert 3 repaired category rows
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order)
-          VALUES ('tangkhul-language', 'Tangkhul Language', 'learn', '🗣️', 'Learn the Naga language spoken by Tangkhul people in Manipur.', 89)
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('garo-language', 'Garo Language', 'learn', '🗣️', 'Learn the language spoken by Garo people in Meghalaya and Assam.', 47),
+          ('paite-language', 'Paite Language', 'learn', '🗣️', 'Learn the language spoken by Paite people in Manipur and Mizoram.', 92),
+          ('rongmei-language', 'Rongmei Language', 'learn', '🗣️', 'Learn the Naga language spoken by Rongmei people in Manipur and Nagaland.', 90)
           ON CONFLICT (slug) DO NOTHING;
-          SELECT 'tangkhul_inserted=' || count(*) FROM prompt_categories WHERE slug = 'tangkhul-language';
-          SELECT 'tangkhul_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'tangkhul-language';
+          SELECT 'repairs3_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('garo-language','paite-language','rongmei-language');
+          SELECT 'repairs3_parents=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug IN ('garo-language','paite-language','rongmei-language') ORDER BY slug;
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
