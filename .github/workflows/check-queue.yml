@@ -1,0 +1,45 @@
+name: insert-wave-215
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 215 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 215 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('kurti-shop','Kurti Shop Business','money','💰','1,025 prompts for Kurti Shop Business.',5351),
+          ('fabric-shop','Fabric Shop Business','money','💰','1,025 prompts for Fabric Shop Business.',5352),
+          ('utensil-shop','Utensil Shop Business','money','💰','1,025 prompts for Utensil Shop Business.',5353),
+          ('plastic-goods-shop','Plastic Goods Shop','money','💰','1,025 prompts for Plastic Goods Shop.',5354),
+          ('sports-goods-shop','Sports Goods Shop','money','💰','1,025 prompts for Sports Goods Shop.',5355),
+          ('watch-shop','Watch Shop Business','money','💰','1,025 prompts for Watch Shop Business.',5356),
+          ('bag-shop','Bag Shop Business','money','💰','1,025 prompts for Bag Shop Business.',5357),
+          ('bangle-shop','Bangle Shop Business','money','💰','1,025 prompts for Bangle Shop Business.',5358),
+          ('imitation-jewellery-shop','Imitation Jewellery Shop','money','💰','1,025 prompts for Imitation Jewellery Shop.',5359),
+          ('crockery-shop','Crockery Shop Business','money','💰','1,025 prompts for Crockery Shop Business.',5360),
+          ('home-decor-shop','Home Decor Shop Business','money','💰','1,025 prompts for Home Decor Shop Business.',5361),
+          ('electrical-shop','Electrical Goods Shop','money','💰','1,025 prompts for Electrical Goods Shop.',5362),
+          ('sanitary-shop','Sanitaryware Shop Business','money','💰','1,025 prompts for Sanitaryware Shop Business.',5363),
+          ('tile-shop','Tile Shop Business','money','💰','1,025 prompts for Tile Shop Business.',5364),
+          ('plywood-shop','Plywood Shop Business','money','💰','1,025 prompts for Plywood Shop Business.',5365),
+          ('cement-shop','Cement Shop Business','money','💰','1,025 prompts for Cement Shop Business.',5366),
+          ('steel-shop','Steel Shop Business','money','💰','1,025 prompts for Steel Shop Business.',5367),
+          ('auto-parts-shop','Auto Parts Shop','money','💰','1,025 prompts for Auto Parts Shop.',5368),
+          ('tyre-shop','Tyre Shop Business','money','💰','1,025 prompts for Tyre Shop Business.',5369),
+          ('battery-shop','Battery Shop Business','money','💰','1,025 prompts for Battery Shop Business.',5370),
+          ('grocery-wholesale-shop','Grocery Wholesale Shop','money','💰','1,025 prompts for Grocery Wholesale Shop.',5371),
+          ('rice-shop','Rice Shop Business','money','💰','1,025 prompts for Rice Shop Business.',5372),
+          ('oil-shop','Edible Oil Shop Business','money','💰','1,025 prompts for Edible Oil Shop Business.',5373),
+          ('spice-shop','Spice Shop Business','food','🍳','1,025 prompts for Spice Shop Business.',5374),
+          ('dry-fruit-shop','Dry Fruit Shop Business','money','💰','1,025 prompts for Dry Fruit Shop Business.',5375) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave215_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kurti-shop','fabric-shop','utensil-shop','plastic-goods-shop','sports-goods-shop','watch-shop','bag-shop','bangle-shop','imitation-jewellery-shop','crockery-shop','home-decor-shop','electrical-shop','sanitary-shop','tile-shop','plywood-shop','cement-shop','steel-shop','auto-parts-shop','tyre-shop','battery-shop','grocery-wholesale-shop','rice-shop','oil-shop','spice-shop','dry-fruit-shop');
+          COMMIT;
+          EOSQL
