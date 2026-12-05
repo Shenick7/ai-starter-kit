@@ -1,0 +1,45 @@
+name: insert-wave-11
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 11 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 11 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('uzbek-language','Uzbek Language','learn','📚','1,025 prompts for Uzbek Language.',251),
+          ('persian-language','Persian Language','learn','📚','1,025 prompts for Persian Language.',252),
+          ('kurdish-language','Kurdish Language','learn','📚','1,025 prompts for Kurdish Language.',253),
+          ('hebrew-language','Hebrew Language','learn','📚','1,025 prompts for Hebrew Language.',254),
+          ('cantonese-language','Cantonese Language','learn','📚','1,025 prompts for Cantonese Language.',255),
+          ('hokkien-language','Hokkien Language','learn','📚','1,025 prompts for Hokkien Language.',256),
+          ('hakka-language','Hakka Language','learn','📚','1,025 prompts for Hakka Language.',257),
+          ('shanghainese-language','Shanghainese Language','learn','📚','1,025 prompts for Shanghainese Language.',258),
+          ('karen-language','Karen Language','learn','📚','1,025 prompts for Karen Language.',259),
+          ('shan-language','Shan Language','learn','📚','1,025 prompts for Shan Language.',260),
+          ('tetum-language','Tetum Language','learn','📚','1,025 prompts for Tetum Language.',261),
+          ('hmong-language','Hmong Language','learn','📚','1,025 prompts for Hmong Language.',262),
+          ('aramaic-language','Aramaic Language','learn','📚','1,025 prompts for Aramaic Language.',263),
+          ('egyptian-arabic','Egyptian Arabic','learn','📚','1,025 prompts for Egyptian Arabic.',264),
+          ('levantine-arabic','Levantine Arabic','learn','📚','1,025 prompts for Levantine Arabic.',265),
+          ('gulf-arabic','Gulf Arabic','learn','📚','1,025 prompts for Gulf Arabic.',266),
+          ('maghrebi-arabic','Maghrebi Arabic','learn','📚','1,025 prompts for Maghrebi Arabic.',267),
+          ('iraqi-arabic','Iraqi Arabic','learn','📚','1,025 prompts for Iraqi Arabic.',268),
+          ('yemeni-arabic','Yemeni Arabic','learn','📚','1,025 prompts for Yemeni Arabic.',269),
+          ('sudanese-arabic','Sudanese Arabic','learn','📚','1,025 prompts for Sudanese Arabic.',270),
+          ('quechua-language','Quechua Language','learn','📚','1,025 prompts for Quechua Language.',271),
+          ('aymara-language','Aymara Language','learn','📚','1,025 prompts for Aymara Language.',272),
+          ('guarani-language','Guarani Language','learn','📚','1,025 prompts for Guarani Language.',273),
+          ('nahuatl-language','Nahuatl Language','learn','📚','1,025 prompts for Nahuatl Language.',274),
+          ('hawaiian-language','Hawaiian Language','learn','📚','1,025 prompts for Hawaiian Language.',275) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave11_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('uzbek-language','persian-language','kurdish-language','hebrew-language','cantonese-language','hokkien-language','hakka-language','shanghainese-language','karen-language','shan-language','tetum-language','hmong-language','aramaic-language','egyptian-arabic','levantine-arabic','gulf-arabic','maghrebi-arabic','iraqi-arabic','yemeni-arabic','sudanese-arabic','quechua-language','aymara-language','guarani-language','nahuatl-language','hawaiian-language');
+          COMMIT;
+          EOSQL
