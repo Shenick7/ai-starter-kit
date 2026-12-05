@@ -1,0 +1,45 @@
+name: insert-wave-317
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 317 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 317 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('snake-plant','Snake Plant','more','✨','1,025 prompts for Snake Plant.',7901),
+          ('spider-plant','Spider Plant','more','✨','1,025 prompts for Spider Plant.',7902),
+          ('marigold','Marigold','money','💰','1,025 prompts for Marigold.',7903),
+          ('lotus','Lotus','more','✨','1,025 prompts for Lotus.',7904),
+          ('petunia','Petunia','life','🌱','1,025 prompts for Petunia.',7905),
+          ('hibiscus','Hibiscus','more','✨','1,025 prompts for Hibiscus.',7906),
+          ('chrysanthemum','Chrysanthemum','more','✨','1,025 prompts for Chrysanthemum.',7907),
+          ('dahlia','Dahlia','more','✨','1,025 prompts for Dahlia.',7908),
+          ('lavender','Lavender','more','✨','1,025 prompts for Lavender.',7909),
+          ('lily','Lily','more','✨','1,025 prompts for Lily.',7910),
+          ('tulip','Tulip','more','✨','1,025 prompts for Tulip.',7911),
+          ('daffodil','Daffodil','more','✨','1,025 prompts for Daffodil.',7912),
+          ('carnation','Carnation','more','✨','1,025 prompts for Carnation.',7913),
+          ('gerbera','Gerbera','more','✨','1,025 prompts for Gerbera.',7914),
+          ('aster','Aster','more','✨','1,025 prompts for Aster.',7915),
+          ('zinnia','Zinnia','more','✨','1,025 prompts for Zinnia.',7916),
+          ('bougainvillea','Bougainvillea','more','✨','1,025 prompts for Bougainvillea.',7917),
+          ('frangipani','Frangipani','more','✨','1,025 prompts for Frangipani.',7918),
+          ('tuberose','Tuberose','more','✨','1,025 prompts for Tuberose.',7919),
+          ('mint-plant','Mint Plant','more','✨','1,025 prompts for Mint Plant.',7920),
+          ('coriander-plant','Coriander Plant','more','✨','1,025 prompts for Coriander Plant.',7921),
+          ('curry-leaf-plant','Curry Leaf Plant','more','✨','1,025 prompts for Curry Leaf Plant.',7922),
+          ('lemongrass','Lemongrass','more','✨','1,025 prompts for Lemongrass.',7923),
+          ('rosemary','Rosemary','more','✨','1,025 prompts for Rosemary.',7924),
+          ('thyme','Thyme','more','✨','1,025 prompts for Thyme.',7925) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave317_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('snake-plant','spider-plant','marigold','lotus','petunia','hibiscus','chrysanthemum','dahlia','lavender','lily','tulip','daffodil','carnation','gerbera','aster','zinnia','bougainvillea','frangipani','tuberose','mint-plant','coriander-plant','curry-leaf-plant','lemongrass','rosemary','thyme');
+          COMMIT;
+          EOSQL
