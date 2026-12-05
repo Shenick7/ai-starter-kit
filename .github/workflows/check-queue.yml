@@ -1,0 +1,45 @@
+name: insert-wave-187
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 187 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 187 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('sattal-lake','Sattal Lake','more','✨','1,025 prompts for Sattal Lake.',4651),
+          ('naukuchiatal-lake','Naukuchiatal Lake','more','✨','1,025 prompts for Naukuchiatal Lake.',4652),
+          ('khurpatal-lake','Khurpatal Lake','more','✨','1,025 prompts for Khurpatal Lake.',4653),
+          ('bhrigu-lake','Bhrigu Lake','more','✨','1,025 prompts for Bhrigu Lake.',4654),
+          ('prashar-lake','Prashar Lake','more','✨','1,025 prompts for Prashar Lake.',4655),
+          ('renuka-lake','Renuka Lake','more','✨','1,025 prompts for Renuka Lake.',4656),
+          ('rewalsar-lake','Rewalsar Lake','more','✨','1,025 prompts for Rewalsar Lake.',4657),
+          ('chamera-lake','Chamera Lake','more','✨','1,025 prompts for Chamera Lake.',4658),
+          ('gobind-sagar-lake','Gobind Sagar Lake','more','✨','1,025 prompts for Gobind Sagar Lake.',4659),
+          ('maharana-pratap-sagar','Maharana Pratap Sagar','more','✨','1,025 prompts for Maharana Pratap Sagar.',4660),
+          ('surajkund-lake','Surajkund Lake','more','✨','1,025 prompts for Surajkund Lake.',4661),
+          ('badkhal-lake','Badkhal Lake','more','✨','1,025 prompts for Badkhal Lake.',4662),
+          ('jim-corbett','Jim Corbett National Park','more','✨','1,025 prompts for Jim Corbett National Park.',4663),
+          ('kaziranga','Kaziranga National Park','more','✨','1,025 prompts for Kaziranga National Park.',4664),
+          ('gir-forest','Gir National Park','more','✨','1,025 prompts for Gir National Park.',4665),
+          ('ranthambore','Ranthambore National Park','more','✨','1,025 prompts for Ranthambore National Park.',4666),
+          ('bandhavgarh','Bandhavgarh National Park','more','✨','1,025 prompts for Bandhavgarh National Park.',4667),
+          ('kanha','Kanha National Park','more','✨','1,025 prompts for Kanha National Park.',4668),
+          ('sundarbans','Sundarbans National Park','more','✨','1,025 prompts for Sundarbans National Park.',4669),
+          ('bandipur','Bandipur National Park','more','✨','1,025 prompts for Bandipur National Park.',4670),
+          ('nagarhole','Nagarhole National Park','more','✨','1,025 prompts for Nagarhole National Park.',4671),
+          ('mudumalai','Mudumalai National Park','more','✨','1,025 prompts for Mudumalai National Park.',4672),
+          ('anaimalai-wildlife','Anamalai Tiger Reserve','more','✨','1,025 prompts for Anamalai Tiger Reserve.',4673),
+          ('sathyamangalam','Sathyamangalam Tiger Reserve','more','✨','1,025 prompts for Sathyamangalam Tiger Reserve.',4674),
+          ('kalakkad-mundanthurai','Kalakkad Mundanthurai Tiger Reserve','more','✨','1,025 prompts for Kalakkad Mundanthurai Tiger Reserve.',4675) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave187_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('sattal-lake','naukuchiatal-lake','khurpatal-lake','bhrigu-lake','prashar-lake','renuka-lake','rewalsar-lake','chamera-lake','gobind-sagar-lake','maharana-pratap-sagar','surajkund-lake','badkhal-lake','jim-corbett','kaziranga','gir-forest','ranthambore','bandhavgarh','kanha','sundarbans','bandipur','nagarhole','mudumalai','anaimalai-wildlife','sathyamangalam','kalakkad-mundanthurai');
+          COMMIT;
+          EOSQL
