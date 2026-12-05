@@ -1,12 +1,4 @@
-name: Insert gondi repaired category row (one-off INSERT)
-
-# One-off INSERT: add repaired wave-2 category gondi-language to
-# prompt_categories. Passes auto-check (exit 0, both modes, max Jaccard
-# 0.3279) after repair but has no category row, so
-# publish-one-category.py refuses it.
-# parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
-# Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
-# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+name: Verify sweeper uploads (read-only)
 
 on:
   push:
@@ -14,18 +6,18 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-gondi:
+  check-queue:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert gondi repaired category row
+      - name: Queue + per-category counts (read-only)
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('gondi-language', 'Gondi Language', 'learn', '🗣️', 'Learn the tribal language spoken by Gond people across central India.', 26)
-          ON CONFLICT (slug) DO NOTHING;
-          SELECT 'gondi_inserted=' || count(*) FROM prompt_categories WHERE slug = 'gondi-language';
-          SELECT 'gondi_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'gondi-language';
-          SQL
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          SELECT 'batch=' || batch_id || ' category=' || category || ' status=' || status FROM ingest_queue WHERE batch_id IN ('a88034ff-10e3-46ba-a6af-1acf2824e9ab','2a922cac-61c7-448b-ae45-4bb27cc86fa8');
+          SELECT 'cat=' || category || ' live=' || count(*) FROM prompts WHERE category IN ('panch-kailash','buddhist-circuit') AND NOT retired GROUP BY category;
+          SELECT 'queue_total=' || count(*) || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          ROLLBACK;
+          EOSQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
