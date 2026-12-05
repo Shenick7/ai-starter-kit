@@ -1,8 +1,8 @@
-name: Check ingest queue (one-off read-only)
+name: Wave 6 drain check (one-off READ ONLY)
 
-# Sweeper queue check: generic totals only. Temp branch only.
-# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
-# Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
+# One-off READ ONLY check: verify the 25 wave-6 category rows and their live
+# prompt counts in the DB. Read-only: BEGIN READ ONLY ... ROLLBACK.
+# Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
   push:
@@ -10,19 +10,19 @@ on:
       - check-queue-20261203
 
 jobs:
-  check-queue:
+  wave6-drain-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Queue totals + prompts rows (read-only)
+      - name: Wave 6 drain check (read only)
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
           BEGIN READ ONLY;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT 'prompts_rows=' || count(*) FROM prompts WHERE NOT retired;
-          SELECT 'failed_recent=' || batch_id || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
-          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'w6_' || slug || '=' || COALESCE(prompt_count,0) || '/' || COALESCE(free_count,0) FROM prompt_categories WHERE slug IN ('belarusian-language','bosnian-language','bulgarian-language','catalan-language','croatian-language','czech-language','danish-language','dutch-language','esperanto-language','estonian-language','finnish-language','galician-language','georgian-language','greek-language','hungarian-language','icelandic-language','irish-language','latvian-language','lithuanian-language','luxembourgish-language','macedonian-language','maltese-language','norwegian-language','polish-language','romanian-language') ORDER BY slug;
+          SELECT 'w6_rows=' || count(*) FROM prompt_categories WHERE slug IN ('belarusian-language','bosnian-language','bulgarian-language','catalan-language','croatian-language','czech-language','danish-language','dutch-language','esperanto-language','estonian-language','finnish-language','galician-language','georgian-language','greek-language','hungarian-language','icelandic-language','irish-language','latvian-language','lithuanian-language','luxembourgish-language','macedonian-language','maltese-language','norwegian-language','polish-language','romanian-language');
+          SELECT 'w6_complete=' || count(*) FROM prompt_categories WHERE slug IN ('belarusian-language','bosnian-language','bulgarian-language','catalan-language','croatian-language','czech-language','danish-language','dutch-language','esperanto-language','estonian-language','finnish-language','galician-language','georgian-language','greek-language','hungarian-language','icelandic-language','irish-language','latvian-language','lithuanian-language','luxembourgish-language','macedonian-language','maltese-language','norwegian-language','polish-language','romanian-language') AND prompt_count >= 1025 AND free_count >= 25;
+          SELECT 'w6_prompts_rows=' || count(*) FROM prompts WHERE category IN ('belarusian-language','bosnian-language','bulgarian-language','catalan-language','croatian-language','czech-language','danish-language','dutch-language','esperanto-language','estonian-language','finnish-language','galician-language','georgian-language','greek-language','hungarian-language','icelandic-language','irish-language','latvian-language','lithuanian-language','luxembourgish-language','macedonian-language','maltese-language','norwegian-language','polish-language','romanian-language') AND retired IS NOT TRUE;
           ROLLBACK;
-          EOSQL
+          SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
