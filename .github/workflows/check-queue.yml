@@ -1,0 +1,18 @@
+name: sweeper-2230-followup
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check-queue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Queue + batch status (read-only)
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          SELECT 'fullbatch=' || batch_id::text || ' category=' || category || ' status=' || status || ' attempts=' || attempts FROM ingest_queue WHERE category IN ('audiobooks','comets','ganga-dussehra','kojagari-lakshmi-puja','mahalaya','pitru-paksha') ORDER BY category;
+          ROLLBACK;
+          EOSQL
