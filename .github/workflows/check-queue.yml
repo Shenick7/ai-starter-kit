@@ -1,0 +1,45 @@
+name: insert-wave-135
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 135 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 135 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('cable-knitting','Cable Knitting','create','🎨','1,025 prompts for Cable Knitting.',3351),
+          ('fair-isle-knitting','Fair Isle Knitting','create','🎨','1,025 prompts for Fair Isle Knitting.',3352),
+          ('intarsia-knitting','Intarsia Knitting','create','🎨','1,025 prompts for Intarsia Knitting.',3353),
+          ('lace-knitting','Lace Knitting','create','🎨','1,025 prompts for Lace Knitting.',3354),
+          ('sock-knitting','Sock Knitting','create','🎨','1,025 prompts for Sock Knitting.',3355),
+          ('loom-knitting','Loom Knitting','create','🎨','1,025 prompts for Loom Knitting.',3356),
+          ('finger-knitting','Finger Knitting','create','🎨','1,025 prompts for Finger Knitting.',3357),
+          ('arm-knitting','Arm Knitting','create','🎨','1,025 prompts for Arm Knitting.',3358),
+          ('brioche-knitting','Brioche Knitting','create','🎨','1,025 prompts for Brioche Knitting.',3359),
+          ('entrelac-knitting','Entrelac Knitting','create','🎨','1,025 prompts for Entrelac Knitting.',3360),
+          ('mosaic-knitting','Mosaic Knitting','create','🎨','1,025 prompts for Mosaic Knitting.',3361),
+          ('double-knitting','Double Knitting','create','🎨','1,025 prompts for Double Knitting.',3362),
+          ('chunky-knitting','Chunky Knitting','create','🎨','1,025 prompts for Chunky Knitting.',3363),
+          ('baby-knitting','Baby Knitting','health-body','💪','1,025 prompts for Baby Knitting.',3364),
+          ('knitted-toy-making','Knitted Toy Making','create','🎨','1,025 prompts for Knitted Toy Making.',3365),
+          ('top-down-sweater-knitting','Top-Down Sweater Knitting','create','🎨','1,025 prompts for Top-Down Sweater Knitting.',3366),
+          ('amigurumi','Amigurumi','more','✨','1,025 prompts for Amigurumi.',3367),
+          ('granny-square-crochet','Granny Square Crochet','more','✨','1,025 prompts for Granny Square Crochet.',3368),
+          ('tunisian-crochet','Tunisian Crochet','more','✨','1,025 prompts for Tunisian Crochet.',3369),
+          ('filet-crochet','Filet Crochet','more','✨','1,025 prompts for Filet Crochet.',3370),
+          ('tapestry-crochet','Tapestry Crochet','home','🏠','1,025 prompts for Tapestry Crochet.',3371),
+          ('broomstick-lace-crochet','Broomstick Lace Crochet','more','✨','1,025 prompts for Broomstick Lace Crochet.',3372),
+          ('hairpin-lace-crochet','Hairpin Lace Crochet','more','✨','1,025 prompts for Hairpin Lace Crochet.',3373),
+          ('irish-crochet','Irish Crochet','more','✨','1,025 prompts for Irish Crochet.',3374),
+          ('freeform-crochet','Freeform Crochet','more','✨','1,025 prompts for Freeform Crochet.',3375) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave135_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('cable-knitting','fair-isle-knitting','intarsia-knitting','lace-knitting','sock-knitting','loom-knitting','finger-knitting','arm-knitting','brioche-knitting','entrelac-knitting','mosaic-knitting','double-knitting','chunky-knitting','baby-knitting','knitted-toy-making','top-down-sweater-knitting','amigurumi','granny-square-crochet','tunisian-crochet','filet-crochet','tapestry-crochet','broomstick-lace-crochet','hairpin-lace-crochet','irish-crochet','freeform-crochet');
+          COMMIT;
+          EOSQL
