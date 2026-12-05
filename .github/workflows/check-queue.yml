@@ -1,0 +1,45 @@
+name: insert-wave-194
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 194 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 194 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('delhi-jaipur-road-trip','Delhi to Jaipur Road Trip','travel-trips','✈️','1,025 prompts for Delhi to Jaipur Road Trip.',4826),
+          ('delhi-agra-road-trip','Delhi to Agra Road Trip','travel-trips','✈️','1,025 prompts for Delhi to Agra Road Trip.',4827),
+          ('jaipur-udaipur-road-trip','Jaipur to Udaipur Road Trip','travel-trips','✈️','1,025 prompts for Jaipur to Udaipur Road Trip.',4828),
+          ('ahmedabad-udaipur-road-trip','Ahmedabad to Udaipur Road Trip','travel-trips','✈️','1,025 prompts for Ahmedabad to Udaipur Road Trip.',4829),
+          ('golden-triangle-road-trip','Golden Triangle Road Trip','travel-trips','✈️','1,025 prompts for Golden Triangle Road Trip.',4830),
+          ('east-coast-road-trip','East Coast Road Trip','travel-trips','✈️','1,025 prompts for East Coast Road Trip.',4831),
+          ('konkan-coast-road-trip','Konkan Coast Road Trip','travel-trips','✈️','1,025 prompts for Konkan Coast Road Trip.',4832),
+          ('spiti-circuit-road-trip','Spiti Circuit Road Trip','travel-trips','✈️','1,025 prompts for Spiti Circuit Road Trip.',4833),
+          ('zanskar-road-trip','Zanskar Road Trip','travel-trips','✈️','1,025 prompts for Zanskar Road Trip.',4834),
+          ('guwahati-tawang-road-trip','Guwahati to Tawang Road Trip','travel-trips','✈️','1,025 prompts for Guwahati to Tawang Road Trip.',4835),
+          ('shillong-cherrapunji-road-trip','Shillong to Cherrapunji Road Trip','travel-trips','✈️','1,025 prompts for Shillong to Cherrapunji Road Trip.',4836),
+          ('gangtok-nathula-road-trip','Gangtok to Nathula Road Trip','travel-trips','✈️','1,025 prompts for Gangtok to Nathula Road Trip.',4837),
+          ('kochi-munnar-road-trip','Kochi to Munnar Road Trip','travel-trips','✈️','1,025 prompts for Kochi to Munnar Road Trip.',4838),
+          ('kochi-alleppey-road-trip','Kochi to Alleppey Road Trip','travel-trips','✈️','1,025 prompts for Kochi to Alleppey Road Trip.',4839),
+          ('visakhapatnam-araku-road-trip','Visakhapatnam to Araku Road Trip','travel-trips','✈️','1,025 prompts for Visakhapatnam to Araku Road Trip.',4840),
+          ('indore-mandu-road-trip','Indore to Mandu Road Trip','travel-trips','✈️','1,025 prompts for Indore to Mandu Road Trip.',4841),
+          ('bhopal-pachmarhi-road-trip','Bhopal to Pachmarhi Road Trip','travel-trips','✈️','1,025 prompts for Bhopal to Pachmarhi Road Trip.',4842),
+          ('kolkata-digha-road-trip','Kolkata to Digha Road Trip','travel-trips','✈️','1,025 prompts for Kolkata to Digha Road Trip.',4843),
+          ('kolkata-darjeeling-road-trip','Kolkata to Darjeeling Road Trip','travel-trips','✈️','1,025 prompts for Kolkata to Darjeeling Road Trip.',4844),
+          ('dehradun-mussoorie-road-trip','Dehradun to Mussoorie Road Trip','travel-trips','✈️','1,025 prompts for Dehradun to Mussoorie Road Trip.',4845),
+          ('chandigarh-shimla-road-trip','Chandigarh to Shimla Road Trip','travel-trips','✈️','1,025 prompts for Chandigarh to Shimla Road Trip.',4846),
+          ('arunachal-travel','Arunachal Pradesh Travel','travel-trips','✈️','1,025 prompts for Arunachal Pradesh Travel.',4847),
+          ('manipur-travel','Manipur Travel','travel-trips','✈️','1,025 prompts for Manipur Travel.',4848),
+          ('mizoram-travel','Mizoram Travel','travel-trips','✈️','1,025 prompts for Mizoram Travel.',4849),
+          ('nagaland-travel','Nagaland Travel','travel-trips','✈️','1,025 prompts for Nagaland Travel.',4850) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave194_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('delhi-jaipur-road-trip','delhi-agra-road-trip','jaipur-udaipur-road-trip','ahmedabad-udaipur-road-trip','golden-triangle-road-trip','east-coast-road-trip','konkan-coast-road-trip','spiti-circuit-road-trip','zanskar-road-trip','guwahati-tawang-road-trip','shillong-cherrapunji-road-trip','gangtok-nathula-road-trip','kochi-munnar-road-trip','kochi-alleppey-road-trip','visakhapatnam-araku-road-trip','indore-mandu-road-trip','bhopal-pachmarhi-road-trip','kolkata-digha-road-trip','kolkata-darjeeling-road-trip','dehradun-mussoorie-road-trip','chandigarh-shimla-road-trip','arunachal-travel','manipur-travel','mizoram-travel','nagaland-travel');
+          COMMIT;
+          EOSQL
