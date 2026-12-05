@@ -1,4 +1,4 @@
-name: insert-wave-346
+name: insert-wave-78
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 346 category rows
+      - name: Insert Wave 78 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 346 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 78 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('nail-care-basics','Nail Care Basics','more','✨','1,025 prompts for Nail Care Basics.',8626),
-          ('nail-polish-guide','Nail Polish Guide','more','✨','1,025 prompts for Nail Polish Guide.',8627),
-          ('face-packs-homemade','Homemade Face Packs','home','🏠','1,025 prompts for Homemade Face Packs.',8628),
-          ('anti-ageing-skincare','Anti-Ageing Skincare','health-body','💪','1,025 prompts for Anti-Ageing Skincare.',8629),
-          ('anti-ageing-night-care','Anti-Ageing Night Care','health-body','💪','1,025 prompts for Anti-Ageing Night Care.',8630),
-          ('bridal-makeup-basics','Bridal Makeup Basics','more','✨','1,025 prompts for Bridal Makeup Basics.',8631),
-          ('bridal-makeup-for-day-wedding','Bridal Makeup for a Day Wedding','family','👨‍👩‍👧','1,025 prompts for Bridal Makeup for a Day Wedding.',8632),
-          ('bridal-makeup-for-evening','Bridal Makeup for the Evening','more','✨','1,025 prompts for Bridal Makeup for the Evening.',8633),
-          ('mens-grooming-basics','Men''s Grooming Basics','more','✨','1,025 prompts for Men''s Grooming Basics.',8634),
-          ('mens-beard-grooming','Men''s Beard Grooming','more','✨','1,025 prompts for Men''s Beard Grooming.',8635),
-          ('mens-hair-grooming','Men''s Hair Grooming','more','✨','1,025 prompts for Men''s Hair Grooming.',8636),
-          ('personal-hygiene-basics','Personal Hygiene Basics','more','✨','1,025 prompts for Personal Hygiene Basics.',8637),
-          ('personal-hygiene-for-teenagers','Personal Hygiene for Teenagers','more','✨','1,025 prompts for Personal Hygiene for Teenagers.',8638),
-          ('personal-hygiene-for-men','Personal Hygiene for Men','more','✨','1,025 prompts for Personal Hygiene for Men.',8639),
-          ('perfumes-guide','Perfumes Guide','more','✨','1,025 prompts for Perfumes Guide.',8640),
-          ('deodorants-guide','Deodorants Guide','animals','🐾','1,025 prompts for Deodorants Guide.',8641),
-          ('shaving-guide-men','Shaving Guide for Men','more','✨','1,025 prompts for Shaving Guide for Men.',8642),
-          ('shaving-guide-women','Shaving Guide for Women','more','✨','1,025 prompts for Shaving Guide for Women.',8643),
-          ('haircuts-for-women','Haircuts for Women','more','✨','1,025 prompts for Haircuts for Women.',8644),
-          ('haircuts-for-men','Haircuts for Men','more','✨','1,025 prompts for Haircuts for Men.',8645),
-          ('hair-colouring-basics','Hair Colouring Basics','more','✨','1,025 prompts for Hair Colouring Basics.',8646),
-          ('skin-types-guide','Skin Types Guide','more','✨','1,025 prompts for Skin Types Guide.',8647),
-          ('foot-care-basics','Foot Care Basics','more','✨','1,025 prompts for Foot Care Basics.',8648),
-          ('foot-care-in-summer','Foot Care in Summer','more','✨','1,025 prompts for Foot Care in Summer.',8649),
-          ('pedicure-at-home','Pedicure at Home','home','🏠','1,025 prompts for Pedicure at Home.',8650) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave346_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('nail-care-basics','nail-polish-guide','face-packs-homemade','anti-ageing-skincare','anti-ageing-night-care','bridal-makeup-basics','bridal-makeup-for-day-wedding','bridal-makeup-for-evening','mens-grooming-basics','mens-beard-grooming','mens-hair-grooming','personal-hygiene-basics','personal-hygiene-for-teenagers','personal-hygiene-for-men','perfumes-guide','deodorants-guide','shaving-guide-men','shaving-guide-women','haircuts-for-women','haircuts-for-men','hair-colouring-basics','skin-types-guide','foot-care-basics','foot-care-in-summer','pedicure-at-home');
+          ('isro-scientist','ISRO Scientist','more','✨','1,025 prompts for ISRO Scientist.',1926),
+          ('drdo-scientist','DRDO Scientist','more','✨','1,025 prompts for DRDO Scientist.',1927),
+          ('barc-scientist','BARC Scientist','more','✨','1,025 prompts for BARC Scientist.',1928),
+          ('csir-scientist','CSIR Scientist','more','✨','1,025 prompts for CSIR Scientist.',1929),
+          ('icmr-researcher','ICMR Researcher','more','✨','1,025 prompts for ICMR Researcher.',1930),
+          ('psu-engineer','PSU Engineer','more','✨','1,025 prompts for PSU Engineer.',1931),
+          ('psu-clerk','PSU Clerk','more','✨','1,025 prompts for PSU Clerk.',1932),
+          ('ongc-officer','ONGC Officer','more','✨','1,025 prompts for ONGC Officer.',1933),
+          ('ntpc-officer','NTPC Officer','more','✨','1,025 prompts for NTPC Officer.',1934),
+          ('sail-officer','SAIL Officer','more','✨','1,025 prompts for SAIL Officer.',1935),
+          ('bhel-officer','BHEL Officer','more','✨','1,025 prompts for BHEL Officer.',1936),
+          ('census-officer','Census Officer','more','✨','1,025 prompts for Census Officer.',1937),
+          ('election-officer','Election Officer','more','✨','1,025 prompts for Election Officer.',1938),
+          ('statistical-officer','Statistical Officer','more','✨','1,025 prompts for Statistical Officer.',1939),
+          ('pharmacist','Pharmacist','more','✨','1,025 prompts for Pharmacist.',1940),
+          ('dentist','Dentist','more','✨','1,025 prompts for Dentist.',1941),
+          ('physiotherapist','Physiotherapist','more','✨','1,025 prompts for Physiotherapist.',1942),
+          ('occupational-therapist','Occupational Therapist','more','✨','1,025 prompts for Occupational Therapist.',1943),
+          ('speech-therapist','Speech Therapist','more','✨','1,025 prompts for Speech Therapist.',1944),
+          ('dietitian','Dietitian','health-body','💪','1,025 prompts for Dietitian.',1945),
+          ('lab-technician','Lab Technician','more','✨','1,025 prompts for Lab Technician.',1946),
+          ('xray-technician','X-Ray Technician','more','✨','1,025 prompts for X-Ray Technician.',1947),
+          ('radiologist','Radiologist','more','✨','1,025 prompts for Radiologist.',1948),
+          ('anaesthetist','Anaesthetist','more','✨','1,025 prompts for Anaesthetist.',1949),
+          ('surgeon','Surgeon','more','✨','1,025 prompts for Surgeon.',1950) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave78_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('isro-scientist','drdo-scientist','barc-scientist','csir-scientist','icmr-researcher','psu-engineer','psu-clerk','ongc-officer','ntpc-officer','sail-officer','bhel-officer','census-officer','election-officer','statistical-officer','pharmacist','dentist','physiotherapist','occupational-therapist','speech-therapist','dietitian','lab-technician','xray-technician','radiologist','anaesthetist','surgeon');
           COMMIT;
           EOSQL
