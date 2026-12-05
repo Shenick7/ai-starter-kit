@@ -1,0 +1,45 @@
+name: insert-wave-116
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 116 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 116 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('cricket-umpiring','Cricket Umpiring','sports-fitness','🏅','1,025 prompts for Cricket Umpiring.',2876),
+          ('cricket-coaching','Cricket Coaching','sports-fitness','🏅','1,025 prompts for Cricket Coaching.',2877),
+          ('cricket-commentary','Cricket Commentary','sports-fitness','🏅','1,025 prompts for Cricket Commentary.',2878),
+          ('fantasy-cricket','Fantasy Cricket','sports-fitness','🏅','1,025 prompts for Fantasy Cricket.',2879),
+          ('cricket-statistics','Cricket Statistics','sports-fitness','🏅','1,025 prompts for Cricket Statistics.',2880),
+          ('cricket-history','Cricket History','learn','📚','1,025 prompts for Cricket History.',2881),
+          ('cricket-captaincy','Cricket Captaincy','sports-fitness','🏅','1,025 prompts for Cricket Captaincy.',2882),
+          ('cricket-scoring','Cricket Scoring','sports-fitness','🏅','1,025 prompts for Cricket Scoring.',2883),
+          ('cricket-strategy','Cricket Strategy','sports-fitness','🏅','1,025 prompts for Cricket Strategy.',2884),
+          ('cricket-powerplay','Cricket Powerplay','sports-fitness','🏅','1,025 prompts for Cricket Powerplay.',2885),
+          ('cricket-super-over','Cricket Super Over','sports-fitness','🏅','1,025 prompts for Cricket Super Over.',2886),
+          ('cricket-drs','Cricket DRS','sports-fitness','🏅','1,025 prompts for Cricket DRS.',2887),
+          ('cricket-pitch-reading','Reading a Cricket Pitch','sports-fitness','🏅','1,025 prompts for Reading a Cricket Pitch.',2888),
+          ('cricket-death-bowling','Death Bowling','sports-fitness','🏅','1,025 prompts for Death Bowling.',2889),
+          ('cricket-all-rounders','Cricket All-Rounders','sports-fitness','🏅','1,025 prompts for Cricket All-Rounders.',2890),
+          ('cricket-nets','Cricket Net Practice','sports-fitness','🏅','1,025 prompts for Cricket Net Practice.',2891),
+          ('cricket-bat-care','Cricket Bat Care','health-body','💪','1,025 prompts for Cricket Bat Care.',2892),
+          ('cricket-team-selection','Cricket Team Selection','sports-fitness','🏅','1,025 prompts for Cricket Team Selection.',2893),
+          ('futsal','Futsal','more','✨','1,025 prompts for Futsal.',2894),
+          ('beach-soccer','Beach Soccer','travel-trips','✈️','1,025 prompts for Beach Soccer.',2895),
+          ('five-a-side-football','Five-a-Side Football','sports-fitness','🏅','1,025 prompts for Five-a-Side Football.',2896),
+          ('seven-a-side-football','Seven-a-Side Football','sports-fitness','🏅','1,025 prompts for Seven-a-Side Football.',2897),
+          ('street-football','Street Football','sports-fitness','🏅','1,025 prompts for Street Football.',2898),
+          ('freestyle-football','Freestyle Football','sports-fitness','🏅','1,025 prompts for Freestyle Football.',2899),
+          ('goalkeeping','Goalkeeping','more','✨','1,025 prompts for Goalkeeping.',2900) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave116_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('cricket-umpiring','cricket-coaching','cricket-commentary','fantasy-cricket','cricket-statistics','cricket-history','cricket-captaincy','cricket-scoring','cricket-strategy','cricket-powerplay','cricket-super-over','cricket-drs','cricket-pitch-reading','cricket-death-bowling','cricket-all-rounders','cricket-nets','cricket-bat-care','cricket-team-selection','futsal','beach-soccer','five-a-side-football','seven-a-side-football','street-football','freestyle-football','goalkeeping');
+          COMMIT;
+          EOSQL
