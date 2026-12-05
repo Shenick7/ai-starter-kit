@@ -1,4 +1,4 @@
-name: insert-wave-68
+name: insert-wave-102
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 68 category rows
+      - name: Insert Wave 102 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 68 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 102 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('asthi-visarjan','Asthi Visarjan','travel-trips','✈️','1,025 prompts for Asthi Visarjan.',1676),
-          ('rudrabhishek','Rudrabhishek','more','✨','1,025 prompts for Rudrabhishek.',1677),
-          ('maha-mrityunjaya-jap','Maha Mrityunjaya Jap','more','✨','1,025 prompts for Maha Mrityunjaya Jap.',1678),
-          ('navagraha-puja','Navagraha Puja','more','✨','1,025 prompts for Navagraha Puja.',1679),
-          ('sudarshana-homam','Sudarshana Homam','more','✨','1,025 prompts for Sudarshana Homam.',1680),
-          ('ganapati-homam','Ganapati Homam','more','✨','1,025 prompts for Ganapati Homam.',1681),
-          ('chandi-homam','Chandi Homam','more','✨','1,025 prompts for Chandi Homam.',1682),
-          ('ayush-homam','Ayush Homam','more','✨','1,025 prompts for Ayush Homam.',1683),
-          ('kumbhabhishekam','Kumbhabhishekam','more','✨','1,025 prompts for Kumbhabhishekam.',1684),
-          ('prana-pratishtha','Prana Pratishtha','more','✨','1,025 prompts for Prana Pratishtha.',1685),
-          ('abhishek-ritual','Abhishek Ritual','more','✨','1,025 prompts for Abhishek Ritual.',1686),
-          ('aarti','Aarti','create','🎨','1,025 prompts for Aarti.',1687),
-          ('pushpanjali','Pushpanjali','more','✨','1,025 prompts for Pushpanjali.',1688),
-          ('archana','Archana','more','✨','1,025 prompts for Archana.',1689),
-          ('sankalpam','Sankalpam','more','✨','1,025 prompts for Sankalpam.',1690),
-          ('pradakshina','Pradakshina','more','✨','1,025 prompts for Pradakshina.',1691),
-          ('shodashopachara-puja','Shodashopachara Puja','money','💰','1,025 prompts for Shodashopachara Puja.',1692),
-          ('panchopachara-puja','Panchopachara Puja','more','✨','1,025 prompts for Panchopachara Puja.',1693),
-          ('havan','Havan','more','✨','1,025 prompts for Havan.',1694),
-          ('agnihotra','Agnihotra','more','✨','1,025 prompts for Agnihotra.',1695),
-          ('sandhyavandanam','Sandhyavandanam','more','✨','1,025 prompts for Sandhyavandanam.',1696),
-          ('gayatri-mantra-jap','Gayatri Mantra Jap','faith','🪔','1,025 prompts for Gayatri Mantra Jap.',1697),
-          ('hanuman-chalisa','Hanuman Chalisa','more','✨','1,025 prompts for Hanuman Chalisa.',1698),
-          ('sundarkand','Sundarkand','more','✨','1,025 prompts for Sundarkand.',1699),
-          ('ramayana-path','Ramayana Path','more','✨','1,025 prompts for Ramayana Path.',1700) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave68_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('asthi-visarjan','rudrabhishek','maha-mrityunjaya-jap','navagraha-puja','sudarshana-homam','ganapati-homam','chandi-homam','ayush-homam','kumbhabhishekam','prana-pratishtha','abhishek-ritual','aarti','pushpanjali','archana','sankalpam','pradakshina','shodashopachara-puja','panchopachara-puja','havan','agnihotra','sandhyavandanam','gayatri-mantra-jap','hanuman-chalisa','sundarkand','ramayana-path');
+          ('chemical-bonding','Chemical Bonding','more','✨','1,025 prompts for Chemical Bonding.',2526),
+          ('periodic-table','Periodic Table','more','✨','1,025 prompts for Periodic Table.',2527),
+          ('carbon-compounds','Carbon Compounds','more','✨','1,025 prompts for Carbon Compounds.',2528),
+          ('electrochemistry','Electrochemistry','learn','📚','1,025 prompts for Electrochemistry.',2529),
+          ('chemical-reactions','Chemical Reactions','more','✨','1,025 prompts for Chemical Reactions.',2530),
+          ('mole-concept','Mole Concept','more','✨','1,025 prompts for Mole Concept.',2531),
+          ('solutions-chemistry','Solutions in Chemistry','learn','📚','1,025 prompts for Solutions in Chemistry.',2532),
+          ('hydrocarbons','Hydrocarbons','more','✨','1,025 prompts for Hydrocarbons.',2533),
+          ('alcohols-ethers','Alcohols and Ethers','more','✨','1,025 prompts for Alcohols and Ethers.',2534),
+          ('aldehydes-ketones','Aldehydes and Ketones','more','✨','1,025 prompts for Aldehydes and Ketones.',2535),
+          ('polymers','Polymers','more','✨','1,025 prompts for Polymers.',2536),
+          ('environmental-chemistry','Environmental Chemistry','health-body','💪','1,025 prompts for Environmental Chemistry.',2537),
+          ('chemical-equilibrium','Chemical Equilibrium','more','✨','1,025 prompts for Chemical Equilibrium.',2538),
+          ('human-anatomy','Human Anatomy','more','✨','1,025 prompts for Human Anatomy.',2539),
+          ('cell-biology','Cell Biology','learn','📚','1,025 prompts for Cell Biology.',2540),
+          ('plant-biology','Plant Biology','learn','📚','1,025 prompts for Plant Biology.',2541),
+          ('human-physiology','Human Physiology','more','✨','1,025 prompts for Human Physiology.',2542),
+          ('ecology','Ecology','more','✨','1,025 prompts for Ecology.',2543),
+          ('microbiology','Microbiology','learn','📚','1,025 prompts for Microbiology.',2544),
+          ('biotechnology','Biotechnology','life','🌱','1,025 prompts for Biotechnology.',2545),
+          ('reproduction-biology','Reproduction in Biology','learn','📚','1,025 prompts for Reproduction in Biology.',2546),
+          ('heredity','Heredity','more','✨','1,025 prompts for Heredity.',2547),
+          ('life-processes','Life Processes','more','✨','1,025 prompts for Life Processes.',2548),
+          ('control-coordination','Control and Coordination','more','✨','1,025 prompts for Control and Coordination.',2549),
+          ('photosynthesis','Photosynthesis','create','🎨','1,025 prompts for Photosynthesis.',2550) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave102_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('chemical-bonding','periodic-table','carbon-compounds','electrochemistry','chemical-reactions','mole-concept','solutions-chemistry','hydrocarbons','alcohols-ethers','aldehydes-ketones','polymers','environmental-chemistry','chemical-equilibrium','human-anatomy','cell-biology','plant-biology','human-physiology','ecology','microbiology','biotechnology','reproduction-biology','heredity','life-processes','control-coordination','photosynthesis');
           COMMIT;
           EOSQL
