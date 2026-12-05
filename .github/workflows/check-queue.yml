@@ -1,4 +1,4 @@
-name: insert-wave-19
+name: insert-wave-103
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 19 category rows
+      - name: Insert Wave 103 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 19 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 103 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('korma-badami','Badami Korma','more','✨','1,025 prompts for Badami Korma.',451),
-          ('mughlai-chicken','Mughlai Chicken','more','✨','1,025 prompts for Mughlai Chicken.',452),
-          ('phirni','Phirni','more','✨','1,025 prompts for Phirni.',453),
-          ('sheer-khurma','Sheer Khurma','more','✨','1,025 prompts for Sheer Khurma.',454),
-          ('zarda','Zarda','more','✨','1,025 prompts for Zarda.',455),
-          ('mutanjan','Mutanjan','more','✨','1,025 prompts for Mutanjan.',456),
-          ('kheer','Kheer','more','✨','1,025 prompts for Kheer.',457),
-          ('rabri','Rabri','more','✨','1,025 prompts for Rabri.',458),
-          ('falooda','Falooda','more','✨','1,025 prompts for Falooda.',459),
-          ('badam-milk','Badam Milk','more','✨','1,025 prompts for Badam Milk.',460),
-          ('masala-chai','Masala Chai','more','✨','1,025 prompts for Masala Chai.',461),
-          ('filter-coffee','Filter Coffee','more','✨','1,025 prompts for Filter Coffee.',462),
-          ('sattu-drink','Sattu Drink','more','✨','1,025 prompts for Sattu Drink.',463),
-          ('aam-panna','Aam Panna','more','✨','1,025 prompts for Aam Panna.',464),
-          ('jaljeera','Jaljeera','more','✨','1,025 prompts for Jaljeera.',465),
-          ('thandai','Thandai','more','✨','1,025 prompts for Thandai.',466),
-          ('kokum-sherbet','Kokum Sherbet','more','✨','1,025 prompts for Kokum Sherbet.',467),
-          ('solkadhi','Solkadhi','more','✨','1,025 prompts for Solkadhi.',468),
-          ('panakam','Panakam','more','✨','1,025 prompts for Panakam.',469),
-          ('ambli','Ambli','more','✨','1,025 prompts for Ambli.',470),
-          ('torani','Torani','more','✨','1,025 prompts for Torani.',471),
-          ('bel-sherbet','Bel Sherbet','more','✨','1,025 prompts for Bel Sherbet.',472),
-          ('sugarcane-juice','Sugarcane Juice','food','🍳','1,025 prompts for Sugarcane Juice.',473),
-          ('mosambi-juice','Mosambi Juice','food','🍳','1,025 prompts for Mosambi Juice.',474),
-          ('tender-coconut','Tender Coconut','more','✨','1,025 prompts for Tender Coconut.',475) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave19_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('korma-badami','mughlai-chicken','phirni','sheer-khurma','zarda','mutanjan','kheer','rabri','falooda','badam-milk','masala-chai','filter-coffee','sattu-drink','aam-panna','jaljeera','thandai','kokum-sherbet','solkadhi','panakam','ambli','torani','bel-sherbet','sugarcane-juice','mosambi-juice','tender-coconut');
+          ('respiration-biology','Respiration in Biology','learn','📚','1,025 prompts for Respiration in Biology.',2551),
+          ('digestive-system','Digestive System','more','✨','1,025 prompts for Digestive System.',2552),
+          ('circulatory-system','Circulatory System','more','✨','1,025 prompts for Circulatory System.',2553),
+          ('nervous-system','Nervous System','more','✨','1,025 prompts for Nervous System.',2554),
+          ('excretory-system','Excretory System','more','✨','1,025 prompts for Excretory System.',2555),
+          ('plant-physiology','Plant Physiology','more','✨','1,025 prompts for Plant Physiology.',2556),
+          ('biodiversity','Biodiversity','more','✨','1,025 prompts for Biodiversity.',2557),
+          ('ancient-history','Ancient History','learn','📚','1,025 prompts for Ancient History.',2558),
+          ('medieval-history','Medieval History','learn','📚','1,025 prompts for Medieval History.',2559),
+          ('modern-history','Modern History','learn','📚','1,025 prompts for Modern History.',2560),
+          ('world-history','World History','learn','📚','1,025 prompts for World History.',2561),
+          ('indian-freedom-struggle','Indian Freedom Struggle','more','✨','1,025 prompts for Indian Freedom Struggle.',2562),
+          ('mughal-history','Mughal History','learn','📚','1,025 prompts for Mughal History.',2563),
+          ('british-india','British India','more','✨','1,025 prompts for British India.',2564),
+          ('delhi-sultanate','Delhi Sultanate','more','✨','1,025 prompts for Delhi Sultanate.',2565),
+          ('vijayanagara-empire','Vijayanagara Empire','more','✨','1,025 prompts for Vijayanagara Empire.',2566),
+          ('maratha-history','Maratha History','learn','📚','1,025 prompts for Maratha History.',2567),
+          ('mauryan-empire','Mauryan Empire','more','✨','1,025 prompts for Mauryan Empire.',2568),
+          ('gupta-empire','Gupta Empire','more','✨','1,025 prompts for Gupta Empire.',2569),
+          ('harappan-civilisation','Harappan Civilisation','more','✨','1,025 prompts for Harappan Civilisation.',2570),
+          ('vedic-age','Vedic Age','more','✨','1,025 prompts for Vedic Age.',2571),
+          ('indian-national-movement','Indian National Movement','more','✨','1,025 prompts for Indian National Movement.',2572),
+          ('physical-geography','Physical Geography','learn','📚','1,025 prompts for Physical Geography.',2573),
+          ('human-geography','Human Geography','learn','📚','1,025 prompts for Human Geography.',2574),
+          ('indian-geography','Indian Geography','learn','📚','1,025 prompts for Indian Geography.',2575) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave103_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('respiration-biology','digestive-system','circulatory-system','nervous-system','excretory-system','plant-physiology','biodiversity','ancient-history','medieval-history','modern-history','world-history','indian-freedom-struggle','mughal-history','british-india','delhi-sultanate','vijayanagara-empire','maratha-history','mauryan-empire','gupta-empire','harappan-civilisation','vedic-age','indian-national-movement','physical-geography','human-geography','indian-geography');
           COMMIT;
           EOSQL
