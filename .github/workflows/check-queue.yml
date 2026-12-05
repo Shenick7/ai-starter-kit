@@ -1,0 +1,45 @@
+name: insert-wave-59
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 59 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 59 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('moatsu','Moatsu','more','✨','1,025 prompts for Moatsu.',1451),
+          ('bihu','Bihu','more','✨','1,025 prompts for Bihu.',1452),
+          ('ali-ai-ligang','Ali Ai Ligang','more','✨','1,025 prompts for Ali Ai Ligang.',1453),
+          ('ambubachi-mela','Ambubachi Mela','more','✨','1,025 prompts for Ambubachi Mela.',1454),
+          ('raas-mahotsav','Raas Mahotsav','more','✨','1,025 prompts for Raas Mahotsav.',1455),
+          ('charak-puja','Charak Puja','more','✨','1,025 prompts for Charak Puja.',1456),
+          ('poila-boishakh','Poila Boishakh','more','✨','1,025 prompts for Poila Boishakh.',1457),
+          ('kali-puja','Kali Puja','more','✨','1,025 prompts for Kali Puja.',1458),
+          ('jagaddhatri-puja','Jagaddhatri Puja','more','✨','1,025 prompts for Jagaddhatri Puja.',1459),
+          ('vishwakarma-puja','Vishwakarma Puja','more','✨','1,025 prompts for Vishwakarma Puja.',1460),
+          ('raja-parba','Raja Parba','more','✨','1,025 prompts for Raja Parba.',1461),
+          ('nuakhai','Nuakhai','more','✨','1,025 prompts for Nuakhai.',1462),
+          ('karma-parab','Karma Parab','more','✨','1,025 prompts for Karma Parab.',1463),
+          ('sarhul','Sarhul','more','✨','1,025 prompts for Sarhul.',1464),
+          ('sohrai','Sohrai','more','✨','1,025 prompts for Sohrai.',1465),
+          ('bandna-parab','Bandna Parab','more','✨','1,025 prompts for Bandna Parab.',1466),
+          ('tusu-parab','Tusu Parab','more','✨','1,025 prompts for Tusu Parab.',1467),
+          ('pola','Pola','more','✨','1,025 prompts for Pola.',1468),
+          ('nag-panchami','Nag Panchami','more','✨','1,025 prompts for Nag Panchami.',1469),
+          ('narali-purnima','Narali Purnima','more','✨','1,025 prompts for Narali Purnima.',1470),
+          ('shravan-somvar','Shravan Somvar','more','✨','1,025 prompts for Shravan Somvar.',1471),
+          ('nagoba-jatara','Nagoba Jatara','more','✨','1,025 prompts for Nagoba Jatara.',1472),
+          ('brahmotsavam','Brahmotsavam','more','✨','1,025 prompts for Brahmotsavam.',1473),
+          ('karthigai-deepam','Karthigai Deepam','create','🎨','1,025 prompts for Karthigai Deepam.',1474),
+          ('thai-pusam','Thai Pusam','more','✨','1,025 prompts for Thai Pusam.',1475) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave59_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('moatsu','bihu','ali-ai-ligang','ambubachi-mela','raas-mahotsav','charak-puja','poila-boishakh','kali-puja','jagaddhatri-puja','vishwakarma-puja','raja-parba','nuakhai','karma-parab','sarhul','sohrai','bandna-parab','tusu-parab','pola','nag-panchami','narali-purnima','shravan-somvar','nagoba-jatara','brahmotsavam','karthigai-deepam','thai-pusam');
+          COMMIT;
+          EOSQL
