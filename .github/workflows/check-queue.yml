@@ -1,4 +1,4 @@
-name: insert-wave-77
+name: insert-wave-244
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 77 category rows
+      - name: Insert Wave 244 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 77 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 244 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('health-inspector','Health Inspector','health-body','💪','1,025 prompts for Health Inspector.',1901),
-          ('sanitary-inspector','Sanitary Inspector','more','✨','1,025 prompts for Sanitary Inspector.',1902),
-          ('municipal-officer','Municipal Officer','more','✨','1,025 prompts for Municipal Officer.',1903),
-          ('panchayat-secretary','Panchayat Secretary','more','✨','1,025 prompts for Panchayat Secretary.',1904),
-          ('village-officer','Village Officer','more','✨','1,025 prompts for Village Officer.',1905),
-          ('tehsildar','Tehsildar','more','✨','1,025 prompts for Tehsildar.',1906),
-          ('patwari','Patwari','more','✨','1,025 prompts for Patwari.',1907),
-          ('revenue-inspector','Revenue Inspector','more','✨','1,025 prompts for Revenue Inspector.',1908),
-          ('secretariat-assistant','Secretariat Assistant','more','✨','1,025 prompts for Secretariat Assistant.',1909),
-          ('rto-inspector','RTO Inspector','more','✨','1,025 prompts for RTO Inspector.',1910),
-          ('motor-vehicle-inspector','Motor Vehicle Inspector','life','🌱','1,025 prompts for Motor Vehicle Inspector.',1911),
-          ('food-inspector','Food Inspector','food','🍳','1,025 prompts for Food Inspector.',1912),
-          ('drug-inspector','Drug Inspector','more','✨','1,025 prompts for Drug Inspector.',1913),
-          ('labour-inspector','Labour Inspector','more','✨','1,025 prompts for Labour Inspector.',1914),
-          ('factory-inspector','Factory Inspector','more','✨','1,025 prompts for Factory Inspector.',1915),
-          ('agriculture-officer','Agriculture Officer','more','✨','1,025 prompts for Agriculture Officer.',1916),
-          ('veterinary-officer','Veterinary Officer','more','✨','1,025 prompts for Veterinary Officer.',1917),
-          ('horticulture-officer','Horticulture Officer','more','✨','1,025 prompts for Horticulture Officer.',1918),
-          ('fisheries-officer','Fisheries Officer','more','✨','1,025 prompts for Fisheries Officer.',1919),
-          ('pwd-engineer','PWD Engineer','more','✨','1,025 prompts for PWD Engineer.',1920),
-          ('pwd-clerk','PWD Clerk','more','✨','1,025 prompts for PWD Clerk.',1921),
-          ('electricity-board-lineman','Electricity Board Lineman','home','🏠','1,025 prompts for Electricity Board Lineman.',1922),
-          ('electricity-board-clerk','Electricity Board Clerk','home','🏠','1,025 prompts for Electricity Board Clerk.',1923),
-          ('water-board-worker','Water Board Worker','more','✨','1,025 prompts for Water Board Worker.',1924),
-          ('road-transport-officer','Road Transport Officer','life','🌱','1,025 prompts for Road Transport Officer.',1925) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave77_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('health-inspector','sanitary-inspector','municipal-officer','panchayat-secretary','village-officer','tehsildar','patwari','revenue-inspector','secretariat-assistant','rto-inspector','motor-vehicle-inspector','food-inspector','drug-inspector','labour-inspector','factory-inspector','agriculture-officer','veterinary-officer','horticulture-officer','fisheries-officer','pwd-engineer','pwd-clerk','electricity-board-lineman','electricity-board-clerk','water-board-worker','road-transport-officer');
+          ('road-repair-complaint','Road Repair Complaint','home','🏠','1,025 prompts for Road Repair Complaint.',6076),
+          ('pothole-complaint','Pothole Complaint','more','✨','1,025 prompts for Pothole Complaint.',6077),
+          ('drainage-complaint','Drainage Complaint','more','✨','1,025 prompts for Drainage Complaint.',6078),
+          ('stray-dog-complaint','Stray Dog Complaint','more','✨','1,025 prompts for Stray Dog Complaint.',6079),
+          ('noise-complaint','Noise Complaint','more','✨','1,025 prompts for Noise Complaint.',6080),
+          ('encroachment-complaint','Encroachment Complaint','more','✨','1,025 prompts for Encroachment Complaint.',6081),
+          ('illegal-construction-complaint','Illegal Construction Complaint','work','💼','1,025 prompts for Illegal Construction Complaint.',6082),
+          ('cpgrams-grievance','CPGRAMS Grievance','more','✨','1,025 prompts for CPGRAMS Grievance.',6083),
+          ('cvc-complaint','CVC Complaint','more','✨','1,025 prompts for CVC Complaint.',6084),
+          ('lokpal-complaint','Lokpal Complaint','more','✨','1,025 prompts for Lokpal Complaint.',6085),
+          ('lokayukta-complaint','Lokayukta Complaint','more','✨','1,025 prompts for Lokayukta Complaint.',6086),
+          ('cvigil-complaint','cVIGIL Complaint','more','✨','1,025 prompts for cVIGIL Complaint.',6087),
+          ('voter-helpline','Voter Helpline','more','✨','1,025 prompts for Voter Helpline.',6088),
+          ('election-commission-services','Election Commission Services','more','✨','1,025 prompts for Election Commission Services.',6089),
+          ('municipal-corporation-services','Municipal Corporation Services','more','✨','1,025 prompts for Municipal Corporation Services.',6090),
+          ('gram-panchayat-services','Gram Panchayat Services','more','✨','1,025 prompts for Gram Panchayat Services.',6091),
+          ('contact-your-mla','Contact Your MLA','more','✨','1,025 prompts for Contact Your MLA.',6092),
+          ('lpg-new-connection','LPG New Connection','more','✨','1,025 prompts for LPG New Connection.',6093),
+          ('electricity-bill-complaint','Electricity Bill Complaint','home','🏠','1,025 prompts for Electricity Bill Complaint.',6094),
+          ('water-bill-payment','Water Bill Payment','more','✨','1,025 prompts for Water Bill Payment.',6095),
+          ('borewell-permission','Borewell Permission','more','✨','1,025 prompts for Borewell Permission.',6096),
+          ('tree-cutting-permission','Tree Cutting Permission','more','✨','1,025 prompts for Tree Cutting Permission.',6097),
+          ('pet-registration','Pet Registration','life','🌱','1,025 prompts for Pet Registration.',6098),
+          ('hawker-licence','Hawker Licence','more','✨','1,025 prompts for Hawker Licence.',6099),
+          ('fire-noc','Fire NOC','more','✨','1,025 prompts for Fire NOC.',6100) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave244_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('road-repair-complaint','pothole-complaint','drainage-complaint','stray-dog-complaint','noise-complaint','encroachment-complaint','illegal-construction-complaint','cpgrams-grievance','cvc-complaint','lokpal-complaint','lokayukta-complaint','cvigil-complaint','voter-helpline','election-commission-services','municipal-corporation-services','gram-panchayat-services','contact-your-mla','lpg-new-connection','electricity-bill-complaint','water-bill-payment','borewell-permission','tree-cutting-permission','pet-registration','hawker-licence','fire-noc');
           COMMIT;
           EOSQL
