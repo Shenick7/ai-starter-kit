@@ -1,0 +1,45 @@
+name: insert-wave-46
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 46 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 46 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('dolmades','Dolmades','more','✨','1,025 prompts for Dolmades.',1126),
+          ('saganaki','Saganaki','more','✨','1,025 prompts for Saganaki.',1127),
+          ('greek-salad','Greek Salad','more','✨','1,025 prompts for Greek Salad.',1128),
+          ('paella','Paella','more','✨','1,025 prompts for Paella.',1129),
+          ('tapas','Tapas','more','✨','1,025 prompts for Tapas.',1130),
+          ('gazpacho','Gazpacho','more','✨','1,025 prompts for Gazpacho.',1131),
+          ('tortilla-espanola','Tortilla Espanola','more','✨','1,025 prompts for Tortilla Espanola.',1132),
+          ('patatas-bravas','Patatas Bravas','more','✨','1,025 prompts for Patatas Bravas.',1133),
+          ('jamon-iberico','Jamon Iberico','more','✨','1,025 prompts for Jamon Iberico.',1134),
+          ('crema-catalana','Crema Catalana','more','✨','1,025 prompts for Crema Catalana.',1135),
+          ('churros','Churros','more','✨','1,025 prompts for Churros.',1136),
+          ('gambas-al-ajillo','Gambas al Ajillo','more','✨','1,025 prompts for Gambas al Ajillo.',1137),
+          ('fabada','Fabada','more','✨','1,025 prompts for Fabada.',1138),
+          ('croissant','Croissant','more','✨','1,025 prompts for Croissant.',1139),
+          ('ratatouille','Ratatouille','more','✨','1,025 prompts for Ratatouille.',1140),
+          ('coq-au-vin','Coq au Vin','more','✨','1,025 prompts for Coq au Vin.',1141),
+          ('bouillabaisse','Bouillabaisse','more','✨','1,025 prompts for Bouillabaisse.',1142),
+          ('crepes','Crepes','more','✨','1,025 prompts for Crepes.',1143),
+          ('macarons','Macarons','more','✨','1,025 prompts for Macarons.',1144),
+          ('quiche-lorraine','Quiche Lorraine','more','✨','1,025 prompts for Quiche Lorraine.',1145),
+          ('french-onion-soup','French Onion Soup','learn','📚','1,025 prompts for French Onion Soup.',1146),
+          ('beef-bourguignon','Beef Bourguignon','more','✨','1,025 prompts for Beef Bourguignon.',1147),
+          ('souffle','Souffle','more','✨','1,025 prompts for Souffle.',1148),
+          ('tarte-tatin','Tarte Tatin','create','🎨','1,025 prompts for Tarte Tatin.',1149),
+          ('madeleines','Madeleines','more','✨','1,025 prompts for Madeleines.',1150) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave46_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('dolmades','saganaki','greek-salad','paella','tapas','gazpacho','tortilla-espanola','patatas-bravas','jamon-iberico','crema-catalana','churros','gambas-al-ajillo','fabada','croissant','ratatouille','coq-au-vin','bouillabaisse','crepes','macarons','quiche-lorraine','french-onion-soup','beef-bourguignon','souffle','tarte-tatin','madeleines');
+          COMMIT;
+          EOSQL
