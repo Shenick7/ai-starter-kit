@@ -1,0 +1,45 @@
+name: insert-wave-290
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 290 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 290 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('lithography-art','Lithography Art','create','🎨','1,025 prompts for Lithography Art.',7226),
+          ('digital-painting','Digital Painting','create','🎨','1,025 prompts for Digital Painting.',7227),
+          ('anime-drawing','Anime Drawing','more','✨','1,025 prompts for Anime Drawing.',7228),
+          ('manga-drawing','Manga Drawing','more','✨','1,025 prompts for Manga Drawing.',7229),
+          ('caricature-drawing','Caricature Drawing','more','✨','1,025 prompts for Caricature Drawing.',7230),
+          ('landscape-painting','Landscape Painting','create','🎨','1,025 prompts for Landscape Painting.',7231),
+          ('still-life-painting','Still Life Painting','create','🎨','1,025 prompts for Still Life Painting.',7232),
+          ('abstract-painting','Abstract Painting','create','🎨','1,025 prompts for Abstract Painting.',7233),
+          ('impressionist-painting','Impressionist Painting','create','🎨','1,025 prompts for Impressionist Painting.',7234),
+          ('pop-art','Pop Art','create','🎨','1,025 prompts for Pop Art.',7235),
+          ('cubist-art','Cubist Art','create','🎨','1,025 prompts for Cubist Art.',7236),
+          ('surrealist-art','Surrealist Art','create','🎨','1,025 prompts for Surrealist Art.',7237),
+          ('folk-painting','Folk Painting','create','🎨','1,025 prompts for Folk Painting.',7238),
+          ('mughal-painting','Mughal Painting','create','🎨','1,025 prompts for Mughal Painting.',7239),
+          ('kangra-painting','Kangra Painting','create','🎨','1,025 prompts for Kangra Painting.',7240),
+          ('basohli-painting','Basohli Painting','create','🎨','1,025 prompts for Basohli Painting.',7241),
+          ('pahari-painting','Pahari Painting','create','🎨','1,025 prompts for Pahari Painting.',7242),
+          ('tikuli-art','Tikuli Art','create','🎨','1,025 prompts for Tikuli Art.',7243),
+          ('stone-sculpture','Stone Sculpture','more','✨','1,025 prompts for Stone Sculpture.',7244),
+          ('bronze-sculpture','Bronze Sculpture','more','✨','1,025 prompts for Bronze Sculpture.',7245),
+          ('terracotta-art','Terracotta Art','create','🎨','1,025 prompts for Terracotta Art.',7246),
+          ('soap-carving','Soap Carving','create','🎨','1,025 prompts for Soap Carving.',7247),
+          ('ice-sculpture','Ice Sculpture','more','✨','1,025 prompts for Ice Sculpture.',7248),
+          ('sand-sculpture','Sand Sculpture','more','✨','1,025 prompts for Sand Sculpture.',7249),
+          ('balloon-sculpture','Balloon Sculpture','more','✨','1,025 prompts for Balloon Sculpture.',7250) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave290_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('lithography-art','digital-painting','anime-drawing','manga-drawing','caricature-drawing','landscape-painting','still-life-painting','abstract-painting','impressionist-painting','pop-art','cubist-art','surrealist-art','folk-painting','mughal-painting','kangra-painting','basohli-painting','pahari-painting','tikuli-art','stone-sculpture','bronze-sculpture','terracotta-art','soap-carving','ice-sculpture','sand-sculpture','balloon-sculpture');
+          COMMIT;
+          EOSQL
