@@ -1,0 +1,45 @@
+name: insert-wave-23
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 23 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 23 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('unni-appam','Unni Appam','more','✨','1,025 prompts for Unni Appam.',551),
+          ('ada-pradhaman','Ada Pradhaman','more','✨','1,025 prompts for Ada Pradhaman.',552),
+          ('palada-payasam','Palada Payasam','more','✨','1,025 prompts for Palada Payasam.',553),
+          ('semiya-payasam','Semiya Payasam','more','✨','1,025 prompts for Semiya Payasam.',554),
+          ('parippu-payasam','Parippu Payasam','more','✨','1,025 prompts for Parippu Payasam.',555),
+          ('chakkai-pradhaman','Chakkai Pradhaman','more','✨','1,025 prompts for Chakkai Pradhaman.',556),
+          ('masala-dosa','Masala Dosa','more','✨','1,025 prompts for Masala Dosa.',557),
+          ('mysore-masala-dosa','Mysore Masala Dosa','more','✨','1,025 prompts for Mysore Masala Dosa.',558),
+          ('rava-dosa','Rava Dosa','more','✨','1,025 prompts for Rava Dosa.',559),
+          ('onion-dosa','Onion Dosa','more','✨','1,025 prompts for Onion Dosa.',560),
+          ('pesarattu','Pesarattu','more','✨','1,025 prompts for Pesarattu.',561),
+          ('adai','Adai','more','✨','1,025 prompts for Adai.',562),
+          ('uttapam','Uttapam','more','✨','1,025 prompts for Uttapam.',563),
+          ('idli','Idli','more','✨','1,025 prompts for Idli.',564),
+          ('rava-idli','Rava Idli','more','✨','1,025 prompts for Rava Idli.',565),
+          ('kotte-kadubu','Kotte Kadubu','more','✨','1,025 prompts for Kotte Kadubu.',566),
+          ('sannas','Sannas','more','✨','1,025 prompts for Sannas.',567),
+          ('appam','Appam','more','✨','1,025 prompts for Appam.',568),
+          ('idiyappam','Idiyappam','more','✨','1,025 prompts for Idiyappam.',569),
+          ('puttu','Puttu','more','✨','1,025 prompts for Puttu.',570),
+          ('kadala-curry','Kadala Curry','more','✨','1,025 prompts for Kadala Curry.',571),
+          ('egg-roast','Egg Roast','more','✨','1,025 prompts for Egg Roast.',572),
+          ('fish-molee','Fish Molee','more','✨','1,025 prompts for Fish Molee.',573),
+          ('meen-pulicherry','Meen Pulicherry','more','✨','1,025 prompts for Meen Pulicherry.',574),
+          ('karimeen-pollichathu','Karimeen Pollichathu','more','✨','1,025 prompts for Karimeen Pollichathu.',575) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave23_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('unni-appam','ada-pradhaman','palada-payasam','semiya-payasam','parippu-payasam','chakkai-pradhaman','masala-dosa','mysore-masala-dosa','rava-dosa','onion-dosa','pesarattu','adai','uttapam','idli','rava-idli','kotte-kadubu','sannas','appam','idiyappam','puttu','kadala-curry','egg-roast','fish-molee','meen-pulicherry','karimeen-pollichathu');
+          COMMIT;
+          EOSQL
