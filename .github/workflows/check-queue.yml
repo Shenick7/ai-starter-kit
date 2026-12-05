@@ -1,4 +1,4 @@
-name: insert-wave-156
+name: insert-wave-257
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 156 category rows
+      - name: Insert Wave 257 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 156 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 257 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('fractures','Fractures (Broken Bones)','more','✨','1,025 prompts for Fractures (Broken Bones).',3876),
-          ('plantar-fasciitis','Plantar Fasciitis','more','✨','1,025 prompts for Plantar Fasciitis.',3877),
-          ('pcos','PCOS','more','✨','1,025 prompts for PCOS.',3878),
-          ('menopause','Menopause','more','✨','1,025 prompts for Menopause.',3879),
-          ('perimenopause','Perimenopause','more','✨','1,025 prompts for Perimenopause.',3880),
-          ('menstrual-health','Menstrual Health','health-body','💪','1,025 prompts for Menstrual Health.',3881),
-          ('irregular-periods','Irregular Periods','more','✨','1,025 prompts for Irregular Periods.',3882),
-          ('period-pain','Period Pain','health-body','💪','1,025 prompts for Period Pain.',3883),
-          ('heavy-periods','Heavy Periods','more','✨','1,025 prompts for Heavy Periods.',3884),
-          ('pms','PMS','more','✨','1,025 prompts for PMS.',3885),
-          ('endometriosis','Endometriosis','more','✨','1,025 prompts for Endometriosis.',3886),
-          ('fibroids','Fibroids','more','✨','1,025 prompts for Fibroids.',3887),
-          ('ovarian-cysts','Ovarian Cysts','more','✨','1,025 prompts for Ovarian Cysts.',3888),
-          ('breast-health','Breast Health','health-body','💪','1,025 prompts for Breast Health.',3889),
-          ('cervical-health','Cervical Health','health-body','💪','1,025 prompts for Cervical Health.',3890),
-          ('vaginal-health','Vaginal Health','health-body','💪','1,025 prompts for Vaginal Health.',3891),
-          ('female-infertility','Female Infertility','more','✨','1,025 prompts for Female Infertility.',3892),
-          ('prostate-health','Prostate Health','health-body','💪','1,025 prompts for Prostate Health.',3893),
-          ('male-infertility','Male Infertility','more','✨','1,025 prompts for Male Infertility.',3894),
-          ('low-testosterone','Low Testosterone','more','✨','1,025 prompts for Low Testosterone.',3895),
-          ('erectile-dysfunction','Erectile Dysfunction','more','✨','1,025 prompts for Erectile Dysfunction.',3896),
-          ('premature-ejaculation','Premature Ejaculation','more','✨','1,025 prompts for Premature Ejaculation.',3897),
-          ('testicular-health','Testicular Health','health-body','💪','1,025 prompts for Testicular Health.',3898),
-          ('varicocele','Varicocele','more','✨','1,025 prompts for Varicocele.',3899),
-          ('andropause','Andropause (Male Menopause)','more','✨','1,025 prompts for Andropause (Male Menopause).',3900) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave156_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('fractures','plantar-fasciitis','pcos','menopause','perimenopause','menstrual-health','irregular-periods','period-pain','heavy-periods','pms','endometriosis','fibroids','ovarian-cysts','breast-health','cervical-health','vaginal-health','female-infertility','prostate-health','male-infertility','low-testosterone','erectile-dysfunction','premature-ejaculation','testicular-health','varicocele','andropause');
+          ('prioritising-tasks','Prioritising Tasks','more','✨','1,025 prompts for Prioritising Tasks.',6401),
+          ('to-do-lists','To-Do Lists','more','✨','1,025 prompts for To-Do Lists.',6402),
+          ('household-chores','Household Chores','more','✨','1,025 prompts for Household Chores.',6403),
+          ('chore-chart','Chore Chart','create','🎨','1,025 prompts for Chore Chart.',6404),
+          ('teen-chores','Teen Chores','more','✨','1,025 prompts for Teen Chores.',6405),
+          ('husband-wife-chores','Sharing Chores','more','✨','1,025 prompts for Sharing Chores.',6406),
+          ('cleaning-schedule','Cleaning Schedule','more','✨','1,025 prompts for Cleaning Schedule.',6407),
+          ('screen-free-evenings','Screen-Free Evenings','more','✨','1,025 prompts for Screen-Free Evenings.',6408),
+          ('morning-exercise-routine','Morning Exercise Routine','more','✨','1,025 prompts for Morning Exercise Routine.',6409),
+          ('family-walk','Family Walk','family','👨‍👩‍👧','1,025 prompts for Family Walk.',6410),
+          ('evening-tea-routine','Evening Tea Routine','more','✨','1,025 prompts for Evening Tea Routine.',6411),
+          ('meditation-routine','Meditation Routine','faith','🪔','1,025 prompts for Meditation Routine.',6412),
+          ('sleep-schedule','Sleep Schedule','health-body','💪','1,025 prompts for Sleep Schedule.',6413),
+          ('nap-routine','Nap Routine','more','✨','1,025 prompts for Nap Routine.',6414),
+          ('study-routine','Study Routine','more','✨','1,025 prompts for Study Routine.',6415),
+          ('homework-routine','Homework Routine','home','🏠','1,025 prompts for Homework Routine.',6416),
+          ('play-routine','Play Routine','more','✨','1,025 prompts for Play Routine.',6417),
+          ('bath-routine','Bath Routine','more','✨','1,025 prompts for Bath Routine.',6418),
+          ('hair-wash-routine','Hair Wash Routine','more','✨','1,025 prompts for Hair Wash Routine.',6419),
+          ('skincare-routine','Skincare Routine','more','✨','1,025 prompts for Skincare Routine.',6420),
+          ('self-care-routine','Self-Care Routine','more','✨','1,025 prompts for Self-Care Routine.',6421),
+          ('me-time','Me Time','more','✨','1,025 prompts for Me Time.',6422),
+          ('sunday-planning','Sunday Planning','more','✨','1,025 prompts for Sunday Planning.',6423),
+          ('monthly-budget-routine','Monthly Budget Routine','more','✨','1,025 prompts for Monthly Budget Routine.',6424),
+          ('bill-paying-routine','Bill Paying Routine','more','✨','1,025 prompts for Bill Paying Routine.',6425) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave257_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('prioritising-tasks','to-do-lists','household-chores','chore-chart','teen-chores','husband-wife-chores','cleaning-schedule','screen-free-evenings','morning-exercise-routine','family-walk','evening-tea-routine','meditation-routine','sleep-schedule','nap-routine','study-routine','homework-routine','play-routine','bath-routine','hair-wash-routine','skincare-routine','self-care-routine','me-time','sunday-planning','monthly-budget-routine','bill-paying-routine');
           COMMIT;
           EOSQL
