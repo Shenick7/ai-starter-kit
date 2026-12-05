@@ -1,11 +1,9 @@
-name: Insert 6 repaired category rows (one-off INSERT)
+name: Check stuck ingest queue rows (one-off READ ONLY)
 
-# One-off INSERT: add 6 repaired waves 2/3/4 categories (mishmi, kangri,
-# sindhi, adi, manipuri, nyishi) to prompt_categories. All pass auto-check
-# (exit 0, both modes) after repair but have no category rows, so
-# publish-one-category.py refuses them.
-# parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
-# Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
+# One-off READ ONLY: why are batches a88034ff (panch-kailash) and 2a922cac
+# (buddhist-circuit) stuck in ingest_queue.status=processing? The queue table
+# is ingest_queue (status, attempts, error, updated_at) — NOT ingest_batches.
+# Reads only. No writes. Temp branch only.
 # Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
@@ -14,23 +12,27 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-6repairs:
+  check-stuck-queue:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert 6 repaired category rows
+      - name: Check stuck queue rows
         run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('mishmi-language', 'Mishmi Language', 'learn', '🗣️', 'Learn the language spoken by Mishmi people in Arunachal Pradesh.', 99),
-          ('kangri-language', 'Kangri Language', 'learn', '🗣️', 'Learn the language spoken in the Kangra valley of Himachal Pradesh.', 32),
-          ('sindhi-language', 'Sindhi Language', 'learn', '🗣️', 'Learn the language of Sindh spoken by Sindhi families across India.', 55),
-          ('adi-language', 'Adi Language', 'learn', '🗣️', 'Learn the language spoken by Adi people in Arunachal Pradesh.', 98),
-          ('manipuri-language', 'Manipuri Language', 'learn', '🗣️', 'Learn the language of Manipur also known as Meitei.', 43),
-          ('nyishi-language', 'Nyishi Language', 'learn', '🗣️', 'Learn the language spoken by Nyishi people in Arunachal Pradesh.', 97)
-          ON CONFLICT (slug) DO NOTHING;
-          SELECT 'repairs6_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('mishmi-language','kangri-language','sindhi-language','adi-language','manipuri-language','nyishi-language');
-          SELECT 'repairs6_parents=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug IN ('mishmi-language','kangri-language','sindhi-language','adi-language','manipuri-language','nyishi-language') ORDER BY slug;
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
+          -- BEGIN READ ONLY
+          BEGIN READ ONLY;
+          SELECT 'queue_by_status=' || status || ':' || count(*) FROM ingest_queue GROUP BY status ORDER BY status;
+          SELECT 'stuck_a88034ff=' || batch_id || '|' || category || '|' || status || '|attempts=' || attempts || '|updated=' || updated_at || '|err=' || left(coalesce(error,''),150) FROM ingest_queue WHERE batch_id = 'a88034ff-10e3-46ba-a6af-1acf2824e9ab';
+          SELECT 'stuck_2a922cac=' || batch_id || '|' || category || '|' || status || '|attempts=' || attempts || '|updated=' || updated_at || '|err=' || left(coalesce(error,''),150) FROM ingest_queue WHERE batch_id = '2a922cac-61c7-448b-ae45-4bb27cc86fa8';
+          SELECT 'oldest_processing=' || batch_id || '|' || category || '|attempts=' || attempts || '|updated=' || updated_at FROM ingest_queue WHERE status = 'processing' ORDER BY updated_at ASC LIMIT 5;
+          SELECT 'max_attempts=' || batch_id || '|' || category || '|' || status || '|attempts=' || attempts || '|updated=' || updated_at FROM ingest_queue ORDER BY attempts DESC LIMIT 5;
+          SELECT 'failed_rows=' || count(*) FROM ingest_queue WHERE status = 'failed';
+          SELECT 'failed_sample=' || batch_id || '|' || category || '|err=' || left(coalesce(error,''),150) FROM ingest_queue WHERE status = 'failed' ORDER BY updated_at DESC LIMIT 3;
+          SELECT 'panch_live=' || count(*) FROM prompts WHERE category = 'panch-kailash';
+          SELECT 'buddh_live=' || count(*) FROM prompts WHERE category = 'buddhist-circuit';
+          SELECT 'prompts_rows=' || count(*) FROM prompts;
+          ROLLBACK;
+          -- END READ ONLY
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
