@@ -1,4 +1,4 @@
-name: insert-wave-85
+name: insert-wave-151
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 85 category rows
+      - name: Insert Wave 151 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 85 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 151 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('salesforce-developer','Salesforce Developer','more','✨','1,025 prompts for Salesforce Developer.',2101),
-          ('sap-consultant','SAP Consultant','more','✨','1,025 prompts for SAP Consultant.',2102),
-          ('oracle-dba','Oracle DBA','more','✨','1,025 prompts for Oracle DBA.',2103),
-          ('sql-developer','SQL Developer','more','✨','1,025 prompts for SQL Developer.',2104),
-          ('power-bi-developer','Power BI Developer','more','✨','1,025 prompts for Power BI Developer.',2105),
-          ('tableau-developer','Tableau Developer','more','✨','1,025 prompts for Tableau Developer.',2106),
-          ('etl-developer','ETL Developer','more','✨','1,025 prompts for ETL Developer.',2107),
-          ('big-data-engineer','Big Data Engineer','more','✨','1,025 prompts for Big Data Engineer.',2108),
-          ('prompt-engineer','Prompt Engineer','more','✨','1,025 prompts for Prompt Engineer.',2109),
-          ('ai-trainer','AI Trainer','more','✨','1,025 prompts for AI Trainer.',2110),
-          ('chatbot-developer','Chatbot Developer','more','✨','1,025 prompts for Chatbot Developer.',2111),
-          ('automation-engineer','Automation Engineer','more','✨','1,025 prompts for Automation Engineer.',2112),
-          ('rpa-developer','RPA Developer','more','✨','1,025 prompts for RPA Developer.',2113),
-          ('erp-consultant','ERP Consultant','more','✨','1,025 prompts for ERP Consultant.',2114),
-          ('crm-consultant','CRM Consultant','more','✨','1,025 prompts for CRM Consultant.',2115),
-          ('it-auditor','IT Auditor','more','✨','1,025 prompts for IT Auditor.',2116),
-          ('compliance-analyst','Compliance Analyst','more','✨','1,025 prompts for Compliance Analyst.',2117),
-          ('risk-analyst','Risk Analyst','more','✨','1,025 prompts for Risk Analyst.',2118),
-          ('fintech-developer','Fintech Developer','more','✨','1,025 prompts for Fintech Developer.',2119),
-          ('edtech-developer','EdTech Developer','more','✨','1,025 prompts for EdTech Developer.',2120),
-          ('healthtech-developer','HealthTech Developer','health-body','💪','1,025 prompts for HealthTech Developer.',2121),
-          ('agritech-developer','AgriTech Developer','more','✨','1,025 prompts for AgriTech Developer.',2122),
-          ('game-tester','Game Tester','more','✨','1,025 prompts for Game Tester.',2123),
-          ('esports-player','Esports Player','life','🌱','1,025 prompts for Esports Player.',2124),
-          ('streamer','Streamer','more','✨','1,025 prompts for Streamer.',2125) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave85_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('salesforce-developer','sap-consultant','oracle-dba','sql-developer','power-bi-developer','tableau-developer','etl-developer','big-data-engineer','prompt-engineer','ai-trainer','chatbot-developer','automation-engineer','rpa-developer','erp-consultant','crm-consultant','it-auditor','compliance-analyst','risk-analyst','fintech-developer','edtech-developer','healthtech-developer','agritech-developer','game-tester','esports-player','streamer');
+          ('seed-saving','Seed Saving','more','✨','1,025 prompts for Seed Saving.',3751),
+          ('plant-propagation','Plant Propagation','more','✨','1,025 prompts for Plant Propagation.',3752),
+          ('topiary','Topiary','more','✨','1,025 prompts for Topiary.',3753),
+          ('rock-gardens','Rock Gardens','home','🏠','1,025 prompts for Rock Gardens.',3754),
+          ('butterfly-gardening','Butterfly Gardening','home','🏠','1,025 prompts for Butterfly Gardening.',3755),
+          ('water-gardens','Water Gardens','home','🏠','1,025 prompts for Water Gardens.',3756),
+          ('fairy-gardens','Fairy Gardens','home','🏠','1,025 prompts for Fairy Gardens.',3757),
+          ('vertical-gardening','Vertical Gardening','home','🏠','1,025 prompts for Vertical Gardening.',3758),
+          ('kokedama','Kokedama','more','✨','1,025 prompts for Kokedama.',3759),
+          ('leaf-pressing','Leaf Pressing','more','✨','1,025 prompts for Leaf Pressing.',3760),
+          ('flower-pressing','Flower Pressing','create','🎨','1,025 prompts for Flower Pressing.',3761),
+          ('wildflower-identification','Wildflower Identification','create','🎨','1,025 prompts for Wildflower Identification.',3762),
+          ('tree-identification','Tree Identification','more','✨','1,025 prompts for Tree Identification.',3763),
+          ('mushroom-foraging','Mushroom Foraging','more','✨','1,025 prompts for Mushroom Foraging.',3764),
+          ('food-tasting','Food Tasting','food','🍳','1,025 prompts for Food Tasting.',3765),
+          ('cheese-tasting','Cheese Tasting','more','✨','1,025 prompts for Cheese Tasting.',3766),
+          ('chocolate-tasting','Chocolate Tasting','more','✨','1,025 prompts for Chocolate Tasting.',3767),
+          ('tea-tasting','Tea Tasting','more','✨','1,025 prompts for Tea Tasting.',3768),
+          ('coffee-tasting','Coffee Tasting','more','✨','1,025 prompts for Coffee Tasting.',3769),
+          ('spice-tasting','Spice Tasting','food','🍳','1,025 prompts for Spice Tasting.',3770),
+          ('mango-tasting','Mango Tasting','more','✨','1,025 prompts for Mango Tasting.',3771),
+          ('street-food-tasting','Street Food Tasting','food','🍳','1,025 prompts for Street Food Tasting.',3772),
+          ('ice-cream-tasting','Ice Cream Tasting','more','✨','1,025 prompts for Ice Cream Tasting.',3773),
+          ('potluck-hosting','Potluck Hosting','more','✨','1,025 prompts for Potluck Hosting.',3774),
+          ('dessert-tasting','Dessert Tasting','more','✨','1,025 prompts for Dessert Tasting.',3775) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave151_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('seed-saving','plant-propagation','topiary','rock-gardens','butterfly-gardening','water-gardens','fairy-gardens','vertical-gardening','kokedama','leaf-pressing','flower-pressing','wildflower-identification','tree-identification','mushroom-foraging','food-tasting','cheese-tasting','chocolate-tasting','tea-tasting','coffee-tasting','spice-tasting','mango-tasting','street-food-tasting','ice-cream-tasting','potluck-hosting','dessert-tasting');
           COMMIT;
           EOSQL
