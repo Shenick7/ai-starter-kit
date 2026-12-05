@@ -1,0 +1,45 @@
+name: insert-wave-230
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 230 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 230 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('lump-sum-investing','Lump Sum Investing Basics','money','💰','1,025 prompts for Lump Sum Investing Basics.',5726),
+          ('blue-chip-stocks','Blue Chip Stocks Basics','more','✨','1,025 prompts for Blue Chip Stocks Basics.',5727),
+          ('penny-stocks','Penny Stocks Basics','more','✨','1,025 prompts for Penny Stocks Basics.',5728),
+          ('dividend-stocks','Dividend Stocks Basics','more','✨','1,025 prompts for Dividend Stocks Basics.',5729),
+          ('growth-stocks','Growth Stocks Basics','more','✨','1,025 prompts for Growth Stocks Basics.',5730),
+          ('value-stocks','Value Stocks Basics','more','✨','1,025 prompts for Value Stocks Basics.',5731),
+          ('ipo-investing','IPO Investing Basics','money','💰','1,025 prompts for IPO Investing Basics.',5732),
+          ('intraday-trading','Intraday Trading Basics','more','✨','1,025 prompts for Intraday Trading Basics.',5733),
+          ('swing-trading','Swing Trading Basics','more','✨','1,025 prompts for Swing Trading Basics.',5734),
+          ('positional-trading','Positional Trading Basics','more','✨','1,025 prompts for Positional Trading Basics.',5735),
+          ('futures-trading','Futures Trading Basics','more','✨','1,025 prompts for Futures Trading Basics.',5736),
+          ('commodity-trading','Commodity Trading Basics','more','✨','1,025 prompts for Commodity Trading Basics.',5737),
+          ('currency-trading','Currency Trading Basics','more','✨','1,025 prompts for Currency Trading Basics.',5738),
+          ('nifty-investing','Nifty Investing Basics','money','💰','1,025 prompts for Nifty Investing Basics.',5739),
+          ('sensex-investing','Sensex Investing Basics','money','💰','1,025 prompts for Sensex Investing Basics.',5740),
+          ('stock-screening','Stock Screening Basics','more','✨','1,025 prompts for Stock Screening Basics.',5741),
+          ('fundamental-analysis','Fundamental Analysis Basics','health-body','💪','1,025 prompts for Fundamental Analysis Basics.',5742),
+          ('technical-analysis','Technical Analysis Basics','more','✨','1,025 prompts for Technical Analysis Basics.',5743),
+          ('candlestick-patterns','Candlestick Patterns Basics','create','🎨','1,025 prompts for Candlestick Patterns Basics.',5744),
+          ('portfolio-diversification','Portfolio Diversification Basics','more','✨','1,025 prompts for Portfolio Diversification Basics.',5745),
+          ('asset-allocation','Asset Allocation Basics','more','✨','1,025 prompts for Asset Allocation Basics.',5746),
+          ('risk-tolerance','Risk Tolerance Basics','more','✨','1,025 prompts for Risk Tolerance Basics.',5747),
+          ('rupee-cost-averaging','Rupee Cost Averaging Basics','more','✨','1,025 prompts for Rupee Cost Averaging Basics.',5748),
+          ('demat-account','Demat Account Guide','money','💰','1,025 prompts for Demat Account Guide.',5749),
+          ('trading-account','Trading Account Guide','money','💰','1,025 prompts for Trading Account Guide.',5750) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave230_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('lump-sum-investing','blue-chip-stocks','penny-stocks','dividend-stocks','growth-stocks','value-stocks','ipo-investing','intraday-trading','swing-trading','positional-trading','futures-trading','commodity-trading','currency-trading','nifty-investing','sensex-investing','stock-screening','fundamental-analysis','technical-analysis','candlestick-patterns','portfolio-diversification','asset-allocation','risk-tolerance','rupee-cost-averaging','demat-account','trading-account');
+          COMMIT;
+          EOSQL
