@@ -1,0 +1,45 @@
+name: insert-wave-26
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 26 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 26 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('adhirasam','Adhirasam','more','✨','1,025 prompts for Adhirasam.',626),
+          ('murukku-thenkuzhal','Thenkuzhal Murukku','more','✨','1,025 prompts for Thenkuzhal Murukku.',627),
+          ('kara-boondhi','Kara Boondhi','more','✨','1,025 prompts for Kara Boondhi.',628),
+          ('mixture','Mixture','more','✨','1,025 prompts for Mixture.',629),
+          ('karasev','Karasev','more','✨','1,025 prompts for Karasev.',630),
+          ('omapodi','Omapodi','more','✨','1,025 prompts for Omapodi.',631),
+          ('paruppu-vadai','Paruppu Vadai','more','✨','1,025 prompts for Paruppu Vadai.',632),
+          ('keera-vadai','Keera Vadai','more','✨','1,025 prompts for Keera Vadai.',633),
+          ('medu-vada','Medu Vada','more','✨','1,025 prompts for Medu Vada.',634),
+          ('curd-vada','Curd Vada','more','✨','1,025 prompts for Curd Vada.',635),
+          ('rasam-vada','Rasam Vada','more','✨','1,025 prompts for Rasam Vada.',636),
+          ('sambar-vada','Sambar Vada','more','✨','1,025 prompts for Sambar Vada.',637),
+          ('bonda','Bonda','more','✨','1,025 prompts for Bonda.',638),
+          ('kuzhi-paniyaram','Kuzhi Paniyaram','more','✨','1,025 prompts for Kuzhi Paniyaram.',639),
+          ('paniyaram-sweet','Sweet Paniyaram','food','🍳','1,025 prompts for Sweet Paniyaram.',640),
+          ('pori-urundai','Pori Urundai','more','✨','1,025 prompts for Pori Urundai.',641),
+          ('kadalai-mittai','Kadalai Mittai','more','✨','1,025 prompts for Kadalai Mittai.',642),
+          ('therattipal','Therattipal','more','✨','1,025 prompts for Therattipal.',643),
+          ('paal-payasam','Paal Payasam','more','✨','1,025 prompts for Paal Payasam.',644),
+          ('shorshe-ilish','Shorshe Ilish','more','✨','1,025 prompts for Shorshe Ilish.',645),
+          ('ilish-paturi','Ilish Paturi','more','✨','1,025 prompts for Ilish Paturi.',646),
+          ('machher-jhol','Machher Jhol','more','✨','1,025 prompts for Machher Jhol.',647),
+          ('chingri-malai-curry','Chingri Malai Curry','more','✨','1,025 prompts for Chingri Malai Curry.',648),
+          ('kosha-mangsho','Kosha Mangsho','more','✨','1,025 prompts for Kosha Mangsho.',649),
+          ('aloo-posto','Aloo Posto','more','✨','1,025 prompts for Aloo Posto.',650) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave26_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('adhirasam','murukku-thenkuzhal','kara-boondhi','mixture','karasev','omapodi','paruppu-vadai','keera-vadai','medu-vada','curd-vada','rasam-vada','sambar-vada','bonda','kuzhi-paniyaram','paniyaram-sweet','pori-urundai','kadalai-mittai','therattipal','paal-payasam','shorshe-ilish','ilish-paturi','machher-jhol','chingri-malai-curry','kosha-mangsho','aloo-posto');
+          COMMIT;
+          EOSQL
