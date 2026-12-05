@@ -1,4 +1,4 @@
-name: insert-wave-74
+name: insert-wave-241
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 74 category rows
+      - name: Insert Wave 241 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 74 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 241 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('isha-foundation','Isha Foundation','more','✨','1,025 prompts for Isha Foundation.',1826),
-          ('brahma-kumaris','Brahma Kumaris','more','✨','1,025 prompts for Brahma Kumaris.',1827),
-          ('radha-soami','Radha Soami','more','✨','1,025 prompts for Radha Soami.',1828),
-          ('nirankari','Nirankari','more','✨','1,025 prompts for Nirankari.',1829),
-          ('swaminarayan-sampradaya','Swaminarayan Sampradaya','more','✨','1,025 prompts for Swaminarayan Sampradaya.',1830),
-          ('pushtimarg','Pushtimarg','more','✨','1,025 prompts for Pushtimarg.',1831),
-          ('kabir-panth','Kabir Panth','more','✨','1,025 prompts for Kabir Panth.',1832),
-          ('sufism','Sufism','more','✨','1,025 prompts for Sufism.',1833),
-          ('ias-officer','IAS Officer','more','✨','1,025 prompts for IAS Officer.',1834),
-          ('ips-officer','IPS Officer','more','✨','1,025 prompts for IPS Officer.',1835),
-          ('ifs-diplomat','IFS Diplomat','more','✨','1,025 prompts for IFS Diplomat.',1836),
-          ('irs-officer','IRS Officer','more','✨','1,025 prompts for IRS Officer.',1837),
-          ('indian-forest-service','Indian Forest Service','more','✨','1,025 prompts for Indian Forest Service.',1838),
-          ('ssc-cgl-officer','SSC CGL Officer','more','✨','1,025 prompts for SSC CGL Officer.',1839),
-          ('ssc-chsl-clerk','SSC CHSL Clerk','more','✨','1,025 prompts for SSC CHSL Clerk.',1840),
-          ('ssc-mts','SSC MTS Staff','more','✨','1,025 prompts for SSC MTS Staff.',1841),
-          ('ssc-stenographer','SSC Stenographer','more','✨','1,025 prompts for SSC Stenographer.',1842),
-          ('ssc-gd-constable','SSC GD Constable','more','✨','1,025 prompts for SSC GD Constable.',1843),
-          ('rbi-grade-b','RBI Grade B Officer','more','✨','1,025 prompts for RBI Grade B Officer.',1844),
-          ('rbi-assistant','RBI Assistant','more','✨','1,025 prompts for RBI Assistant.',1845),
-          ('nabard-officer','NABARD Officer','more','✨','1,025 prompts for NABARD Officer.',1846),
-          ('sebi-officer','SEBI Officer','more','✨','1,025 prompts for SEBI Officer.',1847),
-          ('lic-ado','LIC ADO','more','✨','1,025 prompts for LIC ADO.',1848),
-          ('lic-agent','LIC Agent','more','✨','1,025 prompts for LIC Agent.',1849),
-          ('bank-po','Bank Probationary Officer','more','✨','1,025 prompts for Bank Probationary Officer.',1850) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave74_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('isha-foundation','brahma-kumaris','radha-soami','nirankari','swaminarayan-sampradaya','pushtimarg','kabir-panth','sufism','ias-officer','ips-officer','ifs-diplomat','irs-officer','indian-forest-service','ssc-cgl-officer','ssc-chsl-clerk','ssc-mts','ssc-stenographer','ssc-gd-constable','rbi-grade-b','rbi-assistant','nabard-officer','sebi-officer','lic-ado','lic-agent','bank-po');
+          ('telangana-dalit-bandhu','Dalit Bandhu','more','✨','1,025 prompts for Dalit Bandhu.',6001),
+          ('rajasthan-palanhar','Palanhar Yojana','more','✨','1,025 prompts for Palanhar Yojana.',6002),
+          ('haryana-ladli-samajik','Ladli Samajik Bhata','more','✨','1,025 prompts for Ladli Samajik Bhata.',6003),
+          ('chhattisgarh-mukhyamantri-kanya-vivah','Mukhyamantri Kanya Vivah','more','✨','1,025 prompts for Mukhyamantri Kanya Vivah.',6004),
+          ('himachal-sahara-yojana','Sahara Yojana','more','✨','1,025 prompts for Sahara Yojana.',6005),
+          ('uttarakhand-nanda-gaura','Nanda Gaura Yojana','more','✨','1,025 prompts for Nanda Gaura Yojana.',6006),
+          ('goa-griha-aadhar','Griha Aadhar','more','✨','1,025 prompts for Griha Aadhar.',6007),
+          ('delhi-farishtey','Farishtey Scheme','more','✨','1,025 prompts for Farishtey Scheme.',6008),
+          ('karnataka-bhagyalakshmi','Bhagyalakshmi','more','✨','1,025 prompts for Bhagyalakshmi.',6009),
+          ('delhi-ladli-scheme','Delhi Ladli Scheme','more','✨','1,025 prompts for Delhi Ladli Scheme.',6010),
+          ('madhya-pradesh-sambal','Sambal Yojana','more','✨','1,025 prompts for Sambal Yojana.',6011),
+          ('rajasthan-mukhyamantri-anuprati','Mukhyamantri Anuprati','more','✨','1,025 prompts for Mukhyamantri Anuprati.',6012),
+          ('up-mukhyamantri-samuhik-vivah','Mukhyamantri Samuhik Vivah','more','✨','1,025 prompts for Mukhyamantri Samuhik Vivah.',6013),
+          ('gujarat-vahli-dikri','Vahli Dikri Yojana','more','✨','1,025 prompts for Vahli Dikri Yojana.',6014),
+          ('odisha-madhu-babu-pension','Madhu Babu Pension','more','✨','1,025 prompts for Madhu Babu Pension.',6015),
+          ('bihar-mukhyamantri-vridhjan-pension','Mukhyamantri Vridhjan Pension','more','✨','1,025 prompts for Mukhyamantri Vridhjan Pension.',6016),
+          ('assam-atal-amrit-abhiyan','Atal Amrit Abhiyan','more','✨','1,025 prompts for Atal Amrit Abhiyan.',6017),
+          ('west-bengal-swasthya-sathi','Swasthya Sathi','more','✨','1,025 prompts for Swasthya Sathi.',6018),
+          ('kerala-karunya','Karunya','more','✨','1,025 prompts for Karunya.',6019),
+          ('telangana-aasara-pensions','Aasara Pensions','more','✨','1,025 prompts for Aasara Pensions.',6020),
+          ('andhra-ysr-cheyutha','YSR Cheyutha','more','✨','1,025 prompts for YSR Cheyutha.',6021),
+          ('andhra-ysr-aasara','YSR Aasara','more','✨','1,025 prompts for YSR Aasara.',6022),
+          ('maharashtra-majhi-kanya-bhagyashree','Majhi Kanya Bhagyashree','more','✨','1,025 prompts for Majhi Kanya Bhagyashree.',6023),
+          ('haryana-aapki-beti-hamari-beti','Aapki Beti Hamari Beti','more','✨','1,025 prompts for Aapki Beti Hamari Beti.',6024),
+          ('punjab-ashirwad-scheme','Ashirwad Scheme','more','✨','1,025 prompts for Ashirwad Scheme.',6025) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave241_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('telangana-dalit-bandhu','rajasthan-palanhar','haryana-ladli-samajik','chhattisgarh-mukhyamantri-kanya-vivah','himachal-sahara-yojana','uttarakhand-nanda-gaura','goa-griha-aadhar','delhi-farishtey','karnataka-bhagyalakshmi','delhi-ladli-scheme','madhya-pradesh-sambal','rajasthan-mukhyamantri-anuprati','up-mukhyamantri-samuhik-vivah','gujarat-vahli-dikri','odisha-madhu-babu-pension','bihar-mukhyamantri-vridhjan-pension','assam-atal-amrit-abhiyan','west-bengal-swasthya-sathi','kerala-karunya','telangana-aasara-pensions','andhra-ysr-cheyutha','andhra-ysr-aasara','maharashtra-majhi-kanya-bhagyashree','haryana-aapki-beti-hamari-beti','punjab-ashirwad-scheme');
           COMMIT;
           EOSQL
