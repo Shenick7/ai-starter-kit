@@ -1,0 +1,45 @@
+name: insert-wave-40
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 40 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 40 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('hungarian-cuisine','Hungarian Cooking','food','🍳','1,025 prompts for Hungarian Cooking.',976),
+          ('romanian-cuisine','Romanian Cooking','food','🍳','1,025 prompts for Romanian Cooking.',977),
+          ('bulgarian-cuisine','Bulgarian Cooking','food','🍳','1,025 prompts for Bulgarian Cooking.',978),
+          ('croatian-cuisine','Croatian Cooking','food','🍳','1,025 prompts for Croatian Cooking.',979),
+          ('serbian-cuisine','Serbian Cooking','food','🍳','1,025 prompts for Serbian Cooking.',980),
+          ('portuguese-cuisine','Portuguese Cooking','food','🍳','1,025 prompts for Portuguese Cooking.',981),
+          ('dutch-cuisine','Dutch Cooking','food','🍳','1,025 prompts for Dutch Cooking.',982),
+          ('belgian-cuisine','Belgian Cooking','food','🍳','1,025 prompts for Belgian Cooking.',983),
+          ('swiss-cuisine','Swiss Cooking','food','🍳','1,025 prompts for Swiss Cooking.',984),
+          ('austrian-cuisine','Austrian Cooking','food','🍳','1,025 prompts for Austrian Cooking.',985),
+          ('swedish-cuisine','Swedish Cooking','food','🍳','1,025 prompts for Swedish Cooking.',986),
+          ('norwegian-cuisine','Norwegian Cooking','food','🍳','1,025 prompts for Norwegian Cooking.',987),
+          ('danish-cuisine','Danish Cooking','food','🍳','1,025 prompts for Danish Cooking.',988),
+          ('finnish-cuisine','Finnish Cooking','food','🍳','1,025 prompts for Finnish Cooking.',989),
+          ('irish-cuisine','Irish Cooking','food','🍳','1,025 prompts for Irish Cooking.',990),
+          ('scottish-cuisine','Scottish Cooking','food','🍳','1,025 prompts for Scottish Cooking.',991),
+          ('australian-cuisine','Australian Cooking','food','🍳','1,025 prompts for Australian Cooking.',992),
+          ('new-zealand-cuisine','New Zealand Cooking','food','🍳','1,025 prompts for New Zealand Cooking.',993),
+          ('iranian-cuisine','Iranian Cooking','food','🍳','1,025 prompts for Iranian Cooking.',994),
+          ('afghan-cuisine','Afghan Cooking','food','🍳','1,025 prompts for Afghan Cooking.',995),
+          ('pakistani-cuisine','Pakistani Cooking','food','🍳','1,025 prompts for Pakistani Cooking.',996),
+          ('bangladeshi-cuisine','Bangladeshi Cooking','food','🍳','1,025 prompts for Bangladeshi Cooking.',997),
+          ('iraqi-cuisine','Iraqi Cooking','food','🍳','1,025 prompts for Iraqi Cooking.',998),
+          ('syrian-cuisine','Syrian Cooking','food','🍳','1,025 prompts for Syrian Cooking.',999),
+          ('jordanian-cuisine','Jordanian Cooking','food','🍳','1,025 prompts for Jordanian Cooking.',1000) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave40_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('hungarian-cuisine','romanian-cuisine','bulgarian-cuisine','croatian-cuisine','serbian-cuisine','portuguese-cuisine','dutch-cuisine','belgian-cuisine','swiss-cuisine','austrian-cuisine','swedish-cuisine','norwegian-cuisine','danish-cuisine','finnish-cuisine','irish-cuisine','scottish-cuisine','australian-cuisine','new-zealand-cuisine','iranian-cuisine','afghan-cuisine','pakistani-cuisine','bangladeshi-cuisine','iraqi-cuisine','syrian-cuisine','jordanian-cuisine');
+          COMMIT;
+          EOSQL
