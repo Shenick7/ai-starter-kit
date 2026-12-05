@@ -1,8 +1,8 @@
-name: Insert toda repaired category row (one-off INSERT)
+name: Insert gondi repaired category row (one-off INSERT)
 
-# One-off INSERT: add repaired wave-4 category toda-language to
+# One-off INSERT: add repaired wave-2 category gondi-language to
 # prompt_categories. Passes auto-check (exit 0, both modes, max Jaccard
-# 0.4921) after repair but has no category row, so
+# 0.3279) after repair but has no category row, so
 # publish-one-category.py refuses it.
 # parent_slug 'learn' per groupForSlug (all -language slugs map to learn).
 # Uses ON CONFLICT DO NOTHING so re-running is safe. Temp branch only.
@@ -14,18 +14,18 @@ on:
       - check-queue-20261203
 
 jobs:
-  insert-toda:
+  insert-gondi:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert toda repaired category row
+      - name: Insert gondi repaired category row
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 << 'SQL'
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('toda-language', 'Toda Language', 'learn', '🗣️', 'Learn the Nilgiri tribal language spoken by Toda people in Tamil Nadu.', 76)
+          ('gondi-language', 'Gondi Language', 'learn', '🗣️', 'Learn the tribal language spoken by Gond people across central India.', 26)
           ON CONFLICT (slug) DO NOTHING;
-          SELECT 'toda_inserted=' || count(*) FROM prompt_categories WHERE slug = 'toda-language';
-          SELECT 'toda_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'toda-language';
+          SELECT 'gondi_inserted=' || count(*) FROM prompt_categories WHERE slug = 'gondi-language';
+          SELECT 'gondi_parent=' || slug || ':' || parent_slug FROM prompt_categories WHERE slug = 'gondi-language';
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
