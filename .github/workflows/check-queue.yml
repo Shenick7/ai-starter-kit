@@ -1,0 +1,41 @@
+name: refresh-stats
+
+# Generic stats refresh. Lives on the ops branch (not main).
+# Dispatched by the campaign sweeper (at most hourly, only when uploads have
+# drained but /api/health has not moved) with: gh workflow run refresh-stats.yml --ref ops
+# Recomputes prompt_stats (total/free) and per-category prompt_count / free_count
+# from the prompts table — the same SQL the live code runs in
+# refreshPromptStats / refreshCategoryCounts (lib/prompt-schema.ts).
+# Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+
+on:
+  workflow_dispatch:
+
+jobs:
+  refresh-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh prompt_stats + category counts
+        run: |
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
+          BEGIN;
+          insert into prompt_stats (id, total_count, free_count)
+          select 1, count(*), count(*) filter (where is_free) from prompts where not retired
+          on conflict (id) do update set
+            total_count = excluded.total_count,
+            free_count = excluded.free_count,
+            updated_at = now();
+          update prompt_categories c set
+            prompt_count = coalesce(s.n, 0),
+            free_count = coalesce(s.f, 0)
+          from (
+            select category, count(*)::int as n, count(*) filter (where is_free)::int as f
+            from prompts where not retired group by category
+          ) s
+          where c.parent_slug is not null and c.slug = s.category;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'prompts_live=' || count(*) FROM prompts WHERE NOT retired;
+          COMMIT;
+          SQL
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
