@@ -1,0 +1,45 @@
+name: insert-wave-303
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 303 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 303 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('stage-lighting','Stage Lighting','more','✨','1,025 prompts for Stage Lighting.',7551),
+          ('backstage-crafts','Backstage Crafts','more','✨','1,025 prompts for Backstage Crafts.',7552),
+          ('opera','Opera','more','✨','1,025 prompts for Opera.',7553),
+          ('broadway-musicals','Broadway Musicals','create','🎨','1,025 prompts for Broadway Musicals.',7554),
+          ('dance-drama','Dance Drama','create','🎨','1,025 prompts for Dance Drama.',7555),
+          ('folk-theatre','Folk Theatre','more','✨','1,025 prompts for Folk Theatre.',7556),
+          ('childrens-theatre','Children''s Theatre','more','✨','1,025 prompts for Children''s Theatre.',7557),
+          ('theatre-festivals','Theatre Festivals','faith','🪔','1,025 prompts for Theatre Festivals.',7558),
+          ('drama-competitions','Drama Competitions','life','🌱','1,025 prompts for Drama Competitions.',7559),
+          ('skits','Skits','more','✨','1,025 prompts for Skits.',7560),
+          ('tableau','Tableau','more','✨','1,025 prompts for Tableau.',7561),
+          ('experimental-theatre','Experimental Theatre','health-body','💪','1,025 prompts for Experimental Theatre.',7562),
+          ('mimicry','Mimicry','more','✨','1,025 prompts for Mimicry.',7563),
+          ('comedy-shows','Comedy Shows','more','✨','1,025 prompts for Comedy Shows.',7564),
+          ('satire','Satire','more','✨','1,025 prompts for Satire.',7565),
+          ('roast-comedy','Roast Comedy','more','✨','1,025 prompts for Roast Comedy.',7566),
+          ('observational-comedy','Observational Comedy','more','✨','1,025 prompts for Observational Comedy.',7567),
+          ('sketch-comedy','Sketch Comedy','more','✨','1,025 prompts for Sketch Comedy.',7568),
+          ('comic-timing','Comic Timing','more','✨','1,025 prompts for Comic Timing.',7569),
+          ('hasya-kavi-sammelan','Hasya Kavi Sammelan','more','✨','1,025 prompts for Hasya Kavi Sammelan.',7570),
+          ('comedy-writing','Comedy Writing','work','💼','1,025 prompts for Comedy Writing.',7571),
+          ('prank-videos','Prank Videos','create','🎨','1,025 prompts for Prank Videos.',7572),
+          ('meme-culture','Meme Culture','more','✨','1,025 prompts for Meme Culture.',7573),
+          ('spoken-word-poetry','Spoken Word Poetry','more','✨','1,025 prompts for Spoken Word Poetry.',7574),
+          ('open-mic-nights','Open Mic Nights','more','✨','1,025 prompts for Open Mic Nights.',7575) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave303_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('stage-lighting','backstage-crafts','opera','broadway-musicals','dance-drama','folk-theatre','childrens-theatre','theatre-festivals','drama-competitions','skits','tableau','experimental-theatre','mimicry','comedy-shows','satire','roast-comedy','observational-comedy','sketch-comedy','comic-timing','hasya-kavi-sammelan','comedy-writing','prank-videos','meme-culture','spoken-word-poetry','open-mic-nights');
+          COMMIT;
+          EOSQL
