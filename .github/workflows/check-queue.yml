@@ -1,0 +1,45 @@
+name: insert-wave-227
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 227 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 227 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('business-model-canvas','Business Model Canvas','work','💼','1,025 prompts for Business Model Canvas.',5651),
+          ('revenue-model','Revenue Model Basics','more','✨','1,025 prompts for Revenue Model Basics.',5652),
+          ('pricing-strategy','Pricing Strategy for Small Business','more','✨','1,025 prompts for Pricing Strategy for Small Business.',5653),
+          ('cost-analysis','Cost Analysis for Business','more','✨','1,025 prompts for Cost Analysis for Business.',5654),
+          ('break-even-analysis','Break-Even Analysis','more','✨','1,025 prompts for Break-Even Analysis.',5655),
+          ('cash-flow-management','Cash Flow Management','more','✨','1,025 prompts for Cash Flow Management.',5656),
+          ('working-capital','Working Capital Basics','more','✨','1,025 prompts for Working Capital Basics.',5657),
+          ('inventory-management','Inventory Management Basics','more','✨','1,025 prompts for Inventory Management Basics.',5658),
+          ('supplier-management','Supplier Management Basics','more','✨','1,025 prompts for Supplier Management Basics.',5659),
+          ('quality-control-business','Quality Control Basics','work','💼','1,025 prompts for Quality Control Basics.',5660),
+          ('invoice-management','Invoice Management Basics','more','✨','1,025 prompts for Invoice Management Basics.',5661),
+          ('payment-collection','Payment Collection for Business','more','✨','1,025 prompts for Payment Collection for Business.',5662),
+          ('credit-terms-business','Credit Terms for Business','work','💼','1,025 prompts for Credit Terms for Business.',5663),
+          ('business-expansion','Business Expansion Guide','work','💼','1,025 prompts for Business Expansion Guide.',5664),
+          ('business-exit-strategy','Business Exit Strategy','work','💼','1,025 prompts for Business Exit Strategy.',5665),
+          ('business-succession','Business Succession Planning','work','💼','1,025 prompts for Business Succession Planning.',5666),
+          ('family-business','Family Business Guide','work','💼','1,025 prompts for Family Business Guide.',5667),
+          ('women-entrepreneur','Women Entrepreneur Guide','more','✨','1,025 prompts for Women Entrepreneur Guide.',5668),
+          ('rural-entrepreneur','Rural Entrepreneur Guide','more','✨','1,025 prompts for Rural Entrepreneur Guide.',5669),
+          ('student-entrepreneur','Student Entrepreneur Guide','more','✨','1,025 prompts for Student Entrepreneur Guide.',5670),
+          ('senior-entrepreneur','Senior Entrepreneur Guide','more','✨','1,025 prompts for Senior Entrepreneur Guide.',5671),
+          ('home-based-business','Home Based Business Ideas','home','🏠','1,025 prompts for Home Based Business Ideas.',5672),
+          ('part-time-business','Part-Time Business Ideas','work','💼','1,025 prompts for Part-Time Business Ideas.',5673),
+          ('low-investment-business','Low Investment Business Ideas','money','💰','1,025 prompts for Low Investment Business Ideas.',5674),
+          ('zero-investment-business','Zero Investment Business Ideas','money','💰','1,025 prompts for Zero Investment Business Ideas.',5675) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave227_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('business-model-canvas','revenue-model','pricing-strategy','cost-analysis','break-even-analysis','cash-flow-management','working-capital','inventory-management','supplier-management','quality-control-business','invoice-management','payment-collection','credit-terms-business','business-expansion','business-exit-strategy','business-succession','family-business','women-entrepreneur','rural-entrepreneur','student-entrepreneur','senior-entrepreneur','home-based-business','part-time-business','low-investment-business','zero-investment-business');
+          COMMIT;
+          EOSQL
