@@ -1,4 +1,4 @@
-name: sweeper-0100-queue
+name: sweeper-0115-queue
 
 on:
   workflow_dispatch:
@@ -14,8 +14,8 @@ jobs:
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
           SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id::text LIKE 'a88034ff%' OR batch_id::text LIKE '2a922cac%' OR batch_id::text LIKE '0b5f98c8%' OR batch_id::text LIKE 'be393a7e%' OR batch_id::text LIKE '8957a3cf%' ORDER BY updated_at DESC;
-          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('panch-kailash','buddhist-circuit','jain-circuit','sikh-circuit','sufi-circuit') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id::text LIKE '88d5bdd6%' OR batch_id::text LIKE '97c92085%' ORDER BY updated_at DESC;
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('nchm-jee','nift-entrance','intuitive-eating','soy-free-diet','dash-diet') AND NOT retired GROUP BY category ORDER BY category;
           SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
           SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
           ROLLBACK;
