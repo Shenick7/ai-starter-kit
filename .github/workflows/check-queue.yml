@@ -1,4 +1,4 @@
-name: insert-wave-355
+name: insert-wave-87
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 355 category rows
+      - name: Insert Wave 87 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 355 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 87 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('time-zones-of-india','Time Zones of India','more','✨','1,025 prompts for Time Zones of India.',8851),
-          ('coromandel-coast','Coromandel Coast','more','✨','1,025 prompts for Coromandel Coast.',8852),
-          ('punjabi-culture','Punjabi Culture','more','✨','1,025 prompts for Punjabi Culture.',8853),
-          ('tamil-culture','Tamil Culture','learn','📚','1,025 prompts for Tamil Culture.',8854),
-          ('bengali-culture','Bengali Culture','more','✨','1,025 prompts for Bengali Culture.',8855),
-          ('gujarati-culture','Gujarati Culture','more','✨','1,025 prompts for Gujarati Culture.',8856),
-          ('marathi-culture','Marathi Culture','learn','📚','1,025 prompts for Marathi Culture.',8857),
-          ('rajasthani-culture','Rajasthani Culture','more','✨','1,025 prompts for Rajasthani Culture.',8858),
-          ('kerala-culture','Kerala Culture','more','✨','1,025 prompts for Kerala Culture.',8859),
-          ('assamese-culture','Assamese Culture','more','✨','1,025 prompts for Assamese Culture.',8860),
-          ('odia-culture','Odia Culture','more','✨','1,025 prompts for Odia Culture.',8861),
-          ('karnataka-culture','Karnataka Culture','more','✨','1,025 prompts for Karnataka Culture.',8862),
-          ('andhra-culture','Andhra Culture','more','✨','1,025 prompts for Andhra Culture.',8863),
-          ('bihar-culture','Bihar Culture','more','✨','1,025 prompts for Bihar Culture.',8864),
-          ('kashmiri-culture','Kashmiri Culture','more','✨','1,025 prompts for Kashmiri Culture.',8865),
-          ('ladakhi-culture','Ladakhi Culture','more','✨','1,025 prompts for Ladakhi Culture.',8866),
-          ('manipuri-culture','Manipuri Culture','more','✨','1,025 prompts for Manipuri Culture.',8867),
-          ('naga-culture','Naga Culture','more','✨','1,025 prompts for Naga Culture.',8868),
-          ('goan-culture','Goan Culture','more','✨','1,025 prompts for Goan Culture.',8869),
-          ('haryanvi-culture','Haryanvi Culture','more','✨','1,025 prompts for Haryanvi Culture.',8870),
-          ('coorg-culture','Coorg Culture','more','✨','1,025 prompts for Coorg Culture.',8871),
-          ('tribal-culture-of-india','Tribal Cultures of India','more','✨','1,025 prompts for Tribal Cultures of India.',8872),
-          ('folk-tales-of-india','Folk Tales of India','more','✨','1,025 prompts for Folk Tales of India.',8873),
-          ('panchatantra-stories','Panchatantra Stories','more','✨','1,025 prompts for Panchatantra Stories.',8874),
-          ('akbar-birbal-stories','Akbar-Birbal Stories','more','✨','1,025 prompts for Akbar-Birbal Stories.',8875) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave355_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('time-zones-of-india','coromandel-coast','punjabi-culture','tamil-culture','bengali-culture','gujarati-culture','marathi-culture','rajasthani-culture','kerala-culture','assamese-culture','odia-culture','karnataka-culture','andhra-culture','bihar-culture','kashmiri-culture','ladakhi-culture','manipuri-culture','naga-culture','goan-culture','haryanvi-culture','coorg-culture','tribal-culture-of-india','folk-tales-of-india','panchatantra-stories','akbar-birbal-stories');
+          ('illustrator','Illustrator','more','✨','1,025 prompts for Illustrator.',2151),
+          ('cartoonist','Cartoonist','create','🎨','1,025 prompts for Cartoonist.',2152),
+          ('stand-up-comedian','Stand-Up Comedian','more','✨','1,025 prompts for Stand-Up Comedian.',2153),
+          ('event-manager','Event Manager','more','✨','1,025 prompts for Event Manager.',2154),
+          ('wedding-planner','Wedding Planner','family','👨‍👩‍👧','1,025 prompts for Wedding Planner.',2155),
+          ('choreographer','Choreographer','more','✨','1,025 prompts for Choreographer.',2156),
+          ('art-director','Art Director','create','🎨','1,025 prompts for Art Director.',2157),
+          ('set-designer','Set Designer','create','🎨','1,025 prompts for Set Designer.',2158),
+          ('costume-designer','Costume Designer','create','🎨','1,025 prompts for Costume Designer.',2159),
+          ('sound-engineer','Sound Engineer','more','✨','1,025 prompts for Sound Engineer.',2160),
+          ('lighting-technician','Lighting Technician','more','✨','1,025 prompts for Lighting Technician.',2161),
+          ('theatre-artist','Theatre Artist','create','🎨','1,025 prompts for Theatre Artist.',2162),
+          ('puppeteer','Puppeteer','life','🌱','1,025 prompts for Puppeteer.',2163),
+          ('classical-singer','Classical Singer','more','✨','1,025 prompts for Classical Singer.',2164),
+          ('playback-singer','Playback Singer','more','✨','1,025 prompts for Playback Singer.',2165),
+          ('dj','DJ','more','✨','1,025 prompts for DJ.',2166),
+          ('music-teacher','Music Teacher','learn','📚','1,025 prompts for Music Teacher.',2167),
+          ('dance-teacher','Dance Teacher','learn','📚','1,025 prompts for Dance Teacher.',2168),
+          ('art-teacher','Art Teacher','learn','📚','1,025 prompts for Art Teacher.',2169),
+          ('photographer-assistant','Photographer Assistant','create','🎨','1,025 prompts for Photographer Assistant.',2170),
+          ('photojournalist','Photojournalist','create','🎨','1,025 prompts for Photojournalist.',2171),
+          ('sports-journalist','Sports Journalist','life','🌱','1,025 prompts for Sports Journalist.',2172),
+          ('fashion-journalist','Fashion Journalist','create','🎨','1,025 prompts for Fashion Journalist.',2173),
+          ('food-critic','Food Critic','food','🍳','1,025 prompts for Food Critic.',2174),
+          ('travel-writer','Travel Writer','travel-trips','✈️','1,025 prompts for Travel Writer.',2175) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave87_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('illustrator','cartoonist','stand-up-comedian','event-manager','wedding-planner','choreographer','art-director','set-designer','costume-designer','sound-engineer','lighting-technician','theatre-artist','puppeteer','classical-singer','playback-singer','dj','music-teacher','dance-teacher','art-teacher','photographer-assistant','photojournalist','sports-journalist','fashion-journalist','food-critic','travel-writer');
           COMMIT;
           EOSQL
