@@ -1,0 +1,45 @@
+name: insert-wave-105
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 105 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 105 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('national-income','National Income','more','✨','1,025 prompts for National Income.',2601),
+          ('money-banking','Money and Banking','more','✨','1,025 prompts for Money and Banking.',2602),
+          ('inflation','Inflation','more','✨','1,025 prompts for Inflation.',2603),
+          ('budget-india','Budget of India','more','✨','1,025 prompts for Budget of India.',2604),
+          ('poverty-unemployment','Poverty and Unemployment','more','✨','1,025 prompts for Poverty and Unemployment.',2605),
+          ('development-economics','Development Economics','learn','📚','1,025 prompts for Development Economics.',2606),
+          ('five-year-plans','Five Year Plans','more','✨','1,025 prompts for Five Year Plans.',2607),
+          ('economic-reforms','Economic Reforms','learn','📚','1,025 prompts for Economic Reforms.',2608),
+          ('financial-accounting','Financial Accounting','money','💰','1,025 prompts for Financial Accounting.',2609),
+          ('cost-accounting','Cost Accounting','money','💰','1,025 prompts for Cost Accounting.',2610),
+          ('partnership-accounts','Partnership Accounts','money','💰','1,025 prompts for Partnership Accounts.',2611),
+          ('company-accounts','Company Accounts','money','💰','1,025 prompts for Company Accounts.',2612),
+          ('business-law','Business Law','work','💼','1,025 prompts for Business Law.',2613),
+          ('business-management','Business Management','work','💼','1,025 prompts for Business Management.',2614),
+          ('organisational-behaviour','Organisational Behaviour','more','✨','1,025 prompts for Organisational Behaviour.',2615),
+          ('human-resource-management','Human Resource Management','more','✨','1,025 prompts for Human Resource Management.',2616),
+          ('financial-management','Financial Management','more','✨','1,025 prompts for Financial Management.',2617),
+          ('marketing-management','Marketing Management','work','💼','1,025 prompts for Marketing Management.',2618),
+          ('principles-of-management','Principles of Management','more','✨','1,025 prompts for Principles of Management.',2619),
+          ('auditing-basics','Auditing Basics','more','✨','1,025 prompts for Auditing Basics.',2620),
+          ('english-literature','English Literature','learn','📚','1,025 prompts for English Literature.',2621),
+          ('english-comprehension','English Comprehension','learn','📚','1,025 prompts for English Comprehension.',2622),
+          ('english-vocabulary','English Vocabulary','learn','📚','1,025 prompts for English Vocabulary.',2623),
+          ('english-essay-writing','English Essay Writing','learn','📚','1,025 prompts for English Essay Writing.',2624),
+          ('english-letter-writing','English Letter Writing','learn','📚','1,025 prompts for English Letter Writing.',2625) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave105_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('national-income','money-banking','inflation','budget-india','poverty-unemployment','development-economics','five-year-plans','economic-reforms','financial-accounting','cost-accounting','partnership-accounts','company-accounts','business-law','business-management','organisational-behaviour','human-resource-management','financial-management','marketing-management','principles-of-management','auditing-basics','english-literature','english-comprehension','english-vocabulary','english-essay-writing','english-letter-writing');
+          COMMIT;
+          EOSQL
