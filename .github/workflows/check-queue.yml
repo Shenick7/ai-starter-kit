@@ -1,0 +1,45 @@
+name: insert-wave-121
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 121 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 121 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('breaststroke','Breaststroke','more','✨','1,025 prompts for Breaststroke.',3001),
+          ('butterfly-stroke','Butterfly Stroke','more','✨','1,025 prompts for Butterfly Stroke.',3002),
+          ('open-water-swimming','Open Water Swimming','sports-fitness','🏅','1,025 prompts for Open Water Swimming.',3003),
+          ('competitive-swimming','Competitive Swimming','life','🌱','1,025 prompts for Competitive Swimming.',3004),
+          ('diving','Diving','more','✨','1,025 prompts for Diving.',3005),
+          ('synchronised-swimming','Synchronised Swimming','sports-fitness','🏅','1,025 prompts for Synchronised Swimming.',3006),
+          ('water-polo','Water Polo','more','✨','1,025 prompts for Water Polo.',3007),
+          ('swimming-coaching','Swimming Coaching','sports-fitness','🏅','1,025 prompts for Swimming Coaching.',3008),
+          ('medley-swimming','Medley Swimming','sports-fitness','🏅','1,025 prompts for Medley Swimming.',3009),
+          ('swimming-technique','Swimming Technique','sports-fitness','🏅','1,025 prompts for Swimming Technique.',3010),
+          ('road-cycling','Road Cycling','sports-fitness','🏅','1,025 prompts for Road Cycling.',3011),
+          ('mountain-biking','Mountain Biking','more','✨','1,025 prompts for Mountain Biking.',3012),
+          ('bmx','BMX','more','✨','1,025 prompts for BMX.',3013),
+          ('track-cycling','Track Cycling','sports-fitness','🏅','1,025 prompts for Track Cycling.',3014),
+          ('cyclocross','Cyclocross','more','✨','1,025 prompts for Cyclocross.',3015),
+          ('bmx-freestyle','BMX Freestyle','more','✨','1,025 prompts for BMX Freestyle.',3016),
+          ('downhill-biking','Downhill Biking','more','✨','1,025 prompts for Downhill Biking.',3017),
+          ('time-trial-cycling','Time Trial Cycling','sports-fitness','🏅','1,025 prompts for Time Trial Cycling.',3018),
+          ('mma','MMA','more','✨','1,025 prompts for MMA.',3019),
+          ('muay-thai','Muay Thai','more','✨','1,025 prompts for Muay Thai.',3020),
+          ('kickboxing','Kickboxing','sports-fitness','🏅','1,025 prompts for Kickboxing.',3021),
+          ('brazilian-jiu-jitsu','Brazilian Jiu-Jitsu','more','✨','1,025 prompts for Brazilian Jiu-Jitsu.',3022),
+          ('aikido','Aikido','more','✨','1,025 prompts for Aikido.',3023),
+          ('kendo','Kendo','more','✨','1,025 prompts for Kendo.',3024),
+          ('krav-maga','Krav Maga','more','✨','1,025 prompts for Krav Maga.',3025) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave121_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('breaststroke','butterfly-stroke','open-water-swimming','competitive-swimming','diving','synchronised-swimming','water-polo','swimming-coaching','medley-swimming','swimming-technique','road-cycling','mountain-biking','bmx','track-cycling','cyclocross','bmx-freestyle','downhill-biking','time-trial-cycling','mma','muay-thai','kickboxing','brazilian-jiu-jitsu','aikido','kendo','krav-maga');
+          COMMIT;
+          EOSQL
