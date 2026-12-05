@@ -1,0 +1,45 @@
+name: insert-wave-33
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 33 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 33 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('soan-papdi','Soan Papdi','more','✨','1,025 prompts for Soan Papdi.',801),
+          ('mathura-peda','Mathura Peda','learn','📚','1,025 prompts for Mathura Peda.',802),
+          ('dharwad-peda','Dharwad Peda','more','✨','1,025 prompts for Dharwad Peda.',803),
+          ('litti-kabab','Litti Kabab','more','✨','1,025 prompts for Litti Kabab.',804),
+          ('champaran-mutton','Champaran Mutton','more','✨','1,025 prompts for Champaran Mutton.',805),
+          ('kebab-paratha','Kebab Paratha','more','✨','1,025 prompts for Kebab Paratha.',806),
+          ('ulte-tawa-paratha','Ulte Tawa Paratha','more','✨','1,025 prompts for Ulte Tawa Paratha.',807),
+          ('sheermal','Sheermal','more','✨','1,025 prompts for Sheermal.',808),
+          ('baqarkhani','Baqarkhani','more','✨','1,025 prompts for Baqarkhani.',809),
+          ('nimish','Nimish','more','✨','1,025 prompts for Nimish.',810),
+          ('kulfi-lucknow','Lucknowi Kulfi','more','✨','1,025 prompts for Lucknowi Kulfi.',811),
+          ('bedai','Bedai','more','✨','1,025 prompts for Bedai.',812),
+          ('jalebi-rabri','Jalebi Rabri','more','✨','1,025 prompts for Jalebi Rabri.',813),
+          ('imarti','Imarti','create','🎨','1,025 prompts for Imarti.',814),
+          ('boondi-ladoo','Boondi Ladoo','more','✨','1,025 prompts for Boondi Ladoo.',815),
+          ('besan-ladoo','Besan Ladoo','more','✨','1,025 prompts for Besan Ladoo.',816),
+          ('motichoor-ladoo','Motichoor Ladoo','more','✨','1,025 prompts for Motichoor Ladoo.',817),
+          ('til-ladoo','Til Ladoo','more','✨','1,025 prompts for Til Ladoo.',818),
+          ('atta-ladoo','Atta Ladoo','more','✨','1,025 prompts for Atta Ladoo.',819),
+          ('pinni','Pinni','more','✨','1,025 prompts for Pinni.',820),
+          ('panjiri','Panjiri','more','✨','1,025 prompts for Panjiri.',821),
+          ('aate-ka-halwa','Aate Ka Halwa','more','✨','1,025 prompts for Aate Ka Halwa.',822),
+          ('sooji-halwa','Sooji Halwa','more','✨','1,025 prompts for Sooji Halwa.',823),
+          ('moong-dal-halwa','Moong Dal Halwa','more','✨','1,025 prompts for Moong Dal Halwa.',824),
+          ('gajar-ka-halwa','Gajar Ka Halwa','more','✨','1,025 prompts for Gajar Ka Halwa.',825) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave33_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('soan-papdi','mathura-peda','dharwad-peda','litti-kabab','champaran-mutton','kebab-paratha','ulte-tawa-paratha','sheermal','baqarkhani','nimish','kulfi-lucknow','bedai','jalebi-rabri','imarti','boondi-ladoo','besan-ladoo','motichoor-ladoo','til-ladoo','atta-ladoo','pinni','panjiri','aate-ka-halwa','sooji-halwa','moong-dal-halwa','gajar-ka-halwa');
+          COMMIT;
+          EOSQL
