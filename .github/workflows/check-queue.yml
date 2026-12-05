@@ -1,0 +1,45 @@
+name: insert-wave-229
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 229 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 229 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('sales-commission','Sales Commission Basics','more','✨','1,025 prompts for Sales Commission Basics.',5701),
+          ('staff-hiring','Staff Hiring for Small Business','more','✨','1,025 prompts for Staff Hiring for Small Business.',5702),
+          ('employee-training-small-business','Employee Training for Small Business','work','💼','1,025 prompts for Employee Training for Small Business.',5703),
+          ('salary-management','Salary Management Basics','more','✨','1,025 prompts for Salary Management Basics.',5704),
+          ('attendance-management','Attendance Management Basics','create','🎨','1,025 prompts for Attendance Management Basics.',5705),
+          ('business-compliance','Business Compliance Basics','work','💼','1,025 prompts for Business Compliance Basics.',5706),
+          ('business-record-keeping','Business Record Keeping','work','💼','1,025 prompts for Business Record Keeping.',5707),
+          ('index-funds','Index Funds Basics','more','✨','1,025 prompts for Index Funds Basics.',5708),
+          ('elss-funds','ELSS Funds Basics','more','✨','1,025 prompts for ELSS Funds Basics.',5709),
+          ('debt-funds','Debt Funds Basics','more','✨','1,025 prompts for Debt Funds Basics.',5710),
+          ('hybrid-funds','Hybrid Funds Basics','more','✨','1,025 prompts for Hybrid Funds Basics.',5711),
+          ('liquid-funds','Liquid Funds Basics','more','✨','1,025 prompts for Liquid Funds Basics.',5712),
+          ('sector-funds','Sector Funds Basics','more','✨','1,025 prompts for Sector Funds Basics.',5713),
+          ('small-cap-funds','Small Cap Funds Basics','more','✨','1,025 prompts for Small Cap Funds Basics.',5714),
+          ('mid-cap-funds','Mid Cap Funds Basics','more','✨','1,025 prompts for Mid Cap Funds Basics.',5715),
+          ('large-cap-funds','Large Cap Funds Basics','more','✨','1,025 prompts for Large Cap Funds Basics.',5716),
+          ('flexi-cap-funds','Flexi Cap Funds Basics','more','✨','1,025 prompts for Flexi Cap Funds Basics.',5717),
+          ('multi-cap-funds','Multi Cap Funds Basics','more','✨','1,025 prompts for Multi Cap Funds Basics.',5718),
+          ('gilt-funds','Gilt Funds Basics','more','✨','1,025 prompts for Gilt Funds Basics.',5719),
+          ('etf-investing','ETF Investing Basics','money','💰','1,025 prompts for ETF Investing Basics.',5720),
+          ('reit-investing','REIT Investing Basics','money','💰','1,025 prompts for REIT Investing Basics.',5721),
+          ('invits-investing','InvIT Investing Basics','money','💰','1,025 prompts for InvIT Investing Basics.',5722),
+          ('sip-investing','SIP Investing Basics','money','💰','1,025 prompts for SIP Investing Basics.',5723),
+          ('swp-investing','SWP Investing Basics','money','💰','1,025 prompts for SWP Investing Basics.',5724),
+          ('stp-investing','STP Investing Basics','money','💰','1,025 prompts for STP Investing Basics.',5725) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave229_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('sales-commission','staff-hiring','employee-training-small-business','salary-management','attendance-management','business-compliance','business-record-keeping','index-funds','elss-funds','debt-funds','hybrid-funds','liquid-funds','sector-funds','small-cap-funds','mid-cap-funds','large-cap-funds','flexi-cap-funds','multi-cap-funds','gilt-funds','etf-investing','reit-investing','invits-investing','sip-investing','swp-investing','stp-investing');
+          COMMIT;
+          EOSQL
