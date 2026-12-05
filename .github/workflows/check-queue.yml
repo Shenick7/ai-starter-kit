@@ -1,0 +1,45 @@
+name: insert-wave-58
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 58 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 58 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('pentecost','Pentecost','more','✨','1,025 prompts for Pentecost.',1426),
+          ('feast-of-st-francis-xavier','Feast of St Francis Xavier','more','✨','1,025 prompts for Feast of St Francis Xavier.',1427),
+          ('mahavir-jayanti','Mahavir Jayanti','more','✨','1,025 prompts for Mahavir Jayanti.',1428),
+          ('paryushan','Paryushan','more','✨','1,025 prompts for Paryushan.',1429),
+          ('samvatsari','Samvatsari','more','✨','1,025 prompts for Samvatsari.',1430),
+          ('buddha-purnima','Buddha Purnima','faith','🪔','1,025 prompts for Buddha Purnima.',1431),
+          ('losar','Losar','more','✨','1,025 prompts for Losar.',1432),
+          ('saga-dawa','Saga Dawa','more','✨','1,025 prompts for Saga Dawa.',1433),
+          ('hemis-festival','Hemis Festival','faith','🪔','1,025 prompts for Hemis Festival.',1434),
+          ('dosmoche','Dosmoche','more','✨','1,025 prompts for Dosmoche.',1435),
+          ('nyokum','Nyokum','more','✨','1,025 prompts for Nyokum.',1436),
+          ('mopin','Mopin','more','✨','1,025 prompts for Mopin.',1437),
+          ('solung','Solung','more','✨','1,025 prompts for Solung.',1438),
+          ('dree-festival','Dree Festival','faith','🪔','1,025 prompts for Dree Festival.',1439),
+          ('chapchar-kut','Chapchar Kut','more','✨','1,025 prompts for Chapchar Kut.',1440),
+          ('wangala','Wangala Festival','more','✨','1,025 prompts for Wangala Festival.',1441),
+          ('behdienkhlam','Behdienkhlam','more','✨','1,025 prompts for Behdienkhlam.',1442),
+          ('lai-haraoba','Lai Haraoba','more','✨','1,025 prompts for Lai Haraoba.',1443),
+          ('cheiraoba','Cheiraoba','more','✨','1,025 prompts for Cheiraoba.',1444),
+          ('mera-hou-chongba','Mera Hou Chongba','more','✨','1,025 prompts for Mera Hou Chongba.',1445),
+          ('ningol-chakouba','Ningol Chakouba','more','✨','1,025 prompts for Ningol Chakouba.',1446),
+          ('kut-festival','Kut Festival','faith','🪔','1,025 prompts for Kut Festival.',1447),
+          ('lui-ngai-ni','Lui Ngai Ni','more','✨','1,025 prompts for Lui Ngai Ni.',1448),
+          ('gan-ngai','Gan-Ngai','more','✨','1,025 prompts for Gan-Ngai.',1449),
+          ('sekrenyi','Sekrenyi','more','✨','1,025 prompts for Sekrenyi.',1450) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave58_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('pentecost','feast-of-st-francis-xavier','mahavir-jayanti','paryushan','samvatsari','buddha-purnima','losar','saga-dawa','hemis-festival','dosmoche','nyokum','mopin','solung','dree-festival','chapchar-kut','wangala','behdienkhlam','lai-haraoba','cheiraoba','mera-hou-chongba','ningol-chakouba','kut-festival','lui-ngai-ni','gan-ngai','sekrenyi');
+          COMMIT;
+          EOSQL
