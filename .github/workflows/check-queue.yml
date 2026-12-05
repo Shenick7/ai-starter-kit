@@ -1,45 +1,22 @@
-name: insert-wave-325
+name: sweeper-2015-verify
 
 on:
   workflow_dispatch:
 
 jobs:
-  run:
+  check-queue:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 325 category rows
+      - name: Drain check (read-only)
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
-          BEGIN;
-          -- Wave 325 category rows (25). parent_slug computed by groupForSlug rules.
-          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('peeling','Peeling Vegetables','more','✨','1,025 prompts for Peeling Vegetables.',8101),
-          ('deseeding','Deseeding','more','✨','1,025 prompts for Deseeding.',8102),
-          ('soaking','Soaking Ingredients','more','✨','1,025 prompts for Soaking Ingredients.',8103),
-          ('sprouting','Sprouting Pulses','more','✨','1,025 prompts for Sprouting Pulses.',8104),
-          ('parboiling','Parboiling','more','✨','1,025 prompts for Parboiling.',8105),
-          ('cutting-lemons','Cutting Lemons','more','✨','1,025 prompts for Cutting Lemons.',8106),
-          ('making-tomato-puree','Making Tomato Puree','more','✨','1,025 prompts for Making Tomato Puree.',8107),
-          ('making-ginger-garlic-paste','Ginger Garlic Paste','more','✨','1,025 prompts for Ginger Garlic Paste.',8108),
-          ('making-tamarind-pulp','Tamarind Pulp','more','✨','1,025 prompts for Tamarind Pulp.',8109),
-          ('making-coconut-milk','Coconut Milk','more','✨','1,025 prompts for Coconut Milk.',8110),
-          ('extracting-lemon-juice','Extracting Lemon Juice','food','🍳','1,025 prompts for Extracting Lemon Juice.',8111),
-          ('grinding-batter','Grinding Batter','more','✨','1,025 prompts for Grinding Batter.',8112),
-          ('making-buttermilk','Making Buttermilk','more','✨','1,025 prompts for Making Buttermilk.',8113),
-          ('making-butter','Making Butter','more','✨','1,025 prompts for Making Butter.',8114),
-          ('making-masala-powders','Making Masala Powders','more','✨','1,025 prompts for Making Masala Powders.',8115),
-          ('cake-decorating','Cake Decorating','more','✨','1,025 prompts for Cake Decorating.',8116),
-          ('pastry-making','Pastry Making','more','✨','1,025 prompts for Pastry Making.',8117),
-          ('pie-making','Pie Making','more','✨','1,025 prompts for Pie Making.',8118),
-          ('muffin-making','Muffin Making','more','✨','1,025 prompts for Muffin Making.',8119),
-          ('tart-making','Tart Making','create','🎨','1,025 prompts for Tart Making.',8120),
-          ('frosting-cakes','Frosting Cakes','more','✨','1,025 prompts for Frosting Cakes.',8121),
-          ('icing-techniques','Icing Techniques','more','✨','1,025 prompts for Icing Techniques.',8122),
-          ('piping-skills','Piping Skills','more','✨','1,025 prompts for Piping Skills.',8123),
-          ('eggless-baking','Eggless Baking','food','🍳','1,025 prompts for Eggless Baking.',8124),
-          ('baking-without-oven','Baking Without an Oven','food','🍳','1,025 prompts for Baking Without an Oven.',8125) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave325_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('peeling','deseeding','soaking','sprouting','parboiling','cutting-lemons','making-tomato-puree','making-ginger-garlic-paste','making-tamarind-pulp','making-coconut-milk','extracting-lemon-juice','grinding-batter','making-buttermilk','making-butter','making-masala-powders','cake-decorating','pastry-making','pie-making','muffin-making','tart-making','frosting-cakes','icing-techniques','piping-skills','eggless-baking','baking-without-oven');
-          COMMIT;
+          BEGIN READ ONLY;
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts || ' updated=' || updated_at FROM ingest_queue WHERE batch_id::text LIKE '00000000%' ORDER BY updated_at DESC;
+          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('atkins-diet','south-beach-diet','zone-diet','alkaline-diet','macro-counting','sugar-free-diet','dairy-free-diet','soy-free-diet','fodmap-diet','elimination-diet','80-20-diet','omad-diet','5-2-diet','carb-cycling','high-protein-diet','low-fat-diet','low-sodium-diet','heart-healthy-diet','anti-inflammatory-diet','fibre-rich-diet') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
+          SELECT 'failed_recent=' || LEFT(batch_id::text,8) || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
+          ROLLBACK;
           EOSQL
