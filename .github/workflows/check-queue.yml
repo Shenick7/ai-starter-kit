@@ -1,8 +1,12 @@
-name: Prompts table columns + missing slots (one-off READ ONLY)
+name: Insert multilingual-kids category row (one-off INSERT)
 
-# One-off READ ONLY: list prompts table columns, then find which public_id
-# numbers are missing per Priority-2 category (the gap tells us which sort
-# the replacement prompt must fill). Read-only: BEGIN READ ONLY ... ROLLBACK.
+# One-off INSERT: add multilingual-kids (entry 341, wave 14) to
+# prompt_categories. File now PASSES auto-check (both modes, max Jaccard
+# 0.4902) after repair; it has no category row yet, so
+# publish-one-category.py refuses it. parent_slug='more' per exact
+# groupForSlug regexes (no rule matches 'multilingual-kids').
+# Uses ON CONFLICT DO NOTHING so re-running is safe.
+# Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
 
 on:
   push:
@@ -10,20 +14,18 @@ on:
       - check-queue-20261203
 
 jobs:
-  p2-slots:
+  insert-multilingual-kids:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Prompts columns + missing slots (read only)
+      - name: Insert multilingual-kids category row
         run: |
           psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'SQL'
-          BEGIN READ ONLY;
-          SELECT 'col_' || column_name || ':' || data_type FROM information_schema.columns WHERE table_name='prompts' ORDER BY ordinal_position;
-          SELECT 'gap_khmer=' || s.n FROM generate_series(1,1025) s(n) WHERE NOT EXISTS (SELECT 1 FROM prompts p WHERE p.category='khmer-script' AND p.public_id='khmer-script-' || s.n AND p.retired IS NOT TRUE);
-          SELECT 'gap_shan=' || s.n FROM generate_series(1,1025) s(n) WHERE NOT EXISTS (SELECT 1 FROM prompts p WHERE p.category='shan-language' AND p.public_id='shan-language-' || s.n AND p.retired IS NOT TRUE);
-          SELECT 'gap_childvacc=' || s.n FROM generate_series(1,1025) s(n) WHERE NOT EXISTS (SELECT 1 FROM prompts p WHERE p.category='child-vaccination' AND p.public_id='child-vaccination-' || s.n AND p.retired IS NOT TRUE);
-          SELECT 'gap_zumba=' || s.n FROM generate_series(1,1025) s(n) WHERE NOT EXISTS (SELECT 1 FROM prompts p WHERE p.category='zumba' AND p.public_id='zumba-' || s.n AND p.retired IS NOT TRUE);
-          ROLLBACK;
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('multilingual-kids','Multilingual Kids','more','👧','Help your child grow up speaking more than one language.',341)
+          ON CONFLICT (slug) DO NOTHING;
+          SELECT 'mk_inserted=' || count(*) FROM prompt_categories WHERE slug='multilingual-kids';
+          SELECT 'mk_parent=' || parent_slug FROM prompt_categories WHERE slug='multilingual-kids';
           SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
