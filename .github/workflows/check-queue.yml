@@ -1,0 +1,45 @@
+name: insert-wave-141
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 141 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 141 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('japanese-stab-binding','Japanese Stab Binding','learn','📚','1,025 prompts for Japanese Stab Binding.',3501),
+          ('saddle-stitch-bookbinding','Saddle Stitch Bookbinding','life','🌱','1,025 prompts for Saddle Stitch Bookbinding.',3502),
+          ('hardcover-bookbinding','Hardcover Bookbinding','life','🌱','1,025 prompts for Hardcover Bookbinding.',3503),
+          ('junk-journal-making','Junk Journal Making','more','✨','1,025 prompts for Junk Journal Making.',3504),
+          ('zine-making','Zine Making','more','✨','1,025 prompts for Zine Making.',3505),
+          ('paper-weaving','Paper Weaving','more','✨','1,025 prompts for Paper Weaving.',3506),
+          ('paper-quilling-3d','3D Paper Quilling','more','✨','1,025 prompts for 3D Paper Quilling.',3507),
+          ('gouache-painting','Gouache Painting','create','🎨','1,025 prompts for Gouache Painting.',3508),
+          ('oil-pastel-art','Oil Pastel Art','create','🎨','1,025 prompts for Oil Pastel Art.',3509),
+          ('soft-pastel-art','Soft Pastel Art','create','🎨','1,025 prompts for Soft Pastel Art.',3510),
+          ('ink-wash-painting','Ink Wash Painting','create','🎨','1,025 prompts for Ink Wash Painting.',3511),
+          ('stippling-art','Stippling Art','create','🎨','1,025 prompts for Stippling Art.',3512),
+          ('figure-drawing','Figure Drawing','more','✨','1,025 prompts for Figure Drawing.',3513),
+          ('perspective-drawing','Perspective Drawing','more','✨','1,025 prompts for Perspective Drawing.',3514),
+          ('still-life-drawing','Still Life Drawing','more','✨','1,025 prompts for Still Life Drawing.',3515),
+          ('gesture-drawing','Gesture Drawing','more','✨','1,025 prompts for Gesture Drawing.',3516),
+          ('coffee-painting','Coffee Painting','create','🎨','1,025 prompts for Coffee Painting.',3517),
+          ('palette-knife-painting','Palette Knife Painting','create','🎨','1,025 prompts for Palette Knife Painting.',3518),
+          ('spray-paint-art','Spray Paint Art','create','🎨','1,025 prompts for Spray Paint Art.',3519),
+          ('mural-painting','Mural Painting','create','🎨','1,025 prompts for Mural Painting.',3520),
+          ('dot-painting','Dot Painting','create','🎨','1,025 prompts for Dot Painting.',3521),
+          ('alcohol-ink-art','Alcohol Ink Art','create','🎨','1,025 prompts for Alcohol Ink Art.',3522),
+          ('pour-painting','Pour Painting','create','🎨','1,025 prompts for Pour Painting.',3523),
+          ('tempera-painting','Tempera Painting','create','🎨','1,025 prompts for Tempera Painting.',3524),
+          ('encaustic-art','Encaustic Art','create','🎨','1,025 prompts for Encaustic Art.',3525) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave141_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('japanese-stab-binding','saddle-stitch-bookbinding','hardcover-bookbinding','junk-journal-making','zine-making','paper-weaving','paper-quilling-3d','gouache-painting','oil-pastel-art','soft-pastel-art','ink-wash-painting','stippling-art','figure-drawing','perspective-drawing','still-life-drawing','gesture-drawing','coffee-painting','palette-knife-painting','spray-paint-art','mural-painting','dot-painting','alcohol-ink-art','pour-painting','tempera-painting','encaustic-art');
+          COMMIT;
+          EOSQL
