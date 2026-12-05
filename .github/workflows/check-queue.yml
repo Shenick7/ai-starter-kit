@@ -1,0 +1,45 @@
+name: insert-wave-54
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 54 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 54 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('mojito-mocktail','Mojito Mocktail','more','✨','1,025 prompts for Mojito Mocktail.',1326),
+          ('virgin-pina-colada','Virgin Pina Colada','more','✨','1,025 prompts for Virgin Pina Colada.',1327),
+          ('shirley-temple','Shirley Temple','more','✨','1,025 prompts for Shirley Temple.',1328),
+          ('lemonade','Lemonade','more','✨','1,025 prompts for Lemonade.',1329),
+          ('aguas-frescas','Aguas Frescas','more','✨','1,025 prompts for Aguas Frescas.',1330),
+          ('virgin-sangria','Virgin Sangria','more','✨','1,025 prompts for Virgin Sangria.',1331),
+          ('sparkling-water','Sparkling Water','more','✨','1,025 prompts for Sparkling Water.',1332),
+          ('coconut-water','Coconut Water','more','✨','1,025 prompts for Coconut Water.',1333),
+          ('iced-matcha-latte','Iced Matcha Latte','more','✨','1,025 prompts for Iced Matcha Latte.',1334),
+          ('dalgona-coffee','Dalgona Coffee','more','✨','1,025 prompts for Dalgona Coffee.',1335),
+          ('bulletproof-coffee','Bulletproof Coffee','more','✨','1,025 prompts for Bulletproof Coffee.',1336),
+          ('pour-over-coffee','Pour-Over Coffee','more','✨','1,025 prompts for Pour-Over Coffee.',1337),
+          ('french-press-coffee','French Press Coffee','learn','📚','1,025 prompts for French Press Coffee.',1338),
+          ('moka-pot-coffee','Moka Pot Coffee','more','✨','1,025 prompts for Moka Pot Coffee.',1339),
+          ('nitro-cold-brew','Nitro Cold Brew','more','✨','1,025 prompts for Nitro Cold Brew.',1340),
+          ('iced-americano','Iced Americano','more','✨','1,025 prompts for Iced Americano.',1341),
+          ('butterfly-pea-tea','Butterfly Pea Tea','more','✨','1,025 prompts for Butterfly Pea Tea.',1342),
+          ('hong-kong-milk-tea','Hong Kong Milk Tea','more','✨','1,025 prompts for Hong Kong Milk Tea.',1343),
+          ('kefir-drink','Kefir Drink','more','✨','1,025 prompts for Kefir Drink.',1344),
+          ('doogh','Doogh','more','✨','1,025 prompts for Doogh.',1345),
+          ('kvass','Kvass','more','✨','1,025 prompts for Kvass.',1346),
+          ('paleo-diet','Paleo Diet','health-body','💪','1,025 prompts for Paleo Diet.',1347),
+          ('low-carb-diet','Low-Carb Diet','health-body','💪','1,025 prompts for Low-Carb Diet.',1348),
+          ('mediterranean-diet','Mediterranean Diet','health-body','💪','1,025 prompts for Mediterranean Diet.',1349),
+          ('dash-diet','DASH Diet','health-body','💪','1,025 prompts for DASH Diet.',1350) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave54_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('mojito-mocktail','virgin-pina-colada','shirley-temple','lemonade','aguas-frescas','virgin-sangria','sparkling-water','coconut-water','iced-matcha-latte','dalgona-coffee','bulletproof-coffee','pour-over-coffee','french-press-coffee','moka-pot-coffee','nitro-cold-brew','iced-americano','butterfly-pea-tea','hong-kong-milk-tea','kefir-drink','doogh','kvass','paleo-diet','low-carb-diet','mediterranean-diet','dash-diet');
+          COMMIT;
+          EOSQL
