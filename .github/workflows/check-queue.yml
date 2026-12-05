@@ -1,0 +1,45 @@
+name: insert-wave-134
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 134 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 134 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('copa-america','Copa America','more','✨','1,025 prompts for Copa America.',3326),
+          ('euro-championship','Euro Championship','more','✨','1,025 prompts for Euro Championship.',3327),
+          ('tour-de-france','Tour de France','more','✨','1,025 prompts for Tour de France.',3328),
+          ('uefa-super-cup','UEFA Super Cup','more','✨','1,025 prompts for UEFA Super Cup.',3329),
+          ('world-athletics-championships','World Athletics Championships','more','✨','1,025 prompts for World Athletics Championships.',3330),
+          ('world-cup-qualifiers','World Cup Qualifiers','more','✨','1,025 prompts for World Cup Qualifiers.',3331),
+          ('olympic-trials','Olympic Trials','more','✨','1,025 prompts for Olympic Trials.',3332),
+          ('pro-kabaddi-league','Pro Kabaddi League','sports-fitness','🏅','1,025 prompts for Pro Kabaddi League.',3333),
+          ('hockey-india-league','Hockey India League','sports-fitness','🏅','1,025 prompts for Hockey India League.',3334),
+          ('badminton-premier-league','Premier Badminton League','sports-fitness','🏅','1,025 prompts for Premier Badminton League.',3335),
+          ('world-test-championship','World Test Championship','more','✨','1,025 prompts for World Test Championship.',3336),
+          ('fantasy-sports','Fantasy Sports','life','🌱','1,025 prompts for Fantasy Sports.',3337),
+          ('sports-trivia','Sports Trivia','life','🌱','1,025 prompts for Sports Trivia.',3338),
+          ('sports-memorabilia','Sports Memorabilia','life','🌱','1,025 prompts for Sports Memorabilia.',3339),
+          ('sports-card-collecting','Sports Card Collecting','life','🌱','1,025 prompts for Sports Card Collecting.',3340),
+          ('autograph-collecting','Autograph Collecting','more','✨','1,025 prompts for Autograph Collecting.',3341),
+          ('stadium-tours','Stadium Tours','more','✨','1,025 prompts for Stadium Tours.',3342),
+          ('sports-museums','Sports Museums','life','🌱','1,025 prompts for Sports Museums.',3343),
+          ('sports-documentaries','Sports Documentaries','life','🌱','1,025 prompts for Sports Documentaries.',3344),
+          ('sports-movies','Sports Movies','life','🌱','1,025 prompts for Sports Movies.',3345),
+          ('sports-biographies','Sports Biographies','life','🌱','1,025 prompts for Sports Biographies.',3346),
+          ('sports-history','Sports History','learn','📚','1,025 prompts for Sports History.',3347),
+          ('sports-podcasts','Sports Podcasts','work','💼','1,025 prompts for Sports Podcasts.',3348),
+          ('continental-knitting','Continental Knitting','create','🎨','1,025 prompts for Continental Knitting.',3349),
+          ('english-knitting','English Knitting','learn','📚','1,025 prompts for English Knitting.',3350) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave134_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('copa-america','euro-championship','tour-de-france','uefa-super-cup','world-athletics-championships','world-cup-qualifiers','olympic-trials','pro-kabaddi-league','hockey-india-league','badminton-premier-league','world-test-championship','fantasy-sports','sports-trivia','sports-memorabilia','sports-card-collecting','autograph-collecting','stadium-tours','sports-museums','sports-documentaries','sports-movies','sports-biographies','sports-history','sports-podcasts','continental-knitting','english-knitting');
+          COMMIT;
+          EOSQL
