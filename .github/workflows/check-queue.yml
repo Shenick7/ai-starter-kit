@@ -1,4 +1,4 @@
-name: insert-wave-87
+name: insert-wave-153
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 87 category rows
+      - name: Insert Wave 153 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 87 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 153 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('illustrator','Illustrator','more','✨','1,025 prompts for Illustrator.',2151),
-          ('cartoonist','Cartoonist','create','🎨','1,025 prompts for Cartoonist.',2152),
-          ('stand-up-comedian','Stand-Up Comedian','more','✨','1,025 prompts for Stand-Up Comedian.',2153),
-          ('event-manager','Event Manager','more','✨','1,025 prompts for Event Manager.',2154),
-          ('wedding-planner','Wedding Planner','family','👨‍👩‍👧','1,025 prompts for Wedding Planner.',2155),
-          ('choreographer','Choreographer','more','✨','1,025 prompts for Choreographer.',2156),
-          ('art-director','Art Director','create','🎨','1,025 prompts for Art Director.',2157),
-          ('set-designer','Set Designer','create','🎨','1,025 prompts for Set Designer.',2158),
-          ('costume-designer','Costume Designer','create','🎨','1,025 prompts for Costume Designer.',2159),
-          ('sound-engineer','Sound Engineer','more','✨','1,025 prompts for Sound Engineer.',2160),
-          ('lighting-technician','Lighting Technician','more','✨','1,025 prompts for Lighting Technician.',2161),
-          ('theatre-artist','Theatre Artist','create','🎨','1,025 prompts for Theatre Artist.',2162),
-          ('puppeteer','Puppeteer','life','🌱','1,025 prompts for Puppeteer.',2163),
-          ('classical-singer','Classical Singer','more','✨','1,025 prompts for Classical Singer.',2164),
-          ('playback-singer','Playback Singer','more','✨','1,025 prompts for Playback Singer.',2165),
-          ('dj','DJ','more','✨','1,025 prompts for DJ.',2166),
-          ('music-teacher','Music Teacher','learn','📚','1,025 prompts for Music Teacher.',2167),
-          ('dance-teacher','Dance Teacher','learn','📚','1,025 prompts for Dance Teacher.',2168),
-          ('art-teacher','Art Teacher','learn','📚','1,025 prompts for Art Teacher.',2169),
-          ('photographer-assistant','Photographer Assistant','create','🎨','1,025 prompts for Photographer Assistant.',2170),
-          ('photojournalist','Photojournalist','create','🎨','1,025 prompts for Photojournalist.',2171),
-          ('sports-journalist','Sports Journalist','life','🌱','1,025 prompts for Sports Journalist.',2172),
-          ('fashion-journalist','Fashion Journalist','create','🎨','1,025 prompts for Fashion Journalist.',2173),
-          ('food-critic','Food Critic','food','🍳','1,025 prompts for Food Critic.',2174),
-          ('travel-writer','Travel Writer','travel-trips','✈️','1,025 prompts for Travel Writer.',2175) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave87_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('illustrator','cartoonist','stand-up-comedian','event-manager','wedding-planner','choreographer','art-director','set-designer','costume-designer','sound-engineer','lighting-technician','theatre-artist','puppeteer','classical-singer','playback-singer','dj','music-teacher','dance-teacher','art-teacher','photographer-assistant','photojournalist','sports-journalist','fashion-journalist','food-critic','travel-writer');
+          ('sunburn','Sunburn','more','✨','1,025 prompts for Sunburn.',3801),
+          ('pigmentation','Skin Pigmentation','more','✨','1,025 prompts for Skin Pigmentation.',3802),
+          ('melasma','Melasma','more','✨','1,025 prompts for Melasma.',3803),
+          ('contact-dermatitis','Contact Dermatitis','more','✨','1,025 prompts for Contact Dermatitis.',3804),
+          ('athlete-foot','Athlete''s Foot','more','✨','1,025 prompts for Athlete''s Foot.',3805),
+          ('nail-fungus','Nail Fungus','more','✨','1,025 prompts for Nail Fungus.',3806),
+          ('cellulitis','Cellulitis','more','✨','1,025 prompts for Cellulitis.',3807),
+          ('keloid-scars','Keloid Scars','more','✨','1,025 prompts for Keloid Scars.',3808),
+          ('skin-tags','Skin Tags','more','✨','1,025 prompts for Skin Tags.',3809),
+          ('dust-allergy','Dust Allergy','more','✨','1,025 prompts for Dust Allergy.',3810),
+          ('pollen-allergy','Pollen Allergy','more','✨','1,025 prompts for Pollen Allergy.',3811),
+          ('food-allergy','Food Allergy','food','🍳','1,025 prompts for Food Allergy.',3812),
+          ('pet-allergy','Pet Allergy','life','🌱','1,025 prompts for Pet Allergy.',3813),
+          ('drug-allergy','Drug Allergy','more','✨','1,025 prompts for Drug Allergy.',3814),
+          ('latex-allergy','Latex Allergy','more','✨','1,025 prompts for Latex Allergy.',3815),
+          ('insect-bite-allergy','Insect Bite Allergy','more','✨','1,025 prompts for Insect Bite Allergy.',3816),
+          ('piles','Piles (Haemorrhoids)','more','✨','1,025 prompts for Piles (Haemorrhoids).',3817),
+          ('acidity','Acidity','more','✨','1,025 prompts for Acidity.',3818),
+          ('constipation','Constipation','more','✨','1,025 prompts for Constipation.',3819),
+          ('gastritis','Gastritis','more','✨','1,025 prompts for Gastritis.',3820),
+          ('peptic-ulcer','Peptic Ulcer','more','✨','1,025 prompts for Peptic Ulcer.',3821),
+          ('ibs','IBS (Irritable Bowel Syndrome)','more','✨','1,025 prompts for IBS (Irritable Bowel Syndrome).',3822),
+          ('diarrhoea','Diarrhoea','more','✨','1,025 prompts for Diarrhoea.',3823),
+          ('food-poisoning','Food Poisoning','food','🍳','1,025 prompts for Food Poisoning.',3824),
+          ('bloating','Bloating','more','✨','1,025 prompts for Bloating.',3825) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave153_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('sunburn','pigmentation','melasma','contact-dermatitis','athlete-foot','nail-fungus','cellulitis','keloid-scars','skin-tags','dust-allergy','pollen-allergy','food-allergy','pet-allergy','drug-allergy','latex-allergy','insect-bite-allergy','piles','acidity','constipation','gastritis','peptic-ulcer','ibs','diarrhoea','food-poisoning','bloating');
           COMMIT;
           EOSQL
