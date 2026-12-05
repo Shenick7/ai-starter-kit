@@ -1,0 +1,45 @@
+name: insert-wave-55
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 55 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 55 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('whole30','Whole30','more','✨','1,025 prompts for Whole30.',1351),
+          ('carnivore-diet','Carnivore Diet','health-body','💪','1,025 prompts for Carnivore Diet.',1352),
+          ('flexitarian-diet','Flexitarian Diet','health-body','💪','1,025 prompts for Flexitarian Diet.',1353),
+          ('pescatarian-diet','Pescatarian Diet','health-body','💪','1,025 prompts for Pescatarian Diet.',1354),
+          ('raw-food-diet','Raw Food Diet','food','🍳','1,025 prompts for Raw Food Diet.',1355),
+          ('atkins-diet','Atkins Diet','health-body','💪','1,025 prompts for Atkins Diet.',1356),
+          ('south-beach-diet','South Beach Diet','travel-trips','✈️','1,025 prompts for South Beach Diet.',1357),
+          ('zone-diet','Zone Diet','health-body','💪','1,025 prompts for Zone Diet.',1358),
+          ('alkaline-diet','Alkaline Diet','health-body','💪','1,025 prompts for Alkaline Diet.',1359),
+          ('macro-counting','Macro Counting','more','✨','1,025 prompts for Macro Counting.',1360),
+          ('sugar-free-diet','Sugar-Free Diet','health-body','💪','1,025 prompts for Sugar-Free Diet.',1361),
+          ('dairy-free-diet','Dairy-Free Diet','health-body','💪','1,025 prompts for Dairy-Free Diet.',1362),
+          ('soy-free-diet','Soy-Free Diet','health-body','💪','1,025 prompts for Soy-Free Diet.',1363),
+          ('fodmap-diet','FODMAP Diet','health-body','💪','1,025 prompts for FODMAP Diet.',1364),
+          ('elimination-diet','Elimination Diet','health-body','💪','1,025 prompts for Elimination Diet.',1365),
+          ('80-20-diet','80-20 Diet','health-body','💪','1,025 prompts for 80-20 Diet.',1366),
+          ('omad-diet','OMAD Diet','health-body','💪','1,025 prompts for OMAD Diet.',1367),
+          ('5-2-diet','5-2 Diet','health-body','💪','1,025 prompts for 5-2 Diet.',1368),
+          ('carb-cycling','Carb Cycling','sports-fitness','🏅','1,025 prompts for Carb Cycling.',1369),
+          ('high-protein-diet','High-Protein Diet','health-body','💪','1,025 prompts for High-Protein Diet.',1370),
+          ('low-fat-diet','Low-Fat Diet','health-body','💪','1,025 prompts for Low-Fat Diet.',1371),
+          ('low-sodium-diet','Low-Sodium Diet','health-body','💪','1,025 prompts for Low-Sodium Diet.',1372),
+          ('heart-healthy-diet','Heart-Healthy Diet','health-body','💪','1,025 prompts for Heart-Healthy Diet.',1373),
+          ('anti-inflammatory-diet','Anti-Inflammatory Diet','health-body','💪','1,025 prompts for Anti-Inflammatory Diet.',1374),
+          ('fibre-rich-diet','Fibre-Rich Diet','health-body','💪','1,025 prompts for Fibre-Rich Diet.',1375) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave55_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('whole30','carnivore-diet','flexitarian-diet','pescatarian-diet','raw-food-diet','atkins-diet','south-beach-diet','zone-diet','alkaline-diet','macro-counting','sugar-free-diet','dairy-free-diet','soy-free-diet','fodmap-diet','elimination-diet','80-20-diet','omad-diet','5-2-diet','carb-cycling','high-protein-diet','low-fat-diet','low-sodium-diet','heart-healthy-diet','anti-inflammatory-diet','fibre-rich-diet');
+          COMMIT;
+          EOSQL
