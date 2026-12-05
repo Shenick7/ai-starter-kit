@@ -1,0 +1,45 @@
+name: insert-wave-318
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 318 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 318 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('container-gardening','Container Gardening','home','🏠','1,025 prompts for Container Gardening.',7926),
+          ('raised-bed-gardening','Raised Bed Gardening','home','🏠','1,025 prompts for Raised Bed Gardening.',7927),
+          ('seed-starting','Seed Starting','create','🎨','1,025 prompts for Seed Starting.',7928),
+          ('pruning-basics','Pruning Basics','more','✨','1,025 prompts for Pruning Basics.',7929),
+          ('watering-plants','Watering Plants','home','🏠','1,025 prompts for Watering Plants.',7930),
+          ('grafting','Grafting','sports-fitness','🏅','1,025 prompts for Grafting.',7931),
+          ('mulching','Mulching','more','✨','1,025 prompts for Mulching.',7932),
+          ('organic-pesticides','Organic Pesticides','home','🏠','1,025 prompts for Organic Pesticides.',7933),
+          ('natural-fertilizers','Natural Fertilizers','more','✨','1,025 prompts for Natural Fertilizers.',7934),
+          ('soil-preparation','Soil Preparation','learn','📚','1,025 prompts for Soil Preparation.',7935),
+          ('potting-mix','Potting Mix','more','✨','1,025 prompts for Potting Mix.',7936),
+          ('repotting-plants','Repotting Plants','home','🏠','1,025 prompts for Repotting Plants.',7937),
+          ('grow-tomatoes','Grow Tomatoes','more','✨','1,025 prompts for Grow Tomatoes.',7938),
+          ('grow-chillies','Grow Chillies','more','✨','1,025 prompts for Grow Chillies.',7939),
+          ('grow-onions','Grow Onions','more','✨','1,025 prompts for Grow Onions.',7940),
+          ('grow-potatoes','Grow Potatoes','more','✨','1,025 prompts for Grow Potatoes.',7941),
+          ('grow-spinach','Grow Spinach','more','✨','1,025 prompts for Grow Spinach.',7942),
+          ('grow-okra','Grow Okra','more','✨','1,025 prompts for Grow Okra.',7943),
+          ('grow-brinjal','Grow Brinjal','more','✨','1,025 prompts for Grow Brinjal.',7944),
+          ('grow-carrots','Grow Carrots','more','✨','1,025 prompts for Grow Carrots.',7945),
+          ('grow-beetroot','Grow Beetroot','more','✨','1,025 prompts for Grow Beetroot.',7946),
+          ('grow-cucumber','Grow Cucumber','more','✨','1,025 prompts for Grow Cucumber.',7947),
+          ('grow-pumpkin','Grow Pumpkin','more','✨','1,025 prompts for Grow Pumpkin.',7948),
+          ('lawn-care','Lawn Care','health-body','💪','1,025 prompts for Lawn Care.',7949),
+          ('hedge-trimming','Hedge Trimming','more','✨','1,025 prompts for Hedge Trimming.',7950) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave318_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('container-gardening','raised-bed-gardening','seed-starting','pruning-basics','watering-plants','grafting','mulching','organic-pesticides','natural-fertilizers','soil-preparation','potting-mix','repotting-plants','grow-tomatoes','grow-chillies','grow-onions','grow-potatoes','grow-spinach','grow-okra','grow-brinjal','grow-carrots','grow-beetroot','grow-cucumber','grow-pumpkin','lawn-care','hedge-trimming');
+          COMMIT;
+          EOSQL
