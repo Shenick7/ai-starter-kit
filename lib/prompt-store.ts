@@ -1,7 +1,7 @@
 import "server-only";
 import { hasDb, sql as db } from "./db";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
-import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, countRetiredPrompts, searchCategories, searchPromptPage, countChildCategories, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
+import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, countRetiredPrompts, searchCategories, searchPromptPage, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
@@ -62,11 +62,15 @@ export async function getPromptStats(): Promise<PromptStats> {
     value = { totalCount: fallback.total, freeCount: fallback.free, categoryCount: PROMPT_CATEGORIES.length, source: "fallback", updatedAt: null };
   } else {
     const stats = await readPromptStats(db());
-    const children = await countChildCategories(db()).catch(() => 0);
+    // The public category count is complete categories only. A null
+    // (query error) falls back to the static catalog size; a real 0
+    // stays 0 — an empty-but-registered library must not borrow the
+    // static count.
+    const children = await countCompleteChildCategories(db()).catch(() => null);
     value = {
       totalCount: stats?.total ?? fallback.total,
       freeCount: stats?.free ?? fallback.free,
-      categoryCount: children > 0 ? children : PROMPT_CATEGORIES.length,
+      categoryCount: children ?? PROMPT_CATEGORIES.length,
       source: "database",
       updatedAt: stats?.updatedAt ?? null,
     };
@@ -191,13 +195,18 @@ export async function getBrowseCategory(slug: string): Promise<BrowseCategory | 
   const state = await databaseIsLoaded();
   if (state.loaded) {
     try {
-      const row = await timed((tx) => readCategory(tx, slug));
-      if (row) return row;
+      // readCategory returns null for a missing OR incomplete category;
+      // return that null directly so the static fallback below cannot
+      // resurrect an incomplete category onto the public site.
+      return await timed((tx) => readCategory(tx, slug));
     } catch (e) {
       console.error("getBrowseCategory", e);
     }
   }
-  return fallbackCategoryCards().find((c) => c.slug === slug) || null;
+  // Fallback cards are complete by construction (1,025 prompts, 25 free),
+  // but filter anyway so this path can never surface an incomplete
+  // category if a card's counts ever change.
+  return fallbackCategoryCards().filter(isCompleteCategory).find((c) => c.slug === slug) || null;
 }
 
 export async function categoryPreviewTitles(category: string, n = 5): Promise<string[]> {
