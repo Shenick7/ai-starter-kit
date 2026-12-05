@@ -1,4 +1,4 @@
-name: insert-wave-114
+name: insert-wave-247
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 114 category rows
+      - name: Insert Wave 247 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 114 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 247 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('college-admission','College Admission','more','✨','1,025 prompts for College Admission.',2826),
-          ('josaa-counselling','JoSAA Counselling','more','✨','1,025 prompts for JoSAA Counselling.',2827),
-          ('neet-counselling','NEET Counselling','more','✨','1,025 prompts for NEET Counselling.',2828),
-          ('cuet-counselling','CUET Counselling','more','✨','1,025 prompts for CUET Counselling.',2829),
-          ('admission-documents','Admission Documents','more','✨','1,025 prompts for Admission Documents.',2830),
-          ('entrance-counselling','Entrance Counselling','more','✨','1,025 prompts for Entrance Counselling.',2831),
-          ('distance-education','Distance Education','more','✨','1,025 prompts for Distance Education.',2832),
-          ('ignou-courses','IGNOU Courses','more','✨','1,025 prompts for IGNOU Courses.',2833),
-          ('nptel-courses','NPTEL Courses','more','✨','1,025 prompts for NPTEL Courses.',2834),
-          ('swayam-courses','SWAYAM Courses','more','✨','1,025 prompts for SWAYAM Courses.',2835),
-          ('open-schooling','Open Schooling','more','✨','1,025 prompts for Open Schooling.',2836),
-          ('study-abroad-scholarships','Study Abroad Scholarships','life','🌱','1,025 prompts for Study Abroad Scholarships.',2837),
-          ('phd-admission','PhD Admission','more','✨','1,025 prompts for PhD Admission.',2838),
-          ('olympiad-maths','Maths Olympiad','learn','📚','1,025 prompts for Maths Olympiad.',2839),
-          ('science-olympiad','Science Olympiad','learn','📚','1,025 prompts for Science Olympiad.',2840),
-          ('ntse-exam','NTSE Exam','learn','📚','1,025 prompts for NTSE Exam.',2841),
-          ('kvpy-exam','KVPY Exam','learn','📚','1,025 prompts for KVPY Exam.',2842),
-          ('spelling-bee','Spelling Bee','more','✨','1,025 prompts for Spelling Bee.',2843),
-          ('model-un','Model United Nations','more','✨','1,025 prompts for Model United Nations.',2844),
-          ('science-fair','Science Fair','learn','📚','1,025 prompts for Science Fair.',2845),
-          ('abacus-maths','Abacus Maths','learn','📚','1,025 prompts for Abacus Maths.',2846),
-          ('vedic-maths','Vedic Maths','learn','📚','1,025 prompts for Vedic Maths.',2847),
-          ('diploma-courses','Diploma Courses','more','✨','1,025 prompts for Diploma Courses.',2848),
-          ('iti-courses','ITI Courses','more','✨','1,025 prompts for ITI Courses.',2849),
-          ('polytechnic','Polytechnic','more','✨','1,025 prompts for Polytechnic.',2850) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave114_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('college-admission','josaa-counselling','neet-counselling','cuet-counselling','admission-documents','entrance-counselling','distance-education','ignou-courses','nptel-courses','swayam-courses','open-schooling','study-abroad-scholarships','phd-admission','olympiad-maths','science-olympiad','ntse-exam','kvpy-exam','spelling-bee','model-un','science-fair','abacus-maths','vedic-maths','diploma-courses','iti-courses','polytechnic');
+          ('transgender-rights','Transgender Rights','more','✨','1,025 prompts for Transgender Rights.',6151),
+          ('senior-citizen-rights','Senior Citizen Rights','more','✨','1,025 prompts for Senior Citizen Rights.',6152),
+          ('child-labour-law','Child Labour Law','more','✨','1,025 prompts for Child Labour Law.',6153),
+          ('bonded-labour','Bonded Labour','more','✨','1,025 prompts for Bonded Labour.',6154),
+          ('human-trafficking-law','Human Trafficking Law','more','✨','1,025 prompts for Human Trafficking Law.',6155),
+          ('pocso-act','POCSO Act','more','✨','1,025 prompts for POCSO Act.',6156),
+          ('juvenile-justice','Juvenile Justice','more','✨','1,025 prompts for Juvenile Justice.',6157),
+          ('right-to-education','Right to Education','more','✨','1,025 prompts for Right to Education.',6158),
+          ('how-laws-are-made','How Laws Are Made','more','✨','1,025 prompts for How Laws Are Made.',6159),
+          ('municipal-governance','Municipal Governance','more','✨','1,025 prompts for Municipal Governance.',6160),
+          ('model-code-of-conduct','Model Code of Conduct','more','✨','1,025 prompts for Model Code of Conduct.',6161),
+          ('anti-defection-law','Anti-Defection Law','more','✨','1,025 prompts for Anti-Defection Law.',6162),
+          ('defamation-law','Defamation Law','more','✨','1,025 prompts for Defamation Law.',6163),
+          ('contempt-of-court','Contempt of Court','more','✨','1,025 prompts for Contempt of Court.',6164),
+          ('family-court','Family Court','family','👨‍👩‍👧','1,025 prompts for Family Court.',6165),
+          ('motor-accident-tribunal','Motor Accident Tribunal','more','✨','1,025 prompts for Motor Accident Tribunal.',6166),
+          ('debt-recovery-tribunal','Debt Recovery Tribunal','more','✨','1,025 prompts for Debt Recovery Tribunal.',6167),
+          ('labour-court','Labour Court','more','✨','1,025 prompts for Labour Court.',6168),
+          ('rent-control-court','Rent Control Court','more','✨','1,025 prompts for Rent Control Court.',6169),
+          ('small-causes-court','Small Causes Court','more','✨','1,025 prompts for Small Causes Court.',6170),
+          ('ecourts-services','eCourts Services','more','✨','1,025 prompts for eCourts Services.',6171),
+          ('district-legal-services','District Legal Services','work','💼','1,025 prompts for District Legal Services.',6172),
+          ('national-green-tribunal','National Green Tribunal','more','✨','1,025 prompts for National Green Tribunal.',6173),
+          ('income-tax-tribunal','Income Tax Tribunal','money','💰','1,025 prompts for Income Tax Tribunal.',6174),
+          ('central-administrative-tribunal','Central Administrative Tribunal','more','✨','1,025 prompts for Central Administrative Tribunal.',6175) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave247_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('transgender-rights','senior-citizen-rights','child-labour-law','bonded-labour','human-trafficking-law','pocso-act','juvenile-justice','right-to-education','how-laws-are-made','municipal-governance','model-code-of-conduct','anti-defection-law','defamation-law','contempt-of-court','family-court','motor-accident-tribunal','debt-recovery-tribunal','labour-court','rent-control-court','small-causes-court','ecourts-services','district-legal-services','national-green-tribunal','income-tax-tribunal','central-administrative-tribunal');
           COMMIT;
           EOSQL
