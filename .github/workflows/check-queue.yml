@@ -1,4 +1,4 @@
-name: insert-wave-344
+name: insert-wave-76
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 344 category rows
+      - name: Insert Wave 76 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 344 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 76 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('skincare-for-dry-skin','Skincare for Dry Skin','more','✨','1,025 prompts for Skincare for Dry Skin.',8576),
-          ('skincare-for-sensitive-skin','Skincare for Sensitive Skin','more','✨','1,025 prompts for Skincare for Sensitive Skin.',8577),
-          ('skincare-for-combination-skin','Skincare for Combination Skin','more','✨','1,025 prompts for Skincare for Combination Skin.',8578),
-          ('skincare-in-summer','Skincare in Summer','more','✨','1,025 prompts for Skincare in Summer.',8579),
-          ('skincare-in-winter','Skincare in Winter','more','✨','1,025 prompts for Skincare in Winter.',8580),
-          ('skincare-in-monsoon','Skincare in Monsoon','more','✨','1,025 prompts for Skincare in Monsoon.',8581),
-          ('sunscreen-guide','Sunscreen Guide','more','✨','1,025 prompts for Sunscreen Guide.',8582),
-          ('moisturiser-guide','Moisturiser Guide','more','✨','1,025 prompts for Moisturiser Guide.',8583),
-          ('face-wash-guide','Face Wash Guide','more','✨','1,025 prompts for Face Wash Guide.',8584),
-          ('toner-guide','Toner Guide','more','✨','1,025 prompts for Toner Guide.',8585),
-          ('serum-guide','Serum Guide','more','✨','1,025 prompts for Serum Guide.',8586),
-          ('exfoliation-guide','Exfoliation Guide','more','✨','1,025 prompts for Exfoliation Guide.',8587),
-          ('skin-brightening-tips','Skin Brightening Tips','more','✨','1,025 prompts for Skin Brightening Tips.',8588),
-          ('dark-spots-care','Dark Spots Care','health-body','💪','1,025 prompts for Dark Spots Care.',8589),
-          ('skin-hydration-tips','Skin Hydration Tips','more','✨','1,025 prompts for Skin Hydration Tips.',8590),
-          ('natural-skincare','Natural Skincare','health-body','💪','1,025 prompts for Natural Skincare.',8591),
-          ('hair-care-basics','Hair Care Basics','more','✨','1,025 prompts for Hair Care Basics.',8592),
-          ('hair-oiling-guide','Hair Oiling Guide','more','✨','1,025 prompts for Hair Oiling Guide.',8593),
-          ('hair-care-for-oily-hair','Hair Care for Oily Hair','more','✨','1,025 prompts for Hair Care for Oily Hair.',8594),
-          ('hair-care-for-dry-hair','Hair Care for Dry Hair','more','✨','1,025 prompts for Hair Care for Dry Hair.',8595),
-          ('hair-care-for-curly-hair','Hair Care for Curly Hair','more','✨','1,025 prompts for Hair Care for Curly Hair.',8596),
-          ('hair-care-for-straight-hair','Hair Care for Straight Hair','more','✨','1,025 prompts for Hair Care for Straight Hair.',8597),
-          ('hair-care-for-frizzy-hair','Hair Care for Frizzy Hair','more','✨','1,025 prompts for Hair Care for Frizzy Hair.',8598),
-          ('hair-care-for-coloured-hair','Hair Care for Coloured Hair','more','✨','1,025 prompts for Hair Care for Coloured Hair.',8599),
-          ('hair-growth-tips','Hair Growth Tips','more','✨','1,025 prompts for Hair Growth Tips.',8600) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave344_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('skincare-for-dry-skin','skincare-for-sensitive-skin','skincare-for-combination-skin','skincare-in-summer','skincare-in-winter','skincare-in-monsoon','sunscreen-guide','moisturiser-guide','face-wash-guide','toner-guide','serum-guide','exfoliation-guide','skin-brightening-tips','dark-spots-care','skin-hydration-tips','natural-skincare','hair-care-basics','hair-oiling-guide','hair-care-for-oily-hair','hair-care-for-dry-hair','hair-care-for-curly-hair','hair-care-for-straight-hair','hair-care-for-frizzy-hair','hair-care-for-coloured-hair','hair-growth-tips');
+          ('air-force-officer','Air Force Officer','more','✨','1,025 prompts for Air Force Officer.',1876),
+          ('air-force-airman','Air Force Airman','more','✨','1,025 prompts for Air Force Airman.',1877),
+          ('army-officer','Army Officer','more','✨','1,025 prompts for Army Officer.',1878),
+          ('army-soldier','Army Soldier','more','✨','1,025 prompts for Army Soldier.',1879),
+          ('army-medical-corps','Army Medical Corps','more','✨','1,025 prompts for Army Medical Corps.',1880),
+          ('military-nursing-service','Military Nursing Service','more','✨','1,025 prompts for Military Nursing Service.',1881),
+          ('defence-civilian','Defence Civilian Staff','more','✨','1,025 prompts for Defence Civilian Staff.',1882),
+          ('firefighter','Firefighter','more','✨','1,025 prompts for Firefighter.',1883),
+          ('forest-guard','Forest Guard','more','✨','1,025 prompts for Forest Guard.',1884),
+          ('forest-ranger','Forest Ranger','more','✨','1,025 prompts for Forest Ranger.',1885),
+          ('wildlife-guard','Wildlife Guard','more','✨','1,025 prompts for Wildlife Guard.',1886),
+          ('police-constable','Police Constable','more','✨','1,025 prompts for Police Constable.',1887),
+          ('sub-inspector','Sub Inspector','more','✨','1,025 prompts for Sub Inspector.',1888),
+          ('traffic-police','Traffic Police','more','✨','1,025 prompts for Traffic Police.',1889),
+          ('home-guard','Home Guard','home','🏠','1,025 prompts for Home Guard.',1890),
+          ('jail-warder','Jail Warder','more','✨','1,025 prompts for Jail Warder.',1891),
+          ('court-clerk','Court Clerk','more','✨','1,025 prompts for Court Clerk.',1892),
+          ('court-stenographer','Court Stenographer','more','✨','1,025 prompts for Court Stenographer.',1893),
+          ('public-prosecutor','Public Prosecutor','more','✨','1,025 prompts for Public Prosecutor.',1894),
+          ('government-teacher','Government School Teacher','learn','📚','1,025 prompts for Government School Teacher.',1895),
+          ('government-lecturer','Government College Lecturer','life','🌱','1,025 prompts for Government College Lecturer.',1896),
+          ('professor','Professor','more','✨','1,025 prompts for Professor.',1897),
+          ('school-principal','School Principal','more','✨','1,025 prompts for School Principal.',1898),
+          ('anganwadi-worker','Anganwadi Worker','more','✨','1,025 prompts for Anganwadi Worker.',1899),
+          ('asha-worker','ASHA Worker','more','✨','1,025 prompts for ASHA Worker.',1900) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave76_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('air-force-officer','air-force-airman','army-officer','army-soldier','army-medical-corps','military-nursing-service','defence-civilian','firefighter','forest-guard','forest-ranger','wildlife-guard','police-constable','sub-inspector','traffic-police','home-guard','jail-warder','court-clerk','court-stenographer','public-prosecutor','government-teacher','government-lecturer','professor','school-principal','anganwadi-worker','asha-worker');
           COMMIT;
           EOSQL
