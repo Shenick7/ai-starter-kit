@@ -1,0 +1,45 @@
+name: insert-wave-29
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 29 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 29 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('khira-sagar','Khira Sagar','more','✨','1,025 prompts for Khira Sagar.',701),
+          ('chhena-jhili','Chhena Jhili','more','✨','1,025 prompts for Chhena Jhili.',702),
+          ('arisa-pitha','Arisa Pitha','more','✨','1,025 prompts for Arisa Pitha.',703),
+          ('kakara-pitha','Kakara Pitha','more','✨','1,025 prompts for Kakara Pitha.',704),
+          ('manda-pitha','Manda Pitha','more','✨','1,025 prompts for Manda Pitha.',705),
+          ('enduri-pitha','Enduri Pitha','more','✨','1,025 prompts for Enduri Pitha.',706),
+          ('chhena-gaja','Chhena Gaja','more','✨','1,025 prompts for Chhena Gaja.',707),
+          ('malpua-odia','Odia Malpua','more','✨','1,025 prompts for Odia Malpua.',708),
+          ('khaja','Khaja','more','✨','1,025 prompts for Khaja.',709),
+          ('magaji-ladoo','Magaji Ladoo','more','✨','1,025 prompts for Magaji Ladoo.',710),
+          ('dahi-bara-aloo-dum','Dahi Bara Aloo Dum','more','✨','1,025 prompts for Dahi Bara Aloo Dum.',711),
+          ('bara-ghugni','Bara Ghugni','more','✨','1,025 prompts for Bara Ghugni.',712),
+          ('mudhi-mansa','Mudhi Mansa','more','✨','1,025 prompts for Mudhi Mansa.',713),
+          ('chhatu-besara','Chhatu Besara','more','✨','1,025 prompts for Chhatu Besara.',714),
+          ('amba-khatta','Amba Khatta','more','✨','1,025 prompts for Amba Khatta.',715),
+          ('poda-pitha','Poda Pitha','more','✨','1,025 prompts for Poda Pitha.',716),
+          ('assamese-thali','Assamese Thali','more','✨','1,025 prompts for Assamese Thali.',717),
+          ('masor-tenga','Masor Tenga','more','✨','1,025 prompts for Masor Tenga.',718),
+          ('aloo-pitika','Aloo Pitika','more','✨','1,025 prompts for Aloo Pitika.',719),
+          ('khar','Khar','more','✨','1,025 prompts for Khar.',720),
+          ('ou-tenga-dal','Ou Tenga Dal','more','✨','1,025 prompts for Ou Tenga Dal.',721),
+          ('pitha-assamese','Assamese Pitha','more','✨','1,025 prompts for Assamese Pitha.',722),
+          ('til-pitha','Til Pitha','more','✨','1,025 prompts for Til Pitha.',723),
+          ('ghila-pitha','Ghila Pitha','more','✨','1,025 prompts for Ghila Pitha.',724),
+          ('laru','Laru','more','✨','1,025 prompts for Laru.',725) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave29_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('khira-sagar','chhena-jhili','arisa-pitha','kakara-pitha','manda-pitha','enduri-pitha','chhena-gaja','malpua-odia','khaja','magaji-ladoo','dahi-bara-aloo-dum','bara-ghugni','mudhi-mansa','chhatu-besara','amba-khatta','poda-pitha','assamese-thali','masor-tenga','aloo-pitika','khar','ou-tenga-dal','pitha-assamese','til-pitha','ghila-pitha','laru');
+          COMMIT;
+          EOSQL
