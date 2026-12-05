@@ -1,0 +1,45 @@
+name: insert-wave-127
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 127 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 127 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('angry-birds','Angry Birds','animals','🐾','1,025 prompts for Angry Birds.',3151),
+          ('hill-climb-racing','Hill Climb Racing','more','✨','1,025 prompts for Hill Climb Racing.',3152),
+          ('asphalt-9','Asphalt 9','more','✨','1,025 prompts for Asphalt 9.',3153),
+          ('the-sims','The Sims','more','✨','1,025 prompts for The Sims.',3154),
+          ('animal-crossing','Animal Crossing','more','✨','1,025 prompts for Animal Crossing.',3155),
+          ('mario-kart','Mario Kart','create','🎨','1,025 prompts for Mario Kart.',3156),
+          ('pokemon-go','Pokemon Go','more','✨','1,025 prompts for Pokemon Go.',3157),
+          ('nba-2k','NBA 2K','more','✨','1,025 prompts for NBA 2K.',3158),
+          ('mortal-kombat','Mortal Kombat','more','✨','1,025 prompts for Mortal Kombat.',3159),
+          ('street-fighter','Street Fighter','more','✨','1,025 prompts for Street Fighter.',3160),
+          ('tekken','Tekken','more','✨','1,025 prompts for Tekken.',3161),
+          ('god-of-war','God of War','more','✨','1,025 prompts for God of War.',3162),
+          ('elden-ring','Elden Ring','more','✨','1,025 prompts for Elden Ring.',3163),
+          ('red-dead-redemption','Red Dead Redemption','more','✨','1,025 prompts for Red Dead Redemption.',3164),
+          ('witcher-3','The Witcher 3','more','✨','1,025 prompts for The Witcher 3.',3165),
+          ('stardew-valley','Stardew Valley','more','✨','1,025 prompts for Stardew Valley.',3166),
+          ('terraria','Terraria','more','✨','1,025 prompts for Terraria.',3167),
+          ('fall-guys','Fall Guys','more','✨','1,025 prompts for Fall Guys.',3168),
+          ('brawl-stars','Brawl Stars','more','✨','1,025 prompts for Brawl Stars.',3169),
+          ('stumble-guys','Stumble Guys','more','✨','1,025 prompts for Stumble Guys.',3170),
+          ('genshin-impact','Genshin Impact','more','✨','1,025 prompts for Genshin Impact.',3171),
+          ('dream11','Dream11','more','✨','1,025 prompts for Dream11.',3172),
+          ('battle-royale','Battle Royale Games','more','✨','1,025 prompts for Battle Royale Games.',3173),
+          ('fps-games','FPS Games','life','🌱','1,025 prompts for FPS Games.',3174),
+          ('moba-games','MOBA Games','life','🌱','1,025 prompts for MOBA Games.',3175) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave127_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('angry-birds','hill-climb-racing','asphalt-9','the-sims','animal-crossing','mario-kart','pokemon-go','nba-2k','mortal-kombat','street-fighter','tekken','god-of-war','elden-ring','red-dead-redemption','witcher-3','stardew-valley','terraria','fall-guys','brawl-stars','stumble-guys','genshin-impact','dream11','battle-royale','fps-games','moba-games');
+          COMMIT;
+          EOSQL
