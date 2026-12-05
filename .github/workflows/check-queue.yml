@@ -1,0 +1,45 @@
+name: insert-wave-196
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 196 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 196 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('jain-circuit','Jain Circuit India','more','✨','1,025 prompts for Jain Circuit India.',4876),
+          ('sikh-circuit','Sikh Circuit India','faith','🪔','1,025 prompts for Sikh Circuit India.',4877),
+          ('sufi-circuit','Sufi Circuit India','more','✨','1,025 prompts for Sufi Circuit India.',4878),
+          ('ashtavinayak','Ashtavinayak Yatra','more','✨','1,025 prompts for Ashtavinayak Yatra.',4879),
+          ('honeymoon-kerala','Kerala Honeymoon','travel-trips','✈️','1,025 prompts for Kerala Honeymoon.',4880),
+          ('honeymoon-goa','Goa Honeymoon','travel-trips','✈️','1,025 prompts for Goa Honeymoon.',4881),
+          ('honeymoon-kashmir','Kashmir Honeymoon','travel-trips','✈️','1,025 prompts for Kashmir Honeymoon.',4882),
+          ('honeymoon-andaman','Andaman Honeymoon','travel-trips','✈️','1,025 prompts for Andaman Honeymoon.',4883),
+          ('honeymoon-udaipur','Udaipur Honeymoon','travel-trips','✈️','1,025 prompts for Udaipur Honeymoon.',4884),
+          ('family-trip-kerala','Kerala Family Trip','family','👨‍👩‍👧','1,025 prompts for Kerala Family Trip.',4885),
+          ('family-trip-goa','Goa Family Trip','family','👨‍👩‍👧','1,025 prompts for Goa Family Trip.',4886),
+          ('family-trip-rajasthan','Rajasthan Family Trip','family','👨‍👩‍👧','1,025 prompts for Rajasthan Family Trip.',4887),
+          ('family-trip-himachal','Himachal Family Trip','family','👨‍👩‍👧','1,025 prompts for Himachal Family Trip.',4888),
+          ('family-trip-kashmir','Kashmir Family Trip','family','👨‍👩‍👧','1,025 prompts for Kashmir Family Trip.',4889),
+          ('family-trip-andaman','Andaman Family Trip','family','👨‍👩‍👧','1,025 prompts for Andaman Family Trip.',4890),
+          ('family-trip-northeast','North East Family Trip','family','👨‍👩‍👧','1,025 prompts for North East Family Trip.',4891),
+          ('budget-trip-kerala','Kerala Budget Trip','more','✨','1,025 prompts for Kerala Budget Trip.',4892),
+          ('budget-trip-goa','Goa Budget Trip','more','✨','1,025 prompts for Goa Budget Trip.',4893),
+          ('budget-trip-kashmir','Kashmir Budget Trip','more','✨','1,025 prompts for Kashmir Budget Trip.',4894),
+          ('budget-trip-ladakh','Ladakh Budget Trip','more','✨','1,025 prompts for Ladakh Budget Trip.',4895),
+          ('budget-trip-northeast','North East Budget Trip','more','✨','1,025 prompts for North East Budget Trip.',4896),
+          ('solo-trip-kerala','Kerala Solo Trip','more','✨','1,025 prompts for Kerala Solo Trip.',4897),
+          ('solo-trip-ladakh','Ladakh Solo Trip','more','✨','1,025 prompts for Ladakh Solo Trip.',4898),
+          ('palace-on-wheels','Palace on Wheels','more','✨','1,025 prompts for Palace on Wheels.',4899),
+          ('deccan-odyssey','Deccan Odyssey','more','✨','1,025 prompts for Deccan Odyssey.',4900) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave196_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('jain-circuit','sikh-circuit','sufi-circuit','ashtavinayak','honeymoon-kerala','honeymoon-goa','honeymoon-kashmir','honeymoon-andaman','honeymoon-udaipur','family-trip-kerala','family-trip-goa','family-trip-rajasthan','family-trip-himachal','family-trip-kashmir','family-trip-andaman','family-trip-northeast','budget-trip-kerala','budget-trip-goa','budget-trip-kashmir','budget-trip-ladakh','budget-trip-northeast','solo-trip-kerala','solo-trip-ladakh','palace-on-wheels','deccan-odyssey');
+          COMMIT;
+          EOSQL
