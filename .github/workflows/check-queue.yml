@@ -1,0 +1,45 @@
+name: insert-wave-7
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 7 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 7 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('serbian-language','Serbian Language','learn','📚','1,025 prompts for Serbian Language.',151),
+          ('slovak-language','Slovak Language','learn','📚','1,025 prompts for Slovak Language.',152),
+          ('slovenian-language','Slovenian Language','learn','📚','1,025 prompts for Slovenian Language.',153),
+          ('swedish-language','Swedish Language','learn','📚','1,025 prompts for Swedish Language.',154),
+          ('turkish-language','Turkish Language','learn','📚','1,025 prompts for Turkish Language.',155),
+          ('ukrainian-language','Ukrainian Language','learn','📚','1,025 prompts for Ukrainian Language.',156),
+          ('welsh-language','Welsh Language','learn','📚','1,025 prompts for Welsh Language.',157),
+          ('yiddish-language','Yiddish Language','learn','📚','1,025 prompts for Yiddish Language.',158),
+          ('faroese-language','Faroese Language','learn','📚','1,025 prompts for Faroese Language.',159),
+          ('frisian-language','Frisian Language','learn','📚','1,025 prompts for Frisian Language.',160),
+          ('scottish-gaelic-language','Scottish Gaelic Language','learn','📚','1,025 prompts for Scottish Gaelic Language.',161),
+          ('manx-language','Manx Language','learn','📚','1,025 prompts for Manx Language.',162),
+          ('cornish-language','Cornish Language','learn','📚','1,025 prompts for Cornish Language.',163),
+          ('breton-language','Breton Language','learn','📚','1,025 prompts for Breton Language.',164),
+          ('occitan-language','Occitan Language','learn','📚','1,025 prompts for Occitan Language.',165),
+          ('romansh-language','Romansh Language','learn','📚','1,025 prompts for Romansh Language.',166),
+          ('sardinian-language','Sardinian Language','learn','📚','1,025 prompts for Sardinian Language.',167),
+          ('sicilian-language','Sicilian Language','learn','📚','1,025 prompts for Sicilian Language.',168),
+          ('neapolitan-language','Neapolitan Language','learn','📚','1,025 prompts for Neapolitan Language.',169),
+          ('ladino-language','Ladino Language','learn','📚','1,025 prompts for Ladino Language.',170),
+          ('romani-language','Romani Language','learn','📚','1,025 prompts for Romani Language.',171),
+          ('latin-language','Latin Language','learn','📚','1,025 prompts for Latin Language.',172),
+          ('low-german-language','Low German Language','learn','📚','1,025 prompts for Low German Language.',173),
+          ('swiss-german-language','Swiss German Language','learn','📚','1,025 prompts for Swiss German Language.',174),
+          ('amharic-language','Amharic Language','learn','📚','1,025 prompts for Amharic Language.',175) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave7_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('serbian-language','slovak-language','slovenian-language','swedish-language','turkish-language','ukrainian-language','welsh-language','yiddish-language','faroese-language','frisian-language','scottish-gaelic-language','manx-language','cornish-language','breton-language','occitan-language','romansh-language','sardinian-language','sicilian-language','neapolitan-language','ladino-language','romani-language','latin-language','low-german-language','swiss-german-language','amharic-language');
+          COMMIT;
+          EOSQL
