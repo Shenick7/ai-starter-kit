@@ -1,4 +1,4 @@
-name: insert-wave-154
+name: insert-wave-255
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 154 category rows
+      - name: Insert Wave 255 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 154 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 255 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('indigestion','Indigestion','more','✨','1,025 prompts for Indigestion.',3826),
-          ('gallstones','Gallstones','more','✨','1,025 prompts for Gallstones.',3827),
-          ('appendicitis','Appendicitis','more','✨','1,025 prompts for Appendicitis.',3828),
-          ('hernia','Hernia','more','✨','1,025 prompts for Hernia.',3829),
-          ('fatty-liver','Fatty Liver','more','✨','1,025 prompts for Fatty Liver.',3830),
-          ('cirrhosis','Cirrhosis','more','✨','1,025 prompts for Cirrhosis.',3831),
-          ('pancreatitis','Pancreatitis','more','✨','1,025 prompts for Pancreatitis.',3832),
-          ('ulcerative-colitis','Ulcerative Colitis','more','✨','1,025 prompts for Ulcerative Colitis.',3833),
-          ('crohns-disease','Crohn''s Disease','more','✨','1,025 prompts for Crohn''s Disease.',3834),
-          ('diverticulitis','Diverticulitis','more','✨','1,025 prompts for Diverticulitis.',3835),
-          ('anal-fissure','Anal Fissure','more','✨','1,025 prompts for Anal Fissure.',3836),
-          ('fistula','Fistula (Anal Fistula)','more','✨','1,025 prompts for Fistula (Anal Fistula).',3837),
-          ('gluten-intolerance','Gluten Intolerance','more','✨','1,025 prompts for Gluten Intolerance.',3838),
-          ('lactose-intolerance','Lactose Intolerance','more','✨','1,025 prompts for Lactose Intolerance.',3839),
-          ('bronchitis','Bronchitis','more','✨','1,025 prompts for Bronchitis.',3840),
-          ('pneumonia','Pneumonia','more','✨','1,025 prompts for Pneumonia.',3841),
-          ('sinusitis','Sinusitis','more','✨','1,025 prompts for Sinusitis.',3842),
-          ('tonsillitis','Tonsillitis','more','✨','1,025 prompts for Tonsillitis.',3843),
-          ('tuberculosis','Tuberculosis (TB)','more','✨','1,025 prompts for Tuberculosis (TB).',3844),
-          ('copd','COPD','more','✨','1,025 prompts for COPD.',3845),
-          ('allergic-rhinitis','Allergic Rhinitis','more','✨','1,025 prompts for Allergic Rhinitis.',3846),
-          ('whooping-cough','Whooping Cough','more','✨','1,025 prompts for Whooping Cough.',3847),
-          ('flu','Flu (Influenza)','more','✨','1,025 prompts for Flu (Influenza).',3848),
-          ('persistent-cough','Persistent Cough','more','✨','1,025 prompts for Persistent Cough.',3849),
-          ('sore-throat','Sore Throat','more','✨','1,025 prompts for Sore Throat.',3850) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave154_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('indigestion','gallstones','appendicitis','hernia','fatty-liver','cirrhosis','pancreatitis','ulcerative-colitis','crohns-disease','diverticulitis','anal-fissure','fistula','gluten-intolerance','lactose-intolerance','bronchitis','pneumonia','sinusitis','tonsillitis','tuberculosis','copd','allergic-rhinitis','whooping-cough','flu','persistent-cough','sore-throat');
+          ('woollen-care','Woollen Care','health-body','💪','1,025 prompts for Woollen Care.',6351),
+          ('silk-care','Silk Care','health-body','💪','1,025 prompts for Silk Care.',6352),
+          ('cotton-care','Cotton Care','health-body','💪','1,025 prompts for Cotton Care.',6353),
+          ('jeans-care','Jeans Care','health-body','💪','1,025 prompts for Jeans Care.',6354),
+          ('sandal-care','Sandal Care','health-body','💪','1,025 prompts for Sandal Care.',6355),
+          ('saree-care','Saree Care','health-body','💪','1,025 prompts for Saree Care.',6356),
+          ('blanket-care','Blanket Care','health-body','💪','1,025 prompts for Blanket Care.',6357),
+          ('towel-care','Towel Care','health-body','💪','1,025 prompts for Towel Care.',6358),
+          ('bedsheet-washing','Bedsheet Washing','more','✨','1,025 prompts for Bedsheet Washing.',6359),
+          ('pillow-care','Pillow Care','health-body','💪','1,025 prompts for Pillow Care.',6360),
+          ('quilt-care','Quilt Care','health-body','💪','1,025 prompts for Quilt Care.',6361),
+          ('monsoon-laundry','Monsoon Laundry','home','🏠','1,025 prompts for Monsoon Laundry.',6362),
+          ('laundry-detergent','Laundry Detergent Guide','home','🏠','1,025 prompts for Laundry Detergent Guide.',6363),
+          ('fabric-softener','Fabric Softener Guide','more','✨','1,025 prompts for Fabric Softener Guide.',6364),
+          ('clothes-drying-rack','Clothes Drying Rack','more','✨','1,025 prompts for Clothes Drying Rack.',6365),
+          ('ironing-board-setup','Ironing Board Setup','more','✨','1,025 prompts for Ironing Board Setup.',6366),
+          ('steam-ironing','Steam Ironing','more','✨','1,025 prompts for Steam Ironing.',6367),
+          ('wrinkle-removal','Wrinkle Removal','more','✨','1,025 prompts for Wrinkle Removal.',6368),
+          ('clothes-mending','Clothes Mending','more','✨','1,025 prompts for Clothes Mending.',6369),
+          ('button-sewing','Button Sewing','more','✨','1,025 prompts for Button Sewing.',6370),
+          ('hem-repair','Hem Repair','home','🏠','1,025 prompts for Hem Repair.',6371),
+          ('zip-repair','Zip Repair','home','🏠','1,025 prompts for Zip Repair.',6372),
+          ('clothes-alteration','Clothes Alteration','more','✨','1,025 prompts for Clothes Alteration.',6373),
+          ('seasonal-wardrobe','Seasonal Wardrobe','more','✨','1,025 prompts for Seasonal Wardrobe.',6374),
+          ('capsule-wardrobe','Capsule Wardrobe','more','✨','1,025 prompts for Capsule Wardrobe.',6375) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave255_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('woollen-care','silk-care','cotton-care','jeans-care','sandal-care','saree-care','blanket-care','towel-care','bedsheet-washing','pillow-care','quilt-care','monsoon-laundry','laundry-detergent','fabric-softener','clothes-drying-rack','ironing-board-setup','steam-ironing','wrinkle-removal','clothes-mending','button-sewing','hem-repair','zip-repair','clothes-alteration','seasonal-wardrobe','capsule-wardrobe');
           COMMIT;
           EOSQL
