@@ -1,4 +1,4 @@
-name: insert-wave-251
+name: insert-wave-353
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 251 category rows
+      - name: Insert Wave 353 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 251 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 353 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('spring-cleaning','Spring Cleaning','more','✨','1,025 prompts for Spring Cleaning.',6251),
-          ('move-in-cleaning','Move-In Cleaning','more','✨','1,025 prompts for Move-In Cleaning.',6252),
-          ('post-renovation-cleaning','Post-Renovation Cleaning','more','✨','1,025 prompts for Post-Renovation Cleaning.',6253),
-          ('guest-room-cleaning','Guest Room Cleaning','more','✨','1,025 prompts for Guest Room Cleaning.',6254),
-          ('smell-removal','Removing Home Smells','more','✨','1,025 prompts for Removing Home Smells.',6255),
-          ('mould-removal','Mould Removal','more','✨','1,025 prompts for Mould Removal.',6256),
-          ('decluttering','Decluttering Your Home','more','✨','1,025 prompts for Decluttering Your Home.',6257),
-          ('home-organisation','Home Organisation','home','🏠','1,025 prompts for Home Organisation.',6258),
-          ('storage-ideas','Storage Ideas','more','✨','1,025 prompts for Storage Ideas.',6259),
-          ('kitchen-storage','Kitchen Storage','more','✨','1,025 prompts for Kitchen Storage.',6260),
-          ('pantry-organisation','Pantry Organisation','more','✨','1,025 prompts for Pantry Organisation.',6261),
-          ('spice-organisation','Spice Organisation','food','🍳','1,025 prompts for Spice Organisation.',6262),
-          ('wardrobe-organisation','Wardrobe Organisation','more','✨','1,025 prompts for Wardrobe Organisation.',6263),
-          ('closet-organisation','Closet Organisation','more','✨','1,025 prompts for Closet Organisation.',6264),
-          ('shoe-organisation','Shoe Organisation','more','✨','1,025 prompts for Shoe Organisation.',6265),
-          ('toy-organisation','Toy Organisation','more','✨','1,025 prompts for Toy Organisation.',6266),
-          ('book-organisation','Book Organisation','life','🌱','1,025 prompts for Book Organisation.',6267),
-          ('paper-organisation','Paper Organisation','more','✨','1,025 prompts for Paper Organisation.',6268),
-          ('medicine-organisation','Medicine Organisation','more','✨','1,025 prompts for Medicine Organisation.',6269),
-          ('tool-organisation','Tool Organisation','more','✨','1,025 prompts for Tool Organisation.',6270),
-          ('cable-organisation','Cable Organisation','more','✨','1,025 prompts for Cable Organisation.',6271),
-          ('jewellery-organisation','Jewellery Organisation','more','✨','1,025 prompts for Jewellery Organisation.',6272),
-          ('makeup-organisation','Makeup Organisation','more','✨','1,025 prompts for Makeup Organisation.',6273),
-          ('kids-room-organisation','Kids Room Organisation','more','✨','1,025 prompts for Kids Room Organisation.',6274),
-          ('study-room-organisation','Study Room Organisation','more','✨','1,025 prompts for Study Room Organisation.',6275) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave251_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('spring-cleaning','move-in-cleaning','post-renovation-cleaning','guest-room-cleaning','smell-removal','mould-removal','decluttering','home-organisation','storage-ideas','kitchen-storage','pantry-organisation','spice-organisation','wardrobe-organisation','closet-organisation','shoe-organisation','toy-organisation','book-organisation','paper-organisation','medicine-organisation','tool-organisation','cable-organisation','jewellery-organisation','makeup-organisation','kids-room-organisation','study-room-organisation');
+          ('shivalik-hills','Shivalik Hills','more','✨','1,025 prompts for Shivalik Hills.',8801),
+          ('nilgiri-hills','Nilgiri Hills','more','✨','1,025 prompts for Nilgiri Hills.',8802),
+          ('mount-everest','Mount Everest','more','✨','1,025 prompts for Mount Everest.',8803),
+          ('kanchenjunga-peak','Kanchenjunga','more','✨','1,025 prompts for Kanchenjunga.',8804),
+          ('nanda-devi-peak','Nanda Devi','more','✨','1,025 prompts for Nanda Devi.',8805),
+          ('mount-kailash','Mount Kailash','more','✨','1,025 prompts for Mount Kailash.',8806),
+          ('anamudi-peak','Anamudi','more','✨','1,025 prompts for Anamudi.',8807),
+          ('gurushikhar-peak','Guru Shikhar','more','✨','1,025 prompts for Guru Shikhar.',8808),
+          ('continent-asia','Continent of Asia','more','✨','1,025 prompts for Continent of Asia.',8809),
+          ('continent-africa','Continent of Africa','more','✨','1,025 prompts for Continent of Africa.',8810),
+          ('continent-europe','Continent of Europe','more','✨','1,025 prompts for Continent of Europe.',8811),
+          ('continent-north-america','Continent of North America','more','✨','1,025 prompts for Continent of North America.',8812),
+          ('continent-south-america','Continent of South America','more','✨','1,025 prompts for Continent of South America.',8813),
+          ('continent-australia','Continent of Australia','more','✨','1,025 prompts for Continent of Australia.',8814),
+          ('continent-antarctica','Continent of Antarctica','more','✨','1,025 prompts for Continent of Antarctica.',8815),
+          ('indian-ocean','Indian Ocean','more','✨','1,025 prompts for Indian Ocean.',8816),
+          ('pacific-ocean','Pacific Ocean','more','✨','1,025 prompts for Pacific Ocean.',8817),
+          ('atlantic-ocean','Atlantic Ocean','more','✨','1,025 prompts for Atlantic Ocean.',8818),
+          ('arctic-ocean','Arctic Ocean','more','✨','1,025 prompts for Arctic Ocean.',8819),
+          ('southern-ocean','Southern Ocean','more','✨','1,025 prompts for Southern Ocean.',8820),
+          ('arabian-sea','Arabian Sea','more','✨','1,025 prompts for Arabian Sea.',8821),
+          ('bay-of-bengal','Bay of Bengal','more','✨','1,025 prompts for Bay of Bengal.',8822),
+          ('mediterranean-sea','Mediterranean Sea','more','✨','1,025 prompts for Mediterranean Sea.',8823),
+          ('thar-desert','Thar Desert','more','✨','1,025 prompts for Thar Desert.',8824),
+          ('sahara-desert','Sahara Desert','more','✨','1,025 prompts for Sahara Desert.',8825) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave353_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('shivalik-hills','nilgiri-hills','mount-everest','kanchenjunga-peak','nanda-devi-peak','mount-kailash','anamudi-peak','gurushikhar-peak','continent-asia','continent-africa','continent-europe','continent-north-america','continent-south-america','continent-australia','continent-antarctica','indian-ocean','pacific-ocean','atlantic-ocean','arctic-ocean','southern-ocean','arabian-sea','bay-of-bengal','mediterranean-sea','thar-desert','sahara-desert');
           COMMIT;
           EOSQL
