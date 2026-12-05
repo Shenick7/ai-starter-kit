@@ -1,4 +1,4 @@
-name: insert-wave-340
+name: insert-wave-72
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 340 category rows
+      - name: Insert Wave 72 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 340 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 72 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('wedding-lehenga-styles','Wedding Lehenga Styles','family','👨‍👩‍👧','1,025 prompts for Wedding Lehenga Styles.',8476),
-          ('wedding-saree-styles','Wedding Saree Styles','family','👨‍👩‍👧','1,025 prompts for Wedding Saree Styles.',8477),
-          ('wedding-sherwani-styles','Wedding Sherwani Styles','family','👨‍👩‍👧','1,025 prompts for Wedding Sherwani Styles.',8478),
-          ('haldi-outfits','Haldi Outfits','more','✨','1,025 prompts for Haldi Outfits.',8479),
-          ('pre-wedding-outfits','Pre-Wedding Outfits','family','👨‍👩‍👧','1,025 prompts for Pre-Wedding Outfits.',8480),
-          ('sangeet-outfits','Sangeet Outfits','more','✨','1,025 prompts for Sangeet Outfits.',8481),
-          ('reception-outfits','Reception Outfits','more','✨','1,025 prompts for Reception Outfits.',8482),
-          ('engagement-outfits','Engagement Outfits','more','✨','1,025 prompts for Engagement Outfits.',8483),
-          ('wedding-dupatta-styles','Wedding Dupatta Styles','family','👨‍👩‍👧','1,025 prompts for Wedding Dupatta Styles.',8484),
-          ('wedding-bridal-lehenga-colours','Bridal Lehenga Colours','family','👨‍👩‍👧','1,025 prompts for Bridal Lehenga Colours.',8485),
-          ('festive-outfits-diwali','Festive Outfits for Diwali','faith','🪔','1,025 prompts for Festive Outfits for Diwali.',8486),
-          ('festive-outfits-holi','Festive Outfits for Holi','faith','🪔','1,025 prompts for Festive Outfits for Holi.',8487),
-          ('festive-outfits-eid','Festive Outfits for Eid','faith','🪔','1,025 prompts for Festive Outfits for Eid.',8488),
-          ('festive-outfits-navratri','Festive Outfits for Navratri','faith','🪔','1,025 prompts for Festive Outfits for Navratri.',8489),
-          ('festive-outfits-onam','Festive Outfits for Onam','faith','🪔','1,025 prompts for Festive Outfits for Onam.',8490),
-          ('festive-outfits-pongal','Festive Outfits for Pongal','faith','🪔','1,025 prompts for Festive Outfits for Pongal.',8491),
-          ('festive-outfits-christmas','Festive Outfits for Christmas','faith','🪔','1,025 prompts for Festive Outfits for Christmas.',8492),
-          ('festive-outfits-garba','Festive Outfits for Garba','more','✨','1,025 prompts for Festive Outfits for Garba.',8493),
-          ('festive-outfit-colours','Festive Outfit Colours','more','✨','1,025 prompts for Festive Outfit Colours.',8494),
-          ('festive-indo-western-outfits','Festive Indo-Western Outfits','more','✨','1,025 prompts for Festive Indo-Western Outfits.',8495),
-          ('footwear-basics','Footwear Basics','more','✨','1,025 prompts for Footwear Basics.',8496),
-          ('sneakers-styling','Sneakers Styling','more','✨','1,025 prompts for Sneakers Styling.',8497),
-          ('sandals-styling','Sandals Styling','more','✨','1,025 prompts for Sandals Styling.',8498),
-          ('heels-styling','Heels Styling','more','✨','1,025 prompts for Heels Styling.',8499),
-          ('flats-styling','Flats Styling','more','✨','1,025 prompts for Flats Styling.',8500) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave340_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('wedding-lehenga-styles','wedding-saree-styles','wedding-sherwani-styles','haldi-outfits','pre-wedding-outfits','sangeet-outfits','reception-outfits','engagement-outfits','wedding-dupatta-styles','wedding-bridal-lehenga-colours','festive-outfits-diwali','festive-outfits-holi','festive-outfits-eid','festive-outfits-navratri','festive-outfits-onam','festive-outfits-pongal','festive-outfits-christmas','festive-outfits-garba','festive-outfit-colours','festive-indo-western-outfits','footwear-basics','sneakers-styling','sandals-styling','heels-styling','flats-styling');
+          ('akshata','Akshata','more','✨','1,025 prompts for Akshata.',1776),
+          ('deepam','Deepam','more','✨','1,025 prompts for Deepam.',1777),
+          ('shankh','Shankh','more','✨','1,025 prompts for Shankh.',1778),
+          ('dhoop','Dhoop','more','✨','1,025 prompts for Dhoop.',1779),
+          ('naivedya','Naivedya','more','✨','1,025 prompts for Naivedya.',1780),
+          ('bel-patra','Bel Patra','more','✨','1,025 prompts for Bel Patra.',1781),
+          ('durva-grass','Durva Grass','more','✨','1,025 prompts for Durva Grass.',1782),
+          ('coconut-offering','Coconut Offering','more','✨','1,025 prompts for Coconut Offering.',1783),
+          ('swastika','Swastika','more','✨','1,025 prompts for Swastika.',1784),
+          ('om','Om','more','✨','1,025 prompts for Om.',1785),
+          ('tilak','Tilak','more','✨','1,025 prompts for Tilak.',1786),
+          ('mudras','Mudras','more','✨','1,025 prompts for Mudras.',1787),
+          ('chakras','Chakras','more','✨','1,025 prompts for Chakras.',1788),
+          ('kundalini','Kundalini','more','✨','1,025 prompts for Kundalini.',1789),
+          ('reiki','Reiki','more','✨','1,025 prompts for Reiki.',1790),
+          ('pranic-healing','Pranic Healing','more','✨','1,025 prompts for Pranic Healing.',1791),
+          ('karma','Karma','more','✨','1,025 prompts for Karma.',1792),
+          ('dharma','Dharma','more','✨','1,025 prompts for Dharma.',1793),
+          ('moksha','Moksha','more','✨','1,025 prompts for Moksha.',1794),
+          ('samsara','Samsara','more','✨','1,025 prompts for Samsara.',1795),
+          ('atman','Atman','more','✨','1,025 prompts for Atman.',1796),
+          ('brahman','Brahman','more','✨','1,025 prompts for Brahman.',1797),
+          ('maya','Maya','more','✨','1,025 prompts for Maya.',1798),
+          ('advaita-vedanta','Advaita Vedanta','more','✨','1,025 prompts for Advaita Vedanta.',1799),
+          ('dvaita-vedanta','Dvaita Vedanta','more','✨','1,025 prompts for Dvaita Vedanta.',1800) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave72_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('akshata','deepam','shankh','dhoop','naivedya','bel-patra','durva-grass','coconut-offering','swastika','om','tilak','mudras','chakras','kundalini','reiki','pranic-healing','karma','dharma','moksha','samsara','atman','brahman','maya','advaita-vedanta','dvaita-vedanta');
           COMMIT;
           EOSQL
