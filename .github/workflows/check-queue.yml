@@ -1,0 +1,45 @@
+name: insert-wave-53
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 53 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 53 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('cold-brew-coffee','Cold Brew Coffee','more','✨','1,025 prompts for Cold Brew Coffee.',1301),
+          ('turkish-coffee','Turkish Coffee','more','✨','1,025 prompts for Turkish Coffee.',1302),
+          ('arabic-coffee','Arabic Coffee','learn','📚','1,025 prompts for Arabic Coffee.',1303),
+          ('vietnamese-iced-coffee','Vietnamese Iced Coffee','more','✨','1,025 prompts for Vietnamese Iced Coffee.',1304),
+          ('thai-iced-tea','Thai Iced Tea','more','✨','1,025 prompts for Thai Iced Tea.',1305),
+          ('matcha-tea','Matcha Tea','more','✨','1,025 prompts for Matcha Tea.',1306),
+          ('bubble-tea','Bubble Tea','more','✨','1,025 prompts for Bubble Tea.',1307),
+          ('taro-milk-tea','Taro Milk Tea','more','✨','1,025 prompts for Taro Milk Tea.',1308),
+          ('kombucha','Kombucha','more','✨','1,025 prompts for Kombucha.',1309),
+          ('horchata','Horchata','more','✨','1,025 prompts for Horchata.',1310),
+          ('yerba-mate','Yerba Mate','more','✨','1,025 prompts for Yerba Mate.',1311),
+          ('kava','Kava','more','✨','1,025 prompts for Kava.',1312),
+          ('ayran','Ayran','more','✨','1,025 prompts for Ayran.',1313),
+          ('moroccan-mint-tea','Moroccan Mint Tea','more','✨','1,025 prompts for Moroccan Mint Tea.',1314),
+          ('oolong-tea','Oolong Tea','more','✨','1,025 prompts for Oolong Tea.',1315),
+          ('jasmine-tea','Jasmine Tea','more','✨','1,025 prompts for Jasmine Tea.',1316),
+          ('pu-erh-tea','Pu-erh Tea','more','✨','1,025 prompts for Pu-erh Tea.',1317),
+          ('genmaicha','Genmaicha','more','✨','1,025 prompts for Genmaicha.',1318),
+          ('hojicha','Hojicha','more','✨','1,025 prompts for Hojicha.',1319),
+          ('rooibos-tea','Rooibos Tea','more','✨','1,025 prompts for Rooibos Tea.',1320),
+          ('chamomile-tea','Chamomile Tea','more','✨','1,025 prompts for Chamomile Tea.',1321),
+          ('hibiscus-tea','Hibiscus Tea','more','✨','1,025 prompts for Hibiscus Tea.',1322),
+          ('ginger-beer','Ginger Beer','more','✨','1,025 prompts for Ginger Beer.',1323),
+          ('root-beer','Root Beer','more','✨','1,025 prompts for Root Beer.',1324),
+          ('hot-chocolate','Hot Chocolate','more','✨','1,025 prompts for Hot Chocolate.',1325) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave53_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('cold-brew-coffee','turkish-coffee','arabic-coffee','vietnamese-iced-coffee','thai-iced-tea','matcha-tea','bubble-tea','taro-milk-tea','kombucha','horchata','yerba-mate','kava','ayran','moroccan-mint-tea','oolong-tea','jasmine-tea','pu-erh-tea','genmaicha','hojicha','rooibos-tea','chamomile-tea','hibiscus-tea','ginger-beer','root-beer','hot-chocolate');
+          COMMIT;
+          EOSQL
