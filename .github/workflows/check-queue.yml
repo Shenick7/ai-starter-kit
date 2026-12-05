@@ -1,0 +1,45 @@
+name: insert-wave-45
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 45 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 45 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('fuchka','Fuchka','more','✨','1,025 prompts for Fuchka.',1101),
+          ('chapli-kebab','Chapli Kebab','more','✨','1,025 prompts for Chapli Kebab.',1102),
+          ('chicken-karahi','Chicken Karahi','more','✨','1,025 prompts for Chicken Karahi.',1103),
+          ('kabuli-pulao','Kabuli Pulao','more','✨','1,025 prompts for Kabuli Pulao.',1104),
+          ('mantu','Mantu','more','✨','1,025 prompts for Mantu.',1105),
+          ('bolani','Bolani','more','✨','1,025 prompts for Bolani.',1106),
+          ('margherita-pizza','Margherita Pizza','more','✨','1,025 prompts for Margherita Pizza.',1107),
+          ('pasta-carbonara','Pasta Carbonara','more','✨','1,025 prompts for Pasta Carbonara.',1108),
+          ('lasagna','Lasagna','more','✨','1,025 prompts for Lasagna.',1109),
+          ('risotto','Risotto','more','✨','1,025 prompts for Risotto.',1110),
+          ('gnocchi','Gnocchi','more','✨','1,025 prompts for Gnocchi.',1111),
+          ('bruschetta','Bruschetta','more','✨','1,025 prompts for Bruschetta.',1112),
+          ('pesto-pasta','Pesto Pasta','home','🏠','1,025 prompts for Pesto Pasta.',1113),
+          ('arancini','Arancini','more','✨','1,025 prompts for Arancini.',1114),
+          ('osso-buco','Osso Buco','more','✨','1,025 prompts for Osso Buco.',1115),
+          ('focaccia','Focaccia','more','✨','1,025 prompts for Focaccia.',1116),
+          ('ciabatta','Ciabatta','more','✨','1,025 prompts for Ciabatta.',1117),
+          ('panettone','Panettone','more','✨','1,025 prompts for Panettone.',1118),
+          ('cannoli','Cannoli','more','✨','1,025 prompts for Cannoli.',1119),
+          ('panna-cotta','Panna Cotta','more','✨','1,025 prompts for Panna Cotta.',1120),
+          ('moussaka','Moussaka','more','✨','1,025 prompts for Moussaka.',1121),
+          ('souvlaki','Souvlaki','more','✨','1,025 prompts for Souvlaki.',1122),
+          ('tzatziki','Tzatziki','more','✨','1,025 prompts for Tzatziki.',1123),
+          ('spanakopita','Spanakopita','more','✨','1,025 prompts for Spanakopita.',1124),
+          ('gyro','Gyro','more','✨','1,025 prompts for Gyro.',1125) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave45_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('fuchka','chapli-kebab','chicken-karahi','kabuli-pulao','mantu','bolani','margherita-pizza','pasta-carbonara','lasagna','risotto','gnocchi','bruschetta','pesto-pasta','arancini','osso-buco','focaccia','ciabatta','panettone','cannoli','panna-cotta','moussaka','souvlaki','tzatziki','spanakopita','gyro');
+          COMMIT;
+          EOSQL
