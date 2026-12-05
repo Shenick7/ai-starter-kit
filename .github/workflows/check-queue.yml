@@ -1,0 +1,45 @@
+name: insert-wave-126
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 126 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 126 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('pac-man','Pac-Man','more','✨','1,025 prompts for Pac-Man.',3126),
+          ('snake-game','Snake Game','more','✨','1,025 prompts for Snake Game.',3127),
+          ('pubg','PUBG','more','✨','1,025 prompts for PUBG.',3128),
+          ('zelda','Zelda','more','✨','1,025 prompts for Zelda.',3129),
+          ('free-fire','Free Fire','more','✨','1,025 prompts for Free Fire.',3130),
+          ('valorant','Valorant','more','✨','1,025 prompts for Valorant.',3131),
+          ('counter-strike','Counter-Strike','more','✨','1,025 prompts for Counter-Strike.',3132),
+          ('call-of-duty','Call of Duty','more','✨','1,025 prompts for Call of Duty.',3133),
+          ('fortnite','Fortnite','more','✨','1,025 prompts for Fortnite.',3134),
+          ('minecraft','Minecraft','more','✨','1,025 prompts for Minecraft.',3135),
+          ('gta','GTA','more','✨','1,025 prompts for GTA.',3136),
+          ('fifa-games','FIFA Games','life','🌱','1,025 prompts for FIFA Games.',3137),
+          ('efootball','eFootball','sports-fitness','🏅','1,025 prompts for eFootball.',3138),
+          ('rocket-league','Rocket League','more','✨','1,025 prompts for Rocket League.',3139),
+          ('apex-legends','Apex Legends','more','✨','1,025 prompts for Apex Legends.',3140),
+          ('dota-2','Dota 2','more','✨','1,025 prompts for Dota 2.',3141),
+          ('league-of-legends','League of Legends','more','✨','1,025 prompts for League of Legends.',3142),
+          ('overwatch','Overwatch','more','✨','1,025 prompts for Overwatch.',3143),
+          ('among-us','Among Us','more','✨','1,025 prompts for Among Us.',3144),
+          ('roblox','Roblox','more','✨','1,025 prompts for Roblox.',3145),
+          ('clash-of-clans','Clash of Clans','more','✨','1,025 prompts for Clash of Clans.',3146),
+          ('clash-royale','Clash Royale','more','✨','1,025 prompts for Clash Royale.',3147),
+          ('candy-crush','Candy Crush','more','✨','1,025 prompts for Candy Crush.',3148),
+          ('subway-surfers','Subway Surfers','more','✨','1,025 prompts for Subway Surfers.',3149),
+          ('temple-run','Temple Run','more','✨','1,025 prompts for Temple Run.',3150) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave126_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('pac-man','snake-game','pubg','zelda','free-fire','valorant','counter-strike','call-of-duty','fortnite','minecraft','gta','fifa-games','efootball','rocket-league','apex-legends','dota-2','league-of-legends','overwatch','among-us','roblox','clash-of-clans','clash-royale','candy-crush','subway-surfers','temple-run');
+          COMMIT;
+          EOSQL
