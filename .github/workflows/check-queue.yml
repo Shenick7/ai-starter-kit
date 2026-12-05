@@ -1,4 +1,4 @@
-name: insert-wave-343
+name: insert-wave-75
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 343 category rows
+      - name: Insert Wave 75 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 343 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 75 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('sports-uniforms','Sports Uniforms','life','🌱','1,025 prompts for Sports Uniforms.',8551),
-          ('uniform-fabrics','Uniform Fabrics','more','✨','1,025 prompts for Uniform Fabrics.',8552),
-          ('uniform-care','Uniform Care','health-body','💪','1,025 prompts for Uniform Care.',8553),
-          ('uniform-fitting-tips','Uniform Fitting Tips','more','✨','1,025 prompts for Uniform Fitting Tips.',8554),
-          ('punjabi-suit-styling','Punjabi Suit Styling','more','✨','1,025 prompts for Punjabi Suit Styling.',8555),
-          ('rajasthani-traditional-wear','Rajasthani Traditional Wear','more','✨','1,025 prompts for Rajasthani Traditional Wear.',8556),
-          ('gujarati-traditional-wear','Gujarati Traditional Wear','more','✨','1,025 prompts for Gujarati Traditional Wear.',8557),
-          ('bengali-traditional-wear','Bengali Traditional Wear','more','✨','1,025 prompts for Bengali Traditional Wear.',8558),
-          ('maharashtrian-traditional-wear','Maharashtrian Traditional Wear','more','✨','1,025 prompts for Maharashtrian Traditional Wear.',8559),
-          ('tamil-traditional-wear','Tamil Traditional Wear','learn','📚','1,025 prompts for Tamil Traditional Wear.',8560),
-          ('kerala-traditional-wear','Kerala Traditional Wear','more','✨','1,025 prompts for Kerala Traditional Wear.',8561),
-          ('assamese-traditional-wear','Assamese Traditional Wear','more','✨','1,025 prompts for Assamese Traditional Wear.',8562),
-          ('kashmiri-traditional-wear','Kashmiri Traditional Wear','more','✨','1,025 prompts for Kashmiri Traditional Wear.',8563),
-          ('himachali-traditional-wear','Himachali Traditional Wear','more','✨','1,025 prompts for Himachali Traditional Wear.',8564),
-          ('odia-traditional-wear','Odia Traditional Wear','more','✨','1,025 prompts for Odia Traditional Wear.',8565),
-          ('bihari-traditional-wear','Bihari Traditional Wear','more','✨','1,025 prompts for Bihari Traditional Wear.',8566),
-          ('telugu-traditional-wear','Telugu Traditional Wear','learn','📚','1,025 prompts for Telugu Traditional Wear.',8567),
-          ('kannada-traditional-wear','Kannada Traditional Wear','learn','📚','1,025 prompts for Kannada Traditional Wear.',8568),
-          ('manipuri-traditional-wear','Manipuri Traditional Wear','more','✨','1,025 prompts for Manipuri Traditional Wear.',8569),
-          ('nagaland-traditional-wear','Nagaland Traditional Wear','more','✨','1,025 prompts for Nagaland Traditional Wear.',8570),
-          ('sikkim-traditional-wear','Sikkim Traditional Wear','more','✨','1,025 prompts for Sikkim Traditional Wear.',8571),
-          ('goan-traditional-wear','Goan Traditional Wear','more','✨','1,025 prompts for Goan Traditional Wear.',8572),
-          ('chhattisgarhi-traditional-wear','Chhattisgarhi Traditional Wear','more','✨','1,025 prompts for Chhattisgarhi Traditional Wear.',8573),
-          ('jharkhandi-traditional-wear','Jharkhandi Traditional Wear','more','✨','1,025 prompts for Jharkhandi Traditional Wear.',8574),
-          ('skincare-for-oily-skin','Skincare for Oily Skin','more','✨','1,025 prompts for Skincare for Oily Skin.',8575) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave343_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('sports-uniforms','uniform-fabrics','uniform-care','uniform-fitting-tips','punjabi-suit-styling','rajasthani-traditional-wear','gujarati-traditional-wear','bengali-traditional-wear','maharashtrian-traditional-wear','tamil-traditional-wear','kerala-traditional-wear','assamese-traditional-wear','kashmiri-traditional-wear','himachali-traditional-wear','odia-traditional-wear','bihari-traditional-wear','telugu-traditional-wear','kannada-traditional-wear','manipuri-traditional-wear','nagaland-traditional-wear','sikkim-traditional-wear','goan-traditional-wear','chhattisgarhi-traditional-wear','jharkhandi-traditional-wear','skincare-for-oily-skin');
+          ('bank-clerk','Bank Clerk','more','✨','1,025 prompts for Bank Clerk.',1851),
+          ('bank-cashier','Bank Cashier','more','✨','1,025 prompts for Bank Cashier.',1852),
+          ('ibps-rrb-officer','IBPS RRB Officer','more','✨','1,025 prompts for IBPS RRB Officer.',1853),
+          ('ibps-rrb-clerk','IBPS RRB Clerk','more','✨','1,025 prompts for IBPS RRB Clerk.',1854),
+          ('cooperative-bank-officer','Cooperative Bank Officer','more','✨','1,025 prompts for Cooperative Bank Officer.',1855),
+          ('post-office-clerk','Post Office Clerk','more','✨','1,025 prompts for Post Office Clerk.',1856),
+          ('postman','Postman','more','✨','1,025 prompts for Postman.',1857),
+          ('postal-assistant','Postal Assistant','more','✨','1,025 prompts for Postal Assistant.',1858),
+          ('income-tax-inspector','Income Tax Inspector','money','💰','1,025 prompts for Income Tax Inspector.',1859),
+          ('customs-officer','Customs Officer','more','✨','1,025 prompts for Customs Officer.',1860),
+          ('gst-inspector','GST Inspector','money','💰','1,025 prompts for GST Inspector.',1861),
+          ('cbi-officer','CBI Officer','more','✨','1,025 prompts for CBI Officer.',1862),
+          ('nia-officer','NIA Officer','more','✨','1,025 prompts for NIA Officer.',1863),
+          ('ib-officer','Intelligence Bureau Officer','more','✨','1,025 prompts for Intelligence Bureau Officer.',1864),
+          ('ed-officer','Enforcement Directorate Officer','more','✨','1,025 prompts for Enforcement Directorate Officer.',1865),
+          ('raw-officer','RAW Officer','more','✨','1,025 prompts for RAW Officer.',1866),
+          ('crpf-jawan','CRPF Jawan','more','✨','1,025 prompts for CRPF Jawan.',1867),
+          ('bsf-jawan','BSF Jawan','more','✨','1,025 prompts for BSF Jawan.',1868),
+          ('cisf-jawan','CISF Jawan','more','✨','1,025 prompts for CISF Jawan.',1869),
+          ('itbp-jawan','ITBP Jawan','more','✨','1,025 prompts for ITBP Jawan.',1870),
+          ('ssb-jawan','SSB Jawan','more','✨','1,025 prompts for SSB Jawan.',1871),
+          ('assam-rifles','Assam Rifles Soldier','more','✨','1,025 prompts for Assam Rifles Soldier.',1872),
+          ('coast-guard-officer','Coast Guard Officer','more','✨','1,025 prompts for Coast Guard Officer.',1873),
+          ('navy-officer','Navy Officer','more','✨','1,025 prompts for Navy Officer.',1874),
+          ('navy-sailor','Navy Sailor','more','✨','1,025 prompts for Navy Sailor.',1875) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave75_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('bank-clerk','bank-cashier','ibps-rrb-officer','ibps-rrb-clerk','cooperative-bank-officer','post-office-clerk','postman','postal-assistant','income-tax-inspector','customs-officer','gst-inspector','cbi-officer','nia-officer','ib-officer','ed-officer','raw-officer','crpf-jawan','bsf-jawan','cisf-jawan','itbp-jawan','ssb-jawan','assam-rifles','coast-guard-officer','navy-officer','navy-sailor');
           COMMIT;
           EOSQL
