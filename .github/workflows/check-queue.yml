@@ -1,18 +1,28 @@
-name: verify-287
+name: Check tharu batch (one-off read-only)
+
+# One-off read-only: tharu-language batch status + prompts + queue totals.
+# Temp branch only. Uses DATABASE_URL_UNPOOLED (repo secret; masked).
+# Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
 
 on:
   workflow_dispatch:
 
 jobs:
-  run:
+  check-tharu:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify wave 287 live counts
-        env:
-          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+      - uses: actions/checkout@v4
+      - name: Tharu batch + queue (read-only)
         run: |
-          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
-          SELECT 'cats_1025=' || count(*) FILTER (WHERE live_n=1025) || ' cats_below=' || count(*) FILTER (WHERE live_n<1025) || ' cats_free25=' || count(*) FILTER (WHERE free_n=25) || ' total_live=' || COALESCE(SUM(live_n),0) || ' total_free=' || COALESCE(SUM(free_n),0) FROM (SELECT p.category, count(*) AS live_n, count(*) FILTER (WHERE p.is_free) AS free_n FROM prompts p WHERE p.category IN (SELECT slug FROM prompt_categories WHERE sort_order BETWEEN 7151 AND 7175) AND NOT p.retired GROUP BY p.category) t;
+          SELECT 'tharu_batch=' || batch_id || ' status=' || status || ' attempts=' || attempts || ' error=' || COALESCE(error,'') FROM ingest_queue WHERE batch_id = 'fd4515be-d75a-411e-8fff-d61b9dc438cf';
+          SELECT 'tharu_prompts_live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category = 'tharu-language' AND NOT retired;
+          SELECT 'tharu_prompts_all=' || count(*) FROM prompts WHERE category = 'tharu-language';
+          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
+          SELECT 'failed_recent=' || batch_id || ' category=' || category || ' attempts=' || attempts || ' error=' || COALESCE(LEFT(error,200),'') FROM ingest_queue WHERE status='failed' ORDER BY updated_at DESC LIMIT 5;
+          SELECT 'stats_total=' || total_count || ' free=' || free_count FROM prompt_stats WHERE id = 1;
           ROLLBACK;
           EOSQL
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
