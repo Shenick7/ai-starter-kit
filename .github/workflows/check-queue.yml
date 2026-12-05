@@ -1,4 +1,4 @@
-name: insert-wave-237
+name: insert-wave-339
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 237 category rows
+      - name: Insert Wave 339 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 237 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 339 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('turkey-farming-business','Turkey Farming Business','work','💼','1,025 prompts for Turkey Farming Business.',5901),
-          ('polyhouse-farming','Polyhouse Farming Basics','life','🌱','1,025 prompts for Polyhouse Farming Basics.',5902),
-          ('vermicompost-business','Vermicompost Business','work','💼','1,025 prompts for Vermicompost Business.',5903),
-          ('nursery-business','Nursery Business','work','💼','1,025 prompts for Nursery Business.',5904),
-          ('biofertiliser-business','Biofertiliser Business','work','💼','1,025 prompts for Biofertiliser Business.',5905),
-          ('agro-processing-business','Agro Processing Business','work','💼','1,025 prompts for Agro Processing Business.',5906),
-          ('apiculture-business','Apiculture Business','work','💼','1,025 prompts for Apiculture Business.',5907),
-          ('aquaculture-business','Aquaculture Business','work','💼','1,025 prompts for Aquaculture Business.',5908),
-          ('pearl-farming-business','Pearl Farming Business','work','💼','1,025 prompts for Pearl Farming Business.',5909),
-          ('compost-business','Compost Business','work','💼','1,025 prompts for Compost Business.',5910),
-          ('agri-tourism-business','Agri Tourism Business','work','💼','1,025 prompts for Agri Tourism Business.',5911),
-          ('pm-kisan','PM Kisan Samman Nidhi','more','✨','1,025 prompts for PM Kisan Samman Nidhi.',5912),
-          ('atal-pension-yojana','Atal Pension Yojana','more','✨','1,025 prompts for Atal Pension Yojana.',5913),
-          ('pm-jeevan-jyoti-bima','PM Jeevan Jyoti Bima','more','✨','1,025 prompts for PM Jeevan Jyoti Bima.',5914),
-          ('pm-suraksha-bima','PM Suraksha Bima','faith','🪔','1,025 prompts for PM Suraksha Bima.',5915),
-          ('pm-vishwakarma','PM Vishwakarma','more','✨','1,025 prompts for PM Vishwakarma.',5916),
-          ('pmegp','PMEGP','more','✨','1,025 prompts for PMEGP.',5917),
-          ('stand-up-india','Stand Up India','more','✨','1,025 prompts for Stand Up India.',5918),
-          ('startup-india','Startup India','create','🎨','1,025 prompts for Startup India.',5919),
-          ('pm-svanidhi','PM SVANidhi','more','✨','1,025 prompts for PM SVANidhi.',5920),
-          ('pmfme','PMFME','more','✨','1,025 prompts for PMFME.',5921),
-          ('pm-matsya-sampada','PM Matsya Sampada','more','✨','1,025 prompts for PM Matsya Sampada.',5922),
-          ('pm-fasal-bima','PM Fasal Bima','more','✨','1,025 prompts for PM Fasal Bima.',5923),
-          ('kisan-credit-card','Kisan Credit Card','more','✨','1,025 prompts for Kisan Credit Card.',5924),
-          ('soil-health-card','Soil Health Card','health-body','💪','1,025 prompts for Soil Health Card.',5925) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave237_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('turkey-farming-business','polyhouse-farming','vermicompost-business','nursery-business','biofertiliser-business','agro-processing-business','apiculture-business','aquaculture-business','pearl-farming-business','compost-business','agri-tourism-business','pm-kisan','atal-pension-yojana','pm-jeevan-jyoti-bima','pm-suraksha-bima','pm-vishwakarma','pmegp','stand-up-india','startup-india','pm-svanidhi','pmfme','pm-matsya-sampada','pm-fasal-bima','kisan-credit-card','soil-health-card');
+          ('baby-girl-outfits','Baby Girl Outfits','health-body','💪','1,025 prompts for Baby Girl Outfits.',8451),
+          ('kids-denim-styling','Kids'' Denim Styling','more','✨','1,025 prompts for Kids'' Denim Styling.',8452),
+          ('kids-winter-wear','Kids'' Winter Wear','more','✨','1,025 prompts for Kids'' Winter Wear.',8453),
+          ('kids-summer-wear','Kids'' Summer Wear','more','✨','1,025 prompts for Kids'' Summer Wear.',8454),
+          ('kids-traditional-wear','Kids'' Traditional Wear','more','✨','1,025 prompts for Kids'' Traditional Wear.',8455),
+          ('kids-fashion-on-budget','Kids'' Fashion on a Budget','create','🎨','1,025 prompts for Kids'' Fashion on a Budget.',8456),
+          ('kids-hair-styling','Kids'' Hair Styling','more','✨','1,025 prompts for Kids'' Hair Styling.',8457),
+          ('kids-grooming-basics','Kids'' Grooming Basics','more','✨','1,025 prompts for Kids'' Grooming Basics.',8458),
+          ('office-wear-women','Office Wear for Women','more','✨','1,025 prompts for Office Wear for Women.',8459),
+          ('office-wear-men','Office Wear for Men','more','✨','1,025 prompts for Office Wear for Men.',8460),
+          ('business-casual-women','Business Casual for Women','work','💼','1,025 prompts for Business Casual for Women.',8461),
+          ('business-casual-men','Business Casual for Men','work','💼','1,025 prompts for Business Casual for Men.',8462),
+          ('formal-shirts-women','Formal Shirts for Women','more','✨','1,025 prompts for Formal Shirts for Women.',8463),
+          ('formal-trousers-women','Formal Trousers for Women','more','✨','1,025 prompts for Formal Trousers for Women.',8464),
+          ('office-blazers-women','Office Blazers for Women','more','✨','1,025 prompts for Office Blazers for Women.',8465),
+          ('office-skirts','Office Skirts','more','✨','1,025 prompts for Office Skirts.',8466),
+          ('office-dresses','Office Dresses','more','✨','1,025 prompts for Office Dresses.',8467),
+          ('office-footwear','Office Footwear','more','✨','1,025 prompts for Office Footwear.',8468),
+          ('office-accessories','Office Accessories','more','✨','1,025 prompts for Office Accessories.',8469),
+          ('office-wear-in-summer','Office Wear in Summer','more','✨','1,025 prompts for Office Wear in Summer.',8470),
+          ('office-wear-in-winter','Office Wear in Winter','more','✨','1,025 prompts for Office Wear in Winter.',8471),
+          ('office-wear-on-budget','Office Wear on a Budget','more','✨','1,025 prompts for Office Wear on a Budget.',8472),
+          ('office-wear-for-interviews','Office Wear for Interviews','more','✨','1,025 prompts for Office Wear for Interviews.',8473),
+          ('wedding-outfits-bride','Wedding Outfits for the Bride','family','👨‍👩‍👧','1,025 prompts for Wedding Outfits for the Bride.',8474),
+          ('wedding-outfits-groom','Wedding Outfits for the Groom','family','👨‍👩‍👧','1,025 prompts for Wedding Outfits for the Groom.',8475) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave339_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('baby-girl-outfits','kids-denim-styling','kids-winter-wear','kids-summer-wear','kids-traditional-wear','kids-fashion-on-budget','kids-hair-styling','kids-grooming-basics','office-wear-women','office-wear-men','business-casual-women','business-casual-men','formal-shirts-women','formal-trousers-women','office-blazers-women','office-skirts','office-dresses','office-footwear','office-accessories','office-wear-in-summer','office-wear-in-winter','office-wear-on-budget','office-wear-for-interviews','wedding-outfits-bride','wedding-outfits-groom');
           COMMIT;
           EOSQL
