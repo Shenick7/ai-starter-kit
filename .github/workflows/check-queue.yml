@@ -1,0 +1,45 @@
+name: insert-wave-292
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 292 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 292 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('zardozi','Zardozi','more','✨','1,025 prompts for Zardozi.',7276),
+          ('kantha-stitch','Kantha Stitch','more','✨','1,025 prompts for Kantha Stitch.',7277),
+          ('mirror-work','Mirror Work','more','✨','1,025 prompts for Mirror Work.',7278),
+          ('applique-work','Applique Work','more','✨','1,025 prompts for Applique Work.',7279),
+          ('banjara-embroidery','Banjara Embroidery','create','🎨','1,025 prompts for Banjara Embroidery.',7280),
+          ('lambani-craft','Lambani Craft','more','✨','1,025 prompts for Lambani Craft.',7281),
+          ('ari-embroidery','Ari Embroidery','create','🎨','1,025 prompts for Ari Embroidery.',7282),
+          ('patchwork-craft','Patchwork Craft','more','✨','1,025 prompts for Patchwork Craft.',7283),
+          ('godadi-quilting','Godadi Quilting','more','✨','1,025 prompts for Godadi Quilting.',7284),
+          ('sujani-embroidery','Sujani Embroidery','create','🎨','1,025 prompts for Sujani Embroidery.',7285),
+          ('chamba-rumal','Chamba Rumal','more','✨','1,025 prompts for Chamba Rumal.',7286),
+          ('pipli-applique','Pipli Applique','more','✨','1,025 prompts for Pipli Applique.',7287),
+          ('kashmiri-shawl-weaving','Kashmiri Shawl Weaving','more','✨','1,025 prompts for Kashmiri Shawl Weaving.',7288),
+          ('brocade-weaving','Brocade Weaving','more','✨','1,025 prompts for Brocade Weaving.',7289),
+          ('kota-doria-weaving','Kota Doria Weaving','more','✨','1,025 prompts for Kota Doria Weaving.',7290),
+          ('maheshwari-weaving','Maheshwari Weaving','more','✨','1,025 prompts for Maheshwari Weaving.',7291),
+          ('hindustani-music','Hindustani Music','faith','🪔','1,025 prompts for Hindustani Music.',7292),
+          ('bollywood-music','Bollywood Music','create','🎨','1,025 prompts for Bollywood Music.',7293),
+          ('folk-music','Folk Music','create','🎨','1,025 prompts for Folk Music.',7294),
+          ('qawwali-music','Qawwali Music','create','🎨','1,025 prompts for Qawwali Music.',7295),
+          ('ghazal-music','Ghazal Music','create','🎨','1,025 prompts for Ghazal Music.',7296),
+          ('sufi-music','Sufi Music','create','🎨','1,025 prompts for Sufi Music.',7297),
+          ('kirtan-music','Kirtan Music','create','🎨','1,025 prompts for Kirtan Music.',7298),
+          ('western-classical-music','Western Classical Music','create','🎨','1,025 prompts for Western Classical Music.',7299),
+          ('jazz-music','Jazz Music','create','🎨','1,025 prompts for Jazz Music.',7300) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave292_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('zardozi','kantha-stitch','mirror-work','applique-work','banjara-embroidery','lambani-craft','ari-embroidery','patchwork-craft','godadi-quilting','sujani-embroidery','chamba-rumal','pipli-applique','kashmiri-shawl-weaving','brocade-weaving','kota-doria-weaving','maheshwari-weaving','hindustani-music','bollywood-music','folk-music','qawwali-music','ghazal-music','sufi-music','kirtan-music','western-classical-music','jazz-music');
+          COMMIT;
+          EOSQL
