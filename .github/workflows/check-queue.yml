@@ -1,0 +1,45 @@
+name: insert-wave-146
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 146 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 146 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('diy-dreamcatchers','DIY Dreamcatchers','more','✨','1,025 prompts for DIY Dreamcatchers.',3626),
+          ('diy-aprons','DIY Aprons','more','✨','1,025 prompts for DIY Aprons.',3627),
+          ('diy-cushion-covers','DIY Cushion Covers','more','✨','1,025 prompts for DIY Cushion Covers.',3628),
+          ('diy-table-runners','DIY Table Runners','more','✨','1,025 prompts for DIY Table Runners.',3629),
+          ('diy-bunting','DIY Bunting and Banners','more','✨','1,025 prompts for DIY Bunting and Banners.',3630),
+          ('diy-gift-hampers','DIY Gift Hampers','more','✨','1,025 prompts for DIY Gift Hampers.',3631),
+          ('diy-name-plates','DIY Name Plates','more','✨','1,025 prompts for DIY Name Plates.',3632),
+          ('diy-stepping-stones','DIY Garden Stepping Stones','more','✨','1,025 prompts for DIY Garden Stepping Stones.',3633),
+          ('diy-rain-chain','DIY Rain Chains','more','✨','1,025 prompts for DIY Rain Chains.',3634),
+          ('diy-bird-feeders','DIY Bird Feeders','more','✨','1,025 prompts for DIY Bird Feeders.',3635),
+          ('diy-pet-bed','DIY Pet Bed','life','🌱','1,025 prompts for DIY Pet Bed.',3636),
+          ('diy-cat-scratcher','DIY Cat Scratcher','more','✨','1,025 prompts for DIY Cat Scratcher.',3637),
+          ('diy-dog-toys','DIY Dog Toys','more','✨','1,025 prompts for DIY Dog Toys.',3638),
+          ('diy-rabbit-hutch','DIY Rabbit Hutch','more','✨','1,025 prompts for DIY Rabbit Hutch.',3639),
+          ('banknote-collecting','Banknote Collecting','more','✨','1,025 prompts for Banknote Collecting.',3640),
+          ('postcard-collecting','Postcard Collecting','more','✨','1,025 prompts for Postcard Collecting.',3641),
+          ('doll-collecting','Doll Collecting','more','✨','1,025 prompts for Doll Collecting.',3642),
+          ('keychain-collecting','Keychain Collecting','more','✨','1,025 prompts for Keychain Collecting.',3643),
+          ('comic-book-collecting','Comic Book Collecting','life','🌱','1,025 prompts for Comic Book Collecting.',3644),
+          ('vinyl-record-collecting','Vinyl Record Collecting','more','✨','1,025 prompts for Vinyl Record Collecting.',3645),
+          ('toy-collecting','Toy Collecting','more','✨','1,025 prompts for Toy Collecting.',3646),
+          ('action-figure-collecting','Action Figure Collecting','more','✨','1,025 prompts for Action Figure Collecting.',3647),
+          ('diecast-car-collecting','Diecast Car Collecting','life','🌱','1,025 prompts for Diecast Car Collecting.',3648),
+          ('ticket-stub-collecting','Ticket Stub Collecting','more','✨','1,025 prompts for Ticket Stub Collecting.',3649),
+          ('vintage-item-collecting','Vintage Item Collecting','more','✨','1,025 prompts for Vintage Item Collecting.',3650) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave146_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('diy-dreamcatchers','diy-aprons','diy-cushion-covers','diy-table-runners','diy-bunting','diy-gift-hampers','diy-name-plates','diy-stepping-stones','diy-rain-chain','diy-bird-feeders','diy-pet-bed','diy-cat-scratcher','diy-dog-toys','diy-rabbit-hutch','banknote-collecting','postcard-collecting','doll-collecting','keychain-collecting','comic-book-collecting','vinyl-record-collecting','toy-collecting','action-figure-collecting','diecast-car-collecting','ticket-stub-collecting','vintage-item-collecting');
+          COMMIT;
+          EOSQL
