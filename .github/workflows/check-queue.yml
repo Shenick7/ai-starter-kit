@@ -1,0 +1,45 @@
+name: insert-wave-300
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 300 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 300 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('mobile-filmmaking','Mobile Filmmaking','more','✨','1,025 prompts for Mobile Filmmaking.',7476),
+          ('stop-motion-animation','Stop Motion Animation','more','✨','1,025 prompts for Stop Motion Animation.',7477),
+          ('2d-animation','2D Animation','more','✨','1,025 prompts for 2D Animation.',7478),
+          ('3d-animation','3D Animation','more','✨','1,025 prompts for 3D Animation.',7479),
+          ('clay-animation','Clay Animation','more','✨','1,025 prompts for Clay Animation.',7480),
+          ('acting','Acting','more','✨','1,025 prompts for Acting.',7481),
+          ('method-acting','Method Acting','more','✨','1,025 prompts for Method Acting.',7482),
+          ('theatre-acting','Theatre Acting','more','✨','1,025 prompts for Theatre Acting.',7483),
+          ('film-acting','Film Acting','more','✨','1,025 prompts for Film Acting.',7484),
+          ('child-acting','Child Acting','more','✨','1,025 prompts for Child Acting.',7485),
+          ('voice-modulation','Voice Modulation','more','✨','1,025 prompts for Voice Modulation.',7486),
+          ('stage-presence','Stage Presence','more','✨','1,025 prompts for Stage Presence.',7487),
+          ('audition-tips','Audition Tips','more','✨','1,025 prompts for Audition Tips.',7488),
+          ('improv-acting','Improv Acting','more','✨','1,025 prompts for Improv Acting.',7489),
+          ('mime-acting','Mime Acting','more','✨','1,025 prompts for Mime Acting.',7490),
+          ('street-performance','Street Performance','more','✨','1,025 prompts for Street Performance.',7491),
+          ('busking','Busking','more','✨','1,025 prompts for Busking.',7492),
+          ('anchoring','Anchoring','more','✨','1,025 prompts for Anchoring.',7493),
+          ('role-play','Role Play','more','✨','1,025 prompts for Role Play.',7494),
+          ('cosplay','Cosplay','more','✨','1,025 prompts for Cosplay.',7495),
+          ('fancy-dress','Fancy Dress','more','✨','1,025 prompts for Fancy Dress.',7496),
+          ('fiction-books','Fiction Books','life','🌱','1,025 prompts for Fiction Books.',7497),
+          ('non-fiction-books','Non-Fiction Books','life','🌱','1,025 prompts for Non-Fiction Books.',7498),
+          ('poetry-books','Poetry Books','life','🌱','1,025 prompts for Poetry Books.',7499),
+          ('biography-books','Biography Books','life','🌱','1,025 prompts for Biography Books.',7500) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave300_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('mobile-filmmaking','stop-motion-animation','2d-animation','3d-animation','clay-animation','acting','method-acting','theatre-acting','film-acting','child-acting','voice-modulation','stage-presence','audition-tips','improv-acting','mime-acting','street-performance','busking','anchoring','role-play','cosplay','fancy-dress','fiction-books','non-fiction-books','poetry-books','biography-books');
+          COMMIT;
+          EOSQL
