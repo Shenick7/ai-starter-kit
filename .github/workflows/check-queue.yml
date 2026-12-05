@@ -1,4 +1,4 @@
-name: insert-wave-73
+name: insert-wave-107
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 73 category rows
+      - name: Insert Wave 107 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 73 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 107 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('vishishtadvaita','Vishishtadvaita','more','✨','1,025 prompts for Vishishtadvaita.',1801),
-          ('bhakti','Bhakti','more','✨','1,025 prompts for Bhakti.',1802),
-          ('ishta-devata','Ishta Devata','more','✨','1,025 prompts for Ishta Devata.',1803),
-          ('kuladevata','Kuladevata','more','✨','1,025 prompts for Kuladevata.',1804),
-          ('gramadevata','Gramadevata','more','✨','1,025 prompts for Gramadevata.',1805),
-          ('shiva-worship','Shiva Worship','more','✨','1,025 prompts for Shiva Worship.',1806),
-          ('vishnu-worship','Vishnu Worship','more','✨','1,025 prompts for Vishnu Worship.',1807),
-          ('devi-worship','Devi Worship','more','✨','1,025 prompts for Devi Worship.',1808),
-          ('ganesha-worship','Ganesha Worship','faith','🪔','1,025 prompts for Ganesha Worship.',1809),
-          ('hanuman-worship','Hanuman Worship','more','✨','1,025 prompts for Hanuman Worship.',1810),
-          ('krishna-worship','Krishna Worship','more','✨','1,025 prompts for Krishna Worship.',1811),
-          ('rama-worship','Rama Worship','more','✨','1,025 prompts for Rama Worship.',1812),
-          ('surya-worship','Surya Worship','more','✨','1,025 prompts for Surya Worship.',1813),
-          ('shiva-lingam','Shiva Lingam','more','✨','1,025 prompts for Shiva Lingam.',1814),
-          ('salagrama','Salagrama','more','✨','1,025 prompts for Salagrama.',1815),
-          ('tantra','Tantra','more','✨','1,025 prompts for Tantra.',1816),
-          ('lingayat','Lingayat','more','✨','1,025 prompts for Lingayat.',1817),
-          ('vaishnavism','Vaishnavism','more','✨','1,025 prompts for Vaishnavism.',1818),
-          ('shaivism','Shaivism','more','✨','1,025 prompts for Shaivism.',1819),
-          ('shaktism','Shaktism','more','✨','1,025 prompts for Shaktism.',1820),
-          ('smartism','Smartism','create','🎨','1,025 prompts for Smartism.',1821),
-          ('iskcon','ISKCON','more','✨','1,025 prompts for ISKCON.',1822),
-          ('ramakrishna-mission','Ramakrishna Mission','more','✨','1,025 prompts for Ramakrishna Mission.',1823),
-          ('chinmaya-mission','Chinmaya Mission','more','✨','1,025 prompts for Chinmaya Mission.',1824),
-          ('art-of-living','Art of Living','create','🎨','1,025 prompts for Art of Living.',1825) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave73_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('vishishtadvaita','bhakti','ishta-devata','kuladevata','gramadevata','shiva-worship','vishnu-worship','devi-worship','ganesha-worship','hanuman-worship','krishna-worship','rama-worship','surya-worship','shiva-lingam','salagrama','tantra','lingayat','vaishnavism','shaivism','shaktism','smartism','iskcon','ramakrishna-mission','chinmaya-mission','art-of-living');
+          ('wbcs-exam','WBCS Exam','learn','📚','1,025 prompts for WBCS Exam.',2651),
+          ('kpsc','KPSC Exams','more','✨','1,025 prompts for KPSC Exams.',2652),
+          ('appsc','APPSC Exams','more','✨','1,025 prompts for APPSC Exams.',2653),
+          ('tspsc','TSPSC Exams','more','✨','1,025 prompts for TSPSC Exams.',2654),
+          ('mppsc','MPPSC Exams','more','✨','1,025 prompts for MPPSC Exams.',2655),
+          ('hpsc','HPSC Exams','more','✨','1,025 prompts for HPSC Exams.',2656),
+          ('ppsc','PPSC Exams','more','✨','1,025 prompts for PPSC Exams.',2657),
+          ('gpsc','GPSC Exams','more','✨','1,025 prompts for GPSC Exams.',2658),
+          ('jpsc','JPSC Exams','more','✨','1,025 prompts for JPSC Exams.',2659),
+          ('ukpsc','UKPSC Exams','more','✨','1,025 prompts for UKPSC Exams.',2660),
+          ('hppsc','HPPSC Exams','more','✨','1,025 prompts for HPPSC Exams.',2661),
+          ('opsc','OPSC Exams','more','✨','1,025 prompts for OPSC Exams.',2662),
+          ('apsc','APSC Exams','more','✨','1,025 prompts for APSC Exams.',2663),
+          ('kerala-psc','Kerala PSC Exams','more','✨','1,025 prompts for Kerala PSC Exams.',2664),
+          ('ssc-cgl','SSC CGL','more','✨','1,025 prompts for SSC CGL.',2665),
+          ('ssc-chsl','SSC CHSL','more','✨','1,025 prompts for SSC CHSL.',2666),
+          ('ssc-je','SSC JE','more','✨','1,025 prompts for SSC JE.',2667),
+          ('ssc-cpo','SSC CPO','more','✨','1,025 prompts for SSC CPO.',2668),
+          ('ssc-selection-post','SSC Selection Post','more','✨','1,025 prompts for SSC Selection Post.',2669),
+          ('ssc-jht','SSC JHT','more','✨','1,025 prompts for SSC JHT.',2670),
+          ('ssc-quantitative-aptitude','SSC Quantitative Aptitude','more','✨','1,025 prompts for SSC Quantitative Aptitude.',2671),
+          ('ssc-reasoning','SSC Reasoning','more','✨','1,025 prompts for SSC Reasoning.',2672),
+          ('ssc-general-awareness','SSC General Awareness','more','✨','1,025 prompts for SSC General Awareness.',2673),
+          ('ssc-english-section','SSC English Section','learn','📚','1,025 prompts for SSC English Section.',2674),
+          ('ssc-previous-papers','SSC Previous Papers','more','✨','1,025 prompts for SSC Previous Papers.',2675) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave107_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('wbcs-exam','kpsc','appsc','tspsc','mppsc','hpsc','ppsc','gpsc','jpsc','ukpsc','hppsc','opsc','apsc','kerala-psc','ssc-cgl','ssc-chsl','ssc-je','ssc-cpo','ssc-selection-post','ssc-jht','ssc-quantitative-aptitude','ssc-reasoning','ssc-general-awareness','ssc-english-section','ssc-previous-papers');
           COMMIT;
           EOSQL
