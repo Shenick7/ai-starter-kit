@@ -1,4 +1,4 @@
-name: insert-wave-47
+name: insert-wave-131
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 47 category rows
+      - name: Insert Wave 131 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 47 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 131 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('baguette','Baguette','more','✨','1,025 prompts for Baguette.',1151),
-          ('escargot','Escargot','more','✨','1,025 prompts for Escargot.',1152),
-          ('schnitzel','Schnitzel','more','✨','1,025 prompts for Schnitzel.',1153),
-          ('bratwurst','Bratwurst','more','✨','1,025 prompts for Bratwurst.',1154),
-          ('pretzel','Pretzel','more','✨','1,025 prompts for Pretzel.',1155),
-          ('sauerbraten','Sauerbraten','more','✨','1,025 prompts for Sauerbraten.',1156),
-          ('sauerkraut','Sauerkraut','more','✨','1,025 prompts for Sauerkraut.',1157),
-          ('spaetzle','Spaetzle','more','✨','1,025 prompts for Spaetzle.',1158),
-          ('black-forest-cake','Black Forest Cake','more','✨','1,025 prompts for Black Forest Cake.',1159),
-          ('stollen','Stollen','more','✨','1,025 prompts for Stollen.',1160),
-          ('fish-and-chips','Fish and Chips','more','✨','1,025 prompts for Fish and Chips.',1161),
-          ('shepherds-pie','Shepherds Pie','more','✨','1,025 prompts for Shepherds Pie.',1162),
-          ('haggis','Haggis','more','✨','1,025 prompts for Haggis.',1163),
-          ('irish-stew','Irish Stew','more','✨','1,025 prompts for Irish Stew.',1164),
-          ('scotch-eggs','Scotch Eggs','more','✨','1,025 prompts for Scotch Eggs.',1165),
-          ('cornish-pasty','Cornish Pasty','more','✨','1,025 prompts for Cornish Pasty.',1166),
-          ('swedish-meatballs','Swedish Meatballs','more','✨','1,025 prompts for Swedish Meatballs.',1167),
-          ('gravlax','Gravlax','more','✨','1,025 prompts for Gravlax.',1168),
-          ('fondue','Fondue','more','✨','1,025 prompts for Fondue.',1169),
-          ('raclette','Raclette','more','✨','1,025 prompts for Raclette.',1170),
-          ('belgian-waffles','Belgian Waffles','more','✨','1,025 prompts for Belgian Waffles.',1171),
-          ('stroopwafel','Stroopwafel','more','✨','1,025 prompts for Stroopwafel.',1172),
-          ('goulash','Goulash','more','✨','1,025 prompts for Goulash.',1173),
-          ('pierogi','Pierogi','more','✨','1,025 prompts for Pierogi.',1174),
-          ('borscht','Borscht','more','✨','1,025 prompts for Borscht.',1175) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave47_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('baguette','escargot','schnitzel','bratwurst','pretzel','sauerbraten','sauerkraut','spaetzle','black-forest-cake','stollen','fish-and-chips','shepherds-pie','haggis','irish-stew','scotch-eggs','cornish-pasty','swedish-meatballs','gravlax','fondue','raclette','belgian-waffles','stroopwafel','goulash','pierogi','borscht');
+          ('mini-golf','Mini Golf','sports-fitness','🏅','1,025 prompts for Mini Golf.',3251),
+          ('footgolf','Footgolf','sports-fitness','🏅','1,025 prompts for Footgolf.',3252),
+          ('teqball','Teqball','more','✨','1,025 prompts for Teqball.',3253),
+          ('footvolley','Footvolley','more','✨','1,025 prompts for Footvolley.',3254),
+          ('jai-alai','Jai Alai','more','✨','1,025 prompts for Jai Alai.',3255),
+          ('bossaball','Bossaball','more','✨','1,025 prompts for Bossaball.',3256),
+          ('spikeball','Spikeball','more','✨','1,025 prompts for Spikeball.',3257),
+          ('skiing','Skiing','more','✨','1,025 prompts for Skiing.',3258),
+          ('alpine-skiing','Alpine Skiing','more','✨','1,025 prompts for Alpine Skiing.',3259),
+          ('freestyle-skiing','Freestyle Skiing','more','✨','1,025 prompts for Freestyle Skiing.',3260),
+          ('cross-country-skiing','Cross Country Skiing','more','✨','1,025 prompts for Cross Country Skiing.',3261),
+          ('snowshoeing','Snowshoeing','more','✨','1,025 prompts for Snowshoeing.',3262),
+          ('sledding','Sledding','more','✨','1,025 prompts for Sledding.',3263),
+          ('luge','Luge','more','✨','1,025 prompts for Luge.',3264),
+          ('curling','Curling','more','✨','1,025 prompts for Curling.',3265),
+          ('formula-1','Formula 1','more','✨','1,025 prompts for Formula 1.',3266),
+          ('motogp','MotoGP','more','✨','1,025 prompts for MotoGP.',3267),
+          ('rally-racing','Rally Racing','more','✨','1,025 prompts for Rally Racing.',3268),
+          ('karting','Karting','create','🎨','1,025 prompts for Karting.',3269),
+          ('motocross','Motocross','more','✨','1,025 prompts for Motocross.',3270),
+          ('nascar','NASCAR','more','✨','1,025 prompts for NASCAR.',3271),
+          ('formula-e','Formula E','more','✨','1,025 prompts for Formula E.',3272),
+          ('drifting','Drifting','more','✨','1,025 prompts for Drifting.',3273),
+          ('drag-racing','Drag Racing','more','✨','1,025 prompts for Drag Racing.',3274),
+          ('supercross','Supercross','more','✨','1,025 prompts for Supercross.',3275) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave131_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('mini-golf','footgolf','teqball','footvolley','jai-alai','bossaball','spikeball','skiing','alpine-skiing','freestyle-skiing','cross-country-skiing','snowshoeing','sledding','luge','curling','formula-1','motogp','rally-racing','karting','motocross','nascar','formula-e','drifting','drag-racing','supercross');
           COMMIT;
           EOSQL
