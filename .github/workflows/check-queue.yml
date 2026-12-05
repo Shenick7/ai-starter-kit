@@ -1,20 +1,19 @@
-name: sweeper-2245-queue
-
+name: check-stuck-batches-20261205
 on:
   workflow_dispatch:
-
 jobs:
-  check-queue:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - name: Queue + batch status (read-only)
+      - name: Check stuck ingest batches (read-only)
         env:
-          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
-          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          PGPASSWORD="${DATABASE_URL##*:*@}" psql "${DATABASE_URL}" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
-          SELECT 'queue_total=' || count(*) || ' done=' || count(*) FILTER (WHERE status='done') || ' pending=' || count(*) FILTER (WHERE status='pending') || ' failed=' || count(*) FILTER (WHERE status='failed') || ' processing=' || count(*) FILTER (WHERE status='processing') FROM ingest_queue;
-          SELECT 'batch=' || LEFT(batch_id::text,8) || ' category=' || category || ' status=' || status || ' attempts=' || attempts FROM ingest_queue WHERE batch_id::text LIKE '6f210295%' OR batch_id::text LIKE '91f45a3f%' OR batch_id::text LIKE '24fd0ce7%' OR batch_id::text LIKE 'c5c2345f%' OR batch_id::text LIKE '4056cdb3%' OR batch_id::text LIKE 'ee8965ce%' OR batch_id::text LIKE '53ec6b0a%' OR batch_id::text LIKE '39f0a0f2%' OR batch_id::text LIKE '7fd5451a%' OR batch_id::text LIKE '337438bb%' OR batch_id::text LIKE '6064efc5%' OR batch_id::text LIKE 'bba2d5eb%' OR batch_id::text LIKE '13f4ef6f%' OR batch_id::text LIKE 'c4d13100%' OR batch_id::text LIKE 'df961672%' OR batch_id::text LIKE '2c1d08dd%' OR batch_id::text LIKE '9e4b6445%' OR batch_id::text LIKE 'dae3056c%' OR batch_id::text LIKE '6befea01%' OR batch_id::text LIKE '9f9f5bf4%' OR batch_id::text LIKE 'b1aff32d%' OR batch_id::text LIKE '8d32598d%' OR batch_id::text LIKE '0f374c6d%' OR batch_id::text LIKE 'eba1da5e%' OR batch_id::text LIKE '4b957004%' OR batch_id::text LIKE '8239a5a1%' OR batch_id::text LIKE 'f7d05bef%' OR batch_id::text LIKE '0e8d1bbe%' OR batch_id::text LIKE 'f9cce51a%' OR batch_id::text LIKE '219c6b50%' OR batch_id::text LIKE 'd0fd2fde%' ORDER BY category;
-          SELECT 'cat=' || category || ' live=' || count(*) || ' free=' || count(*) FILTER (WHERE is_free) FROM prompts WHERE category IN ('elephanta-festival','mamallapuram-dance-festival','natyanjali-festival','thyagaraja-aradhana','komuravelli-jatara','peddagattu-jatara','akshaya-tritiya','masi-magam','siddhivinayak-temple','brihadeeswara-temple','kanchi-kailasanathar-temple','ekambareswarar-temple','kamakshi-temple','varadharaja-perumal-temple','srirangam-temple','thillai-nataraja-temple','annamalaiyar-temple','palani-murugan-temple','thiruchendur-temple','swamimalai-temple','book-reviews','comedy-shows','musical-theatre','one-act-plays','roast-comedy','uranus','meteor-showers','chetan-bhagat','poila-boishakh','janai-purnima','rishi-panchami') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT batch_id, category, status, attempts, left(coalesce(error,''), 200) AS error_snip, created_at, updated_at FROM ingest_queue WHERE batch_id IN ('52abf77e-78d0-4b0b-9be4-9ca3a5882af7','11b32499-7db5-47c8-9044-ee84a1e6e8b1','d9ea954d-caeb-42dd-b016-bf863b278a78','219c6b50-5ce0-4065-b273-1ff3cf210e5e','d0fd2fde-5f3f-43b9-98a1-7098af0f3e84','f7d05bef-368d-4bb0-8b49-99e8ad77da80','b1aff32d-44cc-456f-aa32-0de024cf432d','8d32598d-10c5-4101-a935-1f8543278c52') ORDER BY category;
+          SELECT category, count(*) AS prompts_live FROM prompts WHERE category IN ('soy-free-diet','intuitive-eating','dash-diet','janai-purnima','rishi-panchami','meteor-showers','book-reviews','comedy-shows') AND NOT retired GROUP BY category ORDER BY category;
+          SELECT slug, prompt_count, free_count FROM prompt_categories WHERE slug IN ('soy-free-diet','intuitive-eating','dash-diet','janai-purnima','rishi-panchami','meteor-showers','book-reviews','comedy-shows') ORDER BY slug;
+          SELECT batch_id, category, received, accepted FROM ingest_batches WHERE batch_id IN ('52abf77e-78d0-4b0b-9be4-9ca3a5882af7','11b32499-7db5-47c8-9044-ee84a1e6e8b1','d9ea954d-caeb-42dd-b016-bf863b278a78','219c6b50-5ce0-4065-b273-1ff3cf210e5e','d0fd2fde-5f3f-43b9-98a1-7098af0f3e84','f7d05bef-368d-4bb0-8b49-99e8ad77da80','b1aff32d-44cc-456f-aa32-0de024cf432d','8d32598d-10c5-4101-a935-1f8543278c52') ORDER BY category;
           ROLLBACK;
           EOSQL
