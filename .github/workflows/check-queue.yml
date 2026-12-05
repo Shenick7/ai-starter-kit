@@ -1,0 +1,45 @@
+name: insert-wave-35
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 35 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 35 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('chainsoo','Chainsoo','more','✨','1,025 prompts for Chainsoo.',851),
+          ('jhangora-kheer','Jhangora Kheer','more','✨','1,025 prompts for Jhangora Kheer.',852),
+          ('singori','Singori','more','✨','1,025 prompts for Singori.',853),
+          ('bal-mithai','Bal Mithai','more','✨','1,025 prompts for Bal Mithai.',854),
+          ('gahat-dal','Gahat Dal','more','✨','1,025 prompts for Gahat Dal.',855),
+          ('rus','Rus','more','✨','1,025 prompts for Rus.',856),
+          ('parsi-dhansak','Dhansak','more','✨','1,025 prompts for Dhansak.',857),
+          ('parsi-patio','Patio','more','✨','1,025 prompts for Patio.',858),
+          ('parsi-salli-boti','Salli Boti','more','✨','1,025 prompts for Salli Boti.',859),
+          ('parsi-akuri','Akuri','more','✨','1,025 prompts for Akuri.',860),
+          ('parsi-lagan-nu-custard','Lagan Nu Custard','more','✨','1,025 prompts for Lagan Nu Custard.',861),
+          ('parsi-mava-cake','Mava Cake','more','✨','1,025 prompts for Mava Cake.',862),
+          ('parsi-bhakra','Bhakra','more','✨','1,025 prompts for Bhakra.',863),
+          ('sindhi-sai-bhaji','Sai Bhaji','more','✨','1,025 prompts for Sai Bhaji.',864),
+          ('sindhi-kadhi','Sindhi Kadhi','more','✨','1,025 prompts for Sindhi Kadhi.',865),
+          ('sindhi-dal-pakwan','Dal Pakwan','more','✨','1,025 prompts for Dal Pakwan.',866),
+          ('sindhi-koki','Koki','more','✨','1,025 prompts for Koki.',867),
+          ('sindhi-seyal-mani','Seyal Mani','more','✨','1,025 prompts for Seyal Mani.',868),
+          ('sindhi-bhee-pattice','Bhee Pattice','more','✨','1,025 prompts for Bhee Pattice.',869),
+          ('sindhi-alu-tuk','Alu Tuk','more','✨','1,025 prompts for Alu Tuk.',870),
+          ('anglo-indian-stew','Anglo-Indian Stew','more','✨','1,025 prompts for Anglo-Indian Stew.',871),
+          ('anglo-indian-cutlet','Anglo-Indian Cutlet','more','✨','1,025 prompts for Anglo-Indian Cutlet.',872),
+          ('anglo-indian-ball-curry','Ball Curry','more','✨','1,025 prompts for Ball Curry.',873),
+          ('anglo-indian-country-captain','Country Captain','more','✨','1,025 prompts for Country Captain.',874),
+          ('anglo-indian-devil-chutney','Devil Chutney','more','✨','1,025 prompts for Devil Chutney.',875) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave35_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('chainsoo','jhangora-kheer','singori','bal-mithai','gahat-dal','rus','parsi-dhansak','parsi-patio','parsi-salli-boti','parsi-akuri','parsi-lagan-nu-custard','parsi-mava-cake','parsi-bhakra','sindhi-sai-bhaji','sindhi-kadhi','sindhi-dal-pakwan','sindhi-koki','sindhi-seyal-mani','sindhi-bhee-pattice','sindhi-alu-tuk','anglo-indian-stew','anglo-indian-cutlet','anglo-indian-ball-curry','anglo-indian-country-captain','anglo-indian-devil-chutney');
+          COMMIT;
+          EOSQL
