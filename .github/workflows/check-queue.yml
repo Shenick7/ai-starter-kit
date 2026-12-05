@@ -1,0 +1,45 @@
+name: insert-wave-60
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 60 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 60 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('panguni-uthiram','Panguni Uthiram','more','✨','1,025 prompts for Panguni Uthiram.',1476),
+          ('aadi-perukku','Aadi Perukku','more','✨','1,025 prompts for Aadi Perukku.',1477),
+          ('chithirai-festival','Chithirai Festival','faith','🪔','1,025 prompts for Chithirai Festival.',1478),
+          ('ganga-dussehra','Ganga Dussehra','more','✨','1,025 prompts for Ganga Dussehra.',1479),
+          ('pitru-paksha','Pitru Paksha','more','✨','1,025 prompts for Pitru Paksha.',1480),
+          ('mahalaya','Mahalaya','more','✨','1,025 prompts for Mahalaya.',1481),
+          ('kojagari-lakshmi-puja','Kojagari Lakshmi Puja','more','✨','1,025 prompts for Kojagari Lakshmi Puja.',1482),
+          ('sharad-purnima','Sharad Purnima','more','✨','1,025 prompts for Sharad Purnima.',1483),
+          ('ahoi-ashtami','Ahoi Ashtami','more','✨','1,025 prompts for Ahoi Ashtami.',1484),
+          ('magha-mela','Magha Mela','more','✨','1,025 prompts for Magha Mela.',1485),
+          ('shivaji-jayanti','Shivaji Jayanti','more','✨','1,025 prompts for Shivaji Jayanti.',1486),
+          ('tamu-lhosar','Tamu Lhosar','more','✨','1,025 prompts for Tamu Lhosar.',1487),
+          ('sonam-lhosar','Sonam Lhosar','faith','🪔','1,025 prompts for Sonam Lhosar.',1488),
+          ('gyalpo-lhosar','Gyalpo Lhosar','more','✨','1,025 prompts for Gyalpo Lhosar.',1489),
+          ('tihar','Tihar','more','✨','1,025 prompts for Tihar.',1490),
+          ('dashain','Dashain','more','✨','1,025 prompts for Dashain.',1491),
+          ('indra-jatra','Indra Jatra','more','✨','1,025 prompts for Indra Jatra.',1492),
+          ('gai-jatra','Gai Jatra','more','✨','1,025 prompts for Gai Jatra.',1493),
+          ('janai-purnima','Janai Purnima','more','✨','1,025 prompts for Janai Purnima.',1494),
+          ('rishi-panchami','Rishi Panchami','more','✨','1,025 prompts for Rishi Panchami.',1495),
+          ('matatirtha-aunsi','Matatirtha Aunsi','more','✨','1,025 prompts for Matatirtha Aunsi.',1496),
+          ('seto-machhendranath-jatra','Seto Machhendranath Jatra','more','✨','1,025 prompts for Seto Machhendranath Jatra.',1497),
+          ('rato-machhendranath-jatra','Rato Machhendranath Jatra','more','✨','1,025 prompts for Rato Machhendranath Jatra.',1498),
+          ('kumari-jatra','Kumari Jatra','more','✨','1,025 prompts for Kumari Jatra.',1499),
+          ('khajuraho-dance-festival','Khajuraho Dance Festival','faith','🪔','1,025 prompts for Khajuraho Dance Festival.',1500) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave60_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('panguni-uthiram','aadi-perukku','chithirai-festival','ganga-dussehra','pitru-paksha','mahalaya','kojagari-lakshmi-puja','sharad-purnima','ahoi-ashtami','magha-mela','shivaji-jayanti','tamu-lhosar','sonam-lhosar','gyalpo-lhosar','tihar','dashain','indra-jatra','gai-jatra','janai-purnima','rishi-panchami','matatirtha-aunsi','seto-machhendranath-jatra','rato-machhendranath-jatra','kumari-jatra','khajuraho-dance-festival');
+          COMMIT;
+          EOSQL
