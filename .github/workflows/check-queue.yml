@@ -1,0 +1,45 @@
+name: insert-wave-61
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 61 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 61 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('elephanta-festival','Elephanta Festival','faith','🪔','1,025 prompts for Elephanta Festival.',1501),
+          ('mamallapuram-dance-festival','Mamallapuram Dance Festival','faith','🪔','1,025 prompts for Mamallapuram Dance Festival.',1502),
+          ('natyanjali-festival','Natyanjali Festival','faith','🪔','1,025 prompts for Natyanjali Festival.',1503),
+          ('thyagaraja-aradhana','Thyagaraja Aradhana','more','✨','1,025 prompts for Thyagaraja Aradhana.',1504),
+          ('komuravelli-jatara','Komuravelli Jatara','more','✨','1,025 prompts for Komuravelli Jatara.',1505),
+          ('peddagattu-jatara','Peddagattu Jatara','more','✨','1,025 prompts for Peddagattu Jatara.',1506),
+          ('akshaya-tritiya','Akshaya Tritiya','more','✨','1,025 prompts for Akshaya Tritiya.',1507),
+          ('masi-magam','Masi Magam','more','✨','1,025 prompts for Masi Magam.',1508),
+          ('siddhivinayak-temple','Siddhivinayak Temple','more','✨','1,025 prompts for Siddhivinayak Temple.',1509),
+          ('brihadeeswara-temple','Brihadeeswara Temple','more','✨','1,025 prompts for Brihadeeswara Temple.',1510),
+          ('kanchi-kailasanathar-temple','Kanchi Kailasanathar Temple','more','✨','1,025 prompts for Kanchi Kailasanathar Temple.',1511),
+          ('ekambareswarar-temple','Ekambareswarar Temple','more','✨','1,025 prompts for Ekambareswarar Temple.',1512),
+          ('kamakshi-temple','Kamakshi Temple','more','✨','1,025 prompts for Kamakshi Temple.',1513),
+          ('varadharaja-perumal-temple','Varadharaja Perumal Temple','more','✨','1,025 prompts for Varadharaja Perumal Temple.',1514),
+          ('srirangam-temple','Srirangam Temple','more','✨','1,025 prompts for Srirangam Temple.',1515),
+          ('thillai-nataraja-temple','Thillai Nataraja Temple','more','✨','1,025 prompts for Thillai Nataraja Temple.',1516),
+          ('annamalaiyar-temple','Annamalaiyar Temple','more','✨','1,025 prompts for Annamalaiyar Temple.',1517),
+          ('palani-murugan-temple','Palani Murugan Temple','more','✨','1,025 prompts for Palani Murugan Temple.',1518),
+          ('thiruchendur-temple','Thiruchendur Temple','more','✨','1,025 prompts for Thiruchendur Temple.',1519),
+          ('swamimalai-temple','Swamimalai Temple','more','✨','1,025 prompts for Swamimalai Temple.',1520),
+          ('thiruparankundram-temple','Thiruparankundram Temple','more','✨','1,025 prompts for Thiruparankundram Temple.',1521),
+          ('pazhamudircholai-temple','Pazhamudircholai Temple','more','✨','1,025 prompts for Pazhamudircholai Temple.',1522),
+          ('adi-kumbeswarar-temple','Adi Kumbeswarar Temple','more','✨','1,025 prompts for Adi Kumbeswarar Temple.',1523),
+          ('oppiliappan-temple','Oppiliappan Temple','more','✨','1,025 prompts for Oppiliappan Temple.',1524),
+          ('thiruvanaikaval-temple','Thiruvanaikaval Temple','more','✨','1,025 prompts for Thiruvanaikaval Temple.',1525) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave61_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('elephanta-festival','mamallapuram-dance-festival','natyanjali-festival','thyagaraja-aradhana','komuravelli-jatara','peddagattu-jatara','akshaya-tritiya','masi-magam','siddhivinayak-temple','brihadeeswara-temple','kanchi-kailasanathar-temple','ekambareswarar-temple','kamakshi-temple','varadharaja-perumal-temple','srirangam-temple','thillai-nataraja-temple','annamalaiyar-temple','palani-murugan-temple','thiruchendur-temple','swamimalai-temple','thiruparankundram-temple','pazhamudircholai-temple','adi-kumbeswarar-temple','oppiliappan-temple','thiruvanaikaval-temple');
+          COMMIT;
+          EOSQL
