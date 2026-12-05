@@ -1,4 +1,4 @@
-name: insert-wave-69
+name: insert-wave-103
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 69 category rows
+      - name: Insert Wave 103 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 69 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 103 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('gita-path','Gita Path','more','✨','1,025 prompts for Gita Path.',1701),
-          ('vishnu-sahasranamam','Vishnu Sahasranamam','more','✨','1,025 prompts for Vishnu Sahasranamam.',1702),
-          ('lalita-sahasranamam','Lalita Sahasranamam','more','✨','1,025 prompts for Lalita Sahasranamam.',1703),
-          ('durga-saptashati','Durga Saptashati','more','✨','1,025 prompts for Durga Saptashati.',1704),
-          ('jagran','Jagran','more','✨','1,025 prompts for Jagran.',1705),
-          ('mata-ki-chowki','Mata Ki Chowki','more','✨','1,025 prompts for Mata Ki Chowki.',1706),
-          ('bhandara','Bhandara','more','✨','1,025 prompts for Bhandara.',1707),
-          ('langar','Langar','more','✨','1,025 prompts for Langar.',1708),
-          ('annadanam','Annadanam','more','✨','1,025 prompts for Annadanam.',1709),
-          ('kanyadaan','Kanyadaan','more','✨','1,025 prompts for Kanyadaan.',1710),
-          ('vidaai','Vidaai','more','✨','1,025 prompts for Vidaai.',1711),
-          ('pheras','Pheras','more','✨','1,025 prompts for Pheras.',1712),
-          ('bhoomi-pujan','Bhoomi Pujan','more','✨','1,025 prompts for Bhoomi Pujan.',1713),
-          ('kalash-sthapana','Kalash Sthapana','more','✨','1,025 prompts for Kalash Sthapana.',1714),
-          ('shravan-vrat','Shravan Vrat','more','✨','1,025 prompts for Shravan Vrat.',1715),
-          ('chaturmas','Chaturmas','more','✨','1,025 prompts for Chaturmas.',1716),
-          ('adhik-maas','Adhik Maas','more','✨','1,025 prompts for Adhik Maas.',1717),
-          ('guru-dakshina','Guru Dakshina','more','✨','1,025 prompts for Guru Dakshina.',1718),
-          ('kanwar-yatra','Kanwar Yatra','travel-trips','✈️','1,025 prompts for Kanwar Yatra.',1719),
-          ('narmada-parikrama','Narmada Parikrama','more','✨','1,025 prompts for Narmada Parikrama.',1720),
-          ('govardhan-parikrama','Govardhan Parikrama','more','✨','1,025 prompts for Govardhan Parikrama.',1721),
-          ('braj-parikrama','Braj Parikrama','more','✨','1,025 prompts for Braj Parikrama.',1722),
-          ('panchkroshi-yatra','Panchkroshi Yatra','travel-trips','✈️','1,025 prompts for Panchkroshi Yatra.',1723),
-          ('chaurasi-kosi-parikrama','Chaurasi Kosi Parikrama','more','✨','1,025 prompts for Chaurasi Kosi Parikrama.',1724),
-          ('pandharpur-wari','Pandharpur Wari','more','✨','1,025 prompts for Pandharpur Wari.',1725) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave69_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('gita-path','vishnu-sahasranamam','lalita-sahasranamam','durga-saptashati','jagran','mata-ki-chowki','bhandara','langar','annadanam','kanyadaan','vidaai','pheras','bhoomi-pujan','kalash-sthapana','shravan-vrat','chaturmas','adhik-maas','guru-dakshina','kanwar-yatra','narmada-parikrama','govardhan-parikrama','braj-parikrama','panchkroshi-yatra','chaurasi-kosi-parikrama','pandharpur-wari');
+          ('respiration-biology','Respiration in Biology','learn','📚','1,025 prompts for Respiration in Biology.',2551),
+          ('digestive-system','Digestive System','more','✨','1,025 prompts for Digestive System.',2552),
+          ('circulatory-system','Circulatory System','more','✨','1,025 prompts for Circulatory System.',2553),
+          ('nervous-system','Nervous System','more','✨','1,025 prompts for Nervous System.',2554),
+          ('excretory-system','Excretory System','more','✨','1,025 prompts for Excretory System.',2555),
+          ('plant-physiology','Plant Physiology','more','✨','1,025 prompts for Plant Physiology.',2556),
+          ('biodiversity','Biodiversity','more','✨','1,025 prompts for Biodiversity.',2557),
+          ('ancient-history','Ancient History','learn','📚','1,025 prompts for Ancient History.',2558),
+          ('medieval-history','Medieval History','learn','📚','1,025 prompts for Medieval History.',2559),
+          ('modern-history','Modern History','learn','📚','1,025 prompts for Modern History.',2560),
+          ('world-history','World History','learn','📚','1,025 prompts for World History.',2561),
+          ('indian-freedom-struggle','Indian Freedom Struggle','more','✨','1,025 prompts for Indian Freedom Struggle.',2562),
+          ('mughal-history','Mughal History','learn','📚','1,025 prompts for Mughal History.',2563),
+          ('british-india','British India','more','✨','1,025 prompts for British India.',2564),
+          ('delhi-sultanate','Delhi Sultanate','more','✨','1,025 prompts for Delhi Sultanate.',2565),
+          ('vijayanagara-empire','Vijayanagara Empire','more','✨','1,025 prompts for Vijayanagara Empire.',2566),
+          ('maratha-history','Maratha History','learn','📚','1,025 prompts for Maratha History.',2567),
+          ('mauryan-empire','Mauryan Empire','more','✨','1,025 prompts for Mauryan Empire.',2568),
+          ('gupta-empire','Gupta Empire','more','✨','1,025 prompts for Gupta Empire.',2569),
+          ('harappan-civilisation','Harappan Civilisation','more','✨','1,025 prompts for Harappan Civilisation.',2570),
+          ('vedic-age','Vedic Age','more','✨','1,025 prompts for Vedic Age.',2571),
+          ('indian-national-movement','Indian National Movement','more','✨','1,025 prompts for Indian National Movement.',2572),
+          ('physical-geography','Physical Geography','learn','📚','1,025 prompts for Physical Geography.',2573),
+          ('human-geography','Human Geography','learn','📚','1,025 prompts for Human Geography.',2574),
+          ('indian-geography','Indian Geography','learn','📚','1,025 prompts for Indian Geography.',2575) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave103_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('respiration-biology','digestive-system','circulatory-system','nervous-system','excretory-system','plant-physiology','biodiversity','ancient-history','medieval-history','modern-history','world-history','indian-freedom-struggle','mughal-history','british-india','delhi-sultanate','vijayanagara-empire','maratha-history','mauryan-empire','gupta-empire','harappan-civilisation','vedic-age','indian-national-movement','physical-geography','human-geography','indian-geography');
           COMMIT;
           EOSQL
