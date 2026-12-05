@@ -1,0 +1,45 @@
+name: insert-wave-335
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 335 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 335 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('preserving-lemons','Preserving Lemons','more','✨','1,025 prompts for Preserving Lemons.',8351),
+          ('preserving-chillies','Preserving Chillies','more','✨','1,025 prompts for Preserving Chillies.',8352),
+          ('making-vinegar','Making Vinegar','more','✨','1,025 prompts for Making Vinegar.',8353),
+          ('canning-at-home','Canning at Home','home','🏠','1,025 prompts for Canning at Home.',8354),
+          ('bottling-sauces','Bottling Sauces','more','✨','1,025 prompts for Bottling Sauces.',8355),
+          ('making-homemade-jam','Making Homemade Jam','home','🏠','1,025 prompts for Making Homemade Jam.',8356),
+          ('preserving-curry-leaves','Preserving Curry Leaves','more','✨','1,025 prompts for Preserving Curry Leaves.',8357),
+          ('choosing-pressure-cooker','Choosing a Pressure Cooker','food','🍳','1,025 prompts for Choosing a Pressure Cooker.',8358),
+          ('buying-mixer-grinder','Buying a Mixer Grinder','more','✨','1,025 prompts for Buying a Mixer Grinder.',8359),
+          ('choosing-air-fryer','Choosing an Air Fryer','more','✨','1,025 prompts for Choosing an Air Fryer.',8360),
+          ('choosing-microwave','Choosing a Microwave','more','✨','1,025 prompts for Choosing a Microwave.',8361),
+          ('buying-kitchen-knives','Buying Kitchen Knives','more','✨','1,025 prompts for Buying Kitchen Knives.',8362),
+          ('descaling-kettle','Descaling a Kettle','more','✨','1,025 prompts for Descaling a Kettle.',8363),
+          ('cleaning-oven','Cleaning the Oven','more','✨','1,025 prompts for Cleaning the Oven.',8364),
+          ('cleaning-blender','Cleaning a Blender','more','✨','1,025 prompts for Cleaning a Blender.',8365),
+          ('cleaning-kitchen-tiles','Cleaning Kitchen Tiles','more','✨','1,025 prompts for Cleaning Kitchen Tiles.',8366),
+          ('cleaning-kitchen-sink','Cleaning the Kitchen Sink','more','✨','1,025 prompts for Cleaning the Kitchen Sink.',8367),
+          ('cleaning-spice-jars','Cleaning Spice Jars','food','🍳','1,025 prompts for Cleaning Spice Jars.',8368),
+          ('cleaning-tea-strainer','Cleaning a Tea Strainer','more','✨','1,025 prompts for Cleaning a Tea Strainer.',8369),
+          ('kitchen-sponge-care','Kitchen Sponge Care','health-body','💪','1,025 prompts for Kitchen Sponge Care.',8370),
+          ('dishwashing-basics','Dishwashing Basics','more','✨','1,025 prompts for Dishwashing Basics.',8371),
+          ('dishwasher-basics','Dishwasher Basics','more','✨','1,025 prompts for Dishwasher Basics.',8372),
+          ('drying-vessels','Drying Vessels','more','✨','1,025 prompts for Drying Vessels.',8373),
+          ('apron-basics','Wearing an Apron','more','✨','1,025 prompts for Wearing an Apron.',8374),
+          ('cooking-gloves','Cooking Gloves','food','🍳','1,025 prompts for Cooking Gloves.',8375) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave335_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('preserving-lemons','preserving-chillies','making-vinegar','canning-at-home','bottling-sauces','making-homemade-jam','preserving-curry-leaves','choosing-pressure-cooker','buying-mixer-grinder','choosing-air-fryer','choosing-microwave','buying-kitchen-knives','descaling-kettle','cleaning-oven','cleaning-blender','cleaning-kitchen-tiles','cleaning-kitchen-sink','cleaning-spice-jars','cleaning-tea-strainer','kitchen-sponge-care','dishwashing-basics','dishwasher-basics','drying-vessels','apron-basics','cooking-gloves');
+          COMMIT;
+          EOSQL
