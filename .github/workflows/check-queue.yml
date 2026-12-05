@@ -1,0 +1,45 @@
+name: insert-wave-22
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 22 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 22 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('ragda-pattice','Ragda Pattice','more','✨','1,025 prompts for Ragda Pattice.',526),
+          ('bombil-fry','Bombil Fry','more','✨','1,025 prompts for Bombil Fry.',527),
+          ('kolhapuri-mutton','Kolhapuri Mutton','more','✨','1,025 prompts for Kolhapuri Mutton.',528),
+          ('tambda-rassa','Tambda Rassa','more','✨','1,025 prompts for Tambda Rassa.',529),
+          ('pandhra-rassa','Pandhra Rassa','more','✨','1,025 prompts for Pandhra Rassa.',530),
+          ('solkadhi-rice','Solkadhi Rice','more','✨','1,025 prompts for Solkadhi Rice.',531),
+          ('kharvas','Kharvas','more','✨','1,025 prompts for Kharvas.',532),
+          ('amti','Amti','more','✨','1,025 prompts for Amti.',533),
+          ('bharli-vangi','Bharli Vangi','more','✨','1,025 prompts for Bharli Vangi.',534),
+          ('pitla-bhakri','Pitla Bhakri','more','✨','1,025 prompts for Pitla Bhakri.',535),
+          ('zunka-bhakri','Zunka Bhakri','more','✨','1,025 prompts for Zunka Bhakri.',536),
+          ('thalipeeth','Thalipeeth','more','✨','1,025 prompts for Thalipeeth.',537),
+          ('sabudana-khichdi','Sabudana Khichdi','more','✨','1,025 prompts for Sabudana Khichdi.',538),
+          ('sabudana-vada','Sabudana Vada','more','✨','1,025 prompts for Sabudana Vada.',539),
+          ('kothimbir-vadi','Kothimbir Vadi','more','✨','1,025 prompts for Kothimbir Vadi.',540),
+          ('panchamrut','Panchamrut','more','✨','1,025 prompts for Panchamrut.',541),
+          ('anarsa','Anarsa','more','✨','1,025 prompts for Anarsa.',542),
+          ('shankarpali','Shankarpali','more','✨','1,025 prompts for Shankarpali.',543),
+          ('chivda','Chivda','more','✨','1,025 prompts for Chivda.',544),
+          ('chakli','Chakli','more','✨','1,025 prompts for Chakli.',545),
+          ('kai-murukku','Kai Murukku','more','✨','1,025 prompts for Kai Murukku.',546),
+          ('achu-murukku','Achu Murukku','more','✨','1,025 prompts for Achu Murukku.',547),
+          ('ribbon-pakoda','Ribbon Pakoda','more','✨','1,025 prompts for Ribbon Pakoda.',548),
+          ('thattai-murukku','Thattai Murukku','more','✨','1,025 prompts for Thattai Murukku.',549),
+          ('seedai','Seedai','more','✨','1,025 prompts for Seedai.',550) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave22_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('ragda-pattice','bombil-fry','kolhapuri-mutton','tambda-rassa','pandhra-rassa','solkadhi-rice','kharvas','amti','bharli-vangi','pitla-bhakri','zunka-bhakri','thalipeeth','sabudana-khichdi','sabudana-vada','kothimbir-vadi','panchamrut','anarsa','shankarpali','chivda','chakli','kai-murukku','achu-murukku','ribbon-pakoda','thattai-murukku','seedai');
+          COMMIT;
+          EOSQL
