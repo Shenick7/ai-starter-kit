@@ -1,0 +1,45 @@
+name: insert-wave-140
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 140 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 140 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('air-dry-clay-craft','Air Dry Clay Craft','more','✨','1,025 prompts for Air Dry Clay Craft.',3476),
+          ('cold-porcelain-craft','Cold Porcelain Craft','more','✨','1,025 prompts for Cold Porcelain Craft.',3477),
+          ('paper-clay-craft','Paper Clay Craft','more','✨','1,025 prompts for Paper Clay Craft.',3478),
+          ('terracotta-diya-painting','Terracotta Diya Painting','create','🎨','1,025 prompts for Terracotta Diya Painting.',3479),
+          ('modular-origami','Modular Origami','create','🎨','1,025 prompts for Modular Origami.',3480),
+          ('kusudama-origami','Kusudama Origami','create','🎨','1,025 prompts for Kusudama Origami.',3481),
+          ('action-origami','Action Origami','create','🎨','1,025 prompts for Action Origami.',3482),
+          ('money-origami','Money Origami','create','🎨','1,025 prompts for Money Origami.',3483),
+          ('origami-jewellery','Origami Jewellery','create','🎨','1,025 prompts for Origami Jewellery.',3484),
+          ('kirigami','Kirigami','more','✨','1,025 prompts for Kirigami.',3485),
+          ('paper-flower-making','Paper Flower Making','create','🎨','1,025 prompts for Paper Flower Making.',3486),
+          ('crepe-paper-flowers','Crepe Paper Flowers','create','🎨','1,025 prompts for Crepe Paper Flowers.',3487),
+          ('quilled-jewellery','Quilled Jewellery','more','✨','1,025 prompts for Quilled Jewellery.',3488),
+          ('quilled-cards','Quilled Cards','more','✨','1,025 prompts for Quilled Cards.',3489),
+          ('paper-bead-making','Paper Bead Making','more','✨','1,025 prompts for Paper Bead Making.',3490),
+          ('paper-lantern-making','Paper Lantern Making','more','✨','1,025 prompts for Paper Lantern Making.',3491),
+          ('paper-bag-making','Paper Bag Making','more','✨','1,025 prompts for Paper Bag Making.',3492),
+          ('iris-folding','Iris Folding','more','✨','1,025 prompts for Iris Folding.',3493),
+          ('tea-bag-folding','Tea Bag Folding','more','✨','1,025 prompts for Tea Bag Folding.',3494),
+          ('parchment-craft','Parchment Craft','more','✨','1,025 prompts for Parchment Craft.',3495),
+          ('paper-embroidery','Paper Embroidery','create','🎨','1,025 prompts for Paper Embroidery.',3496),
+          ('pop-up-card-making','Pop-Up Card Making','more','✨','1,025 prompts for Pop-Up Card Making.',3497),
+          ('easel-card-making','Easel Card Making','more','✨','1,025 prompts for Easel Card Making.',3498),
+          ('shutter-card-making','Shutter Card Making','more','✨','1,025 prompts for Shutter Card Making.',3499),
+          ('coptic-bookbinding','Coptic Bookbinding','life','🌱','1,025 prompts for Coptic Bookbinding.',3500) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave140_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('air-dry-clay-craft','cold-porcelain-craft','paper-clay-craft','terracotta-diya-painting','modular-origami','kusudama-origami','action-origami','money-origami','origami-jewellery','kirigami','paper-flower-making','crepe-paper-flowers','quilled-jewellery','quilled-cards','paper-bead-making','paper-lantern-making','paper-bag-making','iris-folding','tea-bag-folding','parchment-craft','paper-embroidery','pop-up-card-making','easel-card-making','shutter-card-making','coptic-bookbinding');
+          COMMIT;
+          EOSQL
