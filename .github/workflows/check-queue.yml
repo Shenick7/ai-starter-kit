@@ -1,0 +1,45 @@
+name: insert-wave-137
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 137 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 137 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('shadow-work-embroidery','Shadow Work Embroidery','create','🎨','1,025 prompts for Shadow Work Embroidery.',3401),
+          ('punch-needle-embroidery','Punch Needle Embroidery','create','🎨','1,025 prompts for Punch Needle Embroidery.',3402),
+          ('brazilian-embroidery','Brazilian Embroidery','create','🎨','1,025 prompts for Brazilian Embroidery.',3403),
+          ('cutwork-embroidery','Cutwork Embroidery','create','🎨','1,025 prompts for Cutwork Embroidery.',3404),
+          ('drawn-thread-embroidery','Drawn Thread Embroidery','create','🎨','1,025 prompts for Drawn Thread Embroidery.',3405),
+          ('hardanger-embroidery','Hardanger Embroidery','create','🎨','1,025 prompts for Hardanger Embroidery.',3406),
+          ('kutch-embroidery','Kutch Embroidery','create','🎨','1,025 prompts for Kutch Embroidery.',3407),
+          ('toda-embroidery','Toda Embroidery','create','🎨','1,025 prompts for Toda Embroidery.',3408),
+          ('pattern-drafting','Pattern Drafting','sports-fitness','🏅','1,025 prompts for Pattern Drafting.',3409),
+          ('zip-insertion-sewing','Zip Insertion','more','✨','1,025 prompts for Zip Insertion.',3410),
+          ('buttonhole-sewing','Buttonhole Sewing','more','✨','1,025 prompts for Buttonhole Sewing.',3411),
+          ('blouse-stitching','Blouse Stitching','more','✨','1,025 prompts for Blouse Stitching.',3412),
+          ('kurta-stitching','Kurta Stitching','more','✨','1,025 prompts for Kurta Stitching.',3413),
+          ('cushion-cover-sewing','Cushion Cover Sewing','more','✨','1,025 prompts for Cushion Cover Sewing.',3414),
+          ('tote-bag-sewing','Tote Bag Sewing','more','✨','1,025 prompts for Tote Bag Sewing.',3415),
+          ('piping-sewing','Piping Sewing','more','✨','1,025 prompts for Piping Sewing.',3416),
+          ('ruffle-sewing','Ruffle Sewing','more','✨','1,025 prompts for Ruffle Sewing.',3417),
+          ('pleat-sewing','Pleat Sewing','more','✨','1,025 prompts for Pleat Sewing.',3418),
+          ('bias-binding-sewing','Bias Binding Sewing','more','✨','1,025 prompts for Bias Binding Sewing.',3419),
+          ('hand-sewing-basics','Hand Sewing Basics','more','✨','1,025 prompts for Hand Sewing Basics.',3420),
+          ('fabric-scrap-sewing','Fabric Scrap Sewing','more','✨','1,025 prompts for Fabric Scrap Sewing.',3421),
+          ('loom-weaving','Loom Weaving','more','✨','1,025 prompts for Loom Weaving.',3422),
+          ('rigid-heddle-weaving','Rigid Heddle Weaving','more','✨','1,025 prompts for Rigid Heddle Weaving.',3423),
+          ('tablet-weaving','Tablet Weaving','more','✨','1,025 prompts for Tablet Weaving.',3424),
+          ('inkle-weaving','Inkle Weaving','more','✨','1,025 prompts for Inkle Weaving.',3425) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave137_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('shadow-work-embroidery','punch-needle-embroidery','brazilian-embroidery','cutwork-embroidery','drawn-thread-embroidery','hardanger-embroidery','kutch-embroidery','toda-embroidery','pattern-drafting','zip-insertion-sewing','buttonhole-sewing','blouse-stitching','kurta-stitching','cushion-cover-sewing','tote-bag-sewing','piping-sewing','ruffle-sewing','pleat-sewing','bias-binding-sewing','hand-sewing-basics','fabric-scrap-sewing','loom-weaving','rigid-heddle-weaving','tablet-weaving','inkle-weaving');
+          COMMIT;
+          EOSQL
