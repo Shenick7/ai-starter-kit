@@ -1,0 +1,45 @@
+name: insert-wave-118
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 118 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 118 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('corner-kicks','Corner Kicks','more','✨','1,025 prompts for Corner Kicks.',2926),
+          ('football-penalty-shootouts','Penalty Shootouts','sports-fitness','🏅','1,025 prompts for Penalty Shootouts.',2927),
+          ('fantasy-football','Fantasy Football','sports-fitness','🏅','1,025 prompts for Fantasy Football.',2928),
+          ('ice-hockey','Ice Hockey','sports-fitness','🏅','1,025 prompts for Ice Hockey.',2929),
+          ('roller-hockey','Roller Hockey','sports-fitness','🏅','1,025 prompts for Roller Hockey.',2930),
+          ('street-hockey','Street Hockey','sports-fitness','🏅','1,025 prompts for Street Hockey.',2931),
+          ('bandy','Bandy','more','✨','1,025 prompts for Bandy.',2932),
+          ('hockey-goalkeeping','Hockey Goalkeeping','sports-fitness','🏅','1,025 prompts for Hockey Goalkeeping.',2933),
+          ('hockey-drag-flick','Hockey Drag Flick','sports-fitness','🏅','1,025 prompts for Hockey Drag Flick.',2934),
+          ('hockey-penalty-corner','Hockey Penalty Corner','sports-fitness','🏅','1,025 prompts for Hockey Penalty Corner.',2935),
+          ('hockey-dribbling','Hockey Dribbling','sports-fitness','🏅','1,025 prompts for Hockey Dribbling.',2936),
+          ('beach-kabaddi','Beach Kabaddi','travel-trips','✈️','1,025 prompts for Beach Kabaddi.',2937),
+          ('circle-kabaddi','Circle Kabaddi','sports-fitness','🏅','1,025 prompts for Circle Kabaddi.',2938),
+          ('kabaddi-raiding','Kabaddi Raiding','sports-fitness','🏅','1,025 prompts for Kabaddi Raiding.',2939),
+          ('kabaddi-defending','Kabaddi Defending','sports-fitness','🏅','1,025 prompts for Kabaddi Defending.',2940),
+          ('kabaddi-refereeing','Kabaddi Refereeing','sports-fitness','🏅','1,025 prompts for Kabaddi Refereeing.',2941),
+          ('badminton-singles','Badminton Singles','sports-fitness','🏅','1,025 prompts for Badminton Singles.',2942),
+          ('badminton-doubles','Badminton Doubles','sports-fitness','🏅','1,025 prompts for Badminton Doubles.',2943),
+          ('badminton-smash','Badminton Smash','sports-fitness','🏅','1,025 prompts for Badminton Smash.',2944),
+          ('badminton-drop-shot','Badminton Drop Shot','sports-fitness','🏅','1,025 prompts for Badminton Drop Shot.',2945),
+          ('badminton-footwork','Badminton Footwork','sports-fitness','🏅','1,025 prompts for Badminton Footwork.',2946),
+          ('badminton-rackets','Badminton Rackets','sports-fitness','🏅','1,025 prompts for Badminton Rackets.',2947),
+          ('badminton-serving','Badminton Serving','sports-fitness','🏅','1,025 prompts for Badminton Serving.',2948),
+          ('badminton-coaching','Badminton Coaching','sports-fitness','🏅','1,025 prompts for Badminton Coaching.',2949),
+          ('tennis-singles','Tennis Singles','sports-fitness','🏅','1,025 prompts for Tennis Singles.',2950) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave118_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('corner-kicks','football-penalty-shootouts','fantasy-football','ice-hockey','roller-hockey','street-hockey','bandy','hockey-goalkeeping','hockey-drag-flick','hockey-penalty-corner','hockey-dribbling','beach-kabaddi','circle-kabaddi','kabaddi-raiding','kabaddi-defending','kabaddi-refereeing','badminton-singles','badminton-doubles','badminton-smash','badminton-drop-shot','badminton-footwork','badminton-rackets','badminton-serving','badminton-coaching','tennis-singles');
+          COMMIT;
+          EOSQL
