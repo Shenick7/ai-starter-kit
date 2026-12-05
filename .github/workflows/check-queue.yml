@@ -1,4 +1,4 @@
-name: sweeper-0045-queue
+name: sweeper-0100-queue
 
 on:
   workflow_dispatch:
