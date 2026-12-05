@@ -1,0 +1,45 @@
+name: insert-wave-207
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 207 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 207 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('middle-east-travel','Middle East Travel','travel-trips','✈️','1,025 prompts for Middle East Travel.',5151),
+          ('south-america-travel','South America Travel','travel-trips','✈️','1,025 prompts for South America Travel.',5152),
+          ('great-wall-of-china','Great Wall of China','more','✨','1,025 prompts for Great Wall of China.',5153),
+          ('machu-picchu','Machu Picchu','more','✨','1,025 prompts for Machu Picchu.',5154),
+          ('colosseum','Colosseum','more','✨','1,025 prompts for Colosseum.',5155),
+          ('leaning-tower-pisa','Leaning Tower of Pisa','more','✨','1,025 prompts for Leaning Tower of Pisa.',5156),
+          ('acropolis-athens','Acropolis of Athens','more','✨','1,025 prompts for Acropolis of Athens.',5157),
+          ('pyramids-of-giza','Pyramids of Giza','more','✨','1,025 prompts for Pyramids of Giza.',5158),
+          ('petra-jordan','Petra Jordan','life','🌱','1,025 prompts for Petra Jordan.',5159),
+          ('chichen-itza','Chichen Itza','more','✨','1,025 prompts for Chichen Itza.',5160),
+          ('christ-the-redeemer','Christ the Redeemer','faith','🪔','1,025 prompts for Christ the Redeemer.',5161),
+          ('statue-of-liberty','Statue of Liberty','more','✨','1,025 prompts for Statue of Liberty.',5162),
+          ('golden-gate-bridge','Golden Gate Bridge','money','💰','1,025 prompts for Golden Gate Bridge.',5163),
+          ('niagara-falls','Niagara Falls','more','✨','1,025 prompts for Niagara Falls.',5164),
+          ('grand-canyon','Grand Canyon','more','✨','1,025 prompts for Grand Canyon.',5165),
+          ('great-barrier-reef','Great Barrier Reef','more','✨','1,025 prompts for Great Barrier Reef.',5166),
+          ('northern-lights','Northern Lights','more','✨','1,025 prompts for Northern Lights.',5167),
+          ('angkor-wat','Angkor Wat','more','✨','1,025 prompts for Angkor Wat.',5168),
+          ('borobudur','Borobudur Temple','more','✨','1,025 prompts for Borobudur Temple.',5169),
+          ('ha-long-bay','Ha Long Bay','more','✨','1,025 prompts for Ha Long Bay.',5170),
+          ('mount-fuji','Mount Fuji','more','✨','1,025 prompts for Mount Fuji.',5171),
+          ('eiffel-tower','Eiffel Tower','more','✨','1,025 prompts for Eiffel Tower.',5172),
+          ('st-peters-basilica','St Peter''s Basilica','life','🌱','1,025 prompts for St Peter''s Basilica.',5173),
+          ('sagrada-familia','Sagrada Familia','more','✨','1,025 prompts for Sagrada Familia.',5174),
+          ('alhambra','Alhambra Palace','more','✨','1,025 prompts for Alhambra Palace.',5175) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave207_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('middle-east-travel','south-america-travel','great-wall-of-china','machu-picchu','colosseum','leaning-tower-pisa','acropolis-athens','pyramids-of-giza','petra-jordan','chichen-itza','christ-the-redeemer','statue-of-liberty','golden-gate-bridge','niagara-falls','grand-canyon','great-barrier-reef','northern-lights','angkor-wat','borobudur','ha-long-bay','mount-fuji','eiffel-tower','st-peters-basilica','sagrada-familia','alhambra');
+          COMMIT;
+          EOSQL
