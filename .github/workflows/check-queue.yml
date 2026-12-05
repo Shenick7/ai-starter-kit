@@ -1,0 +1,45 @@
+name: insert-wave-49
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 49 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 49 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('menemen','Menemen','more','✨','1,025 prompts for Menemen.',1201),
+          ('simit','Simit','more','✨','1,025 prompts for Simit.',1202),
+          ('adana-kebab','Adana Kebab','more','✨','1,025 prompts for Adana Kebab.',1203),
+          ('kofte','Kofte','more','✨','1,025 prompts for Kofte.',1204),
+          ('iskender-kebab','Iskender Kebab','more','✨','1,025 prompts for Iskender Kebab.',1205),
+          ('turkish-delight','Turkish Delight','more','✨','1,025 prompts for Turkish Delight.',1206),
+          ('ghormeh-sabzi','Ghormeh Sabzi','more','✨','1,025 prompts for Ghormeh Sabzi.',1207),
+          ('chelo-kebab','Chelo Kebab','more','✨','1,025 prompts for Chelo Kebab.',1208),
+          ('fesenjan','Fesenjan','more','✨','1,025 prompts for Fesenjan.',1209),
+          ('tahdig','Tahdig','more','✨','1,025 prompts for Tahdig.',1210),
+          ('zereshk-polo','Zereshk Polo','more','✨','1,025 prompts for Zereshk Polo.',1211),
+          ('aushak','Aushak','more','✨','1,025 prompts for Aushak.',1212),
+          ('burgers','Burgers','more','✨','1,025 prompts for Burgers.',1213),
+          ('hot-dogs','Hot Dogs','animals','🐾','1,025 prompts for Hot Dogs.',1214),
+          ('mac-and-cheese','Mac and Cheese','more','✨','1,025 prompts for Mac and Cheese.',1215),
+          ('bbq-ribs','BBQ Ribs','more','✨','1,025 prompts for BBQ Ribs.',1216),
+          ('fried-chicken','Fried Chicken','more','✨','1,025 prompts for Fried Chicken.',1217),
+          ('pancakes','Pancakes','more','✨','1,025 prompts for Pancakes.',1218),
+          ('clam-chowder','Clam Chowder','more','✨','1,025 prompts for Clam Chowder.',1219),
+          ('apple-pie','Apple Pie','more','✨','1,025 prompts for Apple Pie.',1220),
+          ('brownies','Brownies','more','✨','1,025 prompts for Brownies.',1221),
+          ('buffalo-wings','Buffalo Wings','more','✨','1,025 prompts for Buffalo Wings.',1222),
+          ('feijoada','Feijoada','more','✨','1,025 prompts for Feijoada.',1223),
+          ('pao-de-queijo','Pao de Queijo','more','✨','1,025 prompts for Pao de Queijo.',1224),
+          ('moqueca','Moqueca','more','✨','1,025 prompts for Moqueca.',1225) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave49_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('menemen','simit','adana-kebab','kofte','iskender-kebab','turkish-delight','ghormeh-sabzi','chelo-kebab','fesenjan','tahdig','zereshk-polo','aushak','burgers','hot-dogs','mac-and-cheese','bbq-ribs','fried-chicken','pancakes','clam-chowder','apple-pie','brownies','buffalo-wings','feijoada','pao-de-queijo','moqueca');
+          COMMIT;
+          EOSQL
