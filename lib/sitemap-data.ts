@@ -6,7 +6,7 @@ import { PROMPT_CATEGORIES } from "@/lib/prompt-categories";
 import { getEntries, hasDb, sql } from "@/lib/db";
 import { SITE_URL } from "@/lib/util";
 import { SITEMAP_URL_LIMIT } from "@/lib/sitemap-chunks";
-import { categorySitemapSlugs, countChildCategories } from "@/lib/prompt-db";
+import { categorySitemapSlugs, countCompleteChildCategories } from "@/lib/prompt-db";
 
 const LAUNCH = new Date("2026-11-10T00:00:00.000Z");
 const PHASE_1 = new Date("2026-11-13T00:00:00.000Z");
@@ -48,7 +48,9 @@ function xmlEscape(value: string): string {
 async function categoryCount(): Promise<number> {
   if (!hasDb()) return PROMPT_CATEGORIES.length;
   try {
-    const n = await countChildCategories(sql());
+    // Sitemap lists complete categories only, so its file count must be
+    // computed from the same complete-only count.
+    const n = await countCompleteChildCategories(sql());
     return n > 0 ? n : PROMPT_CATEGORIES.length;
   } catch {
     return PROMPT_CATEGORIES.length;
@@ -75,7 +77,7 @@ export async function sitemapEntries(id: number): Promise<SitemapEntry[]> {
   let fromDb = false;
   if (hasDb()) {
     try {
-      const n = await countChildCategories(sql());
+      const n = await countCompleteChildCategories(sql());
       if (n > 0) {
         fromDb = true;
         slugs = await categorySitemapSlugs(sql(), offset, SITEMAP_URL_LIMIT);

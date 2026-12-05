@@ -7,6 +7,19 @@ type Sql = ReturnType<typeof postgres>;
 
 export const PROMPT_PAGE_SIZE = 25;
 
+// A category is public only once it is complete: all 1,025 prompts
+// (25 free + 1,000 paid). Rows below that are still ingesting and must
+// not appear anywhere on the public site. Completeness is judged on the
+// cached prompt_count / free_count columns of prompt_categories, so hot
+// pages never need a per-category live count. The ingest path is
+// unaffected: a registered-but-incomplete category still accepts batches.
+export const COMPLETE_PROMPT_COUNT = 1025;
+export const COMPLETE_FREE_COUNT = 25;
+
+export function isCompleteCategory(c: { promptCount: number; freeCount: number }): boolean {
+  return c.promptCount >= COMPLETE_PROMPT_COUNT && c.freeCount >= COMPLETE_FREE_COUNT;
+}
+
 export type PromptPage = {
   prompts: Prompt[];
   nextCursor: string | null;
@@ -128,11 +141,14 @@ async function searchBranches(
       : sql``;
   const direction = opts.beforeId ? sql`desc` : sql`asc`;
   const take = opts.limit + 1;
+  // Prompt search must not surface an incomplete category either: only
+  // prompts from complete categories are searchable on the public site.
+  const complete = sql`category in (select slug from prompt_categories where parent_slug is not null and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT})`;
   const batches: Row[][] = [];
   if (tsquery) {
     batches.push(await sql<Row[]>`
       select ${sql.unsafe(COLS)} from prompts
-      where is_free and not retired and search_vector @@ to_tsquery('simple', ${tsquery}) ${bound}
+      where is_free and not retired and ${complete} and search_vector @@ to_tsquery('simple', ${tsquery}) ${bound}
       order by id ${direction}
       limit ${take}
     `);
@@ -140,7 +156,7 @@ async function searchBranches(
   if (useTitle) {
     batches.push(await sql<Row[]>`
       select ${sql.unsafe(COLS)} from prompts
-      where is_free and not retired and title ilike ${likeContains(q)} escape '\\' ${bound}
+      where is_free and not retired and ${complete} and title ilike ${likeContains(q)} escape '\\' ${bound}
       order by id ${direction}
       limit ${take}
     `);
@@ -148,7 +164,7 @@ async function searchBranches(
   if (slugs.length) {
     batches.push(await sql<Row[]>`
       select ${sql.unsafe(COLS)} from prompts
-      where is_free and not retired and category = any(${slugs}) ${bound}
+      where is_free and not retired and ${complete} and category = any(${slugs}) ${bound}
       order by id ${direction}
       limit ${take}
     `);
@@ -238,11 +254,17 @@ export async function countChildCategories(sql: Sql): Promise<number> {
   return Number(row?.n || 0);
 }
 
+/** Complete child categories only — the public category count. */
+export async function countCompleteChildCategories(sql: Sql): Promise<number> {
+  const [row] = await sql<{ n: number }[]>`select count(*)::int as n from prompt_categories where parent_slug is not null and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT}`;
+  return Number(row?.n || 0);
+}
+
 export async function listGroups(sql: Sql): Promise<DbGroup[]> {
   const rows = await sql<{ slug: string; name: string; emoji: string; blurb: string; categories: number; prompts: string }[]>`
     select g.slug, g.name, g.emoji, g.blurb,
-      count(c.slug)::int as categories,
-      coalesce(sum(c.prompt_count), 0)::text as prompts
+      count(c.slug) filter (where c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT})::int as categories,
+      coalesce(sum(c.prompt_count) filter (where c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}), 0)::text as prompts
     from prompt_categories g
     left join prompt_categories c on c.parent_slug = g.slug
     where g.parent_slug is null
@@ -262,6 +284,7 @@ export async function listChildCategories(sql: Sql, group: string, cursor: strin
         from prompt_categories c
         join prompt_categories g on g.slug = c.parent_slug
         where c.parent_slug = ${group} and c.slug > ${after}
+          and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
         order by c.slug
         limit ${limit + 1}
       `
@@ -272,6 +295,7 @@ export async function listChildCategories(sql: Sql, group: string, cursor: strin
         from prompt_categories c
         join prompt_categories g on g.slug = c.parent_slug
         where c.parent_slug = ${group}
+          and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
         order by c.slug
         limit ${limit + 1}
       `;
@@ -291,6 +315,7 @@ export async function searchCategories(sql: Sql, query: string, limit = 12): Pro
     from prompt_categories c
     left join prompt_categories g on g.slug = c.parent_slug
     where c.parent_slug is not null
+      and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
       and (
         c.search_vector @@ to_tsquery('simple', ${ts})
         or c.name ilike ${likeContains(q)} escape '\\'
@@ -301,6 +326,8 @@ export async function searchCategories(sql: Sql, query: string, limit = 12): Pro
 }
 
 export async function readCategory(sql: Sql, slug: string): Promise<DbCategory | null> {
+  // Incomplete categories read as missing: the single category page
+  // 404s for them instead of rendering their partial prompts.
   const rows = await sql<DbCategory[]>`
     select c.slug, c.name, c.emoji, c.blurb, c.caption,
       c.prompt_count as "promptCount", c.free_count as "freeCount",
@@ -308,6 +335,7 @@ export async function readCategory(sql: Sql, slug: string): Promise<DbCategory |
     from prompt_categories c
     left join prompt_categories g on g.slug = c.parent_slug
     where c.slug = ${slug} and c.parent_slug is not null
+      and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
     limit 1
   `;
   return rows[0] || null;
@@ -317,6 +345,7 @@ export async function categorySitemapSlugs(sql: Sql, offset: number, limit: numb
   const rows = await sql<{ slug: string }[]>`
     select slug from prompt_categories
     where parent_slug is not null
+      and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT}
     order by slug
     offset ${offset}
     limit ${limit}
