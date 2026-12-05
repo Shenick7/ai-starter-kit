@@ -1,0 +1,45 @@
+name: insert-wave-62
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 62 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 62 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('srikalahasti-temple','Srikalahasti Temple','more','✨','1,025 prompts for Srikalahasti Temple.',1526),
+          ('kanaka-durga-temple','Kanaka Durga Temple','more','✨','1,025 prompts for Kanaka Durga Temple.',1527),
+          ('simhachalam-temple','Simhachalam Temple','more','✨','1,025 prompts for Simhachalam Temple.',1528),
+          ('srisailam-temple','Srisailam Temple','more','✨','1,025 prompts for Srisailam Temple.',1529),
+          ('yaganti-temple','Yaganti Temple','more','✨','1,025 prompts for Yaganti Temple.',1530),
+          ('mahanandi-temple','Mahanandi Temple','more','✨','1,025 prompts for Mahanandi Temple.',1531),
+          ('ahobilam-temple','Ahobilam Temple','more','✨','1,025 prompts for Ahobilam Temple.',1532),
+          ('mangalagiri-temple','Mangalagiri Temple','more','✨','1,025 prompts for Mangalagiri Temple.',1533),
+          ('basara-temple','Basara Temple','more','✨','1,025 prompts for Basara Temple.',1534),
+          ('sammakka-sarakka-temple','Sammakka Sarakka Temple','more','✨','1,025 prompts for Sammakka Sarakka Temple.',1535),
+          ('bhadrachalam-temple','Bhadrachalam Temple','more','✨','1,025 prompts for Bhadrachalam Temple.',1536),
+          ('dwaraka-tirumala-temple','Dwaraka Tirumala Temple','travel-trips','✈️','1,025 prompts for Dwaraka Tirumala Temple.',1537),
+          ('annavaram-temple','Annavaram Temple','more','✨','1,025 prompts for Annavaram Temple.',1538),
+          ('lingaraj-temple','Lingaraj Temple','more','✨','1,025 prompts for Lingaraj Temple.',1539),
+          ('mukteswara-temple','Mukteswara Temple','more','✨','1,025 prompts for Mukteswara Temple.',1540),
+          ('rajarani-temple','Rajarani Temple','more','✨','1,025 prompts for Rajarani Temple.',1541),
+          ('ananta-vasudeva-temple','Ananta Vasudeva Temple','more','✨','1,025 prompts for Ananta Vasudeva Temple.',1542),
+          ('taratarini-temple','Taratarini Temple','more','✨','1,025 prompts for Taratarini Temple.',1543),
+          ('sarala-temple','Sarala Temple','more','✨','1,025 prompts for Sarala Temple.',1544),
+          ('biraja-temple','Biraja Temple','more','✨','1,025 prompts for Biraja Temple.',1545),
+          ('kamakhya-temple','Kamakhya Temple','more','✨','1,025 prompts for Kamakhya Temple.',1546),
+          ('hayagriva-madhava-temple','Hayagriva Madhava Temple','more','✨','1,025 prompts for Hayagriva Madhava Temple.',1547),
+          ('umananda-temple','Umananda Temple','more','✨','1,025 prompts for Umananda Temple.',1548),
+          ('navagraha-temple','Navagraha Temple','more','✨','1,025 prompts for Navagraha Temple.',1549),
+          ('baglamukhi-temple','Baglamukhi Temple','more','✨','1,025 prompts for Baglamukhi Temple.',1550) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave62_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('srikalahasti-temple','kanaka-durga-temple','simhachalam-temple','srisailam-temple','yaganti-temple','mahanandi-temple','ahobilam-temple','mangalagiri-temple','basara-temple','sammakka-sarakka-temple','bhadrachalam-temple','dwaraka-tirumala-temple','annavaram-temple','lingaraj-temple','mukteswara-temple','rajarani-temple','ananta-vasudeva-temple','taratarini-temple','sarala-temple','biraja-temple','kamakhya-temple','hayagriva-madhava-temple','umananda-temple','navagraha-temple','baglamukhi-temple');
+          COMMIT;
+          EOSQL
