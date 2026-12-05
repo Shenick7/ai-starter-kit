@@ -1,0 +1,45 @@
+name: insert-wave-143
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 143 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 143 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('wooden-toy-making','Wooden Toy Making','more','✨','1,025 prompts for Wooden Toy Making.',3551),
+          ('woodturning','Woodturning','more','✨','1,025 prompts for Woodturning.',3552),
+          ('whittling','Whittling','more','✨','1,025 prompts for Whittling.',3553),
+          ('scroll-saw-craft','Scroll Saw Craft','more','✨','1,025 prompts for Scroll Saw Craft.',3554),
+          ('wooden-jewellery-making','Wooden Jewellery Making','more','✨','1,025 prompts for Wooden Jewellery Making.',3555),
+          ('driftwood-craft','Driftwood Craft','more','✨','1,025 prompts for Driftwood Craft.',3556),
+          ('marquetry','Marquetry','more','✨','1,025 prompts for Marquetry.',3557),
+          ('wooden-puzzle-making','Wooden Puzzle Making','more','✨','1,025 prompts for Wooden Puzzle Making.',3558),
+          ('birdhouse-making','Birdhouse Making','more','✨','1,025 prompts for Birdhouse Making.',3559),
+          ('leather-wallet-making','Leather Wallet Making','more','✨','1,025 prompts for Leather Wallet Making.',3560),
+          ('leather-belt-making','Leather Belt Making','more','✨','1,025 prompts for Leather Belt Making.',3561),
+          ('leather-bag-making','Leather Bag Making','more','✨','1,025 prompts for Leather Bag Making.',3562),
+          ('leather-tooling','Leather Tooling','more','✨','1,025 prompts for Leather Tooling.',3563),
+          ('saddle-stitch-leather','Saddle Stitch Leatherwork','more','✨','1,025 prompts for Saddle Stitch Leatherwork.',3564),
+          ('leather-keychain-making','Leather Keychain Making','more','✨','1,025 prompts for Leather Keychain Making.',3565),
+          ('leather-journal-cover','Leather Journal Covers','more','✨','1,025 prompts for Leather Journal Covers.',3566),
+          ('leather-embossing','Leather Embossing','more','✨','1,025 prompts for Leather Embossing.',3567),
+          ('bamboo-lamp-making','Bamboo Lamp Making','more','✨','1,025 prompts for Bamboo Lamp Making.',3568),
+          ('bamboo-wind-chimes','Bamboo Wind Chimes','more','✨','1,025 prompts for Bamboo Wind Chimes.',3569),
+          ('bamboo-pen-stand','Bamboo Pen Stands','more','✨','1,025 prompts for Bamboo Pen Stands.',3570),
+          ('bamboo-furniture-making','Bamboo Furniture Making','more','✨','1,025 prompts for Bamboo Furniture Making.',3571),
+          ('cane-chair-weaving','Cane Chair Weaving','more','✨','1,025 prompts for Cane Chair Weaving.',3572),
+          ('cane-lamp-making','Cane Lamp Making','more','✨','1,025 prompts for Cane Lamp Making.',3573),
+          ('cane-tray-making','Cane Tray Making','more','✨','1,025 prompts for Cane Tray Making.',3574),
+          ('bamboo-jewellery-making','Bamboo Jewellery Making','more','✨','1,025 prompts for Bamboo Jewellery Making.',3575) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave143_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('wooden-toy-making','woodturning','whittling','scroll-saw-craft','wooden-jewellery-making','driftwood-craft','marquetry','wooden-puzzle-making','birdhouse-making','leather-wallet-making','leather-belt-making','leather-bag-making','leather-tooling','saddle-stitch-leather','leather-keychain-making','leather-journal-cover','leather-embossing','bamboo-lamp-making','bamboo-wind-chimes','bamboo-pen-stand','bamboo-furniture-making','cane-chair-weaving','cane-lamp-making','cane-tray-making','bamboo-jewellery-making');
+          COMMIT;
+          EOSQL
