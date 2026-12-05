@@ -1,4 +1,4 @@
-name: insert-wave-150
+name: insert-wave-251
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 150 category rows
+      - name: Insert Wave 251 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 150 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 251 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('card-night-hosting','Card Night Hosting','more','✨','1,025 prompts for Card Night Hosting.',3726),
-          ('film-clubs','Film Clubs','more','✨','1,025 prompts for Film Clubs.',3727),
-          ('book-clubs','Book Clubs','life','🌱','1,025 prompts for Book Clubs.',3728),
-          ('puzzle-clubs','Puzzle Clubs','more','✨','1,025 prompts for Puzzle Clubs.',3729),
-          ('singing-clubs','Singing Clubs','more','✨','1,025 prompts for Singing Clubs.',3730),
-          ('gardening-clubs','Gardening Clubs','home','🏠','1,025 prompts for Gardening Clubs.',3731),
-          ('comedy-clubs','Comedy Clubs','more','✨','1,025 prompts for Comedy Clubs.',3732),
-          ('walking-clubs','Walking Clubs','more','✨','1,025 prompts for Walking Clubs.',3733),
-          ('language-clubs','Language Clubs','learn','📚','1,025 prompts for Language Clubs.',3734),
-          ('carrom-clubs','Carrom Clubs','more','✨','1,025 prompts for Carrom Clubs.',3735),
-          ('quiz-clubs','Quiz Clubs','learn','📚','1,025 prompts for Quiz Clubs.',3736),
-          ('two-truths-game','Two Truths and a Lie','more','✨','1,025 prompts for Two Truths and a Lie.',3737),
-          ('never-have-i-ever','Never Have I Ever','more','✨','1,025 prompts for Never Have I Ever.',3738),
-          ('would-you-rather','Would You Rather','more','✨','1,025 prompts for Would You Rather.',3739),
-          ('twenty-questions','Twenty Questions','more','✨','1,025 prompts for Twenty Questions.',3740),
-          ('birdwatching','Birdwatching','more','✨','1,025 prompts for Birdwatching.',3741),
-          ('picnicking','Picnicking','more','✨','1,025 prompts for Picnicking.',3742),
-          ('beachcombing','Beachcombing','travel-trips','✈️','1,025 prompts for Beachcombing.',3743),
-          ('cloud-watching','Cloud Watching','more','✨','1,025 prompts for Cloud Watching.',3744),
-          ('butterfly-watching','Butterfly Watching','more','✨','1,025 prompts for Butterfly Watching.',3745),
-          ('firefly-watching','Firefly Watching','more','✨','1,025 prompts for Firefly Watching.',3746),
-          ('sunrise-watching','Sunrise Watching','more','✨','1,025 prompts for Sunrise Watching.',3747),
-          ('moon-watching','Moon Watching','more','✨','1,025 prompts for Moon Watching.',3748),
-          ('meteor-watching','Meteor Watching','more','✨','1,025 prompts for Meteor Watching.',3749),
-          ('terrariums','Terrariums','more','✨','1,025 prompts for Terrariums.',3750) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave150_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('card-night-hosting','film-clubs','book-clubs','puzzle-clubs','singing-clubs','gardening-clubs','comedy-clubs','walking-clubs','language-clubs','carrom-clubs','quiz-clubs','two-truths-game','never-have-i-ever','would-you-rather','twenty-questions','birdwatching','picnicking','beachcombing','cloud-watching','butterfly-watching','firefly-watching','sunrise-watching','moon-watching','meteor-watching','terrariums');
+          ('spring-cleaning','Spring Cleaning','more','✨','1,025 prompts for Spring Cleaning.',6251),
+          ('move-in-cleaning','Move-In Cleaning','more','✨','1,025 prompts for Move-In Cleaning.',6252),
+          ('post-renovation-cleaning','Post-Renovation Cleaning','more','✨','1,025 prompts for Post-Renovation Cleaning.',6253),
+          ('guest-room-cleaning','Guest Room Cleaning','more','✨','1,025 prompts for Guest Room Cleaning.',6254),
+          ('smell-removal','Removing Home Smells','more','✨','1,025 prompts for Removing Home Smells.',6255),
+          ('mould-removal','Mould Removal','more','✨','1,025 prompts for Mould Removal.',6256),
+          ('decluttering','Decluttering Your Home','more','✨','1,025 prompts for Decluttering Your Home.',6257),
+          ('home-organisation','Home Organisation','home','🏠','1,025 prompts for Home Organisation.',6258),
+          ('storage-ideas','Storage Ideas','more','✨','1,025 prompts for Storage Ideas.',6259),
+          ('kitchen-storage','Kitchen Storage','more','✨','1,025 prompts for Kitchen Storage.',6260),
+          ('pantry-organisation','Pantry Organisation','more','✨','1,025 prompts for Pantry Organisation.',6261),
+          ('spice-organisation','Spice Organisation','food','🍳','1,025 prompts for Spice Organisation.',6262),
+          ('wardrobe-organisation','Wardrobe Organisation','more','✨','1,025 prompts for Wardrobe Organisation.',6263),
+          ('closet-organisation','Closet Organisation','more','✨','1,025 prompts for Closet Organisation.',6264),
+          ('shoe-organisation','Shoe Organisation','more','✨','1,025 prompts for Shoe Organisation.',6265),
+          ('toy-organisation','Toy Organisation','more','✨','1,025 prompts for Toy Organisation.',6266),
+          ('book-organisation','Book Organisation','life','🌱','1,025 prompts for Book Organisation.',6267),
+          ('paper-organisation','Paper Organisation','more','✨','1,025 prompts for Paper Organisation.',6268),
+          ('medicine-organisation','Medicine Organisation','more','✨','1,025 prompts for Medicine Organisation.',6269),
+          ('tool-organisation','Tool Organisation','more','✨','1,025 prompts for Tool Organisation.',6270),
+          ('cable-organisation','Cable Organisation','more','✨','1,025 prompts for Cable Organisation.',6271),
+          ('jewellery-organisation','Jewellery Organisation','more','✨','1,025 prompts for Jewellery Organisation.',6272),
+          ('makeup-organisation','Makeup Organisation','more','✨','1,025 prompts for Makeup Organisation.',6273),
+          ('kids-room-organisation','Kids Room Organisation','more','✨','1,025 prompts for Kids Room Organisation.',6274),
+          ('study-room-organisation','Study Room Organisation','more','✨','1,025 prompts for Study Room Organisation.',6275) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave251_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('spring-cleaning','move-in-cleaning','post-renovation-cleaning','guest-room-cleaning','smell-removal','mould-removal','decluttering','home-organisation','storage-ideas','kitchen-storage','pantry-organisation','spice-organisation','wardrobe-organisation','closet-organisation','shoe-organisation','toy-organisation','book-organisation','paper-organisation','medicine-organisation','tool-organisation','cable-organisation','jewellery-organisation','makeup-organisation','kids-room-organisation','study-room-organisation');
           COMMIT;
           EOSQL
