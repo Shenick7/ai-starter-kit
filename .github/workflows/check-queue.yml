@@ -1,4 +1,4 @@
-name: insert-wave-80
+name: insert-wave-114
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 80 category rows
+      - name: Insert Wave 114 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 80 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 114 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('icu-nurse','ICU Nurse','more','✨','1,025 prompts for ICU Nurse.',1976),
-          ('operation-theatre-nurse','Operation Theatre Nurse','more','✨','1,025 prompts for Operation Theatre Nurse.',1977),
-          ('community-health-nurse','Community Health Nurse','health-body','💪','1,025 prompts for Community Health Nurse.',1978),
-          ('school-nurse','School Nurse','more','✨','1,025 prompts for School Nurse.',1979),
-          ('home-nurse','Home Nurse','home','🏠','1,025 prompts for Home Nurse.',1980),
-          ('caregiver','Caregiver','more','✨','1,025 prompts for Caregiver.',1981),
-          ('medical-representative','Medical Representative','more','✨','1,025 prompts for Medical Representative.',1982),
-          ('medical-coder','Medical Coder','more','✨','1,025 prompts for Medical Coder.',1983),
-          ('medical-transcriptionist','Medical Transcriptionist','more','✨','1,025 prompts for Medical Transcriptionist.',1984),
-          ('hospital-administrator','Hospital Administrator','more','✨','1,025 prompts for Hospital Administrator.',1985),
-          ('hospital-receptionist','Hospital Receptionist','more','✨','1,025 prompts for Hospital Receptionist.',1986),
-          ('ward-attendant','Ward Attendant','more','✨','1,025 prompts for Ward Attendant.',1987),
-          ('pharmacy-assistant','Pharmacy Assistant','more','✨','1,025 prompts for Pharmacy Assistant.',1988),
-          ('clinical-research-associate','Clinical Research Associate','more','✨','1,025 prompts for Clinical Research Associate.',1989),
-          ('biotechnologist','Biotechnologist','more','✨','1,025 prompts for Biotechnologist.',1990),
-          ('microbiologist','Microbiologist','more','✨','1,025 prompts for Microbiologist.',1991),
-          ('pathologist','Pathologist','more','✨','1,025 prompts for Pathologist.',1992),
-          ('clinical-psychologist','Clinical Psychologist','more','✨','1,025 prompts for Clinical Psychologist.',1993),
-          ('counsellor','Counsellor','more','✨','1,025 prompts for Counsellor.',1994),
-          ('acupuncturist','Acupuncturist','more','✨','1,025 prompts for Acupuncturist.',1995),
-          ('chiropractor','Chiropractor','more','✨','1,025 prompts for Chiropractor.',1996),
-          ('naturopath','Naturopath','more','✨','1,025 prompts for Naturopath.',1997),
-          ('health-coach','Health Coach','health-body','💪','1,025 prompts for Health Coach.',1998),
-          ('first-aid-trainer','First Aid Trainer','more','✨','1,025 prompts for First Aid Trainer.',1999),
-          ('organ-transplant-coordinator','Organ Transplant Coordinator','more','✨','1,025 prompts for Organ Transplant Coordinator.',2000) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave80_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('icu-nurse','operation-theatre-nurse','community-health-nurse','school-nurse','home-nurse','caregiver','medical-representative','medical-coder','medical-transcriptionist','hospital-administrator','hospital-receptionist','ward-attendant','pharmacy-assistant','clinical-research-associate','biotechnologist','microbiologist','pathologist','clinical-psychologist','counsellor','acupuncturist','chiropractor','naturopath','health-coach','first-aid-trainer','organ-transplant-coordinator');
+          ('college-admission','College Admission','more','✨','1,025 prompts for College Admission.',2826),
+          ('josaa-counselling','JoSAA Counselling','more','✨','1,025 prompts for JoSAA Counselling.',2827),
+          ('neet-counselling','NEET Counselling','more','✨','1,025 prompts for NEET Counselling.',2828),
+          ('cuet-counselling','CUET Counselling','more','✨','1,025 prompts for CUET Counselling.',2829),
+          ('admission-documents','Admission Documents','more','✨','1,025 prompts for Admission Documents.',2830),
+          ('entrance-counselling','Entrance Counselling','more','✨','1,025 prompts for Entrance Counselling.',2831),
+          ('distance-education','Distance Education','more','✨','1,025 prompts for Distance Education.',2832),
+          ('ignou-courses','IGNOU Courses','more','✨','1,025 prompts for IGNOU Courses.',2833),
+          ('nptel-courses','NPTEL Courses','more','✨','1,025 prompts for NPTEL Courses.',2834),
+          ('swayam-courses','SWAYAM Courses','more','✨','1,025 prompts for SWAYAM Courses.',2835),
+          ('open-schooling','Open Schooling','more','✨','1,025 prompts for Open Schooling.',2836),
+          ('study-abroad-scholarships','Study Abroad Scholarships','life','🌱','1,025 prompts for Study Abroad Scholarships.',2837),
+          ('phd-admission','PhD Admission','more','✨','1,025 prompts for PhD Admission.',2838),
+          ('olympiad-maths','Maths Olympiad','learn','📚','1,025 prompts for Maths Olympiad.',2839),
+          ('science-olympiad','Science Olympiad','learn','📚','1,025 prompts for Science Olympiad.',2840),
+          ('ntse-exam','NTSE Exam','learn','📚','1,025 prompts for NTSE Exam.',2841),
+          ('kvpy-exam','KVPY Exam','learn','📚','1,025 prompts for KVPY Exam.',2842),
+          ('spelling-bee','Spelling Bee','more','✨','1,025 prompts for Spelling Bee.',2843),
+          ('model-un','Model United Nations','more','✨','1,025 prompts for Model United Nations.',2844),
+          ('science-fair','Science Fair','learn','📚','1,025 prompts for Science Fair.',2845),
+          ('abacus-maths','Abacus Maths','learn','📚','1,025 prompts for Abacus Maths.',2846),
+          ('vedic-maths','Vedic Maths','learn','📚','1,025 prompts for Vedic Maths.',2847),
+          ('diploma-courses','Diploma Courses','more','✨','1,025 prompts for Diploma Courses.',2848),
+          ('iti-courses','ITI Courses','more','✨','1,025 prompts for ITI Courses.',2849),
+          ('polytechnic','Polytechnic','more','✨','1,025 prompts for Polytechnic.',2850) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave114_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('college-admission','josaa-counselling','neet-counselling','cuet-counselling','admission-documents','entrance-counselling','distance-education','ignou-courses','nptel-courses','swayam-courses','open-schooling','study-abroad-scholarships','phd-admission','olympiad-maths','science-olympiad','ntse-exam','kvpy-exam','spelling-bee','model-un','science-fair','abacus-maths','vedic-maths','diploma-courses','iti-courses','polytechnic');
           COMMIT;
           EOSQL
