@@ -1,0 +1,45 @@
+name: insert-wave-205
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Insert Wave 205 category rows
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN;
+          -- Wave 205 category rows (25). parent_slug computed by groupForSlug rules.
+          INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
+          ('qatar-travel','Qatar Travel','travel-trips','✈️','1,025 prompts for Qatar Travel.',5101),
+          ('morocco-travel','Morocco Travel','travel-trips','✈️','1,025 prompts for Morocco Travel.',5102),
+          ('tunisia-travel','Tunisia Travel','travel-trips','✈️','1,025 prompts for Tunisia Travel.',5103),
+          ('algeria-travel','Algeria Travel','travel-trips','✈️','1,025 prompts for Algeria Travel.',5104),
+          ('kenya-travel','Kenya Travel','travel-trips','✈️','1,025 prompts for Kenya Travel.',5105),
+          ('tanzania-travel','Tanzania Travel','travel-trips','✈️','1,025 prompts for Tanzania Travel.',5106),
+          ('ethiopia-travel','Ethiopia Travel','travel-trips','✈️','1,025 prompts for Ethiopia Travel.',5107),
+          ('madagascar-travel','Madagascar Travel','travel-trips','✈️','1,025 prompts for Madagascar Travel.',5108),
+          ('seychelles-travel','Seychelles Travel','travel-trips','✈️','1,025 prompts for Seychelles Travel.',5109),
+          ('fiji-travel','Fiji Travel','travel-trips','✈️','1,025 prompts for Fiji Travel.',5110),
+          ('mexico-travel','Mexico Travel','travel-trips','✈️','1,025 prompts for Mexico Travel.',5111),
+          ('brazil-travel','Brazil Travel','travel-trips','✈️','1,025 prompts for Brazil Travel.',5112),
+          ('argentina-travel','Argentina Travel','travel-trips','✈️','1,025 prompts for Argentina Travel.',5113),
+          ('chile-travel','Chile Travel','travel-trips','✈️','1,025 prompts for Chile Travel.',5114),
+          ('peru-travel','Peru Travel','travel-trips','✈️','1,025 prompts for Peru Travel.',5115),
+          ('colombia-travel','Colombia Travel','travel-trips','✈️','1,025 prompts for Colombia Travel.',5116),
+          ('ecuador-travel','Ecuador Travel','travel-trips','✈️','1,025 prompts for Ecuador Travel.',5117),
+          ('bolivia-travel','Bolivia Travel','travel-trips','✈️','1,025 prompts for Bolivia Travel.',5118),
+          ('uruguay-travel','Uruguay Travel','travel-trips','✈️','1,025 prompts for Uruguay Travel.',5119),
+          ('cuba-travel','Cuba Travel','travel-trips','✈️','1,025 prompts for Cuba Travel.',5120),
+          ('jamaica-travel','Jamaica Travel','travel-trips','✈️','1,025 prompts for Jamaica Travel.',5121),
+          ('bahamas-travel','Bahamas Travel','travel-trips','✈️','1,025 prompts for Bahamas Travel.',5122),
+          ('costa-rica-travel','Costa Rica Travel','travel-trips','✈️','1,025 prompts for Costa Rica Travel.',5123),
+          ('panama-travel','Panama Travel','travel-trips','✈️','1,025 prompts for Panama Travel.',5124),
+          ('guatemala-travel','Guatemala Travel','travel-trips','✈️','1,025 prompts for Guatemala Travel.',5125) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave205_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('qatar-travel','morocco-travel','tunisia-travel','algeria-travel','kenya-travel','tanzania-travel','ethiopia-travel','madagascar-travel','seychelles-travel','fiji-travel','mexico-travel','brazil-travel','argentina-travel','chile-travel','peru-travel','colombia-travel','ecuador-travel','bolivia-travel','uruguay-travel','cuba-travel','jamaica-travel','bahamas-travel','costa-rica-travel','panama-travel','guatemala-travel');
+          COMMIT;
+          EOSQL
