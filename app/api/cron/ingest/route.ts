@@ -24,7 +24,7 @@
 //
 // Up to MAX_BATCHES_PER_RUN batches per invocation (bounded work, fits in
 // maxDuration): the loop stops early when the queue is empty or the
-// ~50s time budget is used, so a single slow batch can never push the
+// ~35s time budget is used, so a single slow batch can never push the
 // invocation past maxDuration=60. If the invocation times out or crashes,
 // a claimed row stays 'processing' and is reclaimable after 15 minutes;
 // processBatch is idempotent on batch_id, so a retry returns the stored
@@ -32,7 +32,7 @@
 // not. A batch that fails 3 times is marked 'failed' for a human to
 // inspect (the batch file is parked, never re-sent under a new batch_id).
 // A failed batch is recorded in the run summary and does NOT stop the
-// loop — one poison batch must not block the other 19.
+// loop — one poison batch must not block the other 7.
 //
 // The cron does NOT revalidate: revalidation happens once after a load
 // (the daily revalidate), not once per batch.
@@ -50,14 +50,15 @@ export const maxDuration = 60;
 
 const MAX_ATTEMPTS = 3;
 const STALE_PROCESSING_MINUTES = 15;
-// Drain up to 20 batches per invocation (was 1). At one batch per minute
-// the old cap was 1,440 categories/day; 20/minute is 28,800/day
-// theoretical, far above the 2,000+/day the 10,000-category push needs.
-// The ~50s budget is the binding limit in practice: the loop never
+// Drain up to 8 batches per invocation (was 20, lowered 6 Dec 2026 after
+// the cron OOM/timeout failures on Issue #15: smaller runs leave headroom
+// inside maxDuration=60). At 8 batches per minute the theoretical drain
+// is 11,520/day, far above the 2,000+/day the 10,000-category push needs.
+// The ~35s budget is the binding limit in practice: the loop never
 // STARTS a batch once the budget is used, so the invocation always
 // finishes inside maxDuration=60.
-const MAX_BATCHES_PER_RUN = 20;
-const RUN_BUDGET_MS = 50_000;
+const MAX_BATCHES_PER_RUN = 8;
+const RUN_BUDGET_MS = 35_000;
 
 type QueueRow = {
   queue_id: string;
