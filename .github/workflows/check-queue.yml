@@ -1,60 +1,19 @@
-name: check-queue
-
-# Generic one-off DB runner. Lives on main permanently — dispatch it, never
-# PUT a new workflow file and never push an ops branch again.
-#
-#   gh workflow run check-queue.yml --ref main \
-#     -f label=queue-check \
-#     -f sql='SELECT count(*) FROM ingest_queue WHERE status = '"'"'pending'"'"';' \
-#     -f readonly=true
-#
-# Inputs: label (short tag shown in the run name), sql (one or more
-# statements), readonly (default true: wraps the SQL in BEGIN READ ONLY ...
-# ROLLBACK; pass false for writes such as row inserts or a stats refresh).
-# The SQL runs via psql against DATABASE_URL_UNPOOLED (the repo's only
-# secret; the Neon URL carries the credentials, so no separate password is
-# needed). ON_ERROR_STOP=1 fails the run on the first SQL error.
-
-run-name: "check-queue: ${{ inputs.label }}"
-
+name: check-repair-drain-20261206
 on:
   workflow_dispatch:
-    inputs:
-      label:
-        description: "Short label for this check (shown in the run name)"
-        required: false
-        default: "check"
-        type: string
-      sql:
-        description: "SQL to run (one or more statements)"
-        required: true
-        type: string
-      readonly:
-        description: "Wrap the SQL in BEGIN READ ONLY ... ROLLBACK (true) or run it as a write (false)"
-        required: false
-        default: true
-        type: boolean
-
 jobs:
-  run-sql:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - name: Run SQL
+      - name: Drain check for 22 repair uploads (read-only)
         env:
-          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
-          SQL_INPUT: ${{ inputs.sql }}
-          READONLY_INPUT: ${{ inputs.readonly }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
-          echo "label: ${{ inputs.label }} | readonly: $READONLY_INPUT"
-          echo "--- SQL ---"
-          printf '%s\n' "$SQL_INPUT"
-          echo "--- result ---"
-          if [ "$READONLY_INPUT" = "true" ]; then
-            {
-              echo "BEGIN READ ONLY;"
-              printf '%s\n' "$SQL_INPUT"
-              echo "ROLLBACK;"
-            } | psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1
-          else
-            printf '%s\n' "$SQL_INPUT" | psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1
-          fi
+          PGPASSWORD="${DATABASE_URL##*:*@}" psql "${DATABASE_URL}" -v ON_ERROR_STOP=1 <<'EOSQL'
+          BEGIN READ ONLY;
+          SELECT slug, prompt_count, free_count FROM prompt_categories WHERE slug IN ('jatra-dance','basque-language','nautanki','kurmali-language','heritage-language','restaurant-phrases','klingon-language','language-and-music','language-for-travel','learning-with-podcasts','oman-travel','torani','toefl-preparation','endangered-languages','rezala','domkach-dance','family-words','ielts-preparation','learning-with-songs','bilingual-parenting','directions-phrases','marathi-speaking') ORDER BY slug;
+          SELECT batch_id, category, status, attempts, left(coalesce(error,''), 200) AS error_snip, result FROM ingest_queue WHERE batch_id IN ('2c9e5c71-166a-474b-b6b7-472468f4bf1e','0338b6ba-6de4-4807-abe6-ac661a2fd5af','4a0e8f6d-44ee-463f-a868-e718ecf8bf68','a538b0f7-de89-4004-90f4-4de5510bce36','b8b8c7d7-cf3e-4194-acbd-a46208963ace','f4e95784-f14a-4b22-8ecf-ea14928ac224','1e8a8162-a26d-4565-8d40-dae7587b3484','cfc7bea1-e92f-4f48-9227-55a0c9ae2233','9263028a-a16f-40aa-98d8-93bb27bbe19b','42637bda-2a53-4abe-a210-3cf6160d3ce2','638eaf52-e9b9-42a7-a779-1fb0cc1926ad','6fbc3980-e639-4a88-a590-df6204e6bdfa','31706f64-633f-4d6e-bdcc-6686796c5561','97e83b2d-5f0f-46b2-8824-cab326c3e05f','249398cc-9f35-4752-92b6-03cd112ccb9d','34a27a45-5559-4154-a0cb-a500fab59790','11940b0a-c185-47ac-9761-0c20bd9ee2bd','8ed882a8-ab85-4114-b97e-0b0cb9240bec','d04f2ddb-d0e3-42f5-8420-ec8278c7c4d7','f38c9367-31de-4e15-8347-a7c8b35eb655','cce2d80c-34fb-4b2a-97a6-f75da70b3f84','2579913d-37af-483b-854f-23bcd18034ec') ORDER BY category;
+          SELECT batch_id, category, received, accepted, rejected FROM ingest_batches WHERE batch_id IN ('2c9e5c71-166a-474b-b6b7-472468f4bf1e','0338b6ba-6de4-4807-abe6-ac661a2fd5af','4a0e8f6d-44ee-463f-a868-e718ecf8bf68','a538b0f7-de89-4004-90f4-4de5510bce36','b8b8c7d7-cf3e-4194-acbd-a46208963ace','f4e95784-f14a-4b22-8ecf-ea14928ac224','1e8a8162-a26d-4565-8d40-dae7587b3484','cfc7bea1-e92f-4f48-9227-55a0c9ae2233','9263028a-a16f-40aa-98d8-93bb27bbe19b','42637bda-2a53-4abe-a210-3cf6160d3ce2','638eaf52-e9b9-42a7-a779-1fb0cc1926ad','6fbc3980-e639-4a88-a590-df6204e6bdfa','31706f64-633f-4d6e-bdcc-6686796c5561','97e83b2d-5f0f-46b2-8824-cab326c3e05f','249398cc-9f35-4752-92b6-03cd112ccb9d','34a27a45-5559-4154-a0cb-a500fab59790','11940b0a-c185-47ac-9761-0c20bd9ee2bd','8ed882a8-ab85-4114-b97e-0b0cb9240bec','d04f2ddb-d0e3-42f5-8420-ec8278c7c4d7','f38c9367-31de-4e15-8347-a7c8b35eb655','cce2d80c-34fb-4b2a-97a6-f75da70b3f84','2579913d-37af-483b-854f-23bcd18034ec') ORDER BY category;
+          SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'prompts' ORDER BY ordinal_position;
+          ROLLBACK;
+          EOSQL
