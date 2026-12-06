@@ -1,1 +1,1 @@
-{"crons":[{"path":"/api/cron/blob-enqueue","schedule":"* * * * *"},{"path":"/api/cron/ingest","schedule":"* * * * *"},{"path":"/api/cron/newsletter","schedule":"30 3 * * 1"}]}
+{"ignoreCommand":"case \"$VERCEL_GIT_COMMIT_REF\" in check-queue-*|sweeper-*) if [ \"$VERCEL_ENV\" != \"production\" ]; then exit 0; fi;; esac; exit 1","crons":[{"path":"/api/cron/blob-enqueue","schedule":"* * * * *"},{"path":"/api/cron/ingest","schedule":"* * * * *"},{"path":"/api/cron/newsletter","schedule":"30 3 * * 1"}]}
