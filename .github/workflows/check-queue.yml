@@ -1,4 +1,4 @@
-name: insert-wave-265
+name: insert-wave-99
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 265 category rows
+      - name: Insert Wave 99 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 265 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 99 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('elder-yoga','Elder Yoga','health-body','💪','1,025 prompts for Elder Yoga.',6601),
-          ('elder-meditation','Elder Meditation','family','👨‍👩‍👧','1,025 prompts for Elder Meditation.',6602),
-          ('elder-prayer','Elder Prayer','family','👨‍👩‍👧','1,025 prompts for Elder Prayer.',6603),
-          ('elder-festivals','Elder Festivals','family','👨‍👩‍👧','1,025 prompts for Elder Festivals.',6604),
-          ('elder-birthday','Elder Birthday','family','👨‍👩‍👧','1,025 prompts for Elder Birthday.',6605),
-          ('elder-travel','Elder Travel','travel-trips','✈️','1,025 prompts for Elder Travel.',6606),
-          ('elder-pilgrimage','Elder Pilgrimage','family','👨‍👩‍👧','1,025 prompts for Elder Pilgrimage.',6607),
-          ('elder-finances','Elder Finances','money','💰','1,025 prompts for Elder Finances.',6608),
-          ('elder-pension','Elder Pension','family','👨‍👩‍👧','1,025 prompts for Elder Pension.',6609),
-          ('elder-legal','Elder Legal Help','work','💼','1,025 prompts for Elder Legal Help.',6610),
-          ('elder-scams','Elder Scams','family','👨‍👩‍👧','1,025 prompts for Elder Scams.',6611),
-          ('elder-companionship','Elder Companionship','family','👨‍👩‍👧','1,025 prompts for Elder Companionship.',6612),
-          ('elder-grandchildren','Elder Grandchildren','family','👨‍👩‍👧','1,025 prompts for Elder Grandchildren.',6613),
-          ('elder-storytelling','Elder Storytelling','family','👨‍👩‍👧','1,025 prompts for Elder Storytelling.',6614),
-          ('elder-legacy','Elder Legacy','family','👨‍👩‍👧','1,025 prompts for Elder Legacy.',6615),
-          ('dinner-party-hosting','Dinner Party Hosting','create','🎨','1,025 prompts for Dinner Party Hosting.',6616),
-          ('kitty-party','Kitty Party','create','🎨','1,025 prompts for Kitty Party.',6617),
-          ('birthday-decorations','Birthday Decorations','family','👨‍👩‍👧','1,025 prompts for Birthday Decorations.',6618),
-          ('birthday-cake-home','Birthday Cake at Home','home','🏠','1,025 prompts for Birthday Cake at Home.',6619),
-          ('birthday-games','Birthday Games','family','👨‍👩‍👧','1,025 prompts for Birthday Games.',6620),
-          ('birthday-return-gifts','Birthday Return Gifts','family','👨‍👩‍👧','1,025 prompts for Birthday Return Gifts.',6621),
-          ('anniversary-decorations','Anniversary Decorations','more','✨','1,025 prompts for Anniversary Decorations.',6622),
-          ('anniversary-gifts','Anniversary Gifts','more','✨','1,025 prompts for Anniversary Gifts.',6623),
-          ('housewarming-decor','Housewarming Decor','home','🏠','1,025 prompts for Housewarming Decor.',6624),
-          ('family-function-planning','Family Function Planning','family','👨‍👩‍👧','1,025 prompts for Family Function Planning.',6625) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave265_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('elder-yoga','elder-meditation','elder-prayer','elder-festivals','elder-birthday','elder-travel','elder-pilgrimage','elder-finances','elder-pension','elder-legal','elder-scams','elder-companionship','elder-grandchildren','elder-storytelling','elder-legacy','dinner-party-hosting','kitty-party','birthday-decorations','birthday-cake-home','birthday-games','birthday-return-gifts','anniversary-decorations','anniversary-gifts','housewarming-decor','family-function-planning');
+          ('class-11-geography','Class 11 Geography','learn','📚','1,025 prompts for Class 11 Geography.',2451),
+          ('class-11-psychology','Class 11 Psychology','more','✨','1,025 prompts for Class 11 Psychology.',2452),
+          ('class-11-sociology','Class 11 Sociology','more','✨','1,025 prompts for Class 11 Sociology.',2453),
+          ('class-12-physics','Class 12 Physics','learn','📚','1,025 prompts for Class 12 Physics.',2454),
+          ('class-12-chemistry','Class 12 Chemistry','learn','📚','1,025 prompts for Class 12 Chemistry.',2455),
+          ('class-12-biology','Class 12 Biology','learn','📚','1,025 prompts for Class 12 Biology.',2456),
+          ('class-12-maths','Class 12 Maths','learn','📚','1,025 prompts for Class 12 Maths.',2457),
+          ('class-12-accountancy','Class 12 Accountancy','money','💰','1,025 prompts for Class 12 Accountancy.',2458),
+          ('class-12-economics','Class 12 Economics','learn','📚','1,025 prompts for Class 12 Economics.',2459),
+          ('class-12-business-studies','Class 12 Business Studies','work','💼','1,025 prompts for Class 12 Business Studies.',2460),
+          ('class-12-english','Class 12 English','learn','📚','1,025 prompts for Class 12 English.',2461),
+          ('class-12-computer-science','Class 12 Computer Science','learn','📚','1,025 prompts for Class 12 Computer Science.',2462),
+          ('class-12-political-science','Class 12 Political Science','learn','📚','1,025 prompts for Class 12 Political Science.',2463),
+          ('class-12-history','Class 12 History','learn','📚','1,025 prompts for Class 12 History.',2464),
+          ('class-12-geography','Class 12 Geography','learn','📚','1,025 prompts for Class 12 Geography.',2465),
+          ('class-12-psychology','Class 12 Psychology','more','✨','1,025 prompts for Class 12 Psychology.',2466),
+          ('class-12-sociology','Class 12 Sociology','more','✨','1,025 prompts for Class 12 Sociology.',2467),
+          ('cbse-class-10','CBSE Class 10','more','✨','1,025 prompts for CBSE Class 10.',2468),
+          ('cbse-class-12','CBSE Class 12','more','✨','1,025 prompts for CBSE Class 12.',2469),
+          ('icse-class-10','ICSE Class 10','more','✨','1,025 prompts for ICSE Class 10.',2470),
+          ('icse-class-12','ICSE Class 12','more','✨','1,025 prompts for ICSE Class 12.',2471),
+          ('state-board-class-10','State Board Class 10','more','✨','1,025 prompts for State Board Class 10.',2472),
+          ('state-board-class-12','State Board Class 12','more','✨','1,025 prompts for State Board Class 12.',2473),
+          ('nios-class-10','NIOS Class 10','more','✨','1,025 prompts for NIOS Class 10.',2474),
+          ('nios-class-12','NIOS Class 12','more','✨','1,025 prompts for NIOS Class 12.',2475) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave99_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('class-11-geography','class-11-psychology','class-11-sociology','class-12-physics','class-12-chemistry','class-12-biology','class-12-maths','class-12-accountancy','class-12-economics','class-12-business-studies','class-12-english','class-12-computer-science','class-12-political-science','class-12-history','class-12-geography','class-12-psychology','class-12-sociology','cbse-class-10','cbse-class-12','icse-class-10','icse-class-12','state-board-class-10','state-board-class-12','nios-class-10','nios-class-12');
           COMMIT;
           EOSQL
