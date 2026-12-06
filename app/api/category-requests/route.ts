@@ -7,7 +7,7 @@ import { validateTopic, slugifyTopic, MAX_TOPIC_LENGTH } from "@/lib/category-re
 
 export async function POST(req: NextRequest) {
   const j = await req.json().catch(() => ({}));
-  if (clean(j.website)) return NextResponse.json({ ok: true, message: "Thanks! Your category is in the queue — we'll build it." }); // honeypot
+  if (clean(j.website)) return NextResponse.json({ ok: true, message: "Thanks! Your request is in the queue." }); // honeypot
   const ts = await verifyTurnstile(req, j["cf-turnstile-response"]);
   if (!ts.ok) return NextResponse.json({ error: ts.reason }, { status: 400 });
   const topic = clean(j.topic, MAX_TOPIC_LENGTH);
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     if (dup) return NextResponse.json({ ok: true, message: "Already requested — it's in the queue and we'll build it." });
     const rows = await sql()`insert into category_requests (topic, slug, source, ip_hash) values (${topic}, ${slug}, ${clean(j.source, 60) || "site"}, ${ip}) returning id`;
     if (rows.length === 0) return NextResponse.json({ ok: true, message: "Already requested — it's in the queue and we'll build it." });
-    return NextResponse.json({ ok: true, message: "Thanks! Your category is in the queue — we'll build it." });
+    return NextResponse.json({ ok: true, message: "Thanks! Your request is in the queue." });
   } catch (err: any) {
     // 42P01: the category_requests table is not applied yet (the migration
     // runs once after merge). Fail closed, do not create it here.

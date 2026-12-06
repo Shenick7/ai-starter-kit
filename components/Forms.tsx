@@ -45,7 +45,7 @@ export function SignupForm({ source = "site" }: { source?: string }) {
 }
 
 export function RequestCategoryForm({ source = "site" }: { source?: string }) {
-  const { s, onSubmit } = useForm("/api/category-requests", "Thanks! Your category is in the queue — we'll build it.");
+  const { s, onSubmit } = useForm("/api/category-requests", "Thanks! Your request is in the queue.");
   return (
     <>
       <form onSubmit={onSubmit} aria-label="Request a category">
