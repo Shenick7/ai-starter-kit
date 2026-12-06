@@ -1,19 +1,19 @@
-name: check-sadri-drain-20261206
+name: check-cinema-drain-20261206
 on:
   workflow_dispatch:
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Sadri drain + duplicate-batch check (read-only)
+      - name: Sandalwood + mollywood drain check (read-only)
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="${DATABASE_URL##*:*@}" psql "${DATABASE_URL}" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN READ ONLY;
-          SELECT batch_id, category, status, attempts, left(coalesce(error,''), 200) AS error_snip, result FROM ingest_queue WHERE category = 'sadri-language' ORDER BY created_at DESC;
-          SELECT batch_id, category, received, accepted, rejected FROM ingest_batches WHERE category = 'sadri-language' ORDER BY created_at DESC;
-          SELECT category, count(*) FILTER (WHERE NOT retired) AS live_rows, count(*) FILTER (WHERE NOT retired AND is_free) AS live_free, count(*) FILTER (WHERE retired) AS retired_rows FROM prompts WHERE category = 'sadri-language' GROUP BY category;
-          SELECT slug, prompt_count, free_count FROM prompt_categories WHERE slug = 'sadri-language';
+          SELECT batch_id, category, status, attempts, left(coalesce(error,''), 200) AS error_snip, result FROM ingest_queue WHERE batch_id IN ('32ab666a-89ba-481a-8b0b-7f0377be599a','99a0daee-b329-4eaf-bd6f-bfe5f016404c') ORDER BY category;
+          SELECT batch_id, category, received, accepted, rejected FROM ingest_batches WHERE batch_id IN ('32ab666a-89ba-481a-8b0b-7f0377be599a','99a0daee-b329-4eaf-bd6f-bfe5f016404c') ORDER BY category;
+          SELECT category, count(*) FILTER (WHERE NOT retired) AS live_rows, count(*) FILTER (WHERE NOT retired AND is_free) AS live_free, count(*) FILTER (WHERE retired) AS retired_rows FROM prompts WHERE category IN ('sandalwood-cinema','mollywood-cinema') GROUP BY category ORDER BY category;
+          SELECT slug, prompt_count, free_count FROM prompt_categories WHERE slug IN ('sandalwood-cinema','mollywood-cinema') ORDER BY slug;
           ROLLBACK;
           EOSQL
