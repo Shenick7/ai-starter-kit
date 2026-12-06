@@ -1,4 +1,4 @@
-name: insert-wave-266
+name: insert-wave-166
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 266 category rows
+      - name: Insert Wave 166 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 266 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 166 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('family-picnic','Family Picnic','family','👨‍👩‍👧','1,025 prompts for Family Picnic.',6626),
-          ('family-movie-night','Family Movie Night','family','👨‍👩‍👧','1,025 prompts for Family Movie Night.',6627),
-          ('family-game-night','Family Game Night','family','👨‍👩‍👧','1,025 prompts for Family Game Night.',6628),
-          ('family-photo-day','Family Photo Day','family','👨‍👩‍👧','1,025 prompts for Family Photo Day.',6629),
-          ('family-video','Family Video','family','👨‍👩‍👧','1,025 prompts for Family Video.',6630),
-          ('family-scrapbook','Family Scrapbook','family','👨‍👩‍👧','1,025 prompts for Family Scrapbook.',6631),
-          ('family-tree','Family Tree','family','👨‍👩‍👧','1,025 prompts for Family Tree.',6632),
-          ('family-history','Family History','learn','📚','1,025 prompts for Family History.',6633),
-          ('family-values','Family Values','family','👨‍👩‍👧','1,025 prompts for Family Values.',6634),
-          ('family-meals','Family Meals','family','👨‍👩‍👧','1,025 prompts for Family Meals.',6635),
-          ('family-prayer','Family Prayer','family','👨‍👩‍👧','1,025 prompts for Family Prayer.',6636),
-          ('family-gratitude','Family Gratitude','family','👨‍👩‍👧','1,025 prompts for Family Gratitude.',6637),
-          ('family-forgiveness','Family Forgiveness','family','👨‍👩‍👧','1,025 prompts for Family Forgiveness.',6638),
-          ('family-support','Family Support','family','👨‍👩‍👧','1,025 prompts for Family Support.',6639),
-          ('family-celebration','Family Celebration','family','👨‍👩‍👧','1,025 prompts for Family Celebration.',6640),
-          ('family-tradition-making','Family Tradition Making','family','👨‍👩‍👧','1,025 prompts for Family Tradition Making.',6641),
-          ('childproofing-kitchen','Childproofing the Kitchen','more','✨','1,025 prompts for Childproofing the Kitchen.',6642),
-          ('childproofing-bathroom','Childproofing the Bathroom','more','✨','1,025 prompts for Childproofing the Bathroom.',6643),
-          ('childproofing-balcony','Childproofing the Balcony','more','✨','1,025 prompts for Childproofing the Balcony.',6644),
-          ('childproofing-stairs','Childproofing the Stairs','more','✨','1,025 prompts for Childproofing the Stairs.',6645),
-          ('childproofing-windows','Childproofing the Windows','more','✨','1,025 prompts for Childproofing the Windows.',6646),
-          ('childproofing-furniture','Childproofing Furniture','more','✨','1,025 prompts for Childproofing Furniture.',6647),
-          ('kids-fire-safety','Kids Fire Safety','life','🌱','1,025 prompts for Kids Fire Safety.',6648),
-          ('kids-first-aid','Kids First Aid','more','✨','1,025 prompts for Kids First Aid.',6649),
-          ('kids-emergency-numbers','Kids Emergency Numbers','more','✨','1,025 prompts for Kids Emergency Numbers.',6650) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave266_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('family-picnic','family-movie-night','family-game-night','family-photo-day','family-video','family-scrapbook','family-tree','family-history','family-values','family-meals','family-prayer','family-gratitude','family-forgiveness','family-support','family-celebration','family-tradition-making','childproofing-kitchen','childproofing-bathroom','childproofing-balcony','childproofing-stairs','childproofing-windows','childproofing-furniture','kids-fire-safety','kids-first-aid','kids-emergency-numbers');
+          ('zinc-rich-foods','Zinc-Rich Foods','food','🍳','1,025 prompts for Zinc-Rich Foods.',4126),
+          ('magnesium-rich-foods','Magnesium-Rich Foods','food','🍳','1,025 prompts for Magnesium-Rich Foods.',4127),
+          ('potassium-rich-foods','Potassium-Rich Foods','food','🍳','1,025 prompts for Potassium-Rich Foods.',4128),
+          ('selenium-foods','Selenium Foods','food','🍳','1,025 prompts for Selenium Foods.',4129),
+          ('iodine-foods','Iodine Foods','food','🍳','1,025 prompts for Iodine Foods.',4130),
+          ('omega-3-foods','Omega-3 Foods','food','🍳','1,025 prompts for Omega-3 Foods.',4131),
+          ('superfoods','Superfoods','food','🍳','1,025 prompts for Superfoods.',4132),
+          ('millets','Millets','more','✨','1,025 prompts for Millets.',4133),
+          ('dry-fruits','Dry Fruits','more','✨','1,025 prompts for Dry Fruits.',4134),
+          ('seeds-for-health','Seeds for Health','health-body','💪','1,025 prompts for Seeds for Health.',4135),
+          ('hydration','Hydration','more','✨','1,025 prompts for Hydration.',4136),
+          ('salt-intake','Salt Intake','more','✨','1,025 prompts for Salt Intake.',4137),
+          ('sugar-intake','Sugar Intake','more','✨','1,025 prompts for Sugar Intake.',4138),
+          ('fibre-rich-foods','Fibre-Rich Foods','food','🍳','1,025 prompts for Fibre-Rich Foods.',4139),
+          ('healthy-fats','Healthy Fats','health-body','💪','1,025 prompts for Healthy Fats.',4140),
+          ('whole-grains','Whole Grains','more','✨','1,025 prompts for Whole Grains.',4141),
+          ('sprouts','Sprouts','more','✨','1,025 prompts for Sprouts.',4142),
+          ('fermented-foods','Fermented Foods','food','🍳','1,025 prompts for Fermented Foods.',4143),
+          ('probiotic-foods','Probiotic Foods','food','🍳','1,025 prompts for Probiotic Foods.',4144),
+          ('prebiotic-foods','Prebiotic Foods','food','🍳','1,025 prompts for Prebiotic Foods.',4145),
+          ('seasonal-fruits','Seasonal Fruits','more','✨','1,025 prompts for Seasonal Fruits.',4146),
+          ('seasonal-vegetables','Seasonal Vegetables','more','✨','1,025 prompts for Seasonal Vegetables.',4147),
+          ('healthy-snacking','Healthy Snacking','food','🍳','1,025 prompts for Healthy Snacking.',4148),
+          ('balanced-thali','Balanced Thali','more','✨','1,025 prompts for Balanced Thali.',4149),
+          ('eating-on-time','Eating on Time','more','✨','1,025 prompts for Eating on Time.',4150) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave166_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('zinc-rich-foods','magnesium-rich-foods','potassium-rich-foods','selenium-foods','iodine-foods','omega-3-foods','superfoods','millets','dry-fruits','seeds-for-health','hydration','salt-intake','sugar-intake','fibre-rich-foods','healthy-fats','whole-grains','sprouts','fermented-foods','probiotic-foods','prebiotic-foods','seasonal-fruits','seasonal-vegetables','healthy-snacking','balanced-thali','eating-on-time');
           COMMIT;
           EOSQL
