@@ -1,4 +1,4 @@
-name: insert-wave-157
+name: insert-wave-258
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 157 category rows
+      - name: Insert Wave 258 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 157 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 258 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('uti','Urinary Tract Infection (UTI)','more','✨','1,025 prompts for Urinary Tract Infection (UTI).',3901),
-          ('kidney-stones','Kidney Stones','more','✨','1,025 prompts for Kidney Stones.',3902),
-          ('urinary-incontinence','Urinary Incontinence','more','✨','1,025 prompts for Urinary Incontinence.',3903),
-          ('blood-in-urine','Blood in Urine','more','✨','1,025 prompts for Blood in Urine.',3904),
-          ('bladder-health','Bladder Health','health-body','💪','1,025 prompts for Bladder Health.',3905),
-          ('stroke-prevention','Stroke Prevention','more','✨','1,025 prompts for Stroke Prevention.',3906),
-          ('heart-attack','Heart Attack','create','🎨','1,025 prompts for Heart Attack.',3907),
-          ('angina','Angina','more','✨','1,025 prompts for Angina.',3908),
-          ('arrhythmia','Arrhythmia (Irregular Heartbeat)','more','✨','1,025 prompts for Arrhythmia (Irregular Heartbeat).',3909),
-          ('heart-failure','Heart Failure','create','🎨','1,025 prompts for Heart Failure.',3910),
-          ('palpitations','Heart Palpitations','more','✨','1,025 prompts for Heart Palpitations.',3911),
-          ('varicose-veins','Varicose Veins','more','✨','1,025 prompts for Varicose Veins.',3912),
-          ('deep-vein-thrombosis','Deep Vein Thrombosis','more','✨','1,025 prompts for Deep Vein Thrombosis.',3913),
-          ('breast-cancer','Breast Cancer Awareness','more','✨','1,025 prompts for Breast Cancer Awareness.',3914),
-          ('lung-cancer','Lung Cancer Awareness','more','✨','1,025 prompts for Lung Cancer Awareness.',3915),
-          ('cervical-cancer','Cervical Cancer Awareness','more','✨','1,025 prompts for Cervical Cancer Awareness.',3916),
-          ('prostate-cancer','Prostate Cancer Awareness','more','✨','1,025 prompts for Prostate Cancer Awareness.',3917),
-          ('oral-cancer','Oral Cancer Awareness','more','✨','1,025 prompts for Oral Cancer Awareness.',3918),
-          ('colon-cancer','Colon Cancer Awareness','more','✨','1,025 prompts for Colon Cancer Awareness.',3919),
-          ('blood-cancer','Blood Cancer Awareness','more','✨','1,025 prompts for Blood Cancer Awareness.',3920),
-          ('skin-cancer','Skin Cancer Awareness','more','✨','1,025 prompts for Skin Cancer Awareness.',3921),
-          ('stomach-cancer','Stomach Cancer Awareness','more','✨','1,025 prompts for Stomach Cancer Awareness.',3922),
-          ('liver-cancer','Liver Cancer Awareness','more','✨','1,025 prompts for Liver Cancer Awareness.',3923),
-          ('pancreatic-cancer','Pancreatic Cancer Awareness','more','✨','1,025 prompts for Pancreatic Cancer Awareness.',3924),
-          ('ovarian-cancer','Ovarian Cancer Awareness','more','✨','1,025 prompts for Ovarian Cancer Awareness.',3925) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave157_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('uti','kidney-stones','urinary-incontinence','blood-in-urine','bladder-health','stroke-prevention','heart-attack','angina','arrhythmia','heart-failure','palpitations','varicose-veins','deep-vein-thrombosis','breast-cancer','lung-cancer','cervical-cancer','prostate-cancer','oral-cancer','colon-cancer','blood-cancer','skin-cancer','stomach-cancer','liver-cancer','pancreatic-cancer','ovarian-cancer');
+          ('grocery-routine','Grocery Routine','more','✨','1,025 prompts for Grocery Routine.',6426),
+          ('laundry-routine','Laundry Routine','home','🏠','1,025 prompts for Laundry Routine.',6427),
+          ('tidy-up-routine','Tidy Up Routine','more','✨','1,025 prompts for Tidy Up Routine.',6428),
+          ('habit-building','Habit Building','more','✨','1,025 prompts for Habit Building.',6429),
+          ('breaking-bad-habits','Breaking Bad Habits','more','✨','1,025 prompts for Breaking Bad Habits.',6430),
+          ('healthy-habits','Healthy Habits','health-body','💪','1,025 prompts for Healthy Habits.',6431),
+          ('saving-habits','Saving Habits','more','✨','1,025 prompts for Saving Habits.',6432),
+          ('spending-habits','Spending Habits','more','✨','1,025 prompts for Spending Habits.',6433),
+          ('eating-habits','Eating Habits','more','✨','1,025 prompts for Eating Habits.',6434),
+          ('sleep-habits','Sleep Habits','health-body','💪','1,025 prompts for Sleep Habits.',6435),
+          ('exercise-habits','Exercise Habits','more','✨','1,025 prompts for Exercise Habits.',6436),
+          ('phone-habits','Phone Habits','more','✨','1,025 prompts for Phone Habits.',6437),
+          ('social-media-habits','Social Media Habits','work','💼','1,025 prompts for Social Media Habits.',6438),
+          ('tv-habits','TV Habits','more','✨','1,025 prompts for TV Habits.',6439),
+          ('reading-habit','Reading Habit','more','✨','1,025 prompts for Reading Habit.',6440),
+          ('writing-habit','Writing Habit','work','💼','1,025 prompts for Writing Habit.',6441),
+          ('learning-habit','Learning Habit','learn','📚','1,025 prompts for Learning Habit.',6442),
+          ('prayer-habit','Prayer Habit','more','✨','1,025 prompts for Prayer Habit.',6443),
+          ('gratitude-habit','Gratitude Habit','more','✨','1,025 prompts for Gratitude Habit.',6444),
+          ('kindness-habit','Kindness Habit','more','✨','1,025 prompts for Kindness Habit.',6445),
+          ('patience-practice','Patience Practice','more','✨','1,025 prompts for Patience Practice.',6446),
+          ('relaxation-techniques','Relaxation Techniques','more','✨','1,025 prompts for Relaxation Techniques.',6447),
+          ('breathing-exercises','Breathing Exercises','more','✨','1,025 prompts for Breathing Exercises.',6448),
+          ('mindfulness-home','Mindfulness at Home','home','🏠','1,025 prompts for Mindfulness at Home.',6449),
+          ('focus-habits','Focus Habits','more','✨','1,025 prompts for Focus Habits.',6450) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave258_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('grocery-routine','laundry-routine','tidy-up-routine','habit-building','breaking-bad-habits','healthy-habits','saving-habits','spending-habits','eating-habits','sleep-habits','exercise-habits','phone-habits','social-media-habits','tv-habits','reading-habit','writing-habit','learning-habit','prayer-habit','gratitude-habit','kindness-habit','patience-practice','relaxation-techniques','breathing-exercises','mindfulness-home','focus-habits');
           COMMIT;
           EOSQL
