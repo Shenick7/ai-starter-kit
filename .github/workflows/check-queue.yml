@@ -1,4 +1,4 @@
-name: insert-wave-162
+name: insert-wave-263
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 162 category rows
+      - name: Insert Wave 263 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 162 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 263 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('thalassemia','Thalassemia','more','✨','1,025 prompts for Thalassemia.',4026),
-          ('sickle-cell','Sickle Cell Disease','more','✨','1,025 prompts for Sickle Cell Disease.',4027),
-          ('haemophilia','Haemophilia','more','✨','1,025 prompts for Haemophilia.',4028),
-          ('lupus','Lupus','more','✨','1,025 prompts for Lupus.',4029),
-          ('down-syndrome','Down Syndrome','more','✨','1,025 prompts for Down Syndrome.',4030),
-          ('cerebral-palsy','Cerebral Palsy','more','✨','1,025 prompts for Cerebral Palsy.',4031),
-          ('muscular-dystrophy','Muscular Dystrophy','more','✨','1,025 prompts for Muscular Dystrophy.',4032),
-          ('vitamin-b12-deficiency','Vitamin B12 Deficiency','more','✨','1,025 prompts for Vitamin B12 Deficiency.',4033),
-          ('anulom-vilom','Anulom Vilom','more','✨','1,025 prompts for Anulom Vilom.',4034),
-          ('kapalabhati','Kapalabhati','more','✨','1,025 prompts for Kapalabhati.',4035),
-          ('bhramari','Bhramari','more','✨','1,025 prompts for Bhramari.',4036),
-          ('ujjayi-breathing','Ujjayi Breathing','more','✨','1,025 prompts for Ujjayi Breathing.',4037),
-          ('bhastrika','Bhastrika','more','✨','1,025 prompts for Bhastrika.',4038),
-          ('sheetali','Sheetali','more','✨','1,025 prompts for Sheetali.',4039),
-          ('sheetkari','Sheetkari','more','✨','1,025 prompts for Sheetkari.',4040),
-          ('box-breathing','Box Breathing','more','✨','1,025 prompts for Box Breathing.',4041),
-          ('diaphragmatic-breathing','Diaphragmatic Breathing','more','✨','1,025 prompts for Diaphragmatic Breathing.',4042),
-          ('4-7-8-breathing','4-7-8 Breathing','more','✨','1,025 prompts for 4-7-8 Breathing.',4043),
-          ('lion-breath','Lion''s Breath','more','✨','1,025 prompts for Lion''s Breath.',4044),
-          ('breath-holding-kumbhaka','Breath Holding (Kumbhaka)','more','✨','1,025 prompts for Breath Holding (Kumbhaka).',4045),
-          ('sectional-breathing','Sectional Breathing','more','✨','1,025 prompts for Sectional Breathing.',4046),
-          ('straw-breathing','Straw Breathing','more','✨','1,025 prompts for Straw Breathing.',4047),
-          ('coherent-breathing','Coherent Breathing','more','✨','1,025 prompts for Coherent Breathing.',4048),
-          ('cyclic-sighing','Cyclic Sighing','more','✨','1,025 prompts for Cyclic Sighing.',4049),
-          ('breathing-for-calm','Breathing for Calm','more','✨','1,025 prompts for Breathing for Calm.',4050) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave162_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('thalassemia','sickle-cell','haemophilia','lupus','down-syndrome','cerebral-palsy','muscular-dystrophy','vitamin-b12-deficiency','anulom-vilom','kapalabhati','bhramari','ujjayi-breathing','bhastrika','sheetali','sheetkari','box-breathing','diaphragmatic-breathing','4-7-8-breathing','lion-breath','breath-holding-kumbhaka','sectional-breathing','straw-breathing','coherent-breathing','cyclic-sighing','breathing-for-calm');
+          ('school-friends','School Friends','more','✨','1,025 prompts for School Friends.',6551),
+          ('school-study-tips','School Study Tips','more','✨','1,025 prompts for School Study Tips.',6552),
+          ('school-revision','School Revision','more','✨','1,025 prompts for School Revision.',6553),
+          ('school-time-table','School Time Table','more','✨','1,025 prompts for School Time Table.',6554),
+          ('school-holidays','School Holidays','faith','🪔','1,025 prompts for School Holidays.',6555),
+          ('school-fees','School Fees','more','✨','1,025 prompts for School Fees.',6556),
+          ('school-uniform-shopping','School Uniform Shopping','money','💰','1,025 prompts for School Uniform Shopping.',6557),
+          ('school-books','School Books','life','🌱','1,025 prompts for School Books.',6558),
+          ('school-id-card','School ID Card','more','✨','1,025 prompts for School ID Card.',6559),
+          ('kids-first-day-school','First Day of School','more','✨','1,025 prompts for First Day of School.',6560),
+          ('kids-new-school','New School','more','✨','1,025 prompts for New School.',6561),
+          ('kids-school-anxiety','School Anxiety','more','✨','1,025 prompts for School Anxiety.',6562),
+          ('kids-growth','Kids Growth','more','✨','1,025 prompts for Kids Growth.',6563),
+          ('kids-hearing','Kids Hearing','more','✨','1,025 prompts for Kids Hearing.',6564),
+          ('kids-allergies','Kids Allergies','more','✨','1,025 prompts for Kids Allergies.',6565),
+          ('date-night-home','Date Night at Home','home','🏠','1,025 prompts for Date Night at Home.',6566),
+          ('couple-communication','Couple Communication','more','✨','1,025 prompts for Couple Communication.',6567),
+          ('couple-arguments','Couple Arguments','more','✨','1,025 prompts for Couple Arguments.',6568),
+          ('couple-trust','Couple Trust','more','✨','1,025 prompts for Couple Trust.',6569),
+          ('couple-forgiveness','Couple Forgiveness','more','✨','1,025 prompts for Couple Forgiveness.',6570),
+          ('couple-intimacy','Couple Intimacy','more','✨','1,025 prompts for Couple Intimacy.',6571),
+          ('caring-for-parents','Caring for Parents','family','👨‍👩‍👧','1,025 prompts for Caring for Parents.',6572),
+          ('caring-for-mother','Caring for Mother','more','✨','1,025 prompts for Caring for Mother.',6573),
+          ('caring-for-father','Caring for Father','more','✨','1,025 prompts for Caring for Father.',6574),
+          ('old-age-homes','Old Age Homes','home','🏠','1,025 prompts for Old Age Homes.',6575) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave263_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('school-friends','school-study-tips','school-revision','school-time-table','school-holidays','school-fees','school-uniform-shopping','school-books','school-id-card','kids-first-day-school','kids-new-school','kids-school-anxiety','kids-growth','kids-hearing','kids-allergies','date-night-home','couple-communication','couple-arguments','couple-trust','couple-forgiveness','couple-intimacy','caring-for-parents','caring-for-mother','caring-for-father','old-age-homes');
           COMMIT;
           EOSQL
