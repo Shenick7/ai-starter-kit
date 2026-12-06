@@ -1,4 +1,4 @@
-name: insert-wave-260
+name: insert-wave-94
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 260 category rows
+      - name: Insert Wave 94 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 260 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 94 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('toddler-toilet-training','Toilet Training','sports-fitness','🏅','1,025 prompts for Toilet Training.',6476),
-          ('toddler-shoes','Toddler Shoes','more','✨','1,025 prompts for Toddler Shoes.',6477),
-          ('toddler-clothes','Toddler Clothes','more','✨','1,025 prompts for Toddler Clothes.',6478),
-          ('toddler-travel','Travelling with Toddlers','travel-trips','✈️','1,025 prompts for Travelling with Toddlers.',6479),
-          ('toddler-sharing','Teaching Toddlers to Share','more','✨','1,025 prompts for Teaching Toddlers to Share.',6480),
-          ('sibling-fights','Sibling Fights','more','✨','1,025 prompts for Sibling Fights.',6481),
-          ('sibling-bonding','Sibling Bonding','more','✨','1,025 prompts for Sibling Bonding.',6482),
-          ('new-baby-sibling','New Baby Sibling','health-body','💪','1,025 prompts for New Baby Sibling.',6483),
-          ('kids-homework','Kids Homework','home','🏠','1,025 prompts for Kids Homework.',6484),
-          ('kids-exam-prep','Kids Exam Preparation','learn','📚','1,025 prompts for Kids Exam Preparation.',6485),
-          ('kids-motivation','Kids Motivation','more','✨','1,025 prompts for Kids Motivation.',6486),
-          ('kids-confidence-building','Kids Confidence Building','more','✨','1,025 prompts for Kids Confidence Building.',6487),
-          ('kids-public-speaking','Kids Public Speaking','work','💼','1,025 prompts for Kids Public Speaking.',6488),
-          ('kids-friendship','Kids Friendship','more','✨','1,025 prompts for Kids Friendship.',6489),
-          ('kids-bullying','Kids Bullying','more','✨','1,025 prompts for Kids Bullying.',6490),
-          ('kids-anger','Kids Anger','more','✨','1,025 prompts for Kids Anger.',6491),
-          ('kids-fears','Kids Fears','more','✨','1,025 prompts for Kids Fears.',6492),
-          ('kids-lying','Kids Lying','more','✨','1,025 prompts for Kids Lying.',6493),
-          ('kids-shyness','Kids Shyness','more','✨','1,025 prompts for Kids Shyness.',6494),
-          ('kids-sharing','Kids Sharing','more','✨','1,025 prompts for Kids Sharing.',6495),
-          ('kids-manners-home','Kids Manners at Home','home','🏠','1,025 prompts for Kids Manners at Home.',6496),
-          ('kids-table-manners','Kids Table Manners','more','✨','1,025 prompts for Kids Table Manners.',6497),
-          ('kids-pocket-money','Kids Pocket Money','more','✨','1,025 prompts for Kids Pocket Money.',6498),
-          ('kids-chores-age','Kids Chores by Age','more','✨','1,025 prompts for Kids Chores by Age.',6499),
-          ('kids-gadgets','Kids Gadgets','more','✨','1,025 prompts for Kids Gadgets.',6500) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave260_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('toddler-toilet-training','toddler-shoes','toddler-clothes','toddler-travel','toddler-sharing','sibling-fights','sibling-bonding','new-baby-sibling','kids-homework','kids-exam-prep','kids-motivation','kids-confidence-building','kids-public-speaking','kids-friendship','kids-bullying','kids-anger','kids-fears','kids-lying','kids-shyness','kids-sharing','kids-manners-home','kids-table-manners','kids-pocket-money','kids-chores-age','kids-gadgets');
+          ('background-verification','Background Verification','more','✨','1,025 prompts for Background Verification.',2326),
+          ('probation-period','Probation Period','more','✨','1,025 prompts for Probation Period.',2327),
+          ('night-shift-work','Night Shift Work','more','✨','1,025 prompts for Night Shift Work.',2328),
+          ('shift-work','Shift Work','more','✨','1,025 prompts for Shift Work.',2329),
+          ('overtime-guide','Overtime Guide','more','✨','1,025 prompts for Overtime Guide.',2330),
+          ('leave-application','Leave Application','more','✨','1,025 prompts for Leave Application.',2331),
+          ('work-permit-india','Work Permit in India','more','✨','1,025 prompts for Work Permit in India.',2332),
+          ('part-time-jobs','Part-Time Jobs','create','🎨','1,025 prompts for Part-Time Jobs.',2333),
+          ('weekend-jobs','Weekend Jobs','more','✨','1,025 prompts for Weekend Jobs.',2334),
+          ('event-staff','Event Staff','more','✨','1,025 prompts for Event Staff.',2335),
+          ('promo-staff','Promo Staff','more','✨','1,025 prompts for Promo Staff.',2336),
+          ('survey-agent','Survey Agent','more','✨','1,025 prompts for Survey Agent.',2337),
+          ('mystery-shopper','Mystery Shopper','money','💰','1,025 prompts for Mystery Shopper.',2338),
+          ('pet-sitter','Pet Sitter','life','🌱','1,025 prompts for Pet Sitter.',2339),
+          ('babysitter','Babysitter','health-body','💪','1,025 prompts for Babysitter.',2340),
+          ('home-tutor','Home Tutor','home','🏠','1,025 prompts for Home Tutor.',2341),
+          ('online-tutor','Online Tutor','more','✨','1,025 prompts for Online Tutor.',2342),
+          ('spoken-english-trainer','Spoken English Trainer','learn','📚','1,025 prompts for Spoken English Trainer.',2343),
+          ('computer-trainer','Computer Trainer','more','✨','1,025 prompts for Computer Trainer.',2344),
+          ('driving-instructor','Driving Instructor','life','🌱','1,025 prompts for Driving Instructor.',2345),
+          ('swimming-coach','Swimming Coach','sports-fitness','🏅','1,025 prompts for Swimming Coach.',2346),
+          ('cricket-coach','Cricket Coach','sports-fitness','🏅','1,025 prompts for Cricket Coach.',2347),
+          ('football-coach','Football Coach','sports-fitness','🏅','1,025 prompts for Football Coach.',2348),
+          ('fitness-coach','Fitness Coach','health-body','💪','1,025 prompts for Fitness Coach.',2349),
+          ('dance-coach','Dance Coach','create','🎨','1,025 prompts for Dance Coach.',2350) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave94_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('background-verification','probation-period','night-shift-work','shift-work','overtime-guide','leave-application','work-permit-india','part-time-jobs','weekend-jobs','event-staff','promo-staff','survey-agent','mystery-shopper','pet-sitter','babysitter','home-tutor','online-tutor','spoken-english-trainer','computer-trainer','driving-instructor','swimming-coach','cricket-coach','football-coach','fitness-coach','dance-coach');
           COMMIT;
           EOSQL
