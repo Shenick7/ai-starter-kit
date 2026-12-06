@@ -1,4 +1,4 @@
-name: insert-wave-91
+name: insert-wave-157
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 91 category rows
+      - name: Insert Wave 157 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 91 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 157 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('toll-collector','Toll Collector','more','✨','1,025 prompts for Toll Collector.',2251),
-          ('lift-operator','Lift Operator','more','✨','1,025 prompts for Lift Operator.',2252),
-          ('storekeeper','Storekeeper','more','✨','1,025 prompts for Storekeeper.',2253),
-          ('inventory-manager','Inventory Manager','more','✨','1,025 prompts for Inventory Manager.',2254),
-          ('shopkeeper','Shopkeeper','money','💰','1,025 prompts for Shopkeeper.',2255),
-          ('grocery-shop-owner','Grocery Shop Owner','money','💰','1,025 prompts for Grocery Shop Owner.',2256),
-          ('street-vendor','Street Vendor','more','✨','1,025 prompts for Street Vendor.',2257),
-          ('hawker','Hawker','more','✨','1,025 prompts for Hawker.',2258),
-          ('real-estate-agent','Real Estate Agent','life','🌱','1,025 prompts for Real Estate Agent.',2259),
-          ('insurance-agent','Insurance Agent','money','💰','1,025 prompts for Insurance Agent.',2260),
-          ('travel-agent','Travel Agent','travel-trips','✈️','1,025 prompts for Travel Agent.',2261),
-          ('tour-guide','Tour Guide','more','✨','1,025 prompts for Tour Guide.',2262),
-          ('hotel-manager','Hotel Manager','more','✨','1,025 prompts for Hotel Manager.',2263),
-          ('restaurant-manager','Restaurant Manager','food','🍳','1,025 prompts for Restaurant Manager.',2264),
-          ('gym-owner','Gym Owner','more','✨','1,025 prompts for Gym Owner.',2265),
-          ('receptionist','Receptionist','more','✨','1,025 prompts for Receptionist.',2266),
-          ('telecaller','Telecaller','more','✨','1,025 prompts for Telecaller.',2267),
-          ('call-centre-agent','Call Centre Agent','more','✨','1,025 prompts for Call Centre Agent.',2268),
-          ('office-assistant','Office Assistant','more','✨','1,025 prompts for Office Assistant.',2269),
-          ('peon','Peon','more','✨','1,025 prompts for Peon.',2270),
-          ('office-boy','Office Boy','more','✨','1,025 prompts for Office Boy.',2271),
-          ('clerk','Clerk','more','✨','1,025 prompts for Clerk.',2272),
-          ('cashier','Cashier','more','✨','1,025 prompts for Cashier.',2273),
-          ('store-manager','Store Manager','more','✨','1,025 prompts for Store Manager.',2274),
-          ('sales-executive','Sales Executive','more','✨','1,025 prompts for Sales Executive.',2275) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave91_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('toll-collector','lift-operator','storekeeper','inventory-manager','shopkeeper','grocery-shop-owner','street-vendor','hawker','real-estate-agent','insurance-agent','travel-agent','tour-guide','hotel-manager','restaurant-manager','gym-owner','receptionist','telecaller','call-centre-agent','office-assistant','peon','office-boy','clerk','cashier','store-manager','sales-executive');
+          ('uti','Urinary Tract Infection (UTI)','more','✨','1,025 prompts for Urinary Tract Infection (UTI).',3901),
+          ('kidney-stones','Kidney Stones','more','✨','1,025 prompts for Kidney Stones.',3902),
+          ('urinary-incontinence','Urinary Incontinence','more','✨','1,025 prompts for Urinary Incontinence.',3903),
+          ('blood-in-urine','Blood in Urine','more','✨','1,025 prompts for Blood in Urine.',3904),
+          ('bladder-health','Bladder Health','health-body','💪','1,025 prompts for Bladder Health.',3905),
+          ('stroke-prevention','Stroke Prevention','more','✨','1,025 prompts for Stroke Prevention.',3906),
+          ('heart-attack','Heart Attack','create','🎨','1,025 prompts for Heart Attack.',3907),
+          ('angina','Angina','more','✨','1,025 prompts for Angina.',3908),
+          ('arrhythmia','Arrhythmia (Irregular Heartbeat)','more','✨','1,025 prompts for Arrhythmia (Irregular Heartbeat).',3909),
+          ('heart-failure','Heart Failure','create','🎨','1,025 prompts for Heart Failure.',3910),
+          ('palpitations','Heart Palpitations','more','✨','1,025 prompts for Heart Palpitations.',3911),
+          ('varicose-veins','Varicose Veins','more','✨','1,025 prompts for Varicose Veins.',3912),
+          ('deep-vein-thrombosis','Deep Vein Thrombosis','more','✨','1,025 prompts for Deep Vein Thrombosis.',3913),
+          ('breast-cancer','Breast Cancer Awareness','more','✨','1,025 prompts for Breast Cancer Awareness.',3914),
+          ('lung-cancer','Lung Cancer Awareness','more','✨','1,025 prompts for Lung Cancer Awareness.',3915),
+          ('cervical-cancer','Cervical Cancer Awareness','more','✨','1,025 prompts for Cervical Cancer Awareness.',3916),
+          ('prostate-cancer','Prostate Cancer Awareness','more','✨','1,025 prompts for Prostate Cancer Awareness.',3917),
+          ('oral-cancer','Oral Cancer Awareness','more','✨','1,025 prompts for Oral Cancer Awareness.',3918),
+          ('colon-cancer','Colon Cancer Awareness','more','✨','1,025 prompts for Colon Cancer Awareness.',3919),
+          ('blood-cancer','Blood Cancer Awareness','more','✨','1,025 prompts for Blood Cancer Awareness.',3920),
+          ('skin-cancer','Skin Cancer Awareness','more','✨','1,025 prompts for Skin Cancer Awareness.',3921),
+          ('stomach-cancer','Stomach Cancer Awareness','more','✨','1,025 prompts for Stomach Cancer Awareness.',3922),
+          ('liver-cancer','Liver Cancer Awareness','more','✨','1,025 prompts for Liver Cancer Awareness.',3923),
+          ('pancreatic-cancer','Pancreatic Cancer Awareness','more','✨','1,025 prompts for Pancreatic Cancer Awareness.',3924),
+          ('ovarian-cancer','Ovarian Cancer Awareness','more','✨','1,025 prompts for Ovarian Cancer Awareness.',3925) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave157_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('uti','kidney-stones','urinary-incontinence','blood-in-urine','bladder-health','stroke-prevention','heart-attack','angina','arrhythmia','heart-failure','palpitations','varicose-veins','deep-vein-thrombosis','breast-cancer','lung-cancer','cervical-cancer','prostate-cancer','oral-cancer','colon-cancer','blood-cancer','skin-cancer','stomach-cancer','liver-cancer','pancreatic-cancer','ovarian-cancer');
           COMMIT;
           EOSQL
