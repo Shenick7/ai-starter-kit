@@ -1,4 +1,4 @@
-name: insert-wave-97
+name: insert-wave-163
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 97 category rows
+      - name: Insert Wave 163 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 97 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 163 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('structural-engineer','Structural Engineer','more','✨','1,025 prompts for Structural Engineer.',2401),
-          ('site-engineer','Site Engineer','more','✨','1,025 prompts for Site Engineer.',2402),
-          ('safety-officer','Safety Officer','life','🌱','1,025 prompts for Safety Officer.',2403),
-          ('quality-inspector','Quality Inspector','more','✨','1,025 prompts for Quality Inspector.',2404),
-          ('production-manager','Production Manager','more','✨','1,025 prompts for Production Manager.',2405),
-          ('plant-manager','Plant Manager','more','✨','1,025 prompts for Plant Manager.',2406),
-          ('operations-manager','Operations Manager','more','✨','1,025 prompts for Operations Manager.',2407),
-          ('supply-chain-manager','Supply Chain Manager','more','✨','1,025 prompts for Supply Chain Manager.',2408),
-          ('logistics-manager','Logistics Manager','more','✨','1,025 prompts for Logistics Manager.',2409),
-          ('warehouse-manager','Warehouse Manager','more','✨','1,025 prompts for Warehouse Manager.',2410),
-          ('tv-producer','TV Producer','more','✨','1,025 prompts for TV Producer.',2411),
-          ('voice-coach','Voice Coach','more','✨','1,025 prompts for Voice Coach.',2412),
-          ('procurement-manager','Procurement Manager','more','✨','1,025 prompts for Procurement Manager.',2413),
-          ('fleet-manager','Fleet Manager','more','✨','1,025 prompts for Fleet Manager.',2414),
-          ('class-6-maths','Class 6 Maths','learn','📚','1,025 prompts for Class 6 Maths.',2415),
-          ('class-6-science','Class 6 Science','learn','📚','1,025 prompts for Class 6 Science.',2416),
-          ('class-6-english','Class 6 English','learn','📚','1,025 prompts for Class 6 English.',2417),
-          ('class-6-social-science','Class 6 Social Science','learn','📚','1,025 prompts for Class 6 Social Science.',2418),
-          ('class-6-hindi','Class 6 Hindi','learn','📚','1,025 prompts for Class 6 Hindi.',2419),
-          ('class-7-maths','Class 7 Maths','learn','📚','1,025 prompts for Class 7 Maths.',2420),
-          ('class-7-science','Class 7 Science','learn','📚','1,025 prompts for Class 7 Science.',2421),
-          ('class-7-english','Class 7 English','learn','📚','1,025 prompts for Class 7 English.',2422),
-          ('class-7-social-science','Class 7 Social Science','learn','📚','1,025 prompts for Class 7 Social Science.',2423),
-          ('class-7-hindi','Class 7 Hindi','learn','📚','1,025 prompts for Class 7 Hindi.',2424),
-          ('class-8-maths','Class 8 Maths','learn','📚','1,025 prompts for Class 8 Maths.',2425) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave97_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('structural-engineer','site-engineer','safety-officer','quality-inspector','production-manager','plant-manager','operations-manager','supply-chain-manager','logistics-manager','warehouse-manager','tv-producer','voice-coach','procurement-manager','fleet-manager','class-6-maths','class-6-science','class-6-english','class-6-social-science','class-6-hindi','class-7-maths','class-7-science','class-7-english','class-7-social-science','class-7-hindi','class-8-maths');
+          ('morning-breathwork','Morning Breathwork','more','✨','1,025 prompts for Morning Breathwork.',4051),
+          ('breathing-for-focus','Breathing for Focus','more','✨','1,025 prompts for Breathing for Focus.',4052),
+          ('pursed-lip-breathing','Pursed-Lip Breathing','more','✨','1,025 prompts for Pursed-Lip Breathing.',4053),
+          ('chandra-bhedana','Chandra Bhedana','more','✨','1,025 prompts for Chandra Bhedana.',4054),
+          ('surya-bhedana','Surya Bhedana','more','✨','1,025 prompts for Surya Bhedana.',4055),
+          ('viloma-breathing','Viloma Breathing','more','✨','1,025 prompts for Viloma Breathing.',4056),
+          ('sama-vritti-breathing','Sama Vritti Breathing','more','✨','1,025 prompts for Sama Vritti Breathing.',4057),
+          ('breath-counting','Breath Counting','more','✨','1,025 prompts for Breath Counting.',4058),
+          ('mindfulness-meditation','Mindfulness Meditation','faith','🪔','1,025 prompts for Mindfulness Meditation.',4059),
+          ('mantra-meditation','Mantra Meditation','faith','🪔','1,025 prompts for Mantra Meditation.',4060),
+          ('guided-meditation','Guided Meditation','faith','🪔','1,025 prompts for Guided Meditation.',4061),
+          ('walking-meditation','Walking Meditation','faith','🪔','1,025 prompts for Walking Meditation.',4062),
+          ('body-scan-meditation','Body Scan Meditation','faith','🪔','1,025 prompts for Body Scan Meditation.',4063),
+          ('loving-kindness-meditation','Loving-Kindness Meditation','faith','🪔','1,025 prompts for Loving-Kindness Meditation.',4064),
+          ('breath-meditation','Breath Meditation','faith','🪔','1,025 prompts for Breath Meditation.',4065),
+          ('sound-meditation','Sound Meditation','faith','🪔','1,025 prompts for Sound Meditation.',4066),
+          ('visualisation-meditation','Visualisation Meditation','faith','🪔','1,025 prompts for Visualisation Meditation.',4067),
+          ('chakra-meditation','Chakra Meditation','faith','🪔','1,025 prompts for Chakra Meditation.',4068),
+          ('transcendental-meditation','Transcendental Meditation','health-body','💪','1,025 prompts for Transcendental Meditation.',4069),
+          ('zen-meditation','Zen Meditation','faith','🪔','1,025 prompts for Zen Meditation.',4070),
+          ('yoga-nidra','Yoga Nidra','health-body','💪','1,025 prompts for Yoga Nidra.',4071),
+          ('sitting-meditation','Sitting Meditation','faith','🪔','1,025 prompts for Sitting Meditation.',4072),
+          ('standing-meditation','Standing Meditation','faith','🪔','1,025 prompts for Standing Meditation.',4073),
+          ('morning-meditation','Morning Meditation','faith','🪔','1,025 prompts for Morning Meditation.',4074),
+          ('evening-meditation','Evening Meditation','faith','🪔','1,025 prompts for Evening Meditation.',4075) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave163_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('morning-breathwork','breathing-for-focus','pursed-lip-breathing','chandra-bhedana','surya-bhedana','viloma-breathing','sama-vritti-breathing','breath-counting','mindfulness-meditation','mantra-meditation','guided-meditation','walking-meditation','body-scan-meditation','loving-kindness-meditation','breath-meditation','sound-meditation','visualisation-meditation','chakra-meditation','transcendental-meditation','zen-meditation','yoga-nidra','sitting-meditation','standing-meditation','morning-meditation','evening-meditation');
           COMMIT;
           EOSQL
