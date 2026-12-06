@@ -1,4 +1,4 @@
-name: insert-wave-258
+name: insert-wave-92
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 258 category rows
+      - name: Insert Wave 92 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 258 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 92 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('grocery-routine','Grocery Routine','more','✨','1,025 prompts for Grocery Routine.',6426),
-          ('laundry-routine','Laundry Routine','home','🏠','1,025 prompts for Laundry Routine.',6427),
-          ('tidy-up-routine','Tidy Up Routine','more','✨','1,025 prompts for Tidy Up Routine.',6428),
-          ('habit-building','Habit Building','more','✨','1,025 prompts for Habit Building.',6429),
-          ('breaking-bad-habits','Breaking Bad Habits','more','✨','1,025 prompts for Breaking Bad Habits.',6430),
-          ('healthy-habits','Healthy Habits','health-body','💪','1,025 prompts for Healthy Habits.',6431),
-          ('saving-habits','Saving Habits','more','✨','1,025 prompts for Saving Habits.',6432),
-          ('spending-habits','Spending Habits','more','✨','1,025 prompts for Spending Habits.',6433),
-          ('eating-habits','Eating Habits','more','✨','1,025 prompts for Eating Habits.',6434),
-          ('sleep-habits','Sleep Habits','health-body','💪','1,025 prompts for Sleep Habits.',6435),
-          ('exercise-habits','Exercise Habits','more','✨','1,025 prompts for Exercise Habits.',6436),
-          ('phone-habits','Phone Habits','more','✨','1,025 prompts for Phone Habits.',6437),
-          ('social-media-habits','Social Media Habits','work','💼','1,025 prompts for Social Media Habits.',6438),
-          ('tv-habits','TV Habits','more','✨','1,025 prompts for TV Habits.',6439),
-          ('reading-habit','Reading Habit','more','✨','1,025 prompts for Reading Habit.',6440),
-          ('writing-habit','Writing Habit','work','💼','1,025 prompts for Writing Habit.',6441),
-          ('learning-habit','Learning Habit','learn','📚','1,025 prompts for Learning Habit.',6442),
-          ('prayer-habit','Prayer Habit','more','✨','1,025 prompts for Prayer Habit.',6443),
-          ('gratitude-habit','Gratitude Habit','more','✨','1,025 prompts for Gratitude Habit.',6444),
-          ('kindness-habit','Kindness Habit','more','✨','1,025 prompts for Kindness Habit.',6445),
-          ('patience-practice','Patience Practice','more','✨','1,025 prompts for Patience Practice.',6446),
-          ('relaxation-techniques','Relaxation Techniques','more','✨','1,025 prompts for Relaxation Techniques.',6447),
-          ('breathing-exercises','Breathing Exercises','more','✨','1,025 prompts for Breathing Exercises.',6448),
-          ('mindfulness-home','Mindfulness at Home','home','🏠','1,025 prompts for Mindfulness at Home.',6449),
-          ('focus-habits','Focus Habits','more','✨','1,025 prompts for Focus Habits.',6450) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave258_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('grocery-routine','laundry-routine','tidy-up-routine','habit-building','breaking-bad-habits','healthy-habits','saving-habits','spending-habits','eating-habits','sleep-habits','exercise-habits','phone-habits','social-media-habits','tv-habits','reading-habit','writing-habit','learning-habit','prayer-habit','gratitude-habit','kindness-habit','patience-practice','relaxation-techniques','breathing-exercises','mindfulness-home','focus-habits');
+          ('marketing-executive','Marketing Executive','work','💼','1,025 prompts for Marketing Executive.',2276),
+          ('field-sales-officer','Field Sales Officer','more','✨','1,025 prompts for Field Sales Officer.',2277),
+          ('delivery-partner','Delivery Partner','create','🎨','1,025 prompts for Delivery Partner.',2278),
+          ('courier-agent','Courier Agent','more','✨','1,025 prompts for Courier Agent.',2279),
+          ('medical-shop-owner','Medical Shop Owner','money','💰','1,025 prompts for Medical Shop Owner.',2280),
+          ('mobile-shop-owner','Mobile Shop Owner','money','💰','1,025 prompts for Mobile Shop Owner.',2281),
+          ('clothing-shop-owner','Clothing Shop Owner','money','💰','1,025 prompts for Clothing Shop Owner.',2282),
+          ('fast-food-owner','Fast Food Owner','food','🍳','1,025 prompts for Fast Food Owner.',2283),
+          ('franchise-owner','Franchise Owner','more','✨','1,025 prompts for Franchise Owner.',2284),
+          ('distributor','Distributor','more','✨','1,025 prompts for Distributor.',2285),
+          ('wholesaler','Wholesaler','more','✨','1,025 prompts for Wholesaler.',2286),
+          ('retailer','Retailer','more','✨','1,025 prompts for Retailer.',2287),
+          ('exporter','Exporter','more','✨','1,025 prompts for Exporter.',2288),
+          ('importer','Importer','more','✨','1,025 prompts for Importer.',2289),
+          ('commission-agent','Commission Agent','more','✨','1,025 prompts for Commission Agent.',2290),
+          ('property-dealer','Property Dealer','more','✨','1,025 prompts for Property Dealer.',2291),
+          ('visa-consultant','Visa Consultant','travel-trips','✈️','1,025 prompts for Visa Consultant.',2292),
+          ('study-abroad-consultant','Study Abroad Consultant','more','✨','1,025 prompts for Study Abroad Consultant.',2293),
+          ('immigration-consultant','Immigration Consultant','more','✨','1,025 prompts for Immigration Consultant.',2294),
+          ('career-counsellor','Career Counsellor','work','💼','1,025 prompts for Career Counsellor.',2295),
+          ('placement-officer','Placement Officer','more','✨','1,025 prompts for Placement Officer.',2296),
+          ('recruiter','Recruiter','more','✨','1,025 prompts for Recruiter.',2297),
+          ('hr-executive','HR Executive','more','✨','1,025 prompts for HR Executive.',2298),
+          ('hr-manager','HR Manager','more','✨','1,025 prompts for HR Manager.',2299),
+          ('payroll-executive','Payroll Executive','more','✨','1,025 prompts for Payroll Executive.',2300) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave92_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('marketing-executive','field-sales-officer','delivery-partner','courier-agent','medical-shop-owner','mobile-shop-owner','clothing-shop-owner','fast-food-owner','franchise-owner','distributor','wholesaler','retailer','exporter','importer','commission-agent','property-dealer','visa-consultant','study-abroad-consultant','immigration-consultant','career-counsellor','placement-officer','recruiter','hr-executive','hr-manager','payroll-executive');
           COMMIT;
           EOSQL
