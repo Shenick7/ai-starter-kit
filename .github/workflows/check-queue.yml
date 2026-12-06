@@ -1,4 +1,4 @@
-name: insert-wave-257
+name: insert-wave-91
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 257 category rows
+      - name: Insert Wave 91 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 257 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 91 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('prioritising-tasks','Prioritising Tasks','more','✨','1,025 prompts for Prioritising Tasks.',6401),
-          ('to-do-lists','To-Do Lists','more','✨','1,025 prompts for To-Do Lists.',6402),
-          ('household-chores','Household Chores','more','✨','1,025 prompts for Household Chores.',6403),
-          ('chore-chart','Chore Chart','create','🎨','1,025 prompts for Chore Chart.',6404),
-          ('teen-chores','Teen Chores','more','✨','1,025 prompts for Teen Chores.',6405),
-          ('husband-wife-chores','Sharing Chores','more','✨','1,025 prompts for Sharing Chores.',6406),
-          ('cleaning-schedule','Cleaning Schedule','more','✨','1,025 prompts for Cleaning Schedule.',6407),
-          ('screen-free-evenings','Screen-Free Evenings','more','✨','1,025 prompts for Screen-Free Evenings.',6408),
-          ('morning-exercise-routine','Morning Exercise Routine','more','✨','1,025 prompts for Morning Exercise Routine.',6409),
-          ('family-walk','Family Walk','family','👨‍👩‍👧','1,025 prompts for Family Walk.',6410),
-          ('evening-tea-routine','Evening Tea Routine','more','✨','1,025 prompts for Evening Tea Routine.',6411),
-          ('meditation-routine','Meditation Routine','faith','🪔','1,025 prompts for Meditation Routine.',6412),
-          ('sleep-schedule','Sleep Schedule','health-body','💪','1,025 prompts for Sleep Schedule.',6413),
-          ('nap-routine','Nap Routine','more','✨','1,025 prompts for Nap Routine.',6414),
-          ('study-routine','Study Routine','more','✨','1,025 prompts for Study Routine.',6415),
-          ('homework-routine','Homework Routine','home','🏠','1,025 prompts for Homework Routine.',6416),
-          ('play-routine','Play Routine','more','✨','1,025 prompts for Play Routine.',6417),
-          ('bath-routine','Bath Routine','more','✨','1,025 prompts for Bath Routine.',6418),
-          ('hair-wash-routine','Hair Wash Routine','more','✨','1,025 prompts for Hair Wash Routine.',6419),
-          ('skincare-routine','Skincare Routine','more','✨','1,025 prompts for Skincare Routine.',6420),
-          ('self-care-routine','Self-Care Routine','more','✨','1,025 prompts for Self-Care Routine.',6421),
-          ('me-time','Me Time','more','✨','1,025 prompts for Me Time.',6422),
-          ('sunday-planning','Sunday Planning','more','✨','1,025 prompts for Sunday Planning.',6423),
-          ('monthly-budget-routine','Monthly Budget Routine','more','✨','1,025 prompts for Monthly Budget Routine.',6424),
-          ('bill-paying-routine','Bill Paying Routine','more','✨','1,025 prompts for Bill Paying Routine.',6425) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave257_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('prioritising-tasks','to-do-lists','household-chores','chore-chart','teen-chores','husband-wife-chores','cleaning-schedule','screen-free-evenings','morning-exercise-routine','family-walk','evening-tea-routine','meditation-routine','sleep-schedule','nap-routine','study-routine','homework-routine','play-routine','bath-routine','hair-wash-routine','skincare-routine','self-care-routine','me-time','sunday-planning','monthly-budget-routine','bill-paying-routine');
+          ('toll-collector','Toll Collector','more','✨','1,025 prompts for Toll Collector.',2251),
+          ('lift-operator','Lift Operator','more','✨','1,025 prompts for Lift Operator.',2252),
+          ('storekeeper','Storekeeper','more','✨','1,025 prompts for Storekeeper.',2253),
+          ('inventory-manager','Inventory Manager','more','✨','1,025 prompts for Inventory Manager.',2254),
+          ('shopkeeper','Shopkeeper','money','💰','1,025 prompts for Shopkeeper.',2255),
+          ('grocery-shop-owner','Grocery Shop Owner','money','💰','1,025 prompts for Grocery Shop Owner.',2256),
+          ('street-vendor','Street Vendor','more','✨','1,025 prompts for Street Vendor.',2257),
+          ('hawker','Hawker','more','✨','1,025 prompts for Hawker.',2258),
+          ('real-estate-agent','Real Estate Agent','life','🌱','1,025 prompts for Real Estate Agent.',2259),
+          ('insurance-agent','Insurance Agent','money','💰','1,025 prompts for Insurance Agent.',2260),
+          ('travel-agent','Travel Agent','travel-trips','✈️','1,025 prompts for Travel Agent.',2261),
+          ('tour-guide','Tour Guide','more','✨','1,025 prompts for Tour Guide.',2262),
+          ('hotel-manager','Hotel Manager','more','✨','1,025 prompts for Hotel Manager.',2263),
+          ('restaurant-manager','Restaurant Manager','food','🍳','1,025 prompts for Restaurant Manager.',2264),
+          ('gym-owner','Gym Owner','more','✨','1,025 prompts for Gym Owner.',2265),
+          ('receptionist','Receptionist','more','✨','1,025 prompts for Receptionist.',2266),
+          ('telecaller','Telecaller','more','✨','1,025 prompts for Telecaller.',2267),
+          ('call-centre-agent','Call Centre Agent','more','✨','1,025 prompts for Call Centre Agent.',2268),
+          ('office-assistant','Office Assistant','more','✨','1,025 prompts for Office Assistant.',2269),
+          ('peon','Peon','more','✨','1,025 prompts for Peon.',2270),
+          ('office-boy','Office Boy','more','✨','1,025 prompts for Office Boy.',2271),
+          ('clerk','Clerk','more','✨','1,025 prompts for Clerk.',2272),
+          ('cashier','Cashier','more','✨','1,025 prompts for Cashier.',2273),
+          ('store-manager','Store Manager','more','✨','1,025 prompts for Store Manager.',2274),
+          ('sales-executive','Sales Executive','more','✨','1,025 prompts for Sales Executive.',2275) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave91_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('toll-collector','lift-operator','storekeeper','inventory-manager','shopkeeper','grocery-shop-owner','street-vendor','hawker','real-estate-agent','insurance-agent','travel-agent','tour-guide','hotel-manager','restaurant-manager','gym-owner','receptionist','telecaller','call-centre-agent','office-assistant','peon','office-boy','clerk','cashier','store-manager','sales-executive');
           COMMIT;
           EOSQL
