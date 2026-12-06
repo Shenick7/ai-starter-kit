@@ -1,4 +1,4 @@
-name: insert-wave-165
+name: insert-wave-266
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 165 category rows
+      - name: Insert Wave 266 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 165 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 266 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('nature-walk','Nature Walks','more','✨','1,025 prompts for Nature Walks.',4101),
-          ('power-walking','Power Walking','more','✨','1,025 prompts for Power Walking.',4102),
-          ('desk-exercises','Desk Exercises','more','✨','1,025 prompts for Desk Exercises.',4103),
-          ('chair-yoga','Chair Yoga','health-body','💪','1,025 prompts for Chair Yoga.',4104),
-          ('seated-exercises','Seated Exercises','more','✨','1,025 prompts for Seated Exercises.',4105),
-          ('standing-desk-exercises','Standing Desk Exercises','more','✨','1,025 prompts for Standing Desk Exercises.',4106),
-          ('desk-neck-rolls','Desk Neck Rolls','more','✨','1,025 prompts for Desk Neck Rolls.',4107),
-          ('desk-shoulder-rolls','Desk Shoulder Rolls','more','✨','1,025 prompts for Desk Shoulder Rolls.',4108),
-          ('wrist-exercises','Wrist Exercises','more','✨','1,025 prompts for Wrist Exercises.',4109),
-          ('desk-ankle-circles','Desk Ankle Circles','more','✨','1,025 prompts for Desk Ankle Circles.',4110),
-          ('chair-squats','Chair Squats','more','✨','1,025 prompts for Chair Squats.',4111),
-          ('desk-pushups','Desk Pushups','more','✨','1,025 prompts for Desk Pushups.',4112),
-          ('warm-up-routine','Warm-Up Routine','more','✨','1,025 prompts for Warm-Up Routine.',4113),
-          ('cool-down-routine','Cool-Down Routine','more','✨','1,025 prompts for Cool-Down Routine.',4114),
-          ('joint-mobility-routine','Joint Mobility Routine','more','✨','1,025 prompts for Joint Mobility Routine.',4115),
-          ('stretch-breaks-at-work','Stretch Breaks at Work','more','✨','1,025 prompts for Stretch Breaks at Work.',4116),
-          ('vitamin-a','Vitamin A','more','✨','1,025 prompts for Vitamin A.',4117),
-          ('vitamin-b12','Vitamin B12','more','✨','1,025 prompts for Vitamin B12.',4118),
-          ('vitamin-c','Vitamin C','more','✨','1,025 prompts for Vitamin C.',4119),
-          ('vitamin-e','Vitamin E','more','✨','1,025 prompts for Vitamin E.',4120),
-          ('vitamin-k','Vitamin K','more','✨','1,025 prompts for Vitamin K.',4121),
-          ('vitamin-b-complex','Vitamin B Complex','more','✨','1,025 prompts for Vitamin B Complex.',4122),
-          ('folate-foods','Folate (Vitamin B9)','food','🍳','1,025 prompts for Folate (Vitamin B9).',4123),
-          ('biotin-foods','Biotin','food','🍳','1,025 prompts for Biotin.',4124),
-          ('iron-rich-foods','Iron-Rich Foods','food','🍳','1,025 prompts for Iron-Rich Foods.',4125) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave165_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('nature-walk','power-walking','desk-exercises','chair-yoga','seated-exercises','standing-desk-exercises','desk-neck-rolls','desk-shoulder-rolls','wrist-exercises','desk-ankle-circles','chair-squats','desk-pushups','warm-up-routine','cool-down-routine','joint-mobility-routine','stretch-breaks-at-work','vitamin-a','vitamin-b12','vitamin-c','vitamin-e','vitamin-k','vitamin-b-complex','folate-foods','biotin-foods','iron-rich-foods');
+          ('family-picnic','Family Picnic','family','👨‍👩‍👧','1,025 prompts for Family Picnic.',6626),
+          ('family-movie-night','Family Movie Night','family','👨‍👩‍👧','1,025 prompts for Family Movie Night.',6627),
+          ('family-game-night','Family Game Night','family','👨‍👩‍👧','1,025 prompts for Family Game Night.',6628),
+          ('family-photo-day','Family Photo Day','family','👨‍👩‍👧','1,025 prompts for Family Photo Day.',6629),
+          ('family-video','Family Video','family','👨‍👩‍👧','1,025 prompts for Family Video.',6630),
+          ('family-scrapbook','Family Scrapbook','family','👨‍👩‍👧','1,025 prompts for Family Scrapbook.',6631),
+          ('family-tree','Family Tree','family','👨‍👩‍👧','1,025 prompts for Family Tree.',6632),
+          ('family-history','Family History','learn','📚','1,025 prompts for Family History.',6633),
+          ('family-values','Family Values','family','👨‍👩‍👧','1,025 prompts for Family Values.',6634),
+          ('family-meals','Family Meals','family','👨‍👩‍👧','1,025 prompts for Family Meals.',6635),
+          ('family-prayer','Family Prayer','family','👨‍👩‍👧','1,025 prompts for Family Prayer.',6636),
+          ('family-gratitude','Family Gratitude','family','👨‍👩‍👧','1,025 prompts for Family Gratitude.',6637),
+          ('family-forgiveness','Family Forgiveness','family','👨‍👩‍👧','1,025 prompts for Family Forgiveness.',6638),
+          ('family-support','Family Support','family','👨‍👩‍👧','1,025 prompts for Family Support.',6639),
+          ('family-celebration','Family Celebration','family','👨‍👩‍👧','1,025 prompts for Family Celebration.',6640),
+          ('family-tradition-making','Family Tradition Making','family','👨‍👩‍👧','1,025 prompts for Family Tradition Making.',6641),
+          ('childproofing-kitchen','Childproofing the Kitchen','more','✨','1,025 prompts for Childproofing the Kitchen.',6642),
+          ('childproofing-bathroom','Childproofing the Bathroom','more','✨','1,025 prompts for Childproofing the Bathroom.',6643),
+          ('childproofing-balcony','Childproofing the Balcony','more','✨','1,025 prompts for Childproofing the Balcony.',6644),
+          ('childproofing-stairs','Childproofing the Stairs','more','✨','1,025 prompts for Childproofing the Stairs.',6645),
+          ('childproofing-windows','Childproofing the Windows','more','✨','1,025 prompts for Childproofing the Windows.',6646),
+          ('childproofing-furniture','Childproofing Furniture','more','✨','1,025 prompts for Childproofing Furniture.',6647),
+          ('kids-fire-safety','Kids Fire Safety','life','🌱','1,025 prompts for Kids Fire Safety.',6648),
+          ('kids-first-aid','Kids First Aid','more','✨','1,025 prompts for Kids First Aid.',6649),
+          ('kids-emergency-numbers','Kids Emergency Numbers','more','✨','1,025 prompts for Kids Emergency Numbers.',6650) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave266_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('family-picnic','family-movie-night','family-game-night','family-photo-day','family-video','family-scrapbook','family-tree','family-history','family-values','family-meals','family-prayer','family-gratitude','family-forgiveness','family-support','family-celebration','family-tradition-making','childproofing-kitchen','childproofing-bathroom','childproofing-balcony','childproofing-stairs','childproofing-windows','childproofing-furniture','kids-fire-safety','kids-first-aid','kids-emergency-numbers');
           COMMIT;
           EOSQL
