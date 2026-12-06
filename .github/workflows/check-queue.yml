@@ -1,4 +1,4 @@
-name: insert-wave-159
+name: insert-wave-260
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 159 category rows
+      - name: Insert Wave 260 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 159 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 260 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('heatstroke','Heatstroke','more','✨','1,025 prompts for Heatstroke.',3951),
-          ('monsoon-health','Monsoon Health','health-body','💪','1,025 prompts for Monsoon Health.',3952),
-          ('waterborne-diseases','Waterborne Diseases','more','✨','1,025 prompts for Waterborne Diseases.',3953),
-          ('motion-sickness','Motion Sickness','more','✨','1,025 prompts for Motion Sickness.',3954),
-          ('animal-bites','Animal Bites','more','✨','1,025 prompts for Animal Bites.',3955),
-          ('burn-care','Burn Care','health-body','💪','1,025 prompts for Burn Care.',3956),
-          ('epilepsy','Epilepsy','more','✨','1,025 prompts for Epilepsy.',3957),
-          ('parkinsons','Parkinson''s Disease','more','✨','1,025 prompts for Parkinson''s Disease.',3958),
-          ('alzheimers','Alzheimer''s Disease','more','✨','1,025 prompts for Alzheimer''s Disease.',3959),
-          ('dementia','Dementia','more','✨','1,025 prompts for Dementia.',3960),
-          ('multiple-sclerosis','Multiple Sclerosis','more','✨','1,025 prompts for Multiple Sclerosis.',3961),
-          ('neuropathy','Neuropathy (Nerve Damage)','more','✨','1,025 prompts for Neuropathy (Nerve Damage).',3962),
-          ('bells-palsy','Bell''s Palsy','more','✨','1,025 prompts for Bell''s Palsy.',3963),
-          ('meningitis','Meningitis','more','✨','1,025 prompts for Meningitis.',3964),
-          ('encephalitis','Encephalitis','more','✨','1,025 prompts for Encephalitis.',3965),
-          ('tension-headache','Tension Headache','more','✨','1,025 prompts for Tension Headache.',3966),
-          ('healthy-ageing','Healthy Ageing','health-body','💪','1,025 prompts for Healthy Ageing.',3967),
-          ('senior-falls','Falls in Seniors','more','✨','1,025 prompts for Falls in Seniors.',3968),
-          ('senior-mobility','Senior Mobility','more','✨','1,025 prompts for Senior Mobility.',3969),
-          ('senior-nutrition','Senior Nutrition','more','✨','1,025 prompts for Senior Nutrition.',3970),
-          ('teen-health','Teen Health','health-body','💪','1,025 prompts for Teen Health.',3971),
-          ('post-surgery-care','Post-Surgery Care','health-body','💪','1,025 prompts for Post-Surgery Care.',3972),
-          ('wound-care','Wound Care','health-body','💪','1,025 prompts for Wound Care.',3973),
-          ('scar-care','Scar Care','health-body','💪','1,025 prompts for Scar Care.',3974),
-          ('joint-replacement-recovery','Joint Replacement Recovery','more','✨','1,025 prompts for Joint Replacement Recovery.',3975) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave159_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('heatstroke','monsoon-health','waterborne-diseases','motion-sickness','animal-bites','burn-care','epilepsy','parkinsons','alzheimers','dementia','multiple-sclerosis','neuropathy','bells-palsy','meningitis','encephalitis','tension-headache','healthy-ageing','senior-falls','senior-mobility','senior-nutrition','teen-health','post-surgery-care','wound-care','scar-care','joint-replacement-recovery');
+          ('toddler-toilet-training','Toilet Training','sports-fitness','🏅','1,025 prompts for Toilet Training.',6476),
+          ('toddler-shoes','Toddler Shoes','more','✨','1,025 prompts for Toddler Shoes.',6477),
+          ('toddler-clothes','Toddler Clothes','more','✨','1,025 prompts for Toddler Clothes.',6478),
+          ('toddler-travel','Travelling with Toddlers','travel-trips','✈️','1,025 prompts for Travelling with Toddlers.',6479),
+          ('toddler-sharing','Teaching Toddlers to Share','more','✨','1,025 prompts for Teaching Toddlers to Share.',6480),
+          ('sibling-fights','Sibling Fights','more','✨','1,025 prompts for Sibling Fights.',6481),
+          ('sibling-bonding','Sibling Bonding','more','✨','1,025 prompts for Sibling Bonding.',6482),
+          ('new-baby-sibling','New Baby Sibling','health-body','💪','1,025 prompts for New Baby Sibling.',6483),
+          ('kids-homework','Kids Homework','home','🏠','1,025 prompts for Kids Homework.',6484),
+          ('kids-exam-prep','Kids Exam Preparation','learn','📚','1,025 prompts for Kids Exam Preparation.',6485),
+          ('kids-motivation','Kids Motivation','more','✨','1,025 prompts for Kids Motivation.',6486),
+          ('kids-confidence-building','Kids Confidence Building','more','✨','1,025 prompts for Kids Confidence Building.',6487),
+          ('kids-public-speaking','Kids Public Speaking','work','💼','1,025 prompts for Kids Public Speaking.',6488),
+          ('kids-friendship','Kids Friendship','more','✨','1,025 prompts for Kids Friendship.',6489),
+          ('kids-bullying','Kids Bullying','more','✨','1,025 prompts for Kids Bullying.',6490),
+          ('kids-anger','Kids Anger','more','✨','1,025 prompts for Kids Anger.',6491),
+          ('kids-fears','Kids Fears','more','✨','1,025 prompts for Kids Fears.',6492),
+          ('kids-lying','Kids Lying','more','✨','1,025 prompts for Kids Lying.',6493),
+          ('kids-shyness','Kids Shyness','more','✨','1,025 prompts for Kids Shyness.',6494),
+          ('kids-sharing','Kids Sharing','more','✨','1,025 prompts for Kids Sharing.',6495),
+          ('kids-manners-home','Kids Manners at Home','home','🏠','1,025 prompts for Kids Manners at Home.',6496),
+          ('kids-table-manners','Kids Table Manners','more','✨','1,025 prompts for Kids Table Manners.',6497),
+          ('kids-pocket-money','Kids Pocket Money','more','✨','1,025 prompts for Kids Pocket Money.',6498),
+          ('kids-chores-age','Kids Chores by Age','more','✨','1,025 prompts for Kids Chores by Age.',6499),
+          ('kids-gadgets','Kids Gadgets','more','✨','1,025 prompts for Kids Gadgets.',6500) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave260_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('toddler-toilet-training','toddler-shoes','toddler-clothes','toddler-travel','toddler-sharing','sibling-fights','sibling-bonding','new-baby-sibling','kids-homework','kids-exam-prep','kids-motivation','kids-confidence-building','kids-public-speaking','kids-friendship','kids-bullying','kids-anger','kids-fears','kids-lying','kids-shyness','kids-sharing','kids-manners-home','kids-table-manners','kids-pocket-money','kids-chores-age','kids-gadgets');
           COMMIT;
           EOSQL
