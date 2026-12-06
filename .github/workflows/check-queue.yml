@@ -1,4 +1,4 @@
-name: insert-wave-161
+name: insert-wave-262
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 161 category rows
+      - name: Insert Wave 262 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 161 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 262 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('hearing-test','Hearing Test','more','✨','1,025 prompts for Hearing Test.',4001),
-          ('liver-function-test','Liver Function Test','more','✨','1,025 prompts for Liver Function Test.',4002),
-          ('kidney-function-test','Kidney Function Test','more','✨','1,025 prompts for Kidney Function Test.',4003),
-          ('allergy-test','Allergy Test','more','✨','1,025 prompts for Allergy Test.',4004),
-          ('hba1c-test','HbA1c Test','more','✨','1,025 prompts for HbA1c Test.',4005),
-          ('full-body-checkup','Full Body Checkup','more','✨','1,025 prompts for Full Body Checkup.',4006),
-          ('brain-health','Brain Health','health-body','💪','1,025 prompts for Brain Health.',4007),
-          ('lung-health','Lung Health','health-body','💪','1,025 prompts for Lung Health.',4008),
-          ('stomach-health','Stomach Health','health-body','💪','1,025 prompts for Stomach Health.',4009),
-          ('pancreas-health','Pancreas Health','health-body','💪','1,025 prompts for Pancreas Health.',4010),
-          ('gallbladder-health','Gallbladder Health','health-body','💪','1,025 prompts for Gallbladder Health.',4011),
-          ('spleen-health','Spleen Health','health-body','💪','1,025 prompts for Spleen Health.',4012),
-          ('nerve-health','Nerve Health','health-body','💪','1,025 prompts for Nerve Health.',4013),
-          ('hormone-health','Hormone Health','health-body','💪','1,025 prompts for Hormone Health.',4014),
-          ('muscle-health','Muscle Health','health-body','💪','1,025 prompts for Muscle Health.',4015),
-          ('skin-health','Skin Health','health-body','💪','1,025 prompts for Skin Health.',4016),
-          ('anxiety','Anxiety','more','✨','1,025 prompts for Anxiety.',4017),
-          ('depression','Depression','more','✨','1,025 prompts for Depression.',4018),
-          ('ocd','OCD','more','✨','1,025 prompts for OCD.',4019),
-          ('bipolar-disorder','Bipolar Disorder','more','✨','1,025 prompts for Bipolar Disorder.',4020),
-          ('ptsd','PTSD','more','✨','1,025 prompts for PTSD.',4021),
-          ('panic-attacks','Panic Attacks','more','✨','1,025 prompts for Panic Attacks.',4022),
-          ('schizophrenia','Schizophrenia','more','✨','1,025 prompts for Schizophrenia.',4023),
-          ('tobacco-addiction','Tobacco Addiction','more','✨','1,025 prompts for Tobacco Addiction.',4024),
-          ('alcohol-addiction','Alcohol Addiction','more','✨','1,025 prompts for Alcohol Addiction.',4025) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave161_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('hearing-test','liver-function-test','kidney-function-test','allergy-test','hba1c-test','full-body-checkup','brain-health','lung-health','stomach-health','pancreas-health','gallbladder-health','spleen-health','nerve-health','hormone-health','muscle-health','skin-health','anxiety','depression','ocd','bipolar-disorder','ptsd','panic-attacks','schizophrenia','tobacco-addiction','alcohol-addiction');
+          ('kids-birthday-crafts','Kids Birthday Crafts','family','👨‍👩‍👧','1,025 prompts for Kids Birthday Crafts.',6526),
+          ('kids-rainy-day','Kids Rainy Day Activities','more','✨','1,025 prompts for Kids Rainy Day Activities.',6527),
+          ('kids-summer-activities','Kids Summer Activities','more','✨','1,025 prompts for Kids Summer Activities.',6528),
+          ('toddler-food','Toddler Food','food','🍳','1,025 prompts for Toddler Food.',6529),
+          ('baby-food','Baby Food','food','🍳','1,025 prompts for Baby Food.',6530),
+          ('toddler-snacks','Toddler Snacks','food','🍳','1,025 prompts for Toddler Snacks.',6531),
+          ('kids-healthy-eating','Kids Healthy Eating','health-body','💪','1,025 prompts for Kids Healthy Eating.',6532),
+          ('fussy-eater','Fussy Eater','more','✨','1,025 prompts for Fussy Eater.',6533),
+          ('kids-breakfast','Kids Breakfast','more','✨','1,025 prompts for Kids Breakfast.',6534),
+          ('kids-dinner','Kids Dinner','more','✨','1,025 prompts for Kids Dinner.',6535),
+          ('kids-lunch','Kids Lunch','more','✨','1,025 prompts for Kids Lunch.',6536),
+          ('kids-milk','Kids Milk','more','✨','1,025 prompts for Kids Milk.',6537),
+          ('kids-fruits','Kids Fruits','more','✨','1,025 prompts for Kids Fruits.',6538),
+          ('kids-junk-food','Kids Junk Food','food','🍳','1,025 prompts for Kids Junk Food.',6539),
+          ('kids-hydration','Kids Hydration','more','✨','1,025 prompts for Kids Hydration.',6540),
+          ('school-snack-ideas','School Snack Ideas','food','🍳','1,025 prompts for School Snack Ideas.',6541),
+          ('school-water-bottle','School Water Bottle','more','✨','1,025 prompts for School Water Bottle.',6542),
+          ('school-shoes','School Shoes','more','✨','1,025 prompts for School Shoes.',6543),
+          ('school-stationary','School Stationery','more','✨','1,025 prompts for School Stationery.',6544),
+          ('school-projects','School Projects','more','✨','1,025 prompts for School Projects.',6545),
+          ('school-exams','School Exams','learn','📚','1,025 prompts for School Exams.',6546),
+          ('school-results','School Results','more','✨','1,025 prompts for School Results.',6547),
+          ('school-teacher-meeting','School Teacher Meeting','learn','📚','1,025 prompts for School Teacher Meeting.',6548),
+          ('school-bus-safety','School Bus Safety','life','🌱','1,025 prompts for School Bus Safety.',6549),
+          ('school-road-safety','School Road Safety','life','🌱','1,025 prompts for School Road Safety.',6550) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave262_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kids-birthday-crafts','kids-rainy-day','kids-summer-activities','toddler-food','baby-food','toddler-snacks','kids-healthy-eating','fussy-eater','kids-breakfast','kids-dinner','kids-lunch','kids-milk','kids-fruits','kids-junk-food','kids-hydration','school-snack-ideas','school-water-bottle','school-shoes','school-stationary','school-projects','school-exams','school-results','school-teacher-meeting','school-bus-safety','school-road-safety');
           COMMIT;
           EOSQL
