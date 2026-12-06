@@ -1,4 +1,4 @@
-name: insert-wave-96
+name: insert-wave-162
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 96 category rows
+      - name: Insert Wave 162 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 96 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 162 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('physicist','Physicist','more','✨','1,025 prompts for Physicist.',2376),
-          ('chemist','Chemist','more','✨','1,025 prompts for Chemist.',2377),
-          ('botanist','Botanist','more','✨','1,025 prompts for Botanist.',2378),
-          ('zoologist','Zoologist','more','✨','1,025 prompts for Zoologist.',2379),
-          ('marine-biologist','Marine Biologist','more','✨','1,025 prompts for Marine Biologist.',2380),
-          ('environmental-scientist','Environmental Scientist','health-body','💪','1,025 prompts for Environmental Scientist.',2381),
-          ('food-technologist','Food Technologist','food','🍳','1,025 prompts for Food Technologist.',2382),
-          ('agricultural-scientist','Agricultural Scientist','more','✨','1,025 prompts for Agricultural Scientist.',2383),
-          ('soil-scientist','Soil Scientist','more','✨','1,025 prompts for Soil Scientist.',2384),
-          ('civil-engineer','Civil Engineer','more','✨','1,025 prompts for Civil Engineer.',2385),
-          ('mechanical-engineer','Mechanical Engineer','more','✨','1,025 prompts for Mechanical Engineer.',2386),
-          ('electrical-engineer','Electrical Engineer','home','🏠','1,025 prompts for Electrical Engineer.',2387),
-          ('electronics-engineer','Electronics Engineer','more','✨','1,025 prompts for Electronics Engineer.',2388),
-          ('chemical-engineer','Chemical Engineer','more','✨','1,025 prompts for Chemical Engineer.',2389),
-          ('aerospace-engineer','Aerospace Engineer','more','✨','1,025 prompts for Aerospace Engineer.',2390),
-          ('automobile-engineer','Automobile Engineer','more','✨','1,025 prompts for Automobile Engineer.',2391),
-          ('petroleum-engineer','Petroleum Engineer','life','🌱','1,025 prompts for Petroleum Engineer.',2392),
-          ('mining-engineer','Mining Engineer','more','✨','1,025 prompts for Mining Engineer.',2393),
-          ('textile-engineer','Textile Engineer','more','✨','1,025 prompts for Textile Engineer.',2394),
-          ('industrial-engineer','Industrial Engineer','more','✨','1,025 prompts for Industrial Engineer.',2395),
-          ('architect','Architect','more','✨','1,025 prompts for Architect.',2396),
-          ('interior-architect','Interior Architect','create','🎨','1,025 prompts for Interior Architect.',2397),
-          ('urban-planner','Urban Planner','more','✨','1,025 prompts for Urban Planner.',2398),
-          ('surveyor','Surveyor','more','✨','1,025 prompts for Surveyor.',2399),
-          ('quantity-surveyor','Quantity Surveyor','more','✨','1,025 prompts for Quantity Surveyor.',2400) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave96_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('physicist','chemist','botanist','zoologist','marine-biologist','environmental-scientist','food-technologist','agricultural-scientist','soil-scientist','civil-engineer','mechanical-engineer','electrical-engineer','electronics-engineer','chemical-engineer','aerospace-engineer','automobile-engineer','petroleum-engineer','mining-engineer','textile-engineer','industrial-engineer','architect','interior-architect','urban-planner','surveyor','quantity-surveyor');
+          ('thalassemia','Thalassemia','more','✨','1,025 prompts for Thalassemia.',4026),
+          ('sickle-cell','Sickle Cell Disease','more','✨','1,025 prompts for Sickle Cell Disease.',4027),
+          ('haemophilia','Haemophilia','more','✨','1,025 prompts for Haemophilia.',4028),
+          ('lupus','Lupus','more','✨','1,025 prompts for Lupus.',4029),
+          ('down-syndrome','Down Syndrome','more','✨','1,025 prompts for Down Syndrome.',4030),
+          ('cerebral-palsy','Cerebral Palsy','more','✨','1,025 prompts for Cerebral Palsy.',4031),
+          ('muscular-dystrophy','Muscular Dystrophy','more','✨','1,025 prompts for Muscular Dystrophy.',4032),
+          ('vitamin-b12-deficiency','Vitamin B12 Deficiency','more','✨','1,025 prompts for Vitamin B12 Deficiency.',4033),
+          ('anulom-vilom','Anulom Vilom','more','✨','1,025 prompts for Anulom Vilom.',4034),
+          ('kapalabhati','Kapalabhati','more','✨','1,025 prompts for Kapalabhati.',4035),
+          ('bhramari','Bhramari','more','✨','1,025 prompts for Bhramari.',4036),
+          ('ujjayi-breathing','Ujjayi Breathing','more','✨','1,025 prompts for Ujjayi Breathing.',4037),
+          ('bhastrika','Bhastrika','more','✨','1,025 prompts for Bhastrika.',4038),
+          ('sheetali','Sheetali','more','✨','1,025 prompts for Sheetali.',4039),
+          ('sheetkari','Sheetkari','more','✨','1,025 prompts for Sheetkari.',4040),
+          ('box-breathing','Box Breathing','more','✨','1,025 prompts for Box Breathing.',4041),
+          ('diaphragmatic-breathing','Diaphragmatic Breathing','more','✨','1,025 prompts for Diaphragmatic Breathing.',4042),
+          ('4-7-8-breathing','4-7-8 Breathing','more','✨','1,025 prompts for 4-7-8 Breathing.',4043),
+          ('lion-breath','Lion''s Breath','more','✨','1,025 prompts for Lion''s Breath.',4044),
+          ('breath-holding-kumbhaka','Breath Holding (Kumbhaka)','more','✨','1,025 prompts for Breath Holding (Kumbhaka).',4045),
+          ('sectional-breathing','Sectional Breathing','more','✨','1,025 prompts for Sectional Breathing.',4046),
+          ('straw-breathing','Straw Breathing','more','✨','1,025 prompts for Straw Breathing.',4047),
+          ('coherent-breathing','Coherent Breathing','more','✨','1,025 prompts for Coherent Breathing.',4048),
+          ('cyclic-sighing','Cyclic Sighing','more','✨','1,025 prompts for Cyclic Sighing.',4049),
+          ('breathing-for-calm','Breathing for Calm','more','✨','1,025 prompts for Breathing for Calm.',4050) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave162_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('thalassemia','sickle-cell','haemophilia','lupus','down-syndrome','cerebral-palsy','muscular-dystrophy','vitamin-b12-deficiency','anulom-vilom','kapalabhati','bhramari','ujjayi-breathing','bhastrika','sheetali','sheetkari','box-breathing','diaphragmatic-breathing','4-7-8-breathing','lion-breath','breath-holding-kumbhaka','sectional-breathing','straw-breathing','coherent-breathing','cyclic-sighing','breathing-for-calm');
           COMMIT;
           EOSQL
