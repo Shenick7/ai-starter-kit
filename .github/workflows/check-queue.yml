@@ -1,4 +1,4 @@
-name: insert-wave-163
+name: insert-wave-264
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 163 category rows
+      - name: Insert Wave 264 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 163 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 264 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('morning-breathwork','Morning Breathwork','more','✨','1,025 prompts for Morning Breathwork.',4051),
-          ('breathing-for-focus','Breathing for Focus','more','✨','1,025 prompts for Breathing for Focus.',4052),
-          ('pursed-lip-breathing','Pursed-Lip Breathing','more','✨','1,025 prompts for Pursed-Lip Breathing.',4053),
-          ('chandra-bhedana','Chandra Bhedana','more','✨','1,025 prompts for Chandra Bhedana.',4054),
-          ('surya-bhedana','Surya Bhedana','more','✨','1,025 prompts for Surya Bhedana.',4055),
-          ('viloma-breathing','Viloma Breathing','more','✨','1,025 prompts for Viloma Breathing.',4056),
-          ('sama-vritti-breathing','Sama Vritti Breathing','more','✨','1,025 prompts for Sama Vritti Breathing.',4057),
-          ('breath-counting','Breath Counting','more','✨','1,025 prompts for Breath Counting.',4058),
-          ('mindfulness-meditation','Mindfulness Meditation','faith','🪔','1,025 prompts for Mindfulness Meditation.',4059),
-          ('mantra-meditation','Mantra Meditation','faith','🪔','1,025 prompts for Mantra Meditation.',4060),
-          ('guided-meditation','Guided Meditation','faith','🪔','1,025 prompts for Guided Meditation.',4061),
-          ('walking-meditation','Walking Meditation','faith','🪔','1,025 prompts for Walking Meditation.',4062),
-          ('body-scan-meditation','Body Scan Meditation','faith','🪔','1,025 prompts for Body Scan Meditation.',4063),
-          ('loving-kindness-meditation','Loving-Kindness Meditation','faith','🪔','1,025 prompts for Loving-Kindness Meditation.',4064),
-          ('breath-meditation','Breath Meditation','faith','🪔','1,025 prompts for Breath Meditation.',4065),
-          ('sound-meditation','Sound Meditation','faith','🪔','1,025 prompts for Sound Meditation.',4066),
-          ('visualisation-meditation','Visualisation Meditation','faith','🪔','1,025 prompts for Visualisation Meditation.',4067),
-          ('chakra-meditation','Chakra Meditation','faith','🪔','1,025 prompts for Chakra Meditation.',4068),
-          ('transcendental-meditation','Transcendental Meditation','health-body','💪','1,025 prompts for Transcendental Meditation.',4069),
-          ('zen-meditation','Zen Meditation','faith','🪔','1,025 prompts for Zen Meditation.',4070),
-          ('yoga-nidra','Yoga Nidra','health-body','💪','1,025 prompts for Yoga Nidra.',4071),
-          ('sitting-meditation','Sitting Meditation','faith','🪔','1,025 prompts for Sitting Meditation.',4072),
-          ('standing-meditation','Standing Meditation','faith','🪔','1,025 prompts for Standing Meditation.',4073),
-          ('morning-meditation','Morning Meditation','faith','🪔','1,025 prompts for Morning Meditation.',4074),
-          ('evening-meditation','Evening Meditation','faith','🪔','1,025 prompts for Evening Meditation.',4075) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave163_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('morning-breathwork','breathing-for-focus','pursed-lip-breathing','chandra-bhedana','surya-bhedana','viloma-breathing','sama-vritti-breathing','breath-counting','mindfulness-meditation','mantra-meditation','guided-meditation','walking-meditation','body-scan-meditation','loving-kindness-meditation','breath-meditation','sound-meditation','visualisation-meditation','chakra-meditation','transcendental-meditation','zen-meditation','yoga-nidra','sitting-meditation','standing-meditation','morning-meditation','evening-meditation');
+          ('elder-health','Elder Health','health-body','💪','1,025 prompts for Elder Health.',6576),
+          ('elder-medicine','Elder Medicine','family','👨‍👩‍👧','1,025 prompts for Elder Medicine.',6577),
+          ('elder-exercise','Elder Exercise','family','👨‍👩‍👧','1,025 prompts for Elder Exercise.',6578),
+          ('elder-walking','Elder Walking','family','👨‍👩‍👧','1,025 prompts for Elder Walking.',6579),
+          ('elder-sleep','Elder Sleep','health-body','💪','1,025 prompts for Elder Sleep.',6580),
+          ('elder-memory','Elder Memory','learn','📚','1,025 prompts for Elder Memory.',6581),
+          ('elder-loneliness','Elder Loneliness','family','👨‍👩‍👧','1,025 prompts for Elder Loneliness.',6582),
+          ('elder-happiness','Elder Happiness','family','👨‍👩‍👧','1,025 prompts for Elder Happiness.',6583),
+          ('elder-hobbies','Elder Hobbies','family','👨‍👩‍👧','1,025 prompts for Elder Hobbies.',6584),
+          ('elder-reading','Elder Reading','family','👨‍👩‍👧','1,025 prompts for Elder Reading.',6585),
+          ('elder-technology','Elder Technology','family','👨‍👩‍👧','1,025 prompts for Elder Technology.',6586),
+          ('elder-safety-home','Elder Safety at Home','home','🏠','1,025 prompts for Elder Safety at Home.',6587),
+          ('elder-falls','Elder Falls','family','👨‍👩‍👧','1,025 prompts for Elder Falls.',6588),
+          ('elder-bathroom-safety','Elder Bathroom Safety','family','👨‍👩‍👧','1,025 prompts for Elder Bathroom Safety.',6589),
+          ('elder-diet','Elder Diet','health-body','💪','1,025 prompts for Elder Diet.',6590),
+          ('elder-joint-pain','Elder Joint Pain','health-body','💪','1,025 prompts for Elder Joint Pain.',6591),
+          ('elder-hearing','Elder Hearing','family','👨‍👩‍👧','1,025 prompts for Elder Hearing.',6592),
+          ('elder-skin-care','Elder Skin Care','health-body','💪','1,025 prompts for Elder Skin Care.',6593),
+          ('elder-hair-care','Elder Hair Care','health-body','💪','1,025 prompts for Elder Hair Care.',6594),
+          ('elder-foot-care','Elder Foot Care','health-body','💪','1,025 prompts for Elder Foot Care.',6595),
+          ('elder-hydration','Elder Hydration','family','👨‍👩‍👧','1,025 prompts for Elder Hydration.',6596),
+          ('elder-appointments','Elder Doctor Appointments','family','👨‍👩‍👧','1,025 prompts for Elder Doctor Appointments.',6597),
+          ('elder-hospital','Elder Hospital Care','family','👨‍👩‍👧','1,025 prompts for Elder Hospital Care.',6598),
+          ('elder-recovery','Elder Recovery','family','👨‍👩‍👧','1,025 prompts for Elder Recovery.',6599),
+          ('elder-physiotherapy','Elder Physiotherapy','family','👨‍👩‍👧','1,025 prompts for Elder Physiotherapy.',6600) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave264_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('elder-health','elder-medicine','elder-exercise','elder-walking','elder-sleep','elder-memory','elder-loneliness','elder-happiness','elder-hobbies','elder-reading','elder-technology','elder-safety-home','elder-falls','elder-bathroom-safety','elder-diet','elder-joint-pain','elder-hearing','elder-skin-care','elder-hair-care','elder-foot-care','elder-hydration','elder-appointments','elder-hospital','elder-recovery','elder-physiotherapy');
           COMMIT;
           EOSQL
