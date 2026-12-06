@@ -1,4 +1,4 @@
-name: insert-wave-164
+name: insert-wave-265
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 164 category rows
+      - name: Insert Wave 265 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 164 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 265 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('neck-stretches','Neck Stretches','more','✨','1,025 prompts for Neck Stretches.',4076),
-          ('shoulder-stretches','Shoulder Stretches','more','✨','1,025 prompts for Shoulder Stretches.',4077),
-          ('wrist-stretches','Wrist Stretches','more','✨','1,025 prompts for Wrist Stretches.',4078),
-          ('hamstring-stretches','Hamstring Stretches','more','✨','1,025 prompts for Hamstring Stretches.',4079),
-          ('hip-stretches','Hip Stretches','more','✨','1,025 prompts for Hip Stretches.',4080),
-          ('back-stretches','Back Stretches','more','✨','1,025 prompts for Back Stretches.',4081),
-          ('calf-stretches','Calf Stretches','more','✨','1,025 prompts for Calf Stretches.',4082),
-          ('chest-stretches','Chest Stretches','more','✨','1,025 prompts for Chest Stretches.',4083),
-          ('quad-stretches','Quad Stretches','more','✨','1,025 prompts for Quad Stretches.',4084),
-          ('ankle-stretches','Ankle Stretches','more','✨','1,025 prompts for Ankle Stretches.',4085),
-          ('full-body-stretch-routine','Full-Body Stretch Routine','more','✨','1,025 prompts for Full-Body Stretch Routine.',4086),
-          ('morning-stretch-routine','Morning Stretch Routine','more','✨','1,025 prompts for Morning Stretch Routine.',4087),
-          ('bedtime-stretch-routine','Bedtime Stretch Routine','more','✨','1,025 prompts for Bedtime Stretch Routine.',4088),
-          ('desk-stretch-routine','Desk Stretch Routine','more','✨','1,025 prompts for Desk Stretch Routine.',4089),
-          ('post-walk-stretches','Post-Walk Stretches','more','✨','1,025 prompts for Post-Walk Stretches.',4090),
-          ('brisk-walking','Brisk Walking','more','✨','1,025 prompts for Brisk Walking.',4091),
-          ('morning-walk-plan','Morning Walk Plan','more','✨','1,025 prompts for Morning Walk Plan.',4092),
-          ('evening-walk-plan','Evening Walk Plan','more','✨','1,025 prompts for Evening Walk Plan.',4093),
-          ('10000-steps-plan','10,000 Steps Plan','more','✨','1,025 prompts for 10,000 Steps Plan.',4094),
-          ('walking-for-beginners','Walking for Beginners','more','✨','1,025 prompts for Walking for Beginners.',4095),
-          ('interval-walking','Interval Walking','more','✨','1,025 prompts for Interval Walking.',4096),
-          ('incline-walking','Incline Walking','more','✨','1,025 prompts for Incline Walking.',4097),
-          ('barefoot-walking','Barefoot Walking','more','✨','1,025 prompts for Barefoot Walking.',4098),
-          ('nordic-walking','Nordic Walking','more','✨','1,025 prompts for Nordic Walking.',4099),
-          ('walking-after-meals','Walking After Meals','more','✨','1,025 prompts for Walking After Meals.',4100) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave164_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('neck-stretches','shoulder-stretches','wrist-stretches','hamstring-stretches','hip-stretches','back-stretches','calf-stretches','chest-stretches','quad-stretches','ankle-stretches','full-body-stretch-routine','morning-stretch-routine','bedtime-stretch-routine','desk-stretch-routine','post-walk-stretches','brisk-walking','morning-walk-plan','evening-walk-plan','10000-steps-plan','walking-for-beginners','interval-walking','incline-walking','barefoot-walking','nordic-walking','walking-after-meals');
+          ('elder-yoga','Elder Yoga','health-body','💪','1,025 prompts for Elder Yoga.',6601),
+          ('elder-meditation','Elder Meditation','family','👨‍👩‍👧','1,025 prompts for Elder Meditation.',6602),
+          ('elder-prayer','Elder Prayer','family','👨‍👩‍👧','1,025 prompts for Elder Prayer.',6603),
+          ('elder-festivals','Elder Festivals','family','👨‍👩‍👧','1,025 prompts for Elder Festivals.',6604),
+          ('elder-birthday','Elder Birthday','family','👨‍👩‍👧','1,025 prompts for Elder Birthday.',6605),
+          ('elder-travel','Elder Travel','travel-trips','✈️','1,025 prompts for Elder Travel.',6606),
+          ('elder-pilgrimage','Elder Pilgrimage','family','👨‍👩‍👧','1,025 prompts for Elder Pilgrimage.',6607),
+          ('elder-finances','Elder Finances','money','💰','1,025 prompts for Elder Finances.',6608),
+          ('elder-pension','Elder Pension','family','👨‍👩‍👧','1,025 prompts for Elder Pension.',6609),
+          ('elder-legal','Elder Legal Help','work','💼','1,025 prompts for Elder Legal Help.',6610),
+          ('elder-scams','Elder Scams','family','👨‍👩‍👧','1,025 prompts for Elder Scams.',6611),
+          ('elder-companionship','Elder Companionship','family','👨‍👩‍👧','1,025 prompts for Elder Companionship.',6612),
+          ('elder-grandchildren','Elder Grandchildren','family','👨‍👩‍👧','1,025 prompts for Elder Grandchildren.',6613),
+          ('elder-storytelling','Elder Storytelling','family','👨‍👩‍👧','1,025 prompts for Elder Storytelling.',6614),
+          ('elder-legacy','Elder Legacy','family','👨‍👩‍👧','1,025 prompts for Elder Legacy.',6615),
+          ('dinner-party-hosting','Dinner Party Hosting','create','🎨','1,025 prompts for Dinner Party Hosting.',6616),
+          ('kitty-party','Kitty Party','create','🎨','1,025 prompts for Kitty Party.',6617),
+          ('birthday-decorations','Birthday Decorations','family','👨‍👩‍👧','1,025 prompts for Birthday Decorations.',6618),
+          ('birthday-cake-home','Birthday Cake at Home','home','🏠','1,025 prompts for Birthday Cake at Home.',6619),
+          ('birthday-games','Birthday Games','family','👨‍👩‍👧','1,025 prompts for Birthday Games.',6620),
+          ('birthday-return-gifts','Birthday Return Gifts','family','👨‍👩‍👧','1,025 prompts for Birthday Return Gifts.',6621),
+          ('anniversary-decorations','Anniversary Decorations','more','✨','1,025 prompts for Anniversary Decorations.',6622),
+          ('anniversary-gifts','Anniversary Gifts','more','✨','1,025 prompts for Anniversary Gifts.',6623),
+          ('housewarming-decor','Housewarming Decor','home','🏠','1,025 prompts for Housewarming Decor.',6624),
+          ('family-function-planning','Family Function Planning','family','👨‍👩‍👧','1,025 prompts for Family Function Planning.',6625) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave265_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('elder-yoga','elder-meditation','elder-prayer','elder-festivals','elder-birthday','elder-travel','elder-pilgrimage','elder-finances','elder-pension','elder-legal','elder-scams','elder-companionship','elder-grandchildren','elder-storytelling','elder-legacy','dinner-party-hosting','kitty-party','birthday-decorations','birthday-cake-home','birthday-games','birthday-return-gifts','anniversary-decorations','anniversary-gifts','housewarming-decor','family-function-planning');
           COMMIT;
           EOSQL
