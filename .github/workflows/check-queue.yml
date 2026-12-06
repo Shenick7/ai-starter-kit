@@ -1,4 +1,4 @@
-name: insert-wave-167
+name: insert-wave-268
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 167 category rows
+      - name: Insert Wave 268 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 167 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 268 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('chewing-food-well','Chewing Food Well','food','🍳','1,025 prompts for Chewing Food Well.',4151),
-          ('jaggery-vs-sugar','Jaggery vs Sugar','more','✨','1,025 prompts for Jaggery vs Sugar.',4152),
-          ('ghee-benefits','Ghee Benefits','more','✨','1,025 prompts for Ghee Benefits.',4153),
-          ('stress-management','Stress Management','more','✨','1,025 prompts for Stress Management.',4154),
-          ('anger-management','Anger Management','more','✨','1,025 prompts for Anger Management.',4155),
-          ('loneliness','Loneliness','more','✨','1,025 prompts for Loneliness.',4156),
-          ('burnout-recovery','Burnout Recovery','more','✨','1,025 prompts for Burnout Recovery.',4157),
-          ('exam-stress','Exam Stress','learn','📚','1,025 prompts for Exam Stress.',4158),
-          ('work-stress','Work Stress','more','✨','1,025 prompts for Work Stress.',4159),
-          ('confidence-building','Confidence Building','more','✨','1,025 prompts for Confidence Building.',4160),
-          ('positive-thinking','Positive Thinking','more','✨','1,025 prompts for Positive Thinking.',4161),
-          ('overthinking','Overthinking','more','✨','1,025 prompts for Overthinking.',4162),
-          ('fear-of-failure','Fear of Failure','more','✨','1,025 prompts for Fear of Failure.',4163),
-          ('social-anxiety','Social Anxiety','work','💼','1,025 prompts for Social Anxiety.',4164),
-          ('self-doubt','Self-Doubt','more','✨','1,025 prompts for Self-Doubt.',4165),
-          ('low-mood','Low Mood','more','✨','1,025 prompts for Low Mood.',4166),
-          ('coping-with-change','Coping with Change','more','✨','1,025 prompts for Coping with Change.',4167),
-          ('dealing-with-rejection','Dealing with Rejection','more','✨','1,025 prompts for Dealing with Rejection.',4168),
-          ('jealousy-management','Jealousy Management','more','✨','1,025 prompts for Jealousy Management.',4169),
-          ('self-compassion','Self-Compassion','more','✨','1,025 prompts for Self-Compassion.',4170),
-          ('emotional-resilience','Emotional Resilience','more','✨','1,025 prompts for Emotional Resilience.',4171),
-          ('calming-the-mind','Calming the Mind','more','✨','1,025 prompts for Calming the Mind.',4172),
-          ('mental-clarity','Mental Clarity','health-body','💪','1,025 prompts for Mental Clarity.',4173),
-          ('digital-overload','Digital Overload','more','✨','1,025 prompts for Digital Overload.',4174),
-          ('money-stress','Money Stress','more','✨','1,025 prompts for Money Stress.',4175) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave167_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('chewing-food-well','jaggery-vs-sugar','ghee-benefits','stress-management','anger-management','loneliness','burnout-recovery','exam-stress','work-stress','confidence-building','positive-thinking','overthinking','fear-of-failure','social-anxiety','self-doubt','low-mood','coping-with-change','dealing-with-rejection','jealousy-management','self-compassion','emotional-resilience','calming-the-mind','mental-clarity','digital-overload','money-stress');
+          ('water-saving-kitchen','Water Saving in Kitchen','more','✨','1,025 prompts for Water Saving in Kitchen.',6676),
+          ('grey-water-reuse','Grey Water Reuse','more','✨','1,025 prompts for Grey Water Reuse.',6677),
+          ('energy-bill-reading','Energy Bill Reading','more','✨','1,025 prompts for Energy Bill Reading.',6678),
+          ('neighbour-relations','Neighbour Relations','family','👨‍👩‍👧','1,025 prompts for Neighbour Relations.',6679),
+          ('apartment-living','Apartment Living','create','🎨','1,025 prompts for Apartment Living.',6680),
+          ('society-events','Society Events','more','✨','1,025 prompts for Society Events.',6681),
+          ('community-cleaning','Community Cleaning','more','✨','1,025 prompts for Community Cleaning.',6682),
+          ('neighbourhood-safety','Neighbourhood Safety','life','🌱','1,025 prompts for Neighbourhood Safety.',6683),
+          ('local-market-guide','Local Market Guide','work','💼','1,025 prompts for Local Market Guide.',6684),
+          ('neighbourhood-help','Neighbourhood Help','more','✨','1,025 prompts for Neighbourhood Help.',6685),
+          ('community-games','Community Games','life','🌱','1,025 prompts for Community Games.',6686),
+          ('apartment-rules','Apartment Rules','create','🎨','1,025 prompts for Apartment Rules.',6687),
+          ('pet-feeding','Pet Feeding','life','🌱','1,025 prompts for Pet Feeding.',6688),
+          ('pet-grooming-home','Pet Grooming at Home','home','🏠','1,025 prompts for Pet Grooming at Home.',6689),
+          ('pet-training-home','Pet Training at Home','home','🏠','1,025 prompts for Pet Training at Home.',6690),
+          ('pet-health-home','Pet Health at Home','health-body','💪','1,025 prompts for Pet Health at Home.',6691),
+          ('pet-vaccination','Pet Vaccination','life','🌱','1,025 prompts for Pet Vaccination.',6692),
+          ('dog-walking','Dog Walking','more','✨','1,025 prompts for Dog Walking.',6693),
+          ('cat-litter-care','Cat Litter Care','health-body','💪','1,025 prompts for Cat Litter Care.',6694),
+          ('pet-travel-home','Pet Travel','travel-trips','✈️','1,025 prompts for Pet Travel.',6695),
+          ('pet-food-home','Pet Food at Home','food','🍳','1,025 prompts for Pet Food at Home.',6696),
+          ('pet-safety-home','Pet Safety at Home','home','🏠','1,025 prompts for Pet Safety at Home.',6697),
+          ('pet-adoption-home','Pet Adoption','home','🏠','1,025 prompts for Pet Adoption.',6698),
+          ('power-cut-prep','Power Cut Preparation','learn','📚','1,025 prompts for Power Cut Preparation.',6699),
+          ('rainy-day-home','Rainy Day at Home','home','🏠','1,025 prompts for Rainy Day at Home.',6700) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave268_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('water-saving-kitchen','grey-water-reuse','energy-bill-reading','neighbour-relations','apartment-living','society-events','community-cleaning','neighbourhood-safety','local-market-guide','neighbourhood-help','community-games','apartment-rules','pet-feeding','pet-grooming-home','pet-training-home','pet-health-home','pet-vaccination','dog-walking','cat-litter-care','pet-travel-home','pet-food-home','pet-safety-home','pet-adoption-home','power-cut-prep','rainy-day-home');
           COMMIT;
           EOSQL
