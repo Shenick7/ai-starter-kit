@@ -1,4 +1,4 @@
-name: insert-wave-93
+name: insert-wave-159
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 93 category rows
+      - name: Insert Wave 159 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 93 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 159 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('training-manager','Training Manager','sports-fitness','🏅','1,025 prompts for Training Manager.',2301),
-          ('interview-preparation','Interview Preparation','learn','📚','1,025 prompts for Interview Preparation.',2302),
-          ('cv-writing','CV Writing','work','💼','1,025 prompts for CV Writing.',2303),
-          ('resume-writing','Resume Writing','work','💼','1,025 prompts for Resume Writing.',2304),
-          ('cover-letter-writing','Cover Letter Writing','work','💼','1,025 prompts for Cover Letter Writing.',2305),
-          ('linkedin-profile','LinkedIn Profile','more','✨','1,025 prompts for LinkedIn Profile.',2306),
-          ('job-search','Job Search','more','✨','1,025 prompts for Job Search.',2307),
-          ('job-application','Job Application','more','✨','1,025 prompts for Job Application.',2308),
-          ('government-job-preparation','Government Job Preparation','learn','📚','1,025 prompts for Government Job Preparation.',2309),
-          ('career-change','Career Change','work','💼','1,025 prompts for Career Change.',2310),
-          ('first-job-guide','First Job Guide','more','✨','1,025 prompts for First Job Guide.',2311),
-          ('internship-guide','Internship Guide','more','✨','1,025 prompts for Internship Guide.',2312),
-          ('apprenticeship-guide','Apprenticeship Guide','more','✨','1,025 prompts for Apprenticeship Guide.',2313),
-          ('office-etiquette','Office Etiquette','more','✨','1,025 prompts for Office Etiquette.',2314),
-          ('workplace-communication','Workplace Communication','more','✨','1,025 prompts for Workplace Communication.',2315),
-          ('email-etiquette','Email Etiquette','more','✨','1,025 prompts for Email Etiquette.',2316),
-          ('dress-code-work','Work Dress Code','more','✨','1,025 prompts for Work Dress Code.',2317),
-          ('work-life-balance','Work Life Balance','more','✨','1,025 prompts for Work Life Balance.',2318),
-          ('getting-promotion','Getting a Promotion','more','✨','1,025 prompts for Getting a Promotion.',2319),
-          ('appraisal-guide','Appraisal Guide','more','✨','1,025 prompts for Appraisal Guide.',2320),
-          ('salary-slip-reading','Salary Slip Reading','more','✨','1,025 prompts for Salary Slip Reading.',2321),
-          ('notice-period','Notice Period','more','✨','1,025 prompts for Notice Period.',2322),
-          ('resignation-guide','Resignation Guide','more','✨','1,025 prompts for Resignation Guide.',2323),
-          ('joining-letter','Joining Letter','more','✨','1,025 prompts for Joining Letter.',2324),
-          ('offer-letter','Offer Letter','more','✨','1,025 prompts for Offer Letter.',2325) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave93_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('training-manager','interview-preparation','cv-writing','resume-writing','cover-letter-writing','linkedin-profile','job-search','job-application','government-job-preparation','career-change','first-job-guide','internship-guide','apprenticeship-guide','office-etiquette','workplace-communication','email-etiquette','dress-code-work','work-life-balance','getting-promotion','appraisal-guide','salary-slip-reading','notice-period','resignation-guide','joining-letter','offer-letter');
+          ('heatstroke','Heatstroke','more','✨','1,025 prompts for Heatstroke.',3951),
+          ('monsoon-health','Monsoon Health','health-body','💪','1,025 prompts for Monsoon Health.',3952),
+          ('waterborne-diseases','Waterborne Diseases','more','✨','1,025 prompts for Waterborne Diseases.',3953),
+          ('motion-sickness','Motion Sickness','more','✨','1,025 prompts for Motion Sickness.',3954),
+          ('animal-bites','Animal Bites','more','✨','1,025 prompts for Animal Bites.',3955),
+          ('burn-care','Burn Care','health-body','💪','1,025 prompts for Burn Care.',3956),
+          ('epilepsy','Epilepsy','more','✨','1,025 prompts for Epilepsy.',3957),
+          ('parkinsons','Parkinson''s Disease','more','✨','1,025 prompts for Parkinson''s Disease.',3958),
+          ('alzheimers','Alzheimer''s Disease','more','✨','1,025 prompts for Alzheimer''s Disease.',3959),
+          ('dementia','Dementia','more','✨','1,025 prompts for Dementia.',3960),
+          ('multiple-sclerosis','Multiple Sclerosis','more','✨','1,025 prompts for Multiple Sclerosis.',3961),
+          ('neuropathy','Neuropathy (Nerve Damage)','more','✨','1,025 prompts for Neuropathy (Nerve Damage).',3962),
+          ('bells-palsy','Bell''s Palsy','more','✨','1,025 prompts for Bell''s Palsy.',3963),
+          ('meningitis','Meningitis','more','✨','1,025 prompts for Meningitis.',3964),
+          ('encephalitis','Encephalitis','more','✨','1,025 prompts for Encephalitis.',3965),
+          ('tension-headache','Tension Headache','more','✨','1,025 prompts for Tension Headache.',3966),
+          ('healthy-ageing','Healthy Ageing','health-body','💪','1,025 prompts for Healthy Ageing.',3967),
+          ('senior-falls','Falls in Seniors','more','✨','1,025 prompts for Falls in Seniors.',3968),
+          ('senior-mobility','Senior Mobility','more','✨','1,025 prompts for Senior Mobility.',3969),
+          ('senior-nutrition','Senior Nutrition','more','✨','1,025 prompts for Senior Nutrition.',3970),
+          ('teen-health','Teen Health','health-body','💪','1,025 prompts for Teen Health.',3971),
+          ('post-surgery-care','Post-Surgery Care','health-body','💪','1,025 prompts for Post-Surgery Care.',3972),
+          ('wound-care','Wound Care','health-body','💪','1,025 prompts for Wound Care.',3973),
+          ('scar-care','Scar Care','health-body','💪','1,025 prompts for Scar Care.',3974),
+          ('joint-replacement-recovery','Joint Replacement Recovery','more','✨','1,025 prompts for Joint Replacement Recovery.',3975) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave159_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('heatstroke','monsoon-health','waterborne-diseases','motion-sickness','animal-bites','burn-care','epilepsy','parkinsons','alzheimers','dementia','multiple-sclerosis','neuropathy','bells-palsy','meningitis','encephalitis','tension-headache','healthy-ageing','senior-falls','senior-mobility','senior-nutrition','teen-health','post-surgery-care','wound-care','scar-care','joint-replacement-recovery');
           COMMIT;
           EOSQL
