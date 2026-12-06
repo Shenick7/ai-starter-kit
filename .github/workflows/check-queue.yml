@@ -1,4 +1,4 @@
-name: insert-wave-99
+name: insert-wave-165
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 99 category rows
+      - name: Insert Wave 165 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 99 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 165 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('class-11-geography','Class 11 Geography','learn','📚','1,025 prompts for Class 11 Geography.',2451),
-          ('class-11-psychology','Class 11 Psychology','more','✨','1,025 prompts for Class 11 Psychology.',2452),
-          ('class-11-sociology','Class 11 Sociology','more','✨','1,025 prompts for Class 11 Sociology.',2453),
-          ('class-12-physics','Class 12 Physics','learn','📚','1,025 prompts for Class 12 Physics.',2454),
-          ('class-12-chemistry','Class 12 Chemistry','learn','📚','1,025 prompts for Class 12 Chemistry.',2455),
-          ('class-12-biology','Class 12 Biology','learn','📚','1,025 prompts for Class 12 Biology.',2456),
-          ('class-12-maths','Class 12 Maths','learn','📚','1,025 prompts for Class 12 Maths.',2457),
-          ('class-12-accountancy','Class 12 Accountancy','money','💰','1,025 prompts for Class 12 Accountancy.',2458),
-          ('class-12-economics','Class 12 Economics','learn','📚','1,025 prompts for Class 12 Economics.',2459),
-          ('class-12-business-studies','Class 12 Business Studies','work','💼','1,025 prompts for Class 12 Business Studies.',2460),
-          ('class-12-english','Class 12 English','learn','📚','1,025 prompts for Class 12 English.',2461),
-          ('class-12-computer-science','Class 12 Computer Science','learn','📚','1,025 prompts for Class 12 Computer Science.',2462),
-          ('class-12-political-science','Class 12 Political Science','learn','📚','1,025 prompts for Class 12 Political Science.',2463),
-          ('class-12-history','Class 12 History','learn','📚','1,025 prompts for Class 12 History.',2464),
-          ('class-12-geography','Class 12 Geography','learn','📚','1,025 prompts for Class 12 Geography.',2465),
-          ('class-12-psychology','Class 12 Psychology','more','✨','1,025 prompts for Class 12 Psychology.',2466),
-          ('class-12-sociology','Class 12 Sociology','more','✨','1,025 prompts for Class 12 Sociology.',2467),
-          ('cbse-class-10','CBSE Class 10','more','✨','1,025 prompts for CBSE Class 10.',2468),
-          ('cbse-class-12','CBSE Class 12','more','✨','1,025 prompts for CBSE Class 12.',2469),
-          ('icse-class-10','ICSE Class 10','more','✨','1,025 prompts for ICSE Class 10.',2470),
-          ('icse-class-12','ICSE Class 12','more','✨','1,025 prompts for ICSE Class 12.',2471),
-          ('state-board-class-10','State Board Class 10','more','✨','1,025 prompts for State Board Class 10.',2472),
-          ('state-board-class-12','State Board Class 12','more','✨','1,025 prompts for State Board Class 12.',2473),
-          ('nios-class-10','NIOS Class 10','more','✨','1,025 prompts for NIOS Class 10.',2474),
-          ('nios-class-12','NIOS Class 12','more','✨','1,025 prompts for NIOS Class 12.',2475) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave99_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('class-11-geography','class-11-psychology','class-11-sociology','class-12-physics','class-12-chemistry','class-12-biology','class-12-maths','class-12-accountancy','class-12-economics','class-12-business-studies','class-12-english','class-12-computer-science','class-12-political-science','class-12-history','class-12-geography','class-12-psychology','class-12-sociology','cbse-class-10','cbse-class-12','icse-class-10','icse-class-12','state-board-class-10','state-board-class-12','nios-class-10','nios-class-12');
+          ('nature-walk','Nature Walks','more','✨','1,025 prompts for Nature Walks.',4101),
+          ('power-walking','Power Walking','more','✨','1,025 prompts for Power Walking.',4102),
+          ('desk-exercises','Desk Exercises','more','✨','1,025 prompts for Desk Exercises.',4103),
+          ('chair-yoga','Chair Yoga','health-body','💪','1,025 prompts for Chair Yoga.',4104),
+          ('seated-exercises','Seated Exercises','more','✨','1,025 prompts for Seated Exercises.',4105),
+          ('standing-desk-exercises','Standing Desk Exercises','more','✨','1,025 prompts for Standing Desk Exercises.',4106),
+          ('desk-neck-rolls','Desk Neck Rolls','more','✨','1,025 prompts for Desk Neck Rolls.',4107),
+          ('desk-shoulder-rolls','Desk Shoulder Rolls','more','✨','1,025 prompts for Desk Shoulder Rolls.',4108),
+          ('wrist-exercises','Wrist Exercises','more','✨','1,025 prompts for Wrist Exercises.',4109),
+          ('desk-ankle-circles','Desk Ankle Circles','more','✨','1,025 prompts for Desk Ankle Circles.',4110),
+          ('chair-squats','Chair Squats','more','✨','1,025 prompts for Chair Squats.',4111),
+          ('desk-pushups','Desk Pushups','more','✨','1,025 prompts for Desk Pushups.',4112),
+          ('warm-up-routine','Warm-Up Routine','more','✨','1,025 prompts for Warm-Up Routine.',4113),
+          ('cool-down-routine','Cool-Down Routine','more','✨','1,025 prompts for Cool-Down Routine.',4114),
+          ('joint-mobility-routine','Joint Mobility Routine','more','✨','1,025 prompts for Joint Mobility Routine.',4115),
+          ('stretch-breaks-at-work','Stretch Breaks at Work','more','✨','1,025 prompts for Stretch Breaks at Work.',4116),
+          ('vitamin-a','Vitamin A','more','✨','1,025 prompts for Vitamin A.',4117),
+          ('vitamin-b12','Vitamin B12','more','✨','1,025 prompts for Vitamin B12.',4118),
+          ('vitamin-c','Vitamin C','more','✨','1,025 prompts for Vitamin C.',4119),
+          ('vitamin-e','Vitamin E','more','✨','1,025 prompts for Vitamin E.',4120),
+          ('vitamin-k','Vitamin K','more','✨','1,025 prompts for Vitamin K.',4121),
+          ('vitamin-b-complex','Vitamin B Complex','more','✨','1,025 prompts for Vitamin B Complex.',4122),
+          ('folate-foods','Folate (Vitamin B9)','food','🍳','1,025 prompts for Folate (Vitamin B9).',4123),
+          ('biotin-foods','Biotin','food','🍳','1,025 prompts for Biotin.',4124),
+          ('iron-rich-foods','Iron-Rich Foods','food','🍳','1,025 prompts for Iron-Rich Foods.',4125) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave165_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('nature-walk','power-walking','desk-exercises','chair-yoga','seated-exercises','standing-desk-exercises','desk-neck-rolls','desk-shoulder-rolls','wrist-exercises','desk-ankle-circles','chair-squats','desk-pushups','warm-up-routine','cool-down-routine','joint-mobility-routine','stretch-breaks-at-work','vitamin-a','vitamin-b12','vitamin-c','vitamin-e','vitamin-k','vitamin-b-complex','folate-foods','biotin-foods','iron-rich-foods');
           COMMIT;
           EOSQL
