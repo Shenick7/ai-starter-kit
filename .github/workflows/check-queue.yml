@@ -1,4 +1,4 @@
-name: insert-wave-261
+name: insert-wave-95
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 261 category rows
+      - name: Insert Wave 95 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 261 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 95 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('kids-hobbies','Kids Hobbies','more','✨','1,025 prompts for Kids Hobbies.',6501),
-          ('kids-reading-habit','Kids Reading Habit','more','✨','1,025 prompts for Kids Reading Habit.',6502),
-          ('kids-storytelling','Kids Storytelling','life','🌱','1,025 prompts for Kids Storytelling.',6503),
-          ('kids-crafts','Kids Crafts','more','✨','1,025 prompts for Kids Crafts.',6504),
-          ('kids-drawing','Kids Drawing','more','✨','1,025 prompts for Kids Drawing.',6505),
-          ('kids-painting','Kids Painting','create','🎨','1,025 prompts for Kids Painting.',6506),
-          ('kids-colouring','Kids Colouring','more','✨','1,025 prompts for Kids Colouring.',6507),
-          ('kids-paper-craft','Kids Paper Craft','more','✨','1,025 prompts for Kids Paper Craft.',6508),
-          ('kids-nature','Kids Nature','more','✨','1,025 prompts for Kids Nature.',6509),
-          ('kids-drama','Kids Drama','more','✨','1,025 prompts for Kids Drama.',6510),
-          ('kids-poetry','Kids Poetry','more','✨','1,025 prompts for Kids Poetry.',6511),
-          ('kids-quiz','Kids Quiz','learn','📚','1,025 prompts for Kids Quiz.',6512),
-          ('kids-train-play','Kids Train Play','more','✨','1,025 prompts for Kids Train Play.',6513),
-          ('kids-doll-play','Kids Doll Play','more','✨','1,025 prompts for Kids Doll Play.',6514),
-          ('kids-car-play','Kids Car Play','life','🌱','1,025 prompts for Kids Car Play.',6515),
-          ('kids-water-play','Kids Water Play','more','✨','1,025 prompts for Kids Water Play.',6516),
-          ('kids-sand-play','Kids Sand Play','more','✨','1,025 prompts for Kids Sand Play.',6517),
-          ('kids-music-play','Kids Music Play','create','🎨','1,025 prompts for Kids Music Play.',6518),
-          ('kids-rhymes','Kids Rhymes','more','✨','1,025 prompts for Kids Rhymes.',6519),
-          ('kids-alphabet','Kids Alphabet','more','✨','1,025 prompts for Kids Alphabet.',6520),
-          ('kids-numbers','Kids Numbers','more','✨','1,025 prompts for Kids Numbers.',6521),
-          ('kids-shapes','Kids Shapes','more','✨','1,025 prompts for Kids Shapes.',6522),
-          ('kids-seasons','Kids Seasons','more','✨','1,025 prompts for Kids Seasons.',6523),
-          ('kids-animals','Kids Animals','more','✨','1,025 prompts for Kids Animals.',6524),
-          ('kids-vegetables','Kids Vegetables','more','✨','1,025 prompts for Kids Vegetables.',6525) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave261_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kids-hobbies','kids-reading-habit','kids-storytelling','kids-crafts','kids-drawing','kids-painting','kids-colouring','kids-paper-craft','kids-nature','kids-drama','kids-poetry','kids-quiz','kids-train-play','kids-doll-play','kids-car-play','kids-water-play','kids-sand-play','kids-music-play','kids-rhymes','kids-alphabet','kids-numbers','kids-shapes','kids-seasons','kids-animals','kids-vegetables');
+          ('chess-coach','Chess Coach','life','🌱','1,025 prompts for Chess Coach.',2351),
+          ('singing-coach','Singing Coach','more','✨','1,025 prompts for Singing Coach.',2352),
+          ('life-coach','Life Coach','more','✨','1,025 prompts for Life Coach.',2353),
+          ('business-coach','Business Coach','work','💼','1,025 prompts for Business Coach.',2354),
+          ('astrologer-career','Astrologer','work','💼','1,025 prompts for Astrologer.',2355),
+          ('palmist','Palmist','more','✨','1,025 prompts for Palmist.',2356),
+          ('numerologist','Numerologist','more','✨','1,025 prompts for Numerologist.',2357),
+          ('vastu-consultant','Vastu Consultant','home','🏠','1,025 prompts for Vastu Consultant.',2358),
+          ('priest','Priest','more','✨','1,025 prompts for Priest.',2359),
+          ('temple-worker','Temple Worker','more','✨','1,025 prompts for Temple Worker.',2360),
+          ('church-worker','Church Worker','more','✨','1,025 prompts for Church Worker.',2361),
+          ('mosque-worker','Mosque Worker','more','✨','1,025 prompts for Mosque Worker.',2362),
+          ('social-worker','Social Worker','work','💼','1,025 prompts for Social Worker.',2363),
+          ('ngo-worker','NGO Worker','more','✨','1,025 prompts for NGO Worker.',2364),
+          ('volunteer-coordinator','Volunteer Coordinator','life','🌱','1,025 prompts for Volunteer Coordinator.',2365),
+          ('fundraiser','Fundraiser','more','✨','1,025 prompts for Fundraiser.',2366),
+          ('librarian','Librarian','more','✨','1,025 prompts for Librarian.',2367),
+          ('archivist','Archivist','more','✨','1,025 prompts for Archivist.',2368),
+          ('museum-guide','Museum Guide','more','✨','1,025 prompts for Museum Guide.',2369),
+          ('archaeologist','Archaeologist','more','✨','1,025 prompts for Archaeologist.',2370),
+          ('historian','Historian','more','✨','1,025 prompts for Historian.',2371),
+          ('geologist','Geologist','more','✨','1,025 prompts for Geologist.',2372),
+          ('meteorologist','Meteorologist','more','✨','1,025 prompts for Meteorologist.',2373),
+          ('astronomer-career','Astronomer','work','💼','1,025 prompts for Astronomer.',2374),
+          ('mathematician','Mathematician','learn','📚','1,025 prompts for Mathematician.',2375) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave95_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('chess-coach','singing-coach','life-coach','business-coach','astrologer-career','palmist','numerologist','vastu-consultant','priest','temple-worker','church-worker','mosque-worker','social-worker','ngo-worker','volunteer-coordinator','fundraiser','librarian','archivist','museum-guide','archaeologist','historian','geologist','meteorologist','astronomer-career','mathematician');
           COMMIT;
           EOSQL
