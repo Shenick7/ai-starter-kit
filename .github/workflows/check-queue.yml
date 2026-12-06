@@ -1,4 +1,4 @@
-name: insert-wave-98
+name: insert-wave-164
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 98 category rows
+      - name: Insert Wave 164 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 98 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 164 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('class-8-science','Class 8 Science','learn','📚','1,025 prompts for Class 8 Science.',2426),
-          ('class-8-english','Class 8 English','learn','📚','1,025 prompts for Class 8 English.',2427),
-          ('class-8-social-science','Class 8 Social Science','learn','📚','1,025 prompts for Class 8 Social Science.',2428),
-          ('class-8-hindi','Class 8 Hindi','learn','📚','1,025 prompts for Class 8 Hindi.',2429),
-          ('class-9-maths','Class 9 Maths','learn','📚','1,025 prompts for Class 9 Maths.',2430),
-          ('class-9-science','Class 9 Science','learn','📚','1,025 prompts for Class 9 Science.',2431),
-          ('class-9-english','Class 9 English','learn','📚','1,025 prompts for Class 9 English.',2432),
-          ('class-9-social-science','Class 9 Social Science','learn','📚','1,025 prompts for Class 9 Social Science.',2433),
-          ('class-9-hindi','Class 9 Hindi','learn','📚','1,025 prompts for Class 9 Hindi.',2434),
-          ('class-10-maths','Class 10 Maths','learn','📚','1,025 prompts for Class 10 Maths.',2435),
-          ('class-10-science','Class 10 Science','learn','📚','1,025 prompts for Class 10 Science.',2436),
-          ('class-10-english','Class 10 English','learn','📚','1,025 prompts for Class 10 English.',2437),
-          ('class-10-social-science','Class 10 Social Science','learn','📚','1,025 prompts for Class 10 Social Science.',2438),
-          ('class-10-hindi','Class 10 Hindi','learn','📚','1,025 prompts for Class 10 Hindi.',2439),
-          ('class-11-physics','Class 11 Physics','learn','📚','1,025 prompts for Class 11 Physics.',2440),
-          ('class-11-chemistry','Class 11 Chemistry','learn','📚','1,025 prompts for Class 11 Chemistry.',2441),
-          ('class-11-biology','Class 11 Biology','learn','📚','1,025 prompts for Class 11 Biology.',2442),
-          ('class-11-maths','Class 11 Maths','learn','📚','1,025 prompts for Class 11 Maths.',2443),
-          ('class-11-accountancy','Class 11 Accountancy','money','💰','1,025 prompts for Class 11 Accountancy.',2444),
-          ('class-11-economics','Class 11 Economics','learn','📚','1,025 prompts for Class 11 Economics.',2445),
-          ('class-11-business-studies','Class 11 Business Studies','work','💼','1,025 prompts for Class 11 Business Studies.',2446),
-          ('class-11-english','Class 11 English','learn','📚','1,025 prompts for Class 11 English.',2447),
-          ('class-11-computer-science','Class 11 Computer Science','learn','📚','1,025 prompts for Class 11 Computer Science.',2448),
-          ('class-11-political-science','Class 11 Political Science','learn','📚','1,025 prompts for Class 11 Political Science.',2449),
-          ('class-11-history','Class 11 History','learn','📚','1,025 prompts for Class 11 History.',2450) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave98_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('class-8-science','class-8-english','class-8-social-science','class-8-hindi','class-9-maths','class-9-science','class-9-english','class-9-social-science','class-9-hindi','class-10-maths','class-10-science','class-10-english','class-10-social-science','class-10-hindi','class-11-physics','class-11-chemistry','class-11-biology','class-11-maths','class-11-accountancy','class-11-economics','class-11-business-studies','class-11-english','class-11-computer-science','class-11-political-science','class-11-history');
+          ('neck-stretches','Neck Stretches','more','✨','1,025 prompts for Neck Stretches.',4076),
+          ('shoulder-stretches','Shoulder Stretches','more','✨','1,025 prompts for Shoulder Stretches.',4077),
+          ('wrist-stretches','Wrist Stretches','more','✨','1,025 prompts for Wrist Stretches.',4078),
+          ('hamstring-stretches','Hamstring Stretches','more','✨','1,025 prompts for Hamstring Stretches.',4079),
+          ('hip-stretches','Hip Stretches','more','✨','1,025 prompts for Hip Stretches.',4080),
+          ('back-stretches','Back Stretches','more','✨','1,025 prompts for Back Stretches.',4081),
+          ('calf-stretches','Calf Stretches','more','✨','1,025 prompts for Calf Stretches.',4082),
+          ('chest-stretches','Chest Stretches','more','✨','1,025 prompts for Chest Stretches.',4083),
+          ('quad-stretches','Quad Stretches','more','✨','1,025 prompts for Quad Stretches.',4084),
+          ('ankle-stretches','Ankle Stretches','more','✨','1,025 prompts for Ankle Stretches.',4085),
+          ('full-body-stretch-routine','Full-Body Stretch Routine','more','✨','1,025 prompts for Full-Body Stretch Routine.',4086),
+          ('morning-stretch-routine','Morning Stretch Routine','more','✨','1,025 prompts for Morning Stretch Routine.',4087),
+          ('bedtime-stretch-routine','Bedtime Stretch Routine','more','✨','1,025 prompts for Bedtime Stretch Routine.',4088),
+          ('desk-stretch-routine','Desk Stretch Routine','more','✨','1,025 prompts for Desk Stretch Routine.',4089),
+          ('post-walk-stretches','Post-Walk Stretches','more','✨','1,025 prompts for Post-Walk Stretches.',4090),
+          ('brisk-walking','Brisk Walking','more','✨','1,025 prompts for Brisk Walking.',4091),
+          ('morning-walk-plan','Morning Walk Plan','more','✨','1,025 prompts for Morning Walk Plan.',4092),
+          ('evening-walk-plan','Evening Walk Plan','more','✨','1,025 prompts for Evening Walk Plan.',4093),
+          ('10000-steps-plan','10,000 Steps Plan','more','✨','1,025 prompts for 10,000 Steps Plan.',4094),
+          ('walking-for-beginners','Walking for Beginners','more','✨','1,025 prompts for Walking for Beginners.',4095),
+          ('interval-walking','Interval Walking','more','✨','1,025 prompts for Interval Walking.',4096),
+          ('incline-walking','Incline Walking','more','✨','1,025 prompts for Incline Walking.',4097),
+          ('barefoot-walking','Barefoot Walking','more','✨','1,025 prompts for Barefoot Walking.',4098),
+          ('nordic-walking','Nordic Walking','more','✨','1,025 prompts for Nordic Walking.',4099),
+          ('walking-after-meals','Walking After Meals','more','✨','1,025 prompts for Walking After Meals.',4100) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave164_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('neck-stretches','shoulder-stretches','wrist-stretches','hamstring-stretches','hip-stretches','back-stretches','calf-stretches','chest-stretches','quad-stretches','ankle-stretches','full-body-stretch-routine','morning-stretch-routine','bedtime-stretch-routine','desk-stretch-routine','post-walk-stretches','brisk-walking','morning-walk-plan','evening-walk-plan','10000-steps-plan','walking-for-beginners','interval-walking','incline-walking','barefoot-walking','nordic-walking','walking-after-meals');
           COMMIT;
           EOSQL
