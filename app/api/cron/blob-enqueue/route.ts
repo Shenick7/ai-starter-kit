@@ -23,17 +23,17 @@
 // the same pattern as app/api/cron/ingest/route.ts). Without
 // BLOB_READ_WRITE_TOKEN it also returns 503 (fail closed).
 //
-// Up to every listed blob per invocation (bounded by the ~50s time
-// budget, fits in maxDuration). If the invocation times out or crashes
-// after the queue row committed but before the blob was deleted, the next
-// run re-reads the same blob and the enqueue is a no-op (the batch_id is
-// already queued), then retries the delete. A blob that fails validation
-// can never be enqueued, so it is deleted instead of being retried
-// forever — the pipeline's local batch file is the record, and the reason
-// is logged (no prompt text is ever logged). A blob that fails with a
-// transient error (read/enqueue) is recorded in the run summary and left
-// in place for the next run; it does NOT stop the loop, so one bad blob
-// never blocks the rest.
+// Up to 25 blobs per invocation (bounded by the ~35s time budget, fits
+// in maxDuration). If the invocation times out or crashes after the queue
+// row committed but before the blob was deleted, the next run re-reads
+// the same blob and the enqueue is a no-op (the batch_id is already
+// queued), then retries the delete. A blob that fails validation can never
+// be enqueued, so it is deleted instead of being retried forever — the
+// pipeline's local batch file is the record, and the reason is logged
+// (no prompt text is ever logged). A blob that fails with a transient
+// error (read/enqueue) is recorded in the run summary and left in place
+// for the next run; it does NOT stop the loop, so one bad blob never
+// blocks the rest.
 //
 // The cron does NOT ingest prompts and does NOT revalidate: the drain cron
 // ingests, and revalidation happens once after a load (the daily
@@ -53,13 +53,19 @@ import {
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-// Loop over the listed blobs until the ~50s budget is used. A timeout is
-// safe to retry: the enqueue is idempotent on batch_id (see lib/blob-ingest.ts).
+// Loop over at most MAX_BLOBS_PER_RUN blobs until the ~35s budget is
+// used. A timeout is safe to retry: the enqueue is idempotent on batch_id
+// (see lib/blob-ingest.ts).
 export const maxDuration = 60;
 
 // Stop starting new blobs once this much of the invocation has elapsed,
-// so the run always finishes inside maxDuration=60.
-const RUN_BUDGET_MS = 50_000;
+// so the run always finishes inside maxDuration=60. At most
+// MAX_BLOBS_PER_RUN blobs per invocation (capped 6 Dec 2026 after the
+// cron OOM/timeout failures on Issue #15): blobs past the cap are NOT
+// kept as outcome entries — only a count is recorded, so a long backlog
+// cannot grow the response (or the memory) unboundedly.
+const RUN_BUDGET_MS = 35_000;
+const MAX_BLOBS_PER_RUN = 25;
 
 type BlobOutcome = {
   pathname: string;
@@ -108,9 +114,18 @@ export async function GET(req: NextRequest) {
   const startedAt = Date.now();
   const outcomes: BlobOutcome[] = [];
   let processed = 0;
-  let stopped: "all" | "time-budget" = "all";
+  let skippedBeyondCap = 0;
+  let stopped: "all" | "time-budget" | "limit" = "all";
   let hadError = false;
-  for (const blob of blobs) {
+  for (let i = 0; i < blobs.length; i++) {
+    if (i >= MAX_BLOBS_PER_RUN) {
+      // Cap reached: count the remaining blobs as skipped and drop the
+      // references — no outcome entry per skipped blob.
+      skippedBeyondCap = blobs.length - i;
+      stopped = "limit";
+      break;
+    }
+    const blob = blobs[i];
     if (Date.now() - startedAt >= RUN_BUDGET_MS) {
       stopped = "time-budget";
       break;
@@ -173,7 +188,7 @@ export async function GET(req: NextRequest) {
       // and leave the blob in place for the next run.
       if (err.code === "42P01") {
         return NextResponse.json(
-          { ok: false, error: "ingest queue not configured (run scripts/migrate-ingest-queue.sql)", processed, outcomes },
+          { ok: false, error: "ingest queue not configured (run scripts/migrate-ingest-queue.sql)", processed, outcomes, skipped_beyond_cap: skippedBeyondCap },
           { status: 503 },
         );
       }
@@ -197,9 +212,9 @@ export async function GET(req: NextRequest) {
   const elapsedMs = Date.now() - startedAt;
   if (hadError) {
     return NextResponse.json(
-      { ok: false, error: "blob enqueue had errors", processed, outcomes, stopped, elapsed_ms: elapsedMs },
+      { ok: false, error: "blob enqueue had errors", processed, outcomes, skipped_beyond_cap: skippedBeyondCap, stopped, elapsed_ms: elapsedMs },
       { status: 500 },
     );
   }
-  return NextResponse.json({ ok: true, processed, outcomes, stopped, elapsed_ms: elapsedMs });
+  return NextResponse.json({ ok: true, processed, outcomes, skipped_beyond_cap: skippedBeyondCap, stopped, elapsed_ms: elapsedMs });
 }

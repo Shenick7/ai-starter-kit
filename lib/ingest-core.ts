@@ -31,8 +31,10 @@ import {
   checkQuality,
   contentHash,
   isNearDuplicate,
+  jaccardEstimate,
   lshBands,
   minhashSignature,
+  NEAR_DUPLICATE_RESCORE_ESTIMATE,
   normalizeBody,
   shingles,
   skeletonHash,
@@ -275,9 +277,17 @@ export async function processBatch(
     // Near-duplicates (E2): rows sharing any LSH band with a new prompt.
     // Join on the (band, bucket) PAIRS (unnest pairs them up), not on
     // band = any(...) and bucket = any(...) separately, which would match
-    // a band from one prompt with a bucket from another. The query also
-    // returns the candidate body and the matched band, so a new row is
-    // only re-scored against candidates it actually shares a band with.
+    // a band from one prompt with a bucket from another.
+    //
+    // TWO-STEP candidate fetch (OOM fix, Issue #15 comment 7452009405):
+    // step A selects ONLY id + MinHash signature (+ band/bucket) — never
+    // the body. The old query selected p.body for every prompt in every
+    // matching bucket, which pulled whole prompt bodies into memory and
+    // OOMed the cron once buckets grew. Step B fetches the body only for
+    // candidate ids that pass the MinHash estimate pre-filter, so exact
+    // Jaccard is computed on a small set. The gate itself is unchanged:
+    // estimate >= NEAR_DUPLICATE_RESCORE_ESTIMATE, then exact Jaccard >=
+    // NEAR_DUPLICATE_JACCARD (0.50) on the 5-word skeleton shingle sets.
     const nearIds = new Set<string>();
     const bandPairs: { band: number; bucket: bigint }[] = [];
     for (const p of prepared) for (const b of lshBands(p.sig)) bandPairs.push(b);
@@ -286,21 +296,33 @@ export async function processBatch(
       // postgres.js types do not accept bigint[] as a template parameter,
       // so pass the buckets as text and cast to bigint[] in SQL.
       const buckets = bandPairs.map((b) => b.bucket.toString());
-      const candRows = await tx<{ prompt_id: string; minhash: bigint[]; body: string; band: number; bucket: bigint }[]>`
-        select p.id::text as prompt_id, p.minhash, p.body, l.band, l.bucket from prompts p
+      // Step A: id + signature only, newest candidates first, capped at
+      // 5,000 rows per batch. If the cap is hit the gate only sees the
+      // newest candidates; log a warning so a hot bucket is visible
+      // instead of silently truncated.
+      const candRows = await tx<{ prompt_id: string; minhash: bigint[]; band: number; bucket: bigint }[]>`
+        select p.id::text as prompt_id, p.minhash, l.band, l.bucket from prompts p
         join prompt_lsh l on l.prompt_id = p.id
         join unnest(${bands}::smallint[], ${buckets}::bigint[]) as q(band, bucket)
           on l.band = q.band and l.bucket = q.bucket
         where not p.retired
+        order by p.id desc
+        limit 5000
       `;
+      if (candRows.length >= 5000) {
+        console.warn("ingest lsh candidate cap hit", {
+          batch_id: batchId,
+          category,
+          candidates: candRows.length,
+        });
+      }
       // Dedupe candidates by prompt id; map each (band, bucket) to the
       // candidate ids that share it, so each new row only sees its own
-      // LSH candidates. Bodies are shingled lazily (and memoised) — only
-      // for candidates that pass the MinHash estimate pre-filter.
-      const candById = new Map<string, { sig: bigint[]; body: string }>();
+      // LSH candidates.
+      const candSigById = new Map<string, bigint[]>();
       const candIdsByBand = new Map<string, Set<string>>();
       for (const r of candRows) {
-        if (!candById.has(r.prompt_id)) candById.set(r.prompt_id, { sig: r.minhash, body: r.body });
+        if (!candSigById.has(r.prompt_id)) candSigById.set(r.prompt_id, r.minhash);
         const key = `${r.band}:${r.bucket.toString()}`;
         let ids = candIdsByBand.get(key);
         if (!ids) {
@@ -309,25 +331,55 @@ export async function processBatch(
         }
         ids.add(r.prompt_id);
       }
-      const candShingleCache = new Map<string, string[]>();
-      const candShingles = (id: string, body: string): string[] => {
-        let s = candShingleCache.get(id);
-        if (!s) {
-          s = shingles(skeletonText(normalizeBody(body)));
-          candShingleCache.set(id, s);
-        }
-        return s;
-      };
-      for (const p of prepared) {
+      // MinHash estimate pre-filter (cheap, signature-only): for each new
+      // row, keep only the candidates sharing a band whose estimate is
+      // >= NEAR_DUPLICATE_RESCORE_ESTIMATE. Bodies are fetched (step B)
+      // only for ids that pass for at least one new row.
+      const passingIds = new Set<string>();
+      const candIdsPerRow = new Map<number, Set<string>>();
+      for (let pi = 0; pi < prepared.length; pi++) {
+        const p = prepared[pi];
         const candIds = new Set<string>();
         for (const b of lshBands(p.sig)) {
           for (const id of candIdsByBand.get(`${b.band}:${b.bucket.toString()}`) || []) candIds.add(id);
         }
         if (!candIds.size) continue;
-        const candidates = [...candIds].map((id) => {
-          const c = candById.get(id)!;
-          return { sig: c.sig, shingles: () => candShingles(id, c.body) };
-        });
+        const passing = new Set<string>();
+        for (const id of candIds) {
+          const sig = candSigById.get(id);
+          if (sig && jaccardEstimate(p.sig, sig) >= NEAR_DUPLICATE_RESCORE_ESTIMATE) {
+            passing.add(id);
+            passingIds.add(id);
+          }
+        }
+        if (passing.size) candIdsPerRow.set(pi, passing);
+      }
+      // Step B: fetch bodies only for ids that passed the estimate.
+      const candBodyById = new Map<string, string>();
+      if (passingIds.size) {
+        const passingIdList = [...passingIds];
+        const bodyRows = await tx<{ prompt_id: string; body: string }[]>`
+          select id::text as prompt_id, body from prompts where id = any(${passingIdList}::bigint[])
+        `;
+        for (const r of bodyRows) candBodyById.set(r.prompt_id, r.body);
+      }
+      // Bodies are shingled lazily (and memoised) — only for candidates
+      // that pass the MinHash estimate pre-filter.
+      const candShingleCache = new Map<string, string[]>();
+      const candShingles = (id: string): string[] => {
+        let s = candShingleCache.get(id);
+        if (!s) {
+          s = shingles(skeletonText(normalizeBody(candBodyById.get(id) ?? "")));
+          candShingleCache.set(id, s);
+        }
+        return s;
+      };
+      for (const [pi, passing] of candIdsPerRow) {
+        const p = prepared[pi];
+        const candidates = [...passing].map((id) => ({
+          sig: candSigById.get(id)!,
+          shingles: () => candShingles(id),
+        }));
         if (isNearDuplicate(p.sig, p.skeletonShingles, candidates)) {
           nearIds.add(p.content.toString("hex"));
         }
