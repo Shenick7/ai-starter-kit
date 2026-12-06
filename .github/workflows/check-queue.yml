@@ -1,4 +1,4 @@
-name: insert-wave-262
+name: insert-wave-96
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 262 category rows
+      - name: Insert Wave 96 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 262 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 96 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('kids-birthday-crafts','Kids Birthday Crafts','family','👨‍👩‍👧','1,025 prompts for Kids Birthday Crafts.',6526),
-          ('kids-rainy-day','Kids Rainy Day Activities','more','✨','1,025 prompts for Kids Rainy Day Activities.',6527),
-          ('kids-summer-activities','Kids Summer Activities','more','✨','1,025 prompts for Kids Summer Activities.',6528),
-          ('toddler-food','Toddler Food','food','🍳','1,025 prompts for Toddler Food.',6529),
-          ('baby-food','Baby Food','food','🍳','1,025 prompts for Baby Food.',6530),
-          ('toddler-snacks','Toddler Snacks','food','🍳','1,025 prompts for Toddler Snacks.',6531),
-          ('kids-healthy-eating','Kids Healthy Eating','health-body','💪','1,025 prompts for Kids Healthy Eating.',6532),
-          ('fussy-eater','Fussy Eater','more','✨','1,025 prompts for Fussy Eater.',6533),
-          ('kids-breakfast','Kids Breakfast','more','✨','1,025 prompts for Kids Breakfast.',6534),
-          ('kids-dinner','Kids Dinner','more','✨','1,025 prompts for Kids Dinner.',6535),
-          ('kids-lunch','Kids Lunch','more','✨','1,025 prompts for Kids Lunch.',6536),
-          ('kids-milk','Kids Milk','more','✨','1,025 prompts for Kids Milk.',6537),
-          ('kids-fruits','Kids Fruits','more','✨','1,025 prompts for Kids Fruits.',6538),
-          ('kids-junk-food','Kids Junk Food','food','🍳','1,025 prompts for Kids Junk Food.',6539),
-          ('kids-hydration','Kids Hydration','more','✨','1,025 prompts for Kids Hydration.',6540),
-          ('school-snack-ideas','School Snack Ideas','food','🍳','1,025 prompts for School Snack Ideas.',6541),
-          ('school-water-bottle','School Water Bottle','more','✨','1,025 prompts for School Water Bottle.',6542),
-          ('school-shoes','School Shoes','more','✨','1,025 prompts for School Shoes.',6543),
-          ('school-stationary','School Stationery','more','✨','1,025 prompts for School Stationery.',6544),
-          ('school-projects','School Projects','more','✨','1,025 prompts for School Projects.',6545),
-          ('school-exams','School Exams','learn','📚','1,025 prompts for School Exams.',6546),
-          ('school-results','School Results','more','✨','1,025 prompts for School Results.',6547),
-          ('school-teacher-meeting','School Teacher Meeting','learn','📚','1,025 prompts for School Teacher Meeting.',6548),
-          ('school-bus-safety','School Bus Safety','life','🌱','1,025 prompts for School Bus Safety.',6549),
-          ('school-road-safety','School Road Safety','life','🌱','1,025 prompts for School Road Safety.',6550) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave262_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kids-birthday-crafts','kids-rainy-day','kids-summer-activities','toddler-food','baby-food','toddler-snacks','kids-healthy-eating','fussy-eater','kids-breakfast','kids-dinner','kids-lunch','kids-milk','kids-fruits','kids-junk-food','kids-hydration','school-snack-ideas','school-water-bottle','school-shoes','school-stationary','school-projects','school-exams','school-results','school-teacher-meeting','school-bus-safety','school-road-safety');
+          ('physicist','Physicist','more','✨','1,025 prompts for Physicist.',2376),
+          ('chemist','Chemist','more','✨','1,025 prompts for Chemist.',2377),
+          ('botanist','Botanist','more','✨','1,025 prompts for Botanist.',2378),
+          ('zoologist','Zoologist','more','✨','1,025 prompts for Zoologist.',2379),
+          ('marine-biologist','Marine Biologist','more','✨','1,025 prompts for Marine Biologist.',2380),
+          ('environmental-scientist','Environmental Scientist','health-body','💪','1,025 prompts for Environmental Scientist.',2381),
+          ('food-technologist','Food Technologist','food','🍳','1,025 prompts for Food Technologist.',2382),
+          ('agricultural-scientist','Agricultural Scientist','more','✨','1,025 prompts for Agricultural Scientist.',2383),
+          ('soil-scientist','Soil Scientist','more','✨','1,025 prompts for Soil Scientist.',2384),
+          ('civil-engineer','Civil Engineer','more','✨','1,025 prompts for Civil Engineer.',2385),
+          ('mechanical-engineer','Mechanical Engineer','more','✨','1,025 prompts for Mechanical Engineer.',2386),
+          ('electrical-engineer','Electrical Engineer','home','🏠','1,025 prompts for Electrical Engineer.',2387),
+          ('electronics-engineer','Electronics Engineer','more','✨','1,025 prompts for Electronics Engineer.',2388),
+          ('chemical-engineer','Chemical Engineer','more','✨','1,025 prompts for Chemical Engineer.',2389),
+          ('aerospace-engineer','Aerospace Engineer','more','✨','1,025 prompts for Aerospace Engineer.',2390),
+          ('automobile-engineer','Automobile Engineer','more','✨','1,025 prompts for Automobile Engineer.',2391),
+          ('petroleum-engineer','Petroleum Engineer','life','🌱','1,025 prompts for Petroleum Engineer.',2392),
+          ('mining-engineer','Mining Engineer','more','✨','1,025 prompts for Mining Engineer.',2393),
+          ('textile-engineer','Textile Engineer','more','✨','1,025 prompts for Textile Engineer.',2394),
+          ('industrial-engineer','Industrial Engineer','more','✨','1,025 prompts for Industrial Engineer.',2395),
+          ('architect','Architect','more','✨','1,025 prompts for Architect.',2396),
+          ('interior-architect','Interior Architect','create','🎨','1,025 prompts for Interior Architect.',2397),
+          ('urban-planner','Urban Planner','more','✨','1,025 prompts for Urban Planner.',2398),
+          ('surveyor','Surveyor','more','✨','1,025 prompts for Surveyor.',2399),
+          ('quantity-surveyor','Quantity Surveyor','more','✨','1,025 prompts for Quantity Surveyor.',2400) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave96_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('physicist','chemist','botanist','zoologist','marine-biologist','environmental-scientist','food-technologist','agricultural-scientist','soil-scientist','civil-engineer','mechanical-engineer','electrical-engineer','electronics-engineer','chemical-engineer','aerospace-engineer','automobile-engineer','petroleum-engineer','mining-engineer','textile-engineer','industrial-engineer','architect','interior-architect','urban-planner','surveyor','quantity-surveyor');
           COMMIT;
           EOSQL
