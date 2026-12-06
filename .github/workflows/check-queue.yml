@@ -1,4 +1,4 @@
-name: insert-wave-160
+name: insert-wave-261
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 160 category rows
+      - name: Insert Wave 261 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 160 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 261 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('post-hospital-care','Post-Hospital Care','health-body','💪','1,025 prompts for Post-Hospital Care.',3976),
-          ('physiotherapy','Physiotherapy','more','✨','1,025 prompts for Physiotherapy.',3977),
-          ('speech-therapy','Speech Therapy','more','✨','1,025 prompts for Speech Therapy.',3978),
-          ('rehabilitation','Rehabilitation','more','✨','1,025 prompts for Rehabilitation.',3979),
-          ('bedsores','Bedsores','more','✨','1,025 prompts for Bedsores.',3980),
-          ('cast-care','Cast Care','health-body','💪','1,025 prompts for Cast Care.',3981),
-          ('adult-vaccination','Adult Vaccination','more','✨','1,025 prompts for Adult Vaccination.',3982),
-          ('covid-booster','Covid Booster','more','✨','1,025 prompts for Covid Booster.',3983),
-          ('hpv-vaccine','HPV Vaccine','more','✨','1,025 prompts for HPV Vaccine.',3984),
-          ('blood-test','Blood Tests','more','✨','1,025 prompts for Blood Tests.',3985),
-          ('sugar-test','Sugar Test (Blood Glucose Test)','more','✨','1,025 prompts for Sugar Test (Blood Glucose Test).',3986),
-          ('bp-check','BP Check','more','✨','1,025 prompts for BP Check.',3987),
-          ('thyroid-test','Thyroid Test','health-body','💪','1,025 prompts for Thyroid Test.',3988),
-          ('urine-test','Urine Test','more','✨','1,025 prompts for Urine Test.',3989),
-          ('stool-test','Stool Test','more','✨','1,025 prompts for Stool Test.',3990),
-          ('ecg-test','ECG Test','more','✨','1,025 prompts for ECG Test.',3991),
-          ('x-ray-guide','X-Ray Guide','more','✨','1,025 prompts for X-Ray Guide.',3992),
-          ('ultrasound-scan','Ultrasound Scan','more','✨','1,025 prompts for Ultrasound Scan.',3993),
-          ('mri-scan','MRI Scan','more','✨','1,025 prompts for MRI Scan.',3994),
-          ('ct-scan','CT Scan','more','✨','1,025 prompts for CT Scan.',3995),
-          ('endoscopy','Endoscopy','more','✨','1,025 prompts for Endoscopy.',3996),
-          ('colonoscopy','Colonoscopy','more','✨','1,025 prompts for Colonoscopy.',3997),
-          ('pap-smear','Pap Smear','more','✨','1,025 prompts for Pap Smear.',3998),
-          ('mammogram','Mammogram','more','✨','1,025 prompts for Mammogram.',3999),
-          ('bone-density-test','Bone Density Test','more','✨','1,025 prompts for Bone Density Test.',4000) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave160_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('post-hospital-care','physiotherapy','speech-therapy','rehabilitation','bedsores','cast-care','adult-vaccination','covid-booster','hpv-vaccine','blood-test','sugar-test','bp-check','thyroid-test','urine-test','stool-test','ecg-test','x-ray-guide','ultrasound-scan','mri-scan','ct-scan','endoscopy','colonoscopy','pap-smear','mammogram','bone-density-test');
+          ('kids-hobbies','Kids Hobbies','more','✨','1,025 prompts for Kids Hobbies.',6501),
+          ('kids-reading-habit','Kids Reading Habit','more','✨','1,025 prompts for Kids Reading Habit.',6502),
+          ('kids-storytelling','Kids Storytelling','life','🌱','1,025 prompts for Kids Storytelling.',6503),
+          ('kids-crafts','Kids Crafts','more','✨','1,025 prompts for Kids Crafts.',6504),
+          ('kids-drawing','Kids Drawing','more','✨','1,025 prompts for Kids Drawing.',6505),
+          ('kids-painting','Kids Painting','create','🎨','1,025 prompts for Kids Painting.',6506),
+          ('kids-colouring','Kids Colouring','more','✨','1,025 prompts for Kids Colouring.',6507),
+          ('kids-paper-craft','Kids Paper Craft','more','✨','1,025 prompts for Kids Paper Craft.',6508),
+          ('kids-nature','Kids Nature','more','✨','1,025 prompts for Kids Nature.',6509),
+          ('kids-drama','Kids Drama','more','✨','1,025 prompts for Kids Drama.',6510),
+          ('kids-poetry','Kids Poetry','more','✨','1,025 prompts for Kids Poetry.',6511),
+          ('kids-quiz','Kids Quiz','learn','📚','1,025 prompts for Kids Quiz.',6512),
+          ('kids-train-play','Kids Train Play','more','✨','1,025 prompts for Kids Train Play.',6513),
+          ('kids-doll-play','Kids Doll Play','more','✨','1,025 prompts for Kids Doll Play.',6514),
+          ('kids-car-play','Kids Car Play','life','🌱','1,025 prompts for Kids Car Play.',6515),
+          ('kids-water-play','Kids Water Play','more','✨','1,025 prompts for Kids Water Play.',6516),
+          ('kids-sand-play','Kids Sand Play','more','✨','1,025 prompts for Kids Sand Play.',6517),
+          ('kids-music-play','Kids Music Play','create','🎨','1,025 prompts for Kids Music Play.',6518),
+          ('kids-rhymes','Kids Rhymes','more','✨','1,025 prompts for Kids Rhymes.',6519),
+          ('kids-alphabet','Kids Alphabet','more','✨','1,025 prompts for Kids Alphabet.',6520),
+          ('kids-numbers','Kids Numbers','more','✨','1,025 prompts for Kids Numbers.',6521),
+          ('kids-shapes','Kids Shapes','more','✨','1,025 prompts for Kids Shapes.',6522),
+          ('kids-seasons','Kids Seasons','more','✨','1,025 prompts for Kids Seasons.',6523),
+          ('kids-animals','Kids Animals','more','✨','1,025 prompts for Kids Animals.',6524),
+          ('kids-vegetables','Kids Vegetables','more','✨','1,025 prompts for Kids Vegetables.',6525) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave261_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kids-hobbies','kids-reading-habit','kids-storytelling','kids-crafts','kids-drawing','kids-painting','kids-colouring','kids-paper-craft','kids-nature','kids-drama','kids-poetry','kids-quiz','kids-train-play','kids-doll-play','kids-car-play','kids-water-play','kids-sand-play','kids-music-play','kids-rhymes','kids-alphabet','kids-numbers','kids-shapes','kids-seasons','kids-animals','kids-vegetables');
           COMMIT;
           EOSQL
