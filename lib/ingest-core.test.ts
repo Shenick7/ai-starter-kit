@@ -57,6 +57,7 @@ test("candidate body is only fetched after passing the MinHash estimate", async 
     if (sqlText.includes("from ingest_batches")) return [];
     if (sqlText.includes("from prompt_categories")) return [{ slug: CATEGORY }];
     if (sqlText.includes("pg_advisory_xact_lock")) return [];
+    if (sqlText.includes("set local statement_timeout")) return [];
     if (sqlText.includes("insert into category_quota")) return [];
     if (sqlText.includes("from category_quota")) return [{ next_n: 1 }];
     if (sqlText.includes("content_hash = any")) return [];
