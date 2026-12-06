@@ -1,4 +1,4 @@
-name: insert-wave-259
+name: insert-wave-93
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 259 category rows
+      - name: Insert Wave 93 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 259 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 93 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('memory-habits','Memory Habits','learn','📚','1,025 prompts for Memory Habits.',6451),
-          ('organisation-habits','Organisation Habits','more','✨','1,025 prompts for Organisation Habits.',6452),
-          ('cleaning-habits','Cleaning Habits','more','✨','1,025 prompts for Cleaning Habits.',6453),
-          ('tidiness-habits','Tidiness Habits','more','✨','1,025 prompts for Tidiness Habits.',6454),
-          ('punctuality-habits','Punctuality Habits','more','✨','1,025 prompts for Punctuality Habits.',6455),
-          ('discipline-habits','Discipline Habits','more','✨','1,025 prompts for Discipline Habits.',6456),
-          ('consistency-habits','Consistency Habits','more','✨','1,025 prompts for Consistency Habits.',6457),
-          ('habit-tracker','Habit Tracker','more','✨','1,025 prompts for Habit Tracker.',6458),
-          ('21-day-habit','21-Day Habit Challenge','more','✨','1,025 prompts for 21-Day Habit Challenge.',6459),
-          ('new-year-habits','New Year Habits','more','✨','1,025 prompts for New Year Habits.',6460),
-          ('kids-habits','Kids Habits','more','✨','1,025 prompts for Kids Habits.',6461),
-          ('teen-habits','Teen Habits','more','✨','1,025 prompts for Teen Habits.',6462),
-          ('elder-habits','Elder Habits','family','👨‍👩‍👧','1,025 prompts for Elder Habits.',6463),
-          ('family-habits','Family Habits','family','👨‍👩‍👧','1,025 prompts for Family Habits.',6464),
-          ('meal-time-habits','Meal-Time Habits','more','✨','1,025 prompts for Meal-Time Habits.',6465),
-          ('walking-habit','Walking Habit','more','✨','1,025 prompts for Walking Habit.',6466),
-          ('journaling-habit','Journaling Habit','more','✨','1,025 prompts for Journaling Habit.',6467),
-          ('digital-habits','Digital Habits','more','✨','1,025 prompts for Digital Habits.',6468),
-          ('toddler-tantrums','Toddler Tantrums','more','✨','1,025 prompts for Toddler Tantrums.',6469),
-          ('toddler-sleep','Toddler Sleep','health-body','💪','1,025 prompts for Toddler Sleep.',6470),
-          ('toddler-activities','Toddler Activities','more','✨','1,025 prompts for Toddler Activities.',6471),
-          ('toddler-learning','Toddler Learning','learn','📚','1,025 prompts for Toddler Learning.',6472),
-          ('toddler-safety','Toddler Safety','life','🌱','1,025 prompts for Toddler Safety.',6473),
-          ('toddler-discipline','Toddler Discipline','more','✨','1,025 prompts for Toddler Discipline.',6474),
-          ('toddler-language','Toddler Language','learn','📚','1,025 prompts for Toddler Language.',6475) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave259_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('memory-habits','organisation-habits','cleaning-habits','tidiness-habits','punctuality-habits','discipline-habits','consistency-habits','habit-tracker','21-day-habit','new-year-habits','kids-habits','teen-habits','elder-habits','family-habits','meal-time-habits','walking-habit','journaling-habit','digital-habits','toddler-tantrums','toddler-sleep','toddler-activities','toddler-learning','toddler-safety','toddler-discipline','toddler-language');
+          ('training-manager','Training Manager','sports-fitness','🏅','1,025 prompts for Training Manager.',2301),
+          ('interview-preparation','Interview Preparation','learn','📚','1,025 prompts for Interview Preparation.',2302),
+          ('cv-writing','CV Writing','work','💼','1,025 prompts for CV Writing.',2303),
+          ('resume-writing','Resume Writing','work','💼','1,025 prompts for Resume Writing.',2304),
+          ('cover-letter-writing','Cover Letter Writing','work','💼','1,025 prompts for Cover Letter Writing.',2305),
+          ('linkedin-profile','LinkedIn Profile','more','✨','1,025 prompts for LinkedIn Profile.',2306),
+          ('job-search','Job Search','more','✨','1,025 prompts for Job Search.',2307),
+          ('job-application','Job Application','more','✨','1,025 prompts for Job Application.',2308),
+          ('government-job-preparation','Government Job Preparation','learn','📚','1,025 prompts for Government Job Preparation.',2309),
+          ('career-change','Career Change','work','💼','1,025 prompts for Career Change.',2310),
+          ('first-job-guide','First Job Guide','more','✨','1,025 prompts for First Job Guide.',2311),
+          ('internship-guide','Internship Guide','more','✨','1,025 prompts for Internship Guide.',2312),
+          ('apprenticeship-guide','Apprenticeship Guide','more','✨','1,025 prompts for Apprenticeship Guide.',2313),
+          ('office-etiquette','Office Etiquette','more','✨','1,025 prompts for Office Etiquette.',2314),
+          ('workplace-communication','Workplace Communication','more','✨','1,025 prompts for Workplace Communication.',2315),
+          ('email-etiquette','Email Etiquette','more','✨','1,025 prompts for Email Etiquette.',2316),
+          ('dress-code-work','Work Dress Code','more','✨','1,025 prompts for Work Dress Code.',2317),
+          ('work-life-balance','Work Life Balance','more','✨','1,025 prompts for Work Life Balance.',2318),
+          ('getting-promotion','Getting a Promotion','more','✨','1,025 prompts for Getting a Promotion.',2319),
+          ('appraisal-guide','Appraisal Guide','more','✨','1,025 prompts for Appraisal Guide.',2320),
+          ('salary-slip-reading','Salary Slip Reading','more','✨','1,025 prompts for Salary Slip Reading.',2321),
+          ('notice-period','Notice Period','more','✨','1,025 prompts for Notice Period.',2322),
+          ('resignation-guide','Resignation Guide','more','✨','1,025 prompts for Resignation Guide.',2323),
+          ('joining-letter','Joining Letter','more','✨','1,025 prompts for Joining Letter.',2324),
+          ('offer-letter','Offer Letter','more','✨','1,025 prompts for Offer Letter.',2325) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave93_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('training-manager','interview-preparation','cv-writing','resume-writing','cover-letter-writing','linkedin-profile','job-search','job-application','government-job-preparation','career-change','first-job-guide','internship-guide','apprenticeship-guide','office-etiquette','workplace-communication','email-etiquette','dress-code-work','work-life-balance','getting-promotion','appraisal-guide','salary-slip-reading','notice-period','resignation-guide','joining-letter','offer-letter');
           COMMIT;
           EOSQL
