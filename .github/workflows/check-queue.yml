@@ -1,4 +1,4 @@
-name: insert-wave-94
+name: insert-wave-160
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 94 category rows
+      - name: Insert Wave 160 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 94 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 160 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('background-verification','Background Verification','more','✨','1,025 prompts for Background Verification.',2326),
-          ('probation-period','Probation Period','more','✨','1,025 prompts for Probation Period.',2327),
-          ('night-shift-work','Night Shift Work','more','✨','1,025 prompts for Night Shift Work.',2328),
-          ('shift-work','Shift Work','more','✨','1,025 prompts for Shift Work.',2329),
-          ('overtime-guide','Overtime Guide','more','✨','1,025 prompts for Overtime Guide.',2330),
-          ('leave-application','Leave Application','more','✨','1,025 prompts for Leave Application.',2331),
-          ('work-permit-india','Work Permit in India','more','✨','1,025 prompts for Work Permit in India.',2332),
-          ('part-time-jobs','Part-Time Jobs','create','🎨','1,025 prompts for Part-Time Jobs.',2333),
-          ('weekend-jobs','Weekend Jobs','more','✨','1,025 prompts for Weekend Jobs.',2334),
-          ('event-staff','Event Staff','more','✨','1,025 prompts for Event Staff.',2335),
-          ('promo-staff','Promo Staff','more','✨','1,025 prompts for Promo Staff.',2336),
-          ('survey-agent','Survey Agent','more','✨','1,025 prompts for Survey Agent.',2337),
-          ('mystery-shopper','Mystery Shopper','money','💰','1,025 prompts for Mystery Shopper.',2338),
-          ('pet-sitter','Pet Sitter','life','🌱','1,025 prompts for Pet Sitter.',2339),
-          ('babysitter','Babysitter','health-body','💪','1,025 prompts for Babysitter.',2340),
-          ('home-tutor','Home Tutor','home','🏠','1,025 prompts for Home Tutor.',2341),
-          ('online-tutor','Online Tutor','more','✨','1,025 prompts for Online Tutor.',2342),
-          ('spoken-english-trainer','Spoken English Trainer','learn','📚','1,025 prompts for Spoken English Trainer.',2343),
-          ('computer-trainer','Computer Trainer','more','✨','1,025 prompts for Computer Trainer.',2344),
-          ('driving-instructor','Driving Instructor','life','🌱','1,025 prompts for Driving Instructor.',2345),
-          ('swimming-coach','Swimming Coach','sports-fitness','🏅','1,025 prompts for Swimming Coach.',2346),
-          ('cricket-coach','Cricket Coach','sports-fitness','🏅','1,025 prompts for Cricket Coach.',2347),
-          ('football-coach','Football Coach','sports-fitness','🏅','1,025 prompts for Football Coach.',2348),
-          ('fitness-coach','Fitness Coach','health-body','💪','1,025 prompts for Fitness Coach.',2349),
-          ('dance-coach','Dance Coach','create','🎨','1,025 prompts for Dance Coach.',2350) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave94_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('background-verification','probation-period','night-shift-work','shift-work','overtime-guide','leave-application','work-permit-india','part-time-jobs','weekend-jobs','event-staff','promo-staff','survey-agent','mystery-shopper','pet-sitter','babysitter','home-tutor','online-tutor','spoken-english-trainer','computer-trainer','driving-instructor','swimming-coach','cricket-coach','football-coach','fitness-coach','dance-coach');
+          ('post-hospital-care','Post-Hospital Care','health-body','💪','1,025 prompts for Post-Hospital Care.',3976),
+          ('physiotherapy','Physiotherapy','more','✨','1,025 prompts for Physiotherapy.',3977),
+          ('speech-therapy','Speech Therapy','more','✨','1,025 prompts for Speech Therapy.',3978),
+          ('rehabilitation','Rehabilitation','more','✨','1,025 prompts for Rehabilitation.',3979),
+          ('bedsores','Bedsores','more','✨','1,025 prompts for Bedsores.',3980),
+          ('cast-care','Cast Care','health-body','💪','1,025 prompts for Cast Care.',3981),
+          ('adult-vaccination','Adult Vaccination','more','✨','1,025 prompts for Adult Vaccination.',3982),
+          ('covid-booster','Covid Booster','more','✨','1,025 prompts for Covid Booster.',3983),
+          ('hpv-vaccine','HPV Vaccine','more','✨','1,025 prompts for HPV Vaccine.',3984),
+          ('blood-test','Blood Tests','more','✨','1,025 prompts for Blood Tests.',3985),
+          ('sugar-test','Sugar Test (Blood Glucose Test)','more','✨','1,025 prompts for Sugar Test (Blood Glucose Test).',3986),
+          ('bp-check','BP Check','more','✨','1,025 prompts for BP Check.',3987),
+          ('thyroid-test','Thyroid Test','health-body','💪','1,025 prompts for Thyroid Test.',3988),
+          ('urine-test','Urine Test','more','✨','1,025 prompts for Urine Test.',3989),
+          ('stool-test','Stool Test','more','✨','1,025 prompts for Stool Test.',3990),
+          ('ecg-test','ECG Test','more','✨','1,025 prompts for ECG Test.',3991),
+          ('x-ray-guide','X-Ray Guide','more','✨','1,025 prompts for X-Ray Guide.',3992),
+          ('ultrasound-scan','Ultrasound Scan','more','✨','1,025 prompts for Ultrasound Scan.',3993),
+          ('mri-scan','MRI Scan','more','✨','1,025 prompts for MRI Scan.',3994),
+          ('ct-scan','CT Scan','more','✨','1,025 prompts for CT Scan.',3995),
+          ('endoscopy','Endoscopy','more','✨','1,025 prompts for Endoscopy.',3996),
+          ('colonoscopy','Colonoscopy','more','✨','1,025 prompts for Colonoscopy.',3997),
+          ('pap-smear','Pap Smear','more','✨','1,025 prompts for Pap Smear.',3998),
+          ('mammogram','Mammogram','more','✨','1,025 prompts for Mammogram.',3999),
+          ('bone-density-test','Bone Density Test','more','✨','1,025 prompts for Bone Density Test.',4000) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave160_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('post-hospital-care','physiotherapy','speech-therapy','rehabilitation','bedsores','cast-care','adult-vaccination','covid-booster','hpv-vaccine','blood-test','sugar-test','bp-check','thyroid-test','urine-test','stool-test','ecg-test','x-ray-guide','ultrasound-scan','mri-scan','ct-scan','endoscopy','colonoscopy','pap-smear','mammogram','bone-density-test');
           COMMIT;
           EOSQL
