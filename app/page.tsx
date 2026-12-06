@@ -5,7 +5,7 @@ import { JOBS } from "@/lib/jobs";
 import { GUIDES } from "@/lib/guides";
 import { getEntries, activeSponsor } from "@/lib/db";
 import ToolCard from "@/components/ToolCard";
-import { SignupForm } from "@/components/Forms";
+import { SignupForm, RequestCategoryForm } from "@/components/Forms";
 import JsonLd from "@/components/JsonLd";
 import { itemListJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { FEATURED_PRICE_LABEL, SITE_URL } from "@/lib/util";
@@ -78,6 +78,12 @@ export default async function Home() {
         <h2 id="nl">One AI trick a week. 5 minutes.</h2>
         <p>Every week: one thing you can try with AI in 5 minutes, plus 5 tool picks in one line each. Free, unsubscribe anytime.</p>
         <SignupForm source="home" />
+      </section>
+
+      <section className="signup" aria-labelledby="request-cat" id="request-category">
+        <h2 id="request-cat">Can&apos;t find the category you want?</h2>
+        <p>You ask for it, you get it. Tell us the topic and we&apos;ll build the category — 1,025 prompts, free previews included.</p>
+        <RequestCategoryForm source="home" />
       </section>
 
       <h2 className="sec">Learn the basics</h2>

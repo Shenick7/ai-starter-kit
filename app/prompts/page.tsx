@@ -100,7 +100,7 @@ export default async function PromptsPage({ searchParams }: { searchParams: Prom
       {q.length >= 2 && !limited && (
         <div aria-live="polite">
           <h2 className="sec">Categories</h2>
-          {categoryHits.length === 0 ? <p>No category matches that yet.</p> : (
+          {categoryHits.length === 0 ? <p>No category matches that yet. Can&apos;t find the category you want? <Link href="/#request-category">Request it →</Link></p> : (
             <div className="grid">
               {categoryHits.map((c) => (
                 <article key={c.slug} className="card">

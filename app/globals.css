@@ -45,7 +45,7 @@ form.f input,form.f select,form.f textarea{font:inherit;font-size:16px;padding:1
 .cookiebar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#171717;color:#f9fafb;font-size:14px}.cookiebar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px;flex-wrap:wrap}.cookiebar a{color:var(--accent);font-weight:600}.cookiebar p{margin:0}
 .note{font-size:14px;padding:10px 12px;border-radius:10px}.note.ok{background:#dcfce7;color:#14532d}.note.err{background:#fee2e2;color:#7f1d1d}
 .signup{background:#171717;color:#f9fafb;border:2px solid var(--hard);border-radius:var(--radius);padding:22px;margin:36px 0}.signup h2{margin:0 0 6px;font-size:26px}.signup p{margin:0 0 14px;color:#d1d5db}
-.signup form{display:flex;gap:12px;flex-wrap:wrap}.signup input[type=email]{flex:1 1 220px;min-width:0;font-size:16px;padding:12px 14px;border-radius:var(--radius);border:2px solid var(--hard);box-shadow:var(--shadow)}
+.signup form{display:flex;gap:12px;flex-wrap:wrap}.signup input[type=email], .signup input[type=text]{flex:1 1 220px;min-width:0;font-size:16px;padding:12px 14px;border-radius:var(--radius);border:2px solid var(--hard);box-shadow:var(--shadow)}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:#fff;border:2px solid var(--hard);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}.stat b{display:block;font-size:26px}.stat span{color:var(--muted);font-size:13px}
 footer.ft{background:#171717;color:#a1a1aa;border-top:0;margin-top:56px;padding:36px 0 48px;font-size:14px}footer.ft .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}

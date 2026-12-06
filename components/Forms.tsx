@@ -44,6 +44,22 @@ export function SignupForm({ source = "site" }: { source?: string }) {
   );
 }
 
+export function RequestCategoryForm({ source = "site" }: { source?: string }) {
+  const { s, onSubmit } = useForm("/api/category-requests", "Thanks! Your request is in the queue.");
+  return (
+    <>
+      <form onSubmit={onSubmit} aria-label="Request a category">
+        <input type="text" name="topic" required maxLength={120} placeholder="e.g. weekly meal plans for busy families" aria-label="Category you want" />
+        <input type="hidden" name="source" value={source} />
+        <Hp />
+        <Turnstile />
+        <button className="btn" disabled={s.kind === "busy"}>{s.kind === "busy" ? "Sending…" : "Request this category"}</button>
+      </form>
+      <Status s={s} />
+    </>
+  );
+}
+
 export function SubmitToolForm({ categories }: { categories: { slug: string; label: string }[] }) {
   const { s, onSubmit } = useForm("/api/submit", "Thanks! Your tool is in the review queue.");
   return (
