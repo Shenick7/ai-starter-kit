@@ -1,4 +1,4 @@
-name: insert-wave-263
+name: insert-wave-97
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 263 category rows
+      - name: Insert Wave 97 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 263 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 97 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('school-friends','School Friends','more','✨','1,025 prompts for School Friends.',6551),
-          ('school-study-tips','School Study Tips','more','✨','1,025 prompts for School Study Tips.',6552),
-          ('school-revision','School Revision','more','✨','1,025 prompts for School Revision.',6553),
-          ('school-time-table','School Time Table','more','✨','1,025 prompts for School Time Table.',6554),
-          ('school-holidays','School Holidays','faith','🪔','1,025 prompts for School Holidays.',6555),
-          ('school-fees','School Fees','more','✨','1,025 prompts for School Fees.',6556),
-          ('school-uniform-shopping','School Uniform Shopping','money','💰','1,025 prompts for School Uniform Shopping.',6557),
-          ('school-books','School Books','life','🌱','1,025 prompts for School Books.',6558),
-          ('school-id-card','School ID Card','more','✨','1,025 prompts for School ID Card.',6559),
-          ('kids-first-day-school','First Day of School','more','✨','1,025 prompts for First Day of School.',6560),
-          ('kids-new-school','New School','more','✨','1,025 prompts for New School.',6561),
-          ('kids-school-anxiety','School Anxiety','more','✨','1,025 prompts for School Anxiety.',6562),
-          ('kids-growth','Kids Growth','more','✨','1,025 prompts for Kids Growth.',6563),
-          ('kids-hearing','Kids Hearing','more','✨','1,025 prompts for Kids Hearing.',6564),
-          ('kids-allergies','Kids Allergies','more','✨','1,025 prompts for Kids Allergies.',6565),
-          ('date-night-home','Date Night at Home','home','🏠','1,025 prompts for Date Night at Home.',6566),
-          ('couple-communication','Couple Communication','more','✨','1,025 prompts for Couple Communication.',6567),
-          ('couple-arguments','Couple Arguments','more','✨','1,025 prompts for Couple Arguments.',6568),
-          ('couple-trust','Couple Trust','more','✨','1,025 prompts for Couple Trust.',6569),
-          ('couple-forgiveness','Couple Forgiveness','more','✨','1,025 prompts for Couple Forgiveness.',6570),
-          ('couple-intimacy','Couple Intimacy','more','✨','1,025 prompts for Couple Intimacy.',6571),
-          ('caring-for-parents','Caring for Parents','family','👨‍👩‍👧','1,025 prompts for Caring for Parents.',6572),
-          ('caring-for-mother','Caring for Mother','more','✨','1,025 prompts for Caring for Mother.',6573),
-          ('caring-for-father','Caring for Father','more','✨','1,025 prompts for Caring for Father.',6574),
-          ('old-age-homes','Old Age Homes','home','🏠','1,025 prompts for Old Age Homes.',6575) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave263_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('school-friends','school-study-tips','school-revision','school-time-table','school-holidays','school-fees','school-uniform-shopping','school-books','school-id-card','kids-first-day-school','kids-new-school','kids-school-anxiety','kids-growth','kids-hearing','kids-allergies','date-night-home','couple-communication','couple-arguments','couple-trust','couple-forgiveness','couple-intimacy','caring-for-parents','caring-for-mother','caring-for-father','old-age-homes');
+          ('structural-engineer','Structural Engineer','more','✨','1,025 prompts for Structural Engineer.',2401),
+          ('site-engineer','Site Engineer','more','✨','1,025 prompts for Site Engineer.',2402),
+          ('safety-officer','Safety Officer','life','🌱','1,025 prompts for Safety Officer.',2403),
+          ('quality-inspector','Quality Inspector','more','✨','1,025 prompts for Quality Inspector.',2404),
+          ('production-manager','Production Manager','more','✨','1,025 prompts for Production Manager.',2405),
+          ('plant-manager','Plant Manager','more','✨','1,025 prompts for Plant Manager.',2406),
+          ('operations-manager','Operations Manager','more','✨','1,025 prompts for Operations Manager.',2407),
+          ('supply-chain-manager','Supply Chain Manager','more','✨','1,025 prompts for Supply Chain Manager.',2408),
+          ('logistics-manager','Logistics Manager','more','✨','1,025 prompts for Logistics Manager.',2409),
+          ('warehouse-manager','Warehouse Manager','more','✨','1,025 prompts for Warehouse Manager.',2410),
+          ('tv-producer','TV Producer','more','✨','1,025 prompts for TV Producer.',2411),
+          ('voice-coach','Voice Coach','more','✨','1,025 prompts for Voice Coach.',2412),
+          ('procurement-manager','Procurement Manager','more','✨','1,025 prompts for Procurement Manager.',2413),
+          ('fleet-manager','Fleet Manager','more','✨','1,025 prompts for Fleet Manager.',2414),
+          ('class-6-maths','Class 6 Maths','learn','📚','1,025 prompts for Class 6 Maths.',2415),
+          ('class-6-science','Class 6 Science','learn','📚','1,025 prompts for Class 6 Science.',2416),
+          ('class-6-english','Class 6 English','learn','📚','1,025 prompts for Class 6 English.',2417),
+          ('class-6-social-science','Class 6 Social Science','learn','📚','1,025 prompts for Class 6 Social Science.',2418),
+          ('class-6-hindi','Class 6 Hindi','learn','📚','1,025 prompts for Class 6 Hindi.',2419),
+          ('class-7-maths','Class 7 Maths','learn','📚','1,025 prompts for Class 7 Maths.',2420),
+          ('class-7-science','Class 7 Science','learn','📚','1,025 prompts for Class 7 Science.',2421),
+          ('class-7-english','Class 7 English','learn','📚','1,025 prompts for Class 7 English.',2422),
+          ('class-7-social-science','Class 7 Social Science','learn','📚','1,025 prompts for Class 7 Social Science.',2423),
+          ('class-7-hindi','Class 7 Hindi','learn','📚','1,025 prompts for Class 7 Hindi.',2424),
+          ('class-8-maths','Class 8 Maths','learn','📚','1,025 prompts for Class 8 Maths.',2425) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave97_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('structural-engineer','site-engineer','safety-officer','quality-inspector','production-manager','plant-manager','operations-manager','supply-chain-manager','logistics-manager','warehouse-manager','tv-producer','voice-coach','procurement-manager','fleet-manager','class-6-maths','class-6-science','class-6-english','class-6-social-science','class-6-hindi','class-7-maths','class-7-science','class-7-english','class-7-social-science','class-7-hindi','class-8-maths');
           COMMIT;
           EOSQL
