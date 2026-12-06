@@ -1,4 +1,4 @@
-name: insert-wave-264
+name: insert-wave-98
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 264 category rows
+      - name: Insert Wave 98 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 264 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 98 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('elder-health','Elder Health','health-body','💪','1,025 prompts for Elder Health.',6576),
-          ('elder-medicine','Elder Medicine','family','👨‍👩‍👧','1,025 prompts for Elder Medicine.',6577),
-          ('elder-exercise','Elder Exercise','family','👨‍👩‍👧','1,025 prompts for Elder Exercise.',6578),
-          ('elder-walking','Elder Walking','family','👨‍👩‍👧','1,025 prompts for Elder Walking.',6579),
-          ('elder-sleep','Elder Sleep','health-body','💪','1,025 prompts for Elder Sleep.',6580),
-          ('elder-memory','Elder Memory','learn','📚','1,025 prompts for Elder Memory.',6581),
-          ('elder-loneliness','Elder Loneliness','family','👨‍👩‍👧','1,025 prompts for Elder Loneliness.',6582),
-          ('elder-happiness','Elder Happiness','family','👨‍👩‍👧','1,025 prompts for Elder Happiness.',6583),
-          ('elder-hobbies','Elder Hobbies','family','👨‍👩‍👧','1,025 prompts for Elder Hobbies.',6584),
-          ('elder-reading','Elder Reading','family','👨‍👩‍👧','1,025 prompts for Elder Reading.',6585),
-          ('elder-technology','Elder Technology','family','👨‍👩‍👧','1,025 prompts for Elder Technology.',6586),
-          ('elder-safety-home','Elder Safety at Home','home','🏠','1,025 prompts for Elder Safety at Home.',6587),
-          ('elder-falls','Elder Falls','family','👨‍👩‍👧','1,025 prompts for Elder Falls.',6588),
-          ('elder-bathroom-safety','Elder Bathroom Safety','family','👨‍👩‍👧','1,025 prompts for Elder Bathroom Safety.',6589),
-          ('elder-diet','Elder Diet','health-body','💪','1,025 prompts for Elder Diet.',6590),
-          ('elder-joint-pain','Elder Joint Pain','health-body','💪','1,025 prompts for Elder Joint Pain.',6591),
-          ('elder-hearing','Elder Hearing','family','👨‍👩‍👧','1,025 prompts for Elder Hearing.',6592),
-          ('elder-skin-care','Elder Skin Care','health-body','💪','1,025 prompts for Elder Skin Care.',6593),
-          ('elder-hair-care','Elder Hair Care','health-body','💪','1,025 prompts for Elder Hair Care.',6594),
-          ('elder-foot-care','Elder Foot Care','health-body','💪','1,025 prompts for Elder Foot Care.',6595),
-          ('elder-hydration','Elder Hydration','family','👨‍👩‍👧','1,025 prompts for Elder Hydration.',6596),
-          ('elder-appointments','Elder Doctor Appointments','family','👨‍👩‍👧','1,025 prompts for Elder Doctor Appointments.',6597),
-          ('elder-hospital','Elder Hospital Care','family','👨‍👩‍👧','1,025 prompts for Elder Hospital Care.',6598),
-          ('elder-recovery','Elder Recovery','family','👨‍👩‍👧','1,025 prompts for Elder Recovery.',6599),
-          ('elder-physiotherapy','Elder Physiotherapy','family','👨‍👩‍👧','1,025 prompts for Elder Physiotherapy.',6600) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave264_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('elder-health','elder-medicine','elder-exercise','elder-walking','elder-sleep','elder-memory','elder-loneliness','elder-happiness','elder-hobbies','elder-reading','elder-technology','elder-safety-home','elder-falls','elder-bathroom-safety','elder-diet','elder-joint-pain','elder-hearing','elder-skin-care','elder-hair-care','elder-foot-care','elder-hydration','elder-appointments','elder-hospital','elder-recovery','elder-physiotherapy');
+          ('class-8-science','Class 8 Science','learn','📚','1,025 prompts for Class 8 Science.',2426),
+          ('class-8-english','Class 8 English','learn','📚','1,025 prompts for Class 8 English.',2427),
+          ('class-8-social-science','Class 8 Social Science','learn','📚','1,025 prompts for Class 8 Social Science.',2428),
+          ('class-8-hindi','Class 8 Hindi','learn','📚','1,025 prompts for Class 8 Hindi.',2429),
+          ('class-9-maths','Class 9 Maths','learn','📚','1,025 prompts for Class 9 Maths.',2430),
+          ('class-9-science','Class 9 Science','learn','📚','1,025 prompts for Class 9 Science.',2431),
+          ('class-9-english','Class 9 English','learn','📚','1,025 prompts for Class 9 English.',2432),
+          ('class-9-social-science','Class 9 Social Science','learn','📚','1,025 prompts for Class 9 Social Science.',2433),
+          ('class-9-hindi','Class 9 Hindi','learn','📚','1,025 prompts for Class 9 Hindi.',2434),
+          ('class-10-maths','Class 10 Maths','learn','📚','1,025 prompts for Class 10 Maths.',2435),
+          ('class-10-science','Class 10 Science','learn','📚','1,025 prompts for Class 10 Science.',2436),
+          ('class-10-english','Class 10 English','learn','📚','1,025 prompts for Class 10 English.',2437),
+          ('class-10-social-science','Class 10 Social Science','learn','📚','1,025 prompts for Class 10 Social Science.',2438),
+          ('class-10-hindi','Class 10 Hindi','learn','📚','1,025 prompts for Class 10 Hindi.',2439),
+          ('class-11-physics','Class 11 Physics','learn','📚','1,025 prompts for Class 11 Physics.',2440),
+          ('class-11-chemistry','Class 11 Chemistry','learn','📚','1,025 prompts for Class 11 Chemistry.',2441),
+          ('class-11-biology','Class 11 Biology','learn','📚','1,025 prompts for Class 11 Biology.',2442),
+          ('class-11-maths','Class 11 Maths','learn','📚','1,025 prompts for Class 11 Maths.',2443),
+          ('class-11-accountancy','Class 11 Accountancy','money','💰','1,025 prompts for Class 11 Accountancy.',2444),
+          ('class-11-economics','Class 11 Economics','learn','📚','1,025 prompts for Class 11 Economics.',2445),
+          ('class-11-business-studies','Class 11 Business Studies','work','💼','1,025 prompts for Class 11 Business Studies.',2446),
+          ('class-11-english','Class 11 English','learn','📚','1,025 prompts for Class 11 English.',2447),
+          ('class-11-computer-science','Class 11 Computer Science','learn','📚','1,025 prompts for Class 11 Computer Science.',2448),
+          ('class-11-political-science','Class 11 Political Science','learn','📚','1,025 prompts for Class 11 Political Science.',2449),
+          ('class-11-history','Class 11 History','learn','📚','1,025 prompts for Class 11 History.',2450) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave98_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('class-8-science','class-8-english','class-8-social-science','class-8-hindi','class-9-maths','class-9-science','class-9-english','class-9-social-science','class-9-hindi','class-10-maths','class-10-science','class-10-english','class-10-social-science','class-10-hindi','class-11-physics','class-11-chemistry','class-11-biology','class-11-maths','class-11-accountancy','class-11-economics','class-11-business-studies','class-11-english','class-11-computer-science','class-11-political-science','class-11-history');
           COMMIT;
           EOSQL
