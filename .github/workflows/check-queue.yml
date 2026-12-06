@@ -1,4 +1,4 @@
-name: insert-wave-158
+name: insert-wave-259
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 158 category rows
+      - name: Insert Wave 259 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 158 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 259 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('thyroid-cancer','Thyroid Cancer Awareness','health-body','💪','1,025 prompts for Thyroid Cancer Awareness.',3926),
-          ('kidney-cancer','Kidney Cancer Awareness','more','✨','1,025 prompts for Kidney Cancer Awareness.',3927),
-          ('bladder-cancer','Bladder Cancer Awareness','more','✨','1,025 prompts for Bladder Cancer Awareness.',3928),
-          ('brain-tumour','Brain Tumour Awareness','more','✨','1,025 prompts for Brain Tumour Awareness.',3929),
-          ('bone-cancer','Bone Cancer Awareness','more','✨','1,025 prompts for Bone Cancer Awareness.',3930),
-          ('lymphoma','Lymphoma Awareness','more','✨','1,025 prompts for Lymphoma Awareness.',3931),
-          ('testicular-cancer','Testicular Cancer Awareness','more','✨','1,025 prompts for Testicular Cancer Awareness.',3932),
-          ('hepatitis-a','Hepatitis A','more','✨','1,025 prompts for Hepatitis A.',3933),
-          ('hepatitis-b','Hepatitis B','more','✨','1,025 prompts for Hepatitis B.',3934),
-          ('hepatitis-c','Hepatitis C','more','✨','1,025 prompts for Hepatitis C.',3935),
-          ('chickenpox','Chickenpox','more','✨','1,025 prompts for Chickenpox.',3936),
-          ('measles','Measles','more','✨','1,025 prompts for Measles.',3937),
-          ('mumps','Mumps','more','✨','1,025 prompts for Mumps.',3938),
-          ('rubella','Rubella (German Measles)','more','✨','1,025 prompts for Rubella (German Measles).',3939),
-          ('cholera','Cholera','more','✨','1,025 prompts for Cholera.',3940),
-          ('dysentery','Dysentery','more','✨','1,025 prompts for Dysentery.',3941),
-          ('leptospirosis','Leptospirosis','more','✨','1,025 prompts for Leptospirosis.',3942),
-          ('chikungunya','Chikungunya','more','✨','1,025 prompts for Chikungunya.',3943),
-          ('hiv-aids','HIV & AIDS','more','✨','1,025 prompts for HIV & AIDS.',3944),
-          ('tetanus','Tetanus','more','✨','1,025 prompts for Tetanus.',3945),
-          ('rabies','Rabies','more','✨','1,025 prompts for Rabies.',3946),
-          ('leprosy','Leprosy','more','✨','1,025 prompts for Leprosy.',3947),
-          ('filariasis','Filariasis (Elephantiasis)','more','✨','1,025 prompts for Filariasis (Elephantiasis).',3948),
-          ('shingles','Shingles','more','✨','1,025 prompts for Shingles.',3949),
-          ('dehydration','Dehydration','more','✨','1,025 prompts for Dehydration.',3950) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave158_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('thyroid-cancer','kidney-cancer','bladder-cancer','brain-tumour','bone-cancer','lymphoma','testicular-cancer','hepatitis-a','hepatitis-b','hepatitis-c','chickenpox','measles','mumps','rubella','cholera','dysentery','leptospirosis','chikungunya','hiv-aids','tetanus','rabies','leprosy','filariasis','shingles','dehydration');
+          ('memory-habits','Memory Habits','learn','📚','1,025 prompts for Memory Habits.',6451),
+          ('organisation-habits','Organisation Habits','more','✨','1,025 prompts for Organisation Habits.',6452),
+          ('cleaning-habits','Cleaning Habits','more','✨','1,025 prompts for Cleaning Habits.',6453),
+          ('tidiness-habits','Tidiness Habits','more','✨','1,025 prompts for Tidiness Habits.',6454),
+          ('punctuality-habits','Punctuality Habits','more','✨','1,025 prompts for Punctuality Habits.',6455),
+          ('discipline-habits','Discipline Habits','more','✨','1,025 prompts for Discipline Habits.',6456),
+          ('consistency-habits','Consistency Habits','more','✨','1,025 prompts for Consistency Habits.',6457),
+          ('habit-tracker','Habit Tracker','more','✨','1,025 prompts for Habit Tracker.',6458),
+          ('21-day-habit','21-Day Habit Challenge','more','✨','1,025 prompts for 21-Day Habit Challenge.',6459),
+          ('new-year-habits','New Year Habits','more','✨','1,025 prompts for New Year Habits.',6460),
+          ('kids-habits','Kids Habits','more','✨','1,025 prompts for Kids Habits.',6461),
+          ('teen-habits','Teen Habits','more','✨','1,025 prompts for Teen Habits.',6462),
+          ('elder-habits','Elder Habits','family','👨‍👩‍👧','1,025 prompts for Elder Habits.',6463),
+          ('family-habits','Family Habits','family','👨‍👩‍👧','1,025 prompts for Family Habits.',6464),
+          ('meal-time-habits','Meal-Time Habits','more','✨','1,025 prompts for Meal-Time Habits.',6465),
+          ('walking-habit','Walking Habit','more','✨','1,025 prompts for Walking Habit.',6466),
+          ('journaling-habit','Journaling Habit','more','✨','1,025 prompts for Journaling Habit.',6467),
+          ('digital-habits','Digital Habits','more','✨','1,025 prompts for Digital Habits.',6468),
+          ('toddler-tantrums','Toddler Tantrums','more','✨','1,025 prompts for Toddler Tantrums.',6469),
+          ('toddler-sleep','Toddler Sleep','health-body','💪','1,025 prompts for Toddler Sleep.',6470),
+          ('toddler-activities','Toddler Activities','more','✨','1,025 prompts for Toddler Activities.',6471),
+          ('toddler-learning','Toddler Learning','learn','📚','1,025 prompts for Toddler Learning.',6472),
+          ('toddler-safety','Toddler Safety','life','🌱','1,025 prompts for Toddler Safety.',6473),
+          ('toddler-discipline','Toddler Discipline','more','✨','1,025 prompts for Toddler Discipline.',6474),
+          ('toddler-language','Toddler Language','learn','📚','1,025 prompts for Toddler Language.',6475) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave259_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('memory-habits','organisation-habits','cleaning-habits','tidiness-habits','punctuality-habits','discipline-habits','consistency-habits','habit-tracker','21-day-habit','new-year-habits','kids-habits','teen-habits','elder-habits','family-habits','meal-time-habits','walking-habit','journaling-habit','digital-habits','toddler-tantrums','toddler-sleep','toddler-activities','toddler-learning','toddler-safety','toddler-discipline','toddler-language');
           COMMIT;
           EOSQL
