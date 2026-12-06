@@ -1,4 +1,4 @@
-name: insert-wave-267
+name: insert-wave-167
 
 on:
   workflow_dispatch:
@@ -7,39 +7,39 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 267 category rows
+      - name: Insert Wave 167 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 267 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 167 category rows (25). parent_slug computed by groupForSlug rules.
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('kids-stranger-safety','Kids Stranger Safety','life','🌱','1,025 prompts for Kids Stranger Safety.',6651),
-          ('kids-playground-safety','Kids Playground Safety','life','🌱','1,025 prompts for Kids Playground Safety.',6652),
-          ('kids-cycle-safety','Kids Cycle Safety','life','🌱','1,025 prompts for Kids Cycle Safety.',6653),
-          ('kids-swimming-safety','Kids Swimming Safety','life','🌱','1,025 prompts for Kids Swimming Safety.',6654),
-          ('kids-home-alone','Kids Home Alone','home','🏠','1,025 prompts for Kids Home Alone.',6655),
-          ('kids-medicine-safety','Kids Medicine Safety','life','🌱','1,025 prompts for Kids Medicine Safety.',6656),
-          ('hiring-maid','Hiring a Maid','more','✨','1,025 prompts for Hiring a Maid.',6657),
-          ('maid-management','Maid Management','more','✨','1,025 prompts for Maid Management.',6658),
-          ('cook-hiring','Hiring a Cook','food','🍳','1,025 prompts for Hiring a Cook.',6659),
-          ('driver-hiring','Hiring a Driver','more','✨','1,025 prompts for Hiring a Driver.',6660),
-          ('house-help-etiquette','House Help Etiquette','more','✨','1,025 prompts for House Help Etiquette.',6661),
-          ('paying-domestic-help','Paying Domestic Help','more','✨','1,025 prompts for Paying Domestic Help.',6662),
-          ('domestic-help-leave','Domestic Help Leave','more','✨','1,025 prompts for Domestic Help Leave.',6663),
-          ('house-help-safety','House Help Safety','life','🌱','1,025 prompts for House Help Safety.',6664),
-          ('gardener-hiring','Hiring a Gardener','home','🏠','1,025 prompts for Hiring a Gardener.',6665),
-          ('society-maintenance','Society Maintenance','more','✨','1,025 prompts for Society Maintenance.',6666),
-          ('renting-a-flat','Renting a Flat','more','✨','1,025 prompts for Renting a Flat.',6667),
-          ('saving-electricity-home','Saving Electricity at Home','home','🏠','1,025 prompts for Saving Electricity at Home.',6668),
-          ('saving-water-home','Saving Water at Home','home','🏠','1,025 prompts for Saving Water at Home.',6669),
-          ('led-lighting-home','LED Lighting at Home','home','🏠','1,025 prompts for LED Lighting at Home.',6670),
-          ('fan-usage-tips','Fan Usage Tips','more','✨','1,025 prompts for Fan Usage Tips.',6671),
-          ('ac-usage-tips','AC Usage Tips','more','✨','1,025 prompts for AC Usage Tips.',6672),
-          ('fridge-energy-saving','Fridge Energy Saving','more','✨','1,025 prompts for Fridge Energy Saving.',6673),
-          ('washing-machine-energy','Washing Machine Energy','more','✨','1,025 prompts for Washing Machine Energy.',6674),
-          ('water-saving-bathroom','Water Saving in Bathroom','more','✨','1,025 prompts for Water Saving in Bathroom.',6675) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave267_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('kids-stranger-safety','kids-playground-safety','kids-cycle-safety','kids-swimming-safety','kids-home-alone','kids-medicine-safety','hiring-maid','maid-management','cook-hiring','driver-hiring','house-help-etiquette','paying-domestic-help','domestic-help-leave','house-help-safety','gardener-hiring','society-maintenance','renting-a-flat','saving-electricity-home','saving-water-home','led-lighting-home','fan-usage-tips','ac-usage-tips','fridge-energy-saving','washing-machine-energy','water-saving-bathroom');
+          ('chewing-food-well','Chewing Food Well','food','🍳','1,025 prompts for Chewing Food Well.',4151),
+          ('jaggery-vs-sugar','Jaggery vs Sugar','more','✨','1,025 prompts for Jaggery vs Sugar.',4152),
+          ('ghee-benefits','Ghee Benefits','more','✨','1,025 prompts for Ghee Benefits.',4153),
+          ('stress-management','Stress Management','more','✨','1,025 prompts for Stress Management.',4154),
+          ('anger-management','Anger Management','more','✨','1,025 prompts for Anger Management.',4155),
+          ('loneliness','Loneliness','more','✨','1,025 prompts for Loneliness.',4156),
+          ('burnout-recovery','Burnout Recovery','more','✨','1,025 prompts for Burnout Recovery.',4157),
+          ('exam-stress','Exam Stress','learn','📚','1,025 prompts for Exam Stress.',4158),
+          ('work-stress','Work Stress','more','✨','1,025 prompts for Work Stress.',4159),
+          ('confidence-building','Confidence Building','more','✨','1,025 prompts for Confidence Building.',4160),
+          ('positive-thinking','Positive Thinking','more','✨','1,025 prompts for Positive Thinking.',4161),
+          ('overthinking','Overthinking','more','✨','1,025 prompts for Overthinking.',4162),
+          ('fear-of-failure','Fear of Failure','more','✨','1,025 prompts for Fear of Failure.',4163),
+          ('social-anxiety','Social Anxiety','work','💼','1,025 prompts for Social Anxiety.',4164),
+          ('self-doubt','Self-Doubt','more','✨','1,025 prompts for Self-Doubt.',4165),
+          ('low-mood','Low Mood','more','✨','1,025 prompts for Low Mood.',4166),
+          ('coping-with-change','Coping with Change','more','✨','1,025 prompts for Coping with Change.',4167),
+          ('dealing-with-rejection','Dealing with Rejection','more','✨','1,025 prompts for Dealing with Rejection.',4168),
+          ('jealousy-management','Jealousy Management','more','✨','1,025 prompts for Jealousy Management.',4169),
+          ('self-compassion','Self-Compassion','more','✨','1,025 prompts for Self-Compassion.',4170),
+          ('emotional-resilience','Emotional Resilience','more','✨','1,025 prompts for Emotional Resilience.',4171),
+          ('calming-the-mind','Calming the Mind','more','✨','1,025 prompts for Calming the Mind.',4172),
+          ('mental-clarity','Mental Clarity','health-body','💪','1,025 prompts for Mental Clarity.',4173),
+          ('digital-overload','Digital Overload','more','✨','1,025 prompts for Digital Overload.',4174),
+          ('money-stress','Money Stress','more','✨','1,025 prompts for Money Stress.',4175) ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave167_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('chewing-food-well','jaggery-vs-sugar','ghee-benefits','stress-management','anger-management','loneliness','burnout-recovery','exam-stress','work-stress','confidence-building','positive-thinking','overthinking','fear-of-failure','social-anxiety','self-doubt','low-mood','coping-with-change','dealing-with-rejection','jealousy-management','self-compassion','emotional-resilience','calming-the-mind','mental-clarity','digital-overload','money-stress');
           COMMIT;
           EOSQL
