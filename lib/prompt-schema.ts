@@ -87,3 +87,28 @@ export async function refreshCategoryCounts(sql: Sql): Promise<void> {
     where c.parent_slug is not null and c.slug = s.category
   `;
 }
+
+// Refresh the cached prompt_stats totals from the per-category counts,
+// at most once every 10 minutes (Issue #15 comment 7473696039). The
+// public site reads the cached totals, so without this a finished
+// category stayed invisible until a manual stats refresh. This is cheap
+// (it sums ~7k small category rows, not the ~7M prompt rows — the full
+// refreshPromptStats scan takes ~40s and must never run inside the 60s
+// ingest cron) and exact, because processBatch keeps each category's
+// cached counts fresh. Returns true when the totals were actually
+// updated. The full refreshPromptStats remains the periodic corrector
+// (e.g. after retirements).
+export async function refreshPromptStatsIfStale(sql: Sql): Promise<boolean> {
+  const rows = await sql<{ id: number }[]>`
+    insert into prompt_stats (id, total_count, free_count)
+    select 1, coalesce(sum(prompt_count), 0), coalesce(sum(free_count), 0)
+    from prompt_categories where parent_slug is not null
+    on conflict (id) do update set
+      total_count = excluded.total_count,
+      free_count = excluded.free_count,
+      updated_at = now()
+    where prompt_stats.updated_at < now() - interval '10 minutes'
+    returning id
+  `;
+  return rows.length > 0;
+}

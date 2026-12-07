@@ -9,6 +9,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { processBatch, type Sql } from "./ingest-core";
+import { refreshPromptStatsIfStale } from "./prompt-schema";
 import {
   jaccardEstimate,
   jaccardExact,
@@ -56,6 +57,7 @@ test("candidate body is only fetched after passing the MinHash estimate", async 
   const route = (sqlText: string, values: unknown[]): Record<string, unknown>[] => {
     if (sqlText.includes("from ingest_batches")) return [];
     if (sqlText.includes("from prompt_categories")) return [{ slug: CATEGORY }];
+    if (sqlText.includes("update prompt_categories")) return [];
     if (sqlText.includes("pg_advisory_xact_lock")) return [];
     if (sqlText.includes("set local statement_timeout")) return [];
     if (sqlText.includes("insert into category_quota")) return [];
@@ -109,4 +111,27 @@ test("candidate body is only fetched after passing the MinHash estimate", async 
   // and the new row is accepted, not rejected as a near-duplicate.
   assert.equal(result.accepted, 1);
   assert.deepEqual(result.rejected, {});
+  // The cached per-category counts are refreshed inside the same
+  // transaction, so the category becomes visible without a manual
+  // stats refresh (Issue #15 comment 7473696039).
+  const catUpdate = calls.find((c) => c.sql.includes("update prompt_categories"));
+  assert.ok(catUpdate, "expected the per-category cached-count update to run");
+  assert.ok(catUpdate.params.includes(CATEGORY), "the update must target the batch category");
+  assert.ok(catUpdate.sql.includes("not retired"), "the recompute must exclude retired prompts");
+});
+
+test("refreshPromptStatsIfStale refreshes at most once every 10 minutes", async () => {
+  const issued: string[] = [];
+  const fake = (async (strings: TemplateStringsArray, ..._values: unknown[]) => {
+    issued.push(strings.join("?"));
+    return [{ id: 1 }];
+  }) as unknown as Sql;
+  const refreshed = await refreshPromptStatsIfStale(fake);
+  assert.equal(refreshed, true);
+  assert.equal(issued.length, 1);
+  const q = issued[0];
+  assert.ok(q.includes("insert into prompt_stats"), "must upsert prompt_stats");
+  assert.ok(q.includes("sum(prompt_count)"), "must derive totals from cached category counts");
+  assert.ok(q.includes("interval '10 minutes'"), "must only refresh when stale by 10 minutes");
+  assert.ok(q.includes("prompt_stats.updated_at <"), "guard must read the cached updated_at");
 });
