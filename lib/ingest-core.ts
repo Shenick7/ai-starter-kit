@@ -539,6 +539,23 @@ export async function processBatch(
     await tx`
       update category_quota set next_n = ${nextN} where category = ${category}
     `;
+    // Keep the public predicate fresh (Issue #15 comment 7473696039): the
+    // public site reads the CACHED prompt_count / free_count, so a
+    // category stayed invisible until a manual stats refresh. Recompute
+    // this one category's counts from the prompts table inside the same
+    // transaction — the index on prompts(category, ...) makes this a
+    // small scan, and the recompute (not an increment) is idempotent on
+    // retry.
+    await tx`
+      update prompt_categories c set
+        prompt_count = coalesce(s.n, 0),
+        free_count = coalesce(s.f, 0)
+      from (
+        select count(*)::int as n, count(*) filter (where is_free)::int as f
+        from prompts where not retired and category = ${category}
+      ) s
+      where c.slug = ${category} and c.parent_slug is not null
+    `;
     // Record the batch ONLY here, inside the same transaction. If this
     // transaction commits, the batch is done and a retry returns this row.
     // If it rolls back, no batch row exists and a retry re-processes.

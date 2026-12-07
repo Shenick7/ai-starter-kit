@@ -40,6 +40,7 @@ import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { hasDb, sql } from "@/lib/db";
 import { processBatch, rowsFromJson } from "@/lib/ingest-core";
+import { refreshPromptStatsIfStale } from "@/lib/prompt-schema";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -205,6 +206,17 @@ export async function GET(req: NextRequest) {
       break;
     }
     batches.push(await runOneBatch(db, row));
+  }
+  // Refresh the cached prompt_stats totals (at most once every 10 min,
+  // Issue #15 comment 7473696039) so finished categories become visible
+  // without a manual refresh. Best-effort: a refresh failure must never
+  // fail the cron run — the batches above are already committed.
+  try {
+    if (await refreshPromptStatsIfStale(db)) {
+      console.log("ingest prompt_stats refreshed");
+    }
+  } catch (e) {
+    console.warn("ingest cron prompt_stats refresh skipped", e);
   }
   if (batches.length >= MAX_BATCHES_PER_RUN && stopped !== "claim-error") {
     stopped = "limit";
