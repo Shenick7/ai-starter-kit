@@ -244,6 +244,16 @@ export async function processBatch(
   // to this agent. The ingest_batches row is written at the END of this
   // transaction, so a crash before commit leaves nothing behind.
   const result = await sql.begin(async (tx) => {
+    // Fail fast (Issue #15 comment 7462090384): a slow statement errors as
+    // a handled 500 and the row is retried, instead of the whole function
+    // being killed at 60s and leaving the row 'processing' for 15 minutes.
+    await tx`set local statement_timeout = '20s'`;
+    // Per-batch phase timings (ms), logged once at the end of the batch.
+    // No prompt text is logged.
+    let candidateMs = 0;
+    let bodyMs = 0;
+    let insertMs = 0;
+    let candidateCount = 0;
     await tx`select pg_advisory_xact_lock(hashtext(${category}))`;
     const [q0] = await tx<{ next_n: number }[]>`
       select next_n from category_quota where category = ${category} for update
@@ -300,6 +310,7 @@ export async function processBatch(
       // 5,000 rows per batch. If the cap is hit the gate only sees the
       // newest candidates; log a warning so a hot bucket is visible
       // instead of silently truncated.
+      const candStart = Date.now();
       const candRows = await tx<{ prompt_id: string; minhash: bigint[]; band: number; bucket: bigint }[]>`
         select p.id::text as prompt_id, p.minhash, l.band, l.bucket from prompts p
         join prompt_lsh l on l.prompt_id = p.id
@@ -309,6 +320,8 @@ export async function processBatch(
         order by p.id desc
         limit 5000
       `;
+      candidateMs = Date.now() - candStart;
+      candidateCount = candRows.length;
       if (candRows.length >= 5000) {
         console.warn("ingest lsh candidate cap hit", {
           batch_id: batchId,
@@ -358,9 +371,11 @@ export async function processBatch(
       const candBodyById = new Map<string, string>();
       if (passingIds.size) {
         const passingIdList = [...passingIds];
+        const bodyStart = Date.now();
         const bodyRows = await tx<{ prompt_id: string; body: string }[]>`
           select id::text as prompt_id, body from prompts where id = any(${passingIdList}::bigint[])
         `;
+        bodyMs = Date.now() - bodyStart;
         for (const r of bodyRows) candBodyById.set(r.prompt_id, r.body);
       }
       // Bodies are shingled lazily (and memoised) — only for candidates
@@ -479,6 +494,7 @@ export async function processBatch(
       // per signature. Pass each signature as a text array literal and cast
       // it to bigint[] per row.
       const minhashLiterals = acceptedRows.map((r) => `{${r.sig.map((v) => v.toString()).join(",")}}`);
+      const insertStart = Date.now();
       const inserted = await tx<{ id: string; public_id: string }[]>`
         insert into prompts
           (public_id, category, title, body, use_case, is_free, sort_key, content_hash, skeleton_hash, minhash, source_agent, batch_id)
@@ -497,6 +513,7 @@ export async function processBatch(
         on conflict (content_hash) do nothing
         returning id::text as id, public_id
       `;
+      insertMs = Date.now() - insertStart;
       if (inserted.length) {
         const byPublicId = new Map(acceptedRows.map((r) => [r.publicId, r]));
         const bandArr: number[] = [];
@@ -529,6 +546,15 @@ export async function processBatch(
       insert into ingest_batches (batch_id, agent_id, category, received, accepted, rejected)
       values (${batchId}::uuid, ${agentId}, ${category}, ${rows.length}, ${acceptedRows.length}, ${JSON.stringify(rejected)}::jsonb)
     `;
+    console.log("ingest batch phases", {
+      batch_id: batchId,
+      category,
+      candidate_ms: candidateMs,
+      body_ms: bodyMs,
+      insert_ms: insertMs,
+      candidates: candidateCount,
+      accepted: acceptedRows.length,
+    });
     return {
       batch_id: batchId,
       received: rows.length,
