@@ -50,6 +50,12 @@ export const MAX_ROWS_PER_BATCH = 5_000;
 export const MAX_QUEUE_DEPTH = 10;
 export const RATE_LIMIT_PER_MINUTE = 5;
 
+// Step-A candidate cap (unchanged) and the chunk size for the candidate
+// fetch (Issue #15 comments 7473696039 / 7478881507). The SQL literal
+// `limit 5000` in the step-A query must stay equal to MAX_CANDIDATES.
+export const MAX_CANDIDATES = 5_000;
+export const STEP_A_PAIRS_PER_CHUNK = 1_500;
+
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function secretMatches(provided: string | undefined): boolean {
@@ -302,27 +308,51 @@ export async function processBatch(
     const bandPairs: { band: number; bucket: bigint }[] = [];
     for (const p of prepared) for (const b of lshBands(p.sig)) bandPairs.push(b);
     if (bandPairs.length) {
-      const bands = bandPairs.map((b) => b.band);
-      // postgres.js types do not accept bigint[] as a template parameter,
-      // so pass the buckets as text and cast to bigint[] in SQL.
-      const buckets = bandPairs.map((b) => b.bucket.toString());
       // Step A: id + signature only, newest candidates first, capped at
       // 5,000 rows per batch. If the cap is hit the gate only sees the
       // newest candidates; log a warning so a hot bucket is visible
       // instead of silently truncated.
+      //
+      // CHUNKED (Issue #15 comments 7473696039 / 7478881507): one
+      // statement over all ~10,250 pairs joins ~17M prompt_lsh rows on a
+      // complaint-family batch (1,483x a normal batch) and needs ~380s —
+      // the 20s statement_timeout turns it into "canceling statement due
+      // to statement timeout" (24 parked wave-244 batches). Run the fetch
+      // in ~1,500-pair chunks instead; statement_timeout is per statement
+      // (the tx-level `set local` above), so each chunk gets its own 20s
+      // budget. Merge the chunks in JS, sort newest first, and cap at
+      // 5,000 — the gate sees the same newest-5,000 set as the
+      // single-statement query whenever no chunk overflows its own cap.
       const candStart = Date.now();
-      const candRows = await tx<{ prompt_id: string; minhash: bigint[]; band: number; bucket: bigint }[]>`
-        select p.id::text as prompt_id, p.minhash, l.band, l.bucket from prompts p
-        join prompt_lsh l on l.prompt_id = p.id
-        join unnest(${bands}::smallint[], ${buckets}::bigint[]) as q(band, bucket)
-          on l.band = q.band and l.bucket = q.bucket
-        where not p.retired
-        order by p.id desc
-        limit 5000
-      `;
+      const mergedRows: { prompt_id: string; minhash: bigint[]; band: number; bucket: bigint }[] = [];
+      for (let start = 0; start < bandPairs.length; start += STEP_A_PAIRS_PER_CHUNK) {
+        const chunk = bandPairs.slice(start, start + STEP_A_PAIRS_PER_CHUNK);
+        const bands = chunk.map((b) => b.band);
+        // postgres.js types do not accept bigint[] as a template parameter,
+        // so pass the buckets as text and cast to bigint[] in SQL.
+        const buckets = chunk.map((b) => b.bucket.toString());
+        const chunkRows = await tx<{ prompt_id: string; minhash: bigint[]; band: number; bucket: bigint }[]>`
+          select p.id::text as prompt_id, p.minhash, l.band, l.bucket from prompts p
+          join prompt_lsh l on l.prompt_id = p.id
+          join unnest(${bands}::smallint[], ${buckets}::bigint[]) as q(band, bucket)
+            on l.band = q.band and l.bucket = q.bucket
+          where not p.retired
+          order by p.id desc
+          limit 5000
+        `;
+        mergedRows.push(...chunkRows);
+      }
+      // Newest first across chunks, then the same 5,000 cap as before.
+      // Prompt ids are bigint sequence values; compare numerically.
+      mergedRows.sort((a, b) => {
+        const ai = BigInt(a.prompt_id);
+        const bi = BigInt(b.prompt_id);
+        return ai > bi ? -1 : ai < bi ? 1 : 0;
+      });
+      const candRows = mergedRows.slice(0, MAX_CANDIDATES);
       candidateMs = Date.now() - candStart;
       candidateCount = candRows.length;
-      if (candRows.length >= 5000) {
+      if (mergedRows.length > MAX_CANDIDATES) {
         console.warn("ingest lsh candidate cap hit", {
           batch_id: batchId,
           category,
