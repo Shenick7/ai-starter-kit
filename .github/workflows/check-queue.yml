@@ -1,26 +1,60 @@
-name: "check-queue: range-c-dbcheck-w156"
+name: check-queue
 
-# One-off read-only DB free check for wave 156 (Range C, entries 3876-3900):
-# a slug must be FREE in the DB (prompt_categories 0/0) before dispatch/publish.
-# New rule from the bike-insurance double (8 Dec 2026): wave-file-universe FREE
-# is not enough. Read-only: BEGIN READ ONLY ... ROLLBACK, ON_ERROR_STOP.
-# Uses DATABASE_URL_UNPOOLED (repo secret; masked). Never print the URL.
+# Generic one-off DB runner. Lives on main permanently — dispatch it, never
+# PUT a new workflow file and never push an ops branch again.
+#
+#   gh workflow run check-queue.yml --ref main \
+#     -f label=queue-check \
+#     -f sql='SELECT count(*) FROM ingest_queue WHERE status = '"'"'pending'"'"';' \
+#     -f readonly=true
+#
+# Inputs: label (short tag shown in the run name), sql (one or more
+# statements), readonly (default true: wraps the SQL in BEGIN READ ONLY ...
+# ROLLBACK; pass false for writes such as row inserts or a stats refresh).
+# The SQL runs via psql against DATABASE_URL_UNPOOLED (the repo's only
+# secret; the Neon URL carries the credentials, so no separate password is
+# needed). ON_ERROR_STOP=1 fails the run on the first SQL error.
+
+run-name: "check-queue: ${{ inputs.label }}"
 
 on:
   workflow_dispatch:
+    inputs:
+      label:
+        description: "Short label for this check (shown in the run name)"
+        required: false
+        default: "check"
+        type: string
+      sql:
+        description: "SQL to run (one or more statements)"
+        required: true
+        type: string
+      readonly:
+        description: "Wrap the SQL in BEGIN READ ONLY ... ROLLBACK (true) or run it as a write (false)"
+        required: false
+        default: true
+        type: boolean
 
 jobs:
-  check-free-w156:
+  run-sql:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: DB free check wave 156 (read-only)
-        run: |
-          psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -t -A <<'SQL'
-          BEGIN READ ONLY;
-          SELECT 'cat=' || slug || ' total=' || prompt_count || ' free=' || free_count FROM prompt_categories WHERE slug IN ('fractures','plantar-fasciitis','pcos','menopause','perimenopause','menstrual-health','irregular-periods','period-pain','heavy-periods','pms','endometriosis','fibroids','ovarian-cysts','breast-health','cervical-health','vaginal-health','female-infertility','prostate-health','male-infertility','low-testosterone','erectile-dysfunction','premature-ejaculation','testicular-health','varicocele','andropause') ORDER BY slug;
-          SELECT 'cats_live=' || count(*) FROM prompt_categories WHERE slug IN ('fractures','plantar-fasciitis','pcos','menopause','perimenopause','menstrual-health','irregular-periods','period-pain','heavy-periods','pms','endometriosis','fibroids','ovarian-cysts','breast-health','cervical-health','vaginal-health','female-infertility','prostate-health','male-infertility','low-testosterone','erectile-dysfunction','premature-ejaculation','testicular-health','varicocele','andropause') AND prompt_count > 0;
-          ROLLBACK;
-          SQL
+      - name: Run SQL
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+          SQL_INPUT: ${{ inputs.sql }}
+          READONLY_INPUT: ${{ inputs.readonly }}
+        run: |
+          echo "label: ${{ inputs.label }} | readonly: $READONLY_INPUT"
+          echo "--- SQL ---"
+          printf '%s\n' "$SQL_INPUT"
+          echo "--- result ---"
+          if [ "$READONLY_INPUT" = "true" ]; then
+            {
+              echo "BEGIN READ ONLY;"
+              printf '%s\n' "$SQL_INPUT"
+              echo "ROLLBACK;"
+            } | psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1
+          else
+            printf '%s\n' "$SQL_INPUT" | psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1
+          fi
