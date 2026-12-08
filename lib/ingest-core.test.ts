@@ -15,6 +15,7 @@ import {
   STEP_A_PER_PAIR_CAP,
   STEP_A_MIN_CHUNK,
   HOT_PAIR_ROW_LIMIT,
+  HOT_PAIR_SAMPLE,
   type Sql,
 } from "./ingest-core";
 import { refreshPromptStatsIfStale } from "./prompt-schema";
@@ -30,6 +31,24 @@ import {
 } from "./ingest";
 
 const CATEGORY = "test-category";
+
+// Bodies that pass the quality floor and do not share a 3-word skeleton.
+// Digits all become # in the skeleton, so the unique tokens are letters.
+// A one-token suffix is a near-duplicate and never reaches the LSH fetch.
+function letterToken(n: number): string {
+  const alphabet = "abcdefghijklmnopqrstuvwxyz";
+  let x = n + 1;
+  let s = "";
+  while (x > 0) {
+    s = alphabet[(x - 1) % 26] + s;
+    x = Math.floor((x - 1) / 26);
+  }
+  return `tok${s}`;
+}
+function diverseBody(i: number): string {
+  const middle = Array.from({ length: 20 }, (_, k) => letterToken(i * 20 + k)).join(" ");
+  return `Create a simple checklist for one case with ${middle} and a short plan for each evening.`;
+}
 
 type QueryCall = { sql: string; params: unknown[] };
 
@@ -110,6 +129,7 @@ test("candidate body is only fetched after passing the MinHash estimate", async 
     if (sqlText.includes("set local statement_timeout")) return [];
     if (sqlText.includes("insert into category_quota")) return [];
     if (sqlText.includes("from category_quota")) return [{ next_n: 1 }];
+    if (sqlText.includes("is_free = true") && sqlText.includes("retired = false")) return [];
     if (sqlText.includes("content_hash = any")) return [];
     if (sqlText.includes("skeleton_hash = any")) return [];
     if (isHotProbe(sqlText)) return [];
@@ -165,9 +185,8 @@ test("candidate body is only fetched after passing the MinHash estimate", async 
 
 test("step A candidate fetch is chunked at 1,500 pairs, merged newest-first and capped at 5,000", async () => {
   // 160 new rows x 10 LSH bands = 1,600 pairs -> 2 chunks (1,500 + 100).
-  // The bodies differ only in a trailing "Variation N." token, so rows
-  // 1..159 are in-batch near-duplicates of row 0; that does not matter
-  // here — step A runs on every prepared row before any rejection.
+  // Bodies are distinct, so the in-batch 3-word check keeps every row and
+  // step A still sees all 1,600 pairs.
   const ROWS = 160;
   const sig0 = minhashSignature(shingles(skeletonText(normalizeBody(NEW_BODY))));
   const bands0 = lshBands(sig0);
@@ -214,6 +233,7 @@ test("step A candidate fetch is chunked at 1,500 pairs, merged newest-first and 
     if (sqlText.includes("set local statement_timeout")) return [];
     if (sqlText.includes("insert into category_quota")) return [];
     if (sqlText.includes("from category_quota")) return [{ next_n: 1 }];
+    if (sqlText.includes("is_free = true") && sqlText.includes("retired = false")) return [];
     if (sqlText.includes("content_hash = any")) return [];
     if (sqlText.includes("skeleton_hash = any")) return [];
     if (isHotProbe(sqlText)) return [];
@@ -249,7 +269,9 @@ test("step A candidate fetch is chunked at 1,500 pairs, merged newest-first and 
     const rows: IngestRow[] = Array.from({ length: ROWS }, (_, i) => ({
       category: "",
       title: NEW_TITLE,
-      text: `${NEW_BODY} Variation ${i}.`,
+      // Row 0 keeps NEW_BODY so its signature matches the passing candidate.
+      // The rest are distinct enough to stay under the 3-word near-duplicate gate.
+      text: i === 0 ? NEW_BODY : diverseBody(i),
       useCase: null,
       subTopic: null,
     }));
@@ -300,6 +322,7 @@ function answerBookkeeping(sqlText: string): Record<string, unknown>[] | undefin
   if (sqlText.includes("set local statement_timeout")) return [];
   if (sqlText.includes("insert into category_quota")) return [];
   if (sqlText.includes("from category_quota")) return [{ next_n: 1 }];
+  if (sqlText.includes("is_free = true") && sqlText.includes("retired = false")) return [];
   if (sqlText.includes("content_hash = any")) return [];
   if (sqlText.includes("skeleton_hash = any")) return [];
   if (sqlText.includes("insert into prompts")) return [{ id: "9001", public_id: `${CATEGORY}-00001` }];
@@ -311,7 +334,7 @@ function answerBookkeeping(sqlText: string): Record<string, unknown>[] | undefin
 
 async function withPhases<T>(fn: () => Promise<T>): Promise<{
   result: T;
-  phases?: { hot_pairs_skipped?: number; candidates?: number };
+  phases?: { hot_pairs_sampled?: number; candidates?: number };
   warns: unknown[][];
 }> {
   const logs: unknown[][] = [];
@@ -329,7 +352,7 @@ async function withPhases<T>(fn: () => Promise<T>): Promise<{
     const found = logs.find((entry) => entry[0] === "ingest batch phases");
     return {
       result,
-      phases: found?.[1] as { hot_pairs_skipped?: number; candidates?: number } | undefined,
+      phases: found?.[1] as { hot_pairs_sampled?: number; candidates?: number } | undefined,
       warns,
     };
   } finally {
@@ -338,7 +361,7 @@ async function withPhases<T>(fn: () => Promise<T>): Promise<{
   }
 }
 
-test("hot pairs over 200 rows are skipped, kept pairs are capped at 200, and a cold band still rejects a near-duplicate", async () => {
+test("hot pairs over 200 rows are sampled at 200, kept pairs stay newest-first, and a cold band still rejects a near-duplicate", async () => {
   const newSig = minhashSignature(shingles(skeletonText(normalizeBody(NEW_BODY))));
   const bands = lshBands(newSig);
   const hot = bands[0];
@@ -361,16 +384,22 @@ test("hot pairs over 200 rows are skipped, kept pairs are capped at 200, and a c
     if (isCandidateFetch(sqlText)) {
       const fetchedBands = values[0] as number[];
       const fetchedBuckets = values[1] as string[];
-      assert.equal(values[2], STEP_A_PER_PAIR_CAP, "each kept pair is capped at 200 newest ids");
-      assert.ok(sqlText.includes("order by l.prompt_id desc"), "the cap keeps the newest ids in the pair");
-      assert.ok(sqlText.includes("select distinct"), "duplicate kept pairs are fetched once");
+      assert.ok(sqlText.includes("select distinct"), "duplicate pairs are fetched once");
       assert.ok(!sqlText.includes("p.body"), "step A must not select p.body");
       const keys = fetchedBands.map((band, i) => `${band}:${fetchedBuckets[i]}`);
-      assert.ok(!keys.includes(hotKey), "the hot pair must not be fetched");
-      assert.ok(keys.includes(coldKey), "a cold band is still a candidate source");
-      return [{ prompt_id: "1001", minhash: newSig, band: cold.band, bucket: cold.bucket }];
+      if (sqlText.includes("order by l.prompt_id desc")) {
+        assert.equal(values[2], STEP_A_PER_PAIR_CAP, "each kept pair is capped at 200 newest ids");
+        assert.ok(!keys.includes(hotKey), "the ordered fetch is only the cold pair");
+        assert.ok(keys.includes(coldKey), "a cold band is still a candidate source");
+        return [{ prompt_id: "1001", minhash: newSig, band: cold.band, bucket: cold.bucket, title: NEW_TITLE, category: CATEGORY }];
+      }
+      assert.equal(values[2], HOT_PAIR_SAMPLE, "a hot pair is sampled at 200 index entries");
+      assert.ok(!sqlText.includes("order by"), "a hot sample must not sort the bucket");
+      assert.ok(keys.includes(hotKey), "the hot pair is sampled, not skipped");
+      assert.ok(!keys.includes(coldKey), "the sample fetch is only the hot pair");
+      return [];
     }
-    if (sqlText.includes("where id = any")) return [{ prompt_id: "1001", body: NEW_BODY }];
+    if (sqlText.includes("where id = any")) return [{ prompt_id: "1001", body: NEW_BODY, title: NEW_TITLE, category: CATEGORY }];
     throw new Error(`unexpected query: ${sqlText}`);
   };
 
@@ -381,10 +410,10 @@ test("hot pairs over 200 rows are skipped, kept pairs are capped at 200, and a c
   );
   assert.equal(result.accepted, 0);
   assert.equal(result.rejected["near-duplicate"], 1);
-  assert.equal(phases?.hot_pairs_skipped, 1, "the batch log counts distinct hot pairs");
+  assert.equal(phases?.hot_pairs_sampled, 1, "the batch log counts distinct hot pairs that were sampled");
 });
 
-test("a chunk of only hot pairs does not fetch candidates", async () => {
+test("a chunk of only hot pairs samples them instead of skipping", async () => {
   const calls: QueryCall[] = [];
   const route = (sqlText: string, values: unknown[]): Record<string, unknown>[] => {
     const booked = answerBookkeeping(sqlText);
@@ -394,7 +423,12 @@ test("a chunk of only hot pairs does not fetch candidates", async () => {
       const buckets = values[1] as string[];
       return bands.map((band, i) => ({ band, bucket: buckets[i] }));
     }
-    if (isCandidateFetch(sqlText)) throw new Error("hot pairs must not be fetched");
+    if (isCandidateFetch(sqlText)) {
+      assert.equal(values[2], HOT_PAIR_SAMPLE, "each hot pair is sampled at 200");
+      assert.ok(!sqlText.includes("order by"), "a hot sample must not sort the bucket");
+      assert.ok(!sqlText.includes("p.body"), "step A must not select p.body");
+      return [];
+    }
     if (sqlText.includes("where id = any")) return [];
     throw new Error(`unexpected query: ${sqlText}`);
   };
@@ -404,8 +438,8 @@ test("a chunk of only hot pairs does not fetch candidates", async () => {
       { category: "", title: NEW_TITLE, text: NEW_BODY, useCase: null, subTopic: null },
     ]),
   );
-  assert.equal(calls.filter((c) => isCandidateFetch(c.sql)).length, 0);
-  assert.equal(phases?.hot_pairs_skipped, 10, "one row has 10 bands, all hot");
+  assert.equal(calls.filter((c) => isCandidateFetch(c.sql)).length, 1, "hot pairs are sampled in one fetch");
+  assert.equal(phases?.hot_pairs_sampled, 10, "one row has 10 bands, all hot");
   assert.equal(result.accepted, 1, "exact-hash dedupe still ran; there was no library duplicate");
   assert.deepEqual(result.rejected, {});
 });
@@ -438,7 +472,7 @@ test("a statement timeout halves the chunk down to the 100-pair floor", async ()
   const rows: IngestRow[] = Array.from({ length: ROWS }, (_, i) => ({
     category: "",
     title: NEW_TITLE,
-    text: `${NEW_BODY} Variation ${i}.`,
+    text: diverseBody(i),
     useCase: null,
     subTopic: null,
   }));
@@ -474,7 +508,7 @@ test("a timeout at the 100-pair floor fails the batch without halving", async ()
   const rows: IngestRow[] = Array.from({ length: 10 }, (_, i) => ({
     category: "",
     title: NEW_TITLE,
-    text: `${NEW_BODY} Variation ${i}.`,
+    text: diverseBody(i),
     useCase: null,
     subTopic: null,
   }));
@@ -500,7 +534,7 @@ test("a non-timeout database error is not retried", async () => {
   const rows: IngestRow[] = Array.from({ length: 11 }, (_, i) => ({
     category: "",
     title: NEW_TITLE,
-    text: `${NEW_BODY} Variation ${i}.`,
+    text: diverseBody(i),
     useCase: null,
     subTopic: null,
   }));

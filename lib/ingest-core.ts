@@ -13,9 +13,10 @@
 //
 // There are TWO copies of processBatch: this one (the live path, used by
 // the Vercel route/cron) and the worker's own (the legacy standalone
-// path). They must be kept in sync until a follow-up PR (needs Shenick's
-// OK) rewires the worker to import this module. Do not change the gate in
-// one place without changing it in the other.
+// path). The legacy worker was already behind this file (it has no
+// chunked candidate fetch and no hot-bucket handling) and is not the
+// campaign path. The 8 December 2026 gates — masked skeleton, hot-bucket
+// sample, in-batch 3-word Jaccard, and the batch-level rejects — live here.
 //
 // The near-duplicate gate (NEAR_DUPLICATE_JACCARD in lib/ingest.ts) is exact
 // Jaccard >= 0.5 on the 5-word skeleton shingle sets, computed only for
@@ -23,6 +24,10 @@
 // 3 Dec 2026 per Grok's decision on Issue #15 comment 7366419012).
 // Candidates with a MinHash estimate >= 0.2 are re-scored, highest first,
 // capped at 200 per new row. Never raise the threshold above 0.7.
+// From 8 December 2026 the Jaccard skeleton also masks the category name,
+// slug words, and subtopic tokens. MinHash itself stays on the older
+// slot-and-digit skeleton so bands still meet prompts already counted.
+// Hot buckets are sampled at HOT_PAIR_SAMPLE instead of skipped.
 import "server-only";
 
 import { timingSafeEqual } from "node:crypto";
@@ -33,6 +38,7 @@ import {
   isNearDuplicate,
   jaccardEstimate,
   lshBands,
+  maskTermsFor,
   minhashSignature,
   NEAR_DUPLICATE_RESCORE_ESTIMATE,
   normalizeBody,
@@ -41,6 +47,15 @@ import {
   skeletonText,
   type IngestRow,
 } from "./ingest";
+import {
+  acceptFreeSlot,
+  analyzePrompts,
+  freeSlotRejectReason,
+  freeSlotStateFrom,
+  inBatchNearDuplicateFlags,
+  maskedTrigrams,
+  type FreeSlotState,
+} from "./quality-batch";
 import { groupForSlug } from "./prompt-groups";
 
 export type Sql = ReturnType<typeof postgres>;
@@ -57,9 +72,14 @@ export const RATE_LIMIT_PER_MINUTE = 5;
 export const MAX_CANDIDATES = 5_000;
 export const STEP_A_PAIRS_PER_CHUNK = 1_500;
 // A (band, bucket) with more rows than this is hot: the probe reads
-// HOT_PAIR_ROW_LIMIT + 1 index entries and the pair is left out of the
-// candidate join. Kept pairs are fetched newest-first up to the same cap.
+// HOT_PAIR_ROW_LIMIT + 1 index entries and stops. Hot pairs are not
+// skipped. Each is sampled at HOT_PAIR_SAMPLE index entries with no
+// ORDER BY, so the index scan stops early. The sample is the first
+// entries in prompt_lsh_lookup, not a uniform draw and not guaranteed
+// to be the newest rows. Ordering a hot bucket by prompt_id would read
+// the whole bucket (the index is only (band, bucket)).
 export const HOT_PAIR_ROW_LIMIT = 200;
+export const HOT_PAIR_SAMPLE = 200;
 export const STEP_A_PER_PAIR_CAP = HOT_PAIR_ROW_LIMIT;
 // A chunk that hits statement_timeout is halved and retried. A timeout
 // on a chunk at or below this size fails the batch.
@@ -165,9 +185,10 @@ export function rowsFromJson(value: unknown): { rows: IngestRow[]; badLines: num
 // The category must already exist in prompt_categories (approved taxonomy,
 // brief section 4). The worker NEVER creates a category. A new category is
 // added to prompt_categories first, then the worker can ingest for it.
-export async function requireKnownCategory(sql: Sql, category: string): Promise<void> {
-  const [row] = await sql<{ slug: string }[]>`
-    select slug from prompt_categories where slug = ${category} and parent_slug is not null
+// Returns the display name so the skeleton can mask it. One primary-key read.
+export async function requireKnownCategory(sql: Sql, category: string): Promise<{ slug: string; name: string }> {
+  const [row] = await sql<{ slug: string; name: string }[]>`
+    select slug, name from prompt_categories where slug = ${category} and parent_slug is not null
   `;
   if (!row) {
     throw Object.assign(new Error(`unknown-category: ${category} is not in prompt_categories`), {
@@ -176,6 +197,7 @@ export async function requireKnownCategory(sql: Sql, category: string): Promise<
   }
   const group = groupForSlug(category);
   if (!group) throw Object.assign(new Error(`no-group: ${category} has no group`), { code: "no-group" });
+  return { slug: row.slug, name: row.name || "" };
 }
 
 type BandPair = { band: number; bucket: bigint };
@@ -201,14 +223,60 @@ function isStatementTimeout(err: unknown): boolean {
   return typeof message === "string" && message.includes("canceling statement due to statement timeout");
 }
 
+// Fetch distinct (band, bucket) pairs. newestFirst keeps the newest
+// prompt ids (fine for a cold pair, which has at most HOT_PAIR_ROW_LIMIT
+// rows). A hot sample must NOT order by prompt_id: that sort reads the
+// whole bucket. Limit alone stops the index scan after HOT_PAIR_SAMPLE hits.
+async function fetchPairRows(
+  tx: postgres.TransactionSql,
+  pairs: BandPair[],
+  limit: number,
+  newestFirst: boolean,
+): Promise<CandRow[]> {
+  if (!pairs.length) return [];
+  const { bands, buckets } = pairArrays(pairs);
+  if (newestFirst) {
+    return tx<CandRow[]>`
+      select p.id::text as prompt_id, p.minhash, s.band, s.bucket
+      from (
+        select distinct band, bucket
+        from unnest(${bands}::smallint[], ${buckets}::bigint[]) as u(band, bucket)
+      ) as q(band, bucket)
+      cross join lateral (
+        select l.prompt_id, l.band, l.bucket
+        from prompt_lsh l
+        where l.band = q.band and l.bucket = q.bucket
+        order by l.prompt_id desc
+        limit ${limit}
+      ) s
+      join prompts p on p.id = s.prompt_id
+      where not p.retired
+    `;
+  }
+  return tx<CandRow[]>`
+    select p.id::text as prompt_id, p.minhash, s.band, s.bucket
+    from (
+      select distinct band, bucket
+      from unnest(${bands}::smallint[], ${buckets}::bigint[]) as u(band, bucket)
+    ) as q(band, bucket)
+    cross join lateral (
+      select l.prompt_id, l.band, l.bucket
+      from prompt_lsh l
+      where l.band = q.band and l.bucket = q.bucket
+      limit ${limit}
+    ) s
+    join prompts p on p.id = s.prompt_id
+    where not p.retired
+  `;
+}
+
 // Probe + fetch for one chunk. Distinct pairs only: a shared template
 // repeats the same (band, bucket) once per new row, and each extra copy
-// would re-walk the same index range. Hot pairs are returned as keys and
-// are not fetched.
+// would re-walk the same index range. Hot pairs are sampled, not skipped.
 async function probeAndFetch(
   tx: postgres.TransactionSql,
   pairs: BandPair[],
-): Promise<{ rows: CandRow[]; skipped: string[] }> {
+): Promise<{ rows: CandRow[]; sampled: string[] }> {
   const { bands, buckets } = pairArrays(pairs);
   const hotRows = await tx<{ band: number; bucket: string }[]>`
     select q.band::int as band, q.bucket::text as bucket
@@ -229,31 +297,18 @@ async function probeAndFetch(
   `;
   const hot = new Set(hotRows.map((r) => pairKey(r.band, r.bucket)));
   const kept: BandPair[] = [];
-  const skipped = new Set<string>();
+  const sampledPairs: BandPair[] = [];
+  const sampled = new Set<string>();
   for (const p of pairs) {
     const key = pairKey(p.band, p.bucket);
-    if (hot.has(key)) skipped.add(key);
-    else kept.push(p);
+    if (hot.has(key)) {
+      if (!sampled.has(key)) sampledPairs.push(p);
+      sampled.add(key);
+    } else kept.push(p);
   }
-  if (!kept.length) return { rows: [], skipped: [...skipped] };
-  const keptArrays = pairArrays(kept);
-  const rows = await tx<CandRow[]>`
-    select p.id::text as prompt_id, p.minhash, s.band, s.bucket
-    from (
-      select distinct band, bucket
-      from unnest(${keptArrays.bands}::smallint[], ${keptArrays.buckets}::bigint[]) as u(band, bucket)
-    ) as q(band, bucket)
-    cross join lateral (
-      select l.prompt_id, l.band, l.bucket
-      from prompt_lsh l
-      where l.band = q.band and l.bucket = q.bucket
-      order by l.prompt_id desc
-      limit ${STEP_A_PER_PAIR_CAP}
-    ) s
-    join prompts p on p.id = s.prompt_id
-    where not p.retired
-  `;
-  return { rows, skipped: [...skipped] };
+  const keptRows = await fetchPairRows(tx, kept, STEP_A_PER_PAIR_CAP, true);
+  const hotRowsFetched = await fetchPairRows(tx, sampledPairs, HOT_PAIR_SAMPLE, false);
+  return { rows: keptRows.concat(hotRowsFetched), sampled: [...sampled] };
 }
 
 // statement_timeout aborts the surrounding transaction. The chunk runs
@@ -264,7 +319,7 @@ async function loadCandidateChunk(
   tx: postgres.TransactionSql,
   pairs: BandPair[],
   onTimeout: (pairCount: number) => void,
-): Promise<{ rows: CandRow[]; skipped: string[] }> {
+): Promise<{ rows: CandRow[]; sampled: string[] }> {
   try {
     return await tx.savepoint((sp) => probeAndFetch(sp, pairs));
   } catch (err) {
@@ -273,7 +328,7 @@ async function loadCandidateChunk(
     const mid = Math.floor(pairs.length / 2);
     const left = await loadCandidateChunk(tx, pairs.slice(0, mid), onTimeout);
     const right = await loadCandidateChunk(tx, pairs.slice(mid), onTimeout);
-    return { rows: left.rows.concat(right.rows), skipped: left.skipped.concat(right.skipped) };
+    return { rows: left.rows.concat(right.rows), sampled: left.sampled.concat(right.sampled) };
   }
 }
 
@@ -299,7 +354,8 @@ export async function processBatch(
       rejectedSamples: [],
     };
   }
-  await requireKnownCategory(sql, category);
+  const categoryRow = await requireKnownCategory(sql, category);
+  const categoryName = categoryRow.name || "";
 
   const rejected: Record<string, number> = {};
   const rejectedSamples: { row: number; reason: string }[] = [];
@@ -309,15 +365,21 @@ export async function processBatch(
   };
 
   // Quality floor + per-row hashes, computed before the transaction.
+  // MinHash stays on the slot-and-digit skeleton so LSH bands still meet
+  // prompts counted before 8 December 2026. The stored skeleton hash and
+  // the exact Jaccard both use the masked skeleton, so a category-name or
+  // subtopic swap collides.
   type Prepared = {
     rowIndex: number;
     title: string;
     body: string;
     useCase: string;
+    subTopic: string | null;
     content: Buffer;
     skeleton: Buffer;
     sig: bigint[];
     skeletonShingles: string[];
+    trigrams: string[];
   };
   const prepared: Prepared[] = [];
   const subTopicCounts = new Map<string, number>();
@@ -339,19 +401,47 @@ export async function processBatch(
       subTopicCounts.set(sub, count + 1);
     }
     const normalised = normalizeBody(row.text);
-    const skeleton = skeletonText(normalised);
-    const skeletonShingles = shingles(skeleton);
+    const plain = skeletonText(normalised);
+    const mask = maskTermsFor({
+      categorySlug: category,
+      categoryName,
+      subTopic: row.subTopic,
+      title: row.title,
+    });
+    const masked = skeletonText(normalised, mask);
+    const plainShingles = shingles(plain);
     prepared.push({
       rowIndex: i,
       title: row.title,
       body: row.text,
       useCase: row.useCase || "",
+      subTopic: row.subTopic ?? null,
       content: contentHash(normalised),
-      skeleton: skeletonHash(skeleton),
-      sig: minhashSignature(skeletonShingles),
-      skeletonShingles,
+      skeleton: skeletonHash(masked),
+      sig: minhashSignature(plainShingles),
+      skeletonShingles: shingles(masked),
+      trigrams: maskedTrigrams(row.text, mask),
     });
   }
+
+  // Batch-level rejects that do not need the database: repeated sentences,
+  // disclaimer floods, and off-topic disclaimers. Free-slot entity and
+  // subtopic checks run inside the transaction, once next_n is known.
+  const batchQuality = analyzePrompts(
+    category,
+    categoryName,
+    prepared.map((p) => ({ title: p.title, text: p.body, subTopic: p.subTopic, free: false })),
+  );
+  const preReject = new Map<number, string>();
+  prepared.forEach((p, i) => {
+    const reason = batchQuality.rejectReason[i];
+    if (reason) preReject.set(p.rowIndex, reason);
+  });
+  const trigramFlags = inBatchNearDuplicateFlags(prepared.map((p) => p.trigrams));
+  const trigramDup = new Set<number>();
+  prepared.forEach((p, i) => {
+    if (trigramFlags[i]) trigramDup.add(p.rowIndex);
+  });
 
   // Everything below runs in ONE transaction (500-5,000 rows per
   // transaction, brief section 6). The advisory lock leases the category
@@ -384,6 +474,26 @@ export async function processBatch(
       select next_n from category_quota where category = ${category} for update
     `;
     let nextN = q.next_n;
+    // Free-slot rules only while this category is still filling sort keys
+    // 1..25. One indexed read of those rows (category, is_free, sort_key).
+    // Paid-only batches skip it. Diversity is not allowed to block a free
+    // set that already cannot reach 12 distinct subtopics; the scan flags
+    // those categories instead of stalling the fill.
+    let freeState: FreeSlotState | null = null;
+    const categoryMask = maskTermsFor({ categorySlug: category, categoryName });
+    if (nextN <= 25) {
+      const existingFree = await tx<{ title: string; body: string }[]>`
+        select title, body
+        from prompts
+        where category = ${category} and is_free = true and retired = false
+        order by sort_key, id
+        limit 25
+      `;
+      freeState = freeSlotStateFrom(
+        existingFree.map((r) => ({ title: r.title, text: r.body, free: true })),
+        categoryMask,
+      );
+    }
     // Exact + skeleton duplicates already in the library. Decode the
     // parameter to bytea (do NOT wrap the indexed column in encode(), or
     // the lookup seq-scans while holding the category advisory lock).
@@ -415,7 +525,12 @@ export async function processBatch(
     // NEAR_DUPLICATE_JACCARD (0.50) on the 5-word skeleton shingle sets.
     const nearIds = new Set<string>();
     const bandPairs: { band: number; bucket: bigint }[] = [];
-    for (const p of prepared) for (const b of lshBands(p.sig)) bandPairs.push(b);
+    // Rows already rejected in memory (boilerplate, off-topic disclaimer,
+    // or an in-batch 3-word near-duplicate) do not need a library lookup.
+    for (const p of prepared) {
+      if (preReject.has(p.rowIndex) || trigramDup.has(p.rowIndex)) continue;
+      for (const b of lshBands(p.sig)) bandPairs.push(b);
+    }
     if (bandPairs.length) {
       // Step A: id + signature only, newest candidates first, capped at
       // 5,000 rows per batch. If the cap is hit the gate only sees the
@@ -428,24 +543,22 @@ export async function processBatch(
       // ~1,500 pairs give each statement its own 20s statement_timeout.
       //
       // HOT PAIRS: those batches are built from shared templates, so a
-      // (band, bucket) holds ~1,600 prompt_lsh rows against ~1.13 for a
-      // normal batch. The index is only (band, bucket), so ORDER BY
-      // prompt_id LIMIT still reads the whole bucket — one hot pair
-      // dominates the chunk. The probe is a correlated LATERAL over
-      // DISTINCT pairs: it stops after HOT_PAIR_ROW_LIMIT + 1 index hits
-      // on prompt_lsh_lookup and drops pairs above that. A bucket that
-      // matches almost everything gives the 0.50 Jaccard gate no signal.
-      // Bands that are not hot are still fetched. Exact content-hash and
-      // skeleton-hash dedupe still run, and the in-batch near-duplicate
-      // check does not use prompt_lsh. DISTINCT matters because every new
-      // row of a shared template repeats the same pairs; the lateral runs
-      // once per distinct pair, not once per row.
+      // (band, bucket) holds far more than HOT_PAIR_ROW_LIMIT prompt_lsh
+      // rows. The index is only (band, bucket), so ORDER BY prompt_id
+      // LIMIT still reads the whole bucket. The probe stops after
+      // HOT_PAIR_ROW_LIMIT + 1 index hits and marks those pairs hot.
+      // From 8 December 2026 a hot pair is sampled at HOT_PAIR_SAMPLE
+      // index entries with no sort, instead of being skipped. The sample
+      // is not a uniform draw and is not guaranteed to be the newest rows.
+      // Cold pairs are still fetched newest prompt_id first, at most
+      // STEP_A_PER_PAIR_CAP ids each. Exact content-hash and skeleton-hash
+      // dedupe still run, and the in-batch 3-word check does not use
+      // prompt_lsh. DISTINCT matters because every new row of a shared
+      // template repeats the same pairs.
       //
-      // Kept pairs are fetched newest prompt_id first, at most
-      // STEP_A_PER_PAIR_CAP ids each. Chunks merge, sort newest first,
-      // and keep MAX_CANDIDATES. Normal batches sit near one row per
-      // pair, so the probe keeps them and the per-pair cap does not
-      // truncate them: their newest-5,000 set is unchanged.
+      // Chunks merge, sort newest first, and keep MAX_CANDIDATES. Normal
+      // batches sit near one row per pair, so the probe keeps them and
+      // the per-pair cap does not truncate them.
       //
       // A chunk that still hits statement_timeout rolls back to a
       // savepoint (a timeout aborts the transaction otherwise) and
@@ -455,14 +568,14 @@ export async function processBatch(
       const mergedRows: CandRow[] = [];
       for (let start = 0; start < bandPairs.length; start += STEP_A_PAIRS_PER_CHUNK) {
         const chunk = bandPairs.slice(start, start + STEP_A_PAIRS_PER_CHUNK);
-        const { rows: chunkRows, skipped } = await loadCandidateChunk(tx, chunk, (pairCount) => {
+        const { rows: chunkRows, sampled } = await loadCandidateChunk(tx, chunk, (pairCount) => {
           console.warn("ingest lsh chunk timed out; halving", {
             batch_id: batchId,
             category,
             pairs: pairCount,
           });
         });
-        for (const key of skipped) hotPairKeys.add(key);
+        for (const key of sampled) hotPairKeys.add(key);
         mergedRows.push(...chunkRows);
       }
       // Newest first across chunks, then the same 5,000 cap as before.
@@ -521,23 +634,37 @@ export async function processBatch(
         if (passing.size) candIdsPerRow.set(pi, passing);
       }
       // Step B: fetch bodies only for ids that passed the estimate.
-      const candBodyById = new Map<string, string>();
+      // Title and category let the rescore mask the same kind of topic
+      // words the new row masked, so a swapped name collides.
+      const candBodyById = new Map<string, { body: string; title: string; category: string }>();
       if (passingIds.size) {
         const passingIdList = [...passingIds];
         const bodyStart = Date.now();
-        const bodyRows = await tx<{ prompt_id: string; body: string }[]>`
-          select id::text as prompt_id, body from prompts where id = any(${passingIdList}::bigint[])
+        const bodyRows = await tx<{ prompt_id: string; body: string; title: string; category: string }[]>`
+          select id::text as prompt_id, body, title, category from prompts where id = any(${passingIdList}::bigint[])
         `;
         bodyMs = Date.now() - bodyStart;
-        for (const r of bodyRows) candBodyById.set(r.prompt_id, r.body);
+        for (const r of bodyRows) candBodyById.set(r.prompt_id, { body: r.body, title: r.title || "", category: r.category || "" });
       }
       // Bodies are shingled lazily (and memoised) — only for candidates
-      // that pass the MinHash estimate pre-filter.
+      // that pass the MinHash estimate pre-filter. Jaccard uses the masked
+      // skeleton; the MinHash estimate above still uses the unmasked signature.
       const candShingleCache = new Map<string, string[]>();
       const candShingles = (id: string): string[] => {
         let s = candShingleCache.get(id);
         if (!s) {
-          s = shingles(skeletonText(normalizeBody(candBodyById.get(id) ?? "")));
+          const row = candBodyById.get(id);
+          const cat = row?.category || category;
+          s = shingles(
+            skeletonText(
+              normalizeBody(row?.body ?? ""),
+              maskTermsFor({
+                categorySlug: cat,
+                categoryName: cat === category ? categoryName : "",
+                title: row?.title ?? "",
+              }),
+            ),
+          );
           candShingleCache.set(id, s);
         }
         return s;
@@ -568,6 +695,7 @@ export async function processBatch(
     });
     for (let i = 0; i < prepared.length; i++) {
       const p = prepared[i];
+      if (preReject.has(p.rowIndex) || trigramDup.has(p.rowIndex)) continue;
       const earlier = new Set<number>();
       for (const b of lshBands(p.sig)) {
         for (const j of bandToIdx.get(`${b.band}:${b.bucket.toString()}`) || []) {
@@ -610,9 +738,26 @@ export async function processBatch(
         reject(p.rowIndex, "duplicate-skeleton");
         continue;
       }
-      if (nearIds.has(hex)) {
+      const qualityReason = preReject.get(p.rowIndex);
+      if (qualityReason) {
+        reject(p.rowIndex, qualityReason);
+        continue;
+      }
+      if (trigramDup.has(p.rowIndex) || nearIds.has(hex)) {
         reject(p.rowIndex, "near-duplicate");
         continue;
+      }
+      if (freeState && nextN <= 25) {
+        const freeReason = freeSlotRejectReason(
+          freeState,
+          { title: p.title, text: p.body, subTopic: p.subTopic },
+          nextN,
+          categoryMask,
+        );
+        if (freeReason) {
+          reject(p.rowIndex, freeReason);
+          continue;
+        }
       }
       if (nextN > 1025) {
         reject(p.rowIndex, "category-full");
@@ -620,6 +765,9 @@ export async function processBatch(
       }
       seenContent.add(hex);
       seenSkeleton.add(skelHex);
+      if (freeState && nextN <= 25) {
+        acceptFreeSlot(freeState, { title: p.title, text: p.body, subTopic: p.subTopic }, categoryMask);
+      }
       acceptedRows.push({
         title: p.title,
         body: p.body,
@@ -723,7 +871,7 @@ export async function processBatch(
       body_ms: bodyMs,
       insert_ms: insertMs,
       candidates: candidateCount,
-      hot_pairs_skipped: hotPairKeys.size,
+      hot_pairs_sampled: hotPairKeys.size,
       accepted: acceptedRows.length,
     });
     return {

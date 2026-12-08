@@ -23,6 +23,8 @@ jobs:
         run: npx tsc -p tsconfig.scripts.json --noEmit
       - name: Ingest gate unit tests
         run: npx tsx scripts/check-ingest-gate.ts
+      - name: Batch quality gate unit tests
+        run: npx tsx scripts/check-quality-batch.ts
       - name: Build
         run: npm run build
       - name: Prompt pages and sitemap logic
