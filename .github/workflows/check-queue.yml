@@ -1,4 +1,4 @@
-name: insert-wave-358
+name: insert-wave-359
 
 on:
   workflow_dispatch:
@@ -7,25 +7,40 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 358 category rows
+      - name: Insert Wave 359 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 358 category rows (10). parent_slug via groupForSlug (exact regexes).
+          -- Wave 359 category rows (25). parent_slug via groupForSlug (exact regexes).
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('new-car-blessing-ceremony','New Car Blessing Ceremony','life','🚗','Learn how a new car is blessed before its first drive.',8926),
-          ('potluck-party','Potluck Party','create','🍲','Host a party where every guest brings a dish to share.',8927),
-          ('independence-day-celebration','Independence Day Celebration','more','🇮🇳','Celebrate 15th August with flags, parades and pride.',8928),
-          ('republic-day-celebration','Republic Day Celebration','more','🇮🇳','Learn how India celebrates 26th January every year.',8929),
-          ('teachers-day-celebration','Teachers'' Day Celebration','learn','🍎','Honour teachers on 5th September with gifts and gratitude.',8930),
-          ('mothers-day-celebration','Mothers'' Day Celebration','more','🌸','Celebrate mothers with thoughtful gestures and gifts.',8931),
-          ('fathers-day-celebration','Fathers'' Day Celebration','more','👔','Honour fathers with a special day of thanks.',8932),
-          ('new-year-celebration','New Year Celebration','more','🎆','Ring in the new year with family, food and fireworks.',8933),
-          ('valentines-day-celebration','Valentine''s Day Celebration','more','❤️','Celebrate love on 14th February with simple gestures.',8934),
-          ('surprise-party','Surprise Party','create','🎉','Plan a surprise party without the guest of honour finding out.',8935)
+          ('ev-vehicles','Electric Vehicles','life','🔋','Buying an EV, charging and running costs in India.',8936),
+          ('ferry-travel','Ferry & Boat Travel','travel-trips','⛴️','Ferries, boats and backwater trips in India.',8937),
+          ('trampoline','Trampoline Fun','more','🤸','Trampoline games, safety and bouncing fun.',8938),
+          ('school-admission','School Admission','more','🏫','Nursery to Class 11 admissions, forms and interviews in India.',8939),
+          ('passport-application','Passport Application','travel-trips','🛂','Applying for a passport, documents, appointments and renewals.',8940),
+          ('pan-card-application','PAN Card Application','more','🪪','Applying for a PAN card, corrections and linking it with Aadhaar.',8941),
+          ('aadhaar-card-services','Aadhaar Card Services','life','🪪','Aadhaar enrolment, updates, downloads and corrections.',8942),
+          ('voter-id-application','Voter ID Application','more','🗳️','Applying for a voter ID, corrections and checking your name on the rolls.',8943),
+          ('driving-licence-test','Driving Licence Test','life','🚗','Learner''s licence, driving test and licence renewal in India.',8944),
+          ('rto-services','RTO Services','more','🏛️','Vehicle registration, permits and RTO paperwork, explained simply.',8945),
+          ('train-ticket-booking','Train Ticket Booking','life','🚆','Booking train tickets, Tatkal, refunds and seat choices in India.',8946),
+          ('bus-travel-india','Bus Travel in India','travel-trips','🚌','Booking buses, sleeper choices and long-distance bus trips.',8947),
+          ('electricity-bill-payment','Electricity Bill Payment','home','💡','Paying electricity bills, meter readings and fixing billing errors.',8948),
+          ('gas-cylinder-booking','Gas Cylinder Booking','life','🔥','Booking LPG cylinders, refills, new connections and safety checks.',8949),
+          ('mobile-recharge-plans','Mobile Recharge Plans','more','📱','Choosing recharge plans, data packs and porting your number.',8950),
+          ('broadband-plans','Broadband Plans','more','🌐','Choosing home broadband, Wi-Fi setup and fixing slow internet.',8951),
+          ('dth-recharge','DTH Recharge','more','📺','Recharging DTH, choosing channel packs and fixing signal problems.',8952),
+          ('bank-account-opening','Bank Account Opening','money','🏦','Opening savings accounts, KYC and choosing the right bank.',8953),
+          ('fixed-deposit-basics','Fixed Deposit Basics','more','💰','Fixed deposits, interest rates and choosing the right tenure.',8954),
+          ('mutual-fund-basics','Mutual Fund Basics','more','📈','Mutual funds, SIPs and investing basics for beginners.',8955),
+          ('health-insurance-claims','Health Insurance Claims','money','🏥','Filing health insurance claims, cashless treatment and reimbursements.',8956),
+          ('car-insurance-claims','Car Insurance Claims','money','🚗','Filing car insurance claims after an accident or theft.',8957),
+          ('bike-insurance','Bike Insurance','money','🏍️','Two-wheeler insurance, renewals and claims, explained simply.',8958),
+          ('home-loan-basics','Home Loan Basics','money','🏠','Home loans, EMIs, interest rates and documents for first buyers.',8959),
+          ('ration-card-application','Ration Card Application','more','🍚','Applying for a ration card, adding family members and corrections.',8960)
           ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave358_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('new-car-blessing-ceremony','potluck-party','independence-day-celebration','republic-day-celebration','teachers-day-celebration','mothers-day-celebration','fathers-day-celebration','new-year-celebration','valentines-day-celebration','surprise-party');
+          SELECT 'wave359_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('ev-vehicles','ferry-travel','trampoline','school-admission','passport-application','pan-card-application','aadhaar-card-services','voter-id-application','driving-licence-test','rto-services','train-ticket-booking','bus-travel-india','electricity-bill-payment','gas-cylinder-booking','mobile-recharge-plans','broadband-plans','dth-recharge','bank-account-opening','fixed-deposit-basics','mutual-fund-basics','health-insurance-claims','car-insurance-claims','bike-insurance','home-loan-basics','ration-card-application');
           COMMIT;
           EOSQL
