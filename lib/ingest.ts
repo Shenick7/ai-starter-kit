@@ -54,114 +54,11 @@ export function normalizeBody(body: string): string {
   return collapsed.replace(/[\p{P}\p{S}]/gu, (ch) => (ch === "[" || ch === "]" ? ch : "")).replace(/\s+/g, " ").trim();
 }
 
-// Words that carry no topic. Never masked as a category, slug, or subtopic
-// token, and never treated as an entity.
-export const FUNCTION_WORDS = new Set([
-  "a", "an", "the", "and", "or", "of", "for", "to", "in", "on", "with", "from",
-  "by", "at", "as", "into", "over", "per", "via", "vs", "your", "you", "our",
-  "their", "its", "this", "that", "these", "those", "are", "was", "were", "have",
-  "has", "will", "can", "not", "but", "who", "all", "any", "each", "how", "what",
-  "when", "where", "why", "which", "than", "then", "them", "they", "been", "being",
-]);
-
-// Title words that name the output shape, not the subject. Masking them would
-// collapse unrelated prompts that merely share a format ("weekly plan").
-export const GENERIC_TITLE_WORDS = new Set([
-  "plan", "plans", "guide", "guides", "checklist", "checklists", "simple", "weekly",
-  "daily", "tips", "ideas", "steps", "list", "lists", "draft", "template", "script",
-  "email", "letter", "short", "best", "easy", "home", "make", "write", "create",
-  "explain", "show", "give", "help", "using", "based", "about", "quick", "basic",
-  "complete", "practical", "beginner", "family", "people", "person", "india",
-  "indian", "city", "local", "online", "free", "small", "large", "long", "note",
-  "notes", "overview", "introduction", "example", "examples", "routine", "schedule",
-  "menu", "budget", "questions", "question", "strategy", "caption", "message",
-  "speech", "agenda", "review", "analysis", "comparison", "outline", "summary",
-  "report", "proposal", "itinerary", "workout", "recipe", "recipes", "story",
-  "advice", "general", "information", "please", "kindly", "need", "want", "like",
-  "just", "also", "more", "other", "another", "first", "second", "next", "last",
-  "many", "much", "very", "today", "week", "weeks", "month", "year", "time",
-  "thing", "things", "item", "items", "step", "part", "parts", "area", "type",
-  "good", "right", "full", "half", "whole", "before", "after", "during", "while",
-  "within", "under", "without", "again", "only", "here", "there", "across",
-]);
-
-// Cap so a long title cannot blank the skeleton down to nothing.
-export const MAX_TITLE_MASK_TOKENS = 6;
-
-export type MaskTermInput = {
-  categorySlug?: string | null;
-  categoryName?: string | null;
-  subTopic?: string | null;
-  title?: string | null;
-};
-
-// Terms whose removal makes a category-name swap or a subtopic swap share a
-// skeleton. Slug hyphens are turned into spaces first: normalizeBody strips
-// punctuation, so "north-indian-food" would otherwise become one token.
-export function maskTermsFor(parts: MaskTermInput): string[] {
-  const terms = new Set<string>();
-  const add = (raw: string | null | undefined, mode: "category" | "subtopic" | "title") => {
-    const norm = normalizeBody((raw || "").replace(/[-_]+/g, " "));
-    if (!norm) return;
-    const words = norm.split(" ").filter(Boolean);
-    if (mode !== "title" && words.length >= 2) terms.add(words.join(" "));
-    const picked: string[] = [];
-    const minLen = mode === "title" ? 4 : 3;
-    for (const w of words) {
-      if (w.length < minLen) continue;
-      if (FUNCTION_WORDS.has(w)) continue;
-      if (mode === "title" && GENERIC_TITLE_WORDS.has(w)) continue;
-      picked.push(w);
-    }
-    if (mode === "title") {
-      picked.sort((a, b) => b.length - a.length);
-      for (const w of picked.slice(0, MAX_TITLE_MASK_TOKENS)) terms.add(w);
-    } else {
-      for (const w of picked) terms.add(w);
-    }
-  };
-  add(parts.categorySlug, "category");
-  add(parts.categoryName, "category");
-  add(parts.subTopic, "subtopic");
-  add(parts.title, "title");
-  return [...terms];
-}
-
 // Skeleton: the normalised body with the text inside every [ ] replaced by
-// [] and every digit replaced by #. From 8 December 2026, new ingests also
-// pass maskTermsFor() so the category name, its slug words, and obvious
-// subtopic tokens are replaced by [] too. A swapped topic word then shares
-// a skeleton. Callers that omit maskTerms keep the older mask (slots and
-// digits only), which is what prompts counted before that date used.
-export function skeletonText(normalised: string, maskTerms: readonly string[] = []): string {
-  const slotted = normalised.replace(/\[[^\]]*\]/g, "[]").replace(/[0-9]/g, "#");
-  if (maskTerms.length === 0) return slotted;
-  const phrases = [...new Set(maskTerms.map((t) => t.trim().toLowerCase()).filter((t) => t.length >= 3))].sort(
-    (a, b) => b.length - a.length,
-  );
-  const words = slotted.split(" ").filter((w) => w.length > 0);
-  const used = Array<boolean>(words.length).fill(false);
-  for (const phrase of phrases) {
-    const pw = phrase.split(" ").filter(Boolean);
-    if (pw.length === 0) continue;
-    for (let i = 0; i + pw.length <= words.length; i++) {
-      let ok = true;
-      for (let k = 0; k < pw.length; k++) {
-        if (used[i + k] || words[i + k] !== pw[k]) {
-          ok = false;
-          break;
-        }
-      }
-      if (!ok) continue;
-      for (let k = 0; k < pw.length; k++) used[i + k] = true;
-    }
-  }
-  const out: string[] = [];
-  for (let i = 0; i < words.length; i++) {
-    if (!used[i]) out.push(words[i]);
-    else if (i === 0 || !used[i - 1]) out.push("[]");
-  }
-  return out.join(" ");
+// [] and every digit replaced by #. Templates that differ only by a swapped
+// slot or number share a skeleton.
+export function skeletonText(normalised: string): string {
+  return normalised.replace(/\[[^\]]*\]/g, "[]").replace(/[0-9]/g, "#");
 }
 
 export function contentHash(normalised: string): Buffer {
