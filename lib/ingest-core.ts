@@ -51,10 +51,19 @@ export const MAX_QUEUE_DEPTH = 10;
 export const RATE_LIMIT_PER_MINUTE = 5;
 
 // Step-A candidate cap (unchanged) and the chunk size for the candidate
-// fetch (Issue #15 comments 7473696039 / 7478881507). The SQL literal
-// `limit 5000` in the step-A query must stay equal to MAX_CANDIDATES.
+// fetch (Issue #15 comments 7473696039 / 7478881507). MAX_CANDIDATES is
+// applied in JS after chunks are merged newest-prompt-id first. It is
+// not a SQL literal.
 export const MAX_CANDIDATES = 5_000;
 export const STEP_A_PAIRS_PER_CHUNK = 1_500;
+// A (band, bucket) with more rows than this is hot: the probe reads
+// HOT_PAIR_ROW_LIMIT + 1 index entries and the pair is left out of the
+// candidate join. Kept pairs are fetched newest-first up to the same cap.
+export const HOT_PAIR_ROW_LIMIT = 200;
+export const STEP_A_PER_PAIR_CAP = HOT_PAIR_ROW_LIMIT;
+// A chunk that hits statement_timeout is halved and retried. A timeout
+// on a chunk at or below this size fails the batch.
+export const STEP_A_MIN_CHUNK = 100;
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -169,6 +178,105 @@ export async function requireKnownCategory(sql: Sql, category: string): Promise<
   if (!group) throw Object.assign(new Error(`no-group: ${category} has no group`), { code: "no-group" });
 }
 
+type BandPair = { band: number; bucket: bigint };
+type CandRow = { prompt_id: string; minhash: bigint[]; band: number; bucket: bigint };
+
+function pairKey(band: unknown, bucket: unknown): string {
+  return `${Number(band)}:${String(bucket)}`;
+}
+
+function pairArrays(pairs: BandPair[]): { bands: number[]; buckets: string[] } {
+  return {
+    bands: pairs.map((b) => b.band),
+    buckets: pairs.map((b) => b.bucket.toString()),
+  };
+}
+
+// Postgres cancels the statement with this message when statement_timeout
+// fires (SQLSTATE 57014). A user cancel uses the same SQLSTATE and a
+// different message, and must not be retried.
+function isStatementTimeout(err: unknown): boolean {
+  if (!err || typeof err !== "object" || !("message" in err)) return false;
+  const message = (err as { message: unknown }).message;
+  return typeof message === "string" && message.includes("canceling statement due to statement timeout");
+}
+
+// Probe + fetch for one chunk. Distinct pairs only: a shared template
+// repeats the same (band, bucket) once per new row, and each extra copy
+// would re-walk the same index range. Hot pairs are returned as keys and
+// are not fetched.
+async function probeAndFetch(
+  tx: postgres.TransactionSql,
+  pairs: BandPair[],
+): Promise<{ rows: CandRow[]; skipped: string[] }> {
+  const { bands, buckets } = pairArrays(pairs);
+  const hotRows = await tx<{ band: number; bucket: string }[]>`
+    select q.band::int as band, q.bucket::text as bucket
+    from (
+      select distinct band, bucket
+      from unnest(${bands}::smallint[], ${buckets}::bigint[]) as u(band, bucket)
+    ) as q(band, bucket)
+    cross join lateral (
+      select count(*)::int as n
+      from (
+        select 1
+        from prompt_lsh l
+        where l.band = q.band and l.bucket = q.bucket
+        limit ${HOT_PAIR_ROW_LIMIT + 1}
+      ) hit
+    ) c
+    where c.n > ${HOT_PAIR_ROW_LIMIT}
+  `;
+  const hot = new Set(hotRows.map((r) => pairKey(r.band, r.bucket)));
+  const kept: BandPair[] = [];
+  const skipped = new Set<string>();
+  for (const p of pairs) {
+    const key = pairKey(p.band, p.bucket);
+    if (hot.has(key)) skipped.add(key);
+    else kept.push(p);
+  }
+  if (!kept.length) return { rows: [], skipped: [...skipped] };
+  const keptArrays = pairArrays(kept);
+  const rows = await tx<CandRow[]>`
+    select p.id::text as prompt_id, p.minhash, s.band, s.bucket
+    from (
+      select distinct band, bucket
+      from unnest(${keptArrays.bands}::smallint[], ${keptArrays.buckets}::bigint[]) as u(band, bucket)
+    ) as q(band, bucket)
+    cross join lateral (
+      select l.prompt_id, l.band, l.bucket
+      from prompt_lsh l
+      where l.band = q.band and l.bucket = q.bucket
+      order by l.prompt_id desc
+      limit ${STEP_A_PER_PAIR_CAP}
+    ) s
+    join prompts p on p.id = s.prompt_id
+    where not p.retired
+  `;
+  return { rows, skipped: [...skipped] };
+}
+
+// statement_timeout aborts the surrounding transaction. The chunk runs
+// inside a savepoint so a timeout rolls back only that attempt; the
+// halves then run as their own savepoints. At or below STEP_A_MIN_CHUNK
+// the timeout is fatal.
+async function loadCandidateChunk(
+  tx: postgres.TransactionSql,
+  pairs: BandPair[],
+  onTimeout: (pairCount: number) => void,
+): Promise<{ rows: CandRow[]; skipped: string[] }> {
+  try {
+    return await tx.savepoint((sp) => probeAndFetch(sp, pairs));
+  } catch (err) {
+    if (!isStatementTimeout(err) || pairs.length <= STEP_A_MIN_CHUNK) throw err;
+    onTimeout(pairs.length);
+    const mid = Math.floor(pairs.length / 2);
+    const left = await loadCandidateChunk(tx, pairs.slice(0, mid), onTimeout);
+    const right = await loadCandidateChunk(tx, pairs.slice(mid), onTimeout);
+    return { rows: left.rows.concat(right.rows), skipped: left.skipped.concat(right.skipped) };
+  }
+}
+
 export async function processBatch(
   sql: Sql,
   batchId: string,
@@ -260,6 +368,7 @@ export async function processBatch(
     let bodyMs = 0;
     let insertMs = 0;
     let candidateCount = 0;
+    const hotPairKeys = new Set<string>();
     await tx`select pg_advisory_xact_lock(hashtext(${category}))`;
     const [q0] = await tx<{ next_n: number }[]>`
       select next_n from category_quota where category = ${category} for update
@@ -310,36 +419,50 @@ export async function processBatch(
     if (bandPairs.length) {
       // Step A: id + signature only, newest candidates first, capped at
       // 5,000 rows per batch. If the cap is hit the gate only sees the
-      // newest candidates; log a warning so a hot bucket is visible
+      // newest candidates; log a warning so a saturated bucket is visible
       // instead of silently truncated.
       //
       // CHUNKED (Issue #15 comments 7473696039 / 7478881507): one
-      // statement over all ~10,250 pairs joins ~17M prompt_lsh rows on a
-      // complaint-family batch (1,483x a normal batch) and needs ~380s —
-      // the 20s statement_timeout turns it into "canceling statement due
-      // to statement timeout" (24 parked wave-244 batches). Run the fetch
-      // in ~1,500-pair chunks instead; statement_timeout is per statement
-      // (the tx-level `set local` above), so each chunk gets its own 20s
-      // budget. Merge the chunks in JS, sort newest first, and cap at
-      // 5,000 — the gate sees the same newest-5,000 set as the
-      // single-statement query whenever no chunk overflows its own cap.
+      // statement over all ~10,250 pairs on a complaint-family batch
+      // joined ~17M prompt_lsh rows and needed ~380s. Chunks of
+      // ~1,500 pairs give each statement its own 20s statement_timeout.
+      //
+      // HOT PAIRS: those batches are built from shared templates, so a
+      // (band, bucket) holds ~1,600 prompt_lsh rows against ~1.13 for a
+      // normal batch. The index is only (band, bucket), so ORDER BY
+      // prompt_id LIMIT still reads the whole bucket — one hot pair
+      // dominates the chunk. The probe is a correlated LATERAL over
+      // DISTINCT pairs: it stops after HOT_PAIR_ROW_LIMIT + 1 index hits
+      // on prompt_lsh_lookup and drops pairs above that. A bucket that
+      // matches almost everything gives the 0.50 Jaccard gate no signal.
+      // Bands that are not hot are still fetched. Exact content-hash and
+      // skeleton-hash dedupe still run, and the in-batch near-duplicate
+      // check does not use prompt_lsh. DISTINCT matters because every new
+      // row of a shared template repeats the same pairs; the lateral runs
+      // once per distinct pair, not once per row.
+      //
+      // Kept pairs are fetched newest prompt_id first, at most
+      // STEP_A_PER_PAIR_CAP ids each. Chunks merge, sort newest first,
+      // and keep MAX_CANDIDATES. Normal batches sit near one row per
+      // pair, so the probe keeps them and the per-pair cap does not
+      // truncate them: their newest-5,000 set is unchanged.
+      //
+      // A chunk that still hits statement_timeout rolls back to a
+      // savepoint (a timeout aborts the transaction otherwise) and
+      // retries each half, down to STEP_A_MIN_CHUNK. A timeout on a
+      // chunk that small fails the batch.
       const candStart = Date.now();
-      const mergedRows: { prompt_id: string; minhash: bigint[]; band: number; bucket: bigint }[] = [];
+      const mergedRows: CandRow[] = [];
       for (let start = 0; start < bandPairs.length; start += STEP_A_PAIRS_PER_CHUNK) {
         const chunk = bandPairs.slice(start, start + STEP_A_PAIRS_PER_CHUNK);
-        const bands = chunk.map((b) => b.band);
-        // postgres.js types do not accept bigint[] as a template parameter,
-        // so pass the buckets as text and cast to bigint[] in SQL.
-        const buckets = chunk.map((b) => b.bucket.toString());
-        const chunkRows = await tx<{ prompt_id: string; minhash: bigint[]; band: number; bucket: bigint }[]>`
-          select p.id::text as prompt_id, p.minhash, l.band, l.bucket from prompts p
-          join prompt_lsh l on l.prompt_id = p.id
-          join unnest(${bands}::smallint[], ${buckets}::bigint[]) as q(band, bucket)
-            on l.band = q.band and l.bucket = q.bucket
-          where not p.retired
-          order by p.id desc
-          limit 5000
-        `;
+        const { rows: chunkRows, skipped } = await loadCandidateChunk(tx, chunk, (pairCount) => {
+          console.warn("ingest lsh chunk timed out; halving", {
+            batch_id: batchId,
+            category,
+            pairs: pairCount,
+          });
+        });
+        for (const key of skipped) hotPairKeys.add(key);
         mergedRows.push(...chunkRows);
       }
       // Newest first across chunks, then the same 5,000 cap as before.
@@ -600,6 +723,7 @@ export async function processBatch(
       body_ms: bodyMs,
       insert_ms: insertMs,
       candidates: candidateCount,
+      hot_pairs_skipped: hotPairKeys.size,
       accepted: acceptedRows.length,
     });
     return {
