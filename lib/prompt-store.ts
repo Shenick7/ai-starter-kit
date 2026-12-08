@@ -1,7 +1,8 @@
 import "server-only";
 import { hasDb, sql as db } from "./db";
+import { isConnectionFailure, isStatementTimeout, isUndefinedColumn } from "./db-errors";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
-import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, countRetiredPrompts, searchCategories, searchPromptPage, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
+import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countRetiredPrompts, searchCategories, searchPromptPage, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
@@ -92,7 +93,7 @@ export async function getRetiredCount(): Promise<number> {
 }
 
 function isTimeout(e: unknown): boolean {
-  return typeof e === "object" && e !== null && "code" in e && (e as { code?: string }).code === "57014";
+  return isStatementTimeout(e);
 }
 
 async function timed<T>(run: (tx: ReturnType<typeof db>) => Promise<T>): Promise<T> {
@@ -209,24 +210,114 @@ export async function getBrowseCategory(slug: string): Promise<BrowseCategory | 
   return fallbackCategoryCards().filter(isCompleteCategory).find((c) => c.slug === slug) || null;
 }
 
-export async function categoryPreviewTitles(category: string, n = 5): Promise<string[]> {
+export type CategoryPreviewPack = {
+  titles: string[];
+  samples: { title: string; text: string }[];
+};
+
+// 42703 until the manual migration adds the columns. Retry occasionally
+// so a migration takes effect without a process restart.
+let storedPreviewDisabledUntil = 0;
+
+function previewSamplesFromStored(value: unknown): { title: string; text: string }[] | null {
+  let list = value;
+  if (typeof list === "string") {
+    try {
+      list = JSON.parse(list);
+    } catch {
+      return null;
+    }
+  }
+  if (!Array.isArray(list)) return null;
+  const samples: { title: string; text: string }[] = [];
+  for (const item of list) {
+    if (!item || typeof item !== "object") continue;
+    const title = "title" in item && typeof item.title === "string" ? item.title : "";
+    const text = "text" in item && typeof item.text === "string" ? item.text : "";
+    if (!title && !text) continue;
+    samples.push({ title, text });
+  }
+  return samples;
+}
+
+async function readStoredPreview(category: string): Promise<CategoryPreviewPack | null> {
+  const row = await db().begin(async (tx) => {
+    await tx.unsafe("set local statement_timeout = '800ms'");
+    return readStoredCategoryPreview(tx as unknown as ReturnType<typeof db>, category);
+  });
+  if (!row || row.titles == null || row.samples == null) return null;
+  if (!Array.isArray(row.titles)) return null;
+  const samples = previewSamplesFromStored(row.samples);
+  if (!samples) return null;
+  return { titles: row.titles.slice(0, 5), samples: samples.slice(0, 3) };
+}
+
+// Paid previews are ORDER BY sort_key LIMIT N. A sequential scan has to
+// read prompts to find the lowest keys, which is what hits the 2.5s
+// statement timeout. Turning seq scans off for this transaction makes the
+// planner use prompts_category_sort_idx (or prompts_paid_preview_idx once
+// the migration has built it) and stop after a handful of index entries.
+async function previewQuery<T>(run: (tx: ReturnType<typeof db>) => Promise<T>): Promise<T> {
+  const result = await db().begin(async (tx) => {
+    await tx.unsafe("set local statement_timeout = '2500ms'");
+    await tx.unsafe("set local enable_seqscan = off");
+    return run(tx as unknown as ReturnType<typeof db>);
+  });
+  return result as T;
+}
+
+async function categoryPreviewPackUncached(category: string): Promise<CategoryPreviewPack> {
+  const fallback = (): CategoryPreviewPack => ({
+    titles: fallbackPreviewTitles(category, 5),
+    samples: previewSamplesFor(category).slice(0, 3),
+  });
+  if (!hasDb()) return fallback();
+
+  if (Date.now() >= storedPreviewDisabledUntil) {
+    try {
+      const stored = await readStoredPreview(category);
+      if (stored) return stored;
+    } catch (e) {
+      if (isUndefinedColumn(e)) {
+        storedPreviewDisabledUntil = Date.now() + 10 * 60_000;
+      } else if (isStatementTimeout(e) || isConnectionFailure(e)) {
+        console.error("categoryPreviewPack", e);
+        return fallback();
+      } else {
+        console.error("categoryPreviewPack", e);
+      }
+    }
+  }
+
   const state = await databaseIsLoaded();
-  if (!state.loaded) return fallbackPreviewTitles(category, n);
+  if (!state.loaded) return fallback();
   try {
-    return await timed((tx) => dbPreviewTitles(tx, category, n));
+    return await previewQuery(async (tx) => {
+      const titles = await dbPreviewTitles(tx, category, 5);
+      const samples = await dbPreviewSamples(tx, category, 3);
+      return { titles, samples };
+    });
   } catch (e) {
-    console.error("categoryPreviewTitles", e);
-    return fallbackPreviewTitles(category, n);
+    console.error("categoryPreviewPack", e);
+    return fallback();
   }
 }
 
+let packMemo: { category: string; at: number; value: Promise<CategoryPreviewPack> } | null = null;
+
+export function categoryPreviewPack(category: string): Promise<CategoryPreviewPack> {
+  if (packMemo && packMemo.category === category && Date.now() - packMemo.at < 1000) return packMemo.value;
+  const value = categoryPreviewPackUncached(category);
+  packMemo = { category, at: Date.now(), value };
+  return value;
+}
+
+export async function categoryPreviewTitles(category: string, n = 5): Promise<string[]> {
+  const pack = await categoryPreviewPack(category);
+  return pack.titles.slice(0, n);
+}
+
 export async function categoryPreviewSamples(category: string, n = 3): Promise<{ title: string; text: string }[]> {
-  const state = await databaseIsLoaded();
-  if (!state.loaded) return previewSamplesFor(category).slice(0, n);
-  try {
-    return await timed((tx) => dbPreviewSamples(tx, category, n));
-  } catch (e) {
-    console.error("categoryPreviewSamples", e);
-    return previewSamplesFor(category).slice(0, n);
-  }
+  const pack = await categoryPreviewPack(category);
+  return pack.samples.slice(0, n);
 }

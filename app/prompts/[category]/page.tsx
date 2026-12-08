@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
-import { getBrowseCategory, categoryPreviewSamples, categoryPreviewTitles, listCategoryPrompts } from "@/lib/prompt-store";
+import { getBrowseCategory, categoryPreviewPack, listCategoryPrompts } from "@/lib/prompt-store";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
@@ -16,15 +16,9 @@ const cachedList = unstable_cache(
   ["prompt-category-v1"],
   { revalidate: 3600, tags: ["prompt-category"] },
 );
-const cachedPreview = unstable_cache(
-  (category: string) => categoryPreviewTitles(category, 5),
-  ["prompt-preview-v1"],
-  { revalidate: 3600, tags: ["prompt-preview"] },
-);
-
-const cachedSamples = unstable_cache(
-  (category: string) => categoryPreviewSamples(category, 3),
-  ["prompt-preview-samples-v1"],
+const cachedPreviewPack = unstable_cache(
+  (category: string) => categoryPreviewPack(category),
+  ["prompt-preview-pack-v2"],
   { revalidate: 3600, tags: ["prompt-preview"] },
 );
 
@@ -68,7 +62,9 @@ export default async function PromptCategoryPage({
   const cursor = (await searchParams).cursor || "";
   const c = await getBrowseCategory(category);
   if (!c) notFound();
-  const [page, previewTitles, previewSamples] = await Promise.all([cachedList(c.slug, cursor), cachedPreview(c.slug), cachedSamples(c.slug)]);
+  const [page, preview] = await Promise.all([cachedList(c.slug, cursor), cachedPreviewPack(c.slug)]);
+  const previewTitles = preview.titles;
+  const previewSamples = preview.samples;
   const crumbs = [
     { name: "Home", url: SITE_URL },
     { name: "Prompts", url: `${SITE_URL}/prompts` },

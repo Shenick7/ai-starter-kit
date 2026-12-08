@@ -15,6 +15,7 @@ const PROMPT_TAGS = [
   "prompt-search",
   "prompt-category",
   "prompt-preview",
+  "prompt-sitemap",
 ];
 
 export async function POST(req: NextRequest) {

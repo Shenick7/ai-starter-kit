@@ -1,5 +1,7 @@
 import postgres from "postgres";
+import { unstable_cache } from "next/cache";
 import { TOOLS, AFFILIATE_URLS, type Tool, type Verdict } from "./tools";
+import { isConnectionFailure } from "./db-errors";
 
 // The app should use Neon's pooled URL (host contains "pooler"). The import
 // script uses the unpooled URL on purpose. COPY cannot run through the pooler.
@@ -102,16 +104,66 @@ export async function getEntry(slug: string) {
 
 export async function logError(location: string, e: unknown) {
   console.error(location, e);
-  if (!hasDb()) return;
+  // A dead connection cannot record its own failure. Another query here
+  // is what turns one CONNECT_TIMEOUT into a crashed pool.
+  if (!hasDb() || isConnectionFailure(e)) return;
   try { await sql()`insert into errors (location, message) values (${location}, ${String((e as Error)?.message || e).slice(0, 2000)})`; } catch {}
 }
 
-export async function activeSponsor(slot: "featured" | "newsletter" | "bar") {
+export type ActiveSponsor = {
+  id: number;
+  slot: string;
+  sponsor_name: string;
+  entry_slug: string | null;
+  go_slug: string | null;
+  headline: string | null;
+  target_url: string | null;
+};
+
+type SponsorSlot = "featured" | "newsletter" | "bar";
+
+// One indexed read of a tiny table. Not ready(): that runs schema DDL and
+// is the wrong thing to do on every page when the pool is already sick.
+const loadActiveSponsor = unstable_cache(
+  async (slot: SponsorSlot): Promise<ActiveSponsor | null> => {
+    const db = sql();
+    const rows = await db<ActiveSponsor[]>`
+      select id, slot, sponsor_name, entry_slug, go_slug, headline, target_url
+      from sponsor_weeks
+      where slot = ${slot} and status in ('booked', 'live')
+        and week_start <= current_date and week_end >= current_date
+      order by week_start desc
+      limit 1
+    `;
+    const row = rows[0];
+    if (!row) return null;
+    return {
+      id: Number(row.id),
+      slot: String(row.slot),
+      sponsor_name: String(row.sponsor_name),
+      entry_slug: row.entry_slug ?? null,
+      go_slug: row.go_slug ?? null,
+      headline: row.headline ?? null,
+      target_url: row.target_url ?? null,
+    };
+  },
+  ["active-sponsor-v1"],
+  { revalidate: 300, tags: ["sponsor"] },
+);
+
+// Per isolate. A hiccup returns null (the house ad) and does not open
+// another connection to log it. The successful read stays in the data
+// cache, so a later failure does not wipe a sponsor we already loaded.
+let sponsorDownUntil = 0;
+
+export async function activeSponsor(slot: SponsorSlot): Promise<ActiveSponsor | null> {
   if (!hasDb()) return null;
+  if (Date.now() < sponsorDownUntil) return null;
   try {
-    await ready();
-    const rows = await sql()`select * from sponsor_weeks where slot=${slot} and status in ('booked','live')
-      and week_start <= current_date and week_end >= current_date order by week_start desc limit 1`;
-    return rows[0] || null;
-  } catch (e) { await logError("activeSponsor", e); return null; }
+    return await loadActiveSponsor(slot);
+  } catch (e) {
+    sponsorDownUntil = Date.now() + 30_000;
+    console.error("activeSponsor", e);
+    return null;
+  }
 }

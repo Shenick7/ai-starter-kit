@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { decodeCursor, encodeCursor } from "../lib/prompt-cursor";
 import { sitemapIdsForCount, sliceSitemap, SITEMAP_URL_LIMIT } from "../lib/sitemap-chunks";
+import { categorySitemapEntries, sitemapLastmod } from "../lib/sitemap-lastmod";
+import { isConnectionFailure, isStatementTimeout, isUndefinedColumn } from "../lib/db-errors";
 import { fallbackCategoryPage, fallbackSearchPage, fallbackStats } from "../lib/prompt-fallback";
 import { PROMPT_CATEGORIES } from "../lib/prompt-categories";
 
@@ -35,5 +40,46 @@ assert.ok(found.prompts.some((p) => p.title.toLowerCase().includes("watercolour"
 
 const many = fallbackSearchPage("a", null);
 assert.equal(many.prompts.length, 0);
+
+const fallbackDate = new Date("2026-12-03T00:00:00.000Z");
+assert.equal(sitemapLastmod(null, fallbackDate), fallbackDate.toISOString());
+assert.equal(sitemapLastmod(undefined, fallbackDate), fallbackDate.toISOString());
+assert.equal(sitemapLastmod("not-a-date", fallbackDate), fallbackDate.toISOString());
+const stamped = new Date("2026-12-08T04:00:00.000Z");
+assert.equal(sitemapLastmod(stamped, fallbackDate), stamped.toISOString());
+assert.equal(sitemapLastmod(stamped.toISOString(), fallbackDate), stamped.toISOString());
+
+const mapped = categorySitemapEntries("https://aikitstart.com", [
+  { slug: "art", lastmod: stamped },
+  { slug: "yoga", lastmod: null },
+  { slug: "water", lastmod: stamped.toISOString() },
+], fallbackDate);
+assert.equal(mapped.length, 3);
+assert.deepEqual(mapped.map((entry) => entry.loc), [
+  "https://aikitstart.com/prompts/art",
+  "https://aikitstart.com/prompts/yoga",
+  "https://aikitstart.com/prompts/water",
+]);
+assert.equal(mapped[1].lastmod, fallbackDate.toISOString());
+assert.equal(mapped[0].lastmod, stamped.toISOString());
+
+assert.equal(isStatementTimeout({ code: "57014" }), true);
+assert.equal(isStatementTimeout({ code: "08006" }), false);
+assert.equal(isUndefinedColumn({ code: "42703" }), true);
+assert.equal(isConnectionFailure({ code: "CONNECT_TIMEOUT" }), true);
+assert.equal(isConnectionFailure({ code: "08006" }), true);
+assert.equal(isConnectionFailure({ code: "57014" }), false);
+assert.equal(isConnectionFailure({ message: "write CONNECT_TIMEOUT ep-example.neon.tech:5432" }), true);
+assert.equal(isConnectionFailure({ message: "canceling statement due to statement timeout" }), false);
+
+const migration = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "migrate-public-reads.sql"), "utf8");
+assert.equal((migration.match(/create index concurrently if not exists/g) || []).length, 2);
+assert.match(migration, /prompts_paid_preview_idx/);
+assert.match(migration, /prompts_category_created_idx/);
+assert.match(migration, /add column if not exists preview_titles text\[\]/);
+assert.match(migration, /add column if not exists preview_samples jsonb/);
+assert.match(migration, /add column if not exists last_prompt_at timestamptz/);
+assert.match(migration, /refresh_category_preview/);
+assert.doesNotMatch(migration, /^\s*begin\s*;/im);
 
 console.log("prompt logic ok", { categories: PROMPT_CATEGORIES.length, free: stats.free, total: stats.total });

@@ -2,6 +2,7 @@ import type postgres from "postgres";
 import type { Prompt } from "./prompt-types";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
 import { decodeCursor, encodeCursor } from "./prompt-cursor";
+import { isUndefinedColumn } from "./db-errors";
 
 type Sql = ReturnType<typeof postgres>;
 
@@ -201,10 +202,13 @@ export async function searchPromptPage(
   return { prompts: page.map(toPrompt), nextCursor, hasPrev: true, prevCursor };
 }
 
+// Paid previews. The WHERE matches prompts_paid_preview_idx
+// (category, sort_key, id) WHERE is_free = false AND retired = false,
+// so LIMIT stops after a few index entries. See scripts/migrate-public-reads.sql.
 export async function previewTitles(sql: Sql, category: string, n = 5): Promise<string[]> {
   const rows = await sql<{ title: string }[]>`
     select title from prompts
-    where category = ${category} and is_free = false and not retired
+    where category = ${category} and is_free = false and retired = false
     order by sort_key, id
     limit ${n}
   `;
@@ -214,12 +218,30 @@ export async function previewTitles(sql: Sql, category: string, n = 5): Promise<
 export async function previewSamples(sql: Sql, category: string, n = 3): Promise<{ title: string; text: string }[]> {
   const rows = await sql<{ title: string; body: string }[]>`
     select title, body from prompts
-    where category = ${category} and is_free = false and not retired
+    where category = ${category} and is_free = false and retired = false
       and sort_key >= 31
     order by sort_key, id
     limit ${n}
   `;
   return rows.map((r) => ({ title: r.title, text: r.body }));
+}
+
+export type StoredCategoryPreview = {
+  titles: string[] | null;
+  samples: unknown;
+};
+
+// Primary-key read of the denormalized preview columns. Throws 42703
+// until scripts/migrate-public-reads.sql has added them. NULL columns
+// mean the backfill has not filled this category yet.
+export async function readStoredCategoryPreview(sql: Sql, category: string): Promise<StoredCategoryPreview | null> {
+  const rows = await sql<StoredCategoryPreview[]>`
+    select preview_titles as titles, preview_samples as samples
+    from prompt_categories
+    where slug = ${category} and parent_slug is not null
+    limit 1
+  `;
+  return rows[0] ?? null;
 }
 
 export async function readPromptStats(sql: Sql): Promise<{ total: number; free: number; updatedAt: Date | null } | null> {
@@ -344,16 +366,33 @@ export async function readCategory(sql: Sql, slug: string): Promise<DbCategory |
 export type CategorySitemapEntry = { slug: string; lastmod: Date | null };
 
 // Complete categories with their real last-updated date: the newest
-// non-retired prompt in the category. One grouped query for the whole
-// file — never one query per category. prompt_categories has no timestamp
-// column of its own; prompts.created_at is the honest signal (the
-// migration timestamp for the original 1.1M rows, the landing time for
-// new waves, so Google can tell what just went live).
+// non-retired prompt in the category. prompts.created_at is that date
+// (the migration timestamp for the original rows, the landing time for
+// new waves). After scripts/migrate-public-reads.sql it lives on
+// prompt_categories.last_prompt_at, so this is a read of the category
+// table only. Before that column exists, fall back to one grouped join.
 export async function categorySitemapSlugs(sql: Sql, offset: number, limit: number): Promise<CategorySitemapEntry[]> {
-  const rows = await sql<{ slug: string; lastmod: Date | null }[]>`
+  try {
+    return await sql<{ slug: string; lastmod: Date | null }[]>`
+      select slug, last_prompt_at as lastmod
+      from prompt_categories
+      where parent_slug is not null
+        and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT}
+      order by slug
+      offset ${offset}
+      limit ${limit}
+    `;
+  } catch (e) {
+    if (!isUndefinedColumn(e)) throw e;
+    return categorySitemapSlugsFromPrompts(sql, offset, limit);
+  }
+}
+
+async function categorySitemapSlugsFromPrompts(sql: Sql, offset: number, limit: number): Promise<CategorySitemapEntry[]> {
+  return sql<{ slug: string; lastmod: Date | null }[]>`
     select c.slug, max(p.created_at) as lastmod
     from prompt_categories c
-    left join prompts p on p.category = c.slug and not p.retired
+    left join prompts p on p.category = c.slug and p.retired = false
     where c.parent_slug is not null
       and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
     group by c.slug
@@ -361,5 +400,4 @@ export async function categorySitemapSlugs(sql: Sql, offset: number, limit: numb
     offset ${offset}
     limit ${limit}
   `;
-  return rows;
 }

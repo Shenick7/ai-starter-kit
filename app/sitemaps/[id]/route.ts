@@ -9,6 +9,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   if (!Number.isInteger(id) || id < 0 || id >= count) return new Response("Not found", { status: 404 });
   const entries = await sitemapEntries(id);
   return new Response(urlsetXml(entries), {
-    headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=0, s-maxage=3600" },
+    headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" },
   });
 }

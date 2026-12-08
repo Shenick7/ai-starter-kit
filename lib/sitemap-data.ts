@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { CATEGORIES } from "@/lib/tools";
 import { COMPARISONS } from "@/lib/compare";
 import { GUIDES } from "@/lib/guides";
@@ -6,7 +7,8 @@ import { PROMPT_CATEGORIES } from "@/lib/prompt-categories";
 import { getEntries, hasDb, sql } from "@/lib/db";
 import { SITE_URL } from "@/lib/util";
 import { SITEMAP_URL_LIMIT } from "@/lib/sitemap-chunks";
-import { categorySitemapSlugs, countCompleteChildCategories, type CategorySitemapEntry } from "@/lib/prompt-db";
+import { categorySitemapEntries } from "@/lib/sitemap-lastmod";
+import { categorySitemapSlugs, countCompleteChildCategories } from "@/lib/prompt-db";
 
 const LAUNCH = new Date("2026-11-10T00:00:00.000Z");
 const PHASE_1 = new Date("2026-11-13T00:00:00.000Z");
@@ -47,51 +49,60 @@ function xmlEscape(value: string): string {
 
 async function categoryCount(): Promise<number> {
   if (!hasDb()) return PROMPT_CATEGORIES.length;
-  try {
-    // Sitemap lists complete categories only, so its file count must be
-    // computed from the same complete-only count.
-    const n = await countCompleteChildCategories(sql());
-    return n > 0 ? n : PROMPT_CATEGORIES.length;
-  } catch {
-    return PROMPT_CATEGORIES.length;
-  }
+  // Same complete-only count the category files list. A database error
+  // propagates so a short static catalog is not cached in place of the
+  // live categories.
+  const n = await countCompleteChildCategories(sql());
+  return n > 0 ? n : PROMPT_CATEGORIES.length;
 }
 
+const cachedCategoryCount = unstable_cache(categoryCount, ["sitemap-category-count-v2"], {
+  revalidate: 3600,
+  tags: ["prompt-sitemap"],
+});
+
 // File 0 is the rest of the site. Later files are category URLs, 45,000 each.
+// ~7,100 complete categories fit in file 1 (well under 45,000 and 50 MB),
+// so the file is not split further: splitting would move URLs between files
+// without making the read cheaper.
 export async function sitemapFileCount(): Promise<number> {
-  const n = await categoryCount();
+  const n = await cachedCategoryCount();
   return 1 + Math.max(1, Math.ceil(n / SITEMAP_URL_LIMIT));
 }
 
-export async function sitemapEntries(id: number): Promise<SitemapEntry[]> {
-  if (id === 0) {
-    const fixed = FIXED.map(([p, lastModified]) => ({ loc: SITE_URL + p, lastmod: lastModified.toISOString() }));
-    const cats = CATEGORIES.map((c) => ({ loc: `${SITE_URL}/category/${c.slug}`, lastmod: PHASE_3.toISOString() }));
-    const guides = GUIDES.map((g) => ({ loc: `${SITE_URL}/learn/${g.slug}`, lastmod: (g.updated ? new Date(g.updated) : LAUNCH).toISOString() }));
-    const tools = (await getEntries()).map((t) => ({ loc: `${SITE_URL}/tools/${t.slug}`, lastmod: PHASE_3.toISOString() }));
-    const compares = COMPARISONS.map((c) => ({ loc: `${SITE_URL}/compare/${c.slug}`, lastmod: PHASE_3.toISOString() }));
-    return [...fixed, ...cats, ...guides, ...tools, ...compares];
-  }
+async function staticSitemapEntries(): Promise<SitemapEntry[]> {
+  const fixed = FIXED.map(([p, lastModified]) => ({ loc: SITE_URL + p, lastmod: lastModified.toISOString() }));
+  const cats = CATEGORIES.map((c) => ({ loc: `${SITE_URL}/category/${c.slug}`, lastmod: PHASE_3.toISOString() }));
+  const guides = GUIDES.map((g) => ({ loc: `${SITE_URL}/learn/${g.slug}`, lastmod: (g.updated ? new Date(g.updated) : LAUNCH).toISOString() }));
+  const tools = (await getEntries()).map((t) => ({ loc: `${SITE_URL}/tools/${t.slug}`, lastmod: PHASE_3.toISOString() }));
+  const compares = COMPARISONS.map((c) => ({ loc: `${SITE_URL}/compare/${c.slug}`, lastmod: PHASE_3.toISOString() }));
+  return [...fixed, ...cats, ...guides, ...tools, ...compares];
+}
+
+async function categoryFileEntries(id: number): Promise<SitemapEntry[]> {
   const offset = (id - 1) * SITEMAP_URL_LIMIT;
-  let entries: CategorySitemapEntry[] = [];
-  let fromDb = false;
-  if (hasDb()) {
-    try {
-      const n = await countCompleteChildCategories(sql());
-      if (n > 0) {
-        fromDb = true;
-        entries = await categorySitemapSlugs(sql(), offset, SITEMAP_URL_LIMIT);
-      }
-    } catch {
-      fromDb = false;
-    }
-  }
-  if (!fromDb) {
+  if (!hasDb()) {
     return PROMPT_CATEGORIES.slice(offset, offset + SITEMAP_URL_LIMIT).map((c) => ({ loc: `${SITE_URL}/prompts/${c.slug}`, lastmod: PR_22.toISOString() }));
   }
-  // Real per-category date; PR_22 only when a category somehow has no
-  // dated prompt (cannot happen for a complete category).
-  return entries.map((e) => ({ loc: `${SITE_URL}/prompts/${e.slug}`, lastmod: (e.lastmod ? new Date(e.lastmod) : PR_22).toISOString() }));
+  const n = await countCompleteChildCategories(sql());
+  if (n <= 0) {
+    return PROMPT_CATEGORIES.slice(offset, offset + SITEMAP_URL_LIMIT).map((c) => ({ loc: `${SITE_URL}/prompts/${c.slug}`, lastmod: PR_22.toISOString() }));
+  }
+  // slug + last_prompt_at only, once the migration has landed. Every
+  // complete category is returned; a null lastmod falls back to PR_22
+  // and does not drop the URL.
+  const entries = await categorySitemapSlugs(sql(), offset, SITEMAP_URL_LIMIT);
+  return categorySitemapEntries(SITE_URL, entries, PR_22);
+}
+
+const cachedCategoryFileEntries = unstable_cache(categoryFileEntries, ["sitemap-category-file-v2"], {
+  revalidate: 3600,
+  tags: ["prompt-sitemap"],
+});
+
+export async function sitemapEntries(id: number): Promise<SitemapEntry[]> {
+  if (id === 0) return staticSitemapEntries();
+  return cachedCategoryFileEntries(id);
 }
 
 export function urlsetXml(entries: SitemapEntry[]): string {

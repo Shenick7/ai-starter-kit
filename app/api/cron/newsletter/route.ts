@@ -53,7 +53,7 @@ export async function GET(req: NextRequest) {
     const out = renderIssue({
       ...issue,
       siteUrl: SITE_URL,
-      sponsor: sponsor ? { name: sponsor.sponsor_name, goSlug: sponsor.go_slug, line: sponsor.headline || "" } : null,
+      sponsor: sponsor ? { name: sponsor.sponsor_name, goSlug: sponsor.go_slug || "", line: sponsor.headline || "" } : null,
     });
     const from = process.env.NEWSLETTER_FROM || process.env.NOTIFY_FROM || "AI Starter Kit <onboarding@resend.dev>";
     const created = await fetch("https://api.resend.com/broadcasts", {
