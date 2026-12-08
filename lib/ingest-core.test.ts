@@ -8,7 +8,15 @@
 // lib/ingest-core.ts from throwing outside a Server Component.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { processBatch, MAX_CANDIDATES, STEP_A_PAIRS_PER_CHUNK, type Sql } from "./ingest-core";
+import {
+  processBatch,
+  MAX_CANDIDATES,
+  STEP_A_PAIRS_PER_CHUNK,
+  STEP_A_PER_PAIR_CAP,
+  STEP_A_MIN_CHUNK,
+  HOT_PAIR_ROW_LIMIT,
+  type Sql,
+} from "./ingest-core";
 import { refreshPromptStatsIfStale } from "./prompt-schema";
 import {
   jaccardEstimate,
@@ -22,6 +30,46 @@ import {
 } from "./ingest";
 
 const CATEGORY = "test-category";
+
+type QueryCall = { sql: string; params: unknown[] };
+
+function isHotProbe(sqlText: string): boolean {
+  return sqlText.includes("q.bucket::text");
+}
+
+function isCandidateFetch(sqlText: string): boolean {
+  return sqlText.includes("join prompts p");
+}
+
+// The real client runs each chunk inside sql.savepoint, which rolls the
+// savepoint back and rethrows when the callback throws. The fake does the
+// rethrow; the production rollback is what keeps statement_timeout from
+// aborting the ingest transaction.
+function asSql(runQuery: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<unknown>): Sql {
+  const tx = Object.assign(runQuery, {
+    savepoint: async <T>(fn: (sp: typeof runQuery) => Promise<T>): Promise<T> => fn(tx),
+  });
+  const db = Object.assign(runQuery, {
+    begin: async <T>(cb: (inner: typeof tx) => Promise<T>): Promise<T> => cb(tx),
+  });
+  return db as unknown as Sql;
+}
+
+function statementTimeout(): Error {
+  return Object.assign(new Error("canceling statement due to statement timeout"), { code: "57014" });
+}
+
+function trackQuery(
+  calls: QueryCall[],
+  route: (sqlText: string, values: unknown[]) => Record<string, unknown>[],
+): Sql {
+  const runQuery = async (strings: TemplateStringsArray, ...values: unknown[]) => {
+    const sqlText = strings.join("?");
+    calls.push({ sql: sqlText, params: values });
+    return route(sqlText, values);
+  };
+  return asSql(runQuery);
+}
 const NEW_TITLE = "Weekly meal plan for busy families";
 const NEW_BODY =
   "Create a simple weekly meal plan for a family of four with two school children and one vegetarian adult. " +
@@ -64,9 +112,10 @@ test("candidate body is only fetched after passing the MinHash estimate", async 
     if (sqlText.includes("from category_quota")) return [{ next_n: 1 }];
     if (sqlText.includes("content_hash = any")) return [];
     if (sqlText.includes("skeleton_hash = any")) return [];
-    if (sqlText.includes("join prompt_lsh")) {
+    if (isHotProbe(sqlText)) return [];
+    if (isCandidateFetch(sqlText)) {
       // Step A: id + signature only — the mock returns no body field,
-      // mirroring the fixed query.
+      // mirroring the fixed query. An empty probe means no pair is hot.
       return [
         { prompt_id: "1001", minhash: sigA, band: 0, bucket: band0Bucket },
         { prompt_id: "1002", minhash: sigB, band: 0, bucket: band0Bucket },
@@ -86,24 +135,18 @@ test("candidate body is only fetched after passing the MinHash estimate", async 
     throw new Error(`unexpected query: ${sqlText}`);
   };
 
-  const runQuery = async (strings: TemplateStringsArray, ...values: unknown[]) => {
-    const sqlText = strings.join("?");
-    calls.push({ sql: sqlText, params: values });
-    return route(sqlText, values);
-  };
-  const fakeDb = Object.assign(runQuery, {
-    begin: async <T>(cb: (tx: typeof runQuery) => Promise<T>): Promise<T> => cb(runQuery),
-  });
-  const sql = fakeDb as unknown as Sql;
+  const sql = trackQuery(calls, route);
 
   const row: IngestRow = { category: "", title: NEW_TITLE, text: NEW_BODY, useCase: null, subTopic: null };
   const result = await processBatch(sql, "00000000-0000-0000-0000-000000000001", "test-agent", CATEGORY, [row]);
 
-  // Step A never selects a body column, and caps candidates at 5,000.
-  const lshQuery = calls.find((c) => c.sql.includes("join prompt_lsh"));
+  // Step A never selects a body column. Each kept pair is capped at the
+  // newest 200 ids; the 5,000 cap is applied in JS after the merge.
+  const lshQuery = calls.find((c) => isCandidateFetch(c.sql));
   assert.ok(lshQuery, "expected the LSH candidate query to run");
   assert.ok(!lshQuery.sql.includes("p.body"), "step A must not select p.body");
-  assert.ok(lshQuery.sql.includes("limit 5000"), "step A must cap candidates at 5,000");
+  assert.equal(lshQuery.params[2], STEP_A_PER_PAIR_CAP, "each kept pair is capped at 200 newest ids");
+  assert.ok(lshQuery.sql.includes("order by l.prompt_id desc"), "the per-pair cap keeps the newest ids");
   // Step B fetches the body only for the candidate that passed the
   // estimate (1001, estimate 1.0), not for 1002 (estimate 0.1).
   assert.deepEqual(requestedBodyIds, ["1001"]);
@@ -173,7 +216,8 @@ test("step A candidate fetch is chunked at 1,500 pairs, merged newest-first and 
     if (sqlText.includes("from category_quota")) return [{ next_n: 1 }];
     if (sqlText.includes("content_hash = any")) return [];
     if (sqlText.includes("skeleton_hash = any")) return [];
-    if (sqlText.includes("join prompt_lsh")) {
+    if (isHotProbe(sqlText)) return [];
+    if (isCandidateFetch(sqlText)) {
       const rows = stepARows(stepACalls);
       stepACalls++;
       return rows;
@@ -192,15 +236,7 @@ test("step A candidate fetch is chunked at 1,500 pairs, merged newest-first and 
     throw new Error(`unexpected query: ${sqlText}`);
   };
 
-  const runQuery = async (strings: TemplateStringsArray, ...values: unknown[]) => {
-    const sqlText = strings.join("?");
-    calls.push({ sql: sqlText, params: values });
-    return route(sqlText, values);
-  };
-  const fakeDb = Object.assign(runQuery, {
-    begin: async <T>(cb: (tx: typeof runQuery) => Promise<T>): Promise<T> => cb(runQuery),
-  });
-  const sql = fakeDb as unknown as Sql;
+  const sql = trackQuery(calls, route);
 
   // Capture the phase log to read the candidate count after the cap.
   const logs: unknown[][] = [];
@@ -222,11 +258,13 @@ test("step A candidate fetch is chunked at 1,500 pairs, merged newest-first and 
     console.log = origLog;
   }
 
-  const lshCalls = calls.filter((c) => c.sql.includes("join prompt_lsh"));
+  const lshCalls = calls.filter((c) => isCandidateFetch(c.sql));
   assert.equal(lshCalls.length, 2, "1,600 pairs must run as 2 chunked step-A statements");
   for (const c of lshCalls) {
     assert.ok(!c.sql.includes("p.body"), "step A must not select p.body");
-    assert.ok(c.sql.includes("limit 5000"), "each chunk must cap candidates at 5,000");
+    assert.equal(c.params[2], STEP_A_PER_PAIR_CAP, "each kept pair is capped at 200 newest ids");
+    assert.ok(c.sql.includes("order by l.prompt_id desc"), "the per-pair cap keeps the newest ids");
+    assert.ok(c.sql.includes("select distinct"), "duplicate pairs in a chunk are fetched once");
     assert.ok(
       (c.params[0] as unknown[]).length <= STEP_A_PAIRS_PER_CHUNK,
       "no chunk may carry more than 1,500 pairs",
@@ -252,6 +290,225 @@ test("step A candidate fetch is chunked at 1,500 pairs, merged newest-first and 
     MAX_CANDIDATES,
     "merged candidates must be capped at 5,000",
   );
+});
+
+function answerBookkeeping(sqlText: string): Record<string, unknown>[] | undefined {
+  if (sqlText.includes("from ingest_batches")) return [];
+  if (sqlText.includes("from prompt_categories")) return [{ slug: CATEGORY }];
+  if (sqlText.includes("update prompt_categories")) return [];
+  if (sqlText.includes("pg_advisory_xact_lock")) return [];
+  if (sqlText.includes("set local statement_timeout")) return [];
+  if (sqlText.includes("insert into category_quota")) return [];
+  if (sqlText.includes("from category_quota")) return [{ next_n: 1 }];
+  if (sqlText.includes("content_hash = any")) return [];
+  if (sqlText.includes("skeleton_hash = any")) return [];
+  if (sqlText.includes("insert into prompts")) return [{ id: "9001", public_id: `${CATEGORY}-00001` }];
+  if (sqlText.includes("insert into prompt_lsh")) return [];
+  if (sqlText.includes("update category_quota")) return [];
+  if (sqlText.includes("insert into ingest_batches")) return [];
+  return undefined;
+}
+
+async function withPhases<T>(fn: () => Promise<T>): Promise<{
+  result: T;
+  phases?: { hot_pairs_skipped?: number; candidates?: number };
+  warns: unknown[][];
+}> {
+  const logs: unknown[][] = [];
+  const warns: unknown[][] = [];
+  const origLog = console.log;
+  const origWarn = console.warn;
+  console.log = (...args: unknown[]) => {
+    logs.push(args);
+  };
+  console.warn = (...args: unknown[]) => {
+    warns.push(args);
+  };
+  try {
+    const result = await fn();
+    const found = logs.find((entry) => entry[0] === "ingest batch phases");
+    return {
+      result,
+      phases: found?.[1] as { hot_pairs_skipped?: number; candidates?: number } | undefined,
+      warns,
+    };
+  } finally {
+    console.log = origLog;
+    console.warn = origWarn;
+  }
+}
+
+test("hot pairs over 200 rows are skipped, kept pairs are capped at 200, and a cold band still rejects a near-duplicate", async () => {
+  const newSig = minhashSignature(shingles(skeletonText(normalizeBody(NEW_BODY))));
+  const bands = lshBands(newSig);
+  const hot = bands[0];
+  const cold = bands[1];
+  const hotKey = `${hot.band}:${hot.bucket.toString()}`;
+  const coldKey = `${cold.band}:${cold.bucket.toString()}`;
+
+  const calls: QueryCall[] = [];
+  const route = (sqlText: string, values: unknown[]): Record<string, unknown>[] => {
+    const booked = answerBookkeeping(sqlText);
+    if (booked) return booked;
+    if (isHotProbe(sqlText)) {
+      assert.equal(values[2], HOT_PAIR_ROW_LIMIT + 1, "the probe stops after 201 index hits");
+      assert.equal(values[3], HOT_PAIR_ROW_LIMIT, "a pair with more than 200 rows is hot");
+      assert.ok(sqlText.includes("select distinct"), "duplicate pairs are probed once");
+      assert.ok(!sqlText.includes("join prompts"), "the probe must not join prompts");
+      assert.ok(!sqlText.includes("order by"), "the probe must stop early, not sort the bucket");
+      return [{ band: hot.band, bucket: hot.bucket.toString() }];
+    }
+    if (isCandidateFetch(sqlText)) {
+      const fetchedBands = values[0] as number[];
+      const fetchedBuckets = values[1] as string[];
+      assert.equal(values[2], STEP_A_PER_PAIR_CAP, "each kept pair is capped at 200 newest ids");
+      assert.ok(sqlText.includes("order by l.prompt_id desc"), "the cap keeps the newest ids in the pair");
+      assert.ok(sqlText.includes("select distinct"), "duplicate kept pairs are fetched once");
+      assert.ok(!sqlText.includes("p.body"), "step A must not select p.body");
+      const keys = fetchedBands.map((band, i) => `${band}:${fetchedBuckets[i]}`);
+      assert.ok(!keys.includes(hotKey), "the hot pair must not be fetched");
+      assert.ok(keys.includes(coldKey), "a cold band is still a candidate source");
+      return [{ prompt_id: "1001", minhash: newSig, band: cold.band, bucket: cold.bucket }];
+    }
+    if (sqlText.includes("where id = any")) return [{ prompt_id: "1001", body: NEW_BODY }];
+    throw new Error(`unexpected query: ${sqlText}`);
+  };
+
+  const { result, phases } = await withPhases(() =>
+    processBatch(trackQuery(calls, route), "00000000-0000-0000-0000-000000000003", "test-agent", CATEGORY, [
+      { category: "", title: NEW_TITLE, text: NEW_BODY, useCase: null, subTopic: null },
+    ]),
+  );
+  assert.equal(result.accepted, 0);
+  assert.equal(result.rejected["near-duplicate"], 1);
+  assert.equal(phases?.hot_pairs_skipped, 1, "the batch log counts distinct hot pairs");
+});
+
+test("a chunk of only hot pairs does not fetch candidates", async () => {
+  const calls: QueryCall[] = [];
+  const route = (sqlText: string, values: unknown[]): Record<string, unknown>[] => {
+    const booked = answerBookkeeping(sqlText);
+    if (booked) return booked;
+    if (isHotProbe(sqlText)) {
+      const bands = values[0] as number[];
+      const buckets = values[1] as string[];
+      return bands.map((band, i) => ({ band, bucket: buckets[i] }));
+    }
+    if (isCandidateFetch(sqlText)) throw new Error("hot pairs must not be fetched");
+    if (sqlText.includes("where id = any")) return [];
+    throw new Error(`unexpected query: ${sqlText}`);
+  };
+
+  const { result, phases } = await withPhases(() =>
+    processBatch(trackQuery(calls, route), "00000000-0000-0000-0000-000000000004", "test-agent", CATEGORY, [
+      { category: "", title: NEW_TITLE, text: NEW_BODY, useCase: null, subTopic: null },
+    ]),
+  );
+  assert.equal(calls.filter((c) => isCandidateFetch(c.sql)).length, 0);
+  assert.equal(phases?.hot_pairs_skipped, 10, "one row has 10 bands, all hot");
+  assert.equal(result.accepted, 1, "exact-hash dedupe still ran; there was no library duplicate");
+  assert.deepEqual(result.rejected, {});
+});
+
+test("a statement timeout halves the chunk down to the 100-pair floor", async () => {
+  // 11 rows x 10 bands = 110 pairs. The 110-pair probe times out; the two
+  // halves (55) are at or under the floor and run.
+  const ROWS = 11;
+  const calls: QueryCall[] = [];
+  const probeSizes: number[] = [];
+  const fetchBuckets: string[] = [];
+  const route = (sqlText: string, values: unknown[]): Record<string, unknown>[] => {
+    const booked = answerBookkeeping(sqlText);
+    if (booked) return booked;
+    const width = ((values[0] as unknown[]) ?? []).length;
+    if (isHotProbe(sqlText)) {
+      probeSizes.push(width);
+      if (width > STEP_A_MIN_CHUNK) throw statementTimeout();
+      return [];
+    }
+    if (isCandidateFetch(sqlText)) {
+      assert.ok(width <= STEP_A_MIN_CHUNK, "a timed-out chunk must be halved before the fetch");
+      fetchBuckets.push(...(values[1] as string[]));
+      return [];
+    }
+    if (sqlText.includes("where id = any")) return [];
+    throw new Error(`unexpected query: ${sqlText}`);
+  };
+
+  const rows: IngestRow[] = Array.from({ length: ROWS }, (_, i) => ({
+    category: "",
+    title: NEW_TITLE,
+    text: `${NEW_BODY} Variation ${i}.`,
+    useCase: null,
+    subTopic: null,
+  }));
+  const expected: string[] = [];
+  for (const row of rows) {
+    const sig = minhashSignature(shingles(skeletonText(normalizeBody(row.text))));
+    for (const b of lshBands(sig)) expected.push(b.bucket.toString());
+  }
+
+  const { result, warns } = await withPhases(() =>
+    processBatch(trackQuery(calls, route), "00000000-0000-0000-0000-000000000005", "test-agent", CATEGORY, rows),
+  );
+  assert.deepEqual(probeSizes, [110, 55, 55], "110 times out, then each half is attempted once");
+  assert.deepEqual(fetchBuckets, expected, "halving must not drop or duplicate pairs");
+  assert.equal(warns.length, 1);
+  assert.equal(warns[0][0], "ingest lsh chunk timed out; halving");
+  assert.equal((warns[0][1] as { pairs: number }).pairs, 110);
+  assert.ok(result.accepted >= 1);
+});
+
+test("a timeout at the 100-pair floor fails the batch without halving", async () => {
+  // 10 rows x 10 bands = 100 pairs, exactly the floor.
+  let probes = 0;
+  const route = (sqlText: string, values: unknown[]): Record<string, unknown>[] => {
+    const booked = answerBookkeeping(sqlText);
+    if (booked) return booked;
+    if (isHotProbe(sqlText)) {
+      probes++;
+      throw statementTimeout();
+    }
+    throw new Error(`unexpected query: ${sqlText}`);
+  };
+  const rows: IngestRow[] = Array.from({ length: 10 }, (_, i) => ({
+    category: "",
+    title: NEW_TITLE,
+    text: `${NEW_BODY} Variation ${i}.`,
+    useCase: null,
+    subTopic: null,
+  }));
+  await assert.rejects(
+    () => processBatch(trackQuery([], route), "00000000-0000-0000-0000-000000000006", "test-agent", CATEGORY, rows),
+    /canceling statement due to statement timeout/,
+  );
+  assert.equal(probes, 1, "a chunk at the floor is not split");
+});
+
+test("a non-timeout database error is not retried", async () => {
+  // 11 rows would be halved if SQLSTATE 57014 were retried for every cancel.
+  let probes = 0;
+  const route = (sqlText: string, values: unknown[]): Record<string, unknown>[] => {
+    const booked = answerBookkeeping(sqlText);
+    if (booked) return booked;
+    if (isHotProbe(sqlText)) {
+      probes++;
+      throw Object.assign(new Error("canceling statement due to user request"), { code: "57014" });
+    }
+    throw new Error(`unexpected query: ${sqlText}`);
+  };
+  const rows: IngestRow[] = Array.from({ length: 11 }, (_, i) => ({
+    category: "",
+    title: NEW_TITLE,
+    text: `${NEW_BODY} Variation ${i}.`,
+    useCase: null,
+    subTopic: null,
+  }));
+  await assert.rejects(
+    () => processBatch(trackQuery([], route), "00000000-0000-0000-0000-000000000007", "test-agent", CATEGORY, rows),
+    /canceling statement due to user request/,
+  );
+  assert.equal(probes, 1);
 });
 
 test("refreshPromptStatsIfStale refreshes at most once every 10 minutes", async () => {
