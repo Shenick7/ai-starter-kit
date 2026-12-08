@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getPromptStats, getRetiredCount } from "@/lib/prompt-store";
+import { getRetiredCount } from "@/lib/prompt-store";
+import { formatExact, seoCounts } from "@/lib/seo-counts";
+import { getSeoStats } from "@/lib/seo-stats";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, methodologyJsonLd } from "@/lib/jsonld";
 import { OWNER_EMAIL, SITE_NAME } from "@/lib/util";
@@ -45,12 +47,13 @@ function readTimeIST(date: Date): string {
 }
 
 export default async function MethodologyPage() {
-  const stats = await getPromptStats();
+  const stats = await getSeoStats();
+  const counts = seoCounts(stats);
   const retired = await getRetiredCount();
-  const paid = stats.totalCount - stats.freeCount;
-  const readAt = stats.updatedAt ?? new Date();
-  const readAtIST = readTimeIST(readAt);
-  const fmt = (n: number) => n.toLocaleString("en-IN");
+  const paid = Math.max(0, stats.totalCount - stats.freeCount);
+  const readAt = stats.updatedAt ? new Date(stats.updatedAt) : new Date();
+  const readAtIST = readTimeIST(Number.isNaN(readAt.getTime()) ? new Date() : readAt);
+  const fmt = (n: number) => formatExact(n);
   return (
     <article className="prose">
       <JsonLd
@@ -64,7 +67,7 @@ export default async function MethodologyPage() {
         data={methodologyJsonLd({
           title: PAGE_TITLE,
           description: PAGE_DESCRIPTION,
-          freeCount: stats.freeCount,
+          freeLabel: counts.free,
           dateModified: readAt.toISOString(),
         })}
       />

@@ -1,77 +1,74 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getPromptStats } from "@/lib/prompt-store";
 import JsonLd from "@/components/JsonLd";
-import { worldRecordJsonLd } from "@/lib/jsonld";
-import { SITE_NAME } from "@/lib/util";
+import { faqJsonLd, worldRecordJsonLd } from "@/lib/jsonld";
+import { SITE_NAME, SITE_URL } from "@/lib/util";
+import { ogAlt, OG_IMAGE, seoCounts, worldRecordDescription, worldRecordH1, worldRecordTitle } from "@/lib/seo-counts";
+import { worldRecordSections } from "@/lib/seo-copy";
+import { getSeoStats } from "@/lib/seo-stats";
 
 export const revalidate = 300;
 
-const PAGE_TITLE = "Attempting the world's largest prompt collection | Shenick Jain";
-
-function recordDescription(stats: { categoryCount: number; totalCount: number }): string {
-  return `Shenick Jain is attempting the world's largest prompt collection on one website. Not yet certified. Live count: ${stats.categoryCount.toLocaleString("en-IN")} categories, ${stats.totalCount.toLocaleString("en-IN")} prompts. Target: 10,000 categories and 10,250,000 prompts.`;
-}
-
-// Meta description only (meta description, og:description, twitter:description):
-// counts with international grouping. The visible page text and the JSON-LD
-// description keep the Indian grouping above.
-function recordMetaDescription(stats: { categoryCount: number; totalCount: number }): string {
-  return `Shenick Jain is attempting the world's largest prompt collection on one website. Not yet certified. Live count: ${stats.categoryCount.toLocaleString("en-US")} categories, ${stats.totalCount.toLocaleString("en-US")} prompts. Target: 10,000 categories and 10,250,000 prompts.`;
-}
-
 export async function generateMetadata(): Promise<Metadata> {
-  const stats = await getPromptStats();
-  const description = recordMetaDescription(stats);
+  const counts = seoCounts(await getSeoStats());
+  const title = worldRecordTitle(counts);
+  const description = worldRecordDescription(counts);
+  const image = { ...OG_IMAGE, alt: ogAlt(counts) };
   return {
-    title: { absolute: PAGE_TITLE },
+    title: { absolute: title },
     description,
     alternates: { canonical: "/world-record" },
     openGraph: {
-      title: PAGE_TITLE,
+      title,
       description,
-      url: "https://aikitstart.com/world-record",
+      url: `${SITE_URL}/world-record`,
       type: "website",
       siteName: SITE_NAME,
-      images: [{ url: "/opengraph-image", alt: PAGE_TITLE }],
+      images: [image],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: PAGE_TITLE,
-      description,
-    },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }
 
 export default async function WorldRecordPage() {
-  const prompts = await getPromptStats();
-  const description = recordDescription(prompts);
+  const counts = seoCounts(await getSeoStats());
+  const title = worldRecordTitle(counts);
+  const description = worldRecordDescription(counts);
+  const sections = worldRecordSections(counts);
   return (
     <div>
       <JsonLd
         data={worldRecordJsonLd({
-          title: PAGE_TITLE,
+          title,
           description,
-          categoryCount: prompts.categoryCount,
-          totalCount: prompts.totalCount,
-          freeCount: prompts.freeCount,
+          categoryCount: counts.floored.cats,
+          totalCount: counts.floored.total,
+          freeCount: counts.floored.free,
         })}
       />
+      <JsonLd data={faqJsonLd(sections)} />
       <p className="crumbs"><Link href="/">Home</Link> / World record</p>
       <div className="prose">
-        <h1>Our attempt at the world&apos;s largest prompt collection</h1>
+        <h1>{worldRecordH1(counts)}</h1>
         <p className="muted" style={{ fontSize: 19 }}>No record body has certified this yet.</p>
         <p className="muted" style={{ fontSize: 19 }}>
           AI Starter Kit, run by Shenick Jain, is working towards a record for the largest collection of AI prompts on one website. The prompts are organised by category. In every category, 25 are free to read and copy, and a 1,000-prompt pack costs ₹999.
         </p>
       </div>
       <div className="stats" aria-label="Prompt library size">
-        <div className="stat"><b>{prompts.categoryCount.toLocaleString("en-IN")}</b><span>categories today</span></div>
-        <div className="stat"><b>{prompts.totalCount.toLocaleString("en-IN")}</b><span>prompts in total</span></div>
-        <div className="stat"><b>{prompts.freeCount.toLocaleString("en-IN")}</b><span>free to copy now</span></div>
+        <div className="stat"><b>{counts.ok ? counts.exact.cats : counts.cats}</b><span>categories today</span></div>
+        <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
+        <div className="stat"><b>{counts.ok ? counts.exact.free : counts.free}</b><span>free to copy now</span></div>
         <div className="stat"><b>10,000</b><span>categories — the target</span></div>
       </div>
       <div className="prose">
+        {counts.ok ? <p>As of {counts.asOf}.</p> : null}
+        {sections.map((s) => (
+          <div key={s.q}>
+            <h2>{s.q}</h2>
+            <p>{s.a}</p>
+          </div>
+        ))}
         <h2>Where the attempt stands</h2>
         <p>
           The library started in November 2026 and grows in waves of new categories. The target is 10,000 categories and 10,250,000 prompts. We plan to propose a record to Limca Book of Records and Guinness World Records. Neither has accepted or certified anything yet. The numbers above are counted live from our database; the number we would claim is the number left after duplicates are removed.
@@ -85,7 +82,7 @@ export default async function WorldRecordPage() {
           AI Starter Kit is owned and run by <Link href="/about/shenick-jain">Shenick Jain</Link> from Ambur, Tamil Nadu, India.
         </p>
         <p>
-          Browse the library: <Link href="/prompts">all prompt categories →</Link>
+          Browse the library: <Link href="/prompts">all prompt categories →</Link> · <Link href="/collections">collections →</Link> · <Link href="/prompts/how-many-ai-prompts">how many prompts →</Link>
         </p>
         <p>
           <Link href="/press">Press and media →</Link>

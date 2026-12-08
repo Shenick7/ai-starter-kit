@@ -1,0 +1,25 @@
+import { seoCounts } from "@/lib/seo-counts";
+import { getSeoStats } from "@/lib/seo-stats";
+import { SITE_URL } from "@/lib/util";
+
+export const revalidate = 3600;
+
+export async function GET() {
+  const counts = seoCounts(await getSeoStats());
+  const body = [
+    "# AI Starter Kit",
+    "",
+    `> ${counts.total} AI prompts in ${counts.cats} categories. ${counts.free} are free to copy into ChatGPT, Claude or Gemini.`,
+    "",
+    "The prompts are plain text with [bracketed] slots. 25 prompts in each category are free. A 1,000-prompt pack for a category costs ₹999.",
+    "",
+    `- Prompts: ${SITE_URL}/prompts`,
+    `- Collections: ${SITE_URL}/collections`,
+    `- How many prompts: ${SITE_URL}/prompts/how-many-ai-prompts`,
+    `- How the count works: ${SITE_URL}/world-record/methodology`,
+    "",
+  ].join("\n");
+  return new Response(body, {
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=3600" },
+  });
+}
