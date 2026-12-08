@@ -2,6 +2,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import type postgres from "postgres";
 import { hasDb, sql } from "@/lib/db";
+import { isUndefinedColumn } from "@/lib/db-errors";
 import { COMPLETE_FREE_COUNT, COMPLETE_PROMPT_COUNT } from "@/lib/prompt-db";
 import { COLLECTIONS, MIN_COLLECTION_CATEGORIES, type CollectionDef } from "@/lib/seo-collections";
 import { INDEX_GATE_MAX_SAME_OPENING_SHARE } from "@/lib/seo-index-gate";
@@ -40,6 +41,40 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 function db(): Sql | null {
   if (!hasDb()) return null;
   return sql();
+}
+
+export type CategorySitemapRow = { slug: string; lastmod: string | null };
+
+function sitemapLastmod(value: Date | string | null): string | null {
+  if (value == null) return null;
+  const date = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+}
+
+// Prefer last_prompt_at once scripts/migrate-public-reads.sql has been run.
+// Until then the column does not exist: read slugs only. Never join prompts.
+export async function listCategorySitemapRows(): Promise<CategorySitemapRow[] | null> {
+  const q = db();
+  if (!q) return null;
+  try {
+    const rows = await q<{ slug: string; lastmod: Date | string | null }[]>`
+      select slug, last_prompt_at as lastmod
+      from prompt_categories
+      where parent_slug is not null
+        and prompt_count >= ${COMPLETE_PROMPT_COUNT}
+        and free_count >= ${COMPLETE_FREE_COUNT}
+      order by slug
+    `;
+    return rows.map((r) => ({ slug: r.slug, lastmod: sitemapLastmod(r.lastmod) }));
+  } catch (e) {
+    // 42703: last_prompt_at is not on production until the manual migration.
+    // Any other error also falls through to the slug read, which does not
+    // touch that column or the prompts table.
+    if (!isUndefinedColumn(e)) console.error("seo category sitemap rows", e);
+  }
+  const slugs = await listCompleteCategorySlugs();
+  if (!slugs) return null;
+  return slugs.map((slug) => ({ slug, lastmod: null }));
 }
 
 export async function listCompleteCategorySlugs(): Promise<string[] | null> {

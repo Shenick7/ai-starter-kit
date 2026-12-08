@@ -365,12 +365,10 @@ export async function readCategory(sql: Sql, slug: string): Promise<DbCategory |
 
 export type CategorySitemapEntry = { slug: string; lastmod: Date | null };
 
-// Complete categories with their real last-updated date: the newest
-// non-retired prompt in the category. prompts.created_at is that date
-// (the migration timestamp for the original rows, the landing time for
-// new waves). After scripts/migrate-public-reads.sql it lives on
-// prompt_categories.last_prompt_at, so this is a read of the category
-// table only. Before that column exists, fall back to one grouped join.
+// Complete categories, plus last_prompt_at when the manual migration has
+// added it. That column is not on production yet. A missing column must
+// not fall through to max(created_at) over prompts: that scan is the
+// ~23s sitemap query. A null lastmod means "no date", and the URL stays.
 export async function categorySitemapSlugs(sql: Sql, offset: number, limit: number): Promise<CategorySitemapEntry[]> {
   try {
     return await sql<{ slug: string; lastmod: Date | null }[]>`
@@ -384,20 +382,14 @@ export async function categorySitemapSlugs(sql: Sql, offset: number, limit: numb
     `;
   } catch (e) {
     if (!isUndefinedColumn(e)) throw e;
-    return categorySitemapSlugsFromPrompts(sql, offset, limit);
+    return sql<{ slug: string; lastmod: Date | null }[]>`
+      select slug, null::timestamptz as lastmod
+      from prompt_categories
+      where parent_slug is not null
+        and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT}
+      order by slug
+      offset ${offset}
+      limit ${limit}
+    `;
   }
-}
-
-async function categorySitemapSlugsFromPrompts(sql: Sql, offset: number, limit: number): Promise<CategorySitemapEntry[]> {
-  return sql<{ slug: string; lastmod: Date | null }[]>`
-    select c.slug, max(p.created_at) as lastmod
-    from prompt_categories c
-    left join prompts p on p.category = c.slug and p.retired = false
-    where c.parent_slug is not null
-      and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
-    group by c.slug
-    order by c.slug
-    offset ${offset}
-    limit ${limit}
-  `;
 }

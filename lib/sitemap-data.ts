@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { CATEGORIES } from "@/lib/tools";
 import { COMPARISONS } from "@/lib/compare";
 import { GUIDES } from "@/lib/guides";
@@ -7,7 +8,7 @@ import { getEntries } from "@/lib/db";
 import { SITE_URL } from "@/lib/util";
 import { SITEMAP_URL_LIMIT } from "@/lib/sitemap-chunks";
 import { STATIC_SITEMAP_PATHS } from "@/lib/sitemap-paths";
-import { getGroupSitemap, getNoindexCategorySlugs, getPublishedCollections, listCompleteCategorySlugs, promptStatsUpdatedAt } from "@/lib/seo-queries";
+import { getGroupSitemap, getNoindexCategorySlugs, getPublishedCollections, listCategorySitemapRows, listCompleteCategorySlugs, promptStatsUpdatedAt, type CategorySitemapRow } from "@/lib/seo-queries";
 
 export type SitemapEntry = { loc: string; lastmod?: string };
 export type SitemapFile = { id: number; lastmod?: string };
@@ -38,14 +39,14 @@ export async function sitemapFileCount(): Promise<number> {
   return (await sitemapFiles()).length;
 }
 
-async function indexableCategorySlugs(): Promise<string[]> {
-  const all = await listCompleteCategorySlugs();
-  if (!all) return PROMPT_CATEGORIES.map((c) => c.slug);
+async function indexableCategoryRows(): Promise<CategorySitemapRow[]> {
+  const rows = await listCategorySitemapRows();
+  const all = rows ?? PROMPT_CATEGORIES.map((c) => ({ slug: c.slug, lastmod: null }));
   try {
     const blocked = await getNoindexCategorySlugs();
     console.log(`seo noindex ${blocked.length} of ${all.length} complete categories`);
     const block = new Set(blocked);
-    return all.filter((slug) => !block.has(slug));
+    return all.filter((row) => !block.has(row.slug));
   } catch (e) {
     // A failed gate must not fail the deploy. Category pages still noindex
     // themselves from their own 25-row check. This response lists every
@@ -54,6 +55,11 @@ async function indexableCategorySlugs(): Promise<string[]> {
     return all;
   }
 }
+
+const cachedIndexableCategoryRows = unstable_cache(indexableCategoryRows, ["sitemap-category-file-v3"], {
+  revalidate: 3600,
+  tags: ["prompt-sitemap"],
+});
 
 export async function sitemapEntries(id: number): Promise<SitemapEntry[]> {
   if (id === 0) {
@@ -71,9 +77,9 @@ export async function sitemapEntries(id: number): Promise<SitemapEntry[]> {
     }
     return [...fixed, ...cats, ...guides, ...tools, ...compares, ...collections, ...groupUrls];
   }
-  const slugs = await indexableCategorySlugs();
+  const rows = await cachedIndexableCategoryRows();
   const offset = (id - 1) * SITEMAP_URL_LIMIT;
-  return slugs.slice(offset, offset + SITEMAP_URL_LIMIT).map((slug) => loc(`/prompts/${slug}`));
+  return rows.slice(offset, offset + SITEMAP_URL_LIMIT).map((row) => ({ ...loc(`/prompts/${row.slug}`), ...(row.lastmod ? { lastmod: row.lastmod } : {}) }));
 }
 
 export function urlsetXml(entries: SitemapEntry[]): string {
