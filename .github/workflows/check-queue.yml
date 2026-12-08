@@ -1,4 +1,4 @@
-name: insert-wave-359
+name: insert-wave-360
 
 on:
   workflow_dispatch:
@@ -7,40 +7,40 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 359 category rows
+      - name: Insert Wave 360 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 359 category rows (25). parent_slug via groupForSlug (exact regexes).
+          -- Wave 360 category rows (25). parent_slug via groupForSlug (exact regexes).
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('ev-vehicles','Electric Vehicles','life','🔋','Buying an EV, charging and running costs in India.',8936),
-          ('ferry-travel','Ferry & Boat Travel','travel-trips','⛴️','Ferries, boats and backwater trips in India.',8937),
-          ('trampoline','Trampoline Fun','more','🤸','Trampoline games, safety and bouncing fun.',8938),
-          ('school-admission','School Admission','more','🏫','Nursery to Class 11 admissions, forms and interviews in India.',8939),
-          ('passport-application','Passport Application','travel-trips','🛂','Applying for a passport, documents, appointments and renewals.',8940),
-          ('pan-card-application','PAN Card Application','more','🪪','Applying for a PAN card, corrections and linking it with Aadhaar.',8941),
-          ('aadhaar-card-services','Aadhaar Card Services','life','🪪','Aadhaar enrolment, updates, downloads and corrections.',8942),
-          ('voter-id-application','Voter ID Application','more','🗳️','Applying for a voter ID, corrections and checking your name on the rolls.',8943),
-          ('driving-licence-test','Driving Licence Test','life','🚗','Learner''s licence, driving test and licence renewal in India.',8944),
-          ('rto-services','RTO Services','more','🏛️','Vehicle registration, permits and RTO paperwork, explained simply.',8945),
-          ('train-ticket-booking','Train Ticket Booking','life','🚆','Booking train tickets, Tatkal, refunds and seat choices in India.',8946),
-          ('bus-travel-india','Bus Travel in India','travel-trips','🚌','Booking buses, sleeper choices and long-distance bus trips.',8947),
-          ('electricity-bill-payment','Electricity Bill Payment','home','💡','Paying electricity bills, meter readings and fixing billing errors.',8948),
-          ('gas-cylinder-booking','Gas Cylinder Booking','life','🔥','Booking LPG cylinders, refills, new connections and safety checks.',8949),
-          ('mobile-recharge-plans','Mobile Recharge Plans','more','📱','Choosing recharge plans, data packs and porting your number.',8950),
-          ('broadband-plans','Broadband Plans','more','🌐','Choosing home broadband, Wi-Fi setup and fixing slow internet.',8951),
-          ('dth-recharge','DTH Recharge','more','📺','Recharging DTH, choosing channel packs and fixing signal problems.',8952),
-          ('bank-account-opening','Bank Account Opening','money','🏦','Opening savings accounts, KYC and choosing the right bank.',8953),
-          ('fixed-deposit-basics','Fixed Deposit Basics','more','💰','Fixed deposits, interest rates and choosing the right tenure.',8954),
-          ('mutual-fund-basics','Mutual Fund Basics','more','📈','Mutual funds, SIPs and investing basics for beginners.',8955),
-          ('health-insurance-claims','Health Insurance Claims','money','🏥','Filing health insurance claims, cashless treatment and reimbursements.',8956),
-          ('car-insurance-claims','Car Insurance Claims','money','🚗','Filing car insurance claims after an accident or theft.',8957),
-          ('bike-insurance','Bike Insurance','money','🏍️','Two-wheeler insurance, renewals and claims, explained simply.',8958),
-          ('home-loan-basics','Home Loan Basics','money','🏠','Home loans, EMIs, interest rates and documents for first buyers.',8959),
-          ('ration-card-application','Ration Card Application','more','🍚','Applying for a ration card, adding family members and corrections.',8960)
+          ('metro-card-recharge','Metro Card Recharge','more','🚇','Recharging metro cards, checking balance and using smart cards in Indian cities.',8961),
+          ('fastag-recharge','FASTag Recharge','more','🛣️','Recharging FASTag, checking balance and fixing toll problems on highways.',8962),
+          ('traffic-challan-payment','Traffic Challan Payment','more','🚦','Paying traffic challans online, checking fines and contesting wrong challans.',8963),
+          ('pf-withdrawal','PF Withdrawal','more','💼','Withdrawing EPF, checking PF balance and claiming pension benefits.',8964),
+          ('ppf-account','PPF Account','money','🏦','Opening a PPF account, deposits, interest and withdrawals explained simply.',8965),
+          ('nps-account','NPS Account','money','📈','National Pension System accounts, contributions and retirement withdrawals.',8966),
+          ('sukanya-samriddhi','Sukanya Samriddhi Yojana','more','👧','Sukanya Samriddhi accounts for daughters, deposits and maturity rules.',8967),
+          ('birth-certificate','Birth Certificate','life','📜','Applying for a birth certificate, corrections and copies for official use.',8968),
+          ('death-certificate','Death Certificate','life','📜','Applying for a death certificate, documents needed and copies for claims.',8969),
+          ('marriage-certificate','Marriage Certificate','life','💍','Registering a marriage and getting a marriage certificate in India.',8970),
+          ('domicile-certificate','Domicile Certificate','life','🏠','Applying for a domicile certificate, proof of residence and uses.',8971),
+          ('income-certificate','Income Certificate','life','📋','Applying for an income certificate, documents and uses for schemes and admissions.',8972),
+          ('tenant-verification','Tenant Verification','more','🔍','Verifying tenants, police verification forms and rental safety checks.',8973),
+          ('upi-payments','UPI Payments','money','📱','Paying by UPI, setting PINs, refunds and fixing failed payments.',8974),
+          ('credit-card-application','Credit Card Application','more','💳','Applying for a credit card, choosing the right card and using it safely.',8975),
+          ('personal-loan','Personal Loan','money','💰','Personal loans, eligibility, EMIs and comparing offers before borrowing.',8976),
+          ('education-loan','Education Loan','money','🎓','Education loans for studies in India and abroad, documents and repayment.',8977),
+          ('term-insurance','Term Insurance','money','🛡️','Term insurance plans, choosing cover and filing claims for family protection.',8978),
+          ('home-insurance','Home Insurance','money','🏡','Insuring a home against fire, theft and natural damage, and filing claims.',8979),
+          ('travel-insurance','Travel Insurance','travel-trips','✈️','Travel insurance for trips abroad, medical cover and claim steps.',8980),
+          ('scholarship-application','Scholarship Application','life','🎓','Applying for scholarships, documents, deadlines and tracking applications.',8981),
+          ('laptop-repair','Laptop Repair','home','💻','Fixing laptops, finding repair shops and avoiding common repair traps.',8982),
+          ('mobile-repair','Mobile Repair','home','📱','Repairing phones, screen and battery fixes, and choosing a repair shop.',8983),
+          ('ac-service','AC Service','more','❄️','Servicing air conditioners, gas refills and finding reliable AC technicians.',8984),
+          ('will-writing','Will Writing','work','✒️','Writing a will, choosing executors and registering it in India.',8985)
           ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave359_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('ev-vehicles','ferry-travel','trampoline','school-admission','passport-application','pan-card-application','aadhaar-card-services','voter-id-application','driving-licence-test','rto-services','train-ticket-booking','bus-travel-india','electricity-bill-payment','gas-cylinder-booking','mobile-recharge-plans','broadband-plans','dth-recharge','bank-account-opening','fixed-deposit-basics','mutual-fund-basics','health-insurance-claims','car-insurance-claims','bike-insurance','home-loan-basics','ration-card-application');
+          SELECT 'wave360_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('metro-card-recharge','fastag-recharge','traffic-challan-payment','pf-withdrawal','ppf-account','nps-account','sukanya-samriddhi','birth-certificate','death-certificate','marriage-certificate','domicile-certificate','income-certificate','tenant-verification','upi-payments','credit-card-application','personal-loan','education-loan','term-insurance','home-insurance','travel-insurance','scholarship-application','laptop-repair','mobile-repair','ac-service','will-writing');
           COMMIT;
           EOSQL
