@@ -85,9 +85,10 @@ export function urlsetXml(entries: SitemapEntry[]): string {
 }
 
 export function sitemapIndexXml(files: SitemapFile[]): string {
+  // One <sitemap> per line so a line-based lastmod count sees every file.
   const body = files.map((f) => {
     const last = f.lastmod ? `<lastmod>${f.lastmod}</lastmod>` : "";
     return `<sitemap><loc>${xmlEscape(`${SITE_URL}/sitemaps/${f.id}.xml`)}</loc>${last}</sitemap>`;
-  }).join("");
-  return `<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${body}</sitemapindex>`;
+  }).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</sitemapindex>\n`;
 }
