@@ -1,4 +1,4 @@
-name: insert-wave-268
+name: insert-wave-357
 
 on:
   workflow_dispatch:
@@ -7,39 +7,40 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 268 category rows
+      - name: Insert Wave 357 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 268 category rows (25). parent_slug computed by groupForSlug rules.
+          -- Wave 357 category rows (25). parent_slug via groupForSlug (exact regexes).
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('water-saving-kitchen','Water Saving in Kitchen','more','✨','1,025 prompts for Water Saving in Kitchen.',6676),
-          ('grey-water-reuse','Grey Water Reuse','more','✨','1,025 prompts for Grey Water Reuse.',6677),
-          ('energy-bill-reading','Energy Bill Reading','more','✨','1,025 prompts for Energy Bill Reading.',6678),
-          ('neighbour-relations','Neighbour Relations','family','👨‍👩‍👧','1,025 prompts for Neighbour Relations.',6679),
-          ('apartment-living','Apartment Living','create','🎨','1,025 prompts for Apartment Living.',6680),
-          ('society-events','Society Events','more','✨','1,025 prompts for Society Events.',6681),
-          ('community-cleaning','Community Cleaning','more','✨','1,025 prompts for Community Cleaning.',6682),
-          ('neighbourhood-safety','Neighbourhood Safety','life','🌱','1,025 prompts for Neighbourhood Safety.',6683),
-          ('local-market-guide','Local Market Guide','work','💼','1,025 prompts for Local Market Guide.',6684),
-          ('neighbourhood-help','Neighbourhood Help','more','✨','1,025 prompts for Neighbourhood Help.',6685),
-          ('community-games','Community Games','life','🌱','1,025 prompts for Community Games.',6686),
-          ('apartment-rules','Apartment Rules','create','🎨','1,025 prompts for Apartment Rules.',6687),
-          ('pet-feeding','Pet Feeding','life','🌱','1,025 prompts for Pet Feeding.',6688),
-          ('pet-grooming-home','Pet Grooming at Home','home','🏠','1,025 prompts for Pet Grooming at Home.',6689),
-          ('pet-training-home','Pet Training at Home','home','🏠','1,025 prompts for Pet Training at Home.',6690),
-          ('pet-health-home','Pet Health at Home','health-body','💪','1,025 prompts for Pet Health at Home.',6691),
-          ('pet-vaccination','Pet Vaccination','life','🌱','1,025 prompts for Pet Vaccination.',6692),
-          ('dog-walking','Dog Walking','more','✨','1,025 prompts for Dog Walking.',6693),
-          ('cat-litter-care','Cat Litter Care','health-body','💪','1,025 prompts for Cat Litter Care.',6694),
-          ('pet-travel-home','Pet Travel','travel-trips','✈️','1,025 prompts for Pet Travel.',6695),
-          ('pet-food-home','Pet Food at Home','food','🍳','1,025 prompts for Pet Food at Home.',6696),
-          ('pet-safety-home','Pet Safety at Home','home','🏠','1,025 prompts for Pet Safety at Home.',6697),
-          ('pet-adoption-home','Pet Adoption','home','🏠','1,025 prompts for Pet Adoption.',6698),
-          ('power-cut-prep','Power Cut Preparation','learn','📚','1,025 prompts for Power Cut Preparation.',6699),
-          ('rainy-day-home','Rainy Day at Home','home','🏠','1,025 prompts for Rainy Day at Home.',6700) ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave268_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('water-saving-kitchen','grey-water-reuse','energy-bill-reading','neighbour-relations','apartment-living','society-events','community-cleaning','neighbourhood-safety','local-market-guide','neighbourhood-help','community-games','apartment-rules','pet-feeding','pet-grooming-home','pet-training-home','pet-health-home','pet-vaccination','dog-walking','cat-litter-care','pet-travel-home','pet-food-home','pet-safety-home','pet-adoption-home','power-cut-prep','rainy-day-home');
+          ('assamese-mekhela-chador','Mekhela Chador','more','👗','Learn about Assam''s elegant two-piece traditional dress.',8901),
+          ('kashmiri-pheran','Kashmiri Pheran','more','🧥','Explore the long woollen cloak worn in Kashmir''s winters.',8902),
+          ('graduation-party','Graduation Party','create','🎓','Plan a proud and fun party for a new graduate.',8903),
+          ('engagement-party','Engagement Party','create','💍','Celebrate a couple''s engagement with family and friends.',8904),
+          ('bachelorette-party','Bachelorette Party','create','💃','Plan a fun send-off party for the bride-to-be.',8905),
+          ('gender-reveal-party','Gender Reveal Party','create','🎀','Plan a sweet surprise to share a baby''s gender with family.',8906),
+          ('freshers-party','Freshers'' Party','create','🎉','Welcome new students with a fun college freshers'' party.',8907),
+          ('tea-party','Tea Party','create','☕','Host a simple tea party with snacks and good conversation.',8908),
+          ('house-party','House Party','create','🏠','Plan a relaxed and fun party at your own home.',8909),
+          ('school-reunion-party','School Reunion Party','create','🏫','Plan a nostalgic get-together with your school friends.',8910),
+          ('college-reunion-party','College Reunion Party','create','🎓','Reunite with college friends for a memorable evening.',8911),
+          ('welcome-home-party','Welcome Home Party','home','🏠','Plan a warm welcome for someone returning home.',8912),
+          ('job-promotion-party','Job Promotion Party','create','🎉','Celebrate a big promotion with colleagues and family.',8913),
+          ('new-job-party','New Job Party','create','💼','Mark the start of a new job with a small celebration.',8914),
+          ('exam-success-party','Exam Success Party','learn','📚','Celebrate exam results with a happy family party.',8915),
+          ('shop-opening-party','Shop Opening Party','money','🏪','Plan a warm opening celebration for a new shop.',8916),
+          ('office-opening-party','Office Opening Party','create','🏢','Celebrate a new office with a simple opening ceremony.',8917),
+          ('book-launch-party','Book Launch Party','create','📖','Plan a launch party for a new book.',8918),
+          ('annaprashan-ceremony','Annaprashan Ceremony','more','🍚','Discover the ceremony of a baby''s first taste of solid food.',8919),
+          ('ear-piercing-ceremony','Ear Piercing Ceremony','more','👂','Learn about the traditional ear-piercing ceremony for children.',8920),
+          ('shashti-poorthi-ceremony','Shashti Poorthi Ceremony','more','🎂','Learn about the grand 60th birthday celebration in Tamil families.',8921),
+          ('satabhishekam-ceremony','Satabhishekam Ceremony','more','🎂','Discover the 80th birthday ceremony that celebrates a long life.',8922),
+          ('roka-ceremony','Roka Ceremony','more','💍','Learn about the first formal step before an engagement.',8923),
+          ('sweet-sixteen-party','Sweet Sixteen Party','food','🎂','Plan a special sixteenth birthday party for a teenager.',8924),
+          ('half-birthday-party','Half Birthday Party','family','🎈','Celebrate the six-month mark with a fun half-birthday party.',8925)
+          ON CONFLICT (slug) DO NOTHING;
+          SELECT 'wave357_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('assamese-mekhela-chador','kashmiri-pheran','graduation-party','engagement-party','bachelorette-party','gender-reveal-party','freshers-party','tea-party','house-party','school-reunion-party','college-reunion-party','welcome-home-party','job-promotion-party','new-job-party','exam-success-party','shop-opening-party','office-opening-party','book-launch-party','annaprashan-ceremony','ear-piercing-ceremony','shashti-poorthi-ceremony','satabhishekam-ceremony','roka-ceremony','sweet-sixteen-party','half-birthday-party');
           COMMIT;
           EOSQL
