@@ -23,6 +23,8 @@ jobs:
         run: npx tsc -p tsconfig.scripts.json --noEmit
       - name: Ingest gate unit tests
         run: npx tsx scripts/check-ingest-gate.ts
+      - name: Ingest and replacement unit tests
+        run: npx tsx --conditions=react-server --test lib/ingest-core.test.ts lib/replace-quality.test.ts lib/seo-counts.test.ts lib/category-requests.test.ts
       - name: Build
         run: npm run build
       - name: Prompt pages and sitemap logic

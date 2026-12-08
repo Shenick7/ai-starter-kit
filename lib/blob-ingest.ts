@@ -20,7 +20,7 @@
 // pathnames, and batch ids.
 import "server-only";
 
-import { del, get, list } from "@vercel/blob";
+import { del, get, list, put } from "@vercel/blob";
 import type { JSONValue } from "postgres";
 import {
   MAX_ROWS_PER_BATCH,
@@ -29,10 +29,15 @@ import {
   type IngestRow,
   type Sql,
 } from "./ingest-core";
+import { readBatchMode } from "./swap-flag";
 
 // All approved batches live under this prefix in the private Blob store.
 // Nothing else in the store is touched by the ingest cron.
 export const BLOB_INGEST_PREFIX = "ingest/";
+// Replace batches parked while SWAP_ENABLED is off, so they do not sit at
+// the head of ingest/ and block the live campaign. The enqueue cron lists
+// this prefix only when the flag is on.
+export const BLOB_REPLACE_PREFIX = "replacements/";
 // A batch envelope is at most ~2 MB (5,000 rows). Refuse anything far
 // larger than that so a bad upload cannot make the cron read an unbounded
 // blob into memory.
@@ -59,12 +64,20 @@ function blobToken(): string {
 // List the ingest blobs, oldest first. The token is passed explicitly so
 // the auth is always the storage-scoped token and never the project's
 // OIDC token.
-export async function listIngestBlobs(): Promise<BlobFile[]> {
+async function listPrefix(prefix: string): Promise<BlobFile[]> {
   const token = blobToken();
-  const { blobs } = await list({ prefix: BLOB_INGEST_PREFIX, limit: BLOB_LIST_LIMIT, token });
+  const { blobs } = await list({ prefix, limit: BLOB_LIST_LIMIT, token });
   return blobs
     .map((b) => ({ pathname: b.pathname, url: b.url, size: b.size, uploadedAt: b.uploadedAt }))
     .sort((a, b) => a.uploadedAt.getTime() - b.uploadedAt.getTime());
+}
+
+export async function listIngestBlobs(): Promise<BlobFile[]> {
+  return listPrefix(BLOB_INGEST_PREFIX);
+}
+
+export async function listReplaceBlobs(): Promise<BlobFile[]> {
+  return listPrefix(BLOB_REPLACE_PREFIX);
 }
 
 // Read a private blob's content as text. Returns null when the blob is
@@ -91,6 +104,8 @@ export type BlobBatch = {
   category: string;
   rows: IngestRow[];
   rawRows: unknown[];
+  mode: "ingest" | "replace";
+  replaceRunId: string | null;
 };
 
 // The blob file format (see docs/path-b-blob.md): one JSON object (the
@@ -99,11 +114,15 @@ export type BlobBatch = {
 //     "category": "<category slug>",
 //     "rows": [{ "title": "...", "body": "...",
 //                "use_case": "...", "sub_topic": "..." }, ...] }
+// A replacement batch adds "mode": "replace" and "replace_run_id" (a UUID
+// shared by every batch of that category). Its rows may set "is_free": true.
 // The rows are validated with the same rules as the queue (rowsFromJson):
-// a row with no title or no body is a bad line, not a prompt. `is_free`
-// is ignored (the worker assigns free/paid from the quota). The raw rows
-// are returned alongside the validated rows so the enqueue step stores
-// exactly what arrived in the envelope.
+// a row with no title or no body is a bad line, not a prompt. On a normal
+// batch `is_free` is ignored (the worker assigns free/paid from the quota).
+// On a replace batch the raw rows are stored as-is, and the first 25
+// accepted rows with is_free true stay free. The raw rows are returned
+// alongside the validated rows so the enqueue step stores exactly what
+// arrived in the envelope.
 export function parseBlobBatch(text: string): BlobBatch {
   let obj: unknown;
   try {
@@ -144,7 +163,8 @@ export function parseBlobBatch(text: string): BlobBatch {
   if (!rows.length) {
     throw new Error("blob-batch-invalid: no usable rows");
   }
-  return { batchId, agentId, category, rows, rawRows };
+  const { mode, replaceRunId } = readBatchMode(rec);
+  return { batchId, agentId, category, rows, rawRows, mode, replaceRunId };
 }
 
 // Write an approved batch into ingest_queue. Idempotent on batch_id: a
@@ -164,4 +184,35 @@ export async function enqueueBlobBatch(db: Sql, batch: BlobBatch): Promise<{ ins
     returning queue_id
   `;
   return { inserted: inserted.length > 0 };
+}
+
+// A replace batch is stored as one JSON object so the drain can tell it
+// from a normal array payload without a new ingest_queue column. The
+// normal enqueue above is unchanged and still stores a JSON array.
+export async function enqueueReplaceBatch(db: Sql, batch: BlobBatch): Promise<{ inserted: boolean }> {
+  if (batch.mode !== "replace" || !batch.replaceRunId) {
+    throw new Error("blob-batch-invalid: replace batch is missing replace_run_id");
+  }
+  const payload = { mode: "replace", replace_run_id: batch.replaceRunId, rows: batch.rawRows };
+  const inserted = await db<{ queue_id: string }[]>`
+    insert into ingest_queue (batch_id, agent_id, category, rows)
+    values (${batch.batchId}::uuid, ${batch.agentId}, ${batch.category}, ${db.json(payload as unknown as JSONValue)})
+    on conflict (batch_id) do nothing
+    returning queue_id
+  `;
+  return { inserted: inserted.length > 0 };
+}
+
+// Move a replace blob out of ingest/ while the flag is off. The bytes are
+// unchanged. A failure leaves the original in place for the next run.
+export async function parkReplaceBlob(batchId: string, text: string, sourcePath: string): Promise<void> {
+  const token = blobToken();
+  await put(`${BLOB_REPLACE_PREFIX}${batchId}.json`, text, {
+    access: "private",
+    token,
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    contentType: "application/json",
+  });
+  await del(sourcePath, { token });
 }

@@ -38,9 +38,12 @@
 // (the daily revalidate), not once per batch.
 import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { hasDb, sql } from "@/lib/db";
 import { processBatch, rowsFromJson } from "@/lib/ingest-core";
+import { processReplaceBatch } from "@/lib/replace-batch";
 import { refreshPromptStatsIfStale } from "@/lib/prompt-schema";
+import { queueRoute } from "@/lib/swap-flag";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -129,11 +132,83 @@ async function failBatch(db: Db, row: QueueRow, message: string): Promise<BatchS
   return { batch_id: row.batch_id, category: row.category, status, accepted: 0, rejected: {}, error: message };
 }
 
+// Drop the category page and the sitemap cache after a committed swap.
+// A staging batch does not call this. Failure here must not fail the swap.
+function revalidateSwappedCategory(slug: string): void {
+  try {
+    revalidateTag("prompt-sitemap", { expire: 0 });
+    revalidateTag("prompt-preview", { expire: 0 });
+    revalidateTag("prompt-category", { expire: 0 });
+    revalidateTag("prompt-stats", { expire: 0 });
+    revalidatePath(`/prompts/${slug}`);
+    revalidatePath("/sitemap.xml");
+  } catch (err) {
+    console.warn("replacement revalidate skipped", slug, err);
+  }
+}
+
+// A replace envelope is not an array. With the flag off, push it to the
+// back of the queue and do not touch prompts. With the flag on, stage it.
+// An array payload falls through to processBatch, the same call as before.
+async function runReplaceOrDefer(db: Db, row: QueueRow): Promise<BatchSummary | null> {
+  const route = queueRoute(row.rows);
+  if (route === "process") return null;
+  if (route === "defer") {
+    await db`
+      update ingest_queue
+      set status = 'pending',
+          attempts = greatest(attempts - 1, 0),
+          created_at = now(),
+          updated_at = now(),
+          error = null
+      where queue_id = ${row.queue_id}::uuid
+    `;
+    return {
+      batch_id: row.batch_id,
+      category: row.category,
+      status: "pending",
+      accepted: 0,
+      rejected: { "swap-disabled": 1 },
+    };
+  }
+  const payload = row.rows as { replace_run_id: string; rows: unknown[] };
+  try {
+    const result = await processReplaceBatch(db, row.batch_id, row.agent_id, row.category, payload.rows, payload.replace_run_id);
+    await db`
+      update ingest_queue
+      set status = 'done', result = ${db.json(result)}, error = null, updated_at = now()
+      where queue_id = ${row.queue_id}::uuid
+    `;
+    if (result.swap === "swapped") revalidateSwappedCategory(row.category);
+    return {
+      batch_id: row.batch_id,
+      category: row.category,
+      status: "done",
+      accepted: result.accepted,
+      rejected: result.rejected,
+    };
+  } catch (e) {
+    const err = e as { code?: string; message?: string };
+    if (err.code === "unknown-category" || err.code === "no-group" || err.code === "category-not-public" || err.code === "replace-not-migrated" || err.code === "replace-run-conflict" || err.code === "replace-run-closed") {
+      await db`
+        update ingest_queue
+        set status = 'failed', error = ${String(err.message || err.code).slice(0, 2000)}, updated_at = now()
+        where queue_id = ${row.queue_id}::uuid
+      `;
+      return { batch_id: row.batch_id, category: row.category, status: "failed", accepted: 0, rejected: {}, error: err.message };
+    }
+    console.error("ingest cron replace batch failed", e);
+    return await failBatch(db, row, `replace failed for batch ${row.batch_id}: ${String(err.message || e).slice(0, 500)}`);
+  }
+}
+
 // Process one claimed batch: validate rows, run the gate + the single
 // multi-row INSERT in processBatch, mark the queue row done. A bad
 // category will never succeed on retry, so it is failed outright.
 async function runOneBatch(db: Db, row: QueueRow): Promise<BatchSummary> {
   try {
+    const replaced = await runReplaceOrDefer(db, row);
+    if (replaced) return replaced;
     const { rows, badLines } = rowsFromJson(row.rows);
     if (badLines > 0 || !rows.length) {
       return await failBatch(db, row, `queued batch ${row.batch_id} has ${badLines} bad row(s)`);
@@ -176,6 +251,7 @@ export async function GET(req: NextRequest) {
   const db = sql();
   const startedAt = Date.now();
   const batches: BatchSummary[] = [];
+  const deferredReplace = new Set<string>();
   let stopped: "limit" | "time-budget" | "queue-empty" | "claim-error" = "queue-empty";
   let claimError: string | null = null;
   while (batches.length < MAX_BATCHES_PER_RUN) {
@@ -205,7 +281,15 @@ export async function GET(req: NextRequest) {
       stopped = "queue-empty";
       break;
     }
-    batches.push(await runOneBatch(db, row));
+    // A replace row deferred earlier in this run is back at the head only
+    // when nothing else is pending. Stop instead of claiming it again.
+    if (deferredReplace.has(row.batch_id)) {
+      stopped = "queue-empty";
+      break;
+    }
+    const summary = await runOneBatch(db, row);
+    if (summary.rejected["swap-disabled"]) deferredReplace.add(row.batch_id);
+    batches.push(summary);
   }
   // Refresh the cached prompt_stats totals (at most once every 10 min,
   // Issue #15 comment 7473696039) so finished categories become visible
