@@ -1,4 +1,4 @@
-name: insert-wave-360
+name: insert-wave-361
 
 on:
   workflow_dispatch:
@@ -7,40 +7,40 @@ jobs:
   run:
     runs-on: ubuntu-latest
     steps:
-      - name: Insert Wave 360 category rows
+      - name: Insert Wave 361 category rows
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: |
           PGPASSWORD="" psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 <<'EOSQL'
           BEGIN;
-          -- Wave 360 category rows (25). parent_slug via groupForSlug (exact regexes).
+          -- Wave 361 category rows (25). parent_slug via groupForSlug (exact regexes).
           INSERT INTO prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order) VALUES
-          ('metro-card-recharge','Metro Card Recharge','more','🚇','Recharging metro cards, checking balance and using smart cards in Indian cities.',8961),
-          ('fastag-recharge','FASTag Recharge','more','🛣️','Recharging FASTag, checking balance and fixing toll problems on highways.',8962),
-          ('traffic-challan-payment','Traffic Challan Payment','more','🚦','Paying traffic challans online, checking fines and contesting wrong challans.',8963),
-          ('pf-withdrawal','PF Withdrawal','more','💼','Withdrawing EPF, checking PF balance and claiming pension benefits.',8964),
-          ('ppf-account','PPF Account','money','🏦','Opening a PPF account, deposits, interest and withdrawals explained simply.',8965),
-          ('nps-account','NPS Account','money','📈','National Pension System accounts, contributions and retirement withdrawals.',8966),
-          ('sukanya-samriddhi','Sukanya Samriddhi Yojana','more','👧','Sukanya Samriddhi accounts for daughters, deposits and maturity rules.',8967),
-          ('birth-certificate','Birth Certificate','life','📜','Applying for a birth certificate, corrections and copies for official use.',8968),
-          ('death-certificate','Death Certificate','life','📜','Applying for a death certificate, documents needed and copies for claims.',8969),
-          ('marriage-certificate','Marriage Certificate','life','💍','Registering a marriage and getting a marriage certificate in India.',8970),
-          ('domicile-certificate','Domicile Certificate','life','🏠','Applying for a domicile certificate, proof of residence and uses.',8971),
-          ('income-certificate','Income Certificate','life','📋','Applying for an income certificate, documents and uses for schemes and admissions.',8972),
-          ('tenant-verification','Tenant Verification','more','🔍','Verifying tenants, police verification forms and rental safety checks.',8973),
-          ('upi-payments','UPI Payments','money','📱','Paying by UPI, setting PINs, refunds and fixing failed payments.',8974),
-          ('credit-card-application','Credit Card Application','more','💳','Applying for a credit card, choosing the right card and using it safely.',8975),
-          ('personal-loan','Personal Loan','money','💰','Personal loans, eligibility, EMIs and comparing offers before borrowing.',8976),
-          ('education-loan','Education Loan','money','🎓','Education loans for studies in India and abroad, documents and repayment.',8977),
-          ('term-insurance','Term Insurance','money','🛡️','Term insurance plans, choosing cover and filing claims for family protection.',8978),
-          ('home-insurance','Home Insurance','money','🏡','Insuring a home against fire, theft and natural damage, and filing claims.',8979),
-          ('travel-insurance','Travel Insurance','travel-trips','✈️','Travel insurance for trips abroad, medical cover and claim steps.',8980),
-          ('scholarship-application','Scholarship Application','life','🎓','Applying for scholarships, documents, deadlines and tracking applications.',8981),
-          ('laptop-repair','Laptop Repair','home','💻','Fixing laptops, finding repair shops and avoiding common repair traps.',8982),
-          ('mobile-repair','Mobile Repair','home','📱','Repairing phones, screen and battery fixes, and choosing a repair shop.',8983),
-          ('ac-service','AC Service','more','❄️','Servicing air conditioners, gas refills and finding reliable AC technicians.',8984),
-          ('will-writing','Will Writing','work','✒️','Writing a will, choosing executors and registering it in India.',8985)
+          ('electricity-new-connection','New Electricity Connection','home','⚡','Getting a new electricity connection, documents, charges and meter installation.',8986),
+          ('vehicle-insurance-renewal','Vehicle Insurance Renewal','money','🚗','Renewing two-wheeler and car insurance on time, comparing premiums and add-ons.',8987),
+          ('health-insurance-renewal','Health Insurance Renewal','money','🏥','Renewing health insurance, portability, waiting periods and premium checks.',8988),
+          ('recurring-deposit','Recurring Deposit','more','🏦','Opening an RD, monthly deposits, interest and maturity rules explained simply.',8989),
+          ('senior-citizen-savings','Senior Citizen Savings Scheme','more','👴','SCSS accounts for seniors, interest, tax rules and withdrawal options.',8990),
+          ('debit-card-application','Debit Card Application','more','💳','Applying for a debit card, choosing the right card and using it safely.',8991),
+          ('pan-aadhaar-link','PAN–Aadhaar Link','life','🔗','Linking PAN with Aadhaar, checking link status and fixing mismatches.',8992),
+          ('gratuity-claim','Gratuity Claim','more','💼','Claiming gratuity after leaving a job, eligibility, forms and payment timelines.',8993),
+          ('income-tax-filing','Income Tax Filing','money','📋','Filing income tax returns, choosing regimes, deductions and refunds.',8994),
+          ('property-registration','Property Registration','more','🏠','Registering a property, stamp duty, documents and the registration process.',8995),
+          ('pm-kisan-scheme','PM-KISAN Scheme','more','🌾','PM-KISAN benefits for farmers, registration, instalments and status checks.',8996),
+          ('ayushman-card','Ayushman Card','more','🏥','Ayushman Bharat cards, eligibility, hospital cover and how to apply.',8997),
+          ('mudra-loan','Mudra Loan','money','💰','Mudra loans for small businesses, categories, documents and application steps.',8998),
+          ('gold-loan','Gold Loan','money','🪙','Taking a loan against gold, interest rates, tenure and repayment tips.',8999),
+          ('credit-score-check','Credit Score Check','more','📊','Checking your credit score, reading the report and improving it.',9000),
+          ('gst-registration','GST Registration','money','🧾','Registering for GST, documents, returns and compliance for small businesses.',9001),
+          ('pollution-certificate','Pollution Certificate','life','🌿','Getting a PUC certificate for vehicles, validity and renewal.',9002),
+          ('bus-pass-application','Bus Pass Application','more','🚌','Applying for bus passes, student and senior concessions, and renewals.',9003),
+          ('post-office-schemes','Post Office Schemes','life','📮','Post office savings schemes, deposits, interest and account opening.',9004),
+          ('caste-certificate','Caste Certificate','life','📜','Applying for a caste certificate, documents and uses for reservations and schemes.',9005),
+          ('disability-certificate','Disability Certificate','life','♿','Applying for a disability certificate, assessment and benefits linked to it.',9006),
+          ('labour-card','Labour Card','more','👷','Labour cards for workers, registration, benefits and renewals.',9007),
+          ('e-shram-card','e-Shram Card','more','🪪','e-Shram registration for unorganised workers, benefits and card download.',9008),
+          ('old-age-pension','Old Age Pension','more','👵','Old age pension schemes, eligibility, documents and application steps.',9009),
+          ('solar-panel-subsidy','Solar Panel Subsidy','home','☀️','Rooftop solar subsidies, net metering and installation steps for homes.',9010)
           ON CONFLICT (slug) DO NOTHING;
-          SELECT 'wave360_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('metro-card-recharge','fastag-recharge','traffic-challan-payment','pf-withdrawal','ppf-account','nps-account','sukanya-samriddhi','birth-certificate','death-certificate','marriage-certificate','domicile-certificate','income-certificate','tenant-verification','upi-payments','credit-card-application','personal-loan','education-loan','term-insurance','home-insurance','travel-insurance','scholarship-application','laptop-repair','mobile-repair','ac-service','will-writing');
+          SELECT 'wave361_inserted=' || count(*) FROM prompt_categories WHERE slug IN ('electricity-new-connection','vehicle-insurance-renewal','health-insurance-renewal','recurring-deposit','senior-citizen-savings','debit-card-application','pan-aadhaar-link','gratuity-claim','income-tax-filing','property-registration','pm-kisan-scheme','ayushman-card','mudra-loan','gold-loan','credit-score-check','gst-registration','pollution-certificate','bus-pass-application','post-office-schemes','caste-certificate','disability-certificate','labour-card','e-shram-card','old-age-pension','solar-panel-subsidy');
           COMMIT;
           EOSQL
