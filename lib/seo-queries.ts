@@ -1,0 +1,355 @@
+import "server-only";
+import { unstable_cache } from "next/cache";
+import type postgres from "postgres";
+import { hasDb, sql } from "@/lib/db";
+import { COMPLETE_FREE_COUNT, COMPLETE_PROMPT_COUNT } from "@/lib/prompt-db";
+import { COLLECTIONS, MIN_COLLECTION_CATEGORIES, type CollectionDef } from "@/lib/seo-collections";
+import { INDEX_GATE_MAX_SAME_OPENING_SHARE } from "@/lib/seo-index-gate";
+
+type Sql = ReturnType<typeof postgres>;
+
+export const GROUP_PAGE_SIZE = 100;
+
+// First four words of a prompt body, roughly the audit's same-first-four
+// signal: lowercase, punctuation collapsed. Constant SQL, no user input.
+const OPENING = `array_to_string((regexp_match(lower(regexp_replace(p.body, '[^[:alnum:]]+', ' ', 'g')), '^\\s*(\\S+)\\s+(\\S+)\\s+(\\S+)\\s+(\\S+)'))[1:4], ' ')`;
+
+export type SeoCategoryCard = {
+  slug: string;
+  name: string;
+  emoji: string;
+  blurb: string;
+  caption: string | null;
+  freeCount: number;
+  promptCount: number;
+  groupName: string;
+};
+
+export type SeoGroup = {
+  slug: string;
+  name: string;
+  emoji: string;
+  blurb: string;
+  categories: number;
+};
+
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function db(): Sql | null {
+  if (!hasDb()) return null;
+  return sql();
+}
+
+export async function listCompleteCategorySlugs(): Promise<string[] | null> {
+  const q = db();
+  if (!q) return null;
+  try {
+    const rows = await q<{ slug: string }[]>`
+      select slug from prompt_categories
+      where parent_slug is not null
+        and prompt_count >= ${COMPLETE_PROMPT_COUNT}
+        and free_count >= ${COMPLETE_FREE_COUNT}
+      order by slug
+    `;
+    return rows.map((r) => r.slug);
+  } catch (e) {
+    console.error("seo category slugs", e);
+    return null;
+  }
+}
+
+// Categories whose free prompts mostly share an opening. One lateral index
+// lookup of 25 free rows per category (prompts_category_sort_idx). No join
+// across the whole prompts table, and no new index. Cached by the caller.
+export async function listNoindexCategorySlugs(): Promise<string[] | null> {
+  const q = db();
+  if (!q) return null;
+  try {
+    const rows = await q.begin(async (tx) => {
+      await tx.unsafe("set local statement_timeout = '12000ms'");
+      return await tx.unsafe(`
+        select slug from (
+          select category as slug,
+                 count(*) filter (where n > 1)::float / nullif(count(*), 0) as share
+          from (
+            select category, opening, count(*) over (partition by category, opening) as n
+            from (
+              select c.slug as category, ${OPENING} as opening
+              from prompt_categories c
+              join lateral (
+                select body from prompts p
+                where p.category = c.slug and p.is_free and not p.retired
+                order by p.sort_key, p.id
+                limit 25
+              ) p on true
+              where c.parent_slug is not null
+                and c.prompt_count >= ${Number(COMPLETE_PROMPT_COUNT)}
+                and c.free_count >= ${Number(COMPLETE_FREE_COUNT)}
+            ) openings
+            where opening is not null and opening <> ''
+          ) marked
+          group by category
+        ) shares
+        where share > ${Number(INDEX_GATE_MAX_SAME_OPENING_SHARE)}
+      `) as unknown as { slug: string }[];
+    });
+    return rows.map((r) => r.slug);
+  } catch (e) {
+    console.error("seo noindex", e);
+    return null;
+  }
+}
+
+async function loadNoindexCategorySlugs(): Promise<string[]> {
+  const slugs = await listNoindexCategorySlugs();
+  if (!slugs) throw new Error("indexing gate query failed");
+  return slugs;
+}
+
+// Daily cache. A failure throws so it is not stored as "index everything".
+export const getNoindexCategorySlugs = unstable_cache(loadNoindexCategorySlugs, ["seo-noindex-v1"], { revalidate: 86400 });
+
+export async function categoryOpeningShare(slug: string): Promise<number | null> {
+  if (!SLUG.test(slug)) return null;
+  const q = db();
+  if (!q) return null;
+  try {
+    const rows = await q<{ share: number | null }[]>`
+      select count(*) filter (where n > 1)::float / nullif(count(*), 0) as share
+      from (
+        select count(*) over (partition by opening) as n
+        from (
+          select ${q.unsafe(OPENING)} as opening
+          from (
+            select body from prompts p
+            where p.category = ${slug} and p.is_free and not p.retired
+            order by p.sort_key, p.id
+            limit 25
+          ) p
+        ) openings
+        where opening is not null and opening <> ''
+      ) marked
+    `;
+    const share = rows[0]?.share;
+    return share == null ? 0 : Number(share);
+  } catch (e) {
+    console.error("seo opening share", e);
+    return null;
+  }
+}
+
+export const getCategoryOpeningShare = unstable_cache(
+  (slug: string) => categoryOpeningShare(slug),
+  ["seo-opening-share-v1"],
+  { revalidate: 86400 },
+);
+
+export async function promptStatsUpdatedAt(): Promise<string | null> {
+  const q = db();
+  if (!q) return null;
+  try {
+    const rows = await q<{ updated_at: Date | string }[]>`select updated_at from prompt_stats where id = 1`;
+    const value = rows[0]?.updated_at;
+    if (!value) return null;
+    const date = value instanceof Date ? value : new Date(value);
+    return Number.isNaN(date.getTime()) ? null : date.toISOString();
+  } catch (e) {
+    console.error("seo stats updated", e);
+    return null;
+  }
+}
+
+export async function readGroup(slug: string): Promise<SeoGroup | null> {
+  if (!SLUG.test(slug)) return null;
+  const q = db();
+  if (!q) return null;
+  try {
+    const rows = await q<{ slug: string; name: string; emoji: string; blurb: string; categories: number }[]>`
+      select g.slug, g.name, g.emoji, g.blurb,
+        count(c.slug) filter (
+          where c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
+        )::int as categories
+      from prompt_categories g
+      left join prompt_categories c on c.parent_slug = g.slug
+      where g.parent_slug is null and g.slug = ${slug}
+      group by g.slug, g.name, g.emoji, g.blurb
+    `;
+    const row = rows[0];
+    if (!row || row.categories < 1) return null;
+    return row;
+  } catch (e) {
+    console.error("seo group", e);
+    return null;
+  }
+}
+
+export async function listGroupSitemap(): Promise<{ slug: string; pages: number }[] | null> {
+  const q = db();
+  if (!q) return null;
+  try {
+    const rows = await q<{ slug: string; categories: number }[]>`
+      select g.slug,
+        count(c.slug) filter (
+          where c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
+        )::int as categories
+      from prompt_categories g
+      left join prompt_categories c on c.parent_slug = g.slug
+      where g.parent_slug is null
+      group by g.slug, g.sort_order
+      order by g.sort_order, g.slug
+    `;
+    return rows.filter((r) => r.categories > 0).map((r) => ({ slug: r.slug, pages: Math.ceil(r.categories / GROUP_PAGE_SIZE) }));
+  } catch (e) {
+    console.error("seo group sitemap", e);
+    return null;
+  }
+}
+
+export const getGroupSitemap = unstable_cache(listGroupSitemap, ["seo-group-sitemap-v1"], { revalidate: 3600 });
+
+export async function listGroupCategories(group: string, page: number): Promise<SeoCategoryCard[] | null> {
+  if (!SLUG.test(group) || !Number.isInteger(page) || page < 1) return null;
+  const q = db();
+  if (!q) return null;
+  const offset = (page - 1) * GROUP_PAGE_SIZE;
+  try {
+    return await q<SeoCategoryCard[]>`
+      select c.slug, c.name, c.emoji, c.blurb, c.caption,
+        c.free_count as "freeCount", c.prompt_count as "promptCount",
+        g.name as "groupName"
+      from prompt_categories c
+      join prompt_categories g on g.slug = c.parent_slug
+      where c.parent_slug = ${group}
+        and c.prompt_count >= ${COMPLETE_PROMPT_COUNT}
+        and c.free_count >= ${COMPLETE_FREE_COUNT}
+      order by c.slug
+      limit ${GROUP_PAGE_SIZE}
+      offset ${offset}
+    `;
+  } catch (e) {
+    console.error("seo group page", e);
+    return null;
+  }
+}
+
+export type RelatedCategory = { slug: string; name: string; emoji: string };
+
+export async function relatedCategories(group: string, slug: string): Promise<RelatedCategory[]> {
+  if (!SLUG.test(group) || !SLUG.test(slug)) return [];
+  const q = db();
+  if (!q) return [];
+  try {
+    const rows = await q<RelatedCategory[]>`
+      (
+        select slug, name, emoji from prompt_categories
+        where parent_slug = ${group} and slug > ${slug}
+          and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT}
+        order by slug
+        limit 4
+      )
+      union all
+      (
+        select slug, name, emoji from prompt_categories
+        where parent_slug = ${group} and slug < ${slug}
+          and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT}
+        order by slug desc
+        limit 4
+      )
+    `;
+    return rows;
+  } catch (e) {
+    console.error("seo related", e);
+    return [];
+  }
+}
+
+export const getRelatedCategories = unstable_cache(
+  (group: string, slug: string) => relatedCategories(group, slug),
+  ["seo-related-v1"],
+  { revalidate: 86400 },
+);
+
+async function categoriesBySlugs(slugs: string[]): Promise<SeoCategoryCard[]> {
+  const wanted = slugs.filter((s) => SLUG.test(s));
+  if (!wanted.length) return [];
+  const q = db();
+  if (!q) return [];
+  const rows = await q<SeoCategoryCard[]>`
+    select c.slug, c.name, c.emoji, c.blurb, c.caption,
+      c.free_count as "freeCount", c.prompt_count as "promptCount",
+      coalesce(g.name, '') as "groupName"
+    from prompt_categories c
+    left join prompt_categories g on g.slug = c.parent_slug
+    where c.slug = any(${wanted})
+      and c.parent_slug is not null
+      and c.prompt_count >= ${COMPLETE_PROMPT_COUNT}
+      and c.free_count >= ${COMPLETE_FREE_COUNT}
+  `;
+  const bySlug = new Map(rows.map((r) => [r.slug, r]));
+  return wanted.map((s) => bySlug.get(s)).filter((r): r is SeoCategoryCard => Boolean(r));
+}
+
+async function topGroupCategorySlugs(): Promise<string[]> {
+  const q = db();
+  if (!q) return [];
+  const rows = await q<{ slug: string }[]>`
+    with top_groups as (
+      select g.slug
+      from prompt_categories g
+      join prompt_categories c on c.parent_slug = g.slug
+      where g.parent_slug is null
+        and c.prompt_count >= ${COMPLETE_PROMPT_COUNT}
+        and c.free_count >= ${COMPLETE_FREE_COUNT}
+      group by g.slug, g.sort_order
+      order by count(*) desc, g.sort_order
+      limit 12
+    )
+    select picked.slug from top_groups tg
+    join lateral (
+      select slug from prompt_categories
+      where parent_slug = tg.slug
+        and prompt_count >= ${COMPLETE_PROMPT_COUNT}
+        and free_count >= ${COMPLETE_FREE_COUNT}
+      order by slug
+      limit 4
+    ) picked on true
+  `;
+  return rows.map((r) => r.slug);
+}
+
+export type PublishedCollection = {
+  slug: string;
+  categories: SeoCategoryCard[];
+  freeSum: number;
+};
+
+async function loadPublishedCollections(): Promise<PublishedCollection[]> {
+  if (!db()) return [];
+  try {
+    const generated = await topGroupCategorySlugs();
+    const seeds = COLLECTIONS.map((c) => ({ def: c, slugs: c.generated === "top-groups" ? generated : c.categorySlugs }));
+    const all = [...new Set(seeds.flatMap((s) => s.slugs))];
+    const found = await categoriesBySlugs(all);
+    const bySlug = new Map(found.map((c) => [c.slug, c]));
+    const out: PublishedCollection[] = [];
+    for (const seed of seeds) {
+      const categories = seed.slugs.map((s) => bySlug.get(s)).filter((c): c is SeoCategoryCard => Boolean(c));
+      if (categories.length < MIN_COLLECTION_CATEGORIES) continue;
+      out.push({
+        slug: seed.def.slug,
+        categories,
+        freeSum: categories.reduce((n, c) => n + Number(c.freeCount), 0),
+      });
+    }
+    return out;
+  } catch (e) {
+    console.error("seo collections", e);
+    return [];
+  }
+}
+
+export const getPublishedCollections = unstable_cache(loadPublishedCollections, ["seo-collections-v1"], { revalidate: 3600 });
+
+export function collectionDef(slug: string): CollectionDef | undefined {
+  return COLLECTIONS.find((c) => c.slug === slug);
+}

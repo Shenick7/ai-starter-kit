@@ -26,7 +26,7 @@ export default function CategorySearch({ query }: { query: string }) {
 
   return (
     <div className="typewrap">
-      <form className="search" action="/prompts" method="get" role="search">
+      <form className="search" action="/prompts/search" method="get" role="search">
         <input
           name="q"
           value={q}

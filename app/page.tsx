@@ -1,6 +1,6 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { CATEGORIES, TOOLS } from "@/lib/tools";
-import { getPromptStats } from "@/lib/prompt-store";
 import { JOBS } from "@/lib/jobs";
 import { GUIDES } from "@/lib/guides";
 import { getEntries, activeSponsor } from "@/lib/db";
@@ -9,25 +9,54 @@ import { SignupForm, RequestCategoryForm } from "@/components/Forms";
 import JsonLd from "@/components/JsonLd";
 import { itemListJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { FEATURED_PRICE_LABEL, SITE_URL } from "@/lib/util";
+import { listBrowseGroups } from "@/lib/prompt-store";
+import { collectionBySlug, POPULAR_COLLECTION_SLUGS } from "@/lib/seo-collections";
+import { formatExact, homeDescription, homeTitle, libraryBlurb, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
+import { getSeoStats } from "@/lib/seo-stats";
 
 export const revalidate = 300;
 
+export async function generateMetadata(): Promise<Metadata> {
+  const counts = seoCounts(await getSeoStats());
+  const title = homeTitle(counts);
+  const description = homeDescription(counts);
+  const image = { ...OG_IMAGE, alt: ogAlt(counts) };
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: "/" },
+    openGraph: { title, description, url: SITE_URL, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
+  };
+}
+
 export default async function Home() {
-  const [entries, featured, prompts] = await Promise.all([getEntries(), activeSponsor("featured"), getPromptStats()]);
+  const [entries, featured, stats, groups] = await Promise.all([getEntries(), activeSponsor("featured"), getSeoStats(), listBrowseGroups()]);
+  const counts = seoCounts(stats);
   const picks = CATEGORIES.map((c) => entries.find((e) => e.categories[0] === c.slug && e.pick) || entries.find((e) => e.categories.includes(c.slug))).filter(Boolean) as typeof entries;
   const featuredEntry = featured?.entry_slug ? entries.find((e) => e.slug === featured.entry_slug) : undefined;
+  const popular = POPULAR_COLLECTION_SLUGS.flatMap((slug) => {
+    const def = collectionBySlug(slug);
+    return def ? [def] : [];
+  });
   return (
     <>
-      <JsonLd data={websiteJsonLd()} />
+      <JsonLd data={websiteJsonLd(libraryBlurb(counts))} />
       <JsonLd data={itemListJsonLd(picks.map((t) => ({ name: t.name, url: `${SITE_URL}/tools/${t.slug}` })))} />
       <section className="hero">
-        <h1>What do you want AI to help with?</h1>
+        <h1>Free AI prompts for any task — and the easiest AI tool to start with</h1>
         <p>Pick a task. We'll show you the easiest AI tool for it, how to start in 5 minutes, and whether the free plan is enough.</p>
-        <p style={{ fontSize: 19, fontWeight: 700, margin: "14px 0 0" }}><Link href="/world-record">🌍 We are attempting a record for the largest prompt collection (not yet certified)</Link> &mdash; {prompts.categoryCount.toLocaleString("en-IN")} categories, {prompts.totalCount.toLocaleString("en-IN")} prompts so far.</p>
+        <h2>{counts.total} AI prompts in {counts.cats} categories</h2>
+        <p>
+          {counts.ok
+            ? <>As of {counts.asOf}: {counts.exact.total} prompts in {counts.exact.cats} categories, {counts.exact.free} of them free to copy.</>
+            : <>{counts.total} prompts in {counts.cats} categories, {counts.free} of them free to copy.</>}
+          {" "}25 free prompts in every category; each category also has a 1,000-prompt pack for ₹999. <Link href="/world-record/methodology">How we count →</Link>
+        </p>
         <div className="stats" aria-label="Prompt library size">
-          <div className="stat"><b>{prompts.categoryCount.toLocaleString("en-IN")}</b><span>categories</span></div>
-          <div className="stat"><b>{prompts.totalCount.toLocaleString("en-IN")}</b><span>prompts in total</span></div>
-          <div className="stat"><b>{prompts.freeCount.toLocaleString("en-IN")}</b><span>free to copy now</span></div>
+          <div className="stat"><b>{counts.ok ? counts.exact.cats : counts.cats}</b><span>categories</span></div>
+          <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
+          <div className="stat"><b>{counts.ok ? counts.exact.free : counts.free}</b><span>free to copy now</span></div>
           <div className="stat"><b>₹999</b><span>per 1,000-prompt pack</span></div>
         </div>
         <nav className="tasks" aria-label="Tasks">
@@ -35,7 +64,7 @@ export default async function Home() {
             <Link key={c.slug} href={`/category/${c.slug}`} className="task"><span className="e" aria-hidden>{c.emoji}</span><b>{c.label}</b><small>{c.blurb}</small></Link>
           ))}
           <Link href="/learn" className="task"><span className="e" aria-hidden>💡</span><b>New to AI?</b><small>Start with our 5-minute beginner guides.</small></Link>
-          <Link href="/prompts" className="task"><span className="e" aria-hidden>✍️</span><b>Copy-ready prompts</b><small>{prompts.freeCount.toLocaleString("en-IN")} free prompts that work in any AI. Copy, paste, done.</small></Link>
+          <Link href="/prompts" className="task"><span className="e" aria-hidden>✍️</span><b>Copy-ready prompts</b><small>{counts.free} free prompts that work in any AI. Copy, paste, done.</small></Link>
         </nav>
         <h2 className="sec">I want to…</h2>
         <nav className="tasks jobs" aria-label="I want to">
@@ -55,6 +84,31 @@ export default async function Home() {
           <button className="btn">Search</button>
         </form>
       </section>
+
+      <h2 className="sec">Popular prompt collections</h2>
+      <div className="grid">
+        {popular.map((c) => (
+          <article key={c.slug} className="card">
+            <Link href={`/collections/${c.slug}`} className="card-link">
+              <h3>{c.h1}</h3>
+              <p>{c.descPhrase}</p>
+            </Link>
+          </article>
+        ))}
+      </div>
+
+      <h2 className="sec">Browse the library</h2>
+      <div className="grid">
+        {groups.map((g) => (
+          <article key={g.slug} className="card">
+            <Link href={`/prompts/groups/${g.slug}`} className="card-link">
+              <h3>{g.emoji} {g.name}</h3>
+              <p>{g.blurb}</p>
+              <small className="muted">{formatExact(g.categories)} categories →</small>
+            </Link>
+          </article>
+        ))}
+      </div>
 
       <h2 className="sec">Best first tool for each task</h2>
       <div className="grid">

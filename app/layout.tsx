@@ -15,18 +15,18 @@ import MainNav from "@/components/MainNav";
 import Pageview from "@/components/Pageview";
 import { activeSponsor } from "@/lib/db";
 import { SITE_NAME, SITE_URL, FEATURED_PRICE_LABEL } from "@/lib/util";
+import { collectionBySlug, FOOTER_COLLECTION_SLUGS } from "@/lib/seo-collections";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} — free AI prompts and beginner-friendly AI tools`, template: `%s | ${SITE_NAME}` },
-  description: "A growing library of AI prompts in 1,000+ categories, with 25 free to copy in each, plus beginner-friendly AI tools sorted by task, with plain-English steps and honest free-plan answers.",
+  title: { default: "Free AI prompts and beginner AI tools", template: `%s | ${SITE_NAME}` },
+  description: "A free AI prompt library, plus beginner-friendly AI tools sorted by task, with plain-English steps and honest free-plan answers.",
   authors: [{ name: "Shenick Jain", url: "https://x.com/Shenick_7" }],
   creator: "Shenick Jain",
   openGraph: { type: "website", siteName: SITE_NAME, url: SITE_URL },
   twitter: { card: "summary_large_image", creator: "@Shenick_7" },
-  alternates: { canonical: "/" },
   verification: { google: "OMV1aayOgp3OCvpHgVD2pFS5mJdjJJ20srwvZbw_jTo" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#a78bfa" };
@@ -48,7 +48,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main className="wrap">{children}</main>
         <footer className="ft"><div className="wrap">
           <div>© {new Date().getFullYear()} {SITE_NAME}. Free-plan info is checked against each tool's own pricing page; plans change, so always confirm before paying.</div>
-          <div className="row"><Link href="/learn">Learn</Link><Link href="/tools">All tools</Link><Link href="/prompts">Prompts</Link><Link href="/world-record">World record</Link><Link href="/compare">Compare</Link><Link href="/submit">Submit a tool</Link><Link href="/sponsor">Advertise</Link><Link href="/contact">Contact</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refund-policy">Refund policy</Link></div>
+          <div className="row"><Link href="/learn">Learn</Link><Link href="/tools">All tools</Link><Link href="/prompts">Prompts</Link><Link href="/collections">Collections</Link><Link href="/world-record">World record</Link><Link href="/compare">Compare</Link><Link href="/submit">Submit a tool</Link><Link href="/sponsor">Advertise</Link><Link href="/contact">Contact</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refund-policy">Refund policy</Link></div>
+          <div className="row">Popular prompts: {FOOTER_COLLECTION_SLUGS.map((slug) => {
+            const c = collectionBySlug(slug);
+            return c ? <Link key={slug} href={`/collections/${slug}`}>{c.footerLabel}</Link> : null;
+          })}</div>
           <div style={{ flexBasis: "100%", fontSize: 13 }}>A <Link href="/about/shenick-jain">Shenick Jain</Link> product · <a href="https://x.com/Shenick_7" target="_blank" rel="noopener me">X</a> · <a href="https://instagram.com/shenick7" target="_blank" rel="noopener me">Instagram</a></div>
         </div></footer>
         <Pageview />

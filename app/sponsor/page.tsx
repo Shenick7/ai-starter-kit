@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Sponsor() {
   const s = await getStats();
-  const fmt = (n: number) => n.toLocaleString("en-IN");
+  const fmt = (n: number) => n.toLocaleString("en-US");
   return (
     <div>
       <div className="prose">

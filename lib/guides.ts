@@ -1,4 +1,5 @@
-export type Guide = { slug: string; title: string; description: string; minutes: number; updated?: string; body: { h?: string; p?: string; list?: string[] }[] };
+export type GuideLink = { href: string; label: string };
+export type Guide = { slug: string; title: string; description: string; minutes: number; updated?: string; related?: GuideLink[]; body: { h?: string; p?: string; list?: string[] }[] };
 
 export const GUIDES: Guide[] = [
   {
@@ -348,3 +349,25 @@ export const GUIDES: Guide[] = [
     ],
   },
 ];
+
+const GUIDE_PROMPT_LINKS: Record<string, GuideLink[]> = {
+  "what-is-ai": [{ href: "/collections/ai-prompts-for-beginners", label: "AI prompts for beginners" }],
+  "first-week-with-chatgpt": [{ href: "/collections/ai-prompts-for-beginners", label: "AI prompts for beginners" }, { href: "/prompts", label: "AI prompt library" }],
+  "how-to-write-a-good-prompt": [{ href: "/prompts", label: "AI prompt library" }, { href: "/collections", label: "Prompt collections" }],
+  "is-the-free-plan-enough": [{ href: "/collections/free-ai-prompts", label: "Free AI prompts" }],
+  "best-free-ai-tools-for-students-in-india": [{ href: "/collections/chatgpt-prompts-for-students", label: "ChatGPT prompts for students" }],
+  "best-ai-tools-for-small-business-in-india": [{ href: "/collections/ai-prompts-for-business", label: "AI prompts for business" }],
+  "how-to-make-a-resume-with-ai-in-india": [{ href: "/collections/ai-prompts-for-resume-and-jobs", label: "AI prompts for resumes and job search" }],
+  "best-ai-tools-for-teachers-in-india": [{ href: "/collections/ai-prompts-for-teachers", label: "AI prompts for teachers" }],
+  "how-to-use-ai-for-job-search-in-india": [{ href: "/collections/ai-prompts-for-resume-and-jobs", label: "AI prompts for resumes and job search" }],
+  "best-free-ai-tools-for-youtube-and-instagram-in-india": [{ href: "/collections/ai-prompts-for-social-media", label: "AI prompts for social media" }],
+  "best-ai-tools-for-whatsapp-business-in-india": [{ href: "/collections/ai-prompts-for-business", label: "AI prompts for business" }],
+  "best-ai-tools-for-homework-help-in-india": [{ href: "/collections/chatgpt-prompts-for-students", label: "ChatGPT prompts for students" }],
+  "best-ai-tools-for-photo-editing-in-india": [{ href: "/collections/ai-image-prompts", label: "AI image and photo prompts" }],
+  "chatgpt-vs-gemini-which-is-best-for-beginners-in-india": [{ href: "/collections/chatgpt-claude-gemini-prompts", label: "Prompts for ChatGPT, Claude and Gemini" }],
+};
+
+for (const guide of GUIDES) {
+  const links = GUIDE_PROMPT_LINKS[guide.slug];
+  if (links) guide.related = links;
+}

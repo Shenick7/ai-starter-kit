@@ -27,18 +27,20 @@ export function personJsonLd() {
 }
 
 /** AI Starter Kit, the organisation. Shared by /world-record, the founder page and the WebSite. */
-export function organizationJsonLd() {
+export function organizationJsonLd(description?: string) {
   return {
     "@type": "Organization",
     "@id": "https://aikitstart.com/#organization",
     name: SITE_NAME,
     url: "https://aikitstart.com",
     founder: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
+    sameAs: ["https://x.com/Shenick_7", "https://instagram.com/shenick7"],
+    ...(description ? { description } : {}),
   };
 }
 
-/** WebSite, for the homepage. */
-export function websiteJsonLd() {
+/** WebSite, for the homepage. Counts are the rounded-down library size. */
+export function websiteJsonLd(description: string) {
   return context({
     "@graph": [
       {
@@ -46,11 +48,10 @@ export function websiteJsonLd() {
         "@id": "https://aikitstart.com/#website",
         name: SITE_NAME,
         url: SITE_URL,
-        description:
-          "A growing library of AI prompts in 1,000+ categories, with 25 free to copy in each. Beginner-friendly AI tools sorted by task, with plain-English how-to-start steps and honest answers on whether the free plan is enough.",
+        description,
         publisher: { "@id": "https://aikitstart.com/#organization" },
       },
-      organizationJsonLd(),
+      organizationJsonLd(description),
       personJsonLd(),
     ],
   });
@@ -88,8 +89,7 @@ export function worldRecordJsonLd(input: WorldRecordJsonLdInput) {
         "@type": "Dataset",
         "@id": "https://aikitstart.com/world-record#dataset",
         name: "AI Starter Kit prompt library",
-        description:
-          "A library of AI prompts grouped by category. 25 prompts in each category are free to read; each category also has a 1,000-prompt paid pack. Record attempt, not yet certified.",
+        description: input.description,
         url: "https://aikitstart.com/prompts",
         creator: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
         publisher: { "@id": "https://aikitstart.com/#organization" },
@@ -118,7 +118,7 @@ export function worldRecordJsonLd(input: WorldRecordJsonLdInput) {
 export type MethodologyJsonLdInput = {
   title: string;
   description: string;
-  freeCount: number;
+  freeLabel: string;
   dateModified: string;
 };
 
@@ -148,7 +148,7 @@ export function methodologyJsonLd(input: MethodologyJsonLdInput) {
         "@type": "Dataset",
         "@id": "https://aikitstart.com/world-record/methodology#dataset",
         name: "AI Starter Kit free prompts",
-        description: `${input.freeCount.toLocaleString("en-IN")} free AI prompts to read and copy, grouped by category. Record attempt, not yet certified.`,
+        description: `${input.freeLabel} free AI prompts to read and copy, grouped by category. Record attempt, not yet certified.`,
         url: "https://aikitstart.com/prompts",
         creator: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
         publisher: { "@id": "https://aikitstart.com/#organization" },
@@ -246,15 +246,187 @@ export function faqJsonLd(faqs: { q: string; a: string }[]) {
   });
 }
 
+export function breadcrumbNode(items: BreadcrumbItem[], id?: string) {
+  return {
+    "@type": "BreadcrumbList",
+    ...(id ? { "@id": id } : {}),
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: it.url,
+    })),
+  };
+}
+
+export function itemListNode(items: { name: string; url: string }[], id?: string) {
+  return {
+    "@type": "ItemList",
+    ...(id ? { "@id": id } : {}),
+    itemListElement: items.slice(0, 50).map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      url: it.url,
+    })),
+  };
+}
+
+export function datasetNode(input: {
+  id: string;
+  name: string;
+  description: string;
+  url: string;
+  cats: number;
+  total: number;
+  free: number;
+}) {
+  return {
+    "@type": "Dataset",
+    "@id": input.id,
+    name: input.name,
+    description: input.description,
+    url: input.url,
+    creator: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
+    publisher: { "@id": "https://aikitstart.com/#organization" },
+    isAccessibleForFree: true,
+    license: "https://aikitstart.com/terms#prompt-licence",
+    inLanguage: "en",
+    variableMeasured: [
+      { "@type": "PropertyValue", name: "Categories", value: input.cats },
+      { "@type": "PropertyValue", name: "Total prompts", value: input.total },
+      { "@type": "PropertyValue", name: "Free prompts", value: input.free },
+    ],
+  };
+}
+
+export function promptsLibraryJsonLd(input: {
+  description: string;
+  faqs: { q: string; a: string }[];
+  cats: number;
+  total: number;
+  free: number;
+  datasetDescription: string;
+}) {
+  const crumbs = [
+    { name: "Home", url: SITE_URL },
+    { name: "Prompts", url: `${SITE_URL}/prompts` },
+  ];
+  return context({
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/prompts#page`,
+        url: `${SITE_URL}/prompts`,
+        name: "AI prompt library",
+        description: input.description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/prompts#dataset` },
+        breadcrumb: { "@id": `${SITE_URL}/prompts#crumbs` },
+      },
+      datasetNode({
+        id: `${SITE_URL}/prompts#dataset`,
+        name: "AI Starter Kit prompt library",
+        description: input.datasetDescription,
+        url: `${SITE_URL}/prompts`,
+        cats: input.cats,
+        total: input.total,
+        free: input.free,
+      }),
+      breadcrumbNode(crumbs, `${SITE_URL}/prompts#crumbs`),
+      {
+        "@type": "FAQPage",
+        mainEntity: input.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  });
+}
+
+export function categoryCollectionJsonLd(input: {
+  url: string;
+  name: string;
+  description: string;
+  crumbs: BreadcrumbItem[];
+}) {
+  return context({
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${input.url}#page`,
+        url: input.url,
+        name: input.name,
+        description: input.description,
+        isPartOf: { "@id": `${SITE_URL}/prompts#page` },
+        breadcrumb: { "@id": `${input.url}#crumbs` },
+        inLanguage: "en",
+        isAccessibleForFree: true,
+      },
+      breadcrumbNode(input.crumbs, `${input.url}#crumbs`),
+    ],
+  });
+}
+
+export function groupCollectionJsonLd(input: {
+  url: string;
+  name: string;
+  description: string;
+  crumbs: BreadcrumbItem[];
+}) {
+  return context({
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${input.url}#page`,
+        url: input.url,
+        name: input.name,
+        description: input.description,
+        isPartOf: { "@id": `${SITE_URL}/prompts#page` },
+        breadcrumb: { "@id": `${input.url}#crumbs` },
+      },
+      breadcrumbNode(input.crumbs, `${input.url}#crumbs`),
+    ],
+  });
+}
+
+export function hubCollectionJsonLd(input: {
+  url: string;
+  name: string;
+  description: string;
+  crumbs: BreadcrumbItem[];
+  items: { name: string; url: string }[];
+}) {
+  return context({
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${input.url}#page`,
+        url: input.url,
+        name: input.name,
+        description: input.description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        breadcrumb: { "@id": `${input.url}#crumbs` },
+      },
+      itemListNode(input.items, `${input.url}#list`),
+      breadcrumbNode(input.crumbs, `${input.url}#crumbs`),
+    ],
+  });
+}
+
 /** Article for a Learn guide page. */
 export function articleJsonLd(g: Guide) {
   return context({
     "@type": "Article",
     headline: g.title,
     description: g.description,
-    author: { "@type": "Person", name: "Shenick Jain", url: "https://x.com/Shenick_7" },
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    image: `${SITE_URL}/prompts/opengraph-image`,
+    author: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
+    publisher: { "@id": "https://aikitstart.com/#organization" },
     datePublished: g.updated ?? "2026-11-10",
+    ...(g.updated ? { dateModified: g.updated } : {}),
     mainEntityOfPage: `${SITE_URL}/learn/${g.slug}`,
   });
 }
