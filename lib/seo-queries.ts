@@ -10,9 +10,11 @@ type Sql = ReturnType<typeof postgres>;
 
 export const GROUP_PAGE_SIZE = 100;
 
-// First four words of a prompt body, roughly the audit's same-first-four
-// signal: lowercase, punctuation collapsed. Constant SQL, no user input.
-const OPENING = `array_to_string((regexp_match(lower(regexp_replace(p.body, '[^[:alnum:]]+', ' ', 'g')), '^\\s*(\\S+)\\s+(\\S+)\\s+(\\S+)\\s+(\\S+)'))[1:4], ' ')`;
+// First four whitespace-separated words, lowercased. This is the audit's
+// same-first-four signal without a regex: a regex over every free prompt
+// timed out (statement_timeout) while the preview was building. Constant
+// SQL, no user input. Punctuation stays attached to the word.
+const OPENING = `lower(split_part(p.body, ' ', 1) || ' ' || split_part(p.body, ' ', 2) || ' ' || split_part(p.body, ' ', 3) || ' ' || split_part(p.body, ' ', 4))`;
 
 export type SeoCategoryCard = {
   slug: string;
@@ -66,7 +68,10 @@ export async function listNoindexCategorySlugs(): Promise<string[] | null> {
   if (!q) return null;
   try {
     const rows = await q.begin(async (tx) => {
-      await tx.unsafe("set local statement_timeout = '12000ms'");
+      // The category index has to be used. A sequential scan of prompts is
+      // what made the old sitemap lastmod query take ~23s.
+      await tx.unsafe("set local enable_seqscan = off");
+      await tx.unsafe("set local statement_timeout = '40000ms'");
       return await tx.unsafe(`
         select slug from (
           select category as slug,

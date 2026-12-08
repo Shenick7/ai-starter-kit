@@ -41,8 +41,18 @@ export async function sitemapFileCount(): Promise<number> {
 async function indexableCategorySlugs(): Promise<string[]> {
   const all = await listCompleteCategorySlugs();
   if (!all) return PROMPT_CATEGORIES.map((c) => c.slug);
-  const blocked = new Set(await getNoindexCategorySlugs());
-  return all.filter((slug) => !blocked.has(slug));
+  try {
+    const blocked = await getNoindexCategorySlugs();
+    console.log(`seo noindex ${blocked.length} of ${all.length} complete categories`);
+    const block = new Set(blocked);
+    return all.filter((slug) => !block.has(slug));
+  } catch (e) {
+    // A failed gate must not fail the deploy. Category pages still noindex
+    // themselves from their own 25-row check. This response lists every
+    // complete category until the next revalidation retries the gate.
+    console.error("sitemap indexing gate unavailable", e);
+    return all;
+  }
 }
 
 export async function sitemapEntries(id: number): Promise<SitemapEntry[]> {
