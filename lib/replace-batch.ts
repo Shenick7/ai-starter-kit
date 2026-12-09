@@ -465,6 +465,11 @@ export async function finishReplacementRun(sql: Sql, runId: string): Promise<{ s
     }
     const sortKeys = ordered.map((_, index) => index + 1);
     const publicIds = sortKeys.map((sortKey) => replacementPublicId(locked.category, runId, sortKey));
+    // postgres.js types a JS boolean[] as boolean (oid 16), so
+    // unnest($1::boolean[]) fails with "cannot cast type boolean to boolean[]".
+    // ordered is the free rows, then the paid rows, and sortKeys is 1..n in
+    // that order, so the flag is the position. A number[] stays untyped and
+    // the ::int[] cast is what Postgres infers, same as the ingest insert.
     const inserted = await tx<{ id: string; public_id: string }[]>`
       insert into prompts
         (public_id, category, title, body, use_case, is_free, sort_key, content_hash, skeleton_hash, minhash, source_agent, batch_id)
@@ -473,7 +478,7 @@ export async function finishReplacementRun(sql: Sql, runId: string): Promise<{ s
              unnest(${ordered.map((row) => row.title)}::text[]),
              unnest(${ordered.map((row) => row.body)}::text[]),
              unnest(${ordered.map((row) => row.use_case || "")}::text[]),
-             unnest(${ordered.map((row) => row.is_free)}::boolean[]),
+             (unnest(${sortKeys}::int[]) <= ${free.length}),
              unnest(${sortKeys}::int[]),
              decode(unnest(${ordered.map((row) => row.content_hex)}::text[]), 'hex'),
              decode(unnest(${ordered.map((row) => row.skeleton_hex)}::text[]), 'hex'),
@@ -669,6 +674,9 @@ export async function processReplaceBatch(
         if (isFree) freeCount++;
       }
       if (accept.length) {
+        // Same boolean[] failure as the swap insert. The flag here is per
+        // row, not positional: a row marked free is stored paid once the
+        // free slots are full. Pass 1/0 and compare each element.
         await tx`
           insert into prompt_replacements
             (replace_run_id, category, batch_id, title, body, use_case, sub_topic, is_free, content_hash, skeleton_hash, minhash, source_agent)
@@ -679,7 +687,7 @@ export async function processReplaceBatch(
                  unnest(${accept.map((row) => row.body)}::text[]),
                  unnest(${accept.map((row) => row.useCase)}::text[]),
                  unnest(${accept.map((row) => row.subTopic)}::text[]),
-                 unnest(${accept.map((row) => row.isFree)}::boolean[]),
+                 (unnest(${accept.map((row) => (row.isFree ? 1 : 0))}::int[]) = 1),
                  decode(unnest(${accept.map((row) => row.content.toString("hex"))}::text[]), 'hex'),
                  decode(unnest(${accept.map((row) => row.skeleton.toString("hex"))}::text[]), 'hex'),
                  (unnest(${accept.map((row) => `{${row.sig.map((part) => part.toString()).join(",")}}`)}::text[]))::bigint[],

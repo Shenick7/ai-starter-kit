@@ -11,6 +11,7 @@ import {
   evaluateReplacementQuality,
   maxSharedSubject,
   replacementPublicId,
+  REPLACE_FREE,
   REPLACE_TARGET,
   type QualityRow,
 } from "./replace-quality";
@@ -36,15 +37,24 @@ function asSql(runQuery: (strings: TemplateStringsArray, ...values: unknown[]) =
   return db as unknown as Sql;
 }
 
-function track(route: (sql: string, values: unknown[]) => Record<string, unknown>[]): { sql: Sql; calls: string[]; committed: { value: boolean } } {
+function track(route: (sql: string, values: unknown[]) => Record<string, unknown>[]): { sql: Sql; calls: string[]; bound: unknown[][]; committed: { value: boolean } } {
   const calls: string[] = [];
+  const bound: unknown[][] = [];
   const committed = { value: false };
   const sql = asSql(async (strings, ...values) => {
     const text = strings.join("?");
     calls.push(text);
+    bound.push(values);
     return route(text, values);
   }, committed);
-  return { sql, calls, committed };
+  return { sql, calls, bound, committed };
+}
+
+function valueBefore(sqlText: string, values: unknown[], after: string): unknown {
+  const parts = sqlText.split("?");
+  const index = parts.findIndex((part) => part.includes(after));
+  assert.ok(index > 0, after);
+  return values[index - 1];
 }
 
 // Letter tokens, not digits: the skeleton turns every digit into "#", so a
@@ -190,6 +200,17 @@ test("processBatch source does not know about the swap flag or staging tables", 
   assert.equal(fn.includes("finishReplacementRun"), false);
 });
 
+test("replace sql never casts a bound array to boolean[]", () => {
+  for (const name of ["./replace-batch.ts", "./replace-quality.ts"]) {
+    const src = readFileSync(new URL(name, import.meta.url), "utf8")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .split("\n")
+      .filter((line) => !line.trim().startsWith("//"))
+      .join("\n");
+    assert.equal(src.includes("::boolean[]"), false, name);
+  }
+});
+
 test("a partial replace batch does not retire live rows or touch quota", async () => {
   const { sql, calls } = track((text) => {
     if (text.includes("from prompt_replacement_batches")) return [];
@@ -269,7 +290,7 @@ test("a finished staged set swaps in one transaction and does not lower prompt_c
     id: String(5000 + index),
     public_id: replacementPublicId("yoga", RUN, index + 1),
   }));
-  const { sql, calls, committed } = track((text) => {
+  const { sql, calls, bound, committed } = track((text) => {
     if (text.includes("for update")) return [openRun];
     if (text.includes("from prompt_replacement_runs where replace_run_id") && !text.includes("status = 'swapped'")) return [openRun];
     if (text.includes("set local statement_timeout") || text.includes("pg_advisory_xact_lock")) return [];
@@ -291,6 +312,14 @@ test("a finished staged set swaps in one transaction and does not lower prompt_c
   assert.equal(committed.value, true);
   const retireAt = calls.findIndex((sqlText) => sqlText.includes("set retired = true"));
   const insertAt = calls.findIndex((sqlText) => sqlText.includes("insert into prompts"));
+  const insertSql = calls[insertAt];
+  assert.doesNotMatch(insertSql, /::boolean\[\]/);
+  assert.match(insertSql, /unnest\(\?::int\[\]\) <= \?/);
+  const sortKeys = valueBefore(insertSql, bound[insertAt], "::int[]) <=");
+  const freeCutoff = bound[insertAt][insertSql.split("?").findIndex((part) => part.includes("::int[]) <="))];
+  assert.deepEqual(sortKeys, Array.from({ length: REPLACE_TARGET }, (_, index) => index + 1));
+  assert.equal(freeCutoff, REPLACE_FREE);
+  assert.equal(bound[insertAt].some((value) => Array.isArray(value) && value.some((item) => typeof item === "boolean")), false);
   const countAt = calls.findIndex((sqlText) => sqlText.includes("greatest(c.prompt_count"));
   assert.ok(retireAt >= 0 && insertAt > retireAt && countAt > insertAt);
   const countSql = calls[countAt];
@@ -300,6 +329,51 @@ test("a finished staged set swaps in one transaction and does not lower prompt_c
   assert.ok(quota);
   assert.match(quota, /greatest\(category_quota\.next_n, 1026\)/);
   assert.doesNotMatch(quota, /next_n = 1\b/);
+});
+
+function stageBody(i: number): string {
+  const word = (shift: number) => token(i, shift);
+  return `${word(0)} ${word(1)} ${word(2)} describes ${word(3)} ${word(4)} with ${word(5)} ${word(6)} and asks for a ${word(7)} ${word(8)} checklist about ${word(9)} for a beginner at home. Include three steps each evening and a rest day on Sunday.`;
+}
+
+test("staging insert passes is_free as ints in row order, not a boolean array", async () => {
+  const rows = [
+    { title: "Cedar0 Willow0 Weekly Plan", body: stageBody(0), is_free: false },
+    { title: "Cedar1 Willow1 Weekly Plan", body: stageBody(1), is_free: true },
+  ];
+  const { sql, calls, bound } = track((text) => {
+    if (text.includes("from prompt_replacement_batches")) return [];
+    if (text.includes("select slug from prompt_categories")) return [{ slug: "yoga" }];
+    if (text.includes("prompt_count")) return [{ name: "Yoga", prompt_count: 1025, free_count: 25 }];
+    if (text.includes("pg_advisory_xact_lock") || text.includes("set local statement_timeout")) return [];
+    if (text.includes("status = 'staging' and replace_run_id")) return [];
+    if (text.includes("select status, category from prompt_replacement_runs")) return [];
+    if (text.includes("insert into prompt_replacement_runs")) return [];
+    if (text.includes("from prompt_replacements where replace_run_id")) return [];
+    if (text.includes("count(*) filter (where is_free)") && text.includes("prompt_replacements")) return [{ n: 0, f: 0 }];
+    if (text.includes("q.bucket::text") || text.includes("join prompts p")) return [];
+    if (text.includes("insert into prompt_replacements")) return [];
+    if (text.includes("update prompt_replacement_runs")) return [];
+    if (text.includes("insert into prompt_replacement_batches")) return [];
+    if (text.includes("fail_reasons")) {
+      return [{ replace_run_id: RUN, category: "yoga", status: "staging", accepted: 2, free_count: 1, fail_reasons: null }];
+    }
+    throw new Error(`unexpected query: ${text}`);
+  });
+  const result = await processReplaceBatch(sql, BATCH, "muse", "yoga", rows, RUN);
+  assert.equal(result.accepted, 2, JSON.stringify(result.rejected));
+  assert.equal(result.swap, "partial");
+  const insertAt = calls.findIndex((sqlText) => sqlText.includes("insert into prompt_replacements"));
+  assert.ok(insertAt >= 0);
+  const insertSql = calls[insertAt];
+  assert.doesNotMatch(insertSql, /::boolean\[\]/);
+  assert.match(insertSql, /unnest\(\?::int\[\]\) = 1/);
+  const flags = valueBefore(insertSql, bound[insertAt], "::int[]) = 1");
+  assert.deepEqual(flags, [0, 1]);
+  const titles = bound[insertAt].find((value) => Array.isArray(value) && value.some((item) => typeof item === "string" && item.includes("Cedar0")));
+  assert.deepEqual(titles, [rows[0].title, rows[1].title]);
+  assert.equal(calls.some((sqlText) => sqlText.includes("::boolean[]")), false);
+  assert.equal(bound[insertAt].some((value) => typeof value === "boolean" || (Array.isArray(value) && value.some((item) => typeof item === "boolean"))), false);
 });
 
 test("a short insert rolls back instead of leaving a half swap", async () => {
