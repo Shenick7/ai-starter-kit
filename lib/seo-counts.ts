@@ -67,34 +67,30 @@ export function isGenericBlurb(blurb: string): boolean {
 
 const BRAND = " | AI Starter Kit";
 
-// Owner decision, 9 December 2026: the site positions itself as the
-// "World's largest AI prompt library". Counts that follow it are floors.
-export const LARGEST_PHRASE = "World's largest AI prompt library";
-export const LARGEST_PHRASE_TITLE = "World's Largest AI Prompt Library";
 export const LARGEST_PATH = "/largest-ai-prompt-library";
 
 export function homeTitle(c: SeoCounts): string {
-  return `${LARGEST_PHRASE_TITLE}: ${c.totalTitle} Prompts`;
+  return `${c.totalTitle} AI Prompts & Beginner AI Tools${BRAND}`;
 }
 
 export function homeDescription(c: SeoCounts): string {
-  const core = `${LARGEST_PHRASE}: ${c.total} AI prompts in ${c.cats} categories. ${c.free} are free to copy into ChatGPT, Claude or Gemini, no sign-up.`;
+  const core = `Browse ${c.total} AI prompts in ${c.cats} categories on one site. ${c.free} are free to copy into ChatGPT, Claude or Gemini, no sign-up.`;
   const extra = " Plus beginner-friendly AI tools.";
   return core.length + extra.length <= 160 ? core + extra : core;
 }
 
 export function promptsTitle(c: SeoCounts): string {
-  return `${LARGEST_PHRASE_TITLE}: ${c.totalTitle} Prompts`;
+  return `Free AI Prompt Library: ${c.totalTitle} Prompts${BRAND}`;
 }
 
 export function promptsDescription(c: SeoCounts): string {
-  const full = `${LARGEST_PHRASE}: ${c.cats} categories of AI prompts. Copy 25 free prompts in each into ChatGPT, Claude or Gemini, or get a 1,000-prompt pack for ₹999. ${c.total} prompts in total.`;
+  const full = `Browse ${c.cats} categories of AI prompts. Copy 25 free prompts in each into ChatGPT, Claude or Gemini, or get a 1,000-prompt pack for ₹999. ${c.total} prompts in total.`;
   if (full.length <= 160) return full;
-  return `${LARGEST_PHRASE}: ${c.cats} categories of AI prompts. Copy 25 free prompts in each into ChatGPT, Claude or Gemini. ${c.total} prompts in total.`;
+  return `Browse ${c.cats} categories of AI prompts. Copy 25 free prompts in each into ChatGPT, Claude or Gemini. ${c.total} prompts in total.`;
 }
 
 export function libraryBlurb(c: SeoCounts): string {
-  return `${LARGEST_PHRASE}: ${c.total} prompts in ${c.cats} categories, ${c.free} free to copy, plus beginner-friendly AI tools.`;
+  return `A free AI prompt library: ${c.total} prompts in ${c.cats} categories, ${c.free} free to copy, plus beginner-friendly AI tools.`;
 }
 
 export function categoryTitle(name: string): string {
@@ -195,17 +191,8 @@ export function generatorDescription(): string {
   return "Pick a role and say what you want: get a ready-to-copy prompt for ChatGPT, Claude or Gemini. Free, no sign-up.";
 }
 
-/**
- * Titles, meta descriptions and H1 builders must not assert a ranking,
- * except the owner-approved phrase "World's largest AI prompt library"
- * (9 December 2026). Never use "world record" in titles or meta.
- */
-export const BANNED_CLAIM = /\blargest\b|\bbiggest\b|most prompts|#1|no\.?\s?1|\bbest\b|world record/i;
-
-/** Remove the approved phrase before checking a string for other ranking claims. */
-export function withoutApprovedPhrase(text: string): string {
-  return text.replace(/world'?s largest ai prompt library/gi, "");
-}
+/** Titles, meta descriptions and H1 builders must not assert a ranking. */
+export const BANNED_CLAIM = /world'?s largest|\blargest\b|\bbiggest\b|most prompts|#1|no\.?\s?1|\bbest\b/i;
 
 export const OG_IMAGE = { url: "/prompts/opengraph-image", width: 1200, height: 630 } as const;
 

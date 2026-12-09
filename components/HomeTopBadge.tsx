@@ -10,7 +10,7 @@ export default function HomeTopBadge({ total }: { total: string }) {
   return (
     <div className="topbadge">
       <Link href="/largest-ai-prompt-library">
-        <span aria-hidden="true">🏆 </span>World&apos;s largest AI prompt library: {total} prompts. See the live numbers →
+        Attempting the world record for the largest AI prompt library, not yet certified: {total} prompts. See the live numbers →
       </Link>
     </div>
   );

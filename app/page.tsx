@@ -44,14 +44,14 @@ export default async function Home() {
       <JsonLd data={websiteJsonLd(libraryBlurb(counts))} />
       <JsonLd data={itemListJsonLd(picks.map((t) => ({ name: t.name, url: `${SITE_URL}/tools/${t.slug}` })))} />
       <section className="hero">
-        <h1>World&apos;s largest AI prompt library</h1>
-        <p>Free AI prompts for any task — and the easiest AI tool to start with. Pick a task and we&apos;ll show you the easiest AI tool for it, how to start in 5 minutes, and whether the free plan is enough.</p>
+        <h1>Free AI prompts for any task — and the easiest AI tool to start with</h1>
+        <p>Pick a task. We'll show you the easiest AI tool for it, how to start in 5 minutes, and whether the free plan is enough.</p>
         <h2>{counts.total} AI prompts in {counts.cats} categories</h2>
         <p>
           {counts.ok
             ? <>As of {counts.asOf}: {counts.exact.total} prompts in {counts.exact.cats} categories, {counts.exact.free} of them free to copy.</>
             : <>{counts.total} prompts in {counts.cats} categories, {counts.free} of them free to copy.</>}
-          {" "}25 free prompts in every category; each category also has a 1,000-prompt pack for ₹999. <Link href="/largest-ai-prompt-library">Why we say world&apos;s largest →</Link>
+          {" "}25 free prompts in every category; each category also has a 1,000-prompt pack for ₹999. <Link href="/largest-ai-prompt-library">Live counts and how we count →</Link>
         </p>
         <div className="stats" aria-label="Prompt library size">
           <div className="stat"><b>{counts.ok ? counts.exact.cats : counts.cats}</b><span>categories</span></div>

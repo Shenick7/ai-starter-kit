@@ -45,7 +45,7 @@ export default async function PromptsPage() {
       })} />
       <p className="crumbs"><Link href="/">Home</Link> / Prompts</p>
       <div className="prose">
-        <h1>World&apos;s largest AI prompt library: {counts.total} prompts in {counts.cats} categories</h1>
+        <h1>AI prompt library: {counts.total} prompts in {counts.cats} categories</h1>
         <p className="muted" style={{ fontSize: 19 }}>
           Copy a prompt, paste it into ChatGPT, Claude, Gemini or any other AI tool, and replace the [bracketed] parts with your own details. No sign-up. {counts.free} prompts are free to copy; every category has 25 free prompts and a 1,000-prompt pack for ₹999.
         </p>
