@@ -12,6 +12,7 @@ export const STATIC_SITEMAP_PATHS = [
   "/tools",
   "/compare",
   "/prompts",
+  "/prompts/popular",
   "/prompts/generator",
   "/prompts/how-many-ai-prompts",
   "/collections",

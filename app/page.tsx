@@ -13,6 +13,8 @@ import { listBrowseGroups } from "@/lib/prompt-store";
 import { collectionBySlug, POPULAR_COLLECTION_SLUGS } from "@/lib/seo-collections";
 import { formatExact, homeDescription, homeTitle, libraryBlurb, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
+import { HOME_FEATURED_SLUGS } from "@/lib/priority-categories";
+import { getPopularCategoryCards } from "@/lib/seo-queries";
 
 export const revalidate = 300;
 
@@ -31,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [entries, featured, stats, groups] = await Promise.all([getEntries(), activeSponsor("featured"), getSeoStats(), listBrowseGroups()]);
+  const [entries, featured, stats, groups, popularCats] = await Promise.all([getEntries(), activeSponsor("featured"), getSeoStats(), listBrowseGroups(), getPopularCategoryCards(HOME_FEATURED_SLUGS)]);
   const counts = seoCounts(stats);
   const picks = CATEGORIES.map((c) => entries.find((e) => e.categories[0] === c.slug && e.pick) || entries.find((e) => e.categories.includes(c.slug))).filter(Boolean) as typeof entries;
   const featuredEntry = featured?.entry_slug ? entries.find((e) => e.slug === featured.entry_slug) : undefined;
@@ -84,6 +86,24 @@ export default async function Home() {
           <button className="btn">Search</button>
         </form>
       </section>
+
+      {popularCats.length > 0 && (
+        <>
+          <h2 className="sec">Popular prompt categories</h2>
+          <div className="grid">
+            {popularCats.map((c) => (
+              <article key={c.slug} className="card">
+                <Link href={`/prompts/${c.slug}`} className="card-link">
+                  <h3><span aria-hidden="true">{c.emoji} </span>{c.name}</h3>
+                  {c.blurb ? <p>{c.blurb}</p> : null}
+                  <small className="muted">{formatExact(c.freeCount)} free prompts →</small>
+                </Link>
+              </article>
+            ))}
+          </div>
+          <p><Link href="/prompts/popular">See all popular categories →</Link></p>
+        </>
+      )}
 
       <h2 className="sec">Popular prompt collections</h2>
       <div className="grid">

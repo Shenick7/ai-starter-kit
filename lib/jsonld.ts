@@ -444,3 +444,35 @@ export function articleJsonLd(g: Guide) {
     mainEntityOfPage: `${SITE_URL}/learn/${g.slug}`,
   });
 }
+
+export function popularCategoriesJsonLd(input: {
+  url: string;
+  name: string;
+  description: string;
+  crumbs: BreadcrumbItem[];
+  items: { name: string; url: string }[];
+}) {
+  return context({
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${input.url}#page`,
+        url: input.url,
+        name: input.name,
+        description: input.description,
+        isPartOf: { "@id": `${SITE_URL}/prompts#page` },
+        breadcrumb: { "@id": `${input.url}#crumbs` },
+        mainEntity: { "@id": `${input.url}#list` },
+        inLanguage: "en",
+        isAccessibleForFree: true,
+      },
+      breadcrumbNode(input.crumbs, `${input.url}#crumbs`),
+      {
+        "@type": "ItemList",
+        "@id": `${input.url}#list`,
+        numberOfItems: input.items.length,
+        itemListElement: input.items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: it.url })),
+      },
+    ],
+  });
+}
