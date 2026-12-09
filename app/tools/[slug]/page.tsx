@@ -7,6 +7,8 @@ import { VerdictPill } from "@/components/ToolCard";
 import ToolCard from "@/components/ToolCard";
 import FaqBlock from "@/components/Faq";
 import { toolFaqs } from "@/lib/faq";
+import { mergeFaqs, toolExtra } from "@/lib/tool-extras";
+import ToolQuickAnswer, { ToolReadNext } from "@/components/ToolQuickAnswer";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, softwareApplicationJsonLd } from "@/lib/jsonld";
 import { SITE_URL, SITE_NAME, FREE_PLAN_LAST_CHECKED } from "@/lib/util";
@@ -31,7 +33,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     ...(cat ? [{ name: cat.label, url: `${SITE_URL}/category/${cat.slug}` }] : []),
     { name: t.name, url: `${SITE_URL}/tools/${t.slug}` },
   ];
-  const faqs = toolFaqs(t);
+  const extra = toolExtra(t.slug);
+  const faqs = extra ? mergeFaqs(extra.faqs, toolFaqs(t)) : toolFaqs(t);
   return (
     <div className="prose">
       <JsonLd data={softwareApplicationJsonLd(t, cat?.label ?? "AI tools")} />
@@ -43,6 +46,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       <p className="muted" style={{ fontSize: 19 }}>{t.tagline}</p>
       <div className="row"><VerdictPill v={t.verdict} /><a className="btn" href={`/go/${t.slug}`} rel="sponsored ugc nofollow">Open {t.name} ↗</a></div>
       {t.affiliateUrl && <p className="muted" style={{ fontSize: 14 }}>Affiliate link: if you sign up or pay through this link, we may earn a commission at no extra cost to you. It never affects our free-plan verdict above.</p>}
+      {extra ? <ToolQuickAnswer extra={extra} /> : null}
       <h2>What it is</h2><p>{t.what}</p>
       <h2>How to start in 5 minutes</h2><ol>{t.start.map((s, i) => <li key={i}>{s}</li>)}</ol>
       <h2>Is the free plan enough?</h2>
@@ -50,6 +54,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         <p className="muted" style={{ fontSize: 14 }}>Source: <a href={t.sourceUrl} rel="nofollow noopener" target="_blank">{t.name}'s own pricing page</a>, checked {FREE_PLAN_LAST_CHECKED}. Plans change; confirm before you pay.</p></div>
       {related.length > 0 && <><h2>Similar tools</h2><div className="grid">{related.map((r) => <ToolCard key={r.slug} t={r} />)}</div></>}
       <FaqBlock faqs={faqs} />
+      {extra ? <ToolReadNext extra={extra} /> : null}
     </div>
   );
 }

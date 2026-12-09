@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
 import { getBrowseCategory, categoryPreviewPack, listCategoryPrompts } from "@/lib/prompt-store";
 import JsonLd from "@/components/JsonLd";
-import { categoryCollectionJsonLd } from "@/lib/jsonld";
+import { categoryCollectionJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
 import PromptCard from "@/components/PromptCard";
 import PackBuyPanel from "@/components/PackBuyPanel";
@@ -14,7 +14,10 @@ import { getSeoStats } from "@/lib/seo-stats";
 import { categoryStatus } from "@/lib/seo-http";
 import { isCategoryIndexable } from "@/lib/seo-index-gate";
 import { collectionsForCategory } from "@/lib/seo-collections";
-import { getCategoryOpeningShare, getRelatedCategories } from "@/lib/seo-queries";
+import { getCategoryOpeningShare, getPopularCategoryCards, getRelatedCategories } from "@/lib/seo-queries";
+import { PRIORITY_CATEGORIES, PRIORITY_SLUGS, isPriorityCategory, priorityCategory } from "@/lib/priority-categories";
+import { buildPriorityContent } from "@/lib/priority-content";
+import { PriorityFooter, PriorityIntro } from "@/components/PriorityCategoryContent";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -76,6 +79,18 @@ export default async function PromptCategoryPage({ params }: { params: Promise<{
   const previewTitles = preview.titles;
   const previewSamples = preview.samples;
   const collections = collectionsForCategory(c.slug);
+  const priority = isPriorityCategory(c.slug) && !page.failed
+    ? buildPriorityContent({ name: c.name, groupName: c.groupName ?? null, blurb: c.blurb ?? "", promptCount: c.promptCount, freeCount: c.freeCount, prompts: page.prompts })
+    : null;
+  const priorityRelated = priority
+    ? await (async () => {
+        const mine = priorityCategory(c.slug);
+        const wanted = PRIORITY_CATEGORIES.filter((p) => p.group === mine?.group && p.slug !== c.slug).slice(0, 6).map((p) => p.slug);
+        const cards = await getPopularCategoryCards(PRIORITY_SLUGS);
+        const by = new Map(cards.map((x) => [x.slug, x]));
+        return wanted.flatMap((slug) => { const card = by.get(slug); return card ? [card] : []; });
+      })()
+    : [];
   const canonical = `${SITE_URL}/prompts/${c.slug}`;
   const description = categoryDescription({ name: c.name, promptCount: c.promptCount, blurb: c.blurb, cats: counts.cats });
   const crumbs = [
@@ -87,6 +102,7 @@ export default async function PromptCategoryPage({ params }: { params: Promise<{
   return (
     <div>
       <JsonLd data={categoryCollectionJsonLd({ url: canonical, name: `${c.name} AI prompts`, description, crumbs, items: page.failed ? [] : page.prompts.map((p) => p.title) })} />
+      {priority ? <JsonLd data={faqJsonLd(priority.faqs)} /> : null}
       <p className="crumbs">
         <Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link>
         {c.groupName && c.groupSlug ? <> / <Link href={`/prompts/groups/${c.groupSlug}`}>{c.groupName}</Link></> : null}
@@ -108,6 +124,7 @@ export default async function PromptCategoryPage({ params }: { params: Promise<{
         </p>
         {CATEGORY_NOTES[c.slug] && <p className="note ok">{CATEGORY_NOTES[c.slug]}</p>}
       </div>
+      {priority ? <PriorityIntro name={c.name} content={priority} /> : null}
       <div className="chips" aria-label="Prompt filter">
         <span className="chip on" aria-current="true">Free</span>
       </div>
@@ -143,6 +160,7 @@ export default async function PromptCategoryPage({ params }: { params: Promise<{
           ))}
         </p>
       )}
+      {priority ? <PriorityFooter name={c.name} content={priority} related={priorityRelated} /> : null}
       <PackBuyPanel label={c.name} previewTitles={previewTitles} previewSamples={previewSamples} />
       <div className="prose">
         {related.length === 0 ? <h2>{c.groupName ? `More from ${c.groupName}` : "More prompts"}</h2> : null}

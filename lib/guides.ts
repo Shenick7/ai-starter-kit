@@ -1,5 +1,5 @@
 export type GuideLink = { href: string; label: string };
-export type Guide = { slug: string; title: string; description: string; minutes: number; updated?: string; related?: GuideLink[]; body: { h?: string; p?: string; list?: string[] }[] };
+export type Guide = { slug: string; title: string; description: string; minutes: number; updated?: string; related?: GuideLink[]; toolLinks?: GuideLink[]; body: { h?: string; p?: string; list?: string[] }[] };
 
 export const GUIDES: Guide[] = [
   {
@@ -370,4 +370,28 @@ const GUIDE_PROMPT_LINKS: Record<string, GuideLink[]> = {
 for (const guide of GUIDES) {
   const links = GUIDE_PROMPT_LINKS[guide.slug];
   if (links) guide.related = links;
+}
+
+const GEMINI_LINK: GuideLink = { href: "/tools/gemini", label: "Google Gemini: is it free?" };
+const STUDIO_LINK: GuideLink = { href: "/tools/google-ai-studio", label: "Google AI Studio: is it free?" };
+
+// Guides that already mention Gemini link to its tool page; the two that talk
+// about testing prompts or comparing free plans also link to AI Studio.
+const GUIDE_TOOL_LINKS: Record<string, GuideLink[]> = {
+  "what-is-ai": [GEMINI_LINK],
+  "how-to-write-a-good-prompt": [STUDIO_LINK, GEMINI_LINK],
+  "is-the-free-plan-enough": [GEMINI_LINK, STUDIO_LINK],
+  "best-free-ai-tools-for-students-in-india": [GEMINI_LINK],
+  "how-to-make-a-resume-with-ai-in-india": [GEMINI_LINK],
+  "chatgpt-vs-gemini-which-is-best-for-beginners-in-india": [GEMINI_LINK, STUDIO_LINK],
+  "best-ai-tools-for-teachers-in-india": [GEMINI_LINK],
+  "ai-tools-for-learning-english-in-india": [GEMINI_LINK],
+  "how-to-check-if-ai-information-is-true": [GEMINI_LINK],
+  "best-ai-tools-for-homework-help-in-india": [GEMINI_LINK],
+  "best-ai-tools-for-photo-editing-in-india": [GEMINI_LINK],
+};
+
+for (const guide of GUIDES) {
+  const links = GUIDE_TOOL_LINKS[guide.slug];
+  if (links) guide.toolLinks = links;
 }

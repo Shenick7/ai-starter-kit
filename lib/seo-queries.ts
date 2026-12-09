@@ -393,3 +393,24 @@ export const getPublishedCollections = unstable_cache(loadPublishedCollections, 
 export function collectionDef(slug: string): CollectionDef | undefined {
   return COLLECTIONS.find((c) => c.slug === slug);
 }
+
+const cachedPopularCards = unstable_cache(
+  (slugs: string[]) => categoriesBySlugs(slugs),
+  ["seo-popular-cards-v1"],
+  { revalidate: 3600 },
+);
+
+/**
+ * Cards for the priority categories, in the order given. A category that is
+ * no longer complete is dropped. A failed read returns [] (and is not cached),
+ * so the homepage section and hub page simply hide themselves.
+ */
+export async function getPopularCategoryCards(slugs: readonly string[]): Promise<SeoCategoryCard[]> {
+  if (!slugs.length) return [];
+  try {
+    return await cachedPopularCards([...slugs]);
+  } catch (e) {
+    console.error("seo popular category cards", e);
+    return [];
+  }
+}

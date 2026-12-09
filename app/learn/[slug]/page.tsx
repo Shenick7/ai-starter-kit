@@ -32,6 +32,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <ul>{g.related.map((r) => <li key={r.href}><Link href={r.href}>{r.label}</Link></li>)}</ul>
         </>
       )}
+      {g.toolLinks && g.toolLinks.length > 0 && (
+        <>
+          <h2>Tools mentioned</h2>
+          <ul>{g.toolLinks.map((r) => <li key={r.href}><Link href={r.href}>{r.label}</Link></li>)}</ul>
+        </>
+      )}
       <p><Link href="/">Find the right AI tool for your task →</Link></p>
       <section className="signup"><h2>Get one AI trick a week</h2><p>5 minutes, every week. Free.</p><SignupForm source={`guide:${g.slug}`} /></section>
     </article>
