@@ -46,10 +46,14 @@ import {
   blobConfigured,
   deleteBlob,
   enqueueBlobBatch,
+  enqueueReplaceBatch,
   listIngestBlobs,
+  listReplaceBlobs,
+  parkReplaceBlob,
   parseBlobBatch,
   readBlobText,
 } from "@/lib/blob-ingest";
+import { swapEnabled } from "@/lib/swap-flag";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -104,6 +108,9 @@ export async function GET(req: NextRequest) {
   let blobs;
   try {
     blobs = await listIngestBlobs();
+    // Parked replace files are listed only when the flag is on, and they
+    // are appended after ingest/ so a live campaign keeps the first slots.
+    if (swapEnabled()) blobs = blobs.concat(await listReplaceBlobs());
   } catch (e) {
     console.error("blob enqueue list failed", e);
     return NextResponse.json({ ok: false, error: "blob list failed" }, { status: 500 });
@@ -174,13 +181,32 @@ export async function GET(req: NextRequest) {
       outcomes.push({ pathname: blob.pathname, status: "skipped", reason: "blob-invalid", error: message });
       continue;
     }
+    // A replace batch never enters the normal ingest insert. With the flag
+    // off it is parked under replacements/ so it cannot block ingest/.
+    // With the flag on it is queued as a replace envelope. A normal batch
+    // (no mode) still calls enqueueBlobBatch and nothing else.
+    if (batch.mode === "replace" && !swapEnabled()) {
+      try {
+        await parkReplaceBlob(batch.batchId, text, blob.pathname);
+        outcomes.push({ pathname: blob.pathname, status: "skipped", batch_id: batch.batchId, category: batch.category, reason: "swap-disabled" });
+      } catch (e) {
+        console.error("blob enqueue park replace failed", blob.pathname, e);
+        outcomes.push({ pathname: blob.pathname, status: "error", batch_id: batch.batchId, error: "replace park failed" });
+        hadError = true;
+      }
+      continue;
+    }
     // Enqueue (idempotent on batch_id). The queue row is the record from here
     // on, so the blob is deleted after a successful enqueue. If the delete
     // fails, the next run re-reads the same blob and the enqueue is a no-op
     // (already queued), then retries the delete.
     let inserted: boolean;
     try {
-      ({ inserted } = await enqueueBlobBatch(db, batch));
+      if (batch.mode === "replace") {
+        ({ inserted } = await enqueueReplaceBatch(db, batch));
+      } else {
+        ({ inserted } = await enqueueBlobBatch(db, batch));
+      }
     } catch (e) {
       const err = e as { code?: string };
       // The queue migration (scripts/migrate-ingest-queue.sql) has not been
