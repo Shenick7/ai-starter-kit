@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbNode, datasetNode, faqJsonLd, organizationJsonLd, personJsonLd } from "@/lib/jsonld";
 import { getRetiredCount } from "@/lib/prompt-store";
-import { formatExact, LARGEST_PATH, LARGEST_PHRASE, LARGEST_PHRASE_TITLE, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
+import { formatExact, LARGEST_PATH, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
 import { PROMPT_DEFINITION } from "@/lib/seo-copy";
 import { getSeoStats } from "@/lib/seo-stats";
 import { OWNER_EMAIL, SITE_NAME, SITE_URL } from "@/lib/util";
@@ -11,6 +11,7 @@ import { OWNER_EMAIL, SITE_NAME, SITE_URL } from "@/lib/util";
 export const revalidate = 300;
 
 const PAGE_URL = `${SITE_URL}${LARGEST_PATH}`;
+const PAGE_TITLE = "Largest AI Prompt Library Record Attempt | AI Starter Kit";
 
 // Milestones with a source we can check: the git history of this site and
 // the created_at of prompts in the database (first prompt of the 10,000th
@@ -24,15 +25,14 @@ const MILESTONES = [
 
 export async function generateMetadata(): Promise<Metadata> {
   const counts = seoCounts(await getSeoStats());
-  const title = `${LARGEST_PHRASE_TITLE}: ${counts.totalTitle} Prompts`;
-  const description = `${LARGEST_PHRASE}: ${counts.total} AI prompts in ${counts.cats} categories, ${counts.free} free. Live counts, how we count, milestones and how to cite us.`;
+  const description = `Attempting the world record for the largest AI prompt library, not yet certified. ${counts.total} prompts in ${counts.cats} categories.`;
   const image = { ...OG_IMAGE, alt: ogAlt(counts) };
   return {
-    title: { absolute: title },
+    title: { absolute: PAGE_TITLE },
     description,
     alternates: { canonical: LARGEST_PATH },
-    openGraph: { title, description, url: PAGE_URL, type: "website", siteName: SITE_NAME, images: [image] },
-    twitter: { card: "summary_large_image", title, description, images: [image.url] },
+    openGraph: { title: PAGE_TITLE, description, url: PAGE_URL, type: "website", siteName: SITE_NAME, images: [image] },
+    twitter: { card: "summary_large_image", title: PAGE_TITLE, description, images: [image.url] },
   };
 }
 
@@ -45,6 +45,7 @@ export default async function LargestPage() {
   const cats = counts.ok ? counts.exact.cats : counts.cats;
   const free = counts.ok ? counts.exact.free : counts.free;
   const asOf = counts.ok ? ` as of ${counts.asOf}` : "";
+  const citation = `${SITE_NAME} — attempting the world record (not yet certified). ${total} AI prompts in ${cats} categories${asOf}. ${PAGE_URL}`;
 
   const faqs = [
     {
@@ -52,8 +53,8 @@ export default async function LargestPage() {
       a: `${total} AI prompts in ${cats} categories${asOf}. ${free} of them are free to copy; the rest are in ₹999 category packs. The count is read live from our database.`,
     },
     {
-      q: "Why does AI Starter Kit call itself the world's largest AI prompt library?",
-      a: `Because of its size on one website: ${total} AI prompts across ${cats} categories${asOf}, each category built to hold 1,025 prompts. The numbers on this page are live, so anyone can check them.`,
+      q: "Is AI Starter Kit the world's largest AI prompt library?",
+      a: "No record body has certified it, so we do not claim it. We are attempting the record.",
     },
     {
       q: "How are duplicates excluded from the count?",
@@ -65,16 +66,14 @@ export default async function LargestPage() {
     },
     {
       q: "How can I cite AI Starter Kit?",
-      a: `Use: "${SITE_NAME} — ${LARGEST_PHRASE}. ${total} AI prompts in ${cats} categories${asOf}. ${PAGE_URL}".`,
+      a: `Use: "${citation}"`,
     },
   ];
 
   const crumbs = [
     { name: "Home", url: SITE_URL },
-    { name: LARGEST_PHRASE_TITLE, url: PAGE_URL },
+    { name: "Record attempt", url: PAGE_URL },
   ];
-
-  const citation = `${SITE_NAME} — ${LARGEST_PHRASE}. ${total} AI prompts in ${cats} categories${asOf}. ${PAGE_URL}`;
 
   return (
     <article className="prose">
@@ -88,7 +87,7 @@ export default async function LargestPage() {
               "@type": "WebPage",
               "@id": `${PAGE_URL}#webpage`,
               url: PAGE_URL,
-              name: `${LARGEST_PHRASE_TITLE} | ${SITE_NAME}`,
+              name: PAGE_TITLE,
               description: libraryDescription(counts.total, counts.cats),
               isPartOf: { "@id": `${SITE_URL}/#website` },
               about: { "@id": `${PAGE_URL}#dataset` },
@@ -108,10 +107,10 @@ export default async function LargestPage() {
       />
       <JsonLd data={faqJsonLd(faqs)} />
 
-      <p className="crumbs"><Link href="/">Home</Link> / {LARGEST_PHRASE_TITLE}</p>
-      <h1>{LARGEST_PHRASE_TITLE}</h1>
+      <p className="crumbs"><Link href="/">Home</Link> / Record attempt</p>
+      <h1>Attempting the world record for the largest AI prompt library</h1>
       <p className="muted" style={{ fontSize: 19 }}>
-        {LARGEST_PHRASE}: {counts.total} AI prompts in {counts.cats} categories, on one website.
+        Not yet certified. {counts.total} AI prompts in {counts.cats} categories, on one website. No record body has certified this, so we do not claim it.
       </p>
 
       <div className="stats" aria-label="Live prompt library size">
@@ -175,5 +174,5 @@ export default async function LargestPage() {
 }
 
 function libraryDescription(total: string, cats: string): string {
-  return `${LARGEST_PHRASE}: ${total} AI prompts in ${cats} categories.`;
+  return `Attempting the world record for the largest AI prompt library, not yet certified: ${total} AI prompts in ${cats} categories.`;
 }

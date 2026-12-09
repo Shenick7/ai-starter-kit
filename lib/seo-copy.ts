@@ -2,19 +2,16 @@ import type { SeoCounts } from "./seo-counts";
 
 export type Qa = { q: string; a: string };
 
-/** Visible FAQ on /prompts. */
+/** Visible FAQ on /prompts. Only the second answer may use the attempt wording. */
 export function promptsFaqs(c: SeoCounts): Qa[] {
   const howMany = c.ok
     ? `As of ${c.asOf}, ${c.exact.total} prompts in ${c.exact.cats} categories. ${c.exact.free} are free to read and copy; the rest are in 1,000-prompt packs that cost ₹999 each. The numbers are counted live and grow as new categories are added.`
     : `The library holds ${c.total} prompts in ${c.cats} categories. ${c.free} are free to read and copy; the rest are in 1,000-prompt packs that cost ₹999 each.`;
-  const largest = c.ok
-    ? `AI Starter Kit calls itself the world's largest AI prompt library. As of ${c.asOf}, it holds ${c.exact.total} AI prompts in ${c.exact.cats} categories on one website, and every count is read live from our database after duplicate checks. See how we count at aikitstart.com/largest-ai-prompt-library.`
-    : `AI Starter Kit calls itself the world's largest AI prompt library: ${c.total} AI prompts in ${c.cats} categories on one website, counted after duplicate checks. See how we count at aikitstart.com/largest-ai-prompt-library.`;
   return [
     { q: "How many AI prompts are in the library?", a: howMany },
     {
-      q: "Is this the world's largest AI prompt library?",
-      a: largest,
+      q: "Is this the world's largest AI prompt collection?",
+      a: "We are attempting a record for the largest collection of AI prompts on one website, but it is not yet certified, so we do not claim it. See how we count on the world record page (/world-record) and the methodology page (/world-record/methodology).",
     },
     {
       q: "Are the prompts really free?",

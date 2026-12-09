@@ -24,8 +24,8 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "World's Largest AI Prompt Library | AI Starter Kit", template: `%s | ${SITE_NAME}` },
-  description: "World's largest AI prompt library: 10 million+ prompts across 10,000+ categories, plus beginner-friendly AI tools sorted by task, with plain-English steps.",
+  title: { default: "Free AI prompts and beginner AI tools", template: `%s | ${SITE_NAME}` },
+  description: "A free AI prompt library, plus beginner-friendly AI tools sorted by task, with plain-English steps and honest free-plan answers.",
   authors: [{ name: "Shenick Jain", url: "https://x.com/Shenick_7" }],
   creator: "Shenick Jain",
   openGraph: { type: "website", siteName: SITE_NAME, url: SITE_URL },
@@ -52,7 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main className="wrap">{children}</main>
         <footer className="ft"><div className="wrap">
           <div>© {new Date().getFullYear()} {SITE_NAME}. Free-plan info is checked against each tool's own pricing page; plans change, so always confirm before paying.</div>
-          <div className="row"><Link href="/learn">Learn</Link><Link href="/tools">All tools</Link><Link href="/prompts">Prompts</Link><Link href="/collections">Collections</Link><Link href="/largest-ai-prompt-library">World&apos;s largest AI prompt library</Link><Link href="/world-record">World record</Link><Link href="/compare">Compare</Link><Link href="/submit">Submit a tool</Link><Link href="/sponsor">Advertise</Link><Link href="/contact">Contact</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refund-policy">Refund policy</Link></div>
+          <div className="row"><Link href="/learn">Learn</Link><Link href="/tools">All tools</Link><Link href="/prompts">Prompts</Link><Link href="/collections">Collections</Link><Link href="/largest-ai-prompt-library">Live library counts</Link><Link href="/world-record">World record</Link><Link href="/compare">Compare</Link><Link href="/submit">Submit a tool</Link><Link href="/sponsor">Advertise</Link><Link href="/contact">Contact</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refund-policy">Refund policy</Link></div>
           <div className="row">Popular prompts: {FOOTER_COLLECTION_SLUGS.map((slug) => {
             const c = collectionBySlug(slug);
             return c ? <Link key={slug} href={`/collections/${slug}`}>{c.footerLabel}</Link> : null;
