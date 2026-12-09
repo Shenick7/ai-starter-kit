@@ -1,4 +1,4 @@
-:root{--bg:#fff;--card:#fff;--ink:#0a0a0a;--muted:#464155;--line:#e5e7eb;--hard:#0a0a0a;--brand:#a78bfa;--brand-ink:#0a0a0a;--brand-dark:#7c3aed;--accent:#a78bfa;--ok:#15803d;--warn:#b45309;--no:#b91c1c;--radius:8px;--shadow:4px 4px 0 #0a0a0a;--shadow-lg:6px 6px 0 #0a0a0a;--shadow-sm:2px 2px 0 #0a0a0a}
+:root{--bg:#fff;--card:#fff;--ink:#0B1F44;--muted:#464155;--line:#e5e7eb;--hard:#034694;--dark-bar:#034694;--on-dark:#f9fafb;--on-dark-muted:#dbeafe;--on-dark-link:#ffffff;--brand:#a78bfa;--brand-ink:#0B1F44;--brand-dark:#7c3aed;--accent:#a78bfa;--ok:#15803d;--warn:#b45309;--no:#b91c1c;--radius:8px;--shadow:4px 4px 0 #034694;--shadow-lg:6px 6px 0 #034694;--shadow-sm:2px 2px 0 #034694}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--font-sans),ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -8,11 +8,11 @@ a{color:var(--ink);text-decoration:none}a:hover{text-decoration:underline}
 /* Links inside running text must be underlined, not colour-only (a11y: Lighthouse link-in-text-block). Buttons, cards, nav and tiles keep no underline — they are obviously clickable by design. */
 .prose p a,.prose li a,.prose .box a,footer.ft a{text-decoration:underline}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-.sbar{background:#171717;color:#f9fafb;font-size:14px}.sbar .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 18px}
-.sbar a{color:var(--accent);font-weight:600}.sbar button{background:none;border:0;color:#9ca3af;font-size:20px;line-height:1;cursor:pointer;padding:4px 8px}
-.sbar .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#9ca3af;margin-right:6px}
+.sbar{background:var(--dark-bar);color:var(--on-dark);font-size:14px}.sbar .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 18px}
+.sbar a{color:var(--on-dark-link);font-weight:600}.sbar button{background:none;border:0;color:var(--on-dark-muted);font-size:20px;line-height:1;cursor:pointer;padding:4px 8px}
+.sbar .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--on-dark-muted);margin-right:6px}
 header.top{position:sticky;top:0;z-index:30;background:#fff}header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:26px;color:var(--ink);letter-spacing:-.03em}.logo span{background:var(--accent);color:#0a0a0a;padding:0 6px;border-radius:6px;margin-left:4px}
+.logo{font-weight:800;font-size:26px;color:var(--ink);letter-spacing:-.03em}.logo span{background:var(--accent);color:var(--ink);padding:0 6px;border-radius:6px;margin-left:4px}
 nav.main{display:flex;gap:16px;font-size:15px;flex-wrap:wrap}nav.main a{color:var(--muted);font-weight:500}@media(max-width:420px){nav.main{gap:12px}}
 .hero{padding:56px 0 20px;text-align:center}.hero h1{font-size:clamp(40px,7vw,64px);line-height:1.05;margin:0 0 14px}
 .hero p{color:var(--muted);font-size:clamp(16px,2.6vw,19px);margin:0 auto 20px;max-width:640px}
@@ -42,13 +42,13 @@ form.f{display:grid;gap:10px;max-width:560px}form.f label{font-weight:600;font-s
 form.f input,form.f select,form.f textarea{font:inherit;font-size:16px;padding:11px 12px;border:2px solid var(--hard);border-radius:var(--radius);background:#fff;width:100%}
 .hp{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
 /* Cookie notice bar (bottom of every page until dismissed). */
-.cookiebar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#171717;color:#f9fafb;font-size:14px}.cookiebar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px;flex-wrap:wrap}.cookiebar a{color:var(--accent);font-weight:600}.cookiebar p{margin:0}
+.cookiebar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--dark-bar);color:var(--on-dark);font-size:14px}.cookiebar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px;flex-wrap:wrap}.cookiebar a{color:var(--on-dark-link);font-weight:600}.cookiebar p{margin:0}
 .note{font-size:14px;padding:10px 12px;border-radius:10px}.note.ok{background:#dcfce7;color:#14532d}.note.err{background:#fee2e2;color:#7f1d1d}
-.signup{background:#171717;color:#f9fafb;border:2px solid var(--hard);border-radius:var(--radius);padding:22px;margin:36px 0}.signup h2{margin:0 0 6px;font-size:26px}.signup p{margin:0 0 14px;color:#d1d5db}
+.signup{background:var(--dark-bar);color:var(--on-dark);border:2px solid var(--hard);border-radius:var(--radius);padding:22px;margin:36px 0}.signup h2{margin:0 0 6px;font-size:26px}.signup p{margin:0 0 14px;color:#d1d5db}
 .signup form{display:flex;gap:12px;flex-wrap:wrap}.signup input[type=email], .signup input[type=text]{flex:1 1 220px;min-width:0;font-size:16px;padding:12px 14px;border-radius:var(--radius);border:2px solid var(--hard);box-shadow:var(--shadow)}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:#fff;border:2px solid var(--hard);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}.stat b{display:block;font-size:26px}.stat span{color:var(--muted);font-size:13px}
-footer.ft{background:#171717;color:#a1a1aa;border-top:0;margin-top:56px;padding:36px 0 48px;font-size:14px}footer.ft .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer.ft{background:var(--dark-bar);color:var(--on-dark-muted);border-top:0;margin-top:56px;padding:36px 0 48px;font-size:14px}footer.ft .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 footer.ft a{color:#fafafa}
 .crumbs{font-size:14px;color:var(--muted);margin-top:18px}
 /* Compact mobile navigation: one-row header, links behind a Menu button. */
@@ -70,7 +70,7 @@ footer.ft a{color:#fafafa}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .chip{background:#fff;border:2px solid var(--hard);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease}
 .chip:hover{box-shadow:var(--shadow-sm);transform:translate(-1px,-1px)}
-.chip.on{background:var(--brand);border-color:var(--hard);color:#0a0a0a}
+.chip.on{background:var(--brand);border-color:var(--hard);color:var(--ink)}
 /* FAQ blocks (tool/category/compare pages). */
 .faq{margin:26px 0}
 .faq details{background:#fff;border:2px solid var(--hard);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 16px;margin:10px 0}
