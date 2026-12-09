@@ -86,7 +86,7 @@ export default async function PromptCategoryPage({ params }: { params: Promise<{
   ];
   return (
     <div>
-      <JsonLd data={categoryCollectionJsonLd({ url: canonical, name: `${c.name} AI prompts`, description, crumbs })} />
+      <JsonLd data={categoryCollectionJsonLd({ url: canonical, name: `${c.name} AI prompts`, description, crumbs, items: page.failed ? [] : page.prompts.map((p) => p.title) })} />
       <p className="crumbs">
         <Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link>
         {c.groupName && c.groupSlug ? <> / <Link href={`/prompts/groups/${c.groupSlug}`}>{c.groupName}</Link></> : null}

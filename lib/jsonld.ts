@@ -351,7 +351,10 @@ export function categoryCollectionJsonLd(input: {
   name: string;
   description: string;
   crumbs: BreadcrumbItem[];
+  /** Titles of the free prompts rendered on this page, in page order. */
+  items?: string[];
 }) {
+  const names = (input.items ?? []).map((n) => n.trim()).filter(Boolean);
   return context({
     "@graph": [
       {
@@ -364,8 +367,19 @@ export function categoryCollectionJsonLd(input: {
         breadcrumb: { "@id": `${input.url}#crumbs` },
         inLanguage: "en",
         isAccessibleForFree: true,
+        ...(names.length > 0 ? { mainEntity: { "@id": `${input.url}#prompts` } } : {}),
       },
       breadcrumbNode(input.crumbs, `${input.url}#crumbs`),
+      ...(names.length > 0
+        ? [{
+            "@type": "ItemList",
+            "@id": `${input.url}#prompts`,
+            name: `Free ${input.name}`,
+            numberOfItems: names.length,
+            itemListOrder: "https://schema.org/ItemListUnordered",
+            itemListElement: names.map((name, i) => ({ "@type": "ListItem", position: i + 1, name })),
+          }]
+        : []),
     ],
   });
 }
