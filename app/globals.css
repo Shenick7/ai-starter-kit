@@ -96,3 +96,7 @@ footer.ft a{color:#fafafa}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+.topbadge{background:#fde68a;border-bottom:2px solid var(--hard);text-align:center;font-size:15px;line-height:1.35}
+.topbadge a{display:block;padding:9px 16px;color:var(--hard);font-weight:700;text-decoration:none}
+.topbadge a:hover,.topbadge a:focus-visible{text-decoration:underline}
+@media(max-width:480px){.topbadge{font-size:14px}.topbadge a{padding:8px 12px}}

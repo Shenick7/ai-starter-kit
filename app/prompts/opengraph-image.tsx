@@ -15,7 +15,7 @@ export default async function OG() {
         <div style={{ display: "flex", fontSize: 40, fontWeight: 800 }}>AI Starter <span style={{ background: "#fde68a", padding: "0 12px", borderRadius: 10, marginLeft: 8 }}>Kit</span></div>
         <div style={{ display: "flex", fontSize: 76, fontWeight: 800, lineHeight: 1.05, marginTop: 30, letterSpacing: -2 }}>{`${counts.total} AI prompts`}</div>
         <div style={{ display: "flex", fontSize: 34, color: "#5b6170", marginTop: 26 }}>{`${counts.cats} categories · ${counts.free} free to copy`}</div>
-        <div style={{ fontSize: 30, marginTop: 40 }}>AI Starter Kit</div>
+        <div style={{ fontSize: 30, marginTop: 40 }}>World's largest AI prompt library · AI Starter Kit</div>
       </div>
     ),
     size,

@@ -10,19 +10,22 @@ const sansFont = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import SponsorBar from "@/components/SponsorBar";
+import HomeTopBadge from "@/components/HomeTopBadge";
 import CookieNotice from "@/components/CookieNotice";
 import MainNav from "@/components/MainNav";
 import Pageview from "@/components/Pageview";
 import { activeSponsor } from "@/lib/db";
 import { SITE_NAME, SITE_URL, FEATURED_PRICE_LABEL } from "@/lib/util";
+import { seoCounts } from "@/lib/seo-counts";
+import { getSeoStats } from "@/lib/seo-stats";
 import { collectionBySlug, FOOTER_COLLECTION_SLUGS } from "@/lib/seo-collections";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Free AI prompts and beginner AI tools", template: `%s | ${SITE_NAME}` },
-  description: "A free AI prompt library, plus beginner-friendly AI tools sorted by task, with plain-English steps and honest free-plan answers.",
+  title: { default: "World's Largest AI Prompt Library | AI Starter Kit", template: `%s | ${SITE_NAME}` },
+  description: "World's largest AI prompt library: 10 million+ prompts across 10,000+ categories, plus beginner-friendly AI tools sorted by task, with plain-English steps.",
   authors: [{ name: "Shenick Jain", url: "https://x.com/Shenick_7" }],
   creator: "Shenick Jain",
   openGraph: { type: "website", siteName: SITE_NAME, url: SITE_URL },
@@ -41,6 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         ) : (
           <SponsorBar id="house1" label="Advertise" text={`Built an AI tool? Feature it here from ${FEATURED_PRICE_LABEL}.`} href="/sponsor" />
         )}
+        <HomeTopBadge total={seoCounts(await getSeoStats()).total} />
         <header className="top"><div className="wrap">
           <Link href="/" className="logo">AI Starter <span>Kit</span></Link>
           <MainNav />
@@ -48,7 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main className="wrap">{children}</main>
         <footer className="ft"><div className="wrap">
           <div>© {new Date().getFullYear()} {SITE_NAME}. Free-plan info is checked against each tool's own pricing page; plans change, so always confirm before paying.</div>
-          <div className="row"><Link href="/learn">Learn</Link><Link href="/tools">All tools</Link><Link href="/prompts">Prompts</Link><Link href="/collections">Collections</Link><Link href="/world-record">World record</Link><Link href="/compare">Compare</Link><Link href="/submit">Submit a tool</Link><Link href="/sponsor">Advertise</Link><Link href="/contact">Contact</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refund-policy">Refund policy</Link></div>
+          <div className="row"><Link href="/learn">Learn</Link><Link href="/tools">All tools</Link><Link href="/prompts">Prompts</Link><Link href="/collections">Collections</Link><Link href="/largest-ai-prompt-library">World&apos;s largest AI prompt library</Link><Link href="/world-record">World record</Link><Link href="/compare">Compare</Link><Link href="/submit">Submit a tool</Link><Link href="/sponsor">Advertise</Link><Link href="/contact">Contact</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refund-policy">Refund policy</Link></div>
           <div className="row">Popular prompts: {FOOTER_COLLECTION_SLUGS.map((slug) => {
             const c = collectionBySlug(slug);
             return c ? <Link key={slug} href={`/collections/${slug}`}>{c.footerLabel}</Link> : null;

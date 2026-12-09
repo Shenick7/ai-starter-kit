@@ -18,5 +18,6 @@ export const STATIC_SITEMAP_PATHS = [
   "/world-record",
   "/about/shenick-jain",
   "/press",
+  "/largest-ai-prompt-library",
   "/world-record/methodology",
 ] as const;
