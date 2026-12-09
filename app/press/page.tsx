@@ -9,7 +9,7 @@ import { getSeoStats } from "@/lib/seo-stats";
 export const revalidate = 300;
 
 const PAGE_TITLE = "Press and media";
-const PAGE_DESCRIPTION = "Press information for AI Starter Kit: who runs the site, the live size of the prompt library, and how to get in touch.";
+const PAGE_DESCRIPTION = "Press information for AI Starter Kit, the world's largest AI prompt library: boilerplate, live library stats, and how to get in touch.";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -40,29 +40,24 @@ export default async function PressPage() {
       <p className="crumbs"><Link href="/">Home</Link> / Press and media</p>
       <h1>Press and media</h1>
 
-      <h2>What this is</h2>
+      <h2>Boilerplate</h2>
       <p>
-        This page is for press and media. It has the key facts about AI Starter Kit and the prompt library.
+        AI Starter Kit (<a href={SITE_URL}>aikitstart.com</a>) is the world&apos;s largest AI prompt library: {counts.total} AI prompts in {counts.cats} categories on one website, run by Shenick Jain from Ambur, Tamil Nadu, India. In every category, 25 prompts are free to read and copy into ChatGPT, Claude, Gemini or any other AI tool, and a 1,000-prompt pack costs ₹999. The site also helps beginners pick their first AI tool for a task, with plain-English steps.
       </p>
 
-      <h2>Key facts</h2>
+      <h2>Key stats</h2>
       <div className="stats" aria-label="Prompt library size">
-        <div className="stat"><b>{counts.ok ? counts.exact.cats : counts.cats}</b><span>categories today</span></div>
         <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
+        <div className="stat"><b>{counts.ok ? counts.exact.cats : counts.cats}</b><span>categories</span></div>
         <div className="stat"><b>{counts.ok ? counts.exact.free : counts.free}</b><span>free to copy now</span></div>
-        <div className="stat"><b>10,000</b><span>categories — the target</span></div>
+        <div className="stat"><b>₹999</b><span>per 1,000-prompt pack</span></div>
       </div>
-      {counts.ok ? <p>As of {counts.asOf}.</p> : null}
+      {counts.ok ? <p>Live counts, as of {counts.asOf}.</p> : null}
       <p>
-        The target is 10,000 categories and 10,250,000 prompts. In every category, 25 prompts are free to read and copy, and a 1,000-prompt pack costs ₹999.
+        How the numbers are counted: <Link href="/largest-ai-prompt-library">World&apos;s largest AI prompt library — live counts and methodology →</Link>
       </p>
       <p>
         Browse the library: <Link href="/prompts">all prompt categories</Link> and <Link href="/collections">collections by use case</Link>.
-      </p>
-
-      <h2>Status</h2>
-      <p>
-        No record body has certified a record. We plan to propose one to Limca Book of Records and Guinness World Records. <Link href="/world-record">How the collection is counted →</Link>
       </p>
 
       <h2>Who</h2>
@@ -72,10 +67,7 @@ export default async function PressPage() {
 
       <h2>Contact</h2>
       <p>
-        For press enquiries, email <a href="mailto:jainshenick@gmail.com">jainshenick@gmail.com</a> or use the <Link href="/contact">contact page</Link>.
-      </p>
-      <p>
-        <Link href="/world-record/methodology">How the count works →</Link>
+        For press enquiries, use the <Link href="/contact">contact form</Link> or email <a href="mailto:jainshenick@gmail.com">jainshenick@gmail.com</a>.
       </p>
     </article>
   );

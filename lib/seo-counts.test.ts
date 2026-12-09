@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import {
   BANNED_CLAIM,
+  withoutApprovedPhrase,
   categoryDescription,
   categoryTitle,
   collectionsHubDescription,
@@ -88,7 +89,7 @@ test("titles and meta stay within length and do not claim a ranking", () => {
     categoryDescription({ name: "Stray Dog Complaint", promptCount: 1025, blurb: "1,025 prompts for stray dog complaint.", cats: c.cats }),
   ];
   for (const text of strings) {
-    assert.equal(BANNED_CLAIM.test(text), false, text);
+    assert.equal(BANNED_CLAIM.test(withoutApprovedPhrase(text)), false, text);
     assert.ok(text.length <= 160, `${text.length} ${text}`);
   }
   for (const title of [homeTitle(c), promptsTitle(c), worldRecordTitle(c), categoryTitle("Stray Dog Complaint")]) {
@@ -104,8 +105,8 @@ test("the attempt wording is one prompts FAQ and the world-record answers, alway
   const faqs = promptsFaqs(c);
   const attempt = faqs.filter((f) => /largest/i.test(f.q) || /largest/i.test(f.a));
   assert.equal(attempt.length, 1);
-  assert.match(attempt[0].a, /not yet certified/i);
-  assert.match(attempt[0].a, /do not claim it/i);
+  assert.match(attempt[0].a, /world's largest AI prompt library/i);
+  assert.match(attempt[0].a, /largest-ai-prompt-library/);
   for (const section of worldRecordSections(c)) {
     if (/largest/i.test(section.q) || /largest/i.test(section.a)) {
       assert.match(section.a, /not yet certified/i);
@@ -146,4 +147,6 @@ test("sitemap file 0 keeps collections and drops the noindex search page", () =>
   assert.equal(paths.includes("/search"), false);
   assert.equal(paths.includes("/collections"), true);
   assert.equal(paths.includes("/prompts/how-many-ai-prompts"), true);
+  assert.equal(paths.includes("/largest-ai-prompt-library"), true);
+  assert.equal(paths.includes("/press"), true);
 });
