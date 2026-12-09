@@ -17,7 +17,7 @@ export default async function OG({ params }: { params: Promise<{ slug: string }>
   const verdict = t ? VERDICT_LABEL[t.verdict] : "";
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#fbfaf7", color: "#16181d" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#fbfaf7", color: "#0B1F44" }}>
         <div style={{ display: "flex", fontSize: 34, fontWeight: 800 }}>AI Starter <span style={{ background: "#fde68a", padding: "0 12px", borderRadius: 10, marginLeft: 8 }}>Kit</span></div>
         <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.02, marginTop: 34, letterSpacing: -2 }}>{name}</div>
         <div style={{ fontSize: 34, color: "#5b6170", marginTop: 24, lineHeight: 1.3 }}>{tagline}</div>
