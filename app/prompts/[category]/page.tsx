@@ -3,7 +3,7 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
-import { getBrowseCategory, categoryPreviewPack, getLiveCategoryCount, listCategoryPrompts } from "@/lib/prompt-store";
+import { getBrowseCategory, categoryPreviewPack, listCategoryPrompts } from "@/lib/prompt-store";
 import JsonLd from "@/components/JsonLd";
 import { categoryCollectionJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
@@ -49,13 +49,13 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category } = await params;
   const c = await load(category);
   if (!c) notFound();
-  const [stats, liveCategories, share] = await Promise.all([getSeoStats(), getLiveCategoryCount(), getCategoryOpeningShare(c.slug)]);
-  const counts = seoCounts(stats);
+  const counts = seoCounts(await getSeoStats());
+  const share = await getCategoryOpeningShare(c.slug);
   const indexable = isCategoryIndexable(c.freeCount, share);
   const title = categoryTitle(c.name);
   const description = categoryDescription({ name: c.name, promptCount: c.promptCount, blurb: c.blurb, cats: counts.cats });
   const ogTitle = categoryOgTitle(c.name);
-  const image = { ...OG_IMAGE, alt: ogAlt(counts, liveCategories) };
+  const image = { ...OG_IMAGE, alt: ogAlt(counts) };
   return {
     title: { absolute: title },
     description,

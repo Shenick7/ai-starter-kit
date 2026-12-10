@@ -9,9 +9,9 @@ import { SignupForm, RequestCategoryForm } from "@/components/Forms";
 import JsonLd from "@/components/JsonLd";
 import { itemListJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { FEATURED_PRICE_LABEL, SITE_URL } from "@/lib/util";
-import { getLiveCategoryCount, listBrowseGroups } from "@/lib/prompt-store";
+import { listBrowseGroups } from "@/lib/prompt-store";
 import { collectionBySlug, POPULAR_COLLECTION_SLUGS } from "@/lib/seo-collections";
-import { categoryFigure, formatExact, homeDescription, homeTitle, libraryBlurb, ogAlt, OG_IMAGE, promptsInCategories, seoCounts } from "@/lib/seo-counts";
+import { formatExact, homeDescription, homeTitle, libraryBlurb, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
 import { HOME_FEATURED_SLUGS } from "@/lib/priority-categories";
 import { getPopularCategoryCards } from "@/lib/seo-queries";
@@ -19,11 +19,10 @@ import { getPopularCategoryCards } from "@/lib/seo-queries";
 export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);
-  const counts = seoCounts(stats);
+  const counts = seoCounts(await getSeoStats());
   const title = homeTitle(counts);
-  const description = homeDescription(counts, liveCategories);
-  const image = { ...OG_IMAGE, alt: ogAlt(counts, liveCategories) };
+  const description = homeDescription(counts);
+  const image = { ...OG_IMAGE, alt: ogAlt(counts) };
   return {
     title: { absolute: title },
     description,
@@ -34,9 +33,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [entries, featured, stats, liveCategories, groups, popularCats] = await Promise.all([getEntries(), activeSponsor("featured"), getSeoStats(), getLiveCategoryCount(), listBrowseGroups(), getPopularCategoryCards(HOME_FEATURED_SLUGS)]);
+  const [entries, featured, stats, groups, popularCats] = await Promise.all([getEntries(), activeSponsor("featured"), getSeoStats(), listBrowseGroups(), getPopularCategoryCards(HOME_FEATURED_SLUGS)]);
   const counts = seoCounts(stats);
-  const cats = categoryFigure(counts, liveCategories);
   const picks = CATEGORIES.map((c) => entries.find((e) => e.categories[0] === c.slug && e.pick) || entries.find((e) => e.categories.includes(c.slug))).filter(Boolean) as typeof entries;
   const featuredEntry = featured?.entry_slug ? entries.find((e) => e.slug === featured.entry_slug) : undefined;
   const popular = POPULAR_COLLECTION_SLUGS.flatMap((slug) => {
@@ -45,20 +43,20 @@ export default async function Home() {
   });
   return (
     <>
-      <JsonLd data={websiteJsonLd(libraryBlurb(counts, liveCategories))} />
+      <JsonLd data={websiteJsonLd(libraryBlurb(counts))} />
       <JsonLd data={itemListJsonLd(picks.map((t) => ({ name: t.name, url: `${SITE_URL}/tools/${t.slug}` })))} />
       <section className="hero">
         <h1>Free AI prompts for any task — and the easiest AI tool to start with</h1>
         <p>Pick a task. We'll show you the easiest AI tool for it, how to start in 5 minutes, and whether the free plan is enough.</p>
-        <h2>{promptsInCategories(counts, liveCategories, { ai: true })}</h2>
+        <h2>{counts.total} AI prompts in {counts.cats} categories</h2>
         <p>
           {counts.ok
-            ? <>As of {counts.asOf}: {promptsInCategories(counts, liveCategories, { exact: true })}, {counts.exact.free} of them free to copy.</>
-            : <>{promptsInCategories(counts, liveCategories)}, {counts.free} of them free to copy.</>}
+            ? <>As of {counts.asOf}: {counts.exact.total} prompts in {counts.exact.cats} categories, {counts.exact.free} of them free to copy.</>
+            : <>{counts.total} prompts in {counts.cats} categories, {counts.free} of them free to copy.</>}
           {" "}25 free prompts in every category; each category also has a 1,000-prompt pack for ₹999. <Link href="/largest-ai-prompt-library">Live counts and how we count →</Link>
         </p>
         <div className="stats" aria-label="Prompt library size">
-          <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}</span></div>
+          <div className="stat"><b>{counts.ok ? counts.exact.cats : counts.cats}</b><span>categories</span></div>
           <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
           <div className="stat"><b>{counts.ok ? counts.exact.free : counts.free}</b><span>free to copy now</span></div>
           <div className="stat"><b>₹999</b><span>per 1,000-prompt pack</span></div>

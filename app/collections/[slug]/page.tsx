@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import PromptCard from "@/components/PromptCard";
 import { hubCollectionJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
-import { categoryPreviewSamples, getLiveCategoryCount } from "@/lib/prompt-store";
+import { categoryPreviewSamples } from "@/lib/prompt-store";
 import { collectionBySlug } from "@/lib/seo-collections";
 import { collectionDescription, collectionTitle, floorFreeTotal, formatExact, isGenericBlurb, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
@@ -37,12 +37,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const loaded = await load(slug);
   if (!loaded) notFound();
-  const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);
-  const counts = seoCounts(stats);
+  const counts = seoCounts(await getSeoStats());
   const freeN = floorFreeTotal(loaded.mine.freeSum);
   const title = collectionTitle(loaded.def.titlePhrase, freeN);
   const description = collectionDescription(loaded.def.descPhrase, loaded.mine.categories.length);
-  const image = { ...OG_IMAGE, alt: ogAlt(counts, liveCategories) };
+  const image = { ...OG_IMAGE, alt: ogAlt(counts) };
   return {
     title: { absolute: title },
     description,

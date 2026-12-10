@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { SITE_NAME, SITE_URL } from "@/lib/util";
-import { getLiveCategoryCount } from "@/lib/prompt-store";
-import { categoryFigure, promptsInCategories, seoCounts } from "@/lib/seo-counts";
+import { seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
 
 export const revalidate = 300;
@@ -29,9 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PressPage() {
-  const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);
-  const counts = seoCounts(stats);
-  const cats = categoryFigure(counts, liveCategories);
+  const counts = seoCounts(await getSeoStats());
   return (
     <article className="prose">
       <JsonLd
@@ -45,13 +42,13 @@ export default async function PressPage() {
 
       <h2>Boilerplate</h2>
       <p>
-        AI Starter Kit (<a href={SITE_URL}>aikitstart.com</a>) is attempting the world record for the largest AI prompt library. No record body has certified this yet. It holds {promptsInCategories(counts, liveCategories, { ai: true })} on one website, and is run by Shenick Jain from Ambur, Tamil Nadu, India. In every category, 25 prompts are free to read and copy into ChatGPT, Claude, Gemini or any other AI tool, and a 1,000-prompt pack costs ₹999. The site also helps beginners pick their first AI tool for a task, with plain-English steps.
+        AI Starter Kit (<a href={SITE_URL}>aikitstart.com</a>) is attempting the world record for the largest AI prompt library. No record body has certified this yet. It holds {counts.total} AI prompts in {counts.cats} categories on one website, and is run by Shenick Jain from Ambur, Tamil Nadu, India. In every category, 25 prompts are free to read and copy into ChatGPT, Claude, Gemini or any other AI tool, and a 1,000-prompt pack costs ₹999. The site also helps beginners pick their first AI tool for a task, with plain-English steps.
       </p>
 
       <h2>Key stats</h2>
       <div className="stats" aria-label="Prompt library size">
         <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
-        <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}</span></div>
+        <div className="stat"><b>{counts.ok ? counts.exact.cats : counts.cats}</b><span>categories</span></div>
         <div className="stat"><b>{counts.ok ? counts.exact.free : counts.free}</b><span>free to copy now</span></div>
         <div className="stat"><b>₹999</b><span>per 1,000-prompt pack</span></div>
       </div>

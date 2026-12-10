@@ -1,17 +1,15 @@
-import { getLiveCategoryCount } from "@/lib/prompt-store";
-import { promptsInCategories, seoCounts } from "@/lib/seo-counts";
+import { seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
 import { SITE_URL } from "@/lib/util";
 
 export const revalidate = 3600;
 
 export async function GET() {
-  const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);
-  const counts = seoCounts(stats);
+  const counts = seoCounts(await getSeoStats());
   const body = [
     "# AI Starter Kit",
     "",
-    `> ${promptsInCategories(counts, liveCategories, { ai: true })}. ${counts.free} are free to copy into ChatGPT, Claude or Gemini.`,
+    `> ${counts.total} AI prompts in ${counts.cats} categories. ${counts.free} are free to copy into ChatGPT, Claude or Gemini.`,
     "",
     "The prompts are plain text with [bracketed] slots. 25 prompts in each category are free. A 1,000-prompt pack for a category costs ₹999.",
     "",

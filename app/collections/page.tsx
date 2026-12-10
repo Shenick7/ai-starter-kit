@@ -6,17 +6,16 @@ import { SITE_URL } from "@/lib/util";
 import { collectionBySlug } from "@/lib/seo-collections";
 import { collectionsHubDescription, collectionsHubTitle, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
-import { getLiveCategoryCount, listBrowseGroups } from "@/lib/prompt-store";
+import { listBrowseGroups } from "@/lib/prompt-store";
 import { getPublishedCollections } from "@/lib/seo-queries";
 
 export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);
-  const counts = seoCounts(stats);
+  const counts = seoCounts(await getSeoStats());
   const title = collectionsHubTitle();
   const description = collectionsHubDescription(counts);
-  const image = { ...OG_IMAGE, alt: ogAlt(counts, liveCategories) };
+  const image = { ...OG_IMAGE, alt: ogAlt(counts) };
   return {
     title: { absolute: title },
     description,

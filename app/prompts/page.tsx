@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
 import type { Metadata } from "next";
-import { getLiveCategoryCount, listBrowseGroups } from "@/lib/prompt-store";
+import { listBrowseGroups } from "@/lib/prompt-store";
 import JsonLd from "@/components/JsonLd";
 import { promptsLibraryJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
 import CategorySearch from "@/components/CategorySearch";
-import { categoryFigure, formatExact, ogAlt, OG_IMAGE, promptsDescription, promptsInCategories, promptsTitle, seoCounts } from "@/lib/seo-counts";
+import { formatExact, ogAlt, OG_IMAGE, promptsDescription, promptsTitle, seoCounts } from "@/lib/seo-counts";
 import { promptsFaqs } from "@/lib/seo-copy";
 import { getSeoStats } from "@/lib/seo-stats";
 
@@ -15,11 +15,10 @@ export const revalidate = 3600;
 const cachedGroups = unstable_cache(() => listBrowseGroups(), ["prompt-groups-v2"], { revalidate: 3600, tags: ["prompt-groups"] });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);
-  const counts = seoCounts(stats);
+  const counts = seoCounts(await getSeoStats());
   const title = promptsTitle(counts);
   const description = promptsDescription(counts);
-  const image = { ...OG_IMAGE, alt: ogAlt(counts, liveCategories) };
+  const image = { ...OG_IMAGE, alt: ogAlt(counts) };
   return {
     title: { absolute: title },
     description,
@@ -30,10 +29,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PromptsPage() {
-  const [stats, liveCategories, groups] = await Promise.all([getSeoStats(), getLiveCategoryCount(), cachedGroups()]);
+  const [stats, groups] = await Promise.all([getSeoStats(), cachedGroups()]);
   const counts = seoCounts(stats);
-  const faqs = promptsFaqs(counts, liveCategories);
-  const cats = categoryFigure(counts, liveCategories);
+  const faqs = promptsFaqs(counts);
   const description = promptsDescription(counts);
   return (
     <div>
@@ -43,17 +41,17 @@ export default async function PromptsPage() {
         cats: counts.floored.cats,
         total: counts.floored.total,
         free: counts.floored.free,
-        datasetDescription: `${promptsInCategories(counts, liveCategories, { ai: true })}; ${counts.free} are free to read and copy. Each category has 25 free prompts and a 1,000-prompt pack. Counted live from the site database.`,
+        datasetDescription: `${counts.total} AI prompts in ${counts.cats} categories; ${counts.free} are free to read and copy. Each category has 25 free prompts and a 1,000-prompt pack. Counted live from the site database.`,
       })} />
       <p className="crumbs"><Link href="/">Home</Link> / Prompts</p>
       <div className="prose">
-        <h1>AI prompt library: {promptsInCategories(counts, liveCategories)}</h1>
+        <h1>AI prompt library: {counts.total} prompts in {counts.cats} categories</h1>
         <p className="muted" style={{ fontSize: 19 }}>
           Copy a prompt, paste it into ChatGPT, Claude, Gemini or any other AI tool, and replace the [bracketed] parts with your own details. No sign-up. {counts.free} prompts are free to copy; every category has 25 free prompts and a 1,000-prompt pack for ₹999.
         </p>
       </div>
       <div className="stats" aria-label="Prompt library size">
-        <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}{counts.ok ? ` as of ${counts.asOf}` : ""}</span></div>
+        <div className="stat"><b>{counts.ok ? counts.exact.cats : counts.cats}</b><span>categories{counts.ok ? ` as of ${counts.asOf}` : ""}</span></div>
         <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
         <div className="stat"><b>{counts.ok ? counts.exact.free : counts.free}</b><span>free to copy now</span></div>
         <div className="stat"><b>₹999</b><span>per 1,000-prompt pack</span></div>

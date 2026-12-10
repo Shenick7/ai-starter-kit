@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { hasDb, sql as db } from "./db";
 import { isConnectionFailure, isStatementTimeout, isUndefinedColumn } from "./db-errors";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
-import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
+import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countRetiredPrompts, searchCategories, searchPromptPage, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
@@ -110,31 +110,6 @@ export async function getRetiredCount(): Promise<number | null> {
     return await cachedRetiredCount();
   } catch (e) {
     console.error("retired count", e);
-    return null;
-  }
-}
-
-// Same cap and cache as the retired count: a distinct scan of prompts is
-// not safe at prerender time, and a timeout must not be retried per view.
-const cachedLiveCategoryCount = unstable_cache(() => countCategoriesWithLivePrompts(db()), ["live-category-count-v1"], {
-  revalidate: 3600,
-  tags: ["live-category-count"],
-});
-
-/**
- * Categories with at least one non-retired prompt.
- * Null when the count cannot be read (no database, still building, timeout).
- * Never a stand-in zero. Callers hide the extra number when this is null.
- */
-export async function getLiveCategoryCount(): Promise<number | null> {
-  if (isProductionBuild()) return null;
-  if (!hasDb()) return null;
-  try {
-    const dbState = await databaseIsLoaded();
-    if (!dbState.loaded) return null;
-    return await cachedLiveCategoryCount();
-  } catch (e) {
-    console.error("live category count", e);
     return null;
   }
 }

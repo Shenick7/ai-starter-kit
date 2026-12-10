@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbNode, datasetNode, faqJsonLd, organizationJsonLd, personJsonLd } from "@/lib/jsonld";
-import { getLiveCategoryCount, getRetiredCount } from "@/lib/prompt-store";
-import { categoryFigure, formatExact, LARGEST_PATH, ogAlt, OG_IMAGE, promptsInCategories, seoCounts, type SeoCounts } from "@/lib/seo-counts";
+import { getRetiredCount } from "@/lib/prompt-store";
+import { formatExact, LARGEST_PATH, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
 import { PROMPT_DEFINITION } from "@/lib/seo-copy";
 import { getSeoStats } from "@/lib/seo-stats";
 import { OWNER_EMAIL, SITE_NAME, SITE_URL } from "@/lib/util";
@@ -24,10 +24,9 @@ const MILESTONES = [
 ];
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);
-  const counts = seoCounts(stats);
-  const description = `Attempting the world record for the largest AI prompt library, not yet certified. ${promptsInCategories(counts, liveCategories)}.`;
-  const image = { ...OG_IMAGE, alt: ogAlt(counts, liveCategories) };
+  const counts = seoCounts(await getSeoStats());
+  const description = `Attempting the world record for the largest AI prompt library, not yet certified. ${counts.total} prompts in ${counts.cats} categories.`;
+  const image = { ...OG_IMAGE, alt: ogAlt(counts) };
   return {
     title: { absolute: PAGE_TITLE },
     description,
@@ -38,20 +37,20 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function LargestPage() {
-  const [stats, retired, liveCategories] = await Promise.all([getSeoStats(), getRetiredCount(), getLiveCategoryCount()]);
+  const stats = await getSeoStats();
   const counts = seoCounts(stats);
+  const retired = await getRetiredCount();
   const paid = Math.max(0, stats.totalCount - stats.freeCount);
   const total = counts.ok ? counts.exact.total : counts.total;
-  const cats = categoryFigure(counts, liveCategories);
-  const exactSpan = promptsInCategories(counts, liveCategories, { exact: true, ai: true });
+  const cats = counts.ok ? counts.exact.cats : counts.cats;
   const free = counts.ok ? counts.exact.free : counts.free;
   const asOf = counts.ok ? ` as of ${counts.asOf}` : "";
-  const citation = `${SITE_NAME} — attempting the world record (not yet certified). ${exactSpan}${asOf}. ${PAGE_URL}`;
+  const citation = `${SITE_NAME} — attempting the world record (not yet certified). ${total} AI prompts in ${cats} categories${asOf}. ${PAGE_URL}`;
 
   const faqs = [
     {
       q: "How many prompts does AI Starter Kit have?",
-      a: `${exactSpan}${asOf}. ${free} of them are free to copy; the rest are in ₹999 category packs. The count is read live from our database.`,
+      a: `${total} AI prompts in ${cats} categories${asOf}. ${free} of them are free to copy; the rest are in ₹999 category packs. The count is read live from our database.`,
     },
     {
       q: "Is AI Starter Kit the world's largest AI prompt library?",
@@ -63,7 +62,7 @@ export default async function LargestPage() {
     },
     {
       q: "What counts as a category?",
-      a: "The category total is every category that still has a live prompt. A category is complete when it has 1,025 prompts, of which 25 are free to read and copy.",
+      a: "A category is counted once it is complete: 1,025 prompts, of which 25 are free to read and copy. Categories that are still filling up are not in the category count.",
     },
     {
       q: "How can I cite AI Starter Kit?",
@@ -83,20 +82,20 @@ export default async function LargestPage() {
           "@context": "https://schema.org",
           "@graph": [
             personJsonLd(),
-            organizationJsonLd(libraryDescription(counts, liveCategories)),
+            organizationJsonLd(libraryDescription(counts.total, counts.cats)),
             {
               "@type": "WebPage",
               "@id": `${PAGE_URL}#webpage`,
               url: PAGE_URL,
               name: PAGE_TITLE,
-              description: libraryDescription(counts, liveCategories),
+              description: libraryDescription(counts.total, counts.cats),
               isPartOf: { "@id": `${SITE_URL}/#website` },
               about: { "@id": `${PAGE_URL}#dataset` },
             },
             datasetNode({
               id: `${PAGE_URL}#dataset`,
               name: `${SITE_NAME} prompt library`,
-              description: `${libraryDescription(counts, liveCategories)} Counted live from the site database after duplicate checks.`,
+              description: `${libraryDescription(counts.total, counts.cats)} Counted live from the site database after duplicate checks.`,
               url: `${SITE_URL}/prompts`,
               cats: counts.floored.cats,
               total: counts.floored.total,
@@ -111,12 +110,12 @@ export default async function LargestPage() {
       <p className="crumbs"><Link href="/">Home</Link> / Record attempt</p>
       <h1>Attempting the world record for the largest AI prompt library</h1>
       <p className="muted" style={{ fontSize: 19 }}>
-        Not yet certified. {promptsInCategories(counts, liveCategories, { ai: true })}, on one website. No record body has certified this, so we do not claim it.
+        Not yet certified. {counts.total} AI prompts in {counts.cats} categories, on one website. No record body has certified this, so we do not claim it.
       </p>
 
       <div className="stats" aria-label="Live prompt library size">
         <div className="stat"><b>{total}</b><span>prompts in total</span></div>
-        <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}</span></div>
+        <div className="stat"><b>{cats}</b><span>categories</span></div>
         <div className="stat"><b>{free}</b><span>free to copy</span></div>
         {counts.ok ? <div className="stat"><b>{formatExact(paid)}</b><span>in ₹999 packs</span></div> : null}
       </div>
@@ -129,7 +128,7 @@ export default async function LargestPage() {
         <li><b>Exact duplicates are out.</b> Prompt text is normalised (lowercased, extra spaces collapsed, punctuation and emoji removed) and hashed with SHA-256. Two prompts with the same hash are the same prompt.</li>
         <li><b>Topic-swap duplicates are out.</b> A skeleton hash replaces the words inside [bracketed] slots with [] and digits with #. Prompts that differ only by a swapped topic word or a number share a skeleton and are retired.</li>
         <li><b>Near-duplicates are rejected at ingest</b> by a MinHash and LSH similarity check.</li>
-        <li><b>Complete means 1,025 prompts,</b> including 25 free ones. The prompt total also includes categories that are still filling up; those are not part of the complete count.</li>
+        <li><b>Only complete categories count.</b> A category is counted when it has 1,025 prompts, including 25 free ones.</li>
       </ul>
       {counts.ok && retired != null && retired > 0 ? (
         <p>{formatExact(retired)} prompts have been retired by these checks and are not in the totals above.</p>
@@ -174,6 +173,6 @@ export default async function LargestPage() {
   );
 }
 
-function libraryDescription(counts: SeoCounts, liveCategories: number | null): string {
-  return `Attempting the world record for the largest AI prompt library, not yet certified: ${promptsInCategories(counts, liveCategories, { ai: true })}.`;
+function libraryDescription(total: string, cats: string): string {
+  return `Attempting the world record for the largest AI prompt library, not yet certified: ${total} AI prompts in ${cats} categories.`;
 }
