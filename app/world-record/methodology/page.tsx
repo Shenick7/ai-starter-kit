@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getRetiredCount } from "@/lib/prompt-store";
-import { formatExact, seoCounts } from "@/lib/seo-counts";
+import { getLiveCategoryCount, getRetiredCount } from "@/lib/prompt-store";
+import { categoryFigure, formatExact, seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, methodologyJsonLd } from "@/lib/jsonld";
@@ -47,9 +47,9 @@ function readTimeIST(date: Date): string {
 }
 
 export default async function MethodologyPage() {
-  const stats = await getSeoStats();
+  const [stats, retired, liveCategories] = await Promise.all([getSeoStats(), getRetiredCount(), getLiveCategoryCount()]);
   const counts = seoCounts(stats);
-  const retired = await getRetiredCount();
+  const cats = categoryFigure(counts, liveCategories);
   const paid = Math.max(0, stats.totalCount - stats.freeCount);
   const readAt = stats.updatedAt ? new Date(stats.updatedAt) : new Date();
   const readAtIST = readTimeIST(Number.isNaN(readAt.getTime()) ? new Date() : readAt);
@@ -76,15 +76,15 @@ export default async function MethodologyPage() {
 
       <h2>What is attempted</h2>
       <p>
-        AI Starter Kit, run by Shenick Jain, is working towards a record for the largest collection of AI prompts on one website. No record body has certified this yet. We plan to propose a record to Limca Book of Records and Guinness World Records. Neither has accepted or certified anything yet.
+        AI Starter Kit, run by Shenick Jain, is working towards a record for the largest collection of AI prompts on one website. No record body has certified this yet. We plan to propose a record to India Book of Records and Guinness World Records. Neither has accepted or certified anything yet.
       </p>
 
       <h2>What is counted</h2>
       <p>
-        One prompt is one non-retired row in the prompt database. A retired prompt is one that was removed from the count because it failed a uniqueness check. It is not deleted, but it is not counted.
+        One prompt is one non-retired row in the prompt database. Retired prompts were removed for a uniqueness or quality reason, or replaced 1:1 by a better prompt. They are never counted.
       </p>
       <div className="stats" aria-label="Prompt library size">
-        <div className="stat"><b>{fmt(stats.categoryCount)}</b><span>categories today</span></div>
+        <div className="stat"><b>{counts.ok ? cats.value : fmt(stats.categoryCount)}</b><span>categories today{counts.ok ? cats.completeNote : ""}</span></div>
         <div className="stat"><b>{fmt(stats.totalCount)}</b><span>prompts in total</span></div>
         <div className="stat"><b>{fmt(stats.freeCount)}</b><span>free to copy now</span></div>
         <div className="stat"><b>{fmt(paid)}</b><span>in paid packs</span></div>
@@ -109,7 +109,7 @@ export default async function MethodologyPage() {
 
       <h2>How the count will be verified</h2>
       <p>
-        No record body has certified this. We plan to propose a record to Limca Book of Records and Guinness World Records. These are plans and may change.
+        No record body has certified this. We plan to propose a record to India Book of Records and Guinness World Records. These are plans and may change.
       </p>
 
       <h2>Links</h2>

@@ -7,11 +7,13 @@ import {
   categoryTitle,
   collectionsHubDescription,
   collectionsHubTitle,
+  categoryFigure,
   homeDescription,
   homeTitle,
   howManyDescription,
   howManyTitle,
   promptsDescription,
+  promptsInCategories,
   promptsTitle,
   seoCounts,
   worldRecordDescription,
@@ -97,6 +99,39 @@ test("titles and meta stay within length and do not claim a ranking", () => {
   assert.equal(categoryTitle("Stray Dog Complaint"), "Stray Dog Complaint AI Prompts (25 Free) | AI Starter Kit");
   assert.match(categoryDescription({ name: "Yoga", promptCount: 1025, blurb: "1,025 prompts for yoga.", cats: c.cats }), /1,025 prompts/);
   assert.doesNotMatch(categoryDescription({ name: "Yoga", promptCount: 1025, blurb: "1,025 prompts for yoga.", cats: c.cats }), /1,025 prompts for yoga/i);
+});
+
+test("a known live category span sits next to the complete count and is hidden when unknown", () => {
+  const c = live({ categoryCount: 10201, totalCount: 10_509_070, freeCount: 255_025 });
+  assert.equal(
+    promptsInCategories(c, 10263, { exact: true }),
+    "10,509,070 prompts in 10,263 categories (10,201 complete)",
+  );
+  assert.equal(
+    promptsInCategories(c, null, { exact: true }),
+    "10,509,070 prompts in 10,201 categories",
+  );
+  assert.equal(promptsInCategories(c, Number.NaN, { exact: true }), "10,509,070 prompts in 10,201 categories");
+  const fallback = seoCounts({ categoryCount: 1100, totalCount: 1_127_500, freeCount: 27_500, source: "fallback" }, NOW);
+  assert.equal(promptsInCategories(fallback, 10263), "1 million+ prompts in 1,000+ categories");
+  assert.equal(categoryFigure(c, 10263).value, "10,263");
+  assert.equal(categoryFigure(c, 10263).completeNote, " (10,201 complete)");
+  assert.equal(categoryFigure(c, null).value, "10,201");
+  assert.equal(categoryFigure(c, null).completeNote, "");
+  for (const text of [homeDescription(c, 10263), worldRecordDescription(c, 10263), howManyDescription(c, 10263), promptsInCategories(c, 10263, { ai: true })]) {
+    assert.ok(text.length <= 160, `${text.length} ${text}`);
+    assert.match(text, /10,263 categories \(10,201 complete\)/);
+  }
+  assert.match(worldRecordSections(c, 10263)[0].a, /10,509,070 prompts in 10,263 categories \(10,201 complete, 255,025 free\)/);
+  assert.match(promptsFaqs(c, 10263)[0].a, /10,509,070 prompts in 10,263 categories \(10,201 complete\)/);
+  assert.match(worldRecordSections(c)[0].a, /10,509,070 prompts in 10,201 categories \(255,025 free\)/);
+  assert.doesNotMatch(worldRecordSections(c)[0].a, /10,263/);
+  const claim = worldRecordSections(c)[1].a;
+  assert.match(claim, /India Book of Records/);
+  assert.doesNotMatch(claim, /Limca/);
+  assert.match(claim, /attempting the record/i);
+  assert.match(claim, /not yet certified/i);
+  assert.doesNotMatch(claim, /we hold|record holder/i);
 });
 
 test("the attempt wording is one prompts FAQ and the world-record answers, always uncertified", () => {

@@ -258,7 +258,7 @@ export async function readPromptStats(sql: Sql): Promise<{ total: number; free: 
 }
 
 /**
- * How many prompts have been retired (failed a uniqueness check). Read-only.
+ * How many prompts have been retired. Read-only.
  * There is no index on `retired`, so this is capped: a timeout or any other
  * error returns null. Null is unknown — it is not a count of zero.
  */
@@ -272,6 +272,26 @@ export async function countRetiredPrompts(sql: Sql): Promise<number | null> {
     return Number.isFinite(n) ? n : null;
   } catch (e) {
     console.error("retired count", e);
+    return null;
+  }
+}
+
+/**
+ * Categories that hold at least one non-retired prompt.
+ * Read-only. `count(distinct category)` is not indexed, so this is capped:
+ * a timeout or any other error returns null. Null is unknown — it is not zero.
+ * The `::int` cast only makes the driver return a number.
+ */
+export async function countCategoriesWithLivePrompts(sql: Sql): Promise<number | null> {
+  try {
+    const rows = await sql.begin(async (tx) => {
+      await tx.unsafe("set local statement_timeout = '5s'");
+      return await tx<{ n: number }[]>`select count(distinct category)::int as n from prompts where retired = false`;
+    });
+    const n = Number(rows[0]?.n);
+    return Number.isFinite(n) ? n : null;
+  } catch (e) {
+    console.error("live category count", e);
     return null;
   }
 }
