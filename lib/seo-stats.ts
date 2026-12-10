@@ -6,4 +6,6 @@ import { getPromptStats } from "@/lib/prompt-store";
 // getPromptStats already falls back when the database is down; the cache
 // just stops each page from asking again. updatedAt may not survive the
 // cache serialiser — use seoCounts().asOf for the visible date.
-export const getSeoStats = unstable_cache(() => getPromptStats(), ["seo-stats-v1"], { revalidate: 3600, tags: ["prompt-stats"] });
+// v2 adds liveCategoryCount from the prompt_categories cache so a stale
+// v1 entry cannot omit the span.
+export const getSeoStats = unstable_cache(() => getPromptStats(), ["seo-stats-v2"], { revalidate: 3600, tags: ["prompt-stats"] });
