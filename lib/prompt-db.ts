@@ -257,10 +257,23 @@ export async function readPromptStats(sql: Sql): Promise<{ total: number; free: 
   };
 }
 
-/** How many prompts have been retired (failed a uniqueness check). Read-only. */
-export async function countRetiredPrompts(sql: Sql): Promise<number> {
-  const [row] = await sql<{ n: number }[]>`select count(*)::int as n from prompts where retired`;
-  return Number(row?.n || 0);
+/**
+ * How many prompts have been retired (failed a uniqueness check). Read-only.
+ * There is no index on `retired`, so this is capped: a timeout or any other
+ * error returns null. Null is unknown — it is not a count of zero.
+ */
+export async function countRetiredPrompts(sql: Sql): Promise<number | null> {
+  try {
+    const rows = await sql.begin(async (tx) => {
+      await tx.unsafe("set local statement_timeout = '5s'");
+      return await tx<{ n: number }[]>`select count(*)::int as n from prompts where retired`;
+    });
+    const n = Number(rows[0]?.n);
+    return Number.isFinite(n) ? n : null;
+  } catch (e) {
+    console.error("retired count", e);
+    return null;
+  }
 }
 
 export type DbGroup = { slug: string; name: string; emoji: string; blurb: string; categories: number; prompts: number };
