@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", creator: "@Shenick_7" },
   verification: { google: "OMV1aayOgp3OCvpHgVD2pFS5mJdjJJ20srwvZbw_jTo" },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#a78bfa" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#034694" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const s = await activeSponsor("bar");
