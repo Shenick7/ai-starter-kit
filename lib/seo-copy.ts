@@ -1,4 +1,4 @@
-import { liveCategorySpan, promptsInCategories, type SeoCounts } from "./seo-counts";
+import { promptsInCategories, type SeoCounts } from "./seo-counts";
 
 export type Qa = { q: string; a: string };
 
@@ -26,12 +26,9 @@ export function promptsFaqs(c: SeoCounts, liveCategories: number | null = null):
 }
 
 /** Visible H2 sections on /world-record. Attempt wording stays on this page only. */
-export function worldRecordSections(c: SeoCounts, liveCategories: number | null = null): Qa[] {
-  const live = liveCategorySpan(c, liveCategories);
+export function worldRecordSections(c: SeoCounts, _liveCategories: number | null = null): Qa[] {
   const howMany = c.ok
-    ? live != null
-      ? `On aikitstart.com, as of ${c.asOf}: ${promptsInCategories(c, live, { exact: true, also: `${c.exact.free} free` })}. Most of that count is prompts that are only in the paid ₹999 packs, not free to read; the number we would submit to a record body is the number left after removing duplicates. See the methodology page.`
-      : `On aikitstart.com, as of ${c.asOf}: ${c.exact.total} prompts in ${c.exact.cats} categories (${c.exact.free} free). Most of that count is prompts that are only in the paid ₹999 packs, not free to read; the number we would submit to a record body is the number left after removing duplicates. See the methodology page.`
+    ? `On aikitstart.com, as of ${c.asOf}: ${c.exact.total} prompts in ${c.exact.cats} categories (${c.exact.free} free). Most of that count is prompts that are only in the paid ₹999 packs, not free to read; the number we would submit to a record body is the number left after removing duplicates. See the methodology page.`
     : `On aikitstart.com: ${c.total} prompts in ${c.cats} categories (${c.free} free). Most of that count is prompts that are only in the paid ₹999 packs, not free to read. See the methodology page.`;
   return [
     { q: "How many AI prompts are on one website?", a: howMany },

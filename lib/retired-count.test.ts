@@ -56,29 +56,19 @@ test("a missing row is unknown, not zero", async () => {
   assert.equal(await countRetiredPrompts(sql), null);
 });
 
-function direct(result: { rows?: { n: number }[]; error?: unknown }): { sql: FakeSql; queries: string[] } {
-  const queries: string[] = [];
-  const sql = async (first: unknown) => {
-    if (Array.isArray(first)) queries.push(first.join(" "));
-    if (result.error) throw result.error;
-    return result.rows ?? [];
-  };
-  return { sql: sql as unknown as FakeSql, queries };
-}
-
-test("countCategoriesWithLivePrompts counts cached category rows and does not scan prompts", async () => {
-  const { sql, queries } = direct({ rows: [{ n: 10263 }] });
+test("countCategoriesWithLivePrompts counts cached category rows, caps the read, and does not scan prompts", async () => {
+  const { sql, sets, queries } = client({ rows: [{ n: 10263 }] });
   assert.equal(await countCategoriesWithLivePrompts(sql), 10263);
+  assert.deepEqual(sets, ["set local statement_timeout = '5s'"]);
   const q = queries[0] ?? "";
   assert.match(q, /from prompt_categories/i);
   assert.match(q, /parent_slug is not null/i);
   assert.match(q, /prompt_count > 0/i);
-  assert.doesNotMatch(q, /from prompts/i);
-  assert.equal(queries.length, 1);
+  assert.doesNotMatch(q, /from prompts\b/i);
 });
 
 test("a live-category cache miss or query error is unknown, and a real zero stays zero", async () => {
-  assert.equal(await countCategoriesWithLivePrompts(direct({ error: new Error("connection reset") }).sql), null);
-  assert.equal(await countCategoriesWithLivePrompts(direct({ rows: [] }).sql), null);
-  assert.equal(await countCategoriesWithLivePrompts(direct({ rows: [{ n: 0 }] }).sql), 0);
+  assert.equal(await countCategoriesWithLivePrompts(client({ error: new Error("connection reset") }).sql), null);
+  assert.equal(await countCategoriesWithLivePrompts(client({ rows: [] }).sql), null);
+  assert.equal(await countCategoriesWithLivePrompts(client({ rows: [{ n: 0 }] }).sql), 0);
 });

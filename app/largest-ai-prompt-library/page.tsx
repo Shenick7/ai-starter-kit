@@ -63,7 +63,7 @@ export default async function LargestPage() {
     },
     {
       q: "What counts as a category?",
-      a: "The category total is every category that still has a live prompt. A category is complete when it has 1,025 prompts, of which 25 are free to read and copy.",
+      a: "A category is counted once it is complete: 1,025 prompts, of which 25 are free to read and copy. Categories that are still filling up are not in the category count.",
     },
     {
       q: "How can I cite AI Starter Kit?",
@@ -129,7 +129,7 @@ export default async function LargestPage() {
         <li><b>Exact duplicates are out.</b> Prompt text is normalised (lowercased, extra spaces collapsed, punctuation and emoji removed) and hashed with SHA-256. Two prompts with the same hash are the same prompt.</li>
         <li><b>Topic-swap duplicates are out.</b> A skeleton hash replaces the words inside [bracketed] slots with [] and digits with #. Prompts that differ only by a swapped topic word or a number share a skeleton and are retired.</li>
         <li><b>Near-duplicates are rejected at ingest</b> by a MinHash and LSH similarity check.</li>
-        <li><b>Complete means 1,025 prompts,</b> including 25 free ones. The prompt total also includes categories that are still filling up; those are not part of the complete count.</li>
+        <li><b>Only complete categories count.</b> A category is counted when it has 1,025 prompts, including 25 free ones.</li>
       </ul>
       {counts.ok && retired != null && retired > 0 ? (
         <p>{formatExact(retired)} prompts have been retired by these checks and are not in the totals above.</p>

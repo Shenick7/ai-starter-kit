@@ -62,41 +62,26 @@ export function seoCounts(s: SeoStatsInput, now: Date = new Date()): SeoCounts {
 }
 
 /**
- * Categories that hold live prompts, when that count is known and the
- * library figures themselves came from the database. Null hides the extra
- * number (timeout, production build, or a fallback catalogue).
- */
-export function liveCategorySpan(c: SeoCounts, liveCategories: number | null): number | null {
-  if (!c.ok || liveCategories == null || !Number.isFinite(liveCategories) || liveCategories < 0) return null;
-  return Math.floor(liveCategories);
-}
-
-/**
- * "10,509,070 prompts in 10,263 categories (10,201 complete)" when the live
- * span is known. Otherwise the existing complete-category wording.
+ * Headline beside a prompt total. Always the complete-category count
+ * (1,025 prompts, 25 of them free). `liveCategories` is the cached
+ * prompt_categories span (prompt_count > 0). It is not the headline.
  */
 export function promptsInCategories(
   c: SeoCounts,
-  liveCategories: number | null,
+  _liveCategories?: number | null,
   opts?: { exact?: boolean; ai?: boolean; also?: string },
 ): string {
   const noun = opts?.ai ? "AI prompts" : "prompts";
   const exact = opts?.exact === true && c.ok;
   const total = exact ? c.exact.total : c.total;
   const shown = exact ? c.exact.cats : c.cats;
-  const live = liveCategorySpan(c, liveCategories);
-  if (live != null) {
-    const extra = opts?.also ? `, ${opts.also}` : "";
-    return `${total} ${noun} in ${formatExact(live)} categories (${c.exact.cats} complete${extra})`;
-  }
+  if (opts?.also) return `${total} ${noun} in ${shown} categories (${opts.also})`;
   return `${total} ${noun} in ${shown} categories`;
 }
 
-/** Category figure shown beside a prompt total. The note is empty when the live span is unknown. */
-export function categoryFigure(c: SeoCounts, liveCategories: number | null): { value: string; completeNote: string } {
+/** Category figure shown beside a prompt total. Complete categories only. */
+export function categoryFigure(c: SeoCounts, _liveCategories?: number | null): { value: string; completeNote: string } {
   const complete = c.ok ? c.exact.cats : c.cats;
-  const live = liveCategorySpan(c, liveCategories);
-  if (live != null) return { value: formatExact(live), completeNote: ` (${complete} complete)` };
   return { value: complete, completeNote: "" };
 }
 
