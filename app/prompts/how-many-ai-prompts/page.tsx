@@ -3,17 +3,19 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbNode, datasetNode } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
-import { formatExact, howManyDescription, howManyTitle, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
+import { getLiveCategoryCount } from "@/lib/prompt-store";
+import { categoryFigure, formatExact, howManyDescription, howManyTitle, ogAlt, OG_IMAGE, promptsInCategories, seoCounts } from "@/lib/seo-counts";
 import { PROMPT_DEFINITION } from "@/lib/seo-copy";
 import { getSeoStats } from "@/lib/seo-stats";
 
 export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const counts = seoCounts(await getSeoStats());
+  const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);
+  const counts = seoCounts(stats);
   const title = howManyTitle(counts);
-  const description = howManyDescription(counts);
-  const image = { ...OG_IMAGE, alt: ogAlt(counts) };
+  const description = howManyDescription(counts, liveCategories);
+  const image = { ...OG_IMAGE, alt: ogAlt(counts, liveCategories) };
   return {
     title: { absolute: title },
     description,
@@ -24,13 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HowManyPage() {
-  const stats = await getSeoStats();
+  const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);
   const counts = seoCounts(stats);
   const total = counts.ok ? counts.exact.total : counts.total;
-  const cats = counts.ok ? counts.exact.cats : counts.cats;
+  const cats = categoryFigure(counts, liveCategories);
   const free = counts.ok ? counts.exact.free : counts.free;
   const paid = counts.ok ? formatExact(Math.max(0, stats.totalCount - stats.freeCount)) : null;
-  const description = howManyDescription(counts);
+  const description = howManyDescription(counts, liveCategories);
   const crumbs = [
     { name: "Home", url: SITE_URL },
     { name: "Prompts", url: `${SITE_URL}/prompts` },
@@ -44,7 +46,7 @@ export default async function HowManyPage() {
           datasetNode({
             id: `${SITE_URL}/prompts/how-many-ai-prompts#dataset`,
             name: "AI Starter Kit prompt library",
-            description: `${counts.total} AI prompts in ${counts.cats} categories; ${counts.free} are free to read and copy. Counted live from the site database.`,
+            description: `${promptsInCategories(counts, liveCategories, { ai: true })}; ${counts.free} are free to read and copy. Counted live from the site database.`,
             url: `${SITE_URL}/prompts/how-many-ai-prompts`,
             cats: counts.floored.cats,
             total: counts.floored.total,
@@ -57,7 +59,7 @@ export default async function HowManyPage() {
       <h1>How many AI prompts are on AI Starter Kit?</h1>
       <p className="muted" style={{ fontSize: 19 }}>{description}</p>
       <div className="stats" aria-label="Prompt library size">
-        <div className="stat"><b>{cats}</b><span>categories</span></div>
+        <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}</span></div>
         <div className="stat"><b>{total}</b><span>prompts in total</span></div>
         <div className="stat"><b>{free}</b><span>free to copy</span></div>
         {paid ? <div className="stat"><b>{paid}</b><span>in paid packs</span></div> : null}

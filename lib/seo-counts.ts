@@ -61,6 +61,45 @@ export function seoCounts(s: SeoStatsInput, now: Date = new Date()): SeoCounts {
   };
 }
 
+/**
+ * Categories that hold live prompts, when that count is known and the
+ * library figures themselves came from the database. Null hides the extra
+ * number (timeout, production build, or a fallback catalogue).
+ */
+export function liveCategorySpan(c: SeoCounts, liveCategories: number | null): number | null {
+  if (!c.ok || liveCategories == null || !Number.isFinite(liveCategories) || liveCategories < 0) return null;
+  return Math.floor(liveCategories);
+}
+
+/**
+ * "10,509,070 prompts in 10,263 categories (10,201 complete)" when the live
+ * span is known. Otherwise the existing complete-category wording.
+ */
+export function promptsInCategories(
+  c: SeoCounts,
+  liveCategories: number | null,
+  opts?: { exact?: boolean; ai?: boolean; also?: string },
+): string {
+  const noun = opts?.ai ? "AI prompts" : "prompts";
+  const exact = opts?.exact === true && c.ok;
+  const total = exact ? c.exact.total : c.total;
+  const shown = exact ? c.exact.cats : c.cats;
+  const live = liveCategorySpan(c, liveCategories);
+  if (live != null) {
+    const extra = opts?.also ? `, ${opts.also}` : "";
+    return `${total} ${noun} in ${formatExact(live)} categories (${c.exact.cats} complete${extra})`;
+  }
+  return `${total} ${noun} in ${shown} categories`;
+}
+
+/** Category figure shown beside a prompt total. The note is empty when the live span is unknown. */
+export function categoryFigure(c: SeoCounts, liveCategories: number | null): { value: string; completeNote: string } {
+  const complete = c.ok ? c.exact.cats : c.cats;
+  const live = liveCategorySpan(c, liveCategories);
+  if (live != null) return { value: formatExact(live), completeNote: ` (${complete} complete)` };
+  return { value: complete, completeNote: "" };
+}
+
 export function isGenericBlurb(blurb: string): boolean {
   return /^[\d,]+ prompts for /i.test(blurb.trim());
 }
@@ -73,8 +112,8 @@ export function homeTitle(c: SeoCounts): string {
   return `${c.totalTitle} AI Prompts & Beginner AI Tools${BRAND}`;
 }
 
-export function homeDescription(c: SeoCounts): string {
-  const core = `Browse ${c.total} AI prompts in ${c.cats} categories on one site. ${c.free} are free to copy into ChatGPT, Claude or Gemini, no sign-up.`;
+export function homeDescription(c: SeoCounts, liveCategories: number | null = null): string {
+  const core = `Browse ${promptsInCategories(c, liveCategories, { ai: true })} on one site. ${c.free} are free to copy into ChatGPT, Claude or Gemini, no sign-up.`;
   const extra = " Plus beginner-friendly AI tools.";
   return core.length + extra.length <= 160 ? core + extra : core;
 }
@@ -89,8 +128,8 @@ export function promptsDescription(c: SeoCounts): string {
   return `Browse ${c.cats} categories of AI prompts. Copy 25 free prompts in each into ChatGPT, Claude or Gemini. ${c.total} prompts in total.`;
 }
 
-export function libraryBlurb(c: SeoCounts): string {
-  return `A free AI prompt library: ${c.total} prompts in ${c.cats} categories, ${c.free} free to copy, plus beginner-friendly AI tools.`;
+export function libraryBlurb(c: SeoCounts, liveCategories: number | null = null): string {
+  return `A free AI prompt library: ${promptsInCategories(c, liveCategories)}, ${c.free} free to copy, plus beginner-friendly AI tools.`;
 }
 
 export function categoryTitle(name: string): string {
@@ -166,21 +205,21 @@ export function worldRecordH1(c: SeoCounts): string {
   return `${c.total} AI prompts in one collection`;
 }
 
-export function worldRecordDescription(c: SeoCounts): string {
-  const text = `${c.total} AI prompts in ${c.cats} categories as of ${c.asOf}. Not yet certified by a record body. How the count works.`;
-  return text.length <= 160 ? text : `${c.total} AI prompts in ${c.cats} categories as of ${c.asOf}. Not yet certified.`;
+export function worldRecordDescription(c: SeoCounts, liveCategories: number | null = null): string {
+  const span = promptsInCategories(c, liveCategories, { ai: true });
+  const text = `${span} as of ${c.asOf}. Not yet certified by a record body. How the count works.`;
+  return text.length <= 160 ? text : `${span} as of ${c.asOf}. Not yet certified.`;
 }
 
 export function howManyTitle(c: SeoCounts): string {
   return `How many AI prompts are on AI Starter Kit? (${c.total})`;
 }
 
-export function howManyDescription(c: SeoCounts): string {
-  const cats = c.ok ? c.exact.cats : c.cats;
+export function howManyDescription(c: SeoCounts, liveCategories: number | null = null): string {
   const free = c.ok ? c.exact.free : c.free;
-  const total = c.ok ? c.exact.total : c.total;
-  const text = `Live count of AI prompts on AI Starter Kit: ${total} prompts in ${cats} categories, ${free} free to copy, as of ${c.asOf}. How we count.`;
-  return text.length <= 160 ? text : `Live count: ${total} prompts in ${cats} categories, ${free} free to copy, as of ${c.asOf}.`;
+  const span = promptsInCategories(c, liveCategories, { exact: true });
+  const text = `Live count of AI prompts on AI Starter Kit: ${span}, ${free} free to copy, as of ${c.asOf}. How we count.`;
+  return text.length <= 160 ? text : `Live count: ${span}, ${free} free to copy, as of ${c.asOf}.`;
 }
 
 export function generatorTitle(): string {
@@ -196,6 +235,6 @@ export const BANNED_CLAIM = /world'?s largest|\blargest\b|\bbiggest\b|most promp
 
 export const OG_IMAGE = { url: "/prompts/opengraph-image", width: 1200, height: 630 } as const;
 
-export function ogAlt(c: SeoCounts): string {
-  return `AI prompt library: ${c.total} prompts in ${c.cats} categories`;
+export function ogAlt(c: SeoCounts, liveCategories: number | null = null): string {
+  return `AI prompt library: ${promptsInCategories(c, liveCategories)}`;
 }
