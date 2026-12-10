@@ -98,7 +98,8 @@ export default async function MethodologyPage() {
         A prompt is counted once. Two checks decide whether a prompt is unique. First, the exact-text check: the prompt text is normalised — lowercased, with extra whitespace collapsed and punctuation and emoji removed — and hashed with SHA-256. Two prompts with the same hash are the same prompt. Second, the skeleton check: the same normalised text with the words inside every [bracketed] slot replaced by [] and every digit replaced by #, then hashed with SHA-256. Two prompts with the same skeleton hash differ only by the words in the slots or by numbers.
       </p>
       <p>
-        Prompts that differ only by a swapped topic word share a skeleton hash. They are retired and not counted. {fmt(retired)} prompts have been retired and are not counted.
+        Prompts that differ only by a swapped topic word share a skeleton hash. They are retired and not counted.
+        {retired != null ? ` ${fmt(retired)} prompts have been retired and are not counted.` : null}
       </p>
 
       <h2>How prompts are made and checked</h2>

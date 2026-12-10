@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { hasDb, sql as db } from "./db";
 import { isConnectionFailure, isStatementTimeout, isUndefinedColumn } from "./db-errors";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
@@ -80,15 +81,36 @@ export async function getPromptStats(): Promise<PromptStats> {
   return value;
 }
 
-/** Live count of retired prompts (failed a uniqueness check). 0 if the DB is not reachable. */
-export async function getRetiredCount(): Promise<number> {
-  const dbState = await databaseIsLoaded();
-  if (!dbState.loaded) return 0;
+// Bracket access so the bundler does not bake the build-time value into the
+// server bundle. `next build` is phase-production-build; a live server is not.
+function isProductionBuild(): boolean {
+  return process.env["NEXT_PHASE"] === "phase-production-build";
+}
+
+// Successful counts and timeouts are both cached. A timeout is null, not 0,
+// and must not be retried on every page view while the table is under load.
+const cachedRetiredCount = unstable_cache(() => countRetiredPrompts(db()), ["retired-count-v1"], {
+  revalidate: 3600,
+  tags: ["retired-count"],
+});
+
+/**
+ * Retired prompts that failed a uniqueness check.
+ * Null when the count cannot be read (no database, still building, timeout).
+ * Never a stand-in zero.
+ */
+export async function getRetiredCount(): Promise<number | null> {
+  // Static generation must not wait on an unindexed count of the prompts
+  // table. The pages stay ISR; the first revalidation after deploy reads it.
+  if (isProductionBuild()) return null;
+  if (!hasDb()) return null;
   try {
-    return await countRetiredPrompts(db());
+    const dbState = await databaseIsLoaded();
+    if (!dbState.loaded) return null;
+    return await cachedRetiredCount();
   } catch (e) {
     console.error("retired count", e);
-    return 0;
+    return null;
   }
 }
 

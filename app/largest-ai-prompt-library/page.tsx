@@ -58,7 +58,7 @@ export default async function LargestPage() {
     },
     {
       q: "How are duplicates excluded from the count?",
-      a: `Every prompt gets an exact-text hash and a skeleton hash, which ignores the words inside [bracketed] slots and numbers. Prompts that repeat another prompt, or differ only by a swapped topic word, are retired and not counted.${counts.ok && retired > 0 ? ` ${formatExact(retired)} prompts have been retired so far.` : ""} A near-duplicate check (MinHash and LSH) also rejects very similar new prompts at ingest.`,
+      a: `Every prompt gets an exact-text hash and a skeleton hash, which ignores the words inside [bracketed] slots and numbers. Prompts that repeat another prompt, or differ only by a swapped topic word, are retired and not counted.${counts.ok && retired != null && retired > 0 ? ` ${formatExact(retired)} prompts have been retired so far.` : ""} A near-duplicate check (MinHash and LSH) also rejects very similar new prompts at ingest.`,
     },
     {
       q: "What counts as a category?",
@@ -130,7 +130,7 @@ export default async function LargestPage() {
         <li><b>Near-duplicates are rejected at ingest</b> by a MinHash and LSH similarity check.</li>
         <li><b>Only complete categories count.</b> A category is counted when it has 1,025 prompts, including 25 free ones.</li>
       </ul>
-      {counts.ok && retired > 0 ? (
+      {counts.ok && retired != null && retired > 0 ? (
         <p>{formatExact(retired)} prompts have been retired by these checks and are not in the totals above.</p>
       ) : null}
       <p>
