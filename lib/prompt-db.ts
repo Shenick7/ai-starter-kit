@@ -276,6 +276,32 @@ export async function countRetiredPrompts(sql: Sql): Promise<number | null> {
   }
 }
 
+/**
+ * Categories that hold at least one live prompt.
+ * Read from prompt_categories.prompt_count — the same cached per-category
+ * count of non-retired prompts that is summed into prompt_stats.total_count
+ * and filtered for the complete-category count. A child row with
+ * prompt_count > 0 is a category the public total already includes.
+ * This does not scan the prompts table. Read-only, capped at 5s.
+ * Null is unknown, not zero.
+ */
+export async function countCategoriesWithLivePrompts(sql: Sql): Promise<number | null> {
+  try {
+    const rows = await sql.begin(async (tx) => {
+      await tx.unsafe("set local statement_timeout = '5s'");
+      return await tx<{ n: number }[]>`
+        select count(*)::int as n from prompt_categories
+        where parent_slug is not null and prompt_count > 0
+      `;
+    });
+    const n = Number(rows[0]?.n);
+    return Number.isFinite(n) ? n : null;
+  } catch (e) {
+    console.error("live category count", e);
+    return null;
+  }
+}
+
 export type DbGroup = { slug: string; name: string; emoji: string; blurb: string; categories: number; prompts: number };
 export type DbCategory = {
   slug: string; name: string; emoji: string; blurb: string; caption: string | null;

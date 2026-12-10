@@ -3,17 +3,19 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { faqJsonLd, worldRecordJsonLd } from "@/lib/jsonld";
 import { SITE_NAME, SITE_URL } from "@/lib/util";
-import { ogAlt, OG_IMAGE, seoCounts, worldRecordDescription, worldRecordH1, worldRecordTitle } from "@/lib/seo-counts";
+import { categoryFigure, ogAlt, OG_IMAGE, seoCounts, worldRecordDescription, worldRecordH1, worldRecordTitle } from "@/lib/seo-counts";
 import { worldRecordSections } from "@/lib/seo-copy";
 import { getSeoStats } from "@/lib/seo-stats";
+import { getLiveCategoryCount } from "@/lib/prompt-store";
 
 export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const counts = seoCounts(await getSeoStats());
+  const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);
+  const counts = seoCounts(stats);
   const title = worldRecordTitle(counts);
-  const description = worldRecordDescription(counts);
-  const image = { ...OG_IMAGE, alt: ogAlt(counts) };
+  const description = worldRecordDescription(counts, liveCategories);
+  const image = { ...OG_IMAGE, alt: ogAlt(counts, liveCategories) };
   return {
     title: { absolute: title },
     description,
@@ -31,10 +33,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function WorldRecordPage() {
-  const counts = seoCounts(await getSeoStats());
+  const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);
+  const counts = seoCounts(stats);
   const title = worldRecordTitle(counts);
-  const description = worldRecordDescription(counts);
-  const sections = worldRecordSections(counts);
+  const description = worldRecordDescription(counts, liveCategories);
+  const sections = worldRecordSections(counts, liveCategories);
+  const cats = categoryFigure(counts, liveCategories);
   return (
     <div>
       <JsonLd
@@ -56,7 +60,7 @@ export default async function WorldRecordPage() {
         </p>
       </div>
       <div className="stats" aria-label="Prompt library size">
-        <div className="stat"><b>{counts.ok ? counts.exact.cats : counts.cats}</b><span>categories today</span></div>
+        <div className="stat"><b>{cats.value}</b><span>categories today{cats.completeNote}</span></div>
         <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
         <div className="stat"><b>{counts.ok ? counts.exact.free : counts.free}</b><span>free to copy now</span></div>
         <div className="stat"><b>10,000</b><span>categories — the target</span></div>

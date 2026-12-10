@@ -7,11 +7,13 @@ import {
   categoryTitle,
   collectionsHubDescription,
   collectionsHubTitle,
+  categoryFigure,
   homeDescription,
   homeTitle,
   howManyDescription,
   howManyTitle,
   promptsDescription,
+  promptsInCategories,
   promptsTitle,
   seoCounts,
   worldRecordDescription,
@@ -101,22 +103,29 @@ test("titles and meta stay within length and do not claim a ranking", () => {
 
 test("headlines count complete categories only, and the record body is India Book of Records", () => {
   const c = live({ categoryCount: 10201, totalCount: 10_509_070, freeCount: 255_025 });
+  assert.equal(promptsInCategories(c, 10263, { exact: true }), "10,509,070 prompts in 10,201 categories");
+  assert.equal(promptsInCategories(c, null, { exact: true }), "10,509,070 prompts in 10,201 categories");
+  assert.equal(categoryFigure(c, 10263).value, "10,201");
+  assert.equal(categoryFigure(c, 10263).completeNote, "");
+  assert.equal(categoryFigure(c, null).value, "10,201");
   const headlines = [
-    homeDescription(c),
-    worldRecordDescription(c),
-    howManyDescription(c),
-    promptsFaqs(c)[0].a,
-    worldRecordSections(c)[0].a,
+    homeDescription(c, 10263),
+    worldRecordDescription(c, 10263),
+    howManyDescription(c, 10263),
+    promptsInCategories(c, 10263, { ai: true }),
+    promptsFaqs(c, 10263)[0].a,
+    worldRecordSections(c, 10263)[0].a,
   ];
   for (const text of headlines) {
+    assert.doesNotMatch(text, /10,263/);
     assert.doesNotMatch(text, /\d[\d,]* categories \(\d[\d,]* complete\)/);
     assert.doesNotMatch(text, /live prompt/i);
   }
-  assert.match(howManyDescription(c), /10,509,070 prompts in 10,201 categories/);
-  assert.match(homeDescription(c), /10,200\+ categories/);
-  assert.match(worldRecordDescription(c), /10 million\+ AI prompts in 10,200\+ categories/);
-  assert.match(promptsFaqs(c)[0].a, /10,509,070 prompts in 10,201 categories/);
-  assert.match(worldRecordSections(c)[0].a, /10,509,070 prompts in 10,201 categories \(255,025 free\)/);
+  assert.match(howManyDescription(c, 10263), /10,509,070 prompts in 10,201 categories/);
+  assert.match(homeDescription(c, 10263), /10,200\+ categories/);
+  assert.match(worldRecordDescription(c, 10263), /10 million\+ AI prompts in 10,200\+ categories/);
+  assert.match(promptsFaqs(c, 10263)[0].a, /10,509,070 prompts in 10,201 categories/);
+  assert.match(worldRecordSections(c, 10263)[0].a, /10,509,070 prompts in 10,201 categories \(255,025 free\)/);
   const claim = worldRecordSections(c)[1].a;
   assert.match(claim, /India Book of Records/);
   assert.doesNotMatch(claim, /Limca/);

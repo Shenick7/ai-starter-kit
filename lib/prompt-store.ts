@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { hasDb, sql as db } from "./db";
 import { isConnectionFailure, isStatementTimeout, isUndefinedColumn } from "./db-errors";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
-import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countRetiredPrompts, searchCategories, searchPromptPage, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
+import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
@@ -16,6 +16,8 @@ export type PromptStats = {
   totalCount: number;
   freeCount: number;
   categoryCount: number;
+  /** Child categories whose cached prompt_count is at least 1. Null when that cache cannot be read. */
+  liveCategoryCount: number | null;
   source: "database" | "fallback";
   updatedAt: Date | null;
 };
@@ -61,18 +63,24 @@ export async function getPromptStats(): Promise<PromptStats> {
   const fallback = fallbackStats();
   let value: PromptStats;
   if (!dbState.loaded) {
-    value = { totalCount: fallback.total, freeCount: fallback.free, categoryCount: PROMPT_CATEGORIES.length, source: "fallback", updatedAt: null };
+    value = { totalCount: fallback.total, freeCount: fallback.free, categoryCount: PROMPT_CATEGORIES.length, liveCategoryCount: null, source: "fallback", updatedAt: null };
   } else {
     const stats = await readPromptStats(db());
     // The public category count is complete categories only. A null
     // (query error) falls back to the static catalog size; a real 0
     // stays 0 — an empty-but-registered library must not borrow the
-    // static count.
-    const children = await countCompleteChildCategories(db()).catch(() => null);
+    // static count. The live span is the same prompt_categories cache,
+    // counted where prompt_count > 0, so static generation can read it
+    // with the other totals and never scans prompts.
+    const [children, liveCategories] = await Promise.all([
+      countCompleteChildCategories(db()).catch(() => null),
+      countCategoriesWithLivePrompts(db()),
+    ]);
     value = {
       totalCount: stats?.total ?? fallback.total,
       freeCount: stats?.free ?? fallback.free,
       categoryCount: children ?? PROMPT_CATEGORIES.length,
+      liveCategoryCount: liveCategories,
       source: "database",
       updatedAt: stats?.updatedAt ?? null,
     };
@@ -110,6 +118,22 @@ export async function getRetiredCount(): Promise<number | null> {
     return await cachedRetiredCount();
   } catch (e) {
     console.error("retired count", e);
+    return null;
+  }
+}
+
+/**
+ * Categories with at least one live prompt.
+ * Taken from getPromptStats, which reads prompt_categories.prompt_count
+ * (the cache behind the public total and the complete-category count).
+ * Null when that cache cannot be read. Callers hide the extra number then.
+ * This runs during static generation; it does not scan prompts.
+ */
+export async function getLiveCategoryCount(): Promise<number | null> {
+  try {
+    return (await getPromptStats()).liveCategoryCount;
+  } catch (e) {
+    console.error("live category count", e);
     return null;
   }
 }
