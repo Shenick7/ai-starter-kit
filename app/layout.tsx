@@ -13,6 +13,7 @@ import SponsorBar from "@/components/SponsorBar";
 import CookieNotice from "@/components/CookieNotice";
 import MainNav from "@/components/MainNav";
 import Pageview from "@/components/Pageview";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { activeSponsor } from "@/lib/db";
 import { SITE_NAME, SITE_URL, FEATURED_PRICE_LABEL } from "@/lib/util";
 import { collectionBySlug, FOOTER_COLLECTION_SLUGS } from "@/lib/seo-collections";
@@ -58,6 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </div></footer>
         <Pageview />
         <Analytics />
+        <GoogleAnalytics />
         <SpeedInsights />
         <CookieNotice />
       </body>

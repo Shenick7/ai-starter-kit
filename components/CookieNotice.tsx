@@ -24,8 +24,8 @@ export default function CookieNotice() {
     <div className="cookiebar" role="region" aria-label="Cookie notice">
       <div className="wrap">
         <p>
-          We use privacy-friendly analytics to count page visits — no advertising cookies, no
-          tracking across sites. <Link href="/privacy">Privacy policy</Link>
+          We use analytics, including Google Analytics cookies, to count page visits. No
+          advertising cookies. <Link href="/privacy">Privacy policy</Link>
         </p>
         <button type="button" className="btn" onClick={dismiss}>
           Got it
