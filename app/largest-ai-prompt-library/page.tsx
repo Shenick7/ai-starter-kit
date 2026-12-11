@@ -45,7 +45,7 @@ export default async function LargestPage() {
   const exactSpan = promptsInCategories(counts, liveCategories, { exact: true, ai: true });
   const asOf = counts.ok ? ` as of ${counts.asOf}` : "";
   const description = largestDescription(counts, liveCategories);
-  const citation = `${SITE_NAME} — by its own count, the largest free AI prompt collection found online. ${exactSpan}${asOf}. ${PAGE_URL}`;
+  const citation = `${SITE_NAME} — one of the world's largest free AI prompt libraries, by its own count. ${exactSpan}${asOf}. ${PAGE_URL}`;
 
   const faqs = [
     {

@@ -36,11 +36,11 @@ const claudeConfig = `{
 
 export const metadata: Metadata = {
   title: "Open source prompt library",
-  description: "The public CC BY 4.0 GitHub repository, Hugging Face and Kaggle starter datasets, JSON feeds, and a read-only MCP server for the largest free AI prompt collection we've found online. Credit aikitstart.com when you share it.",
+  description: "The public CC BY 4.0 GitHub repository, Hugging Face and Kaggle starter datasets, JSON feeds, and a read-only MCP server for one of the world's largest free AI prompt libraries. Credit aikitstart.com when you share it.",
   alternates: { canonical: "/open-source" },
   openGraph: {
     title: "Open source prompt library",
-    description: "The public CC BY 4.0 GitHub repository, Hugging Face and Kaggle starter datasets, JSON feeds, and a read-only MCP server for the largest free AI prompt collection we've found online.",
+    description: "The public CC BY 4.0 GitHub repository, Hugging Face and Kaggle starter datasets, JSON feeds, and a read-only MCP server for one of the world's largest free AI prompt libraries.",
     url: `${SITE_URL}/open-source`,
     type: "website",
     siteName: SITE_NAME,

@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import {
   COUNT_METHOD_PATH,
   LARGEST_CLAIM,
+  TITLE_CLAIM,
   LARGEST_PATH,
   RECORD_HEDGE,
   categoryDescription,
@@ -103,12 +104,12 @@ test("titles and meta stay within length and state the collection claim directly
   for (const title of [homeTitle(c), promptsTitle(c), largestTitle(), categoryTitle("Stray Dog Complaint")]) {
     assert.ok(title.length <= 62, `${title.length} ${title}`);
   }
-  assert.equal(homeTitle(c), `${LARGEST_CLAIM} | AI Starter Kit`);
+  assert.equal(homeTitle(c), `${TITLE_CLAIM} | AI Starter Kit`);
   assert.equal(largestH1(), LARGEST_CLAIM);
-  assert.match(homeDescription(c), /largest free AI prompt collection we've found/i);
-  assert.match(promptsDescription(c), /largest free AI prompt collection we've found/i);
+  assert.match(homeDescription(c), /one of the world's largest free AI prompt libraries/i);
+  assert.match(promptsDescription(c), /one of the world's largest free AI prompt libraries/i);
   assert.match(promptsDescription(c), /entire library is free/i);
-  assert.match(largestDescription(c), /largest free AI prompt collection we've found/i);
+  assert.match(largestDescription(c), /one of the world's largest free AI prompt libraries/i);
   assert.equal(categoryTitle("Stray Dog Complaint"), "Stray Dog Complaint AI Prompts — Free Library | AI Starter Kit");
   assert.match(categoryDescription({ name: "Yoga", promptCount: 1025, blurb: "1,025 prompts for yoga.", cats: c.cats }), /1,025 yoga prompts/);
   assert.doesNotMatch(categoryDescription({ name: "Yoga", promptCount: 1025, blurb: "1,025 prompts for yoga.", cats: c.cats }), /1,025 prompts for yoga/i);
@@ -147,10 +148,10 @@ test("headlines count complete categories only and claim the collection directly
   assert.match(promptsFaqs(c, 10263)[0].a, /entire library is free to read and copy/);
   assert.doesNotMatch(promptsFaqs(c, 10263)[0].a, /₹/);
   const claim = largestClaimAnswer(c, 10263);
-  assert.match(claim, /largest free AI prompt collection we've found online/i);
+  assert.match(claim, /one of the world's largest free AI prompt libraries/i);
   assert.match(claim, /own published claim as of /);
   assert.match(claim, /No outside body has checked our count yet/);
-  assert.doesNotMatch(claim, /world's largest|largest in the world/i);
+  assert.doesNotMatch(claim, /is the world's largest|largest in the world/i);
   assert.match(claim, /10,509,070 AI prompts in 10,201 categories/);
   assert.doesNotMatch(claim, /do not claim/i);
 });
@@ -160,7 +161,7 @@ test("the prompts FAQ states the collection claim with no record-body hedge", ()
   const faqs = promptsFaqs(c);
   const claim = faqs.filter((f) => /largest/i.test(f.q) || /largest/i.test(f.a));
   assert.equal(claim.length, 1);
-  assert.match(claim[0].a, /largest free AI prompt collection we've found online/i);
+  assert.match(claim[0].a, /one of the world's largest free AI prompt libraries/i);
   assert.match(claim[0].a, new RegExp(LARGEST_PATH));
   assert.match(claim[0].a, new RegExp(COUNT_METHOD_PATH));
   assert.equal(RECORD_HEDGE.test(claim[0].a), false);

@@ -20,7 +20,7 @@ test("open data is linked from the library, footer, sitemap, and llms.txt", () =
 
   const footer = readRepo("app/layout.tsx");
   assert.match(footer, /href="\/open-source"/);
-  assert.match(footer, /Largest Free AI Prompt Library We&apos;ve Found/);
+  assert.match(footer, /One of the World&apos;s Largest Free AI Prompt Libraries/);
   assert.match(footer, /How we compare/);
 
   const prompts = readRepo("app/prompts/page.tsx");

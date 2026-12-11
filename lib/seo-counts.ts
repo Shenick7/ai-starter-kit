@@ -93,14 +93,17 @@ const BRAND = " | AI Starter Kit";
 
 /**
  * Claim used in titles, the h1 and the footer. It is qualified on purpose:
- * "largest we've found" is backed by the dated comparison on the methodology
- * page, where an unqualified "world's largest" would not be.
+ * "one of the world's largest" is backed by the dated comparison on the
+ * methodology page, where an unqualified "the world's largest" would not be.
  */
-export const LARGEST_CLAIM = "Largest Free AI Prompt Library We've Found";
+export const LARGEST_CLAIM = "One of the World's Largest Free AI Prompt Libraries";
 
 /** Body-copy version of the claim, for descriptions and blurbs. */
-export const LARGEST_LINE = "By our count, the largest free AI prompt collection we've found online";
-const LARGEST_LINE_SHORT = "Largest free AI prompt collection we've found";
+export const LARGEST_LINE = "One of the world's largest free AI prompt libraries, by our count";
+/** Shorter claim for page titles, so they fit in search results with the brand. */
+export const TITLE_CLAIM = "One of the Largest Free AI Prompt Libraries";
+
+const LARGEST_LINE_SHORT = "One of the world's largest free AI prompt libraries";
 
 export const LARGEST_PATH = "/largest-ai-prompt-library";
 export const COUNT_METHOD_PATH = "/largest-ai-prompt-library/methodology";
@@ -111,7 +114,7 @@ function fit160(text: string, shorter: string): string {
 }
 
 export function homeTitle(_c: SeoCounts): string {
-  return `${LARGEST_CLAIM}${BRAND}`;
+  return `${TITLE_CLAIM}${BRAND}`;
 }
 
 export function homeDescription(c: SeoCounts, liveCategories: number | null = null): string {
@@ -130,7 +133,7 @@ export function homeHeroSubline(c: SeoCounts, liveCategories: number | null = nu
 }
 
 export function promptsTitle(_c: SeoCounts): string {
-  return `Free AI Prompt Library: Largest We've Found${BRAND}`;
+  return `Free AI Prompts, One of the Largest Libraries${BRAND}`;
 }
 
 export function promptsDescription(c: SeoCounts): string {
@@ -210,7 +213,7 @@ export function collectionsHubDescription(c: SeoCounts): string {
 }
 
 export function largestTitle(): string {
-  return `${LARGEST_CLAIM}${BRAND}`;
+  return `${TITLE_CLAIM}${BRAND}`;
 }
 
 export function largestH1(): string {

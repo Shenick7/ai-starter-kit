@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}${COUNT_METHOD_PATH}`,
     type: "website",
     siteName: SITE_NAME,
-    images: [{ url: "/opengraph-image", alt: "Largest Free AI Prompt Library We've Found" }],
+    images: [{ url: "/opengraph-image", alt: "One of the World's Largest Free AI Prompt Libraries" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -79,7 +79,7 @@ export default async function MethodologyPage() {
 
       <h2>What the count is</h2>
       <p>
-        AI Starter Kit is run by Shenick Jain. By our count, it is the largest free AI prompt collection we&apos;ve found online. The numbers on this page are read live from the site database. A category is counted only when it is complete, and duplicate prompts are left out.
+        AI Starter Kit is run by Shenick Jain. By our count, it is one of the world&apos;s largest free AI prompt libraries. The numbers on this page are read live from the site database. A category is counted only when it is complete, and duplicate prompts are left out.
       </p>
 
       <h2>What is counted</h2>
@@ -138,7 +138,7 @@ export default async function MethodologyPage() {
         </table>
       </div>
       <p>
-        That is why we say &ldquo;the largest free AI prompt collection we&apos;ve found&rdquo; and not simply &ldquo;the world&apos;s largest&rdquo;. No outside body has checked our count yet, and a collection we have not found could be larger.
+        That is why we say &ldquo;one of the world&apos;s largest&rdquo; and not simply &ldquo;the world&apos;s largest&rdquo;. No outside body has checked our count yet, and a collection we have not found could be larger.
       </p>
 
       <h2>Links</h2>

@@ -6,7 +6,7 @@ import { SITE_NAME } from "@/lib/util";
 
 const PAGE_TITLE = "Shenick Jain — founder of AI Starter Kit, Ambur, Tamil Nadu";
 const PAGE_DESCRIPTION =
-  "Shenick Jain runs AI Starter Kit (aikitstart.com), the largest free AI prompt collection he has found online. Based in Ambur, Tamil Nadu, India.";
+  "Shenick Jain runs AI Starter Kit (aikitstart.com), one of the world's largest free AI prompt libraries. Based in Ambur, Tamil Nadu, India.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -56,7 +56,7 @@ export default function ShenickJainPage() {
 
       <h2>The collection</h2>
       <p>
-        He built the largest free AI prompt collection we&apos;ve found online, on one website. <Link href="/largest-ai-prompt-library">See the live counts →</Link>
+        He built one of the world&apos;s largest free AI prompt libraries, on one website. <Link href="/largest-ai-prompt-library">See the live counts →</Link>
       </p>
 
       <h2>Find him</h2>

@@ -18,14 +18,14 @@ test("homepage states the claim once in the hero and keeps the routes crawlable"
   assert.doesNotMatch(layout, /HomeTopBadge|topbadge/);
   assert.doesNotMatch(page, /HomeTopBadge|topbadge|See the live numbers|See the live counts/);
   assert.match(layout, /SponsorBar/);
-  assert.match(layout, /Largest Free AI Prompt Library We&apos;ve Found/);
-  assert.doesNotMatch(layout, /World's Largest|World&apos;s Largest|largest in the world/i);
+  assert.match(layout, /One of the World&apos;s Largest Free AI Prompt Libraries/);
+  assert.doesNotMatch(layout, /Largest AI Prompt Collection|largest in the world/i);
   assert.match(layout, /href="\/open-source"/);
 
   assert.match(page, /By our count · 100% Free/);
-  assert.match(page, /<h1>Largest Free AI Prompt Library We&apos;ve Found<\/h1>/);
-  assert.doesNotMatch(page, /World&apos;s Largest|largest in the world/i);
-  assert.equal(page.split("Largest Free AI Prompt Library").length - 1, 1);
+  assert.match(page, /<h1>One of the World&apos;s Largest Free AI Prompt Libraries<\/h1>/);
+  assert.doesNotMatch(page, /Largest AI Prompt Collection|largest in the world/i);
+  assert.equal(page.split("Largest Free AI Prompt Libraries").length - 1, 1);
   assert.match(page, /homeHeroSubline\(counts, liveCategories\)/);
   assert.match(page, /href="\/largest-ai-prompt-library"/);
   assert.match(page, /Open Source, API & MCP/);

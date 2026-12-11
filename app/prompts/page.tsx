@@ -43,12 +43,12 @@ export default async function PromptsPage() {
         cats: counts.floored.cats,
         total: counts.floored.total,
         free: counts.floored.total,
-        datasetDescription: `By our count, the largest free AI prompt collection we've found online. ${promptsInCategories(counts, liveCategories, { ai: true })}. The entire library is free to read and copy. Counted live from the site database.`,
+        datasetDescription: `One of the world's largest free AI prompt libraries, by our count. ${promptsInCategories(counts, liveCategories, { ai: true })}. The entire library is free to read and copy. Counted live from the site database.`,
       })} />
       <p className="crumbs"><Link href="/">Home</Link> / Prompts</p>
       <div className="prose">
         <p className="claim-line">By our count · 100% Free</p>
-        <h1>Largest Free AI Prompt Library We&apos;ve Found</h1>
+        <h1>One of the World&apos;s Largest Free AI Prompt Libraries</h1>
         <p className="muted" style={{ fontSize: 19 }}>
           The whole library, free: {promptsInCategories(counts, liveCategories)}. Copy a prompt, or open it in ChatGPT, Claude, Gemini or Grok, and replace the [bracketed] parts with your own details. No sign-up. The entire library is free to read and copy.
         </p>
