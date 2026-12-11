@@ -114,6 +114,13 @@ export function homeDescription(c: SeoCounts, liveCategories: number | null = nu
   );
 }
 
+/** One homepage subline. Complete-category figure only, never the wider live span. */
+export function homeHeroSubline(c: SeoCounts, liveCategories: number | null = null): string {
+  const total = c.ok ? c.exact.total : c.total;
+  const cats = categoryFigure(c, liveCategories).value;
+  return `${total} free AI prompts across ${cats} categories—copy, download as PDF, or open directly in ChatGPT, Claude, Grok, and Gemini.`;
+}
+
 export function promptsTitle(_c: SeoCounts): string {
   return `World's Largest AI Prompt Library${BRAND}`;
 }

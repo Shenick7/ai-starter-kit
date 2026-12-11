@@ -19,9 +19,10 @@ export default function MainNav() {
       </button>
       <nav id="main-nav" className={`main${open ? " open" : ""}`} aria-label="Main" onClick={() => setOpen(false)}>
         <Link href="/search">Search</Link>
+        <Link href="/prompts">Prompts</Link>
+        <Link href="/open-source">Open source</Link>
         <Link href="/tools">All tools</Link>
         <Link href="/learn">Learn</Link>
-        <Link href="/prompts">Prompts</Link>
         <Link href="/submit">Submit a tool</Link>
         <Link href="/sponsor">Advertise</Link>
         <Link href="/contact">Contact</Link>

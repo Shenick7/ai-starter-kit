@@ -6,15 +6,19 @@ import { GUIDES } from "@/lib/guides";
 import { getEntries, activeSponsor } from "@/lib/db";
 import ToolCard from "@/components/ToolCard";
 import { SignupForm, RequestCategoryForm } from "@/components/Forms";
+import FaqBlock from "@/components/Faq";
+import HomeTabHash from "@/components/HomeTabHash";
 import JsonLd from "@/components/JsonLd";
 import { itemListJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { FEATURED_PRICE_LABEL, SITE_URL } from "@/lib/util";
 import { getLiveCategoryCount, listBrowseGroups } from "@/lib/prompt-store";
 import { collectionBySlug, POPULAR_COLLECTION_SLUGS } from "@/lib/seo-collections";
-import { categoryFigure, formatExact, homeDescription, homeTitle, libraryBlurb, ogAlt, OG_IMAGE, promptsInCategories, seoCounts } from "@/lib/seo-counts";
+import { categoryFigure, formatExact, homeDescription, homeHeroSubline, homeTitle, libraryBlurb, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
+import { promptsFaqs } from "@/lib/seo-copy";
 import { getSeoStats } from "@/lib/seo-stats";
 import { HOME_FEATURED_SLUGS } from "@/lib/priority-categories";
 import { getPopularCategoryCards } from "@/lib/seo-queries";
+import { PROMPTS_REPO_URL } from "@/lib/open-license";
 
 export const revalidate = 300;
 
@@ -43,132 +47,175 @@ export default async function Home() {
     const def = collectionBySlug(slug);
     return def ? [def] : [];
   });
+  const quick = (popularCats.length > 0 ? popularCats : groups).slice(0, 8);
   return (
     <>
       <JsonLd data={websiteJsonLd(libraryBlurb(counts, liveCategories))} />
       <JsonLd data={itemListJsonLd(picks.map((t) => ({ name: t.name, url: `${SITE_URL}/tools/${t.slug}` })))} />
       <section className="hero">
-        <p className="claim-line">Largest in the world and India</p>
+        <p className="claim-line">Largest in the world & India · 100% Free</p>
         <h1>World&apos;s Largest AI Prompt Collection</h1>
-        <p>The largest AI prompt collection in the world and in India. Pick a task and we&apos;ll show you the easiest AI tool for it, how to start in 5 minutes, and whether the free plan is enough.</p>
-        <h2>{promptsInCategories(counts, liveCategories, { ai: true })}</h2>
-        <p>
-          {counts.ok
-            ? <>As of {counts.asOf}: {promptsInCategories(counts, liveCategories, { exact: true })}. The entire library is free to copy.</>
-            : <>{promptsInCategories(counts, liveCategories)}. The entire library is free to copy.</>}
-          {" "}Every prompt in every category is free. No sign-up. <Link href="/largest-ai-prompt-library">See the live counts →</Link>
-        </p>
-        <div className="stats" aria-label="Prompt library size">
-          <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}</span></div>
-          <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
-          <div className="stat"><b>100%</b><span>free to copy</span></div>
-          <div className="stat"><b>₹0</b><span>no pack to buy</span></div>
-        </div>
-        <p>Counted live from our database. These numbers are why this is the world&apos;s largest AI prompt collection.</p>
-        <nav className="tasks" aria-label="Tasks">
-          {CATEGORIES.map((c) => (
-            <Link key={c.slug} href={`/category/${c.slug}`} className="task"><span className="e" aria-hidden>{c.emoji}</span><b>{c.label}</b><small>{c.blurb}</small></Link>
-          ))}
-          <Link href="/learn" className="task"><span className="e" aria-hidden>💡</span><b>New to AI?</b><small>Start with our 5-minute beginner guides.</small></Link>
-          <Link href="/prompts" className="task"><span className="e" aria-hidden>✍️</span><b>Copy-ready prompts</b><small>{counts.total} prompts, 100% free. Copy, paste, or open in an AI tool.</small></Link>
-        </nav>
-        <h2 className="sec">I want to…</h2>
-        <nav className="tasks jobs" aria-label="I want to">
-          {JOBS.map((j) => {
-            const name = entries.find((e) => e.slug === j.tool)?.name || TOOLS.find((t) => t.slug === j.tool)?.name;
-            if (!name) return null;
-            return (
-              <Link key={j.phrase} href={`/tools/${j.tool}`} className="task">
-                <b>{j.phrase}</b>
-                <small>Try {name} →</small>
-              </Link>
-            );
-          })}
-        </nav>
+        <p className="lede">{homeHeroSubline(counts, liveCategories)}</p>
         <form className="search" action="/search" role="search">
           <input name="q" placeholder="Describe your task, e.g. “write an email to my boss”" aria-label="Describe your task" />
           <button className="btn">Search</button>
         </form>
+        <p className="hero-links">
+          <Link href="/largest-ai-prompt-library">Live counts →</Link>
+          <Link href="/open-source">Open Source, API & MCP →</Link>
+        </p>
+        <nav className="quick-row" aria-label="Quick categories">
+          {quick.map((item) => (
+            <Link key={item.slug} href={"promptCount" in item ? `/prompts/${item.slug}` : `/prompts/groups/${item.slug}`}>
+              <span aria-hidden="true">{item.emoji} </span>{item.name}
+            </Link>
+          ))}
+          <Link href="/prompts">Browse all {cats.value} categories →</Link>
+        </nav>
       </section>
 
-      {popularCats.length > 0 && (
-        <>
-          <h2 className="sec">Popular prompt categories</h2>
-          <div className="grid">
-            {popularCats.map((c) => (
-              <article key={c.slug} className="card">
-                <Link href={`/prompts/${c.slug}`} className="card-link">
-                  <h3><span aria-hidden="true">{c.emoji} </span>{c.name}</h3>
-                  {c.blurb ? <p>{c.blurb}</p> : null}
-                  <small className="muted">{formatExact(c.promptCount)} prompts · free</small>
-                </Link>
-              </article>
+      <div className="home-tabs">
+        <HomeTabHash />
+        <div className="home-tablist" role="radiogroup" aria-label="Homepage sections">
+          <label className="home-tab">
+            <input type="radio" name="home-section" id="hs-prompts" defaultChecked />
+            Prompts
+          </label>
+          <label className="home-tab">
+            <input type="radio" name="home-section" id="hs-tools" />
+            AI Tools
+          </label>
+          <label className="home-tab">
+            <input type="radio" name="home-section" id="hs-open" />
+            Open Source & API
+          </label>
+          <label className="home-tab">
+            <input type="radio" name="home-section" id="hs-about" />
+            About & FAQ
+          </label>
+        </div>
+
+        <section className="home-panel" id="hs-panel-prompts" aria-label="Prompts">
+          <h2 className="sec">Browse by group</h2>
+          <p className="home-copy"><Link href="/prompts">Browse all {cats.value} categories →</Link></p>
+          <div className="chips">
+            {groups.map((g) => (
+              <Link key={g.slug} href={`/prompts/groups/${g.slug}`} className="chip">{g.emoji} {g.name}</Link>
             ))}
           </div>
-          <p><Link href="/prompts/popular">See all popular categories →</Link></p>
-        </>
-      )}
+          {popularCats.length > 0 && (
+            <>
+              <h2 className="sec">Top categories</h2>
+              <div className="cat-list">
+                {popularCats.map((c) => (
+                  <Link key={c.slug} href={`/prompts/${c.slug}`}>
+                    <span><span aria-hidden="true">{c.emoji} </span>{c.name}</span>
+                    <small>{formatExact(c.promptCount)}</small>
+                  </Link>
+                ))}
+              </div>
+              <p className="home-copy"><Link href="/prompts/popular">See all popular categories →</Link></p>
+            </>
+          )}
+          <h2 className="sec">Popular collections</h2>
+          <p className="link-row">
+            {popular.map((c) => (
+              <Link key={c.slug} href={`/collections/${c.slug}`}>{c.h1}</Link>
+            ))}
+            <Link href="/collections">All collections →</Link>
+          </p>
+        </section>
 
-      <h2 className="sec">Popular prompt collections</h2>
-      <div className="grid">
-        {popular.map((c) => (
-          <article key={c.slug} className="card">
-            <Link href={`/collections/${c.slug}`} className="card-link">
-              <h3>{c.h1}</h3>
-              <p>{c.descPhrase}</p>
-            </Link>
-          </article>
-        ))}
-      </div>
+        <section className="home-panel" id="hs-panel-tools" aria-label="AI Tools">
+          <h2 className="sec">Best first tool for each task</h2>
+          <div className="grid">
+            {featured ? (
+              <article className="card featured">
+                <span className="pill">Sponsored</span>
+                <h3><a href={`/go/${featured.go_slug}`} rel="sponsored ugc nofollow">{featured.sponsor_name}</a></h3>
+                <p>{featured.headline || featuredEntry?.tagline}</p>
+              </article>
+            ) : (
+              <article className="card featured">
+                <span className="pill">Featured slot</span>
+                <h3><Link href="/sponsor">Your AI tool here</Link></h3>
+                <p>Reach beginners looking for their first AI tool. {FEATURED_PRICE_LABEL}.</p>
+              </article>
+            )}
+            {picks.map((t) => <ToolCard key={t.slug} t={t} />)}
+          </div>
+          <p className="home-copy"><Link href="/tools">All tools →</Link></p>
+          <h2 className="sec">Pick a task</h2>
+          <nav className="tasks" aria-label="Tasks">
+            {CATEGORIES.map((c) => (
+              <Link key={c.slug} href={`/category/${c.slug}`} className="task"><span className="e" aria-hidden>{c.emoji}</span><b>{c.label}</b><small>{c.blurb}</small></Link>
+            ))}
+            <Link href="/learn" className="task"><span className="e" aria-hidden>💡</span><b>New to AI?</b><small>Start with our 5-minute beginner guides.</small></Link>
+          </nav>
+          <h2 className="sec">I want to…</h2>
+          <nav className="tasks jobs" aria-label="I want to">
+            {JOBS.map((j) => {
+              const name = entries.find((e) => e.slug === j.tool)?.name || TOOLS.find((t) => t.slug === j.tool)?.name;
+              if (!name) return null;
+              return (
+                <Link key={j.phrase} href={`/tools/${j.tool}`} className="task">
+                  <b>{j.phrase}</b>
+                  <small>Try {name} →</small>
+                </Link>
+              );
+            })}
+          </nav>
+          <p className="home-copy"><Link href="/submit">Submit a tool →</Link></p>
+        </section>
 
-      <h2 className="sec">Browse the library</h2>
-      <div className="grid">
-        {groups.map((g) => (
-          <article key={g.slug} className="card">
-            <Link href={`/prompts/groups/${g.slug}`} className="card-link">
-              <h3>{g.emoji} {g.name}</h3>
-              <p>{g.blurb}</p>
-              <small className="muted">{formatExact(g.categories)} categories →</small>
-            </Link>
-          </article>
-        ))}
-      </div>
+        <section className="home-panel" id="hs-panel-open" aria-label="Open Source and API">
+          <h2 className="sec">Open source, API and MCP</h2>
+          <p className="home-copy">The library is free to read, copy, and share under CC BY 4.0. JSON feeds, category PDFs, and a read-only MCP server are public. No sign-up.</p>
+          <ul className="link-list">
+            <li><Link href="/open-source">Open source docs: feeds, license, and MCP setup →</Link></li>
+            <li><a href={PROMPTS_REPO_URL}>CC BY 4.0 GitHub repository</a></li>
+            <li><a href="/api/open/categories">Category JSON feed</a></li>
+            <li><a href="/api/open/prompts/yoga">Example category prompts (yoga)</a></li>
+            <li><a href="/api/open/search?q=yoga">Search feed</a></li>
+            <li><a href="/api/prompts/yoga/pdf">Example category PDF</a></li>
+            <li><a href="/api/mcp">MCP server</a></li>
+          </ul>
+        </section>
 
-      <h2 className="sec">Best first tool for each task</h2>
-      <div className="grid">
-        {featured ? (
-          <article className="card featured">
-            <span className="pill">Sponsored</span>
-            <h3><a href={`/go/${featured.go_slug}`} rel="sponsored ugc nofollow">{featured.sponsor_name}</a></h3>
-            <p>{featured.headline || featuredEntry?.tagline}</p>
-          </article>
-        ) : (
-          <article className="card featured">
-            <span className="pill">Featured slot</span>
-            <h3><Link href="/sponsor">Your AI tool here</Link></h3>
-            <p>Reach beginners looking for their first AI tool. {FEATURED_PRICE_LABEL}.</p>
-          </article>
-        )}
-        {picks.map((t) => <ToolCard key={t.slug} t={t} />)}
-      </div>
-
-      <section className="signup" aria-labelledby="nl">
-        <h2 id="nl">One AI trick a week. 5 minutes.</h2>
-        <p>Every week: one thing you can try with AI in 5 minutes, plus 5 tool picks in one line each. Free, unsubscribe anytime.</p>
-        <SignupForm source="home" />
-      </section>
-
-      <section className="signup" aria-labelledby="request-cat" id="request-category">
-        <h2 id="request-cat">Can&apos;t find the category you want?</h2>
-        <p>You ask for it, you get it. Tell us the topic and we&apos;ll build the category — 1,025 prompts, free previews included.</p>
-        <RequestCategoryForm source="home" />
-      </section>
-
-      <h2 className="sec">Learn the basics</h2>
-      <div className="grid">
-        {GUIDES.map((g) => (
-          <article key={g.slug} className="card"><h3><Link href={`/learn/${g.slug}`}>{g.title}</Link></h3><p>{g.description}</p><small className="muted">{g.minutes} min read</small></article>
-        ))}
+        <section className="home-panel" id="hs-panel-about" aria-label="About and FAQ">
+          <h2 className="sec">About</h2>
+          <p className="home-copy">AI Starter Kit is run by Shenick Jain from Ambur, Tamil Nadu. Pick a task, copy a prompt, or start with a free AI tool. No sign-up to read.</p>
+          <p className="link-row">
+            <Link href="/about">About</Link>
+            <Link href="/about/shenick-jain">Shenick Jain</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/submit">Submit a tool</Link>
+            <Link href="/advertise">Advertise</Link>
+            <Link href="/learn">Learn</Link>
+            <Link href="/largest-ai-prompt-library">Live counts</Link>
+          </p>
+          <h2 className="sec">Learn the basics</h2>
+          <ul className="link-list cols">
+            {GUIDES.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/learn/${g.slug}`}>{g.title}</Link>
+                <small className="muted"> · {g.minutes} min</small>
+                <p>{g.description}</p>
+              </li>
+            ))}
+          </ul>
+          <FaqBlock faqs={promptsFaqs(counts, liveCategories)} />
+          <section className="signup" aria-labelledby="nl">
+            <h2 id="nl">One AI trick a week. 5 minutes.</h2>
+            <p>Every week: one thing you can try with AI in 5 minutes, plus 5 tool picks in one line each. Free, unsubscribe anytime.</p>
+            <SignupForm source="home" />
+          </section>
+          <section className="signup" aria-labelledby="request-cat" id="request-category">
+            <h2 id="request-cat">Can&apos;t find the category you want?</h2>
+            <p>You ask for it, you get it. Tell us the topic and we&apos;ll build the category — 1,025 prompts, free previews included.</p>
+            <RequestCategoryForm source="home" />
+          </section>
+        </section>
       </div>
     </>
   );

@@ -1,0 +1,46 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+function readRepo(path: string): string {
+  return readFileSync(fileURLToPath(new URL(`../${path}`, import.meta.url)), "utf8");
+}
+
+test("homepage states the claim once in the hero and keeps the routes crawlable", () => {
+  const page = readRepo("app/page.tsx");
+  const layout = readRepo("app/layout.tsx");
+  const nav = readRepo("components/MainNav.tsx");
+  const css = readRepo("app/globals.css");
+  const config = readRepo("next.config.ts");
+
+  assert.equal(existsSync(fileURLToPath(new URL("../components/HomeTopBadge.tsx", import.meta.url))), false);
+  assert.doesNotMatch(layout, /HomeTopBadge|topbadge/);
+  assert.doesNotMatch(page, /HomeTopBadge|topbadge|See the live numbers|See the live counts/);
+  assert.match(layout, /SponsorBar/);
+  assert.match(layout, /World's Largest AI Prompt Collection/);
+  assert.match(layout, /href="\/open-source"/);
+
+  assert.match(page, /Largest in the world & India · 100% Free/);
+  assert.match(page, /<h1>World&apos;s Largest AI Prompt Collection<\/h1>/);
+  assert.equal(page.split("World").length - 1, 1);
+  assert.match(page, /homeHeroSubline\(counts, liveCategories\)/);
+  assert.match(page, /href="\/largest-ai-prompt-library"/);
+  assert.match(page, /Open Source, API & MCP/);
+  assert.match(page, /href="\/open-source"/);
+  assert.match(page, /action="\/search"/);
+  assert.match(page, /href="\/prompts"/);
+  assert.match(page, /href="\/tools"/);
+  assert.match(page, /href="\/learn"/);
+  assert.match(page, /href="\/submit"/);
+  assert.match(page, /href="\/advertise"/);
+  assert.match(page, /href="\/contact"/);
+  assert.match(page, /href="\/api\/open\/categories"/);
+  assert.match(page, /href="\/api\/mcp"/);
+
+  assert.match(nav, /href="\/open-source"/);
+  assert.match(nav, /href="\/sponsor"/);
+  assert.match(css, /\.hero\{[^}]*text-align:left/);
+  assert.doesNotMatch(css, /\.hero\{[^}]*text-align:center/);
+  assert.match(config, /source: "\/advertise", destination: "\/sponsor"/);
+});

@@ -60,6 +60,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/developers", destination: "/open-source", permanent: true },
+      { source: "/advertise", destination: "/sponsor", permanent: true },
       { source: "/pricing", destination: "/prompts", permanent: true },
       { source: "/checkout", destination: "/prompts", permanent: true },
       { source: "/pack-checkout", destination: "/prompts", permanent: true },
