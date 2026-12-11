@@ -214,4 +214,6 @@ test("sitemap file 0 keeps collections and drops the noindex search page", () =>
   assert.equal(paths.includes("/world-record"), false);
   assert.equal(paths.includes("/world-record/methodology"), false);
   assert.equal(paths.includes("/press"), true);
+  assert.equal(paths.includes("/open-source"), true);
+  assert.equal(paths.includes("/api/mcp"), true);
 });

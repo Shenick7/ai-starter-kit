@@ -59,6 +59,7 @@ const nextConfig: NextConfig = {
         destination: "/prompts/:category/p/:page",
         permanent: true,
       },
+      { source: "/developers", destination: "/open-source", permanent: true },
       { source: "/pricing", destination: "/prompts", permanent: true },
       { source: "/checkout", destination: "/prompts", permanent: true },
       { source: "/pack-checkout", destination: "/prompts", permanent: true },

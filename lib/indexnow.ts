@@ -42,6 +42,7 @@ export const INDEXNOW_FIXED_URLS: readonly string[] = [
   `https://${INDEXNOW_HOST}/press`,
   `https://${INDEXNOW_HOST}/about/shenick-jain`,
   `https://${INDEXNOW_HOST}/prompts`,
+  `https://${INDEXNOW_HOST}/open-source`,
 ];
 
 /**
