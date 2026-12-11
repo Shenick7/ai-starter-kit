@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
+  HUGGINGFACE_DATASET_URL,
+  KAGGLE_DATASET_URL,
   LICENSE_NAME,
   LICENSE_URL,
   PROMPTS_REPO_URL,
@@ -34,11 +36,11 @@ const claudeConfig = `{
 
 export const metadata: Metadata = {
   title: "Open source prompt library",
-  description: "The public CC BY 4.0 GitHub repository, JSON feeds, and a read-only MCP server for the world's largest AI prompt collection. Credit aikitstart.com when you share it.",
+  description: "The public CC BY 4.0 GitHub repository, Hugging Face and Kaggle starter datasets, JSON feeds, and a read-only MCP server for the world's largest AI prompt collection. Credit aikitstart.com when you share it.",
   alternates: { canonical: "/open-source" },
   openGraph: {
     title: "Open source prompt library",
-    description: "The public CC BY 4.0 GitHub repository, JSON feeds, and a read-only MCP server for the world's largest AI prompt collection.",
+    description: "The public CC BY 4.0 GitHub repository, Hugging Face and Kaggle starter datasets, JSON feeds, and a read-only MCP server for the world's largest AI prompt collection.",
     url: `${SITE_URL}/open-source`,
     type: "website",
     siteName: SITE_NAME,
@@ -63,7 +65,7 @@ export default function OpenSourcePage() {
       <p>Use this attribution:</p>
       <pre className="prompt">{attributionLine()}</pre>
       <p>
-        Do not imply that AI Starter Kit endorses your product. The prompts are starting points for AI tools. They are not legal, medical, or financial advice. The public CC BY 4.0 repository is <a href={PROMPTS_REPO_URL}>{PROMPTS_REPO_URL}</a>. A Hugging Face dataset and a Kaggle dataset are still in progress. This page will list those dataset URLs when they are public. Until then, use the GitHub repository and the feeds below.
+        Do not imply that AI Starter Kit endorses your product. The prompts are starting points for AI tools. They are not legal, medical, or financial advice. The public CC BY 4.0 repository is <a href={PROMPTS_REPO_URL}>{PROMPTS_REPO_URL}</a>. The public CC BY 4.0 starter datasets hold 51,250 curated prompts across 50 categories: Hugging Face at <a href={HUGGINGFACE_DATASET_URL}>{HUGGINGFACE_DATASET_URL}</a> and Kaggle at <a href={KAGGLE_DATASET_URL}>{KAGGLE_DATASET_URL}</a>.
       </p>
 
       <h2>JSON feeds</h2>

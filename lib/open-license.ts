@@ -5,6 +5,8 @@ export const LICENSE_ID = "CC-BY-4.0" as const;
 export const LICENSE_NAME = "Creative Commons Attribution 4.0 International";
 export const LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
 export const PROMPTS_REPO_URL = "https://github.com/Shenick7/aikitstart-prompts";
+export const HUGGINGFACE_DATASET_URL = "https://huggingface.co/datasets/Shenick7/aikitstart-prompts-starter";
+export const KAGGLE_DATASET_URL = "https://www.kaggle.com/datasets/shenickjain/aikitstart-prompts-starter";
 export const ATTRIBUTION = "AI Starter Kit (aikitstart.com)";
 
 export const PDF_CACHE_CONTROL = "public, s-maxage=86400, stale-while-revalidate=604800";
