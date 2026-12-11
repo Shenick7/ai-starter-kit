@@ -143,3 +143,8 @@ a.chip-btn{text-decoration:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+/* Worked example under a prompt in a /learn guide. */
+.guide-prompt{margin:14px 0 22px}
+.example-answer{border-left:4px solid var(--brand-dark);background:#f8fafc;padding:10px 14px;margin:10px 0 0;border-radius:0 var(--radius) var(--radius) 0}
+.example-label{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.03em}
+.example-text{white-space:pre-wrap;margin:0;font-size:15px;line-height:1.6}

@@ -1,23 +1,24 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { GUIDES } from "@/lib/guides";
+import { ALL_GUIDES, guideBySlug } from "@/lib/all-guides";
+import PromptCard from "@/components/PromptCard";
 import { SignupForm } from "@/components/Forms";
 import JsonLd from "@/components/JsonLd";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
 
-export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
+export function generateStaticParams() { return ALL_GUIDES.map((g) => ({ slug: g.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const g = GUIDES.find((x) => x.slug === slug);
+  const g = guideBySlug(slug);
   const image = { url: "/prompts/opengraph-image", width: 1200, height: 630, alt: g ? g.title : "AI Starter Kit" };
   return g ? { title: g.title, description: g.description, alternates: { canonical: `/learn/${g.slug}` }, openGraph: { type: "article", title: g.title, description: g.description, url: `${SITE_URL}/learn/${g.slug}`, images: [image] }, twitter: { card: "summary_large_image" as const, title: g.title, description: g.description, images: [image.url] } } : {};
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const g = GUIDES.find((x) => x.slug === slug);
+  const g = guideBySlug(slug);
   if (!g) notFound();
   return (
     <article className="prose">
@@ -25,7 +26,24 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Learn", url: `${SITE_URL}/learn` }, { name: g.title, url: `${SITE_URL}/learn/${g.slug}` }])} />
       <p className="crumbs"><Link href="/">Home</Link> / <Link href="/learn">Learn</Link></p>
       <h1>{g.title}</h1><p className="muted">{g.minutes} min read</p>
-      {g.body.map((b, i) => b.h ? <h2 key={i}>{b.h}</h2> : b.list ? <ul key={i}>{b.list.map((l, j) => <li key={j}>{l}</li>)}</ul> : <p key={i}>{b.p}</p>)}
+      {g.body.map((b, i) => {
+        if (b.h) return <h2 key={i}>{b.h}</h2>;
+        if (b.list) return <ul key={i}>{b.list.map((l, j) => <li key={j}>{l}</li>)}</ul>;
+        if (b.prompt) {
+          return (
+            <div key={i} className="guide-prompt">
+              <PromptCard prompt={{ id: `${g.slug}-${i}`, title: b.prompt.title, category: "guide", text: b.prompt.text }} />
+              {b.prompt.answer ? (
+                <div className="example-answer">
+                  <p className="example-label">Example answer, written with an AI assistant for a sample shop</p>
+                  <p className="example-text">{b.prompt.answer}</p>
+                </div>
+              ) : null}
+            </div>
+          );
+        }
+        return <p key={i}>{b.p}</p>;
+      })}
       {g.related && g.related.length > 0 && (
         <>
           <h2>Prompts to try</h2>
