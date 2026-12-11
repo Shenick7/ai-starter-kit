@@ -2,7 +2,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { CATEGORIES } from "@/lib/tools";
 import { COMPARISONS } from "@/lib/compare";
-import { GUIDES } from "@/lib/guides";
+import { ALL_GUIDES as GUIDES } from "@/lib/all-guides";
 import { PROMPT_CATEGORIES } from "@/lib/prompt-categories";
 import { getEntries } from "@/lib/db";
 import { SITE_URL } from "@/lib/util";
