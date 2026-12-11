@@ -186,7 +186,7 @@ export async function handleMcpMessage(message: unknown, library: McpLibrary): P
         protocolVersion: protocolVersion(message.params),
         capabilities: { tools: { listChanged: false } },
         serverInfo: MCP_SERVER_INFO,
-        instructions: "Read-only access to the aikitstart.com prompt library, the World's Largest AI Prompt Collection. The data is CC BY 4.0. Attribute AI Starter Kit and link to https://aikitstart.com. Tools: search_prompts, list_categories, get_category_prompts, get_library_stats.",
+        instructions: "Read-only access to the aikitstart.com prompt library, the largest free AI prompt collection we've found online. The data is CC BY 4.0. Attribute AI Starter Kit and link to https://aikitstart.com. Tools: search_prompts, list_categories, get_category_prompts, get_library_stats.",
       });
     }
     if (method === "ping") return rpcResult(id, {});

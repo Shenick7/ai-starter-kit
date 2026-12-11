@@ -74,7 +74,7 @@ test("category PDF watermarks every page and links back to the category", async 
   const text = pdfPlainText(bytes);
   const marks = text.split("aikitstart.com").length - 1;
   assert.ok(marks >= 40, `expected a tiled watermark, found ${marks}`);
-  assert.ok(text.split("World's Largest AI Prompt Collection").length - 1 >= pdf.getPageCount());
+  assert.ok(text.split("Largest Free AI Prompt Library We've Found").length - 1 >= pdf.getPageCount());
   assert.match(text, /Page 1 of /);
   assert.match(text, /Page 2 of /);
   assert.match(text, /Yoga AI prompts/);

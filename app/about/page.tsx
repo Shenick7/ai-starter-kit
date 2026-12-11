@@ -4,7 +4,7 @@ import { SITE_NAME } from "@/lib/util";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "World's largest AI prompt collection, largest in the world and India. A beginner's guide to AI tools, run by Shenick Jain from Ambur, Tamil Nadu.",
+  description: "The largest free AI prompt collection we've found online. A beginner's guide to AI tools, run by Shenick Jain from Ambur, Tamil Nadu.",
   alternates: { canonical: "/about" },
   openGraph: { type: "website", siteName: SITE_NAME, url: "https://aikitstart.com/about" },
 };
@@ -14,7 +14,7 @@ export default function About() {
     <article className="prose">
       <p className="crumbs"><Link href="/">Home</Link> / About</p>
       <h1>About AI Starter Kit</h1>
-      <p className="muted">The world&apos;s largest AI prompt collection — largest in the world and India — and a guide to AI tools for complete beginners.</p>
+      <p className="muted">The largest free AI prompt collection we&apos;ve found online, and a guide to AI tools for complete beginners.</p>
       <p>
         <Link href="/largest-ai-prompt-library">See the live counts →</Link>
       </p>

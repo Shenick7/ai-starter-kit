@@ -1,6 +1,6 @@
 export const PUBLIC_ORIGIN = "https://aikitstart.com";
-export const COLLECTION_NAME = "World's Largest AI Prompt Collection";
-export const BRAND_LINE = "aikitstart.com — World's Largest AI Prompt Collection";
+export const COLLECTION_NAME = "Free AI Prompt Library";
+export const BRAND_LINE = "aikitstart.com — Largest Free AI Prompt Library We've Found";
 export const LICENSE_ID = "CC-BY-4.0" as const;
 export const LICENSE_NAME = "Creative Commons Attribution 4.0 International";
 export const LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";

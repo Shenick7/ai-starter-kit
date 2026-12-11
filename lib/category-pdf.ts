@@ -264,7 +264,7 @@ function buildCover(input: CategoryPdfInput, fonts: { regular: PDFFont; bold: PD
   }));
   lines.push(
     ...textLines(countLine, fonts.regular, 11, "ink", 3),
-    { text: "World's Largest AI Prompt Collection", font: "regular", size: 11, color: "brand", gap: 8 },
+    { text: "Largest Free AI Prompt Library We've Found", font: "regular", size: 11, color: "brand", gap: 8 },
     ...textLines(
       "Creative Commons Attribution 4.0 International (CC BY 4.0). You may share and adapt this collection, including commercially, if you credit AI Starter Kit and link to aikitstart.com.",
       fonts.regular,

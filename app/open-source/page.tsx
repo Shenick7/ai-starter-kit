@@ -36,11 +36,11 @@ const claudeConfig = `{
 
 export const metadata: Metadata = {
   title: "Open source prompt library",
-  description: "The public CC BY 4.0 GitHub repository, Hugging Face and Kaggle starter datasets, JSON feeds, and a read-only MCP server for the world's largest AI prompt collection. Credit aikitstart.com when you share it.",
+  description: "The public CC BY 4.0 GitHub repository, Hugging Face and Kaggle starter datasets, JSON feeds, and a read-only MCP server for the largest free AI prompt collection we've found online. Credit aikitstart.com when you share it.",
   alternates: { canonical: "/open-source" },
   openGraph: {
     title: "Open source prompt library",
-    description: "The public CC BY 4.0 GitHub repository, Hugging Face and Kaggle starter datasets, JSON feeds, and a read-only MCP server for the world's largest AI prompt collection.",
+    description: "The public CC BY 4.0 GitHub repository, Hugging Face and Kaggle starter datasets, JSON feeds, and a read-only MCP server for the largest free AI prompt collection we've found online.",
     url: `${SITE_URL}/open-source`,
     type: "website",
     siteName: SITE_NAME,
@@ -55,7 +55,7 @@ export default function OpenSourcePage() {
       <h1>Open source prompt library</h1>
       <p className="muted">Last updated: 11 December 2026. The live library on aikitstart.com is the source of truth.</p>
       <p>
-        The world&apos;s largest AI prompt collection is free to read, copy, and share. These feeds and the MCP server are read-only. They do not create accounts, send email, or change the library.
+        The whole AI Starter Kit prompt collection is free to read, copy, and share. These feeds and the MCP server are read-only. They do not create accounts, send email, or change the library.
       </p>
 
       <h2>CC BY 4.0</h2>
