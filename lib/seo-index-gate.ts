@@ -1,18 +1,43 @@
+import { PROMPT_CATEGORIES } from "./prompt-categories";
+
 /**
- * Indexing gate for template-heavy category pages.
+ * Indexing gate for category pages.
  *
- * A page stays indexable when BOTH hold:
- * - at least INDEX_GATE_MIN_FREE free prompts, and
- * - the share of those prompts that open with the same four words as another
- *   free prompt in the category is at most INDEX_GATE_MAX_SAME_OPENING_SHARE.
+ * Only hand-written categories may be indexed. These are the categories whose
+ * prompts are written in lib/prompts.ts and lib/prompts-data/ (listed in
+ * data/prompt-categories.json), plus any slug in HAND_CHECKED_SLUGS below.
+ * The thousands of template-built categories in the database are kept live
+ * and linked, but are noindex,follow and left out of the sitemap, so Google
+ * does not treat the site as mass-produced pages (its "scaled content abuse"
+ * spam policy can demote a whole site).
  *
- * The share is the moderate threshold from docs/indexing-gate.md (at most 50%).
- * Change INDEX_GATE_MAX_SAME_OPENING_SHARE to widen or tighten the gate.
- * Pages that fail are noindex,follow and left out of the sitemap. They stay
- * linked from group hubs.
+ * A hand-written page also has to pass the opening check: at least
+ * INDEX_GATE_MIN_FREE free prompts, and the share of those prompts that open
+ * with the same four words as another free prompt in the category at most
+ * INDEX_GATE_MAX_SAME_OPENING_SHARE (docs/indexing-gate.md).
+ *
+ * To let a template-built category back into Google, read its prompts first,
+ * fix any that read badly, then add its slug to HAND_CHECKED_SLUGS.
  */
 export const INDEX_GATE_MAX_SAME_OPENING_SHARE = 0.5;
 export const INDEX_GATE_MIN_FREE = 20;
+
+/** Template-built categories that a person has read and fixed. Empty for now. */
+export const HAND_CHECKED_SLUGS: readonly string[] = [];
+
+const INDEXABLE_SLUGS: ReadonlySet<string> = new Set([
+  ...PROMPT_CATEGORIES.map((c) => c.slug),
+  ...HAND_CHECKED_SLUGS,
+]);
+
+/** True for a category whose prompts were written or checked by a person. */
+export function isHandWrittenCategory(slug: string): boolean {
+  return INDEXABLE_SLUGS.has(slug);
+}
+
+export function indexableSlugCount(): number {
+  return INDEXABLE_SLUGS.size;
+}
 
 export function passesIndexGate(input: { freeCount: number; sameOpeningShare: number }): boolean {
   if (!Number.isFinite(input.freeCount) || !Number.isFinite(input.sameOpeningShare)) return false;
@@ -22,11 +47,13 @@ export function passesIndexGate(input: { freeCount: number; sameOpeningShare: nu
 }
 
 /**
- * Null share means the opening check could not be run. Leave the page
- * indexable rather than hiding the whole library on a query failure.
- * A measured share still goes through passesIndexGate.
+ * A template-built category is never indexable. For a hand-written one, a
+ * null share means the opening check could not be run: leave the page
+ * indexable rather than hiding it on a query failure. A measured share still
+ * goes through passesIndexGate.
  */
-export function isCategoryIndexable(freeCount: number, sameOpeningShare: number | null): boolean {
+export function isCategoryIndexable(slug: string, freeCount: number, sameOpeningShare: number | null): boolean {
+  if (!isHandWrittenCategory(slug)) return false;
   if (sameOpeningShare == null) return freeCount >= INDEX_GATE_MIN_FREE;
   return passesIndexGate({ freeCount, sameOpeningShare });
 }
