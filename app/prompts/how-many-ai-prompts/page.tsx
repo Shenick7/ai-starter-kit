@@ -4,7 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbNode, datasetNode } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
 import { getLiveCategoryCount } from "@/lib/prompt-store";
-import { categoryFigure, formatExact, howManyDescription, howManyTitle, ogAlt, OG_IMAGE, promptsInCategories, seoCounts } from "@/lib/seo-counts";
+import { categoryFigure, howManyDescription, howManyTitle, ogAlt, OG_IMAGE, promptsInCategories, seoCounts } from "@/lib/seo-counts";
 import { PROMPT_DEFINITION } from "@/lib/seo-copy";
 import { getSeoStats } from "@/lib/seo-stats";
 
@@ -30,8 +30,6 @@ export default async function HowManyPage() {
   const counts = seoCounts(stats);
   const total = counts.ok ? counts.exact.total : counts.total;
   const cats = categoryFigure(counts, liveCategories);
-  const free = counts.ok ? counts.exact.free : counts.free;
-  const paid = counts.ok ? formatExact(Math.max(0, stats.totalCount - stats.freeCount)) : null;
   const description = howManyDescription(counts, liveCategories);
   const crumbs = [
     { name: "Home", url: SITE_URL },
@@ -46,11 +44,11 @@ export default async function HowManyPage() {
           datasetNode({
             id: `${SITE_URL}/prompts/how-many-ai-prompts#dataset`,
             name: "AI Starter Kit prompt library",
-            description: `${promptsInCategories(counts, liveCategories, { ai: true })}; ${counts.free} are free to read and copy. Counted live from the site database.`,
+            description: `${promptsInCategories(counts, liveCategories, { ai: true })}. The entire library is free to read and copy. Counted live from the site database.`,
             url: `${SITE_URL}/prompts/how-many-ai-prompts`,
             cats: counts.floored.cats,
             total: counts.floored.total,
-            free: counts.floored.free,
+            free: counts.floored.total,
           }),
           breadcrumbNode(crumbs),
         ],
@@ -61,10 +59,10 @@ export default async function HowManyPage() {
       <div className="stats" aria-label="Prompt library size">
         <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}</span></div>
         <div className="stat"><b>{total}</b><span>prompts in total</span></div>
-        <div className="stat"><b>{free}</b><span>free to copy</span></div>
-        {paid ? <div className="stat"><b>{paid}</b><span>in paid packs</span></div> : null}
+        <div className="stat"><b>100%</b><span>free to copy</span></div>
+        <div className="stat"><b>₹0</b><span>no pack to buy</span></div>
       </div>
-      {counts.ok ? <p>As of {counts.asOf}. The paid-pack figure is the total minus the free prompts. Both are counted live from the site database.</p> : null}
+      {counts.ok ? <p>As of {counts.asOf}. Every counted prompt is free to read and copy. The totals are counted live from the site database.</p> : null}
       <h2>What counts as one prompt</h2>
       <p>{PROMPT_DEFINITION}</p>
       <p>

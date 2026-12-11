@@ -4,8 +4,9 @@ type Sql = ReturnType<typeof postgres>;
 
 // Tables and indexes for the prompt library. Safe to run more than once.
 // Search uses a generated tsvector (word and prefix match) plus an optional
-// pg_trgm index on the title for short substrings. Listing uses a keyset
-// on (category, is_free, sort_key, id), so a page does not scan the table.
+// pg_trgm index on the title for short substrings. A category page reads
+// one category's rows through (category, is_free, sort_key, id) and returns
+// 50 at a time, so the page does not scan the table or ship every prompt.
 const STATEMENTS = [
   `create table if not exists prompts (
     id bigint generated always as identity primary key,

@@ -53,7 +53,7 @@ export default async function CollectionsPage() {
       <div className="prose">
         <h1>AI prompt collections by use case</h1>
         <p className="muted" style={{ fontSize: 19 }}>
-          Curated sets of categories already on this site: students, business, marketing, coding, resumes, writing and more. Each category has 25 free prompts you can copy into ChatGPT, Claude or Gemini. No sign-up.
+          Curated sets of categories already on this site: students, business, marketing, coding, resumes, writing and more. Every prompt is free to copy into ChatGPT, Claude or Gemini. No sign-up.
         </p>
       </div>
       <div className="grid">

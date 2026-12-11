@@ -53,22 +53,22 @@ export default async function Home() {
         <h2>{promptsInCategories(counts, liveCategories, { ai: true })}</h2>
         <p>
           {counts.ok
-            ? <>As of {counts.asOf}: {promptsInCategories(counts, liveCategories, { exact: true })}, {counts.exact.free} of them free to copy.</>
-            : <>{promptsInCategories(counts, liveCategories)}, {counts.free} of them free to copy.</>}
-          {" "}25 free prompts in every category; each category also has a 1,000-prompt pack for ₹999. <Link href="/largest-ai-prompt-library">Live counts and how we count →</Link>
+            ? <>As of {counts.asOf}: {promptsInCategories(counts, liveCategories, { exact: true })}. The entire library is free to copy.</>
+            : <>{promptsInCategories(counts, liveCategories)}. The entire library is free to copy.</>}
+          {" "}Every prompt in every category is free. No sign-up. <Link href="/largest-ai-prompt-library">Live counts and how we count →</Link>
         </p>
         <div className="stats" aria-label="Prompt library size">
           <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}</span></div>
           <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
-          <div className="stat"><b>{counts.ok ? counts.exact.free : counts.free}</b><span>free to copy now</span></div>
-          <div className="stat"><b>₹999</b><span>per 1,000-prompt pack</span></div>
+          <div className="stat"><b>100%</b><span>free to copy</span></div>
+          <div className="stat"><b>₹0</b><span>no pack to buy</span></div>
         </div>
         <nav className="tasks" aria-label="Tasks">
           {CATEGORIES.map((c) => (
             <Link key={c.slug} href={`/category/${c.slug}`} className="task"><span className="e" aria-hidden>{c.emoji}</span><b>{c.label}</b><small>{c.blurb}</small></Link>
           ))}
           <Link href="/learn" className="task"><span className="e" aria-hidden>💡</span><b>New to AI?</b><small>Start with our 5-minute beginner guides.</small></Link>
-          <Link href="/prompts" className="task"><span className="e" aria-hidden>✍️</span><b>Copy-ready prompts</b><small>{counts.free} free prompts that work in any AI. Copy, paste, done.</small></Link>
+          <Link href="/prompts" className="task"><span className="e" aria-hidden>✍️</span><b>Copy-ready prompts</b><small>{counts.total} prompts, 100% free. Copy, paste, or open in an AI tool.</small></Link>
         </nav>
         <h2 className="sec">I want to…</h2>
         <nav className="tasks jobs" aria-label="I want to">
@@ -98,7 +98,7 @@ export default async function Home() {
                 <Link href={`/prompts/${c.slug}`} className="card-link">
                   <h3><span aria-hidden="true">{c.emoji} </span>{c.name}</h3>
                   {c.blurb ? <p>{c.blurb}</p> : null}
-                  <small className="muted">{formatExact(c.freeCount)} free prompts →</small>
+                  <small className="muted">{formatExact(c.promptCount)} prompts · free</small>
                 </Link>
               </article>
             ))}

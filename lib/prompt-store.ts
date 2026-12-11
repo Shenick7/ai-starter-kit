@@ -152,15 +152,27 @@ async function timed<T>(run: (tx: ReturnType<typeof db>) => Promise<T>): Promise
 
 const failedPage = (): PromptPage => ({ prompts: [], nextCursor: null, hasPrev: false, prevCursor: null, failed: true });
 
-export async function listCategoryPrompts(category: string, cursor: string | null): Promise<PromptPage> {
+// Category listing is one index range of ~1,025 rows. Sequential scans are
+// discouraged so a bad plan cannot walk the whole prompts table inside the
+// statement timeout. Search keeps the shared timeout without this switch.
+async function indexedRead<T>(run: (tx: ReturnType<typeof db>) => Promise<T>): Promise<T> {
+  const result = await db().begin(async (tx) => {
+    await tx.unsafe("set local statement_timeout = '2500ms'");
+    await tx.unsafe("set local enable_seqscan = off");
+    return run(tx as unknown as ReturnType<typeof db>);
+  });
+  return result as T;
+}
+
+export async function listCategoryPrompts(category: string, page: number | null = 1): Promise<PromptPage> {
   const state = await databaseIsLoaded();
-  if (!state.loaded) return fallbackCategoryPage(category, cursor);
+  if (!state.loaded) return fallbackCategoryPage(category, page);
   try {
-    return await timed((tx) => listCategoryPage(tx, category, cursor));
+    return await indexedRead((tx) => listCategoryPage(tx, category, page));
   } catch (e) {
     if (isTimeout(e)) return failedPage();
     console.error("listCategoryPrompts", e);
-    return fallbackCategoryPage(category, cursor);
+    return fallbackCategoryPage(category, page);
   }
 }
 

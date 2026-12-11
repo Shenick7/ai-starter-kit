@@ -42,21 +42,21 @@ export default async function PromptsPage() {
         faqs,
         cats: counts.floored.cats,
         total: counts.floored.total,
-        free: counts.floored.free,
-        datasetDescription: `${promptsInCategories(counts, liveCategories, { ai: true })}; ${counts.free} are free to read and copy. Each category has 25 free prompts and a 1,000-prompt pack. Counted live from the site database.`,
+        free: counts.floored.total,
+        datasetDescription: `${promptsInCategories(counts, liveCategories, { ai: true })}. The entire library is free to read and copy. Counted live from the site database.`,
       })} />
       <p className="crumbs"><Link href="/">Home</Link> / Prompts</p>
       <div className="prose">
         <h1>AI prompt library: {promptsInCategories(counts, liveCategories)}</h1>
         <p className="muted" style={{ fontSize: 19 }}>
-          Copy a prompt, paste it into ChatGPT, Claude, Gemini or any other AI tool, and replace the [bracketed] parts with your own details. No sign-up. {counts.free} prompts are free to copy; every category has 25 free prompts and a 1,000-prompt pack for ₹999.
+          Copy a prompt, or open it in ChatGPT, Claude, Gemini or Grok, and replace the [bracketed] parts with your own details. No sign-up. The entire library is free to read and copy.
         </p>
       </div>
       <div className="stats" aria-label="Prompt library size">
         <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}{counts.ok ? ` as of ${counts.asOf}` : ""}</span></div>
         <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
-        <div className="stat"><b>{counts.ok ? counts.exact.free : counts.free}</b><span>free to copy now</span></div>
-        <div className="stat"><b>₹999</b><span>per 1,000-prompt pack</span></div>
+        <div className="stat"><b>100%</b><span>free to copy</span></div>
+        <div className="stat"><b>₹0</b><span>no pack to buy</span></div>
       </div>
       <CategorySearch query="" />
       <div className="group-row" role="tablist" aria-label="Category groups">

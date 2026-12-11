@@ -183,7 +183,7 @@ export function buildPriorityContent(input: PriorityInput): PriorityContent | nu
       ? `Click Copy, paste the prompt into ChatGPT, Claude or Gemini, and replace the [bracketed] parts${slots.length ? ` (for example ${joinList(slots.map((s) => `[${s}]`))})` : ""} with your own details.`
       : "Click Copy and paste the prompt into ChatGPT, Claude or Gemini. These prompts are written to work as they are; add your own details in a follow-up message.",
   });
-  faqs.push({ q: `How many ${lower} prompts are free?`, a: `${prompts.length} are free on this page. The category has ${formatCount(input.promptCount)} prompts in total; the rest come in a 1,000-prompt pack for ₹999.` });
+  faqs.push({ q: `How many ${lower} prompts are free?`, a: `All ${formatCount(input.promptCount)} ${lower} prompts are free to read and copy. No sign-up. This page shows ${prompts.length} of them.` });
   for (const b of best.slice(0, 2)) {
     faqs.push({ q: `Can I use AI for “${b.prompt.title}”?`, a: `Yes. Paste this prompt into any AI chat and adjust it: ${clip(b.prompt.text, 260)}` });
   }

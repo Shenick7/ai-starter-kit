@@ -3,10 +3,11 @@ import type { Prompt } from "./prompt-types";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
 import { decodeCursor, encodeCursor } from "./prompt-cursor";
 import { isUndefinedColumn } from "./db-errors";
+import { PROMPT_PAGE_SIZE, categoryPageOffset } from "./prompt-paging";
 
 type Sql = ReturnType<typeof postgres>;
 
-export const PROMPT_PAGE_SIZE = 25;
+export { PROMPT_PAGE_SIZE };
 
 // A category is public only once it is complete: all 1,025 prompts
 // (25 free + 1,000 paid). Rows below that are still ingesting and must
@@ -27,6 +28,7 @@ export type PromptPage = {
   hasPrev: boolean;
   prevCursor: string | null;
   failed?: boolean;
+  page?: number;
 };
 
 type Row = {
@@ -75,49 +77,36 @@ function matchingCategorySlugs(q: string): string[] {
 
 const COLS = "id, public_id, category, title, body, use_case, sort_key";
 
+// Every non-retired prompt in the category, 50 per page. The public site
+// no longer hides rows where is_free is false. ORDER BY sort_key matches
+// the category index prefix (category, is_free, sort_key, id): one
+// category is about 1,025 rows, so LIMIT/OFFSET stays on that index
+// range instead of scanning the table. The store turns sequential scans
+// off for this read. Page is 1-based; null means page 1.
 export async function listCategoryPage(
   sql: Sql,
   category: string,
-  cursor: string | null,
+  page: number | null = 1,
   limit = PROMPT_PAGE_SIZE,
 ): Promise<PromptPage> {
-  const decoded = decodeCursor(cursor);
-  const after = decoded?.i && decoded.k !== undefined;
-  const rows = after
-    ? await sql<Row[]>`
-        select ${sql.unsafe(COLS)} from prompts
-        where category = ${category} and is_free and not retired
-          and (sort_key, id) > (${decoded!.k!}, ${decoded!.i!}::bigint)
-        order by sort_key, id
-        limit ${limit + 1}
-      `
-    : await sql<Row[]>`
-        select ${sql.unsafe(COLS)} from prompts
-        where category = ${category} and is_free and not retired
-        order by sort_key, id
-        limit ${limit + 1}
-      `;
-  const hasNext = rows.length > limit;
-  const page = hasNext ? rows.slice(0, limit) : rows;
-  const nextCursor = hasNext
-    ? encodeCursor({ k: page[page.length - 1].sort_key, i: idOf(page[page.length - 1]) })
-    : null;
-  if (!after || page.length === 0) {
-    return { prompts: page.map(toPrompt), nextCursor, hasPrev: false, prevCursor: null };
-  }
-  const first = page[0];
-  const prev = await sql<Row[]>`
-    select id, sort_key from prompts
-    where category = ${category} and is_free and not retired
-      and (sort_key, id) < (${first.sort_key}, ${first.id}::bigint)
-    order by sort_key desc, id desc
+  const safePage = page != null && Number.isInteger(page) && page > 0 ? page : 1;
+  const offset = categoryPageOffset(safePage, limit);
+  const rows = await sql<Row[]>`
+    select ${sql.unsafe(COLS)} from prompts
+    where category = ${category} and not retired
+    order by sort_key, id
     limit ${limit + 1}
+    offset ${offset}
   `;
-  if (prev.length === 0) {
-    return { prompts: page.map(toPrompt), nextCursor, hasPrev: false, prevCursor: null };
-  }
-  const prevCursor = prev.length <= limit ? null : encodeCursor({ k: prev[limit].sort_key, i: idOf(prev[limit]) });
-  return { prompts: page.map(toPrompt), nextCursor, hasPrev: true, prevCursor };
+  const hasNext = rows.length > limit;
+  const slice = hasNext ? rows.slice(0, limit) : rows;
+  return {
+    prompts: slice.map(toPrompt),
+    nextCursor: hasNext ? String(safePage + 1) : null,
+    hasPrev: safePage > 1 && slice.length > 0,
+    prevCursor: safePage > 2 ? String(safePage - 1) : null,
+    page: safePage,
+  };
 }
 
 function cmpId(a: string, b: string): number {
@@ -147,9 +136,11 @@ async function searchBranches(
   const complete = sql`category in (select slug from prompt_categories where parent_slug is not null and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT})`;
   const batches: Row[][] = [];
   if (tsquery) {
+    // GIN on search_vector covers every row. is_free stays on the trigram
+    // branch below, because that index is partial (WHERE is_free).
     batches.push(await sql<Row[]>`
       select ${sql.unsafe(COLS)} from prompts
-      where is_free and not retired and ${complete} and search_vector @@ to_tsquery('simple', ${tsquery}) ${bound}
+      where not retired and ${complete} and search_vector @@ to_tsquery('simple', ${tsquery}) ${bound}
       order by id ${direction}
       limit ${take}
     `);

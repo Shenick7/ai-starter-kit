@@ -47,7 +47,7 @@ export default async function WorldRecordPage() {
           description,
           categoryCount: counts.floored.cats,
           totalCount: counts.floored.total,
-          freeCount: counts.floored.free,
+          freeCount: counts.floored.total,
         })}
       />
       <JsonLd data={faqJsonLd(sections)} />
@@ -56,13 +56,13 @@ export default async function WorldRecordPage() {
         <h1>{worldRecordH1(counts)}</h1>
         <p className="muted" style={{ fontSize: 19 }}>No record body has certified this yet.</p>
         <p className="muted" style={{ fontSize: 19 }}>
-          AI Starter Kit, run by Shenick Jain, is working towards a record for the largest collection of AI prompts on one website. The prompts are organised by category. In every category, 25 are free to read and copy, and a 1,000-prompt pack costs ₹999.
+          AI Starter Kit, run by Shenick Jain, is working towards a record for the largest collection of AI prompts on one website. The prompts are organised by category. The entire library is free to read and copy. No sign-up and no payment.
         </p>
       </div>
       <div className="stats" aria-label="Prompt library size">
         <div className="stat"><b>{cats.value}</b><span>categories today{cats.completeNote}</span></div>
         <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
-        <div className="stat"><b>{counts.ok ? counts.exact.free : counts.free}</b><span>free to copy now</span></div>
+        <div className="stat"><b>100%</b><span>free to copy</span></div>
         <div className="stat"><b>10,000</b><span>categories — the target</span></div>
       </div>
       <div className="prose">
@@ -79,7 +79,7 @@ export default async function WorldRecordPage() {
         </p>
         <h2>What counts as one prompt</h2>
         <p>
-          One prompt is one complete instruction for an AI tool: a title and a text, usually 25 to 60 words, with [bracketed] parts to replace with your own details. Each category is planned to hold 1,025 prompts: 25 free on this website and 1,000 in the ₹999 pack.
+          One prompt is one complete instruction for an AI tool: a title and a text, usually 25 to 60 words, with [bracketed] parts to replace with your own details. Each category is planned to hold 1,025 prompts, and every one of them is free to read and copy on this website.
         </p>
         <h2>Who runs this</h2>
         <p>

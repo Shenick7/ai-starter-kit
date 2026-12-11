@@ -51,7 +51,7 @@ export default function ShenickJainPage() {
 
       <h2>What he builds</h2>
       <p>
-        AI Starter Kit is a library of AI prompts and a beginner&apos;s guide to AI tools. In every category, 25 are free to read and copy, and a 1,000-prompt pack costs ₹999.
+        AI Starter Kit is a library of AI prompts and a beginner&apos;s guide to AI tools. The entire library is free to read and copy. No sign-up and no payment.
       </p>
 
       <h2>The record attempt</h2>

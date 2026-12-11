@@ -98,7 +98,7 @@ export function homeTitle(c: SeoCounts): string {
 }
 
 export function homeDescription(c: SeoCounts, liveCategories: number | null = null): string {
-  const core = `Browse ${promptsInCategories(c, liveCategories, { ai: true })} on one site. ${c.free} are free to copy into ChatGPT, Claude or Gemini, no sign-up.`;
+  const core = `Browse ${promptsInCategories(c, liveCategories, { ai: true })} on one site. The entire library is free to copy into ChatGPT, Claude or Gemini. No sign-up.`;
   const extra = " Plus beginner-friendly AI tools.";
   return core.length + extra.length <= 160 ? core + extra : core;
 }
@@ -108,19 +108,19 @@ export function promptsTitle(c: SeoCounts): string {
 }
 
 export function promptsDescription(c: SeoCounts): string {
-  const full = `Browse ${c.cats} categories of AI prompts. Copy 25 free prompts in each into ChatGPT, Claude or Gemini, or get a 1,000-prompt pack for ₹999. ${c.total} prompts in total.`;
+  const full = `Browse ${c.cats} categories of AI prompts. The entire library is free — copy any prompt into ChatGPT, Claude or Gemini. ${c.total} prompts in total.`;
   if (full.length <= 160) return full;
-  return `Browse ${c.cats} categories of AI prompts. Copy 25 free prompts in each into ChatGPT, Claude or Gemini. ${c.total} prompts in total.`;
+  return `Browse ${c.cats} categories of AI prompts. The entire library is free to copy. ${c.total} prompts in total.`;
 }
 
 export function libraryBlurb(c: SeoCounts, liveCategories: number | null = null): string {
-  return `A free AI prompt library: ${promptsInCategories(c, liveCategories)}, ${c.free} free to copy, plus beginner-friendly AI tools.`;
+  return `A free AI prompt library: ${promptsInCategories(c, liveCategories)}. The entire library is free to copy, plus beginner-friendly AI tools.`;
 }
 
 export function categoryTitle(name: string): string {
-  const full = `${name} AI Prompts: 25 Free ChatGPT Prompts${BRAND}`;
+  const full = `${name} AI Prompts — Free Library${BRAND}`;
   if (full.length <= 62) return full;
-  const mid = `${name} AI Prompts (25 Free)${BRAND}`;
+  const mid = `${name} AI Prompts (Free)${BRAND}`;
   if (mid.length <= 62) return mid;
   return `${name} Prompts${BRAND}`;
 }
@@ -132,9 +132,9 @@ export function categoryOgTitle(name: string): string {
 export function categoryDescription(input: { name: string; promptCount: number; blurb: string; cats: string }): string {
   const name = input.name.toLowerCase();
   const count = formatExact(input.promptCount);
-  const full = `25 free ${name} prompts to copy into ChatGPT, Claude or Gemini, no sign-up. ${count} prompts in this category; the 1,000-prompt pack is ₹999. Part of a library of ${input.cats} categories.`;
-  const shorter = `25 free ${name} prompts to copy into ChatGPT, Claude or Gemini, no sign-up. ${count} prompts in this category; the 1,000-prompt pack is ₹999.`;
-  const shortest = `25 free ${name} prompts for ChatGPT, Claude or Gemini. ${count} prompts in this category.`;
+  const full = `All ${count} ${name} prompts are free to copy into ChatGPT, Claude or Gemini. No sign-up. Part of a library of ${input.cats} categories.`;
+  const shorter = `All ${count} ${name} prompts are free to copy into ChatGPT, Claude or Gemini. No sign-up.`;
+  const shortest = `All ${count} ${name} prompts are free. Copy them into ChatGPT, Claude or Gemini.`;
   const base = full.length <= 160 ? full : shorter.length <= 160 ? shorter : shortest;
   if (!isGenericBlurb(input.blurb)) {
     const withBlurb = `${base} ${input.blurb.trim()}`;
@@ -152,7 +152,7 @@ export function groupTitle(name: string, categoryCount: number, page = 1): strin
 export function groupDescription(name: string, blurb: string, categoryCount: number): string {
   const count = formatExact(categoryCount);
   const lead = blurb.trim();
-  const tail = `Browse ${count} ${name} prompt categories with 25 free prompts in each, ready to copy into ChatGPT, Claude or Gemini.`;
+  const tail = `Browse ${count} ${name} prompt categories. Every prompt is free to copy into ChatGPT, Claude or Gemini.`;
   const text = lead ? `${lead} ${tail}` : tail;
   return text.length <= 160 ? text : tail.length <= 160 ? tail : tail.slice(0, 160).replace(/\s+\S*$/, "");
 }
@@ -168,7 +168,7 @@ export function collectionTitle(titlePhrase: string, freeN: number): string {
 }
 
 export function collectionDescription(descPhrase: string, categoryCount: number): string {
-  const text = `${descPhrase} ${formatExact(categoryCount)} categories, 25 free prompts in each, ready to copy into ChatGPT, Claude or Gemini. No sign-up.`;
+  const text = `${descPhrase} ${formatExact(categoryCount)} categories. Every prompt is free to copy into ChatGPT, Claude or Gemini. No sign-up.`;
   return text.length <= 160 ? text : text.slice(0, 160).replace(/\s+\S*$/, "");
 }
 
@@ -177,9 +177,9 @@ export function collectionsHubTitle(): string {
 }
 
 export function collectionsHubDescription(c: SeoCounts): string {
-  const full = `Curated sets of AI prompts for students, business, marketing, coding, resumes and writing. ${c.free} free prompts across ${c.cats} categories, ready to copy into ChatGPT, Claude or Gemini.`;
+  const full = `Curated sets of AI prompts for students, business, marketing, coding, resumes and writing. The whole library is free, across ${c.cats} categories.`;
   if (full.length <= 160) return full;
-  return `AI prompts for students, business, marketing, coding, resumes and writing. ${c.free} free prompts across ${c.cats} categories.`;
+  return `AI prompts for students, business, marketing, coding, resumes and writing. The whole library is free, across ${c.cats} categories.`;
 }
 
 export function worldRecordTitle(c: SeoCounts): string {
@@ -201,10 +201,9 @@ export function howManyTitle(c: SeoCounts): string {
 }
 
 export function howManyDescription(c: SeoCounts, liveCategories: number | null = null): string {
-  const free = c.ok ? c.exact.free : c.free;
   const span = promptsInCategories(c, liveCategories, { exact: true });
-  const text = `Live count of AI prompts on AI Starter Kit: ${span}, ${free} free to copy, as of ${c.asOf}. How we count.`;
-  return text.length <= 160 ? text : `Live count: ${span}, ${free} free to copy, as of ${c.asOf}.`;
+  const text = `Live count of AI prompts on AI Starter Kit: ${span}. The entire library is free to copy, as of ${c.asOf}. How we count.`;
+  return text.length <= 160 ? text : `Live count: ${span}. The entire library is free to copy, as of ${c.asOf}.`;
 }
 
 export function generatorTitle(): string {

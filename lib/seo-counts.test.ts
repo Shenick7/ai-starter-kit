@@ -96,8 +96,8 @@ test("titles and meta stay within length and do not claim a ranking", () => {
   for (const title of [homeTitle(c), promptsTitle(c), worldRecordTitle(c), categoryTitle("Stray Dog Complaint")]) {
     assert.ok(title.length <= 62, `${title.length} ${title}`);
   }
-  assert.equal(categoryTitle("Stray Dog Complaint"), "Stray Dog Complaint AI Prompts (25 Free) | AI Starter Kit");
-  assert.match(categoryDescription({ name: "Yoga", promptCount: 1025, blurb: "1,025 prompts for yoga.", cats: c.cats }), /1,025 prompts/);
+  assert.equal(categoryTitle("Stray Dog Complaint"), "Stray Dog Complaint AI Prompts — Free Library | AI Starter Kit");
+  assert.match(categoryDescription({ name: "Yoga", promptCount: 1025, blurb: "1,025 prompts for yoga.", cats: c.cats }), /1,025 yoga prompts/);
   assert.doesNotMatch(categoryDescription({ name: "Yoga", promptCount: 1025, blurb: "1,025 prompts for yoga.", cats: c.cats }), /1,025 prompts for yoga/i);
 });
 
@@ -125,7 +125,9 @@ test("headlines count complete categories only, and the record body is India Boo
   assert.match(homeDescription(c, 10263), /10,200\+ categories/);
   assert.match(worldRecordDescription(c, 10263), /10 million\+ AI prompts in 10,200\+ categories/);
   assert.match(promptsFaqs(c, 10263)[0].a, /10,509,070 prompts in 10,201 categories/);
-  assert.match(worldRecordSections(c, 10263)[0].a, /10,509,070 prompts in 10,201 categories \(255,025 free\)/);
+  assert.match(worldRecordSections(c, 10263)[0].a, /10,509,070 prompts in 10,201 categories/);
+  assert.match(worldRecordSections(c, 10263)[0].a, /entire library is free to read and copy/);
+  assert.doesNotMatch(worldRecordSections(c, 10263)[0].a, /₹/);
   const claim = worldRecordSections(c)[1].a;
   assert.match(claim, /India Book of Records/);
   assert.doesNotMatch(claim, /Limca/);
@@ -174,6 +176,21 @@ test("unknown and non-lowercase categories are 404s", () => {
   }
   assert.equal(existsSync(new URL("../app/prompts/loading.tsx", import.meta.url)), false);
   assert.equal(existsSync(new URL("../app/prompts/[category]/loading.tsx", import.meta.url)), false);
+});
+
+test("public copy does not sell a 25-prompt cap or a pack", () => {
+  const c = live();
+  const strings = [
+    homeDescription(c),
+    promptsDescription(c),
+    categoryDescription({ name: "Yoga", promptCount: 1025, blurb: "1,025 prompts for yoga.", cats: c.cats }),
+    ...promptsFaqs(c).map((f) => `${f.q} ${f.a}`),
+    ...worldRecordSections(c).map((s) => s.a),
+  ];
+  for (const text of strings) {
+    assert.doesNotMatch(text, /₹999|25 free|1,000-prompt pack/i, text);
+  }
+  assert.match(promptsFaqs(c)[2].a, /entire library is free/i);
 });
 
 test("sitemap file 0 keeps collections and drops the noindex search page", () => {

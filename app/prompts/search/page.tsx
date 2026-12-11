@@ -23,7 +23,7 @@ const cachedPromptSearch = unstable_cache(
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Search AI prompts",
-    description: "Search AI prompt categories and free prompts.",
+    description: "Search AI prompt categories and prompts. The whole library is free.",
     robots: { index: false, follow: true },
     alternates: { canonical: "/prompts" },
   };
@@ -42,7 +42,7 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
       <p className="crumbs"><Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link> / Search</p>
       <div className="prose">
         <h1>Search AI prompts</h1>
-        <p className="muted">Search category names, or words from a free prompt. This page is not indexed.</p>
+        <p className="muted">Search category names, or words from any prompt. The whole library is free. This page is not indexed.</p>
       </div>
       <CategorySearch query={q} />
       {limited && <p className="note err">Too many searches. Wait a minute and try again.</p>}
@@ -56,7 +56,7 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
                   <Link href={`/prompts/${c.slug}`} className="card-link">
                     <h3>{c.emoji} {c.name}</h3>
                     <p>{c.blurb}</p>
-                    <small className="muted">{c.groupName} · {formatExact(c.freeCount)} free</small>
+                    <small className="muted">{c.groupName} · {formatExact(c.promptCount)} prompts · free</small>
                   </Link>
                 </article>
               ))}

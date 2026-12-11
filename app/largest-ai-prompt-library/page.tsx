@@ -40,18 +40,16 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LargestPage() {
   const [stats, retired, liveCategories] = await Promise.all([getSeoStats(), getRetiredCount(), getLiveCategoryCount()]);
   const counts = seoCounts(stats);
-  const paid = Math.max(0, stats.totalCount - stats.freeCount);
   const total = counts.ok ? counts.exact.total : counts.total;
   const cats = categoryFigure(counts, liveCategories);
   const exactSpan = promptsInCategories(counts, liveCategories, { exact: true, ai: true });
-  const free = counts.ok ? counts.exact.free : counts.free;
   const asOf = counts.ok ? ` as of ${counts.asOf}` : "";
   const citation = `${SITE_NAME} — attempting the world record (not yet certified). ${exactSpan}${asOf}. ${PAGE_URL}`;
 
   const faqs = [
     {
       q: "How many prompts does AI Starter Kit have?",
-      a: `${exactSpan}${asOf}. ${free} of them are free to copy; the rest are in ₹999 category packs. The count is read live from our database.`,
+      a: `${exactSpan}${asOf}. The entire library is free to read and copy. The count is read live from our database.`,
     },
     {
       q: "Is AI Starter Kit the world's largest AI prompt library?",
@@ -63,7 +61,7 @@ export default async function LargestPage() {
     },
     {
       q: "What counts as a category?",
-      a: "A category is counted once it is complete: 1,025 prompts, of which 25 are free to read and copy. Categories that are still filling up are not in the category count.",
+      a: "A category is counted once it is complete: 1,025 prompts. Every prompt in a counted category is free to read and copy. Categories that are still filling up are not in the category count.",
     },
     {
       q: "How can I cite AI Starter Kit?",
@@ -100,7 +98,7 @@ export default async function LargestPage() {
               url: `${SITE_URL}/prompts`,
               cats: counts.floored.cats,
               total: counts.floored.total,
-              free: counts.floored.free,
+              free: counts.floored.total,
             }),
             breadcrumbNode(crumbs, `${PAGE_URL}#crumbs`),
           ],
@@ -117,8 +115,8 @@ export default async function LargestPage() {
       <div className="stats" aria-label="Live prompt library size">
         <div className="stat"><b>{total}</b><span>prompts in total</span></div>
         <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}</span></div>
-        <div className="stat"><b>{free}</b><span>free to copy</span></div>
-        {counts.ok ? <div className="stat"><b>{formatExact(paid)}</b><span>in ₹999 packs</span></div> : null}
+        <div className="stat"><b>100%</b><span>free to copy</span></div>
+        <div className="stat"><b>₹0</b><span>no pack to buy</span></div>
       </div>
       {counts.ok ? <p className="muted">Live counts, as of {counts.asOf}. Refreshed automatically from our database.</p> : null}
 
@@ -129,7 +127,7 @@ export default async function LargestPage() {
         <li><b>Exact duplicates are out.</b> Prompt text is normalised (lowercased, extra spaces collapsed, punctuation and emoji removed) and hashed with SHA-256. Two prompts with the same hash are the same prompt.</li>
         <li><b>Topic-swap duplicates are out.</b> A skeleton hash replaces the words inside [bracketed] slots with [] and digits with #. Prompts that differ only by a swapped topic word or a number share a skeleton and are retired.</li>
         <li><b>Near-duplicates are rejected at ingest</b> by a MinHash and LSH similarity check.</li>
-        <li><b>Only complete categories count.</b> A category is counted when it has 1,025 prompts, including 25 free ones.</li>
+        <li><b>Only complete categories count.</b> A category is counted when it has 1,025 prompts. Every one of those prompts is free to read and copy.</li>
       </ul>
       {counts.ok && retired != null && retired > 0 ? (
         <p>{formatExact(retired)} prompts have been retired by these checks and are not in the totals above.</p>

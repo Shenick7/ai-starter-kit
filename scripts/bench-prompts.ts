@@ -13,8 +13,7 @@ import { pipeline } from "node:stream/promises";
 import postgres from "postgres";
 import { PROMPT_CATEGORIES } from "../lib/prompt-categories";
 import { applyPromptSchema } from "../lib/prompt-schema";
-import { encodeCursor } from "../lib/prompt-cursor";
-import { listCategoryPage, searchPromptPage } from "../lib/prompt-db";
+import { PROMPT_PAGE_SIZE, listCategoryPage, searchPromptPage } from "../lib/prompt-db";
 
 const ROWS = Number(process.env.BENCH_ROWS || 1_000_000);
 const CATS = PROMPT_CATEGORIES.map((c) => c.slug);
@@ -110,21 +109,10 @@ async function main() {
     await explain(sql, `select id from prompts where is_free and search_vector @@ to_tsquery('simple', 'zzuniquealpha:*') order by id limit 26`);
     await explain(sql, `select id from prompts where is_free and search_vector @@ to_tsquery('simple', 'commonword:*') order by id limit 26`);
 
-    const first = await listCategoryPage(sql, category, null);
-    if (first.prompts.length !== 25 || !first.nextCursor) throw new Error("first category page was not a full page");
-    const [{ inCategory }] = await sql<{ inCategory: number }[]>`
-      select count(*)::int as "inCategory" from prompts where category = ${category} and is_free
-    `;
-    const offset = Math.max(0, Math.min(inCategory - 2, 5000));
-    const deepKey = await sql<{ sort_key: number; id: string }[]>`
-      select sort_key, id::text as id from prompts
-      where category = ${category} and is_free
-      order by sort_key, id
-      offset ${offset} limit 1
-    `;
-    const deepCursor = encodeCursor({ k: deepKey[0].sort_key, i: String(deepKey[0].id) });
-    await time("category page 1", () => listCategoryPage(sql, category, null));
-    await time("category deep keyset", () => listCategoryPage(sql, category, deepCursor));
+    const first = await listCategoryPage(sql, category, 1);
+    if (first.prompts.length !== PROMPT_PAGE_SIZE || !first.nextCursor) throw new Error("first category page was not a full page");
+    await time("category page 1", () => listCategoryPage(sql, category, 1));
+    await time("category deep page", () => listCategoryPage(sql, category, 20));
     const selective = await searchPromptPage(sql, "zzuniquealpha", null, { trigram: true });
     if (!selective.prompts.length) throw new Error("selective search returned nothing");
     await time("search selective token", () => searchPromptPage(sql, "zzuniquealpha", null, { trigram: true }));

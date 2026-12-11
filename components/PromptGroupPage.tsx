@@ -25,7 +25,7 @@ export default function PromptGroupPage({ group, page, categories }: { group: Se
         <h1><span aria-hidden="true">{group.emoji} </span>{group.name} AI prompts</h1>
         <p className="muted" style={{ fontSize: 19 }}>{group.blurb}</p>
         <p>
-          Browse {formatExact(group.categories)} {group.name} prompt categories. Each one has 25 free prompts you can copy into ChatGPT, Claude or Gemini, and a 1,000-prompt pack for ₹999.
+          Browse {formatExact(group.categories)} {group.name} prompt categories. Every prompt is free to copy into ChatGPT, Claude or Gemini. No sign-up.
           {pageCount > 1 ? ` Page ${page} of ${pageCount}.` : ""}
         </p>
       </div>
@@ -36,7 +36,7 @@ export default function PromptGroupPage({ group, page, categories }: { group: Se
               <h3><span aria-hidden="true">{c.emoji} </span>{c.name}</h3>
               {c.caption ? <p className="muted" style={{ fontStyle: "italic" }}>{c.caption}</p> : null}
               {!isGenericBlurb(c.blurb) ? <p>{c.blurb}</p> : null}
-              <small className="muted">25 free prompts</small>
+              <small className="muted">{formatExact(c.promptCount)} prompts · free</small>
             </Link>
           </article>
         ))}

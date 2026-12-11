@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!loaded) notFound();
   const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);
   const counts = seoCounts(stats);
-  const freeN = floorFreeTotal(loaded.mine.freeSum);
+  const freeN = floorFreeTotal(loaded.mine.categories.reduce((n, c) => n + Number(c.promptCount), 0));
   const title = collectionTitle(loaded.def.titlePhrase, freeN);
   const description = collectionDescription(loaded.def.descPhrase, loaded.mine.categories.length);
   const image = { ...OG_IMAGE, alt: ogAlt(counts, liveCategories) };
@@ -87,7 +87,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
             <Link href={`/prompts/${c.slug}`} className="card-link">
               <h3><span aria-hidden="true">{c.emoji} </span>{c.name}</h3>
               {!isGenericBlurb(c.blurb) ? <p>{c.blurb}</p> : null}
-              <small className="muted">25 free prompts →</small>
+              <small className="muted">{formatExact(c.promptCount)} prompts · free</small>
             </Link>
           </article>
         ))}

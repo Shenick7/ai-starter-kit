@@ -65,11 +65,15 @@ export default function Terms() {
         See the <Link href="/sponsor">Advertise</Link> page for details.
       </p>
 
-      <h2 id="prompt-licence">Prompt packs: licence</h2>
+      <h2 id="prompt-licence">Prompt library: licence</h2>
       <p>
-        If you buy a prompt pack, you may use the prompts for your own personal and business
-        work. You may not resell the pack, share the pack file with others, or publish the
-        prompts as your own work.
+        The prompt library on this site is free to read and copy. You may use the prompts for
+        your own personal and business work. You may not resell the collection, publish the
+        prompts as your own work, or share a file of the library as a paid pack.
+      </p>
+      <p>
+        If you bought a prompt pack before the library was made free, you may use those prompts
+        the same way. That sale stays final. See the <Link href="/refund-policy">refund policy</Link>.
       </p>
 
       <h2>Changes</h2>
