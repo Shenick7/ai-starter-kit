@@ -33,8 +33,10 @@ Do not change or rotate the key without updating both the file and
 
 `lib/indexnow.ts` (`indexNowUrls()`) builds the list for one submission:
 
-- The fixed pages: `/world-record`, `/world-record/methodology`, `/press`,
-  `/about/shenick-jain`, `/prompts`.
+- The fixed pages: `/largest-ai-prompt-library`,
+  `/largest-ai-prompt-library/methodology`, `/press`,
+  `/about/shenick-jain`, `/prompts`, plus the old `/world-record` and
+  `/world-record/methodology` URLs so engines recrawl those permanent redirects.
 - Plus the category URLs (`/prompts/{slug}`) that changed in that day's
   revalidate, passed in by the caller.
 

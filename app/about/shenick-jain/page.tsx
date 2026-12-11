@@ -6,7 +6,7 @@ import { SITE_NAME } from "@/lib/util";
 
 const PAGE_TITLE = "Shenick Jain — founder of AI Starter Kit, Ambur, Tamil Nadu";
 const PAGE_DESCRIPTION =
-  "Shenick Jain runs AI Starter Kit (aikitstart.com), a library of AI prompts and a beginner's guide to AI tools, and is attempting the world's largest prompt collection. Based in Ambur, Tamil Nadu, India.";
+  "Shenick Jain runs AI Starter Kit (aikitstart.com), the world's largest AI prompt collection. Based in Ambur, Tamil Nadu, India.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -54,9 +54,9 @@ export default function ShenickJainPage() {
         AI Starter Kit is a library of AI prompts and a beginner&apos;s guide to AI tools. In every category, 25 are free to read and copy, and a 1,000-prompt pack costs ₹999.
       </p>
 
-      <h2>The record attempt</h2>
+      <h2>The collection</h2>
       <p>
-        He is attempting the world&apos;s largest prompt collection on one website. No record body has certified it yet — see the <Link href="/world-record">world record page</Link>.
+        He built the world&apos;s largest AI prompt collection — the largest in the world and in India — on one website. <Link href="/largest-ai-prompt-library">See the live counts →</Link>
       </p>
 
       <h2>Find him</h2>

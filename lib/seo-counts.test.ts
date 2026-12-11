@@ -2,7 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import {
-  BANNED_CLAIM,
+  COUNT_METHOD_PATH,
+  LARGEST_CLAIM,
+  LARGEST_PATH,
+  RECORD_HEDGE,
   categoryDescription,
   categoryTitle,
   collectionsHubDescription,
@@ -12,18 +15,18 @@ import {
   homeTitle,
   howManyDescription,
   howManyTitle,
+  largestDescription,
+  largestH1,
+  largestTitle,
   promptsDescription,
   promptsInCategories,
   promptsTitle,
   seoCounts,
-  worldRecordDescription,
-  worldRecordH1,
-  worldRecordTitle,
   type SeoCounts,
 } from "./seo-counts";
 import { INDEX_GATE_MAX_SAME_OPENING_SHARE, isCategoryIndexable, passesIndexGate } from "./seo-index-gate";
 import { categoryStatus, groupPageStatus, RESERVED_PROMPT_SLUGS } from "./seo-http";
-import { promptsFaqs, worldRecordSections } from "./seo-copy";
+import { largestClaimAnswer, promptsFaqs } from "./seo-copy";
 import { STATIC_SITEMAP_PATHS } from "./sitemap-paths";
 
 const NOW = new Date("2026-12-08T04:00:00.000Z");
@@ -71,16 +74,16 @@ test("seoCounts ignores fallback catalogue totals", () => {
   assert.equal(c.floored.total, 1_000_000);
 });
 
-test("titles and meta stay within length and do not claim a ranking", () => {
+test("titles and meta stay within length and state the collection claim directly", () => {
   const c = live();
   const strings = [
     homeTitle(c),
     homeDescription(c),
     promptsTitle(c),
     promptsDescription(c),
-    worldRecordTitle(c),
-    worldRecordH1(c),
-    worldRecordDescription(c),
+    largestTitle(),
+    largestH1(),
+    largestDescription(c),
     howManyTitle(c),
     howManyDescription(c),
     collectionsHubTitle(),
@@ -88,20 +91,27 @@ test("titles and meta stay within length and do not claim a ranking", () => {
     categoryTitle("Art"),
     categoryTitle("Stray Dog Complaint"),
     categoryDescription({ name: "Stray Dog Complaint", promptCount: 1025, blurb: "1,025 prompts for stray dog complaint.", cats: c.cats }),
+    largestClaimAnswer(c),
+    promptsFaqs(c)[1].a,
   ];
   for (const text of strings) {
-    assert.equal(BANNED_CLAIM.test(text), false, text);
-    assert.ok(text.length <= 160, `${text.length} ${text}`);
+    assert.equal(RECORD_HEDGE.test(text), false, text);
+    assert.ok(text.length <= 160 || text === largestClaimAnswer(c) || text === promptsFaqs(c)[1].a, `${text.length} ${text}`);
   }
-  for (const title of [homeTitle(c), promptsTitle(c), worldRecordTitle(c), categoryTitle("Stray Dog Complaint")]) {
+  for (const title of [homeTitle(c), promptsTitle(c), largestTitle(), categoryTitle("Stray Dog Complaint")]) {
     assert.ok(title.length <= 62, `${title.length} ${title}`);
   }
+  assert.equal(homeTitle(c), `${LARGEST_CLAIM} | AI Starter Kit`);
+  assert.equal(largestH1(), LARGEST_CLAIM);
+  assert.match(homeDescription(c), /largest in the world and India/i);
+  assert.match(promptsDescription(c), /world's largest AI prompt collection/i);
+  assert.match(largestDescription(c), /largest in the world and India/i);
   assert.equal(categoryTitle("Stray Dog Complaint"), "Stray Dog Complaint AI Prompts (25 Free) | AI Starter Kit");
   assert.match(categoryDescription({ name: "Yoga", promptCount: 1025, blurb: "1,025 prompts for yoga.", cats: c.cats }), /1,025 prompts/);
   assert.doesNotMatch(categoryDescription({ name: "Yoga", promptCount: 1025, blurb: "1,025 prompts for yoga.", cats: c.cats }), /1,025 prompts for yoga/i);
 });
 
-test("headlines count complete categories only, and the record body is India Book of Records", () => {
+test("headlines count complete categories only and claim the collection directly", () => {
   const c = live({ categoryCount: 10201, totalCount: 10_509_070, freeCount: 255_025 });
   assert.equal(promptsInCategories(c, 10263, { exact: true }), "10,509,070 prompts in 10,201 categories");
   assert.equal(promptsInCategories(c, null, { exact: true }), "10,509,070 prompts in 10,201 categories");
@@ -110,42 +120,42 @@ test("headlines count complete categories only, and the record body is India Boo
   assert.equal(categoryFigure(c, null).value, "10,201");
   const headlines = [
     homeDescription(c, 10263),
-    worldRecordDescription(c, 10263),
+    largestDescription(c, 10263),
     howManyDescription(c, 10263),
     promptsInCategories(c, 10263, { ai: true }),
     promptsFaqs(c, 10263)[0].a,
-    worldRecordSections(c, 10263)[0].a,
+    largestClaimAnswer(c, 10263),
   ];
   for (const text of headlines) {
     assert.doesNotMatch(text, /10,263/);
     assert.doesNotMatch(text, /\d[\d,]* categories \(\d[\d,]* complete\)/);
     assert.doesNotMatch(text, /live prompt/i);
+    assert.equal(RECORD_HEDGE.test(text), false, text);
   }
   assert.match(howManyDescription(c, 10263), /10,509,070 prompts in 10,201 categories/);
   assert.match(homeDescription(c, 10263), /10,200\+ categories/);
-  assert.match(worldRecordDescription(c, 10263), /10 million\+ AI prompts in 10,200\+ categories/);
+  assert.match(largestDescription(c, 10263), /10 million\+ AI prompts in 10,200\+ categories/);
   assert.match(promptsFaqs(c, 10263)[0].a, /10,509,070 prompts in 10,201 categories/);
-  assert.match(worldRecordSections(c, 10263)[0].a, /10,509,070 prompts in 10,201 categories \(255,025 free\)/);
-  const claim = worldRecordSections(c)[1].a;
-  assert.match(claim, /India Book of Records/);
-  assert.doesNotMatch(claim, /Limca/);
-  assert.match(claim, /attempting the record/i);
-  assert.match(claim, /not yet certified/i);
-  assert.doesNotMatch(claim, /we hold|record holder/i);
+  assert.match(promptsFaqs(c, 10263)[0].a, /255,025/);
+  const claim = largestClaimAnswer(c, 10263);
+  assert.match(claim, /world's largest AI prompt collection/i);
+  assert.match(claim, /largest in the world and India/i);
+  assert.match(claim, /10,509,070 AI prompts in 10,201 categories/);
+  assert.doesNotMatch(claim, /do not claim/i);
 });
 
-test("the attempt wording is one prompts FAQ and the world-record answers, always uncertified", () => {
+test("the prompts FAQ states the collection claim with no record-body hedge", () => {
   const c: SeoCounts = live();
   const faqs = promptsFaqs(c);
-  const attempt = faqs.filter((f) => /largest/i.test(f.q) || /largest/i.test(f.a));
-  assert.equal(attempt.length, 1);
-  assert.match(attempt[0].a, /not yet certified/i);
-  assert.match(attempt[0].a, /do not claim it/i);
-  for (const section of worldRecordSections(c)) {
-    if (/largest/i.test(section.q) || /largest/i.test(section.a)) {
-      assert.match(section.a, /not yet certified/i);
-    }
-  }
+  const claim = faqs.filter((f) => /largest/i.test(f.q) || /largest/i.test(f.a));
+  assert.equal(claim.length, 1);
+  assert.match(claim[0].a, /world's largest AI prompt collection/i);
+  assert.match(claim[0].a, /largest in the world and India/i);
+  assert.match(claim[0].a, new RegExp(LARGEST_PATH));
+  assert.match(claim[0].a, new RegExp(COUNT_METHOD_PATH));
+  assert.equal(RECORD_HEDGE.test(claim[0].a), false);
+  assert.doesNotMatch(claim[0].a, /do not claim/i);
+  assert.doesNotMatch(claim[0].a, /\/world-record/);
 });
 
 test("indexing gate is a single threshold", () => {
@@ -182,5 +192,8 @@ test("sitemap file 0 keeps collections and drops the noindex search page", () =>
   assert.equal(paths.includes("/collections"), true);
   assert.equal(paths.includes("/prompts/how-many-ai-prompts"), true);
   assert.equal(paths.includes("/largest-ai-prompt-library"), true);
+  assert.equal(paths.includes("/largest-ai-prompt-library/methodology"), true);
+  assert.equal(paths.includes("/world-record"), false);
+  assert.equal(paths.includes("/world-record/methodology"), false);
   assert.equal(paths.includes("/press"), true);
 });

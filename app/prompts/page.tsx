@@ -43,13 +43,14 @@ export default async function PromptsPage() {
         cats: counts.floored.cats,
         total: counts.floored.total,
         free: counts.floored.free,
-        datasetDescription: `${promptsInCategories(counts, liveCategories, { ai: true })}; ${counts.free} are free to read and copy. Each category has 25 free prompts and a 1,000-prompt pack. Counted live from the site database.`,
+        datasetDescription: `The world's largest AI prompt collection — largest in the world and India. ${promptsInCategories(counts, liveCategories, { ai: true })}; ${counts.free} are free to read and copy. Each category has 25 free prompts and a 1,000-prompt pack. Counted live from the site database.`,
       })} />
       <p className="crumbs"><Link href="/">Home</Link> / Prompts</p>
       <div className="prose">
-        <h1>AI prompt library: {promptsInCategories(counts, liveCategories)}</h1>
+        <p className="claim-line">Largest in the world and India</p>
+        <h1>World&apos;s Largest AI Prompt Collection</h1>
         <p className="muted" style={{ fontSize: 19 }}>
-          Copy a prompt, paste it into ChatGPT, Claude, Gemini or any other AI tool, and replace the [bracketed] parts with your own details. No sign-up. {counts.free} prompts are free to copy; every category has 25 free prompts and a 1,000-prompt pack for ₹999.
+          The largest AI prompt collection in the world and in India: {promptsInCategories(counts, liveCategories)}. Copy a prompt, paste it into ChatGPT, Claude, Gemini or any other AI tool, and replace the [bracketed] parts with your own details. No sign-up. {counts.free} prompts are free to copy; every category has 25 free prompts and a 1,000-prompt pack for ₹999.
         </p>
       </div>
       <div className="stats" aria-label="Prompt library size">

@@ -16,9 +16,8 @@ export const STATIC_SITEMAP_PATHS = [
   "/prompts/generator",
   "/prompts/how-many-ai-prompts",
   "/collections",
-  "/world-record",
   "/about/shenick-jain",
   "/press",
   "/largest-ai-prompt-library",
-  "/world-record/methodology",
+  "/largest-ai-prompt-library/methodology",
 ] as const;
