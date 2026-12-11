@@ -91,8 +91,19 @@ export function isGenericBlurb(blurb: string): boolean {
 
 const BRAND = " | AI Starter Kit";
 
-/** Exact claim used in titles. Body copy may add "largest in the world and India". */
-export const LARGEST_CLAIM = "World's Largest AI Prompt Collection";
+/**
+ * Claim used in titles, the h1 and the footer. It is qualified on purpose:
+ * "one of the world's largest" is backed by the dated comparison on the
+ * methodology page, where an unqualified "the world's largest" would not be.
+ */
+export const LARGEST_CLAIM = "One of the World's Largest Free AI Prompt Libraries";
+
+/** Body-copy version of the claim, for descriptions and blurbs. */
+export const LARGEST_LINE = "One of the world's largest free AI prompt libraries, by our count";
+/** Shorter claim for page titles, so they fit in search results with the brand. */
+export const TITLE_CLAIM = "One of the Largest Free AI Prompt Libraries";
+
+const LARGEST_LINE_SHORT = "One of the world's largest free AI prompt libraries";
 
 export const LARGEST_PATH = "/largest-ai-prompt-library";
 export const COUNT_METHOD_PATH = "/largest-ai-prompt-library/methodology";
@@ -103,14 +114,14 @@ function fit160(text: string, shorter: string): string {
 }
 
 export function homeTitle(_c: SeoCounts): string {
-  return `${LARGEST_CLAIM}${BRAND}`;
+  return `${TITLE_CLAIM}${BRAND}`;
 }
 
 export function homeDescription(c: SeoCounts, liveCategories: number | null = null): string {
   const span = promptsInCategories(c, liveCategories, { ai: true });
   return fit160(
-    `The world's largest AI prompt collection — largest in the world and India. ${span}. The entire library is free to copy.`,
-    `World's largest AI prompt collection, largest in the world and India. ${span}. Entire library is free.`,
+    `${LARGEST_LINE}. ${span}. The entire library is free to copy.`,
+    `${LARGEST_LINE_SHORT}. ${span}. Entire library is free.`,
   );
 }
 
@@ -122,18 +133,18 @@ export function homeHeroSubline(c: SeoCounts, liveCategories: number | null = nu
 }
 
 export function promptsTitle(_c: SeoCounts): string {
-  return `World's Largest AI Prompt Library${BRAND}`;
+  return `Free AI Prompts, One of the Largest Libraries${BRAND}`;
 }
 
 export function promptsDescription(c: SeoCounts): string {
   return fit160(
-    `The world's largest AI prompt collection, largest in the world and India. The entire library is free — copy any prompt into ChatGPT, Claude or Gemini. ${c.total} prompts.`,
-    `World's largest AI prompt collection, largest in the world and India. The entire library is free. ${c.total} prompts.`,
+    `${LARGEST_LINE}. The entire library is free — copy any prompt into ChatGPT, Claude or Gemini. ${c.total} prompts.`,
+    `${LARGEST_LINE_SHORT}. The entire library is free. ${c.total} prompts.`,
   );
 }
 
 export function libraryBlurb(c: SeoCounts, liveCategories: number | null = null): string {
-  return `The world's largest AI prompt collection — largest in the world and India. ${promptsInCategories(c, liveCategories, { ai: true })}. The entire library is free to copy.`;
+  return `${LARGEST_LINE}. ${promptsInCategories(c, liveCategories, { ai: true })}. The entire library is free to copy.`;
 }
 
 export function categoryTitle(name: string): string {
@@ -202,7 +213,7 @@ export function collectionsHubDescription(c: SeoCounts): string {
 }
 
 export function largestTitle(): string {
-  return `${LARGEST_CLAIM}${BRAND}`;
+  return `${TITLE_CLAIM}${BRAND}`;
 }
 
 export function largestH1(): string {
@@ -212,8 +223,8 @@ export function largestH1(): string {
 export function largestDescription(c: SeoCounts, liveCategories: number | null = null): string {
   const span = promptsInCategories(c, liveCategories, { ai: true });
   return fit160(
-    `The world's largest AI prompt collection — largest in the world and India. ${span}. Counted live from our database.`,
-    `World's largest AI prompt collection, largest in the world and India. ${span}.`,
+    `${LARGEST_LINE}. ${span}. Counted live from our database.`,
+    `${LARGEST_LINE_SHORT}. ${span}.`,
   );
 }
 
@@ -224,8 +235,8 @@ export function howManyTitle(c: SeoCounts): string {
 export function howManyDescription(c: SeoCounts, liveCategories: number | null = null): string {
   const span = promptsInCategories(c, liveCategories, { exact: true });
   return fit160(
-    `World's largest AI prompt collection, largest in the world and India. ${span}. The entire library is free, as of ${c.asOf}.`,
-    `World's largest AI prompt collection. ${span}. Entire library is free, as of ${c.asOf}.`,
+    `${LARGEST_LINE_SHORT}. ${span}. The entire library is free, as of ${c.asOf}.`,
+    `${span}. Entire library is free, as of ${c.asOf}.`,
   );
 }
 
@@ -247,5 +258,5 @@ export const RECORD_HEDGE =
 export const OG_IMAGE = { url: "/prompts/opengraph-image", width: 1200, height: 630 } as const;
 
 export function ogAlt(c: SeoCounts, liveCategories: number | null = null): string {
-  return `World's Largest AI Prompt Collection: ${promptsInCategories(c, liveCategories, { ai: true })}. Largest in the world and India.`;
+  return `${LARGEST_CLAIM}: ${promptsInCategories(c, liveCategories, { ai: true })}, free to copy.`;
 }

@@ -10,7 +10,7 @@ import { getSeoStats } from "@/lib/seo-stats";
 export const revalidate = 300;
 
 const PAGE_TITLE = "Press and media";
-const PAGE_DESCRIPTION = "Press information for AI Starter Kit, the world's largest AI prompt collection: who runs the site, the live size of the library, and how to get in touch.";
+const PAGE_DESCRIPTION = "Press information for AI Starter Kit, one of the world's largest free AI prompt libraries: who runs the site, the live size of the library, and how to get in touch.";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -45,7 +45,7 @@ export default async function PressPage() {
 
       <h2>Boilerplate</h2>
       <p>
-        AI Starter Kit (<a href={SITE_URL}>aikitstart.com</a>) is the world&apos;s largest AI prompt collection, and the largest in the world and in India. It holds {promptsInCategories(counts, liveCategories, { ai: true })} on one website, counted live from the site database, and is run by Shenick Jain from Ambur, Tamil Nadu, India. The entire library is free to read and copy into ChatGPT, Claude, Gemini, Grok or any other AI tool. No sign-up and no payment. The site also helps beginners pick their first AI tool for a task, with plain-English steps.
+        AI Starter Kit (<a href={SITE_URL}>aikitstart.com</a>) is, by our count, one of the world&apos;s largest free AI prompt libraries. It holds {promptsInCategories(counts, liveCategories, { ai: true })} on one website, counted live from the site database, and is run by Shenick Jain from Ambur, Tamil Nadu, India. The entire library is free to read and copy into ChatGPT, Claude, Gemini, Grok or any other AI tool. No sign-up and no payment. The site also helps beginners pick their first AI tool for a task, with plain-English steps.
       </p>
 
       <h2>Key stats</h2>
@@ -57,7 +57,7 @@ export default async function PressPage() {
       </div>
       {counts.ok ? <p>Live counts, as of {counts.asOf}.</p> : null}
       <p>
-        How the numbers are counted: <Link href="/largest-ai-prompt-library">World&apos;s largest collection — live counts →</Link>
+        How the numbers are counted: <Link href="/largest-ai-prompt-library">Live counts and how we compare →</Link>
       </p>
       <p>
         Browse the library: <Link href="/prompts">all prompt categories</Link> and <Link href="/collections">collections by use case</Link>.

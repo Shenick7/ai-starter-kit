@@ -53,8 +53,8 @@ export default async function Home() {
       <JsonLd data={websiteJsonLd(libraryBlurb(counts, liveCategories))} />
       <JsonLd data={itemListJsonLd(picks.map((t) => ({ name: t.name, url: `${SITE_URL}/tools/${t.slug}` })))} />
       <section className="hero">
-        <p className="claim-line">Largest in the world & India · 100% Free</p>
-        <h1>World&apos;s Largest AI Prompt Collection</h1>
+        <p className="claim-line">By our count · 100% Free</p>
+        <h1>One of the World&apos;s Largest Free AI Prompt Libraries</h1>
         <p className="lede">{homeHeroSubline(counts, liveCategories)}</p>
         <form className="search" action="/search" role="search">
           <input name="q" placeholder="Describe your task, e.g. “write an email to my boss”" aria-label="Describe your task" />

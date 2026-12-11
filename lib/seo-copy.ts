@@ -1,3 +1,4 @@
+import { COMPARED_ON } from "./prompt-site-comparison";
 import { COUNT_METHOD_PATH, LARGEST_PATH, promptsInCategories, type SeoCounts } from "./seo-counts";
 
 export type Qa = { q: string; a: string };
@@ -7,10 +8,10 @@ export function largestClaimAnswer(c: SeoCounts, liveCategories: number | null =
   const span = c.ok
     ? `As of ${c.asOf}, ${promptsInCategories(c, liveCategories, { exact: true, ai: true })}.`
     : `${promptsInCategories(c, liveCategories, { ai: true })}.`;
-  return `Yes. AI Starter Kit is the world's largest AI prompt collection, and the largest in the world and India. ${span} The live counts are the proof: complete categories and prompts are read from our database after duplicates are removed.`;
+  return `It is one of the world's largest free AI prompt libraries. ${span} That is more than any other prompt collection in our comparison, where each other figure is that site's own published claim as of ${COMPARED_ON}. No outside body has checked our count yet. Complete categories and prompts are read live from our database after duplicates are removed.`;
 }
 
-/** Visible FAQ on /prompts. The second answer states the collection claim directly. */
+/** Visible FAQ on /prompts. The second answer states the qualified collection claim. */
 export function promptsFaqs(c: SeoCounts, liveCategories: number | null = null): Qa[] {
   const span = promptsInCategories(c, liveCategories, { exact: c.ok });
   const howMany = c.ok
@@ -20,7 +21,7 @@ export function promptsFaqs(c: SeoCounts, liveCategories: number | null = null):
     { q: "How many AI prompts are in the library?", a: howMany },
     {
       q: "Is this the world's largest AI prompt collection?",
-      a: `${largestClaimAnswer(c, liveCategories)} See the live counts (${LARGEST_PATH}) and how we count (${COUNT_METHOD_PATH}).`,
+      a: `${largestClaimAnswer(c, liveCategories)} See the live counts (${LARGEST_PATH}) and how we count and compare (${COUNT_METHOD_PATH}).`,
     },
     {
       q: "Are the prompts really free?",

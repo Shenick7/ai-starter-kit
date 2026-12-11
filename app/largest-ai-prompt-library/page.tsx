@@ -45,7 +45,7 @@ export default async function LargestPage() {
   const exactSpan = promptsInCategories(counts, liveCategories, { exact: true, ai: true });
   const asOf = counts.ok ? ` as of ${counts.asOf}` : "";
   const description = largestDescription(counts, liveCategories);
-  const citation = `${SITE_NAME} — the world's largest AI prompt collection, largest in the world and India. ${exactSpan}${asOf}. ${PAGE_URL}`;
+  const citation = `${SITE_NAME} — one of the world's largest free AI prompt libraries, by its own count. ${exactSpan}${asOf}. ${PAGE_URL}`;
 
   const faqs = [
     {
@@ -53,7 +53,7 @@ export default async function LargestPage() {
       a: `${exactSpan}${asOf}. The entire library is free to read and copy. The count is read live from our database.`,
     },
     {
-      q: "Is AI Starter Kit the world's largest AI prompt collection?",
+      q: "Is AI Starter Kit the largest AI prompt collection?",
       a: largestClaimAnswer(counts, liveCategories),
     },
     {
@@ -72,7 +72,7 @@ export default async function LargestPage() {
 
   const crumbs = [
     { name: "Home", url: SITE_URL },
-    { name: "World's largest collection", url: PAGE_URL },
+    { name: "Live counts", url: PAGE_URL },
   ];
 
   return (
@@ -107,11 +107,11 @@ export default async function LargestPage() {
       />
       <JsonLd data={faqJsonLd(faqs)} />
 
-      <p className="crumbs"><Link href="/">Home</Link> / World&apos;s largest collection</p>
-      <p className="claim-line">Largest in the world and India</p>
+      <p className="crumbs"><Link href="/">Home</Link> / Live counts</p>
+      <p className="claim-line">By our count · 100% Free</p>
       <h1>{largestH1()}</h1>
       <p className="muted" style={{ fontSize: 19 }}>
-        The largest AI prompt collection in the world and in India. {promptsInCategories(counts, liveCategories, { ai: true })}, on one website. The live counts below are the proof.
+        {promptsInCategories(counts, liveCategories, { ai: true })}, on one website. That is more than any other prompt site in <Link href={COUNT_METHOD_PATH}>our comparison</Link>.
       </p>
 
       <div className="stats" aria-label="Live prompt library size">
@@ -120,7 +120,7 @@ export default async function LargestPage() {
         <div className="stat"><b>100%</b><span>free to copy</span></div>
         <div className="stat"><b>₹0</b><span>no pack to buy</span></div>
       </div>
-      {counts.ok ? <p className="muted">Live counts, as of {counts.asOf}. These figures are why this is the world&apos;s largest AI prompt collection.</p> : null}
+      {counts.ok ? <p className="muted">Live counts, as of {counts.asOf}. Other sites&apos; figures are their own published claims; no outside body has checked our count yet.</p> : null}
 
       <h2>How we count</h2>
       <p>{PROMPT_DEFINITION}</p>

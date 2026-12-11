@@ -22,8 +22,8 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "World's Largest AI Prompt Collection | AI Starter Kit", template: `%s | ${SITE_NAME}` },
-  description: "The world's largest AI prompt collection — largest in the world and India. Free AI prompts to copy, plus beginner-friendly AI tools sorted by task.",
+  title: { default: "One of the Largest Free AI Prompt Libraries | AI Starter Kit", template: `%s | ${SITE_NAME}` },
+  description: "One of the world's largest free AI prompt libraries, by our count. Free AI prompts to copy, plus beginner-friendly AI tools sorted by task.",
   authors: [{ name: "Shenick Jain", url: "https://x.com/Shenick_7" }],
   creator: "Shenick Jain",
   openGraph: { type: "website", siteName: SITE_NAME, url: SITE_URL },
@@ -48,7 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </div></header>
         <main className="wrap">{children}</main>
         <footer className="ft"><div className="wrap">
-          <div><b>World&apos;s Largest AI Prompt Collection</b> — the largest in the world and India. <Link href="/largest-ai-prompt-library">Live counts</Link>.</div>
+          <div><b>One of the World&apos;s Largest Free AI Prompt Libraries</b>, by our count. <Link href="/largest-ai-prompt-library">Live counts</Link> · <Link href="/largest-ai-prompt-library/methodology">How we compare</Link>.</div>
           <div>© {new Date().getFullYear()} {SITE_NAME}. Free-plan info is checked against each tool&apos;s own pricing page; plans change, so always confirm before paying.</div>
           <div className="row"><Link href="/learn">Learn</Link><Link href="/tools">All tools</Link><Link href="/prompts">Prompts</Link><Link href="/open-source">Open source</Link><Link href="/collections">Collections</Link><Link href="/largest-ai-prompt-library">Largest collection</Link><Link href="/compare">Compare</Link><Link href="/submit">Submit a tool</Link><Link href="/sponsor">Advertise</Link><Link href="/contact">Contact</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refund-policy">Refund policy</Link></div>
           <div className="row">Popular prompts: {FOOTER_COLLECTION_SLUGS.map((slug) => {
