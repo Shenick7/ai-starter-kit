@@ -25,7 +25,7 @@ test("homepage states the claim once in the hero and keeps the routes crawlable"
   assert.match(page, /By our count · 100% Free/);
   assert.match(page, /<h1>Largest Free AI Prompt Library We&apos;ve Found<\/h1>/);
   assert.doesNotMatch(page, /World&apos;s Largest|largest in the world/i);
-  assert.equal(page.split("World").length - 1, 1);
+  assert.equal(page.split("Largest Free AI Prompt Library").length - 1, 1);
   assert.match(page, /homeHeroSubline\(counts, liveCategories\)/);
   assert.match(page, /href="\/largest-ai-prompt-library"/);
   assert.match(page, /Open Source, API & MCP/);
