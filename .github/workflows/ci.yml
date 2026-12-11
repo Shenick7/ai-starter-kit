@@ -24,7 +24,7 @@ jobs:
       - name: Ingest gate unit tests
         run: npx tsx scripts/check-ingest-gate.ts
       - name: Ingest and replacement unit tests
-        run: npx tsx --conditions=react-server --test lib/ingest-core.test.ts lib/replace-quality.test.ts lib/seo-counts.test.ts lib/category-requests.test.ts lib/retired-count.test.ts lib/priority-content.test.ts lib/ai-launch.test.ts lib/prompt-paging.test.ts lib/prompt-db.test.ts lib/category-pdf.test.ts lib/open-feed.test.ts lib/mcp.test.ts lib/open-surface.test.ts lib/home-page.test.ts lib/prompt-guides.test.ts
+        run: npx tsx --conditions=react-server --test lib/ingest-core.test.ts lib/replace-quality.test.ts lib/seo-counts.test.ts lib/category-requests.test.ts lib/retired-count.test.ts lib/priority-content.test.ts lib/ai-launch.test.ts lib/prompt-paging.test.ts lib/prompt-db.test.ts lib/category-pdf.test.ts lib/open-feed.test.ts lib/mcp.test.ts lib/open-surface.test.ts lib/home-page.test.ts lib/prompt-guides.test.ts lib/saved-prompts.test.ts
       - name: Build
         run: npm run build
       - name: Prompt pages and sitemap logic
