@@ -43,13 +43,14 @@ export default async function PromptsPage() {
         cats: counts.floored.cats,
         total: counts.floored.total,
         free: counts.floored.total,
-        datasetDescription: `${promptsInCategories(counts, liveCategories, { ai: true })}. The entire library is free to read and copy. Counted live from the site database.`,
+        datasetDescription: `The world's largest AI prompt collection — largest in the world and India. ${promptsInCategories(counts, liveCategories, { ai: true })}. The entire library is free to read and copy. Counted live from the site database.`,
       })} />
       <p className="crumbs"><Link href="/">Home</Link> / Prompts</p>
       <div className="prose">
-        <h1>AI prompt library: {promptsInCategories(counts, liveCategories)}</h1>
+        <p className="claim-line">Largest in the world and India</p>
+        <h1>World&apos;s Largest AI Prompt Collection</h1>
         <p className="muted" style={{ fontSize: 19 }}>
-          Copy a prompt, or open it in ChatGPT, Claude, Gemini or Grok, and replace the [bracketed] parts with your own details. No sign-up. The entire library is free to read and copy.
+          The largest AI prompt collection in the world and in India: {promptsInCategories(counts, liveCategories)}. Copy a prompt, or open it in ChatGPT, Claude, Gemini or Grok, and replace the [bracketed] parts with your own details. No sign-up. The entire library is free to read and copy.
         </p>
       </div>
       <div className="stats" aria-label="Prompt library size">

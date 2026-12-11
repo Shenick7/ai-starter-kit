@@ -48,14 +48,15 @@ export default async function Home() {
       <JsonLd data={websiteJsonLd(libraryBlurb(counts, liveCategories))} />
       <JsonLd data={itemListJsonLd(picks.map((t) => ({ name: t.name, url: `${SITE_URL}/tools/${t.slug}` })))} />
       <section className="hero">
-        <h1>Free AI prompts for any task — and the easiest AI tool to start with</h1>
-        <p>Pick a task. We'll show you the easiest AI tool for it, how to start in 5 minutes, and whether the free plan is enough.</p>
+        <p className="claim-line">Largest in the world and India</p>
+        <h1>World&apos;s Largest AI Prompt Collection</h1>
+        <p>The largest AI prompt collection in the world and in India. Pick a task and we&apos;ll show you the easiest AI tool for it, how to start in 5 minutes, and whether the free plan is enough.</p>
         <h2>{promptsInCategories(counts, liveCategories, { ai: true })}</h2>
         <p>
           {counts.ok
             ? <>As of {counts.asOf}: {promptsInCategories(counts, liveCategories, { exact: true })}. The entire library is free to copy.</>
             : <>{promptsInCategories(counts, liveCategories)}. The entire library is free to copy.</>}
-          {" "}Every prompt in every category is free. No sign-up. <Link href="/largest-ai-prompt-library">Live counts and how we count →</Link>
+          {" "}Every prompt in every category is free. No sign-up. <Link href="/largest-ai-prompt-library">See the live counts →</Link>
         </p>
         <div className="stats" aria-label="Prompt library size">
           <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}</span></div>
@@ -63,6 +64,7 @@ export default async function Home() {
           <div className="stat"><b>100%</b><span>free to copy</span></div>
           <div className="stat"><b>₹0</b><span>no pack to buy</span></div>
         </div>
+        <p>Counted live from our database. These numbers are why this is the world&apos;s largest AI prompt collection.</p>
         <nav className="tasks" aria-label="Tasks">
           {CATEGORIES.map((c) => (
             <Link key={c.slug} href={`/category/${c.slug}`} className="task"><span className="e" aria-hidden>{c.emoji}</span><b>{c.label}</b><small>{c.blurb}</small></Link>

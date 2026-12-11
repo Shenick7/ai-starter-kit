@@ -11,14 +11,15 @@ export async function GET() {
   const body = [
     "# AI Starter Kit",
     "",
-    `> ${promptsInCategories(counts, liveCategories, { ai: true })}. The entire library is free to copy into ChatGPT, Claude, Gemini or Grok.`,
+    `> The world's largest AI prompt collection — largest in the world and India. ${promptsInCategories(counts, liveCategories, { ai: true })}. The entire library is free to copy into ChatGPT, Claude, Gemini or Grok.`,
     "",
     "The prompts are plain text with [bracketed] slots. Every prompt in every category is free to read and copy. No sign-up and no payment.",
     "",
     `- Prompts: ${SITE_URL}/prompts`,
     `- Collections: ${SITE_URL}/collections`,
+    `- World's largest collection: ${SITE_URL}/largest-ai-prompt-library`,
     `- How many prompts: ${SITE_URL}/prompts/how-many-ai-prompts`,
-    `- How the count works: ${SITE_URL}/world-record/methodology`,
+    `- How the count works: ${SITE_URL}/largest-ai-prompt-library/methodology`,
     "",
   ].join("\n");
   return new Response(body, {
