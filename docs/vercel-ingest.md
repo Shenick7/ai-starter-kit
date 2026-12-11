@@ -157,11 +157,13 @@ batch.
 
 ## Serverless constraints
 
-- **Timeout (`maxDuration = 60`).** Both the route and the cron set
-  `maxDuration = 60` (Vercel Pro allows up to 300). One batch is one
-  transaction and fits comfortably in 60s. If an invocation times out,
-  the caller (or the next cron run) retries with the SAME `batch_id`;
-  idempotency makes the retry safe.
+- **Timeout.** The POST route sets `maxDuration = 60`. The ingest cron
+  sets `maxDuration = 300` (Vercel Pro allows up to 300) so a category
+  swap can use its 120s `statement_timeout` and still return. A normal
+  batch keeps a 20s `statement_timeout` inside its transaction. If an
+  invocation times out, the caller (or the next cron run) retries with
+  the SAME `batch_id`; a swap retries with the SAME `replace_run_id`.
+  Idempotency makes either retry safe.
 - **Connections.** Both use the app's pooled client (`lib/db.ts sql()`),
   which prefers the pooled `DATABASE_URL` (host contains "pooler"), caps
   at `PG_MAX` (default 3) connections per instance, sets

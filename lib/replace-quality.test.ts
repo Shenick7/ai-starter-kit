@@ -271,6 +271,7 @@ test("a failed quality check marks the run failed and does not touch live rows",
     if (text.includes("set local statement_timeout") || text.includes("pg_advisory_xact_lock")) return [];
     if (text.includes("from prompt_replacements")) return staged;
     if (text.includes("select name from prompt_categories")) return [{ name: "Yoga" }];
+    if (text.includes("from prompts")) return [];
     if (text.includes("status = 'failed'")) return [];
     throw new Error(`unexpected query: ${text}`);
   });
@@ -294,10 +295,14 @@ test("a finished staged set swaps in one transaction and does not lower prompt_c
     if (text.includes("for update")) return [openRun];
     if (text.includes("from prompt_replacement_runs where replace_run_id") && !text.includes("status = 'swapped'")) return [openRun];
     if (text.includes("set local statement_timeout") || text.includes("pg_advisory_xact_lock")) return [];
+    if (text.includes("prompt_lsh_prompt_id_idx")) return [];
     if (text.includes("as hit")) return [];
     if (text.includes("from prompt_replacements")) return staged;
     if (text.includes("select name from prompt_categories")) return [{ name: "Yoga" }];
     if (text.includes("as cache")) return [{ n: 1025, cache: 1025 }];
+    if (text.includes("not (public_id = any")) return staged.map((row) => ({ id: row.id, minhash: row.minhash }));
+    if (text.includes("where public_id = any")) return [];
+    if (text.includes("retired_reason") && text.includes("from prompts")) return [];
     if (text.includes("set retired = true")) return staged.map((row) => ({ id: row.id }));
     if (text.includes("insert into prompts")) return inserted;
     if (text.includes("insert into prompt_lsh") || text.includes("delete from prompt_lsh")) return [];
@@ -329,6 +334,11 @@ test("a finished staged set swaps in one transaction and does not lower prompt_c
   assert.ok(quota);
   assert.match(quota, /greatest\(category_quota\.next_n, 1026\)/);
   assert.doesNotMatch(quota, /next_n = 1\b/);
+  assert.ok(calls.some((sqlText) => sqlText.includes("set local statement_timeout = '120s'")));
+  assert.ok(calls.some((sqlText) => sqlText.includes("content_hash = any(array(select decode")));
+  assert.ok(calls.some((sqlText) => sqlText.includes("l.band = x.band and l.bucket = x.bucket and l.prompt_id = x.prompt_id")));
+  assert.equal(calls.some((sqlText) => sqlText.includes("join prompt_replacements")), false);
+  assert.equal(calls.some((sqlText) => sqlText.includes("delete from prompt_lsh where prompt_id = any")), false);
 });
 
 function stageBody(i: number): string {
@@ -382,16 +392,142 @@ test("a short insert rolls back instead of leaving a half swap", async () => {
     if (text.includes("for update")) return [openRun];
     if (text.includes("from prompt_replacement_runs where replace_run_id")) return [openRun];
     if (text.includes("set local statement_timeout") || text.includes("pg_advisory_xact_lock")) return [];
+    if (text.includes("prompt_lsh_prompt_id_idx")) return [];
     if (text.includes("as hit")) return [];
     if (text.includes("from prompt_replacements")) return staged;
     if (text.includes("select name from prompt_categories")) return [{ name: "Yoga" }];
     if (text.includes("as cache")) return [{ n: 1025, cache: 1025 }];
+    if (text.includes("not (public_id = any")) return staged.map((row) => ({ id: row.id, minhash: row.minhash }));
+    if (text.includes("where public_id = any")) return [];
+    if (text.includes("retired_reason") && text.includes("from prompts")) return [];
     if (text.includes("set retired = true")) return staged.map((row) => ({ id: row.id }));
     if (text.includes("insert into prompts")) return [{ id: "1", public_id: "yoga-r11111111-00001" }];
     throw new Error(`unexpected query: ${text}`);
   });
   await assert.rejects(() => finishReplacementRun(sql, RUN), /swap-insert-mismatch/);
   assert.equal(committed.value, false);
+});
+
+function stringArrays(values: unknown[]): string[][] {
+  return values.filter((value): value is string[] => Array.isArray(value) && value.length > 0 && value.every((item) => typeof item === "string"));
+}
+
+test("a timed-out swap retries on the same run without inserting rows that are already live", async () => {
+  const staged = stagedSet(diverseBody);
+  let already: string[] = [];
+  let insertedIds: string[] = [];
+  const { sql, calls, committed } = track((text, values) => {
+    if (text.includes("for update")) return [openRun];
+    if (text.includes("from prompt_replacement_runs where replace_run_id") && !text.includes("status = 'swapped'")) return [openRun];
+    if (text.includes("set local statement_timeout") || text.includes("pg_advisory_xact_lock")) return [];
+    if (text.includes("prompt_lsh_prompt_id_idx")) return [];
+    if (text.includes("as hit")) return [];
+    if (text.includes("from prompt_replacements")) return staged;
+    if (text.includes("select name from prompt_categories")) return [{ name: "Yoga" }];
+    if (text.includes("not (public_id = any")) {
+      return Array.from({ length: 625 }, (_, index) => ({ id: String(10000 + index), minhash: [1n, 2n] }));
+    }
+    if (text.includes("where public_id = any")) {
+      const ids = stringArrays(values)[0] || [];
+      already = ids.slice(0, 400);
+      return already.map((public_id, index) => ({ id: String(8000 + index), public_id, minhash: [1n, 2n] }));
+    }
+    if (text.includes("retired_reason") && text.includes("from prompts")) {
+      return Array.from({ length: 400 }, (_, index) => ({ id: String(index + 1), minhash: [1n, 2n] }));
+    }
+    if (text.includes("set retired = true")) {
+      const ids = stringArrays(values)[0] || [];
+      return ids.map((id) => ({ id }));
+    }
+    if (text.includes("insert into prompts")) {
+      insertedIds = stringArrays(values).find((ids) => ids.some((id) => id.includes("-r"))) || [];
+      return insertedIds.map((public_id, index) => ({ id: String(30000 + index), public_id }));
+    }
+    if (text.includes("insert into prompt_lsh") || text.includes("delete from prompt_lsh")) return [];
+    if (text.includes("count(*) filter (where is_free)") && text.includes("from prompts")) return [{ n: 1025, f: 25 }];
+    if (text.includes("update prompt_categories")) return [];
+    if (text.includes("category_quota")) return [];
+    if (text.includes("status = 'swapped'")) return [];
+    throw new Error(`unexpected query: ${text}`);
+  });
+  const outcome = await finishReplacementRun(sql, RUN);
+  assert.equal(outcome.swap, "swapped");
+  assert.equal(committed.value, true);
+  assert.equal(already.length, 400);
+  assert.equal(insertedIds.length, 625);
+  const taken = new Set(already);
+  assert.equal(insertedIds.some((id) => taken.has(id)), false);
+  const retired = calls.find((sqlText) => sqlText.includes("set retired = true"));
+  assert.ok(retired);
+  assert.match(retired, /id = any/);
+});
+
+test("a swap whose rows are already live only marks the run swapped", async () => {
+  const staged = stagedSet(diverseBody);
+  const { sql, calls, committed } = track((text, values) => {
+    if (text.includes("for update")) return [openRun];
+    if (text.includes("from prompt_replacement_runs where replace_run_id") && !text.includes("status = 'swapped'")) return [openRun];
+    if (text.includes("set local statement_timeout") || text.includes("pg_advisory_xact_lock")) return [];
+    if (text.includes("prompt_lsh_prompt_id_idx")) return [{ ok: 1 }];
+    if (text.includes("as hit")) return [];
+    if (text.includes("from prompt_replacements")) return staged;
+    if (text.includes("select name from prompt_categories")) return [{ name: "Yoga" }];
+    if (text.includes("not (public_id = any")) return [];
+    if (text.includes("where public_id = any")) {
+      const ids = stringArrays(values)[0] || [];
+      return ids.map((public_id, index) => ({ id: String(7000 + index), public_id, minhash: [3n, 4n] }));
+    }
+    if (text.includes("retired_reason") && text.includes("from prompts")) {
+      return Array.from({ length: 1025 }, (_, index) => ({ id: String(index + 1), minhash: [3n, 4n] }));
+    }
+    if (text.includes("set retired = true") || text.includes("insert into prompts")) {
+      throw new Error(`must not write prompts again: ${text}`);
+    }
+    if (text.includes("delete from prompt_lsh where prompt_id = any")) return [];
+    if (text.includes("insert into prompt_lsh") || text.includes("delete from prompt_lsh")) return [];
+    if (text.includes("count(*) filter (where is_free)") && text.includes("from prompts")) return [{ n: 1025, f: 25 }];
+    if (text.includes("update prompt_categories")) return [];
+    if (text.includes("category_quota")) return [];
+    if (text.includes("status = 'swapped'")) return [];
+    throw new Error(`unexpected query: ${text}`);
+  });
+  const outcome = await finishReplacementRun(sql, RUN);
+  assert.equal(outcome.swap, "swapped");
+  assert.equal(committed.value, true);
+  assert.ok(calls.some((sqlText) => sqlText.includes("delete from prompt_lsh where prompt_id = any")));
+  assert.equal(calls.some((sqlText) => sqlText.includes("l.band = x.band")), false);
+  assert.equal(calls.some((sqlText) => sqlText.includes("insert into prompts")), false);
+  assert.equal(calls.some((sqlText) => sqlText.includes("set retired = true")), false);
+});
+
+test("calling finishReplacementRun on an already swapped run does not touch prompts", async () => {
+  const { sql, calls } = track((text) => {
+    if (text.includes("from prompt_replacement_runs")) {
+      return [{ ...openRun, status: "swapped" }];
+    }
+    throw new Error(`unexpected query: ${text}`);
+  });
+  const outcome = await finishReplacementRun(sql, RUN);
+  assert.equal(outcome.swap, "swapped");
+  assert.equal(calls.some((sqlText) => sqlText.includes("insert into prompts") || sqlText.includes("set retired")), false);
+});
+
+test("swap timeout budget and the prompt_id index migration are explicit", () => {
+  const src = readFileSync(new URL("./replace-batch.ts", import.meta.url), "utf8");
+  const fn = src.slice(src.indexOf("export async function finishReplacementRun"), src.indexOf("export async function processReplaceBatch"));
+  assert.match(fn, /set local statement_timeout = '120s'/);
+  assert.doesNotMatch(fn, /statement_timeout = '20s'/);
+  assert.match(fn, /on conflict \(public_id\) do nothing/);
+  const migration = readFileSync(new URL("../scripts/migrate-swap-indexes.sql", import.meta.url), "utf8");
+  assert.match(migration, /create index concurrently if not exists prompt_lsh_prompt_id_idx/);
+  assert.match(migration, /on prompt_lsh \(prompt_id\)/);
+  assert.doesNotMatch(migration, /^\s*begin\s*;/im);
+  const route = readFileSync(new URL("../app/api/admin/replacements/route.ts", import.meta.url), "utf8");
+  assert.match(route, /export const maxDuration = 300/);
+  assert.match(route, /export async function POST/);
+  assert.match(route, /finishReplacementRun/);
+  const cron = readFileSync(new URL("../app/api/cron/ingest/route.ts", import.meta.url), "utf8");
+  assert.match(cron, /export const maxDuration = 300/);
 });
 
 test("repick dry run returns before and after and writes nothing", async () => {
