@@ -24,7 +24,7 @@ import {
   seoCounts,
   type SeoCounts,
 } from "./seo-counts";
-import { INDEX_GATE_MAX_SAME_OPENING_SHARE, isCategoryIndexable, passesIndexGate } from "./seo-index-gate";
+import { HAND_CHECKED_SLUGS, INDEX_GATE_MAX_SAME_OPENING_SHARE, isCategoryIndexable, isHandWrittenCategory, passesIndexGate } from "./seo-index-gate";
 import { categoryStatus, groupPageStatus, RESERVED_PROMPT_SLUGS } from "./seo-http";
 import { largestClaimAnswer, promptsFaqs } from "./seo-copy";
 import { STATIC_SITEMAP_PATHS } from "./sitemap-paths";
@@ -167,9 +167,20 @@ test("indexing gate is a single threshold", () => {
   assert.equal(passesIndexGate({ freeCount: 25, sameOpeningShare: 0.72 }), false);
   assert.equal(passesIndexGate({ freeCount: 19, sameOpeningShare: 0 }), false);
   assert.equal(passesIndexGate({ freeCount: 25, sameOpeningShare: Number.NaN }), false);
-  assert.equal(isCategoryIndexable(25, null), true);
-  assert.equal(isCategoryIndexable(10, null), false);
-  assert.equal(isCategoryIndexable(25, 0.97), false);
+  assert.equal(isCategoryIndexable("business", 25, null), true);
+  assert.equal(isCategoryIndexable("business", 10, null), false);
+  assert.equal(isCategoryIndexable("business", 25, 0.97), false);
+});
+
+test("only hand-written categories can be indexed", () => {
+  assert.equal(isHandWrittenCategory("business"), true);
+  assert.equal(isHandWrittenCategory("travel"), true);
+  // Template-built categories stay noindex whatever their opening share.
+  assert.equal(HAND_CHECKED_SLUGS.includes("bread-business"), false);
+  assert.equal(isHandWrittenCategory("bread-business"), false);
+  assert.equal(isCategoryIndexable("bread-business", 25, 0), false);
+  assert.equal(isCategoryIndexable("bread-business", 25, null), false);
+  assert.equal(isCategoryIndexable("marwari-language", 25, 0.1), false);
 });
 
 test("unknown and non-lowercase categories are 404s", () => {

@@ -88,3 +88,22 @@ to 3 in 4 free prompts open identically.
   re-checked against the new audit before the gate is switched on.
 - The gate is a proposal. It does not change any page, sitemap, or
   robots rule until Shenick says OK and a separate PR implements it.
+
+## Update, 11 Dec 2026: hand-written categories only
+
+The library grew from 1,100 to over 10,000 categories, most of them built
+from templates. Spot checks found prompts that read badly (for example a
+bakery prompt that ends "offer a Jain food option with it"), and the
+opening-share check above lets many of them through because their openings
+vary. Google's spam policy on scaled content can demote a whole site for
+pages like these.
+
+So the gate now has a first condition: a category can be indexed only if it
+is hand-written (listed in `data/prompt-categories.json`, built from
+`lib/prompts.ts` and `lib/prompts-data/`) or its slug is in
+`HAND_CHECKED_SLUGS` in `lib/seo-index-gate.ts`. Every other category page
+stays live and linked from the group hubs, but is `noindex,follow` and left
+out of the sitemap. The opening-share check still applies on top.
+
+To bring a template-built category back into Google: read its prompts, fix
+the ones that read badly, then add its slug to `HAND_CHECKED_SLUGS`.

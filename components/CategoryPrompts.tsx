@@ -11,7 +11,7 @@ import PromptPager from "@/components/PromptPager";
 import { categoryDescription, categoryOgTitle, categoryTitle, formatExact, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
 import { categoryStatus } from "@/lib/seo-http";
-import { isCategoryIndexable } from "@/lib/seo-index-gate";
+import { isCategoryIndexable, isHandWrittenCategory } from "@/lib/seo-index-gate";
 import { collectionsForCategory } from "@/lib/seo-collections";
 import { getCategoryOpeningShare, getPopularCategoryCards, getRelatedCategories } from "@/lib/seo-queries";
 import { PRIORITY_CATEGORIES, PRIORITY_SLUGS, isPriorityCategory, priorityCategory } from "@/lib/priority-categories";
@@ -39,10 +39,10 @@ export async function categoryMetadata(category: string, page: number): Promise<
   const [stats, liveCategories, share] = await Promise.all([
     getSeoStats(),
     getLiveCategoryCount(),
-    page === 1 ? getCategoryOpeningShare(c.slug) : Promise.resolve(null),
+    page === 1 && isHandWrittenCategory(c.slug) ? getCategoryOpeningShare(c.slug) : Promise.resolve(null),
   ]);
   const counts = seoCounts(stats);
-  const indexable = page === 1 && isCategoryIndexable(c.freeCount, share);
+  const indexable = page === 1 && isCategoryIndexable(c.slug, c.freeCount, share);
   const title = page > 1 ? `${c.name} AI prompts — page ${page}` : categoryTitle(c.name);
   const description = categoryDescription({ name: c.name, promptCount: c.promptCount, blurb: c.blurb, cats: counts.cats });
   const ogTitle = page > 1 ? title : categoryOgTitle(c.name);

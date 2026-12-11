@@ -7,6 +7,7 @@ import { PROMPT_CATEGORIES } from "@/lib/prompt-categories";
 import { getEntries } from "@/lib/db";
 import { SITE_URL } from "@/lib/util";
 import { SITEMAP_URL_LIMIT } from "@/lib/sitemap-chunks";
+import { isHandWrittenCategory } from "@/lib/seo-index-gate";
 import { STATIC_SITEMAP_PATHS } from "@/lib/sitemap-paths";
 import { getGroupSitemap, getNoindexCategorySlugs, getPublishedCollections, listCategorySitemapRows, listCompleteCategorySlugs, promptStatsUpdatedAt, type CategorySitemapRow } from "@/lib/seo-queries";
 
@@ -41,7 +42,8 @@ export async function sitemapFileCount(): Promise<number> {
 
 async function indexableCategoryRows(): Promise<CategorySitemapRow[]> {
   const rows = await listCategorySitemapRows();
-  const all = rows ?? PROMPT_CATEGORIES.map((c) => ({ slug: c.slug, lastmod: null }));
+  // Template-built categories never go in the sitemap (lib/seo-index-gate.ts).
+  const all = (rows ?? PROMPT_CATEGORIES.map((c) => ({ slug: c.slug, lastmod: null }))).filter((row) => isHandWrittenCategory(row.slug));
   try {
     const blocked = await getNoindexCategorySlugs();
     console.log(`seo noindex ${blocked.length} of ${all.length} complete categories`);
