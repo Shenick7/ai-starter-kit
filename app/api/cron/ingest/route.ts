@@ -24,8 +24,11 @@
 //
 // Up to MAX_BATCHES_PER_RUN batches per invocation (bounded work, fits in
 // maxDuration): the loop stops early when the queue is empty or the
-// ~20s time budget is used, so a single slow batch can never push the
-// invocation past maxDuration=60. If the invocation times out or crashes,
+// ~20s time budget is used, so the cron does not START another batch late.
+// A category swap that starts inside that budget may then run for the
+// swap's 120s statement_timeout. maxDuration is 300s so that statement
+// is cancelled and retried instead of the platform killing the function.
+// If the invocation times out or crashes,
 // a claimed row stays 'processing' and is reclaimable after 15 minutes;
 // processBatch is idempotent on batch_id, so a retry returns the stored
 // result if the transaction committed, or re-processes cleanly if it did
@@ -49,8 +52,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 // Loop: up to MAX_BATCHES_PER_RUN batches or RUN_BUDGET_MS, whichever
 // comes first. A timeout is safe to retry: the row is reclaimed after
-// 15 minutes and processBatch is idempotent on batch_id.
-export const maxDuration = 60;
+// 15 minutes and processBatch is idempotent on batch_id. A replacement
+// swap is idempotent on replace_run_id (lib/replace-batch.ts).
+export const maxDuration = 300;
 
 const MAX_ATTEMPTS = 3;
 const STALE_PROCESSING_MINUTES = 15;
@@ -58,11 +62,12 @@ const STALE_PROCESSING_MINUTES = 15;
 // the cron OOM/timeout failures on Issue #15: smaller runs leave headroom
 // inside maxDuration=60). At 8 batches per minute the theoretical drain
 // is 11,520/day, far above the 2,000+/day the 10,000-category push needs.
-// The ~20s budget is the binding limit in practice (lowered from 35s on
-// 6 Dec 2026 after 10 ingest timeouts/hour: the budget is only checked
-// before a batch starts, so a batch starting at 34s could still run
-// past 60s): the loop never STARTS a batch once the budget is used, so
-// the invocation always finishes inside maxDuration=60.
+// The ~20s budget is the binding limit on how many batches start (lowered
+// from 35s on 6 Dec 2026 after 10 ingest timeouts/hour: the budget is
+// only checked before a batch starts). The loop never STARTS a batch
+// once the budget is used. A normal batch keeps its own 20s
+// statement_timeout. A swap that the batch then runs uses 120s, and
+// 20s of budget plus that swap still finishes inside maxDuration=300.
 const MAX_BATCHES_PER_RUN = 8;
 const RUN_BUDGET_MS = 20_000;
 

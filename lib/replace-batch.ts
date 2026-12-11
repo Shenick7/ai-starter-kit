@@ -7,6 +7,12 @@
 // the quality check fails, or the live count would change, the swap is not
 // started (or the transaction rolls back) and the live category stays as it
 // was. A half-applied swap is not a state we commit.
+//
+// The swap is safe to call again for the same replace_run_id. A timed-out
+// attempt rolls back, so the next call starts clean. If a previous attempt
+// did commit part of the write (some rows retired with this run's reason,
+// or some staged public_ids already live), the next call finishes the
+// missing rows and does not insert or retire them twice.
 
 import "server-only";
 
@@ -349,6 +355,102 @@ function reasonsOf(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item) => typeof item === "string") : [];
 }
 
+// One indexed LSH statement per chunk. prompt_lsh is tens of millions of
+// rows; a single unindexed delete of a category's bands does not fit in
+// any statement timeout.
+const SWAP_LSH_CHUNK = 1_500;
+
+type IdMinhash = { id: string; minhash: unknown };
+
+function replaceReason(runId: string): string {
+  return "replaced-by:" + runId;
+}
+
+function chunkAt<T>(items: T[], size: number, start: number): T[] {
+  return items.slice(start, start + size);
+}
+
+async function lshPromptIdIndexReady(tx: Tx): Promise<boolean> {
+  const [row] = await tx<{ ok: number }[]>`
+    select 1 as ok
+    from pg_class c
+    join pg_namespace n on n.oid = c.relnamespace
+    join pg_index i on i.indexrelid = c.oid
+    where c.relname = 'prompt_lsh_prompt_id_idx'
+      and n.nspname = 'public'
+      and c.relkind = 'i'
+      and i.indisvalid
+  `;
+  return Boolean(row);
+}
+
+// Drop LSH bands for these prompts. When prompt_lsh_prompt_id_idx is valid,
+// one index delete covers every id (including a row whose minhash is null).
+// Until that migration is applied, delete through prompt_lsh_lookup
+// (band, bucket), which already exists, in chunks. A prompt_id-only delete
+// on this table sequential-scans and is what statement_timeout was cancelling.
+async function deleteLshFor(tx: Tx, rows: IdMinhash[], byPromptId: boolean): Promise<void> {
+  if (!rows.length) return;
+  if (byPromptId) {
+    const ids = rows.map((row) => row.id);
+    await tx`
+      delete from prompt_lsh where prompt_id = any(${ids}::bigint[])
+    `;
+    return;
+  }
+  const bands: number[] = [];
+  const buckets: string[] = [];
+  const pids: string[] = [];
+  for (const row of rows) {
+    const sig = asBigints(row.minhash);
+    if (!sig.length) continue;
+    for (const band of lshBands(sig)) {
+      bands.push(band.band);
+      buckets.push(band.bucket.toString());
+      pids.push(row.id);
+    }
+  }
+  for (let start = 0; start < bands.length; start += SWAP_LSH_CHUNK) {
+    const bandSlice = chunkAt(bands, SWAP_LSH_CHUNK, start);
+    const bucketSlice = chunkAt(buckets, SWAP_LSH_CHUNK, start);
+    const pidSlice = chunkAt(pids, SWAP_LSH_CHUNK, start);
+    await tx`
+      delete from prompt_lsh l
+      using (
+        select u.band, u.bucket, u.prompt_id
+        from unnest(${bandSlice}::smallint[], ${bucketSlice}::bigint[], ${pidSlice}::bigint[])
+          as u(band, bucket, prompt_id)
+      ) x
+      where l.band = x.band and l.bucket = x.bucket and l.prompt_id = x.prompt_id
+    `;
+  }
+}
+
+async function insertLshFor(tx: Tx, rows: { id: string; sig: bigint[] }[]): Promise<void> {
+  const bands: number[] = [];
+  const buckets: string[] = [];
+  const pids: string[] = [];
+  for (const row of rows) {
+    if (!row.sig.length) continue;
+    for (const band of lshBands(row.sig)) {
+      bands.push(band.band);
+      buckets.push(band.bucket.toString());
+      pids.push(row.id);
+    }
+  }
+  for (let start = 0; start < bands.length; start += SWAP_LSH_CHUNK) {
+    const bandSlice = chunkAt(bands, SWAP_LSH_CHUNK, start);
+    const bucketSlice = chunkAt(buckets, SWAP_LSH_CHUNK, start);
+    const pidSlice = chunkAt(pids, SWAP_LSH_CHUNK, start);
+    await tx`
+      insert into prompt_lsh (band, bucket, prompt_id)
+      select u.band, u.bucket, u.prompt_id
+      from unnest(${bandSlice}::smallint[], ${bucketSlice}::bigint[], ${pidSlice}::bigint[])
+        as u(band, bucket, prompt_id)
+    `;
+  }
+}
+
 // Swap, or record a category-level failure. Live prompts are modified only
 // inside the success path, after every check has passed, in this transaction.
 export async function finishReplacementRun(sql: Sql, runId: string): Promise<{ swap: SwapState; fail_reasons: string[]; accepted: number; free: number }> {
@@ -361,7 +463,10 @@ export async function finishReplacementRun(sql: Sql, runId: string): Promise<{ s
   }
 
   const outcome = await sql.begin(async (tx) => {
-    await tx`set local statement_timeout = '20s'`;
+    // 120s, under the route maxDuration of 300s. 20s cancelled the swap
+    // after the quality gate had passed. A timeout here rolls the
+    // transaction back; the same replace_run_id can be called again.
+    await tx`set local statement_timeout = '120s'`;
     await tx`select pg_advisory_xact_lock(hashtext('replace'), hashtext(${run.category}))`;
     const [locked] = await tx<RunRow[]>`
       select replace_run_id::text as replace_run_id, category, status, accepted, free_count, fail_reasons
@@ -396,7 +501,36 @@ export async function finishReplacementRun(sql: Sql, runId: string): Promise<{ s
       ...paid.slice(0, QUALITY_PAID_WINDOW),
     ].map((row) => ({ title: row.title, text: row.body, free: row.is_free }));
     const verdict = evaluateReplacementQuality(locked.category, cat?.name || "", window);
+    const ordered = [...free, ...paid];
+    const sortKeys = ordered.map((_, index) => index + 1);
+    const publicIds = sortKeys.map((sortKey) => replacementPublicId(locked.category, runId, sortKey));
+    const reason = replaceReason(runId);
+    // What this run already wrote. A rolled-back timeout leaves these empty.
+    // A committed partial write is finished in place, not failed and not duplicated.
+    const alreadyInserted = await tx<{ id: string; public_id: string; minhash: unknown }[]>`
+      select id::text as id, public_id, minhash
+      from prompts
+      where public_id = any(${publicIds}::text[])
+    `;
+    const stillLive = await tx<IdMinhash[]>`
+      select id::text as id, minhash
+      from prompts
+      where category = ${locked.category}
+        and not retired
+        and not (public_id = any(${publicIds}::text[]))
+    `;
+    const alreadyRetired = await tx<IdMinhash[]>`
+      select id::text as id, minhash
+      from prompts
+      where category = ${locked.category}
+        and retired
+        and retired_reason = ${reason}
+    `;
+    const partialApplied = alreadyInserted.length > 0 || alreadyRetired.length > 0;
     if (!verdict.ok) {
+      if (partialApplied) {
+        throw Object.assign(new Error("swap-partial-quality"), { code: "swap-partial-quality" });
+      }
       await tx`
         update prompt_replacement_runs
         set status = 'failed', fail_reasons = ${JSON.stringify(verdict.reasons)}::jsonb,
@@ -406,18 +540,24 @@ export async function finishReplacementRun(sql: Sql, runId: string): Promise<{ s
       `;
       return { swap: "failed" as const, fail_reasons: verdict.reasons, accepted: REPLACE_TARGET, free: REPLACE_FREE };
     }
+    // Index lookups, same shape as ingest. A join against prompts plans as
+    // a sequential scan of the multi-million-row table and is what
+    // statement_timeout was cancelling after the quality gate passed.
+    const contentHexes = ordered.map((row) => row.content_hex);
+    const skeletonHexes = ordered.map((row) => row.skeleton_hex);
     const [contentHit] = await tx<{ hit: number }[]>`
       select 1 as hit
-      from prompts p
-      join prompt_replacements r on r.content_hash = p.content_hash and r.replace_run_id = ${runId}::uuid
-      where not (p.category = ${locked.category} and not p.retired)
+      from prompts
+      where content_hash = any(array(select decode(x, 'hex') from unnest(${contentHexes}::text[]) x))
+        and not (category = ${locked.category} and not retired)
       limit 1
     `;
     const [skeletonHit] = await tx<{ hit: number }[]>`
       select 1 as hit
-      from prompts p
-      join prompt_replacements r on r.skeleton_hash = p.skeleton_hash and r.replace_run_id = ${runId}::uuid
-      where not p.retired and p.category <> ${locked.category}
+      from prompts
+      where not retired
+        and category <> ${locked.category}
+        and skeleton_hash = any(array(select decode(x, 'hex') from unnest(${skeletonHexes}::text[]) x))
       limit 1
     `;
     if (contentHit || skeletonHit) {
@@ -425,6 +565,9 @@ export async function finishReplacementRun(sql: Sql, runId: string): Promise<{ s
         ...(contentHit ? ["content-hash-collision"] : []),
         ...(skeletonHit ? ["skeleton-hash-collision"] : []),
       ];
+      if (partialApplied) {
+        throw Object.assign(new Error(`swap-partial-collision: ${reasons.join(",")}`), { code: "swap-partial-collision" });
+      }
       await tx`
         update prompt_replacement_runs
         set status = 'failed', fail_reasons = ${JSON.stringify(reasons)}::jsonb, updated_at = now()
@@ -434,14 +577,13 @@ export async function finishReplacementRun(sql: Sql, runId: string): Promise<{ s
     }
 
     await tx`select pg_advisory_xact_lock(hashtext(${locked.category}))`;
-    const [liveBefore] = await tx<{ n: number; cache: number }[]>`
-      select
-        (select count(*)::int from prompts where category = ${locked.category} and not retired) as n,
-        (select prompt_count from prompt_categories where slug = ${locked.category}) as cache
-    `;
-    const before = liveBefore?.n ?? 0;
-    if (before !== REPLACE_TARGET) {
-      const reasons = [`live-count-not-1025: ${before}`];
+    // Old live rows plus rows this run already retired. New public_ids are
+    // excluded, so a partial insert is not counted as something to retire.
+    if (stillLive.length + alreadyRetired.length !== REPLACE_TARGET) {
+      const reasons = [`live-count-not-1025: ${stillLive.length + alreadyRetired.length}`];
+      if (partialApplied) {
+        throw Object.assign(new Error(reasons[0]), { code: "swap-would-drop-count" });
+      }
       await tx`
         update prompt_replacement_runs
         set status = 'failed', fail_reasons = ${JSON.stringify(reasons)}::jsonb, updated_at = now()
@@ -450,76 +592,81 @@ export async function finishReplacementRun(sql: Sql, runId: string): Promise<{ s
       return { swap: "failed" as const, fail_reasons: reasons, accepted: REPLACE_TARGET, free: REPLACE_FREE };
     }
 
-    const ordered = [...free, ...paid];
-    const retired = await tx<{ id: string }[]>`
-      update prompts
-      set retired = true,
-          retired_reason = ${"replaced-by:" + runId},
-          retired_at = now(),
-          content_hash = decode(md5('replaced:' || id::text), 'hex') || decode(md5('slot:' || id::text), 'hex')
-      where category = ${locked.category} and not retired
-      returning id::text as id
-    `;
-    if (retired.length !== before || retired.length !== REPLACE_TARGET) {
-      throw Object.assign(new Error(`swap-retire-mismatch: retired ${retired.length} of ${before}`), { code: "swap-would-drop-count" });
+    const insertedByPublic = new Map(alreadyInserted.map((row) => [row.public_id, row]));
+    const missingIdx = sortKeys.map((_, index) => index).filter((index) => !insertedByPublic.has(publicIds[index]));
+    if (partialApplied) {
+      console.log("replacement swap resuming", {
+        replace_run_id: runId,
+        category: locked.category,
+        already_inserted: alreadyInserted.length,
+        already_retired: alreadyRetired.length,
+        still_live: stillLive.length,
+      });
     }
-    const sortKeys = ordered.map((_, index) => index + 1);
-    const publicIds = sortKeys.map((sortKey) => replacementPublicId(locked.category, runId, sortKey));
+    let retiredNow: { id: string }[] = [];
+    if (stillLive.length) {
+      const liveIds = stillLive.map((row) => row.id);
+      retiredNow = await tx<{ id: string }[]>`
+        update prompts
+        set retired = true,
+            retired_reason = ${reason},
+            retired_at = now(),
+            content_hash = decode(md5('replaced:' || id::text), 'hex') || decode(md5('slot:' || id::text), 'hex')
+        where id = any(${liveIds}::bigint[])
+          and category = ${locked.category}
+          and not retired
+        returning id::text as id
+      `;
+      if (retiredNow.length !== stillLive.length) {
+        throw Object.assign(new Error(`swap-retire-mismatch: retired ${retiredNow.length} of ${stillLive.length}`), { code: "swap-would-drop-count" });
+      }
+    }
     // postgres.js types a JS boolean[] as boolean (oid 16), so
     // unnest($1::boolean[]) fails with "cannot cast type boolean to boolean[]".
     // ordered is the free rows, then the paid rows, and sortKeys is 1..n in
     // that order, so the flag is the position. A number[] stays untyped and
     // the ::int[] cast is what Postgres infers, same as the ingest insert.
-    const inserted = await tx<{ id: string; public_id: string }[]>`
-      insert into prompts
-        (public_id, category, title, body, use_case, is_free, sort_key, content_hash, skeleton_hash, minhash, source_agent, batch_id)
-      select unnest(${publicIds}::text[]),
-             ${locked.category},
-             unnest(${ordered.map((row) => row.title)}::text[]),
-             unnest(${ordered.map((row) => row.body)}::text[]),
-             unnest(${ordered.map((row) => row.use_case || "")}::text[]),
-             (unnest(${sortKeys}::int[]) <= ${free.length}),
-             unnest(${sortKeys}::int[]),
-             decode(unnest(${ordered.map((row) => row.content_hex)}::text[]), 'hex'),
-             decode(unnest(${ordered.map((row) => row.skeleton_hex)}::text[]), 'hex'),
-             (unnest(${ordered.map((row) => `{${asBigints(row.minhash).map((part) => part.toString()).join(",")}}`)}::text[]))::bigint[],
-             unnest(${ordered.map((row) => row.source_agent || "")}::text[]),
-             ${runId}::uuid
-      returning id::text as id, public_id
-    `;
-    if (inserted.length !== REPLACE_TARGET) {
-      throw Object.assign(new Error(`swap-insert-mismatch: inserted ${inserted.length}`), { code: "swap-would-drop-count" });
-    }
-    const byPublic = new Map(ordered.map((row, index) => [publicIds[index], asBigints(row.minhash)]));
-    const bandArr: number[] = [];
-    const bucketArr: string[] = [];
-    const pidArr: string[] = [];
-    for (const row of inserted) {
-      const sig = byPublic.get(row.public_id);
-      if (!sig) continue;
-      for (const band of lshBands(sig)) {
-        bandArr.push(band.band);
-        bucketArr.push(band.bucket.toString());
-        pidArr.push(row.id);
+    const missing = missingIdx.map((index) => ordered[index]);
+    const missingPublicIds = missingIdx.map((index) => publicIds[index]);
+    const missingSortKeys = missingIdx.map((index) => sortKeys[index]);
+    let inserted: { id: string; public_id: string }[] = [];
+    if (missing.length) {
+      inserted = await tx<{ id: string; public_id: string }[]>`
+        insert into prompts
+          (public_id, category, title, body, use_case, is_free, sort_key, content_hash, skeleton_hash, minhash, source_agent, batch_id)
+        select unnest(${missingPublicIds}::text[]),
+               ${locked.category},
+               unnest(${missing.map((row) => row.title)}::text[]),
+               unnest(${missing.map((row) => row.body)}::text[]),
+               unnest(${missing.map((row) => row.use_case || "")}::text[]),
+               (unnest(${missingSortKeys}::int[]) <= ${free.length}),
+               unnest(${missingSortKeys}::int[]),
+               decode(unnest(${missing.map((row) => row.content_hex)}::text[]), 'hex'),
+               decode(unnest(${missing.map((row) => row.skeleton_hex)}::text[]), 'hex'),
+               (unnest(${missing.map((row) => `{${asBigints(row.minhash).map((part) => part.toString()).join(",")}}`)}::text[]))::bigint[],
+               unnest(${missing.map((row) => row.source_agent || "")}::text[]),
+               ${runId}::uuid
+        on conflict (public_id) do nothing
+        returning id::text as id, public_id
+      `;
+      if (inserted.length !== missing.length) {
+        throw Object.assign(new Error(`swap-insert-mismatch: inserted ${inserted.length}`), { code: "swap-would-drop-count" });
       }
     }
-    if (bandArr.length) {
-      await tx`
-        insert into prompt_lsh (band, bucket, prompt_id)
-        select unnest(${bandArr}::smallint[]), unnest(${bucketArr}::bigint[]), unnest(${pidArr}::bigint[])
-      `;
-    }
-    const retiredIds = retired.map((row) => row.id);
-    if (retiredIds.length) {
-      await tx`
-        delete from prompt_lsh where prompt_id = any(${retiredIds}::bigint[])
-      `;
-    }
+    const byPromptId = await lshPromptIdIndexReady(tx);
+    await deleteLshFor(tx, [...stillLive, ...alreadyRetired], byPromptId);
+    const sigByPublic = new Map(publicIds.map((publicId, index) => [publicId, asBigints(ordered[index].minhash)]));
+    const newLsh = [
+      ...alreadyInserted.map((row) => ({ id: row.id, sig: asBigints(row.minhash) })),
+      ...inserted.map((row) => ({ id: row.id, sig: sigByPublic.get(row.public_id) ?? [] })),
+    ];
+    await deleteLshFor(tx, newLsh.map((row) => ({ id: row.id, minhash: row.sig })), byPromptId);
+    await insertLshFor(tx, newLsh);
     const [liveAfter] = await tx<{ n: number; f: number }[]>`
       select count(*)::int as n, count(*) filter (where is_free)::int as f
       from prompts where category = ${locked.category} and not retired
     `;
-    assertLiveCountHeld(before, liveAfter?.n ?? 0);
+    assertLiveCountHeld(REPLACE_TARGET, liveAfter?.n ?? 0);
     if ((liveAfter?.f ?? 0) < REPLACE_FREE) {
       throw Object.assign(new Error("swap-would-drop-free"), { code: "swap-would-drop-count" });
     }
