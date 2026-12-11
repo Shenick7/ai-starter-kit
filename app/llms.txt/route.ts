@@ -1,3 +1,4 @@
+import { PROMPTS_REPO_URL } from "@/lib/open-license";
 import { getLiveCategoryCount } from "@/lib/prompt-store";
 import { promptsInCategories, seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
@@ -21,6 +22,8 @@ export async function GET() {
     `- How many prompts: ${SITE_URL}/prompts/how-many-ai-prompts`,
     `- How the count works: ${SITE_URL}/largest-ai-prompt-library/methodology`,
     `- Open source, JSON feeds, and MCP: ${SITE_URL}/open-source`,
+    `- Public CC BY 4.0 GitHub repository: ${PROMPTS_REPO_URL}`,
+    `- Hugging Face and Kaggle datasets: still in progress`,
     `- MCP server: ${SITE_URL}/api/mcp`,
     "",
   ].join("\n");
