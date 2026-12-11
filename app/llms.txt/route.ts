@@ -1,4 +1,4 @@
-import { PROMPTS_REPO_URL } from "@/lib/open-license";
+import { HUGGINGFACE_DATASET_URL, KAGGLE_DATASET_URL, PROMPTS_REPO_URL } from "@/lib/open-license";
 import { getLiveCategoryCount } from "@/lib/prompt-store";
 import { promptsInCategories, seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
@@ -23,7 +23,8 @@ export async function GET() {
     `- How the count works: ${SITE_URL}/largest-ai-prompt-library/methodology`,
     `- Open source, JSON feeds, and MCP: ${SITE_URL}/open-source`,
     `- Public CC BY 4.0 GitHub repository: ${PROMPTS_REPO_URL}`,
-    `- Hugging Face and Kaggle datasets: still in progress`,
+    `- Hugging Face starter dataset (CC BY 4.0, 51,250 curated prompts across 50 categories): ${HUGGINGFACE_DATASET_URL}`,
+    `- Kaggle starter dataset (CC BY 4.0, 51,250 curated prompts across 50 categories): ${KAGGLE_DATASET_URL}`,
     `- MCP server: ${SITE_URL}/api/mcp`,
     "",
   ].join("\n");

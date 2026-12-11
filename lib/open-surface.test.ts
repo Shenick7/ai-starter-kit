@@ -30,7 +30,9 @@ test("open data is linked from the library, footer, sitemap, and llms.txt", () =
   assert.match(llms, /\/open-source/);
   assert.match(llms, /\/api\/mcp/);
   assert.match(llms, /PROMPTS_REPO_URL/);
-  assert.match(llms, /still in progress/);
+  assert.match(llms, /HUGGINGFACE_DATASET_URL/);
+  assert.match(llms, /KAGGLE_DATASET_URL/);
+  assert.doesNotMatch(llms, /still in progress/);
 
   const robots = readRepo("app/robots.ts");
   assert.match(robots, /\/api\/mcp/);
@@ -45,9 +47,11 @@ test("open data is linked from the library, footer, sitemap, and llms.txt", () =
   assert.match(page, /CC BY 4\.0/);
   assert.match(page, /\/api\/mcp/);
   assert.match(page, /href=\{PROMPTS_REPO_URL\}/);
+  assert.match(page, /href=\{HUGGINGFACE_DATASET_URL\}/);
+  assert.match(page, /href=\{KAGGLE_DATASET_URL\}/);
   assert.match(page, /Hugging Face/);
   assert.match(page, /Kaggle/);
-  assert.match(page, /still in progress/);
+  assert.doesNotMatch(page, /still in progress/);
   assert.doesNotMatch(page, /GitHub repository of the collection/);
   assert.doesNotMatch(page, /are coming/);
   assert.match(page, /search_prompts/);
@@ -60,9 +64,13 @@ test("open data is linked from the library, footer, sitemap, and llms.txt", () =
 
   const license = readRepo("lib/open-license.ts");
   assert.match(license, /https:\/\/github\.com\/Shenick7\/aikitstart-prompts/);
+  assert.match(license, /https:\/\/huggingface\.co\/datasets\/Shenick7\/aikitstart-prompts-starter/);
+  assert.match(license, /https:\/\/www\.kaggle\.com\/datasets\/shenickjain\/aikitstart-prompts-starter/);
   const metaStart = license.indexOf("export function licenseMeta()");
   const metaEnd = license.indexOf("export function categoryPageUrl");
   const meta = license.slice(metaStart, metaEnd);
   assert.doesNotMatch(meta, /PROMPTS_REPO_URL/);
+  assert.doesNotMatch(meta, /HUGGINGFACE_DATASET_URL/);
+  assert.doesNotMatch(meta, /KAGGLE_DATASET_URL/);
   assert.doesNotMatch(meta, /aikitstart-prompts/);
 });
