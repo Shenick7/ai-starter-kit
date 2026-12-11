@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const n = formatExact(cards.length);
   const title = cards.length ? `Popular AI Prompt Categories: ${n} Topics With Free Prompts` : "Popular AI Prompt Categories";
   const description = cards.length
-    ? `${n} popular AI prompt categories, from cooking and exams to jobs and travel. Each has 25 free prompts to copy into ChatGPT, Claude or Gemini.`
+    ? `${n} popular AI prompt categories, from cooking and exams to jobs and travel. Every prompt is free to copy into ChatGPT, Claude or Gemini.`
     : "Popular AI prompt categories with free prompts to copy into ChatGPT, Claude or Gemini.";
   return {
     title: { absolute: `${title} | AI Starter Kit` },
@@ -58,7 +58,7 @@ export default async function PopularCategoriesPage() {
         <h1>Popular AI prompt categories</h1>
         {cards.length > 0 ? (
           <p>
-            {formatExact(cards.length)} categories we picked because their free prompts cover many different tasks instead of repeating one idea. Each has 25 free prompts that work in ChatGPT, Claude or Gemini, and a 1,000-prompt pack for ₹999.
+            {formatExact(cards.length)} categories we picked because their prompts cover many different tasks instead of repeating one idea. Every prompt is free to copy into ChatGPT, Claude or Gemini. No sign-up.
           </p>
         ) : (
           <p>The popular categories are loading. Try again in a minute, or <Link href="/prompts">browse every category</Link>.</p>
@@ -73,7 +73,7 @@ export default async function PopularCategoriesPage() {
                 <Link href={`/prompts/${c.slug}`} className="card-link">
                   <h3><span aria-hidden="true">{c.emoji} </span>{c.name}</h3>
                   {c.blurb ? <p>{c.blurb}</p> : null}
-                  <small className="muted">{formatExact(c.freeCount)} free prompts →</small>
+                  <small className="muted">{formatExact(c.promptCount)} prompts · free</small>
                 </Link>
               </article>
             ))}

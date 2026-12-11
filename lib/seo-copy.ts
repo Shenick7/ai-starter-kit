@@ -14,8 +14,8 @@ export function largestClaimAnswer(c: SeoCounts, liveCategories: number | null =
 export function promptsFaqs(c: SeoCounts, liveCategories: number | null = null): Qa[] {
   const span = promptsInCategories(c, liveCategories, { exact: c.ok });
   const howMany = c.ok
-    ? `As of ${c.asOf}, ${span}. ${c.exact.free} are free to read and copy; the rest are in 1,000-prompt packs that cost ₹999 each. The numbers are counted live and grow as new categories are added.`
-    : `The library holds ${span}. ${c.free} are free to read and copy; the rest are in 1,000-prompt packs that cost ₹999 each.`;
+    ? `As of ${c.asOf}, ${span}. The entire library is free to read and copy. The numbers are counted live and grow as new categories are added.`
+    : `The library holds ${span}. The entire library is free to read and copy.`;
   return [
     { q: "How many AI prompts are in the library?", a: howMany },
     {
@@ -24,14 +24,14 @@ export function promptsFaqs(c: SeoCounts, liveCategories: number | null = null):
     },
     {
       q: "Are the prompts really free?",
-      a: "Yes: 25 prompts in every category are free to copy with no sign-up. The full 1,000-prompt pack for a category costs ₹999.",
+      a: "Yes. The entire library is free to read and copy, in every category. No sign-up and no payment.",
     },
     {
       q: "Which AI tools do the prompts work with?",
-      a: "They are plain text with [bracketed] slots, so you can paste them into ChatGPT, Claude, Gemini or any other AI chat tool. Prompts are generated with AI and checked automatically for duplicates; see the methodology page.",
+      a: "They are plain text with [bracketed] slots, so you can paste them into ChatGPT, Claude, Gemini, Grok or any other AI chat tool. Each prompt also has a button to open it in ChatGPT, Claude, Gemini or Grok. Prompts are generated with AI and checked automatically for duplicates; see the methodology page.",
     },
   ];
 }
 
 export const PROMPT_DEFINITION =
-  "One prompt is one complete instruction for an AI tool: a title and a text, usually 25 to 60 words, with [bracketed] parts to replace with your own details. Each category is planned to hold 1,025 prompts: 25 free on this website and 1,000 in the ₹999 pack.";
+  "One prompt is one complete instruction for an AI tool: a title and a text, usually 25 to 60 words, with [bracketed] parts to replace with your own details. Each category is planned to hold 1,025 prompts, and every one of them is free to read and copy on this website.";

@@ -67,5 +67,5 @@ test("nameInText keeps acronyms and proper nouns", () => {
 test("counts use thousands separators", () => {
   const c = buildPriorityContent({ name: "Cooking", groupName: "Food", blurb: "", promptCount: 1025, freeCount: 25, prompts });
   assert.ok(c);
-  assert.ok(c.faqs.some((f) => f.a.includes("1,025 prompts in total")));
+  assert.ok(c.faqs.some((f) => f.a.includes("All 1,025 cooking prompts are free")));
 });

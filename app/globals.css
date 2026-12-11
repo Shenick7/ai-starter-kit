@@ -67,6 +67,15 @@ footer.ft a{color:#fafafa}
 .prompt{background:#fff;border:2px solid var(--hard);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:15px;line-height:1.6;margin:0;white-space:pre-wrap}
 .copybtn{align-self:flex-start}
 .copybtn.copied{color:var(--brand-dark);border-color:var(--brand-dark)}
+.prompt-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.launch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.launch-label{font-size:12px;color:var(--muted)}
+.chip-btn{font:inherit;font-size:13px;font-weight:700;line-height:1.2;padding:6px 10px;border:2px solid var(--hard);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+a.chip-btn{text-decoration:none}
+.chip-btn:hover{background:#f5f3ff;text-decoration:none}
+.prompt-toast{font-size:13px;margin:0;color:#14532d}
+.pager{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.pager a{font-weight:700}
 /* Filter chips (tools index, admin dashboard tabs). */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .chip{background:#fff;border:2px solid var(--hard);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease}

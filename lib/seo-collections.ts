@@ -57,7 +57,7 @@ export const COLLECTIONS: CollectionDef[] = [
     descPhrase: "Prompts for lessons, quizzes and classroom planning.",
     intro: [
       "Prompts for teachers to plan a lesson, draft a quiz, or explain a topic in simpler words. Paste one into ChatGPT, Claude or Gemini and fill the [bracketed] slots with your subject, class and time available.",
-      "Use the result as a draft. You still choose what to teach and what to hand out. Each category page has free prompts you can copy, plus a longer pack if you want more on that topic.",
+      "Use the result as a draft. You still choose what to teach and what to hand out. Each category page has prompts you can copy. The whole category is free.",
     ],
     categorySlugs: ["teaching", "quiz", "teacher-student", "ai-quiz-maker", "art-teacher", "music-teacher", "dance-teacher", "dsssb-teacher", "esl-teaching", "government-teacher", "kvs-teacher", "language-teaching", "nvs-teacher", "teacher-career", "teaching-kids-to-cook"],
   },
@@ -158,10 +158,10 @@ export const COLLECTIONS: CollectionDef[] = [
     slug: "free-ai-prompts",
     h1: "Free AI prompts",
     titlePhrase: "Free AI Prompts",
-    descPhrase: "Free prompts you can copy, with 25 in every category.",
+    descPhrase: "Free prompts you can copy. The whole library is free.",
     intro: [
-      "A sample of categories from across the library. Every category on this site has 25 free prompts you can copy with no sign-up. Paste one into ChatGPT, Claude or Gemini and edit the [bracketed] parts.",
-      "The list below is a way in, not the whole library. Open a category for the free set, or browse a group if you want a topic that is not on this page.",
+      "A sample of categories from across the library. Every prompt is free to copy, with no sign-up. Paste one into ChatGPT, Claude or Gemini, or open it in the tool, and edit the [bracketed] parts.",
+      "The list below is a way in, not the whole library. Open a category for every prompt in that topic, or browse a group if you want a topic that is not on this page.",
     ],
     categorySlugs: [],
     generated: "top-groups",

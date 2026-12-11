@@ -77,7 +77,7 @@ Groups are the top of the browse page (Create, Food, Travel, and so on). A categ
 
 `lib/prompts.ts` is only the fallback catalog for when the database has no category rows yet. `npm run build` refreshes `data/prompt-categories.json` from it. Do not hand-edit the JSON files.
 
-Optional: add three preview samples for a slug in `lib/pack-previews.ts`. That file is server-only. Do not put sample text in `components/PackBuyPanel.tsx` or any file with `"use client"` — CI fails if the category-page client chunk grows past 32 KB, or if a preview sentence shows up in client JavaScript. The category page works without samples.
+Optional: add three preview samples for a slug in `lib/pack-previews.ts`. That file is server-only. Do not put sample text in any file with `"use client"` — CI fails if the category-page client chunk grows past 32 KB, or if a preview sentence shows up in client JavaScript. The category page works without samples.
 
 Do not add prompt bodies to a page component. Pages read the database, one page at a time.
 
@@ -101,7 +101,7 @@ The last line looks like `done accepted=10000 skipped=0 total=... free=...`. `sk
 Then:
 
 - Open `/prompts`. The category count and the total count include the new rows after the page cache refreshes (within an hour). Restart the server locally to see it immediately.
-- Open `/prompts/<slug>`. The first page shows 25 free prompts. "Next 25 free prompts" appears when there are more.
+- Open `/prompts/<slug>`. The first page shows 50 prompts. Later pages are linked as `/prompts/<slug>/p/2`. Every prompt in the category is free.
 - Search from `/prompts` for a title you just imported.
 - `GET /api/health` returns `{ "ok": true, "prompts": "database" }` when the table has rows. It does not print secrets.
 

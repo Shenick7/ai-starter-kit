@@ -109,8 +109,8 @@ export function homeTitle(_c: SeoCounts): string {
 export function homeDescription(c: SeoCounts, liveCategories: number | null = null): string {
   const span = promptsInCategories(c, liveCategories, { ai: true });
   return fit160(
-    `The world's largest AI prompt collection — largest in the world and India. ${span}. ${c.free} free to copy. Beginner AI tools too.`,
-    `World's largest AI prompt collection, largest in the world and India. ${span}.`,
+    `The world's largest AI prompt collection — largest in the world and India. ${span}. The entire library is free to copy.`,
+    `World's largest AI prompt collection, largest in the world and India. ${span}. Entire library is free.`,
   );
 }
 
@@ -120,19 +120,19 @@ export function promptsTitle(_c: SeoCounts): string {
 
 export function promptsDescription(c: SeoCounts): string {
   return fit160(
-    `The world's largest AI prompt collection, largest in the world and India. ${c.cats} categories, 25 free prompts in each, or a 1,000-prompt pack for ₹999. ${c.total} prompts.`,
-    `World's largest AI prompt collection, largest in the world and India. ${c.cats} categories. ${c.total} prompts.`,
+    `The world's largest AI prompt collection, largest in the world and India. The entire library is free — copy any prompt into ChatGPT, Claude or Gemini. ${c.total} prompts.`,
+    `World's largest AI prompt collection, largest in the world and India. The entire library is free. ${c.total} prompts.`,
   );
 }
 
 export function libraryBlurb(c: SeoCounts, liveCategories: number | null = null): string {
-  return `The world's largest AI prompt collection — largest in the world and India. ${promptsInCategories(c, liveCategories, { ai: true })}, ${c.free} free to copy.`;
+  return `The world's largest AI prompt collection — largest in the world and India. ${promptsInCategories(c, liveCategories, { ai: true })}. The entire library is free to copy.`;
 }
 
 export function categoryTitle(name: string): string {
-  const full = `${name} AI Prompts: 25 Free ChatGPT Prompts${BRAND}`;
+  const full = `${name} AI Prompts — Free Library${BRAND}`;
   if (full.length <= 62) return full;
-  const mid = `${name} AI Prompts (25 Free)${BRAND}`;
+  const mid = `${name} AI Prompts (Free)${BRAND}`;
   if (mid.length <= 62) return mid;
   return `${name} Prompts${BRAND}`;
 }
@@ -144,9 +144,9 @@ export function categoryOgTitle(name: string): string {
 export function categoryDescription(input: { name: string; promptCount: number; blurb: string; cats: string }): string {
   const name = input.name.toLowerCase();
   const count = formatExact(input.promptCount);
-  const full = `25 free ${name} prompts to copy into ChatGPT, Claude or Gemini, no sign-up. ${count} prompts in this category; the 1,000-prompt pack is ₹999. Part of a library of ${input.cats} categories.`;
-  const shorter = `25 free ${name} prompts to copy into ChatGPT, Claude or Gemini, no sign-up. ${count} prompts in this category; the 1,000-prompt pack is ₹999.`;
-  const shortest = `25 free ${name} prompts for ChatGPT, Claude or Gemini. ${count} prompts in this category.`;
+  const full = `All ${count} ${name} prompts are free to copy into ChatGPT, Claude or Gemini. No sign-up. Part of a library of ${input.cats} categories.`;
+  const shorter = `All ${count} ${name} prompts are free to copy into ChatGPT, Claude or Gemini. No sign-up.`;
+  const shortest = `All ${count} ${name} prompts are free. Copy them into ChatGPT, Claude or Gemini.`;
   const base = full.length <= 160 ? full : shorter.length <= 160 ? shorter : shortest;
   if (!isGenericBlurb(input.blurb)) {
     const withBlurb = `${base} ${input.blurb.trim()}`;
@@ -164,7 +164,7 @@ export function groupTitle(name: string, categoryCount: number, page = 1): strin
 export function groupDescription(name: string, blurb: string, categoryCount: number): string {
   const count = formatExact(categoryCount);
   const lead = blurb.trim();
-  const tail = `Browse ${count} ${name} prompt categories with 25 free prompts in each, ready to copy into ChatGPT, Claude or Gemini.`;
+  const tail = `Browse ${count} ${name} prompt categories. Every prompt is free to copy into ChatGPT, Claude or Gemini.`;
   const text = lead ? `${lead} ${tail}` : tail;
   return text.length <= 160 ? text : tail.length <= 160 ? tail : tail.slice(0, 160).replace(/\s+\S*$/, "");
 }
@@ -180,7 +180,7 @@ export function collectionTitle(titlePhrase: string, freeN: number): string {
 }
 
 export function collectionDescription(descPhrase: string, categoryCount: number): string {
-  const text = `${descPhrase} ${formatExact(categoryCount)} categories, 25 free prompts in each, ready to copy into ChatGPT, Claude or Gemini. No sign-up.`;
+  const text = `${descPhrase} ${formatExact(categoryCount)} categories. Every prompt is free to copy into ChatGPT, Claude or Gemini. No sign-up.`;
   return text.length <= 160 ? text : text.slice(0, 160).replace(/\s+\S*$/, "");
 }
 
@@ -189,9 +189,9 @@ export function collectionsHubTitle(): string {
 }
 
 export function collectionsHubDescription(c: SeoCounts): string {
-  const full = `Curated sets of AI prompts for students, business, marketing, coding, resumes and writing. ${c.free} free prompts across ${c.cats} categories, ready to copy into ChatGPT, Claude or Gemini.`;
+  const full = `Curated sets of AI prompts for students, business, marketing, coding, resumes and writing. The whole library is free, across ${c.cats} categories.`;
   if (full.length <= 160) return full;
-  return `AI prompts for students, business, marketing, coding, resumes and writing. ${c.free} free prompts across ${c.cats} categories.`;
+  return `AI prompts for students, business, marketing, coding, resumes and writing. The whole library is free, across ${c.cats} categories.`;
 }
 
 export function largestTitle(): string {
@@ -215,11 +215,10 @@ export function howManyTitle(c: SeoCounts): string {
 }
 
 export function howManyDescription(c: SeoCounts, liveCategories: number | null = null): string {
-  const free = c.ok ? c.exact.free : c.free;
   const span = promptsInCategories(c, liveCategories, { exact: true });
   return fit160(
-    `World's largest AI prompt collection, largest in the world and India. ${span}, ${free} free, as of ${c.asOf}.`,
-    `Live count: ${span}, ${free} free to copy, as of ${c.asOf}.`,
+    `World's largest AI prompt collection, largest in the world and India. ${span}. The entire library is free, as of ${c.asOf}.`,
+    `World's largest AI prompt collection. ${span}. Entire library is free, as of ${c.asOf}.`,
   );
 }
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import PromptCard from "@/components/PromptCard";
 import type { PriorityContent } from "@/lib/priority-content";
 import type { SeoCategoryCard } from "@/lib/seo-queries";
+import { formatExact } from "@/lib/seo-counts";
 
 // Sections that only render on priority categories. Everything shown comes
 // from lib/priority-content.ts, which reads the category's own prompts.
@@ -47,7 +48,7 @@ export function PriorityFooter({ name, content, related }: { name: string; conte
               <article key={r.slug} className="card">
                 <Link href={`/prompts/${r.slug}`} className="card-link">
                   <h3><span aria-hidden="true">{r.emoji} </span>{r.name}</h3>
-                  <small className="muted">25 free prompts</small>
+                  <small className="muted">{formatExact(r.promptCount)} prompts · free</small>
                 </Link>
               </article>
             ))}

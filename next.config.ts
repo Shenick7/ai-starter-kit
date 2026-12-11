@@ -37,6 +37,32 @@ const nextConfig: NextConfig = {
         destination: "/prompts/groups/:group",
         permanent: true,
       },
+      {
+        source: "/prompts/:category/p/1",
+        destination: "/prompts/:category",
+        permanent: true,
+      },
+      {
+        source: "/prompts/:category/more",
+        destination: "/prompts/:category/p/2",
+        permanent: true,
+      },
+      {
+        source: "/prompts/:category",
+        has: [{ type: "query", key: "page", value: "1" }],
+        destination: "/prompts/:category",
+        permanent: true,
+      },
+      {
+        source: "/prompts/:category",
+        has: [{ type: "query", key: "page", value: "(?<page>[2-9]|[1-9][0-9]+)" }],
+        destination: "/prompts/:category/p/:page",
+        permanent: true,
+      },
+      { source: "/pricing", destination: "/prompts", permanent: true },
+      { source: "/checkout", destination: "/prompts", permanent: true },
+      { source: "/pack-checkout", destination: "/prompts", permanent: true },
+      { source: "/packs", destination: "/prompts", permanent: true },
     ];
   },
 };

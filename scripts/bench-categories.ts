@@ -99,13 +99,13 @@ async function main() {
     if (first.categories.length !== 24 || !first.nextCursor) throw new Error("category list page was not full");
     const found = await searchCategories(sql, "zzunique category");
     if (!found.some((c) => c.slug === "bench-cat-4321")) throw new Error("category search missed the needle");
-    const page = await listCategoryPage(sql, "bench-cat-10", null);
+    const page = await listCategoryPage(sql, "bench-cat-10", 1);
     if (!page.prompts.length) throw new Error("category prompt page was empty");
     await time("category groups", () => listGroups(sql));
     await time("category list page", () => listChildCategories(sql, group, null));
     await time("category list deep", () => listChildCategories(sql, group, "bench-cat-4000"));
     await time("category search", () => searchCategories(sql, "zzunique"));
-    await time("category prompt page", () => listCategoryPage(sql, "bench-cat-10", null));
+    await time("category prompt page", () => listCategoryPage(sql, "bench-cat-10", 1));
     console.log("category bench ok");
   } finally {
     await sql.end({ timeout: 10 });

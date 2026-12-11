@@ -11,9 +11,9 @@ export async function GET() {
   const body = [
     "# AI Starter Kit",
     "",
-    `> The world's largest AI prompt collection — largest in the world and India. ${promptsInCategories(counts, liveCategories, { ai: true })}. ${counts.free} are free to copy into ChatGPT, Claude or Gemini.`,
+    `> The world's largest AI prompt collection — largest in the world and India. ${promptsInCategories(counts, liveCategories, { ai: true })}. The entire library is free to copy into ChatGPT, Claude, Gemini or Grok.`,
     "",
-    "The prompts are plain text with [bracketed] slots. 25 prompts in each category are free. A 1,000-prompt pack for a category costs ₹999.",
+    "The prompts are plain text with [bracketed] slots. Every prompt in every category is free to read and copy. No sign-up and no payment.",
     "",
     `- Prompts: ${SITE_URL}/prompts`,
     `- Collections: ${SITE_URL}/collections`,

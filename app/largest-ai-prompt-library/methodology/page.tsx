@@ -50,7 +50,6 @@ export default async function MethodologyPage() {
   const [stats, retired, liveCategories] = await Promise.all([getSeoStats(), getRetiredCount(), getLiveCategoryCount()]);
   const counts = seoCounts(stats);
   const cats = categoryFigure(counts, liveCategories);
-  const paid = Math.max(0, stats.totalCount - stats.freeCount);
   const readAt = stats.updatedAt ? new Date(stats.updatedAt) : new Date();
   const readAtIST = readTimeIST(Number.isNaN(readAt.getTime()) ? new Date() : readAt);
   const fmt = (n: number) => formatExact(n);
@@ -67,7 +66,7 @@ export default async function MethodologyPage() {
         data={methodologyJsonLd({
           title: PAGE_TITLE,
           description: PAGE_DESCRIPTION,
-          freeLabel: counts.free,
+          freeLabel: counts.ok ? counts.exact.total : counts.total,
           dateModified: readAt.toISOString(),
         })}
       />
@@ -89,11 +88,11 @@ export default async function MethodologyPage() {
       <div className="stats" aria-label="Prompt library size">
         <div className="stat"><b>{counts.ok ? cats.value : fmt(stats.categoryCount)}</b><span>categories today{counts.ok ? cats.completeNote : ""}</span></div>
         <div className="stat"><b>{fmt(stats.totalCount)}</b><span>prompts in total</span></div>
-        <div className="stat"><b>{fmt(stats.freeCount)}</b><span>free to copy now</span></div>
-        <div className="stat"><b>{fmt(paid)}</b><span>in paid packs</span></div>
+        <div className="stat"><b>100%</b><span>free to copy</span></div>
+        <div className="stat"><b>₹0</b><span>no pack to buy</span></div>
       </div>
       <p>
-        Of the {fmt(stats.totalCount)} prompts counted, {fmt(stats.freeCount)} are free to read and copy without payment, and {fmt(paid)} are in the ₹999 prompt packs.
+        All {fmt(stats.totalCount)} prompts counted are free to read and copy on this website. No sign-up and no payment.
       </p>
 
       <h2>What counts as unique</h2>

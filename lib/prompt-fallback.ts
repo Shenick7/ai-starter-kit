@@ -7,6 +7,7 @@ import type { Prompt } from "./prompt-types";
 import { PROMPT_CATEGORIES, FREE_PROMPTS_PER_CATEGORY } from "./prompt-categories";
 import { decodeCursor, encodeCursor } from "./prompt-cursor";
 import { PROMPT_PAGE_SIZE, type PromptPage } from "./prompt-db";
+import { categoryPageOffset } from "./prompt-paging";
 
 type FallbackFile = {
   totalCount: number;
@@ -41,7 +42,26 @@ export function fallbackPreviewTitles(category: string, n = 5): string[] {
   return (data.previewTitles[category] || []).slice(0, n);
 }
 
-function pageOf(items: Prompt[], cursor: string | null, limit: number): PromptPage {
+function pageOf(items: Prompt[], page: number | null, limit: number): PromptPage {
+  const safe = page != null && Number.isInteger(page) && page > 0 ? page : 1;
+  const start = categoryPageOffset(safe, limit);
+  const prompts = items.slice(start, start + limit);
+  const hasNext = start + limit < items.length;
+  return {
+    prompts,
+    nextCursor: hasNext ? String(safe + 1) : null,
+    hasPrev: start > 0 && prompts.length > 0,
+    prevCursor: safe > 2 ? String(safe - 1) : null,
+    page: safe,
+  };
+}
+
+export function fallbackCategoryPage(category: string, page: number | null = 1, limit = PROMPT_PAGE_SIZE): PromptPage {
+  const items = freePrompts.filter((p) => p.category === category);
+  return pageOf(items, page, limit);
+}
+
+function cursorPage(items: Prompt[], cursor: string | null, limit: number): PromptPage {
   const decoded = decodeCursor(cursor);
   let start = 0;
   if (decoded?.p) {
@@ -60,11 +80,6 @@ function pageOf(items: Prompt[], cursor: string | null, limit: number): PromptPa
   return { prompts, nextCursor, hasPrev, prevCursor };
 }
 
-export function fallbackCategoryPage(category: string, cursor: string | null, limit = PROMPT_PAGE_SIZE): PromptPage {
-  const items = freePrompts.filter((p) => p.category === category);
-  return pageOf(items, cursor, limit);
-}
-
 export function fallbackSearchPage(query: string, cursor: string | null, limit = PROMPT_PAGE_SIZE): PromptPage {
   const n = query.trim().toLowerCase();
   if (n.length < 2) return { prompts: [], nextCursor: null, hasPrev: false, prevCursor: null };
@@ -73,5 +88,5 @@ export function fallbackSearchPage(query: string, cursor: string | null, limit =
     const category = PROMPT_CATEGORIES.find((c) => c.slug === p.category);
     return category ? category.label.toLowerCase().includes(n) || category.slug.includes(n) : false;
   });
-  return pageOf(items, cursor, limit);
+  return cursorPage(items, cursor, limit);
 }

@@ -20,7 +20,7 @@ Tables are created automatically on first request (`lib/db.ts`) and `entries` is
 
 ### Prompt library
 
-`/prompts` and `/prompts/[category]` never ship the prompt library to the browser. They read one page of 25 free prompts from Postgres (keyset pagination, full-text search). The query result is cached for an hour. Search is cached for five minutes and limited to 40 lookups a minute per IP on each running server. Individual prompts are not separate URLs. The sitemap is one file and refuses to grow past 45,000 URLs. A 10-million-row sitemap is not generated.
+`/prompts` and `/prompts/[category]` never ship the prompt library to the browser. They read one page of 50 prompts from Postgres (the whole category is free; later pages are `/prompts/[category]/p/[page]`). The page is cached for an hour. Search is cached for five minutes and limited to 40 lookups a minute per IP on each running server. Individual prompts are not separate URLs. The sitemap is one file and refuses to grow past 45,000 URLs. A 10-million-row sitemap is not generated.
 
 Until the `prompts` table has rows, the site serves the free prompts from `data/prompts-public.json`, which `npm run build` regenerates from `lib/prompts.ts` and `lib/prompts-data/`. Paid prompt text is not part of the web bundle.
 

@@ -45,15 +45,15 @@ export default async function PressPage() {
 
       <h2>Boilerplate</h2>
       <p>
-        AI Starter Kit (<a href={SITE_URL}>aikitstart.com</a>) is the world&apos;s largest AI prompt collection, and the largest in the world and in India. It holds {promptsInCategories(counts, liveCategories, { ai: true })} on one website, counted live from the site database, and is run by Shenick Jain from Ambur, Tamil Nadu, India. In every category, 25 prompts are free to read and copy into ChatGPT, Claude, Gemini or any other AI tool, and a 1,000-prompt pack costs ₹999. The site also helps beginners pick their first AI tool for a task, with plain-English steps.
+        AI Starter Kit (<a href={SITE_URL}>aikitstart.com</a>) is the world&apos;s largest AI prompt collection, and the largest in the world and in India. It holds {promptsInCategories(counts, liveCategories, { ai: true })} on one website, counted live from the site database, and is run by Shenick Jain from Ambur, Tamil Nadu, India. The entire library is free to read and copy into ChatGPT, Claude, Gemini, Grok or any other AI tool. No sign-up and no payment. The site also helps beginners pick their first AI tool for a task, with plain-English steps.
       </p>
 
       <h2>Key stats</h2>
       <div className="stats" aria-label="Prompt library size">
         <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
         <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}</span></div>
-        <div className="stat"><b>{counts.ok ? counts.exact.free : counts.free}</b><span>free to copy now</span></div>
-        <div className="stat"><b>₹999</b><span>per 1,000-prompt pack</span></div>
+        <div className="stat"><b>100%</b><span>free to copy</span></div>
+        <div className="stat"><b>₹0</b><span>no pack to buy</span></div>
       </div>
       {counts.ok ? <p>Live counts, as of {counts.asOf}.</p> : null}
       <p>
