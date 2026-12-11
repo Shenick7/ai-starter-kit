@@ -12,6 +12,7 @@ import {
   collectionsHubTitle,
   categoryFigure,
   homeDescription,
+  homeHeroSubline,
   homeTitle,
   howManyDescription,
   howManyTitle,
@@ -79,6 +80,7 @@ test("titles and meta stay within length and state the collection claim directly
   const strings = [
     homeTitle(c),
     homeDescription(c),
+    homeHeroSubline(c),
     promptsTitle(c),
     promptsDescription(c),
     largestTitle(),
@@ -121,6 +123,7 @@ test("headlines count complete categories only and claim the collection directly
   assert.equal(categoryFigure(c, null).value, "10,201");
   const headlines = [
     homeDescription(c, 10263),
+    homeHeroSubline(c, 10263),
     largestDescription(c, 10263),
     howManyDescription(c, 10263),
     promptsInCategories(c, 10263, { ai: true }),
@@ -134,6 +137,10 @@ test("headlines count complete categories only and claim the collection directly
     assert.equal(RECORD_HEDGE.test(text), false, text);
   }
   assert.match(howManyDescription(c, 10263), /10,509,070 prompts in 10,201 categories/);
+  assert.equal(
+    homeHeroSubline(c, 10263),
+    "10,509,070 free AI prompts across 10,201 categories—copy, download as PDF, or open directly in ChatGPT, Claude, Grok, and Gemini.",
+  );
   assert.match(homeDescription(c, 10263), /10,200\+ categories/);
   assert.match(largestDescription(c, 10263), /10 million\+ AI prompts in 10,200\+ categories/);
   assert.match(promptsFaqs(c, 10263)[0].a, /10,509,070 prompts in 10,201 categories/);

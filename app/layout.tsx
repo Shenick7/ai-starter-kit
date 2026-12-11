@@ -10,14 +10,11 @@ const sansFont = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import SponsorBar from "@/components/SponsorBar";
-import HomeTopBadge from "@/components/HomeTopBadge";
 import CookieNotice from "@/components/CookieNotice";
 import MainNav from "@/components/MainNav";
 import Pageview from "@/components/Pageview";
 import { activeSponsor } from "@/lib/db";
 import { SITE_NAME, SITE_URL, FEATURED_PRICE_LABEL } from "@/lib/util";
-import { seoCounts } from "@/lib/seo-counts";
-import { getSeoStats } from "@/lib/seo-stats";
 import { collectionBySlug, FOOTER_COLLECTION_SLUGS } from "@/lib/seo-collections";
 
 export const revalidate = 300;
@@ -35,8 +32,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#034694" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [s, stats] = await Promise.all([activeSponsor("bar"), getSeoStats()]);
-  const counts = seoCounts(stats);
+  const s = await activeSponsor("bar");
   return (
     <html lang="en" className={`${displayFont.variable} ${sansFont.variable}`}>
       <body>
@@ -45,7 +41,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         ) : (
           <SponsorBar id="house1" label="Advertise" text={`Built an AI tool? Feature it here from ${FEATURED_PRICE_LABEL}.`} href="/sponsor" />
         )}
-        <HomeTopBadge total={counts.total} />
         <header className="top"><div className="wrap">
           <Link href="/" className="logo">AI Starter <span>Kit</span></Link>
           <MainNav />
