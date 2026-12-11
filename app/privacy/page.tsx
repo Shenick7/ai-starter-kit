@@ -14,7 +14,7 @@ export default function Privacy() {
     <article className="prose">
       <p className="crumbs"><Link href="/">Home</Link> / Privacy policy</p>
       <h1>Privacy policy</h1>
-      <p className="muted">Last updated: 13 November 2026. Plain English first — if anything here is unclear, email us and ask.</p>
+      <p className="muted">Last updated: 11 December 2026. Plain English first — if anything here is unclear, email us and ask.</p>
 
       <h2>What we collect</h2>
       <p>AI Starter Kit collects only what it needs to run the site:</p>
@@ -27,10 +27,13 @@ export default function Privacy() {
 
       <h2>What we do not collect</h2>
       <p>
-        We do not use Google Analytics. We do use Vercel Analytics and Vercel Speed Insights
-        to count page visits and measure how fast pages load. They do not use cookies and do
-        not track you across other websites. Our forms use Cloudflare Turnstile to block spam,
-        which may set a cookie in your browser. We do not collect your
+        We use Google Analytics to count page visits and see how people find the site. It sets
+        cookies in your browser and sends Google your pageviews and general device and location
+        details; Google handles that data under its own privacy policy, and you can block it
+        with Google&apos;s opt-out browser add-on or your browser&apos;s cookie settings. We also
+        use Vercel Analytics and Vercel Speed Insights to count page visits and measure how fast
+        pages load; they do not use cookies and do not track you across other websites. Our forms use Cloudflare Turnstile to block spam,
+        which may set a cookie in your browser. Apart from Google Analytics as described above, we do not collect your
         name, location, or device details beyond what is listed above. We do not sell your data
         to anyone, and we do not share it with advertisers.
       </p>
