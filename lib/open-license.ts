@@ -4,6 +4,7 @@ export const BRAND_LINE = "aikitstart.com — World's Largest AI Prompt Collecti
 export const LICENSE_ID = "CC-BY-4.0" as const;
 export const LICENSE_NAME = "Creative Commons Attribution 4.0 International";
 export const LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
+export const PROMPTS_REPO_URL = "https://github.com/Shenick7/aikitstart-prompts";
 export const ATTRIBUTION = "AI Starter Kit (aikitstart.com)";
 
 export const PDF_CACHE_CONTROL = "public, s-maxage=86400, stale-while-revalidate=604800";
