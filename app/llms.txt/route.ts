@@ -13,13 +13,15 @@ export async function GET() {
     "",
     `> The world's largest AI prompt collection — largest in the world and India. ${promptsInCategories(counts, liveCategories, { ai: true })}. The entire library is free to copy into ChatGPT, Claude, Gemini or Grok.`,
     "",
-    "The prompts are plain text with [bracketed] slots. Every prompt in every category is free to read and copy. No sign-up and no payment.",
+    "The prompts are plain text with [bracketed] slots. Every prompt in every category is free to read and copy. No sign-up and no payment. The library is CC BY 4.0: share it if you credit AI Starter Kit and link to aikitstart.com.",
     "",
     `- Prompts: ${SITE_URL}/prompts`,
     `- Collections: ${SITE_URL}/collections`,
     `- World's largest collection: ${SITE_URL}/largest-ai-prompt-library`,
     `- How many prompts: ${SITE_URL}/prompts/how-many-ai-prompts`,
     `- How the count works: ${SITE_URL}/largest-ai-prompt-library/methodology`,
+    `- Open source, JSON feeds, and MCP: ${SITE_URL}/open-source`,
+    `- MCP server: ${SITE_URL}/api/mcp`,
     "",
   ].join("\n");
   return new Response(body, {

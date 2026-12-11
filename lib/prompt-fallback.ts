@@ -56,9 +56,12 @@ function pageOf(items: Prompt[], page: number | null, limit: number): PromptPage
   };
 }
 
+export function fallbackCategoryPrompts(category: string): Prompt[] {
+  return freePrompts.filter((p) => p.category === category);
+}
+
 export function fallbackCategoryPage(category: string, page: number | null = 1, limit = PROMPT_PAGE_SIZE): PromptPage {
-  const items = freePrompts.filter((p) => p.category === category);
-  return pageOf(items, page, limit);
+  return pageOf(fallbackCategoryPrompts(category), page, limit);
 }
 
 function cursorPage(items: Prompt[], cursor: string | null, limit: number): PromptPage {

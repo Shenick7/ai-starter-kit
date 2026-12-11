@@ -95,6 +95,7 @@ export default async function PromptsPage() {
           <li><b>Ask a follow-up</b> if the first answer is not quite right — “make it shorter”, “use Indian examples”, “explain it simply”.</li>
         </ul>
         <p>New to AI? Start with our <Link href="/learn">5-minute beginner guides</Link> first. <Link href="/prompts/how-many-ai-prompts">How many prompts are on this site →</Link></p>
+        <p>Building with this library? The prompts are <Link href="/open-source">CC BY 4.0</Link>. That page has the JSON feeds, category PDF downloads, and a read-only MCP server.</p>
         <h2>Questions about this prompt library</h2>
         {faqs.map((f) => (
           <div key={f.q}>

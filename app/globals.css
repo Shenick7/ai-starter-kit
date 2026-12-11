@@ -65,6 +65,8 @@ footer.ft a{color:#fafafa}
 }
 /* Prompt library (Phase 5): the prompt text box and the copy button. */
 .prompt{background:#fff;border:2px solid var(--hard);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:15px;line-height:1.6;margin:0;white-space:pre-wrap}
+.prose .prompt{margin:12px 0;overflow-x:auto}
+.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:.92em}
 .copybtn{align-self:flex-start}
 .copybtn.copied{color:var(--brand-dark);border-color:var(--brand-dark)}
 .prompt-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}

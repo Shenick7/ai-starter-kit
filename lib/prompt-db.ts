@@ -377,6 +377,23 @@ export async function searchCategories(sql: Sql, query: string, limit = 12): Pro
   `;
 }
 
+export async function listPublicCategories(sql: Sql, offset: number, limit: number): Promise<DbCategory[]> {
+  const safeOffset = Number.isInteger(offset) && offset > 0 ? offset : 0;
+  const safeLimit = Number.isInteger(limit) && limit > 0 ? Math.min(limit, 100) : 50;
+  return sql<DbCategory[]>`
+    select c.slug, c.name, c.emoji, c.blurb, c.caption,
+      c.prompt_count as "promptCount", c.free_count as "freeCount",
+      c.parent_slug as "groupSlug", coalesce(g.name, '') as "groupName"
+    from prompt_categories c
+    left join prompt_categories g on g.slug = c.parent_slug
+    where c.parent_slug is not null
+      and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
+    order by c.slug
+    offset ${safeOffset}
+    limit ${safeLimit}
+  `;
+}
+
 export async function readCategory(sql: Sql, slug: string): Promise<DbCategory | null> {
   // Incomplete categories read as missing: the single category page
   // 404s for them instead of rendering their partial prompts.

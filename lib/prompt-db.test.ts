@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type postgres from "postgres";
-import { listCategoryPage } from "./prompt-db";
+import { listCategoryPage, listPublicCategories } from "./prompt-db";
 
 type Sql = ReturnType<typeof postgres>;
 
@@ -45,4 +45,17 @@ test("category pages read every non-retired prompt, 50 at a time", async () => {
   assert.equal(page21.nextCursor, null);
   assert.equal(page21.hasPrev, true);
   assert.equal(second.queries[0].values.includes(1000), true);
+});
+
+test("public category feed lists complete categories only, ordered by slug", async () => {
+  const { sql, queries } = mockSql([]);
+  await listPublicCategories(sql, 48, 24);
+  assert.match(queries[0].text, /parent_slug is not null/);
+  assert.match(queries[0].text, /prompt_count >=/);
+  assert.match(queries[0].text, /free_count >=/);
+  assert.match(queries[0].text, /order by c.slug/);
+  assert.equal(queries[0].values.includes(1025), true);
+  assert.equal(queries[0].values.includes(25), true);
+  assert.equal(queries[0].values.includes(48), true);
+  assert.equal(queries[0].values.includes(24), true);
 });

@@ -128,6 +128,10 @@ export default async function CategoryPrompts({ category, page }: { category: st
         </p>
         {shown > 0 ? <p className="muted">Showing {formatExact(from)}–{formatExact(to)} of {formatExact(c.promptCount)}. 100% free.</p> : null}
         {CATEGORY_NOTES[c.slug] && <p className="note ok">{CATEGORY_NOTES[c.slug]}</p>}
+        <p>
+          <a className="btn" href={`/api/prompts/${c.slug}/pdf`} download={`aikitstart-${c.slug}-prompts.pdf`}>Download All Prompts (PDF)</a>
+        </p>
+        <p className="muted">Every prompt in this category, as a branded PDF. Free to share under <Link href="/open-source">CC BY 4.0</Link> if you credit aikitstart.com.</p>
       </div>
       {priority ? <PriorityIntro name={c.name} content={priority} /> : null}
       {result.failed ? (

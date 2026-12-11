@@ -20,4 +20,6 @@ export const STATIC_SITEMAP_PATHS = [
   "/press",
   "/largest-ai-prompt-library",
   "/largest-ai-prompt-library/methodology",
+  "/open-source",
+  "/api/mcp",
 ] as const;

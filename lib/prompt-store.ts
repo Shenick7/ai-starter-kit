@@ -3,10 +3,11 @@ import { unstable_cache } from "next/cache";
 import { hasDb, sql as db } from "./db";
 import { isConnectionFailure, isStatementTimeout, isUndefinedColumn } from "./db-errors";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
-import { listCategoryPage, listChildCategories, listGroups, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
+import { listCategoryPage, listChildCategories, listGroups, listPublicCategories, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
-import { fallbackCategoryPage, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
+import { fallbackCategoryPage, fallbackCategoryPrompts, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
+import type { Prompt } from "./prompt-types";
 import { groupForSlug, PROMPT_GROUPS } from "./prompt-groups";
 
 export type { PromptPage } from "./prompt-db";
@@ -176,6 +177,49 @@ export async function listCategoryPrompts(category: string, page: number | null 
   }
 }
 
+const CATEGORY_EXPORT_CAP = 5000;
+
+async function bulkRead<T>(run: (tx: ReturnType<typeof db>) => Promise<T>): Promise<T> {
+  const result = await db().begin(async (tx) => {
+    await tx.unsafe("set local statement_timeout = '8000ms'");
+    await tx.unsafe("set local enable_seqscan = off");
+    return run(tx as unknown as ReturnType<typeof db>);
+  });
+  return result as T;
+}
+
+export async function listCategoryPromptsAll(category: string): Promise<{ prompts: Prompt[]; failed: boolean }> {
+  const state = await databaseIsLoaded();
+  if (!state.loaded) return { prompts: fallbackCategoryPrompts(category), failed: false };
+  try {
+    const page = await bulkRead((tx) => listCategoryPage(tx, category, 1, CATEGORY_EXPORT_CAP));
+    return { prompts: page.prompts, failed: false };
+  } catch (e) {
+    if (isTimeout(e)) return { prompts: [], failed: true };
+    console.error("listCategoryPromptsAll", e);
+    return { prompts: [], failed: true };
+  }
+}
+
+export async function listCategoryPromptSlice(category: string, page: number, limit: number): Promise<{ prompts: Prompt[]; failed: boolean }> {
+  const safePage = Number.isInteger(page) && page > 0 ? page : 1;
+  const safeLimit = Number.isInteger(limit) && limit > 0 ? Math.min(limit, 100) : 25;
+  const state = await databaseIsLoaded();
+  if (!state.loaded) {
+    const items = fallbackCategoryPrompts(category);
+    const start = (safePage - 1) * safeLimit;
+    return { prompts: items.slice(start, start + safeLimit), failed: false };
+  }
+  try {
+    const result = await indexedRead((tx) => listCategoryPage(tx, category, safePage, safeLimit));
+    return { prompts: result.prompts, failed: false };
+  } catch (e) {
+    if (isTimeout(e)) return { prompts: [], failed: true };
+    console.error("listCategoryPromptSlice", e);
+    return { prompts: [], failed: true };
+  }
+}
+
 export async function searchPrompts(query: string, cursor: string | null): Promise<PromptPage> {
   const q = query.trim();
   if (q.length < 2) return { prompts: [], nextCursor: null, hasPrev: false, prevCursor: null };
@@ -234,6 +278,29 @@ export async function listBrowseCategories(group: string, cursor: string | null)
   const slice = all.slice(Math.max(0, start), Math.max(0, start) + 24);
   const next = Math.max(0, start) + 24 < all.length ? slice[slice.length - 1]?.slug || null : null;
   return { categories: slice, nextCursor: next };
+}
+
+export async function listPublicCategoryPage(page: number, limit: number): Promise<{ categories: BrowseCategory[]; total: number; failed: boolean }> {
+  const safePage = Number.isInteger(page) && page > 0 ? page : 1;
+  const safeLimit = Number.isInteger(limit) && limit > 0 ? Math.min(limit, 100) : 50;
+  const state = await databaseIsLoaded();
+  if (state.loaded && await countChildCategories(db()).catch(() => 0) > 0) {
+    try {
+      const offset = (safePage - 1) * safeLimit;
+      const loaded = await timed(async (tx) => {
+        const total = await countCompleteChildCategories(tx);
+        const categories = await listPublicCategories(tx, offset, safeLimit);
+        return { total, categories };
+      });
+      return { ...loaded, failed: false };
+    } catch (e) {
+      if (isTimeout(e)) return { categories: [], total: 0, failed: true };
+      console.error("listPublicCategoryPage", e);
+    }
+  }
+  const all = fallbackCategoryCards().filter(isCompleteCategory).sort((a, b) => a.slug.localeCompare(b.slug));
+  const start = (safePage - 1) * safeLimit;
+  return { categories: all.slice(start, start + safeLimit), total: all.length, failed: false };
 }
 
 export async function searchBrowseCategories(query: string): Promise<BrowseCategory[]> {
