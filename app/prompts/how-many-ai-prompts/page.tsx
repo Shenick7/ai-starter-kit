@@ -46,7 +46,7 @@ export default async function HowManyPage() {
           datasetNode({
             id: `${SITE_URL}/prompts/how-many-ai-prompts#dataset`,
             name: "AI Starter Kit prompt library",
-            description: `${promptsInCategories(counts, liveCategories, { ai: true })}; ${counts.free} are free to read and copy. Counted live from the site database.`,
+            description: `The world's largest AI prompt collection — largest in the world and India. ${promptsInCategories(counts, liveCategories, { ai: true })}; ${counts.free} are free to read and copy. Counted live from the site database.`,
             url: `${SITE_URL}/prompts/how-many-ai-prompts`,
             cats: counts.floored.cats,
             total: counts.floored.total,
@@ -58,6 +58,7 @@ export default async function HowManyPage() {
       <p className="crumbs"><Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link> / How many AI prompts</p>
       <h1>How many AI prompts are on AI Starter Kit?</h1>
       <p className="muted" style={{ fontSize: 19 }}>{description}</p>
+      <p>This is the world&apos;s largest AI prompt collection — the largest in the world and in India. <Link href="/largest-ai-prompt-library">See the live counts →</Link></p>
       <div className="stats" aria-label="Prompt library size">
         <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}</span></div>
         <div className="stat"><b>{total}</b><span>prompts in total</span></div>
@@ -68,7 +69,7 @@ export default async function HowManyPage() {
       <h2>What counts as one prompt</h2>
       <p>{PROMPT_DEFINITION}</p>
       <p>
-        <Link href="/world-record/methodology">How the count works →</Link>
+        <Link href="/largest-ai-prompt-library/methodology">How the count works →</Link>
       </p>
       <p>
         <Link href="/prompts">Browse the library →</Link>

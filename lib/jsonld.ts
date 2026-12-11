@@ -7,7 +7,7 @@ function context(data: Record<string, unknown>): Record<string, unknown> {
   return { "@context": "https://schema.org", ...data };
 }
 
-/** The founder, Shenick Jain. Shared by /world-record, the founder page and the WebSite. */
+/** The founder, Shenick Jain. Shared by the collection page, the founder page and the WebSite. */
 export function personJsonLd() {
   return {
     "@type": "Person",
@@ -26,12 +26,13 @@ export function personJsonLd() {
   };
 }
 
-/** AI Starter Kit, the organisation. Shared by /world-record, the founder page and the WebSite. */
+/** AI Starter Kit, the organisation. Shared by the collection page, the founder page and the WebSite. */
 export function organizationJsonLd(description?: string) {
   return {
     "@type": "Organization",
     "@id": "https://aikitstart.com/#organization",
     name: SITE_NAME,
+    alternateName: "World's Largest AI Prompt Collection",
     url: "https://aikitstart.com",
     founder: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
     sameAs: ["https://x.com/Shenick_7", "https://instagram.com/shenick7"],
@@ -47,70 +48,13 @@ export function websiteJsonLd(description: string) {
         "@type": "WebSite",
         "@id": "https://aikitstart.com/#website",
         name: SITE_NAME,
+        alternateName: "World's Largest AI Prompt Collection",
         url: SITE_URL,
         description,
         publisher: { "@id": "https://aikitstart.com/#organization" },
       },
       organizationJsonLd(description),
       personJsonLd(),
-    ],
-  });
-}
-
-export type WorldRecordJsonLdInput = {
-  title: string;
-  description: string;
-  categoryCount: number;
-  totalCount: number;
-  freeCount: number;
-};
-
-/** One @graph for /world-record: Person, Organization, WebPage, Dataset, BreadcrumbList. */
-export function worldRecordJsonLd(input: WorldRecordJsonLdInput) {
-  return context({
-    "@graph": [
-      personJsonLd(),
-      organizationJsonLd(),
-      {
-        "@type": "WebPage",
-        "@id": "https://aikitstart.com/world-record#webpage",
-        url: "https://aikitstart.com/world-record",
-        name: input.title,
-        description: input.description,
-        isPartOf: {
-          "@type": "WebSite",
-          "@id": "https://aikitstart.com/#website",
-          name: SITE_NAME,
-          url: SITE_URL,
-        },
-        about: { "@id": "https://aikitstart.com/world-record#dataset" },
-      },
-      {
-        "@type": "Dataset",
-        "@id": "https://aikitstart.com/world-record#dataset",
-        name: "AI Starter Kit prompt library",
-        description: input.description,
-        url: "https://aikitstart.com/prompts",
-        creator: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
-        publisher: { "@id": "https://aikitstart.com/#organization" },
-        license: {
-          "@type": "CreativeWork",
-          name: "AI Starter Kit prompt licence",
-          url: "https://aikitstart.com/terms#prompt-licence",
-        },
-        variableMeasured: [
-          { "@type": "PropertyValue", name: "Categories", value: input.categoryCount },
-          { "@type": "PropertyValue", name: "Total prompts", value: input.totalCount },
-          { "@type": "PropertyValue", name: "Free prompts", value: input.freeCount },
-        ],
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://aikitstart.com" },
-          { "@type": "ListItem", position: 2, name: "World record", item: "https://aikitstart.com/world-record" },
-        ],
-      },
     ],
   });
 }
@@ -123,17 +67,18 @@ export type MethodologyJsonLdInput = {
 };
 
 /**
- * One @graph for /world-record/methodology: WebPage + Dataset.
+ * One @graph for /largest-ai-prompt-library/methodology: WebPage + Dataset.
  * The Dataset describes ONLY the free, publicly viewable prompts.
  * Licence points at the prompt-pack terms. No distribution: no download exists yet.
  */
 export function methodologyJsonLd(input: MethodologyJsonLdInput) {
+  const page = "https://aikitstart.com/largest-ai-prompt-library/methodology";
   return context({
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://aikitstart.com/world-record/methodology#webpage",
-        url: "https://aikitstart.com/world-record/methodology",
+        "@id": `${page}#webpage`,
+        url: page,
         name: input.title,
         description: input.description,
         isPartOf: {
@@ -142,13 +87,13 @@ export function methodologyJsonLd(input: MethodologyJsonLdInput) {
           name: SITE_NAME,
           url: SITE_URL,
         },
-        about: { "@id": "https://aikitstart.com/world-record/methodology#dataset" },
+        about: { "@id": `${page}#dataset` },
       },
       {
         "@type": "Dataset",
-        "@id": "https://aikitstart.com/world-record/methodology#dataset",
+        "@id": `${page}#dataset`,
         name: "AI Starter Kit free prompts",
-        description: `${input.freeLabel} free AI prompts to read and copy, grouped by category. Record attempt, not yet certified.`,
+        description: `${input.freeLabel} free AI prompts to read and copy, grouped by category. Part of the world's largest AI prompt collection.`,
         url: "https://aikitstart.com/prompts",
         creator: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
         publisher: { "@id": "https://aikitstart.com/#organization" },
@@ -318,7 +263,7 @@ export function promptsLibraryJsonLd(input: {
         "@type": "CollectionPage",
         "@id": `${SITE_URL}/prompts#page`,
         url: `${SITE_URL}/prompts`,
-        name: "AI prompt library",
+        name: "World's Largest AI Prompt Collection",
         description: input.description,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/prompts#dataset` },

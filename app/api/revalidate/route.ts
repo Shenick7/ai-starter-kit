@@ -28,7 +28,8 @@ export async function POST(req: NextRequest) {
   // data load sees fresh data instead of one more stale render.
   for (const tag of PROMPT_TAGS) revalidateTag(tag, { expire: 0 });
   revalidatePath("/prompts");
-  revalidatePath("/world-record");
+  revalidatePath("/largest-ai-prompt-library");
+  revalidatePath("/largest-ai-prompt-library/methodology");
   revalidatePath("/");
   return NextResponse.json({ ok: true, tags: PROMPT_TAGS });
 }

@@ -36,6 +36,7 @@ h2.sec{font-size:26px;margin:34px 0 12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .featured{border:2px dashed var(--brand);background:#f5f3ff}
 .prose{max-width:720px}.prose h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:24px 0 8px}.prose h2{font-size:26px;margin:26px 0 6px}.prose p,.prose li{font-size:17px}
+p.claim-line,.hero p.claim-line,.prose p.claim-line{display:inline-block;margin:0 0 14px;padding:6px 14px;border-radius:999px;background:#fde68a;border:2px solid var(--hard);color:var(--hard);font-weight:700;font-size:14px;letter-spacing:.01em;max-width:none}
 .prose ol,.prose ul{padding-left:22px}.muted{color:var(--muted)}
 .box{background:#fff;border:2px solid var(--hard);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:16px 0}
 form.f{display:grid;gap:10px;max-width:560px}form.f label{font-weight:600;font-size:14px;display:grid;gap:4px}

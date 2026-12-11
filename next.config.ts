@@ -5,6 +5,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/world-record",
+        destination: "/largest-ai-prompt-library",
+        permanent: true,
+      },
+      {
+        source: "/world-record/methodology",
+        destination: "/largest-ai-prompt-library/methodology",
+        permanent: true,
+      },
+      {
         source: "/prompts",
         has: [{ type: "query", key: "q", value: "(?<q>.+)" }],
         destination: "/prompts/search?q=:q",

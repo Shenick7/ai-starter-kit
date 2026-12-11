@@ -31,8 +31,12 @@ export function isIndexNowEnabled(): boolean {
 /**
  * The fixed pages IndexNow may be told about. Category URLs are added by
  * indexNowUrls() from the slugs the daily revalidate changed.
+ * The old /world-record URLs stay in the list so a later submission asks
+ * engines to recrawl those permanent redirects.
  */
 export const INDEXNOW_FIXED_URLS: readonly string[] = [
+  `https://${INDEXNOW_HOST}/largest-ai-prompt-library`,
+  `https://${INDEXNOW_HOST}/largest-ai-prompt-library/methodology`,
   `https://${INDEXNOW_HOST}/world-record`,
   `https://${INDEXNOW_HOST}/world-record/methodology`,
   `https://${INDEXNOW_HOST}/press`,
