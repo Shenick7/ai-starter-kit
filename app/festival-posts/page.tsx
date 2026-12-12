@@ -73,6 +73,7 @@ export default function FestivalPostsPage() {
         <ul>
           <li><Link href="/start">50 free ChatGPT prompts for your shop</Link>: WhatsApp replies, reviews, offers and listings.</li>
           <li><Link href="/review-reply">Google review reply maker</Link>: paste a review and get a polite owner reply.</li>
+          <li><Link href="/reel-hooks">Reel hooks for shops</Link>: opening lines that make people watch your Reels.</li>
           <li><Link href="/gift">A free AI kit for your shop</Link>: 3 ready-made prompts to copy or download.</li>
           <li><Link href="/learn">A guide for each type of business</Link>, with example answers.</li>
           <li>Need posts written for your own shop every festival? <Link href="/contact">Tell us what you sell</Link>.</li>

@@ -58,6 +58,7 @@ export default function ReviewReplyPage() {
         <ul>
           <li><Link href="/start#reviews">More prompts for reviews and complaints</Link> on the Start here page.</li>
           <li><Link href="/festival-posts">Festival post maker</Link>: a ready post for Pongal, New Year or any offer.</li>
+          <li><Link href="/reel-hooks">Reel hooks for shops</Link>: opening lines that make people watch your Reels.</li>
           <li><Link href="/gift">A free AI kit for your shop</Link>: 3 ready-made prompts to copy or download.</li>
         </ul>
       </div>
