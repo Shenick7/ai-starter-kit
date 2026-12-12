@@ -64,6 +64,7 @@ export default async function Home() {
           <Link href="/start">50 prompts for your business →</Link>
           <Link href="/gift">Free AI kit for your shop 🎁</Link>
           <Link href="/festival-posts">Festival post maker 🪔</Link>
+          <Link href="/review-reply">Google review reply maker ⭐</Link>
           <Link href="/largest-ai-prompt-library">Live counts →</Link>
           <Link href="/open-source">Open Source, API & MCP →</Link>
         </p>
