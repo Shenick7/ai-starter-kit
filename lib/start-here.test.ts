@@ -13,9 +13,9 @@ test("Start here lists exactly 50 prompts, each found in its guide and none twic
   for (const p of all) assert.match(p.text, /\[[^\]]+\]/, `${p.title}: no [brackets] to fill in`);
 });
 
-test("Start prompts carry the worked example answer from their guide when it has one", () => {
+test("Start prompts carry the worked example answer from their guide for every prompt", () => {
   const all = resolveStartSections().flatMap((s) => s.prompts);
   const withAnswer = all.filter((p) => p.answer);
-  assert.ok(withAnswer.length >= 29, `only ${withAnswer.length} examples`);
+  assert.ok(withAnswer.length === all.length, `only ${withAnswer.length} examples`);
   for (const p of withAnswer) assert.doesNotMatch(p.answer!, /\[[^\]]+\]/, `${p.title}: example still has [brackets]`);
 });
