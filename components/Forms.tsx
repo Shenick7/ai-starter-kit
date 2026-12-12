@@ -116,3 +116,26 @@ export function InquiryForm() {
     </form>
   );
 }
+
+export function SubmitPromptForm() {
+  const { s, onSubmit } = useForm("/api/submit-prompt", "Thanks! Your prompt is in the review queue. We'll email you if it goes live.");
+  return (
+    <>
+      <form onSubmit={onSubmit} aria-label="Submit a prompt" className="f">
+        <label>Prompt title<input type="text" name="title" required maxLength={120} placeholder="e.g. Turn meeting notes into a to-do list" /></label>
+        <label>The prompt<textarea name="text" required minLength={40} maxLength={4000} rows={8} placeholder="Paste the full prompt. Use [square brackets] for the parts people should fill in." /></label>
+        <label>What is it for? (optional)<input type="text" name="useCase" maxLength={200} placeholder="e.g. small business owners after a team meeting" /></label>
+        <label>Name to credit<input type="text" name="name" required maxLength={100} placeholder="Your name or handle" /></label>
+        <label>Email (not shown publicly)<input type="email" name="email" required placeholder="you@email.com" /></label>
+        <label style={{ display: "flex", gap: 8, alignItems: "flex-start", fontWeight: 400 }}>
+          <input type="checkbox" name="agree" value="yes" required style={{ width: "auto", marginTop: 4 }} />
+          <span>I wrote this prompt myself (or it is mine to share), and I agree that AI Starter Kit may publish it under the CC BY 4.0 licence with credit to the name above.</span>
+        </label>
+        <Hp />
+        <Turnstile />
+        <button className="btn" disabled={s.kind === "busy"}>{s.kind === "busy" ? "Sending…" : "Submit prompt for review"}</button>
+      </form>
+      <Status s={s} />
+    </>
+  );
+}

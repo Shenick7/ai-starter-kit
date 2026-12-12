@@ -68,6 +68,11 @@ export default function OpenSourcePage() {
         Do not imply that AI Starter Kit endorses your product. The prompts are starting points for AI tools. They are not legal, medical, or financial advice. The public CC BY 4.0 repository is <a href={PROMPTS_REPO_URL}>{PROMPTS_REPO_URL}</a>. The public CC BY 4.0 starter datasets hold 51,250 curated prompts across 50 categories: Hugging Face at <a href={HUGGINGFACE_DATASET_URL}>{HUGGINGFACE_DATASET_URL}</a> and Kaggle at <a href={KAGGLE_DATASET_URL}>{KAGGLE_DATASET_URL}</a>.
       </p>
 
+      <h2>Other open collections and your own prompts</h2>
+      <p>
+        We also show openly licensed collections from other projects, each with credit and its own licence, on <Link href="/open-prompts">open collections</Link>. They are not counted in our prompt total. To share a prompt you wrote, <Link href="/submit-prompt">submit a prompt</Link>.
+      </p>
+
       <h2>JSON feeds</h2>
       <p>
         Each response includes the license and the attribution URL. Browsers and other sites can call them directly: the responses send <code>Access-Control-Allow-Origin: *</code>. Repeated downloads are cached at the CDN.

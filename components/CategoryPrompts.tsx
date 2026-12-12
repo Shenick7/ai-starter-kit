@@ -8,6 +8,7 @@ import { categoryCollectionJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
 import PromptCard from "@/components/PromptCard";
 import PromptPager from "@/components/PromptPager";
+import { SignupForm } from "@/components/Forms";
 import { categoryDescription, categoryOgTitle, categoryTitle, formatExact, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
 import { categoryStatus } from "@/lib/seo-http";
@@ -144,6 +145,7 @@ export default async function CategoryPrompts({ category, page }: { category: st
         </div>
       )}
       <PromptPager slug={c.slug} page={page} pageCount={pageCount} />
+      <section className="signup"><h2>Get one AI trick a week</h2><p>5 minutes, every week. Free.</p><SignupForm source={`category:${c.slug}`} /></section>
       {related.length > 0 && (
         <>
           <h2 className="sec">More from {c.groupName}</h2>
