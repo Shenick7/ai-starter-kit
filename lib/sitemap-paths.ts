@@ -3,6 +3,7 @@
 export const STATIC_SITEMAP_PATHS = [
   "",
   "/start",
+  "/gift",
   "/learn",
   "/submit",
   "/sponsor",

@@ -64,6 +64,7 @@ export default function StartHerePage() {
         </section>
         <h2>Want more?</h2>
         <ul>
+          <li><Link href="/gift">A free AI kit for your shop</Link>: 3 ready-made prompts for posters, WhatsApp replies and your Google profile.</li>
           <li><Link href="/learn">A guide for each type of business</Link>, from bakeries to travel agents, with example answers.</li>
           <li><Link href="/prompts">Browse every prompt category</Link>.</li>
           <li><Link href="/submit-prompt">Share a prompt that works for your business</Link>.</li>
