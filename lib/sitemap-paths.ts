@@ -15,6 +15,7 @@ export const STATIC_SITEMAP_PATHS = [
   "/shop-tools/emi-calculator",
   "/shop-tools/break-even",
   "/shop-tools/price-per-unit",
+  "/shop-tools/quote-maker",
   "/learn",
   "/submit",
   "/sponsor",
