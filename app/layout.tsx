@@ -15,7 +15,8 @@ import MainNav from "@/components/MainNav";
 import Pageview from "@/components/Pageview";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { activeSponsor } from "@/lib/db";
-import { SITE_NAME, SITE_URL, FEATURED_PRICE_LABEL } from "@/lib/util";
+import { SITE_NAME, SITE_URL } from "@/lib/util";
+import { LOWEST_PRICE_LABEL } from "@/lib/prices";
 import { collectionBySlug, FOOTER_COLLECTION_SLUGS } from "@/lib/seo-collections";
 
 export const revalidate = 300;
@@ -40,7 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {s ? (
           <SponsorBar id={`s${s.id}`} label="Sponsored" text={s.headline || s.sponsor_name} href={`/go/${s.go_slug}`} />
         ) : (
-          <SponsorBar id="house1" label="Advertise" text={`Built an AI tool? Feature it here from ${FEATURED_PRICE_LABEL}.`} href="/sponsor" />
+          <SponsorBar id="house1" label="Advertise" text={`Built an AI tool? Feature it here from ${LOWEST_PRICE_LABEL}.`} href="/sponsor" />
         )}
         <header className="top"><div className="wrap">
           <Link href="/" className="logo">AI Starter <span>Kit</span></Link>

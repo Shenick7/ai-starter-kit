@@ -95,7 +95,7 @@ export function ContactForm() {
   );
 }
 
-export function InquiryForm() {
+export function InquiryForm({ newsletterOpen = false }: { newsletterOpen?: boolean }) {
   const { s, onSubmit } = useForm("/api/inquiry", "Thanks! We'll reply by email within 2 working days.");
   return (
     <form className="f" onSubmit={onSubmit}>
@@ -106,7 +106,7 @@ export function InquiryForm() {
       <label>Interested in<select name="slot" defaultValue="featured">
         <option value="featured">Featured tool slot: {FEATURED_PRICE_LABEL}</option>
         <option value="bar">Site-wide bar slot: {BAR_PRICE_LABEL}</option>
-        <option value="newsletter">Newsletter ad: {NEWSLETTER_PRICE_LABEL}</option>
+        {newsletterOpen ? <option value="newsletter">Newsletter ad: {NEWSLETTER_PRICE_LABEL}</option> : null}
         <option value="other">Something else</option>
       </select></label>
       <label>Message<textarea name="message" rows={4} maxLength={2000} /></label>

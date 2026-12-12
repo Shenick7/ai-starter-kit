@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { FEATURED_PRICE_INR } from "@/lib/prices";
 
 // Admin dashboard. There is no server login: the owner pastes the admin
 // token (ADMIN_TOKEN) once and it is kept in sessionStorage only — it is
@@ -76,7 +77,7 @@ export default function AdminDashboard() {
   const [note, setNote] = useState("");
   const [busyId, setBusyId] = useState<number | null>(null);
   const [slugs, setSlugs] = useState<Record<number, string>>({});
-  const [booking, setBooking] = useState({ slot: "featured", sponsor_name: "", go_slug: "", target_url: "", headline: "", week_start: "", week_end: "", price_inr: "2700" });
+  const [booking, setBooking] = useState({ slot: "featured", sponsor_name: "", go_slug: "", target_url: "", headline: "", week_start: "", week_end: "", price_inr: String(FEATURED_PRICE_INR) });
   const [bookingBusy, setBookingBusy] = useState(false);
 
   const loadAll = useCallback(async (t: string) => {
@@ -175,7 +176,7 @@ export default function AdminDashboard() {
         body: JSON.stringify({ ...booking, price_inr: Number(booking.price_inr) || 2700 }),
       });
       setNote(`Sponsor week booked for ${booking.sponsor_name}.`);
-      setBooking({ slot: "featured", sponsor_name: "", go_slug: "", target_url: "", headline: "", week_start: "", week_end: "", price_inr: "2700" });
+      setBooking({ slot: "featured", sponsor_name: "", go_slug: "", target_url: "", headline: "", week_start: "", week_end: "", price_inr: String(FEATURED_PRICE_INR) });
       await loadAll(token);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not book the sponsor week.");
