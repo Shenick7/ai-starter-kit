@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LinkedText from "@/components/LinkedText";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbNode, datasetNode, faqJsonLd, organizationJsonLd, personJsonLd } from "@/lib/jsonld";
@@ -158,7 +159,7 @@ export default async function LargestPage() {
       {faqs.map((f) => (
         <div key={f.q}>
           <h3>{f.q}</h3>
-          <p>{f.a}</p>
+          <p><LinkedText text={f.a} /></p>
         </div>
       ))}
 

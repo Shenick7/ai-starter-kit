@@ -1,4 +1,5 @@
 import type { Faq } from "@/lib/faq";
+import LinkedText from "@/components/LinkedText";
 
 // Visible FAQ block. Uses native <details> so it works with no JavaScript.
 export default function FaqBlock({ faqs }: { faqs: Faq[] }) {
@@ -9,7 +10,7 @@ export default function FaqBlock({ faqs }: { faqs: Faq[] }) {
       {faqs.map((f) => (
         <details key={f.q}>
           <summary>{f.q}</summary>
-          <p>{f.a}</p>
+          <p><LinkedText text={f.a} /></p>
         </details>
       ))}
     </section>

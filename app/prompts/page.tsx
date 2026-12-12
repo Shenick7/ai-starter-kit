@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LinkedText from "@/components/LinkedText";
 import { unstable_cache } from "next/cache";
 import type { Metadata } from "next";
 import { getLiveCategoryCount, listBrowseGroups } from "@/lib/prompt-store";
@@ -100,7 +101,7 @@ export default async function PromptsPage() {
         {faqs.map((f) => (
           <div key={f.q}>
             <h3>{f.q}</h3>
-            <p>{f.a}</p>
+            <p><LinkedText text={f.a} /></p>
           </div>
         ))}
       </div>

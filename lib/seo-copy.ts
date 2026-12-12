@@ -1,5 +1,5 @@
 import { COMPARED_ON } from "./prompt-site-comparison";
-import { promptsInCategories, type SeoCounts } from "./seo-counts";
+import { COUNT_METHOD_PATH, LARGEST_PATH, promptsInCategories, type SeoCounts } from "./seo-counts";
 
 export type Qa = { q: string; a: string };
 
@@ -21,7 +21,7 @@ export function promptsFaqs(c: SeoCounts, liveCategories: number | null = null):
     { q: "How many AI prompts are in the library?", a: howMany },
     {
       q: "Is this the world's largest AI prompt collection?",
-      a: `${largestClaimAnswer(c, liveCategories)} The Live counts page shows the numbers, and the How we compare page explains the method.`,
+      a: `${largestClaimAnswer(c, liveCategories)} See the live counts (${LARGEST_PATH}) and how we count and compare (${COUNT_METHOD_PATH}).`,
     },
     {
       q: "Are the prompts really free?",
