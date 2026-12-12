@@ -6,15 +6,20 @@ name: Stock line clean-up
 #   script swaps it into the DATABASE_URL_UNPOOLED secret, so the run never
 #   touches the live database. The live host is refused.
 # - mode: dry-run (reads only, prints counts and samples) or apply.
-# Running it on the live database is a separate, later step that needs
-# Shenick's explicit OK; this workflow cannot do it.
+# - live: type "yes-live" to run apply on the LIVE database instead (leave
+#   target_host as "live"). Only after Shenick's explicit OK and a fresh
+#   Neon snapshot of the live branch.
 
 on:
   workflow_dispatch:
     inputs:
       target_host:
-        description: "Neon test branch endpoint host (ep-....neon.tech)"
+        description: "Neon test branch endpoint host (ep-....neon.tech), or live"
         required: true
+      live:
+        description: 'Type "yes-live" only to apply on the LIVE database'
+        required: false
+        default: "no"
       mode:
         description: "dry-run or apply"
         required: true
@@ -47,9 +52,15 @@ jobs:
           TARGET_HOST: ${{ inputs.target_host }}
           LIMIT: ${{ inputs.limit }}
       - name: Apply on the test branch
-        if: inputs.mode == 'apply'
+        if: inputs.mode == 'apply' && inputs.live != 'yes-live'
         run: npx tsx scripts/stock-line-cleanup.ts --apply --confirm --limit "$LIMIT"
         env:
           DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
           TARGET_HOST: ${{ inputs.target_host }}
+          LIMIT: ${{ inputs.limit }}
+      - name: Apply on the LIVE database
+        if: inputs.mode == 'apply' && inputs.live == 'yes-live' && inputs.target_host == 'live'
+        run: npx tsx scripts/stock-line-cleanup.ts --apply --confirm --live --limit "$LIMIT"
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
           LIMIT: ${{ inputs.limit }}
