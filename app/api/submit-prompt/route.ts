@@ -4,6 +4,23 @@ import { checkEmail } from "@/lib/email";
 import { clean, ipHash, OWNER_EMAIL } from "@/lib/util";
 import { tooMany } from "@/lib/ratelimit";
 
+const hits = new Map<string, number[]>();
+const HOUR = 60 * 60 * 1000;
+
+// Used only when the database limiter can't run, the same way the contact form does it.
+function tooManyMemory(ip: string, max = 5) {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < HOUR);
+  if (recent.length >= max) {
+    hits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  return false;
+}
+
+
 const OK = "Thanks! Your prompt is in the review queue. We'll email you if it goes live.";
 
 // Prompt submissions reuse the existing messages table (no schema change) and email the owner.
@@ -54,6 +71,8 @@ export async function POST(req: NextRequest) {
       await ready();
       if (await tooMany("messages", ip, 5)) return NextResponse.json({ error: "Too many submissions. Try again in an hour." }, { status: 429 });
       await sql()`insert into messages (name, email, message, ip_hash) values (${name}, ${chk.email}, ${body}, ${ip})`;
+    } else if (tooManyMemory(ip, 5)) {
+      return NextResponse.json({ error: "Too many submissions. Try again in an hour." }, { status: 429 });
     }
     await emailOwner(`New prompt submission: ${title.replace(/[\r\n]+/g, " ")}`, `${body}\n\nFrom: ${name} <${chk.email}>`, chk.email);
     return NextResponse.json({ ok: true, message: OK });
