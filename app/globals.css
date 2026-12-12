@@ -201,11 +201,11 @@ body>main.wrap{flex:1 0 auto;width:100%}
 .small-links a{margin-right:16px}
 @media(min-width:701px){.home-tools .small-links{text-align:center}.home-tools h2.sec{text-align:center}}
 /* Three big steps with large numerals, and one inked phrase (claude-skills) */
-.big-steps{list-style:none;padding:0;margin:8px 0 28px;display:grid;gap:28px}
+.big-steps,.prose .big-steps{list-style:none;padding:0;margin:8px 0 28px;display:grid;gap:28px}
 .big-steps li{display:grid;gap:4px}
 .big-steps .num{font-family:var(--font-display),Georgia,serif;font-size:56px;line-height:1;color:var(--ink)}
 .big-steps h3{font-family:var(--font-display),Georgia,serif;font-weight:400;font-size:30px;line-height:1.15;margin:4px 0 0}
 .big-steps p{margin:0;font-size:17px;max-width:60ch}
-.big-claim{font-family:var(--font-display),Georgia,serif;font-size:34px;line-height:1.2;margin:12px 0 10px;max-width:22ch}
+.big-claim,.prose .big-claim{font-family:var(--font-display),Georgia,serif;font-size:34px;line-height:1.2;margin:12px 0 10px;max-width:22ch}
 .ink-mark{background:var(--ink);color:#fff;padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-@media(min-width:701px){.big-steps{grid-template-columns:repeat(3,1fr);gap:32px}.big-claim{font-size:42px}}
+@media(min-width:701px){.big-steps{grid-template-columns:repeat(3,1fr);gap:32px}.big-claim,.prose .big-claim{font-size:42px}}
