@@ -204,6 +204,15 @@ export const TOOLS: Tool[] = [
     sourceUrl: "https://www.capcut.com/pricing",
   },
   {
+    slug: "learnkata", name: "LearnKata", url: "https://learnkata.ai", categories: ["study"],
+    tagline: "Turns your own notes and lecture files into a study plan, quizzes and flashcards.",
+    what: "LearnKata is a study app for web, iPhone and Android. You upload your notes, slides or lecture recordings, and it makes notes, quizzes, flashcards, mind maps and a day-by-day study plan from them, with answers that point back to your own material.",
+    start: ["Open learnkata.ai or get the app, and make a free account.", "Upload one chapter of notes or slides first, not everything at once.", "Ask for a study plan up to your exam date, then take the first quiz.", "Come back daily and redo the questions you got wrong."],
+    freePlan: "LearnKata's pricing page lists a Free plan with limited messages and file uploads each month, 5 knowledge base files a month and limited access to premium models. Pro adds unlimited lecture recordings and premium models; its price did not show on the page when we checked.",
+    verdict: "mostly", verdictNote: "The free plan is enough to try it on one subject; heavy use needs Pro.",
+    sourceUrl: "https://learnkata.ai/pricing",
+  },
+  {
     slug: "cutreel", name: "CutReel", url: "https://cutreel.co", categories: ["video"],
     tagline: "Turns a raw talking video into a tight, captioned Reel.",
     what: "CutReel is a video editor that works in your phone or computer browser. You upload a video of yourself talking, and its AI cuts out pauses, retakes and filler words, then adds word-by-word captions you can style. A simple timeline lets you trim, add music and text, and export without a watermark.",
