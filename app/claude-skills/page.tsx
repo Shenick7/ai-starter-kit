@@ -45,6 +45,29 @@ export default function ClaudeSkillsPage() {
         </nav>
       </div>
 
+      <section className="prose" aria-labelledby="three-steps" style={{ maxWidth: "none" }}>
+        <h2 id="three-steps">Three messages and it&apos;s done</h2>
+        <ol className="big-steps">
+          <li>
+            <span className="num" aria-hidden="true">1</span>
+            <h3>Add the skill</h3>
+            <p>Download the zip and add it to Claude, or copy its prompt into ChatGPT or Gemini. Free, and nothing to buy.</p>
+          </li>
+          <li>
+            <span className="num" aria-hidden="true">2</span>
+            <h3>Tell it about your shop</h3>
+            <p>What you sell, your town, your colours and your real prices. &quot;A swipe post for my sweet shop&quot; is enough to begin.</p>
+          </li>
+          <li>
+            <span className="num" aria-hidden="true">3</span>
+            <h3>Fix it by chatting</h3>
+            <p>&quot;Bigger price.&quot; &quot;Write it in Tamil.&quot; &quot;Less text on slide three.&quot; Every change is one short message.</p>
+          </li>
+        </ol>
+        <p className="big-claim">You don&apos;t need to be a designer. You need to know your customers, and <span className="ink-mark">you already do</span>.</p>
+        <p>The AI handles the layout, the wording and the checking. You bring what it can&apos;t: knowing what looks right for your shop and what your customers will notice.</p>
+      </section>
+
       {SKILL_PACKS.map((pack) => (
         <section key={pack.id} id={pack.id}>
           <h2 className="sec">{`${pack.emoji} ${pack.name}`}</h2>

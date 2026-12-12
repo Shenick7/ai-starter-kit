@@ -28,6 +28,7 @@ export const SKILL_PACKS: SkillPack[] = [
   { id: "festivals", name: "Festivals and offers", emoji: "🪔", blurb: "Festival posts, sale poster text and offers for slow days." },
   { id: "paperwork", name: "Shop paperwork", emoji: "🧾", blurb: "Quotations, supplier messages, staff notices and a daily sales note." },
   { id: "travel", name: "Travel agents", emoji: "✈️", blurb: "Trip quotes, visa document lists, client follow-ups and deal posts." },
+  { id: "design", name: "Design that looks like yours", emoji: "🎨", blurb: "Swipe posts, a one-page flyer and a website check, so your posts and pages look like your shop and not like every AI template." },
 ];
 
 // Rules every skill follows. Added to each SKILL.md and prompt.
@@ -423,6 +424,79 @@ export const CLAUDE_SKILLS: ClaudeSkill[] = [
       "End with the agency's contact for booking.",
     ],
     output: "A post under 50 words, then a WhatsApp status line under 15 words.",
+  },
+
+  // Design that looks like yours
+  {
+    id: "swipe-post-maker",
+    pack: "design",
+    title: "Make a swipe post (carousel)",
+    oneLine: "Plans and builds a 5 to 8 slide swipe post for Instagram, LinkedIn or WhatsApp status, with a first slide people stop on.",
+    when: "Use when a shop owner wants a carousel or swipe post about a product, an offer, a how-to or the story of their shop.",
+    ask: ["What the post should say or sell, in one line", "Shop name, town, Instagram handle or website", "Brand colours, if any", "Real prices, dates or numbers to show (only these will be used)", "Photos or a logo they can share, and whether pictures may be generated"],
+    steps: [
+      "Write the plan first as a short table: slide number, what it shows, the words on it, its background colour. Show it and wait for the owner to say it is fine.",
+      "Make slide 1 the one people stop on: one surprising picture or idea that clearly belongs to this shop or product, plus a short line of at most 8 words. A plain title slide is not good enough.",
+      "Give every middle slide one point only, in at most 25 words, and change the slide type as you go: a question, a short list, a before and after, a simple sum, a customer's words.",
+      "If a picture is used, keep one style across all slides, and if a person or mascot appears, keep them the same on every slide.",
+      "End with one clear action: what to buy or do, and how to reach the shop.",
+      "Build the slides at 1080 by 1350 pixels as one web page, or as images if you can make images. Check that every text is easy to read on its colour and at least 60 pixels from the edges.",
+      "After the owner approves, explain how to save each slide as an image and post them in order.",
+    ],
+    output: "First the slide plan table and one question asking for approval. After approval, the finished slides, then a short caption and 5 hashtags for the post.",
+    rules: [
+      "One flat background colour per slide. Dark text on light colours, white text on dark colours.",
+      "Big text and few words: headlines easy to read on a phone screen without zooming.",
+      "No sparkles, glowing effects or words like unlock, elevate or game changer.",
+      "Use a real person's face only if the owner has their permission.",
+    ],
+    example: {
+      input: "Swipe post for Sri Lakshmi Sweets, Vellore (made-up shop): why our ghee mysore pak costs ₹640 a kg. Pure ghee, made fresh every morning, no colour added.",
+      answer: "Slide 1: a giant ghee jar wearing a crown, line: \"Why it costs ₹640\" (yellow)\nSlide 2: \"Pure ghee. Not vanaspati.\" with a small side by side (white)\nSlide 3: \"Made at 5 AM, sold by evening\" with a clock (orange)\nSlide 4: \"No colour added. The gold is the ghee.\" (deep green)\nSlide 5: \"Order on WhatsApp: [number]\" with the shop name and town (maroon)\n\nShall I build these slides?",
+    },
+  },
+  {
+    id: "shop-flyer-maker",
+    pack: "design",
+    title: "Design a one-page flyer or price list",
+    oneLine: "Turns an offer or price list into a single bold flyer for WhatsApp status, Instagram or printing.",
+    when: "Use when a shop owner wants a flyer, poster, price list or offer card that people can read at a glance.",
+    ask: ["What the flyer is for (offer, price list, opening, event)", "Every price, date, address and phone number to show", "Shop name and logo", "Where it will be used: phone status, Instagram post or printed paper"],
+    steps: [
+      "Pick the one thing a passer-by must notice first, such as the product, the offer or the date, and make it the biggest thing on the flyer.",
+      "Show what is being sold with a real photo from the owner, or a simple drawn picture if there is no photo.",
+      "Put the prices in a clean list, lined up so they are easy to compare.",
+      "Make the way to order or book large and easy to find, such as the phone number in big type.",
+      "Use the right size: 1080 by 1920 pixels for status, 1080 by 1350 for Instagram, A4 or A5 for print.",
+      "Check every price, date, address and phone number against what the owner gave before showing it.",
+    ],
+    output: "The flyer as one image or one web page the owner can save, then a short list of every price, date and number on it so the owner can double-check them.",
+    rules: [
+      "Never change or round a price, date or phone number the owner gave.",
+      "At most two fonts and one bright highlight colour.",
+      "Keep text away from the edges so phones and printers do not cut it off.",
+    ],
+  },
+  {
+    id: "website-look-check",
+    pack: "design",
+    title: "Check my website so it doesn't look AI-made",
+    oneLine: "Reviews a shop's website or landing page, lists what looks like a copy-paste AI template or is hard to use, and fixes it.",
+    when: "Use when an owner shares a website link, its code or a screenshot, or asks an AI to build a page and wants it to look like their own shop.",
+    ask: ["The page: link, code or screenshot", "What the shop sells and where", "The one thing a visitor should do on the page (call, WhatsApp, book, visit)"],
+    steps: [
+      "Write one sentence saying what a good page for this shop must do, for example: a customer on a phone finds the price and messages us in under a minute.",
+      "Check the words: remove empty boasts and stock phrases, and replace them with plain facts customers care about, such as prices, timings, area served and delivery time.",
+      "Check the look: purple or blue glowing gradients, small capital labels over every heading, rows of three identical cards with emoji, fake logo rows and made-up reviews are signs of a template. Suggest a look that fits this shop instead.",
+      "Check it works on a phone: buttons big enough to tap, phone number and WhatsApp tappable, no sideways scrolling, text large enough to read.",
+      "Check that text is easy to read on its background, and that every button says what happens when you press it, such as Book a table or Message us on WhatsApp.",
+      "List each problem as: where it is, what is wrong, what to change. Then give the fixed version of the page or the changes to make.",
+    ],
+    output: "The one-sentence goal, a numbered list of problems (where, what, fix), then the fixed page or exact changes, and a short list of things only the owner can supply, such as real photos and real reviews.",
+    rules: [
+      "Never invent reviews, customer names, ratings or logos of other companies.",
+      "Keep the shop's own name, colours and logo unless the owner asks to change them.",
+    ],
   },
 ];
 
