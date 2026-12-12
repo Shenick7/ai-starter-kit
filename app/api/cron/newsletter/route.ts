@@ -15,8 +15,11 @@
 //
 // Safety: an issue number is only ever sent once — sends are recorded in
 // newsletter_sends, and the route refuses to re-send a recorded issue.
-// Needs in Vercel: CRON_SECRET, RESEND_API_KEY, RESEND_AUDIENCE_ID
-// (the audience that holds the "AI Starter Kit" segment), DATABASE_URL.
+// Needs in Vercel: CRON_SECRET, RESEND_API_KEY, RESEND_SEGMENT_ID (the
+// "AI Starter Kit" segment that /api/subscribe adds contacts to), DATABASE_URL.
+// Resend renamed Audiences to Segments, and a broadcast sent with the old
+// audience_id failed with "Audience not found" (7 Dec 2026), so the
+// broadcast goes to segment_id. RESEND_AUDIENCE_ID is only a fallback.
 // NEWSLETTER_FROM is optional (defaults to NOTIFY_FROM, then onboarding@resend.dev).
 import { timingSafeEqual } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
@@ -40,8 +43,8 @@ export async function GET(req: NextRequest) {
   if (!process.env.CRON_SECRET) return NextResponse.json({ error: "newsletter cron not configured (CRON_SECRET missing)" }, { status: 503 });
   if (!authed(req)) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   if (!hasDb()) return NextResponse.json({ error: "database not configured" }, { status: 503 });
-  const key = process.env.RESEND_API_KEY, audience = process.env.RESEND_AUDIENCE_ID;
-  if (!key || !audience) return NextResponse.json({ error: "newsletter cron not configured (RESEND_API_KEY or RESEND_AUDIENCE_ID missing)" }, { status: 503 });
+  const key = process.env.RESEND_API_KEY, segment = process.env.RESEND_SEGMENT_ID || process.env.RESEND_AUDIENCE_ID;
+  if (!key || !segment) return NextResponse.json({ error: "newsletter cron not configured (RESEND_API_KEY or RESEND_SEGMENT_ID missing)" }, { status: 503 });
   try {
     await ready();
     const issue = latestIssue();
@@ -59,7 +62,7 @@ export async function GET(req: NextRequest) {
     const created = await fetch("https://api.resend.com/broadcasts", {
       method: "POST",
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-      body: JSON.stringify({ audience_id: audience, from, subject: out.subject, html: out.html, text: out.text }),
+      body: JSON.stringify({ segment_id: segment, from, subject: out.subject, html: out.html, text: out.text }),
     });
     const createdBody = await created.json().catch(() => ({}));
     if (!created.ok || !createdBody.id) {

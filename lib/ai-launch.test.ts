@@ -10,6 +10,7 @@ import {
   claudeUrl,
   grokUrl,
   queryLaunchUrl,
+  wellFormed,
 } from "./ai-launch";
 
 test("launch URLs prefill ChatGPT, Claude and Grok and leave Gemini as a plain app link", () => {
@@ -32,4 +33,17 @@ test("very long prompts are truncated so the launch URL stays openable", () => {
   assert.ok(tight.length <= 30);
   assert.ok(tight.startsWith("https://example.com/?q="));
   assert.notEqual(decodeURIComponent(tight.slice("https://example.com/?q=".length)), "abcdefghij");
+});
+
+test("a lone surrogate or a clipped emoji never throws", () => {
+  assert.equal(wellFormed("a\uD83Db"), "a\uFFFDb");
+  assert.equal(wellFormed("ok 😀"), "ok 😀");
+  assert.doesNotThrow(() => chatGptUrl("broken \uD83D text"));
+  assert.ok(chatGptUrl("broken \uD83D text").includes("%EF%BF%BD"));
+  const emoji = "😀".repeat(600);
+  for (let max = CHATGPT_QUERY_BASE.length + 1; max < CHATGPT_QUERY_BASE.length + 40; max++) {
+    const url = queryLaunchUrl(CHATGPT_QUERY_BASE, emoji, max);
+    assert.ok(!url.includes("%EF%BF%BD"));
+    assert.doesNotThrow(() => decodeURIComponent(url.slice(CHATGPT_QUERY_BASE.length)));
+  }
 });
