@@ -150,3 +150,24 @@ a.chip-btn{text-decoration:none}
 .example-answer{border-left:4px solid var(--brand-dark);background:#f8fafc;padding:10px 14px;margin:10px 0 0;border-radius:0 var(--radius) var(--radius) 0}
 .example-label{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.03em}
 .example-text{white-space:pre-wrap;margin:0;font-size:15px;line-height:1.6}
+/* Even layout on wide screens: the reading column and the home hero sit in the middle of the page, not in its left half. */
+.col{max-width:720px}
+@media(min-width:900px){
+  .prose,.col{margin-left:auto;margin-right:auto}
+  .crumbs{max-width:720px;margin-left:auto;margin-right:auto}
+  form.f:not(.prose form.f){max-width:720px;margin-left:auto;margin-right:auto}
+  .hero{text-align:center}
+  .hero h1,.hero p,.hero .search{margin-left:auto;margin-right:auto;text-align:center}
+  .hero-links{justify-content:center}
+  .quick-row{flex-wrap:wrap;justify-content:center;overflow-x:visible}
+  .home-tablist{justify-content:center}
+}
+/* A grid with one card shows it full size in the middle; a grid with two cards uses two columns, not two of three. */
+.grid > :only-child{grid-column:1/-1;width:100%;max-width:720px;justify-self:center}
+@media(min-width:1000px){.grid:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}
+/* Phones: the cookie notice keeps its button on the same line, so it covers less of the page. */
+@media(max-width:700px){
+  .cookiebar .wrap{flex-wrap:nowrap;padding:10px 18px}
+  .cookiebar p{font-size:13px;line-height:1.4}
+  .cookiebar .btn{flex:0 0 auto;padding:9px 14px}
+}

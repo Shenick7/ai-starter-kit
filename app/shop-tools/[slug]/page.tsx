@@ -64,7 +64,7 @@ export default async function ShopToolPage({ params }: { params: Promise<{ slug:
         <h1>{`${tool.emoji} ${tool.name}`}</h1>
         <p>{tool.description}</p>
       </div>
-      <section>
+      <section className="col">
         <Widget />
       </section>
       <section>

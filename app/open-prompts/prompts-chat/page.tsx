@@ -33,7 +33,7 @@ export default async function PromptsChatPage({ searchParams }: { searchParams: 
         <p className="note ok">
           Credit: {c.credit} Source: <a href={c.sourceUrl} rel="noopener">{c.sourceName}</a>. Licence: <a href={c.licenseUrl} rel="noopener">{c.licenseName}</a>. Imported {c.importedOn}. These prompts keep their CC0 licence, not our CC BY 4.0 licence, and are not counted in the AI Starter Kit prompt total.
         </p>
-        <form method="get" action={`/open-prompts/${c.slug}`} className="row" role="search">
+        <form method="get" action={`/open-prompts/${c.slug}`} className="search" role="search">
           <input type="search" name="q" defaultValue={q} placeholder="Search these prompts, e.g. translator" aria-label="Search prompts.chat prompts" maxLength={80} />
           <button className="btn">Search</button>
         </form>
