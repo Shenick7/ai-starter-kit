@@ -11,6 +11,9 @@ import { formatExact } from "@/lib/seo-counts";
 import { ALL_GUIDES } from "@/lib/all-guides";
 import { handWrittenFreePrompts } from "@/lib/prompt-fallback";
 import { bestGuides, bestPrompts } from "@/lib/search-best";
+import { searchEntries } from "@/lib/jobs";
+import { getEntries, hasDb, sql, ready, logError } from "@/lib/db";
+import ToolCard from "@/components/ToolCard";
 
 const cachedCategorySearch = unstable_cache(
   (q: string) => searchBrowseCategories(q),
@@ -25,8 +28,8 @@ const cachedPromptSearch = unstable_cache(
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Search AI prompts",
-    description: "Search AI prompt categories and prompts. The whole library is free.",
+    title: "Search prompts and tools",
+    description: "Search free AI prompts, guides, categories and beginner AI tools.",
     robots: { index: false, follow: true },
     alternates: { canonical: "/prompts" },
   };
@@ -45,14 +48,19 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
   const bestHits = searching ? bestPrompts(q, handWrittenFreePrompts(), (slug) => getPromptCategory(slug)?.label) : [];
   const bestIds = new Set(bestHits.map((p) => p.id));
   const moreHits = (promptHits?.prompts ?? []).filter((p) => !bestIds.has(p.id));
+  const toolHits = searching ? searchEntries(await getEntries(), q).slice(0, 6) : [];
+  const nothing = searching && !promptHits?.failed && guideHits.length === 0 && bestHits.length === 0 && categoryHits.length === 0 && moreHits.length === 0 && toolHits.length === 0;
+  if (nothing && hasDb()) {
+    try { await ready(); await sql()`insert into zero_result_searches (query) values (${q.toLowerCase()})`; } catch (e) { await logError("zero_search", e); }
+  }
   return (
     <div>
       <p className="crumbs"><Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link> / Search</p>
       <div className="prose">
-        <h1>Search AI prompts</h1>
-        <p className="muted">Search category names, or words from any prompt. The whole library is free. This page is not indexed.</p>
+        <h1>{searching ? `Results for “${q}”` : "Search prompts and tools"}</h1>
+        <p className="muted">Search by task or topic, e.g. “email to my boss”, “Diwali poster” or “bakery Instagram”. Everything here is free.</p>
       </div>
-      <CategorySearch query={q} />
+      <CategorySearch query={q} placeholder="Search prompts, guides and tools" label="Search prompts, guides and tools" />
       {limited && <p className="note err">Too many searches. Wait a minute and try again.</p>}
       {q.length >= 2 && !limited && (
         <div aria-live="polite">
@@ -118,6 +126,12 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
                   ))}
                 </div>
               )}
+            </>
+          )}
+          {toolHits.length > 0 && (
+            <>
+              <h2 className="sec">AI tools for this</h2>
+              <div className="grid">{toolHits.map((t) => <ToolCard key={t.slug} t={t} />)}</div>
             </>
           )}
         </div>

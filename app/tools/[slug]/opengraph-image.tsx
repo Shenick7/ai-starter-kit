@@ -18,7 +18,7 @@ export default async function OG({ params }: { params: Promise<{ slug: string }>
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#fbfaf7", color: "#0B1F44" }}>
-        <div style={{ display: "flex", fontSize: 34, fontWeight: 800 }}>AI Starter <span style={{ background: "#fde68a", padding: "0 12px", borderRadius: 10, marginLeft: 8 }}>Kit</span></div>
+        <div style={{ display: "flex", fontSize: 34, fontWeight: 800 }}>AI Starter <span style={{ background: "#a78bfa", padding: "0 12px", borderRadius: 10, marginLeft: 8 }}>Kit</span></div>
         <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.02, marginTop: 34, letterSpacing: -2 }}>{name}</div>
         <div style={{ fontSize: 34, color: "#5b6170", marginTop: 24, lineHeight: 1.3 }}>{tagline}</div>
         {verdict && <div style={{ display: "flex", marginTop: 36 }}><div style={{ background: "#dcfce7", color: "#15803d", fontSize: 30, fontWeight: 700, borderRadius: 999, padding: "10px 24px" }}>{verdict}</div></div>}

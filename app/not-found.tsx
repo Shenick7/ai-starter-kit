@@ -7,7 +7,9 @@ export const metadata: Metadata = {
 };
 
 const LINKS: [string, string][] = [
-  ["/prompts", "Prompts"],
+  ["/prompts", "The prompt library"],
+  ["/start", "50 prompts for your business"],
+  ["/free-tools", "Free tools for your shop"],
   ["/collections", "Collections"],
   ["/collections/chatgpt-prompts-for-students", "Prompts for students"],
   ["/collections/ai-prompts-for-business", "Prompts for business"],
@@ -19,13 +21,18 @@ export default function NotFound() {
   return (
     <div className="prose">
       <h1>Page not found</h1>
-      <p>That page is not on this site. Try one of these:</p>
+      <p>We couldn&apos;t find that page. Search for what you need:</p>
+      <form className="search" action="/prompts/search" role="search">
+        <input name="q" placeholder="Search prompts, e.g. “Diwali poster”" aria-label="Search prompts" maxLength={80} />
+        <button className="btn">Search</button>
+      </form>
+      <p>Or try one of these:</p>
       <ul>
         {LINKS.map(([href, label]) => (
           <li key={href}><Link href={href}>{label}</Link></li>
         ))}
       </ul>
-      <p>Or go <Link href="/">home</Link>.</p>
+      <p><Link href="/">Go to the home page →</Link></p>
     </div>
   );
 }

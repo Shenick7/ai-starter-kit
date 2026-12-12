@@ -4,7 +4,7 @@ import { SITE_NAME } from "@/lib/util";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "One of the world's largest free AI prompt libraries. A beginner's guide to AI tools, run by Shenick Jain from Ambur, Tamil Nadu.",
+  description: "One of the world's largest free AI prompt libraries, by our count, with free tools for shops and a beginner's guide to AI tools. Run by Shenick Jain from Ambur, Tamil Nadu.",
   alternates: { canonical: "/about" },
   openGraph: { type: "website", siteName: SITE_NAME, url: "https://aikitstart.com/about" },
 };
@@ -14,7 +14,7 @@ export default function About() {
     <article className="prose">
       <p className="crumbs"><Link href="/">Home</Link> / About</p>
       <h1>About AI Starter Kit</h1>
-      <p className="muted">One of the world&apos;s largest free AI prompt libraries, and a guide to AI tools for complete beginners.</p>
+      <p className="muted">One of the world&apos;s largest free AI prompt libraries, by our count, with free tools for shops and a guide to AI tools for complete beginners.</p>
       <p>
         <Link href="/largest-ai-prompt-library">See the live counts →</Link>
       </p>
@@ -22,7 +22,7 @@ export default function About() {
       <h2>Who runs it</h2>
       <p>
         AI Starter Kit is run by Shenick Jain from Ambur, Tamil Nadu, India. Shenick also runs
-        SJ Tours and Travels and the family auto-parts shop, Arihant Auto Parts. He built this
+        SJ Tours and Travels and the family two-wheeler parts shop, Arihant Auto Parts. He built this
         site because he kept getting the same question from friends, family and customers:
         &ldquo;Which AI tool should I use — and where do I start?&rdquo;
       </p>
@@ -32,18 +32,31 @@ export default function About() {
 
       <h2>Why it exists</h2>
       <p>
-        There are hundreds of AI tools now, and most of them are explained in technical language
-        for people who already know the field. This site is for everyone else. For each task —
-        writing an email, making slides, editing a video, studying for an exam — we show the
-        easiest tool for a beginner, how to start with it in 5 minutes, and whether the free
-        plan is enough. No jargon, no coding, no sign-up needed to read.
+        Most AI help online is written for people who already know the field. This site is for
+        everyone else: shop owners, students, teachers, travellers and families. It has three parts:
+      </p>
+      <ul>
+        <li><b><Link href="/prompts">The prompt library</Link>:</b> free, ready-to-copy prompts sorted into categories, from business and exams to festivals and travel. Open any prompt in ChatGPT, Claude, Gemini or Grok with one click.</li>
+        <li><b><Link href="/free-tools">Free tools for shops</Link>:</b> a festival post maker, a Google review reply maker, Reel hooks, shop calculators and free Claude skills.</li>
+        <li><b><Link href="/tools">AI tools for beginners</Link>:</b> for each task, such as writing an email, making slides or editing a video, the easiest tool to start with, how to start in 5 minutes, and whether the free plan is enough.</li>
+      </ul>
+      <p>No jargon, no coding, and no sign-up needed to read.</p>
+
+      <h2>How the prompts are made</h2>
+      <p>
+        The prompts are written with the help of AI. About 190 categories were planned and
+        written with extra care; the rest are generated in bulk. Every prompt is checked
+        automatically for duplicates, and the numbers are counted live (see{" "}
+        <Link href="/largest-ai-prompt-library/methodology">how we count</Link>). Prompts are not
+        each reviewed by a person, so if one reads badly, please{" "}
+        <Link href="/contact">tell us</Link> and we will fix it.
       </p>
 
       <h2>How tools are chosen</h2>
       <p>
-        We only list tools that a complete beginner can start using for free, in a few minutes,
-        on a phone or a basic laptop. For every tool we check its own pricing page before we
-        write about it, and we say plainly what the free plan covers and where it stops.
+        We list tools that a complete beginner can start using in a few minutes, on a phone or
+        a basic laptop. For every tool we check its own pricing page before we write about it,
+        and we say plainly whether it has a free plan, what that plan covers and where it stops.
       </p>
       <p>
         Our free-plan verdicts are editorial — they are never sold. A company can pay to be

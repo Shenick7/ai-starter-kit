@@ -5,7 +5,7 @@ import Link from "next/link";
 type Hit = { slug: string; name: string; emoji: string; groupName: string };
 
 // The input is the only client state. Matches come from the server, a dozen at a time.
-export default function CategorySearch({ query }: { query: string }) {
+export default function CategorySearch({ query, placeholder = "Search categories, e.g. Art or Diwali", label = "Search categories" }: { query: string; placeholder?: string; label?: string }) {
   const [q, setQ] = useState(query);
   const [hits, setHits] = useState<Hit[] | null>(null);
 
@@ -31,8 +31,8 @@ export default function CategorySearch({ query }: { query: string }) {
           name="q"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search categories, e.g. Art or Diwali"
-          aria-label="Search categories"
+          placeholder={placeholder}
+          aria-label={label}
           aria-autocomplete="list"
           aria-controls="category-hits"
           enterKeyHint="search"

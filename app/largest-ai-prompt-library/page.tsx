@@ -118,7 +118,7 @@ export default async function LargestPage() {
         <div className="stat"><b>{total}</b><span>prompts in total</span></div>
         <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}</span></div>
         <div className="stat"><b>100%</b><span>free to copy</span></div>
-        <div className="stat"><b>₹0</b><span>no pack to buy</span></div>
+        <div className="stat"><b>No</b><span>sign-up needed</span></div>
       </div>
       {counts.ok ? <p className="muted">Live counts, as of {counts.asOf}. Other sites&apos; figures are their own published claims; no outside body has checked our count yet.</p> : null}
 

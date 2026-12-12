@@ -137,6 +137,7 @@ export default async function CategoryPrompts({ category, page }: { category: st
         <p className="muted">Every prompt in this category, as a branded PDF. Free to share under <Link href="/open-source">CC BY 4.0</Link> if you credit aikitstart.com.</p>
       </div>
       {priority ? <PriorityIntro name={c.name} content={priority} /> : null}
+      {priority && shown > 0 ? <h2 className="sec">All {shown} {c.name.toLowerCase()} prompts on this page</h2> : null}
       {result.failed ? (
         <p className="note err">These prompts are taking too long to load. Please try again.</p>
       ) : (

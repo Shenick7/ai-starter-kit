@@ -9,7 +9,7 @@ export default function OG() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 72, background: "#fbfaf7", color: "#0B1F44" }}>
-        <div style={{ display: "flex", fontSize: 34, fontWeight: 800 }}>AI Starter <span style={{ background: "#fde68a", padding: "0 12px", borderRadius: 10, marginLeft: 8 }}>Kit</span></div>
+        <div style={{ display: "flex", fontSize: 34, fontWeight: 800 }}>AI Starter <span style={{ background: "#a78bfa", padding: "0 12px", borderRadius: 10, marginLeft: 8 }}>Kit</span></div>
         <div style={{ display: "flex", fontSize: 62, fontWeight: 800, lineHeight: 1.05, marginTop: 22, letterSpacing: -1 }}>Festival posts for your shop</div>
         <div style={{ display: "flex", fontSize: 30, color: "#5b6170", marginTop: 14 }}>WhatsApp status, Instagram, posters. Tamil, Hindi or English. Free, no signup.</div>
         <div style={{ display: "flex", gap: 14, marginTop: 34, flexWrap: "wrap" }}>
