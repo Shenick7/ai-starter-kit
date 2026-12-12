@@ -12,14 +12,13 @@ import { SITE_URL } from "@/lib/util";
 const URL = `${SITE_URL}/start`;
 const TITLE = `${START_PROMPT_COUNT} Free ChatGPT Prompts for Small Business Owners`;
 const DESCRIPTION = `${START_PROMPT_COUNT} free, hand-written ChatGPT prompts for shops and small businesses: WhatsApp replies, reviews, Instagram posts, festival offers and listings. No signup.`;
-const image = { url: "/prompts/opengraph-image", width: 1200, height: 630, alt: TITLE };
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | AI Starter Kit` },
   description: DESCRIPTION,
   alternates: { canonical: "/start" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL, images: [image] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [image.url] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: URL },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 export default function StartHerePage() {
