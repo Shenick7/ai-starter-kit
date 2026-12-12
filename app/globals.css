@@ -178,3 +178,5 @@ a.chip-btn{text-decoration:none}
 .blanks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:6px}
 .blanks-grid label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600}
 .blanks-grid input{border:2px solid var(--hard);border-radius:8px;padding:7px 9px;font-size:15px;width:100%;box-sizing:border-box}
+.blanks-filled{font-weight:400;color:var(--muted,#555)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}

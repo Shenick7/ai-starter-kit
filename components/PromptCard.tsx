@@ -4,6 +4,7 @@ import type { Prompt } from "@/lib/prompt-types";
 import { GEMINI_APP_URL, chatGptUrl, claudeUrl, grokUrl } from "@/lib/ai-launch";
 import { useSavedPrompts } from "@/components/useSavedPrompts";
 import { fillBlanks, findBlanks } from "@/lib/blanks";
+import { useBlankValues } from "@/components/useBlankValues";
 
 // One prompt with Copy and one-click launch buttons. Works without sign-up.
 export function copyText(text: string): Promise<boolean> {
@@ -46,8 +47,9 @@ export default function PromptCard({ prompt }: { prompt: Prompt }) {
   const { saved, toggle } = useSavedPrompts();
   const isSaved = saved.some((p) => p.text === prompt.text);
   const blanks = useMemo(() => findBlanks(prompt.text), [prompt.text]);
-  const [values, setValues] = useState<Record<string, string>>({});
+  const { values, set: setValue, clear: clearValues } = useBlankValues();
   const text = useMemo(() => fillBlanks(prompt.text, values), [prompt.text, values]);
+  const filled = blanks.filter((l) => values[l.toLowerCase()]?.trim()).length;
   async function onCopy() {
     const ok = await copyText(text);
     if (ok) {
@@ -68,15 +70,18 @@ export default function PromptCard({ prompt }: { prompt: Prompt }) {
       <p className="prompt">{text}</p>
       {blanks.length ? (
         <details className="blanks">
-          <summary>Fill in your details ({blanks.length})</summary>
+          <summary>
+            Fill in your details ({blanks.length})
+            {filled ? <span className="blanks-filled"> · {filled} filled</span> : null}
+          </summary>
           <div className="blanks-grid">
             {blanks.map((label) => (
               <label key={label}>
                 <span>{label}</span>
                 <input
                   type="text"
-                  value={values[label] ?? ""}
-                  onChange={(e) => setValues((v) => ({ ...v, [label]: e.target.value }))}
+                  value={values[label.toLowerCase()] ?? ""}
+                  onChange={(e) => setValue(label, e.target.value)}
                   placeholder={label}
                   maxLength={120}
                   autoComplete="off"
@@ -84,7 +89,12 @@ export default function PromptCard({ prompt }: { prompt: Prompt }) {
               </label>
             ))}
           </div>
-          <p className="muted" style={{ fontSize: 12, margin: 0 }}>Stays in your browser. Copy and the Open buttons use your words.</p>
+          <p className="muted" style={{ fontSize: 12, margin: 0 }}>
+            Saved only in this browser, so the same blanks fill in on every prompt. Copy and the Open buttons use your words.{" "}
+            {blanks.some((l) => values[l.toLowerCase()]) ? (
+              <button type="button" className="linkbtn" onClick={clearValues}>Clear my details</button>
+            ) : null}
+          </p>
         </details>
       ) : null}
       <div className="prompt-actions">
