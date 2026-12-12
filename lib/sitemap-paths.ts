@@ -2,6 +2,7 @@
 // claim a page changed when it did not. /search is noindex, so it is absent.
 export const STATIC_SITEMAP_PATHS = [
   "",
+  "/start",
   "/learn",
   "/submit",
   "/sponsor",

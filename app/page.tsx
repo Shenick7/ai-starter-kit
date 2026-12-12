@@ -61,6 +61,7 @@ export default async function Home() {
           <button className="btn">Search</button>
         </form>
         <p className="hero-links">
+          <Link href="/start">50 prompts for your business →</Link>
           <Link href="/largest-ai-prompt-library">Live counts →</Link>
           <Link href="/open-source">Open Source, API & MCP →</Link>
         </p>
