@@ -197,6 +197,6 @@ body>main.wrap{flex:1 0 auto;width:100%}
 .tool-tiles h3{margin:0;font-size:17px}
 .tool-tiles p{margin:0;font-size:14px;color:var(--muted)}
 @media(min-width:1000px){.grid.tool-tiles{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:699px){.grid.tool-tiles{grid-template-columns:repeat(2,1fr);gap:10px}.tool-tiles p,.tool-tiles small{display:none}.tool-tiles .card{padding:12px}.tool-tiles h3{font-size:15px}}
+@media(max-width:699px){.home-tools .grid.tool-tiles{grid-template-columns:repeat(2,1fr);gap:10px}.home-tools .tool-tiles p{display:none}.home-tools .tool-tiles .card{padding:12px}.home-tools .tool-tiles h3{font-size:15px}}
 .small-links a{margin-right:16px}
 @media(min-width:701px){.home-tools .small-links{text-align:center}.home-tools h2.sec{text-align:center}}
