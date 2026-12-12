@@ -8,6 +8,9 @@ import { searchBrowseCategories, searchPrompts } from "@/lib/prompt-store";
 import CategorySearch from "@/components/CategorySearch";
 import PromptCard from "@/components/PromptCard";
 import { formatExact } from "@/lib/seo-counts";
+import { ALL_GUIDES } from "@/lib/all-guides";
+import { handWrittenFreePrompts } from "@/lib/prompt-fallback";
+import { bestGuides, bestPrompts } from "@/lib/search-best";
 
 const cachedCategorySearch = unstable_cache(
   (q: string) => searchBrowseCategories(q),
@@ -37,6 +40,11 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
     q.length >= 2 && !limited ? cachedCategorySearch(q) : Promise.resolve([]),
     q.length >= 2 && !limited ? cachedPromptSearch(q) : Promise.resolve(null),
   ]);
+  const searching = q.length >= 2 && !limited;
+  const guideHits = searching ? bestGuides(q, ALL_GUIDES) : [];
+  const bestHits = searching ? bestPrompts(q, handWrittenFreePrompts(), (slug) => getPromptCategory(slug)?.label) : [];
+  const bestIds = new Set(bestHits.map((p) => p.id));
+  const moreHits = (promptHits?.prompts ?? []).filter((p) => !bestIds.has(p.id));
   return (
     <div>
       <p className="crumbs"><Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link> / Search</p>
@@ -48,6 +56,38 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
       {limited && <p className="note err">Too many searches. Wait a minute and try again.</p>}
       {q.length >= 2 && !limited && (
         <div aria-live="polite">
+          {guideHits.length > 0 && (
+            <>
+              <h2 className="sec">Guides</h2>
+              <div className="grid">
+                {guideHits.map((g) => (
+                  <article key={g.slug} className="card">
+                    <Link href={`/learn/${g.slug}`} className="card-link">
+                      <h3>{g.title}</h3>
+                      <p>{g.description}</p>
+                      <small className="muted">Guide · {g.minutes} min read</small>
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
+          {bestHits.length > 0 && (
+            <>
+              <h2 className="sec">Best matches</h2>
+              <p className="muted" style={{ fontSize: 14 }}>Hand-written prompts that match every word you typed.</p>
+              <div className="grid">
+                {bestHits.map((p) => (
+                  <div key={p.id}>
+                    <PromptCard prompt={p} />
+                    <p style={{ fontSize: 13, margin: "6px 0 0" }}>
+                      <Link href={`/prompts/${p.category}`}>{getPromptCategory(p.category)?.label || p.category}</Link>
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
           <h2 className="sec">Categories</h2>
           {categoryHits.length === 0 ? <p>No category matches that yet. Can&apos;t find the category you want? <Link href="/#request-category">Request it →</Link></p> : (
             <div className="grid">
@@ -62,13 +102,13 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
               ))}
             </div>
           )}
-          <h2 className="sec">Prompts</h2>
+          <h2 className="sec">{bestHits.length > 0 ? "More prompts" : "Prompts"}</h2>
           {promptHits?.failed ? <p className="note err">That search took too long. Try a more specific word.</p> : (
             <>
-              <p className="muted" style={{ fontSize: 14 }}>Showing {promptHits?.prompts.length ?? 0} matching prompts</p>
-              {promptHits && promptHits.prompts.length === 0 ? <p>No prompts match that yet. Try another word, or <Link href="/prompts">browse a group</Link>.</p> : (
+              <p className="muted" style={{ fontSize: 14 }}>Showing {moreHits.length} matching prompts</p>
+              {promptHits && moreHits.length === 0 ? bestHits.length > 0 ? null : <p>No prompts match that yet. Try another word, or <Link href="/prompts">browse a group</Link>.</p> : (
                 <div className="grid">
-                  {promptHits?.prompts.map((p) => (
+                  {moreHits.map((p) => (
                     <div key={p.id}>
                       <PromptCard prompt={p} />
                       <p style={{ fontSize: 13, margin: "6px 0 0" }}>

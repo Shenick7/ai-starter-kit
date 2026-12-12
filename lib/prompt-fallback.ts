@@ -93,3 +93,8 @@ export function fallbackSearchPage(query: string, cursor: string | null, limit =
   });
   return cursorPage(items, cursor, limit);
 }
+
+/** The free prompts of the hand-written categories, in category order. */
+export function handWrittenFreePrompts(): readonly Prompt[] {
+  return freePrompts;
+}
