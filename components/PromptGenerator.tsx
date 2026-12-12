@@ -93,7 +93,7 @@ export default function PromptGenerator() {
         </button>
       </form>
       {result && (
-        <div className="box" style={{ maxWidth: 720 }}>
+        <div className="box col">
           <h2 style={{ marginTop: 0 }}>Your prompt</h2>
           <p className="prompt">{result}</p>
           <p>

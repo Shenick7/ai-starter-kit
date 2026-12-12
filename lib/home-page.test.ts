@@ -42,7 +42,9 @@ test("homepage states the claim once in the hero and keeps the routes crawlable"
 
   assert.match(nav, /href="\/open-source"/);
   assert.match(nav, /href="\/sponsor"/);
-  assert.match(css, /\.hero\{[^}]*text-align:left/);
-  assert.doesNotMatch(css, /\.hero\{[^}]*text-align:center/);
+  // Phones keep the hero left-aligned; wide screens centre it so the page isn't one-sided.
+  assert.match(css, /^\.hero\{[^}]*text-align:left/m);
+  assert.match(css, /@media\(min-width:900px\)\{[^@]*\.hero\{text-align:center\}/);
+  assert.match(css, /\.prose,\.col\{margin-left:auto;margin-right:auto\}/);
   assert.match(config, /source: "\/advertise", destination: "\/sponsor"/);
 });
