@@ -11,7 +11,8 @@ export default function CategorySearch({ query, placeholder = "Search categories
 
   useEffect(() => {
     const next = q.trim();
-    if (next.length < 2) {
+    // On a results page the box starts filled in; only suggest categories once the visitor types.
+    if (next.length < 2 || next === query.trim()) {
       setHits(null);
       return;
     }
@@ -22,7 +23,7 @@ export default function CategorySearch({ query, placeholder = "Search categories
       setHits(data.categories || []);
     }, 150);
     return () => window.clearTimeout(handle);
-  }, [q]);
+  }, [q, query]);
 
   return (
     <div className="typewrap">

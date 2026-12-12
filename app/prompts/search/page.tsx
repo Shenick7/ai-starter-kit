@@ -50,6 +50,7 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
   const moreHits = (promptHits?.prompts ?? []).filter((p) => !bestIds.has(p.id));
   const toolHits = searching ? searchEntries(await getEntries(), q).slice(0, 6) : [];
   const nothing = searching && !promptHits?.failed && guideHits.length === 0 && bestHits.length === 0 && categoryHits.length === 0 && moreHits.length === 0 && toolHits.length === 0;
+  const anyOther = guideHits.length > 0 || bestHits.length > 0 || toolHits.length > 0;
   if (nothing && hasDb()) {
     try { await ready(); await sql()`insert into zero_result_searches (query) values (${q.toLowerCase()})`; } catch (e) { await logError("zero_search", e); }
   }
@@ -96,8 +97,8 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
               </div>
             </>
           )}
-          <h2 className="sec">Categories</h2>
-          {categoryHits.length === 0 ? <p>No category matches that yet. Can&apos;t find the category you want? <Link href="/#request-category">Request it →</Link></p> : (
+          {categoryHits.length > 0 || !anyOther ? <h2 className="sec">Categories</h2> : null}
+          {categoryHits.length === 0 ? (anyOther ? null : <p>No category matches that yet. Can&apos;t find the category you want? <Link href="/#request-category">Request it →</Link></p>) : (
             <div className="grid">
               {categoryHits.map((c) => (
                 <article key={c.slug} className="card">
@@ -110,11 +111,11 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
               ))}
             </div>
           )}
-          <h2 className="sec">{bestHits.length > 0 ? "More prompts" : "Prompts"}</h2>
-          {promptHits?.failed ? <p className="note err">That search took too long. Try a more specific word.</p> : (
+          {(promptHits?.failed || moreHits.length === 0) && anyOther ? null : <h2 className="sec">{bestHits.length > 0 ? "More prompts" : "Prompts"}</h2>}
+          {promptHits?.failed ? (anyOther ? null : <p className="note err">That search took too long. Try fewer or more specific words.</p>) : (
             <>
-              <p className="muted" style={{ fontSize: 14 }}>Showing {moreHits.length} matching prompts</p>
-              {promptHits && moreHits.length === 0 ? bestHits.length > 0 ? null : <p>No prompts match that yet. Try another word, or <Link href="/prompts">browse a group</Link>.</p> : (
+              {moreHits.length > 0 ? <p className="muted" style={{ fontSize: 14 }}>Showing {moreHits.length} matching prompts</p> : null}
+              {promptHits && moreHits.length === 0 ? anyOther ? null : <p>No prompts match that yet. Try another word, or <Link href="/prompts">browse a group</Link>.</p> : (
                 <div className="grid">
                   {moreHits.map((p) => (
                     <div key={p.id}>
