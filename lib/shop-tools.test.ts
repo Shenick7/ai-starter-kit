@@ -4,9 +4,12 @@ import {
   SHOP_TOOLS,
   addGst,
   afterDiscount,
+  breakEven,
   buyGetDiscount,
+  emi,
   formatINR,
   marginFrom,
+  perUnit,
   percentOff,
   priceForMargin,
   readAmount,
@@ -61,4 +64,18 @@ test("WhatsApp numbers and links", () => {
   assert.equal(waLink("9876543210", "Hi, is this in stock?"), "https://wa.me/919876543210?text=Hi%2C%20is%20this%20in%20stock%3F");
   assert.equal(waLink("9876543210", ""), "https://wa.me/919876543210");
   assert.equal(waLink("123", "hi"), null);
+});
+
+test("EMI, break-even and price per unit", () => {
+  // 1 lakh at 12% a year for 12 months: EMI 8,884.88
+  assert.deepEqual(emi(100000, 12, 12), { emi: 8884.88, interest: 6618.55, total: 106618.55 });
+  assert.deepEqual(emi(12000, 0, 12), { emi: 1000, interest: 0, total: 12000 });
+  assert.equal(emi(0, 12, 12), null);
+  assert.equal(emi(1000, 12, 0), null);
+  assert.deepEqual(breakEven(30000, 100, 70), { perItem: 30, units: 1000, revenue: 100000 });
+  assert.deepEqual(breakEven(1000, 10, 7), { perItem: 3, units: 334, revenue: 3340 });
+  assert.equal(breakEven(1000, 50, 60), null);
+  assert.equal(perUnit(120, 0.5), 240);
+  assert.equal(perUnit(450, 2), 225);
+  assert.equal(perUnit(10, 0), null);
 });

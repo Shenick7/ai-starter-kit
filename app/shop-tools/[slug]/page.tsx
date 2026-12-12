@@ -2,7 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import PromptCard from "@/components/PromptCard";
-import { DiscountCalculator, GstCalculator, ProfitMarginCalculator, WhatsAppLinkMaker } from "@/components/ShopToolWidgets";
+import {
+  BreakEvenCalculator,
+  DiscountCalculator,
+  EmiCalculator,
+  GstCalculator,
+  PricePerUnitCalculator,
+  ProfitMarginCalculator,
+  WhatsAppLinkMaker,
+} from "@/components/ShopToolWidgets";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { SHOP_TOOLS, toolBySlug } from "@/lib/shop-tools";
@@ -13,6 +21,9 @@ const WIDGETS: Record<string, () => React.ReactElement> = {
   "profit-margin": ProfitMarginCalculator,
   "discount-calculator": DiscountCalculator,
   "whatsapp-link": WhatsAppLinkMaker,
+  "emi-calculator": EmiCalculator,
+  "break-even": BreakEvenCalculator,
+  "price-per-unit": PricePerUnitCalculator,
 };
 
 export const dynamicParams = false;

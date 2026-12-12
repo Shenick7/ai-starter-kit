@@ -5,9 +5,12 @@ import {
   GST_RATES,
   addGst,
   afterDiscount,
+  breakEven,
   buyGetDiscount,
+  emi,
   formatINR,
   marginFrom,
+  perUnit,
   percentOff,
   priceForMargin,
   readAmount,
@@ -15,7 +18,7 @@ import {
   waLink,
 } from "@/lib/shop-tools";
 
-// The four shop calculators. Plain arithmetic in the browser: nothing typed
+// The shop calculators. Plain arithmetic in the browser: nothing typed
 // here is saved or sent anywhere.
 
 function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
@@ -219,6 +222,149 @@ export function WhatsAppLinkMaker() {
         ) : (
           <p className="muted" style={{ margin: 0 }}>Type your 10-digit mobile number to make the link.</p>
         )}
+      </Result>
+    </div>
+  );
+}
+
+export function EmiCalculator() {
+  const [amount, setAmount] = useState("100000");
+  const [rate, setRate] = useState("12");
+  const [months, setMonths] = useState("12");
+  const res = emi(readAmount(amount), readAmount(rate), readAmount(months));
+
+  return (
+    <div className="grid" style={{ alignItems: "start" }}>
+      <form className="f" aria-label="EMI calculator" onSubmit={(e) => e.preventDefault()}>
+        <label>
+          Loan amount (₹)
+          <input value={amount} onChange={(e) => setAmount(e.target.value)} {...amountInput} />
+        </label>
+        <label>
+          Interest rate (% a year)
+          <input value={rate} onChange={(e) => setRate(e.target.value)} {...amountInput} />
+        </label>
+        <label>
+          Months to repay
+          <input value={months} onChange={(e) => setMonths(e.target.value)} inputMode="numeric" autoComplete="off" />
+        </label>
+      </form>
+      <Result>
+        {res ? (
+          <>
+            <Row label="Monthly EMI" value={formatINR(res.emi)} strong />
+            <Row label="Total interest" value={formatINR(res.interest)} />
+            <Row label="Total you pay back" value={formatINR(res.total)} />
+          </>
+        ) : (
+          <Row label="Enter an amount and the months" value="" />
+        )}
+        <p className="muted" style={{ fontSize: 13, margin: 0 }}>
+          This uses the usual reducing-balance method. A lender&apos;s processing fee, insurance or GST on fees are not included, so ask for the full cost in writing.
+        </p>
+      </Result>
+    </div>
+  );
+}
+
+export function BreakEvenCalculator() {
+  const [fixed, setFixed] = useState("30000");
+  const [price, setPrice] = useState("100");
+  const [cost, setCost] = useState("70");
+  const [days, setDays] = useState("26");
+  const res = breakEven(readAmount(fixed), readAmount(price), readAmount(cost));
+  const d = Math.round(readAmount(days));
+
+  return (
+    <div className="grid" style={{ alignItems: "start" }}>
+      <form className="f" aria-label="Break-even calculator" onSubmit={(e) => e.preventDefault()}>
+        <label>
+          Fixed costs a month (₹): rent, salary, power
+          <input value={fixed} onChange={(e) => setFixed(e.target.value)} {...amountInput} />
+        </label>
+        <label>
+          Average selling price per item (₹)
+          <input value={price} onChange={(e) => setPrice(e.target.value)} {...amountInput} />
+        </label>
+        <label>
+          Your cost per item (₹)
+          <input value={cost} onChange={(e) => setCost(e.target.value)} {...amountInput} />
+        </label>
+        <label>
+          Days open a month
+          <input value={days} onChange={(e) => setDays(e.target.value)} inputMode="numeric" autoComplete="off" />
+        </label>
+      </form>
+      <Result>
+        {res ? (
+          <>
+            <Row label="Items to sell a month" value={res.units.toLocaleString("en-IN")} strong />
+            {d > 0 && <Row label="About this many a day" value={String(Math.ceil(res.units / d))} />}
+            <Row label="Sales needed a month" value={formatINR(res.revenue)} />
+            <Row label="Profit on each item" value={formatINR(res.perItem)} />
+            <p className="muted" style={{ fontSize: 13, margin: 0 }}>Every sale after this number is profit for the month.</p>
+          </>
+        ) : (
+          <Row label="Your price must be more than your cost per item" value="" />
+        )}
+      </Result>
+    </div>
+  );
+}
+
+const UNITS = ["kg", "litre", "piece"] as const;
+
+export function PricePerUnitCalculator() {
+  const [unit, setUnit] = useState<(typeof UNITS)[number]>("kg");
+  const [aPrice, setAPrice] = useState("120");
+  const [aQty, setAQty] = useState("0.5");
+  const [bPrice, setBPrice] = useState("450");
+  const [bQty, setBQty] = useState("2");
+  const a = perUnit(readAmount(aPrice), readAmount(aQty));
+  const b = perUnit(readAmount(bPrice), readAmount(bQty));
+  let verdict = "Enter both packs";
+  if (a !== null && b !== null) {
+    if (a === b) verdict = "Both cost the same per " + unit;
+    else {
+      const cheap = a < b ? "Pack A" : "Pack B";
+      const saving = Math.round((Math.abs(a - b) / Math.max(a, b)) * 1000) / 10;
+      verdict = `${cheap} is ${saving}% cheaper per ${unit}`;
+    }
+  }
+
+  return (
+    <div className="grid" style={{ alignItems: "start" }}>
+      <form className="f" aria-label="Price per unit calculator" onSubmit={(e) => e.preventDefault()}>
+        <label>
+          Compare by
+          <select value={unit} onChange={(e) => setUnit(e.target.value as (typeof UNITS)[number])}>
+            {UNITS.map((u) => (
+              <option key={u} value={u}>{`per ${u}`}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Pack A price (₹)
+          <input value={aPrice} onChange={(e) => setAPrice(e.target.value)} {...amountInput} />
+        </label>
+        <label>
+          {`Pack A size (${unit}, e.g. 0.5)`}
+          <input value={aQty} onChange={(e) => setAQty(e.target.value)} {...amountInput} />
+        </label>
+        <label>
+          Pack B price (₹)
+          <input value={bPrice} onChange={(e) => setBPrice(e.target.value)} {...amountInput} />
+        </label>
+        <label>
+          {`Pack B size (${unit})`}
+          <input value={bQty} onChange={(e) => setBQty(e.target.value)} {...amountInput} />
+        </label>
+      </form>
+      <Result>
+        <Row label={`Pack A per ${unit}`} value={a === null ? "-" : formatINR(a)} />
+        <Row label={`Pack B per ${unit}`} value={b === null ? "-" : formatINR(b)} />
+        <Row label={verdict} value="" strong />
+        <p className="muted" style={{ fontSize: 13, margin: 0 }}>For grams or ml, type the size in kg or litres: 500 g is 0.5.</p>
       </Result>
     </div>
   );
