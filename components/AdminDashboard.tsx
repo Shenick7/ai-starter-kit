@@ -173,7 +173,7 @@ export default function AdminDashboard() {
     try {
       await api(token, "/api/admin/sponsors", {
         method: "POST",
-        body: JSON.stringify({ ...booking, price_inr: Number(booking.price_inr) || 2700 }),
+        body: JSON.stringify({ ...booking, price_inr: Number(booking.price_inr) || FEATURED_PRICE_INR }),
       });
       setNote(`Sponsor week booked for ${booking.sponsor_name}.`);
       setBooking({ slot: "featured", sponsor_name: "", go_slug: "", target_url: "", headline: "", week_start: "", week_end: "", price_inr: String(FEATURED_PRICE_INR) });
