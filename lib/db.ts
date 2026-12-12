@@ -60,6 +60,13 @@ export async function ready() {
       await db.unsafe(SCHEMA);
       const [{ n }] = await db`select count(*)::int as n from entries`;
       if (n === 0) await seedEntries();
+      else {
+        // Add tools that were added to the code after the first seed.
+        // Existing rows are never changed here.
+        const have = new Set((await db`select slug from entries`).map((r) => r.slug as string));
+        const missing = TOOLS.filter((t) => !have.has(t.slug));
+        if (missing.length) await seedEntries(missing);
+      }
       // Sync affiliate URLs from code into the already-seeded DB. seedEntries()
       // only runs on an empty table and uses "on conflict do nothing", so a
       // link added later would never reach production without this step.
@@ -73,9 +80,9 @@ export async function ready() {
   return g._ready;
 }
 
-export async function seedEntries() {
+export async function seedEntries(tools: Tool[] = TOOLS) {
   const db = sql();
-  for (const t of TOOLS) {
+  for (const t of tools) {
     await db`insert into entries (slug,name,url,categories,tagline,what,start,free_plan,verdict,verdict_note,source_url,pick)
       values (${t.slug},${t.name},${t.url},${t.categories},${t.tagline},${t.what},${db.json(t.start)},${t.freePlan},${t.verdict},${t.verdictNote},${t.sourceUrl},${!!t.pick})
       on conflict (slug) do nothing`;
