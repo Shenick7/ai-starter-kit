@@ -1,5 +1,5 @@
 export type GuideLink = { href: string; label: string };
-export type Guide = { slug: string; title: string; description: string; minutes: number; updated?: string; related?: GuideLink[]; toolLinks?: GuideLink[]; body: GuideBlock[] };
+export type Guide = { slug: string; title: string; description: string; minutes: number; updated?: string; exampleFor?: string; related?: GuideLink[]; toolLinks?: GuideLink[]; body: GuideBlock[] };
 
 // A guide block is a heading, a paragraph, a list or a copy-ready prompt.
 // A prompt can carry a worked example answer, shown under it.
