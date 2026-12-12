@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/util";
 const URL = `${SITE_URL}/festival-posts`;
 const TITLE = "Free Festival Post Maker for Shops: Pongal, New Year and Republic Day";
 const DESCRIPTION =
-  "Make a festival offer post for your shop in 30 seconds: WhatsApp status, Instagram or a poster, in Tamil, Hindi or English. Free ChatGPT prompts for Pongal, New Year and Republic Day. No signup.";
+  "Make a festival offer post for your shop in 30 seconds: WhatsApp status, Instagram or a poster, in Tamil, Hindi or English. Free ChatGPT prompts for Pongal, New Year and Republic Day. No sign-up.";
 const SHARE_TEXT = `Free festival post maker for shops: WhatsApp status, Instagram and posters in Tamil, Hindi or English. ${URL}`;
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function FestivalPostsPage() {
       <div className="prose">
         <h1>Festival posts for your shop, ready in 30 seconds 🪔</h1>
         <p>
-          <strong>Free. No signup.</strong> Type your shop name and offer, pick the festival and the language, then tap <strong>ChatGPT</strong>. You get 3 versions of your post to choose from.
+          <strong>Free. No sign-up.</strong> Type your shop name and offer, pick the festival and the language, then tap <strong>ChatGPT</strong>. You get 3 versions of your post to choose from.
         </p>
         <nav className="chips" aria-label="Jump to a section">
           <a className="chip-btn" href="#maker">Post maker</a>

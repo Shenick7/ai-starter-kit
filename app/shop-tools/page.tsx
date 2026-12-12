@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/util";
 
 const URL = `${SITE_URL}/shop-tools`;
 const TITLE = "Free Calculators for Shops: GST, Profit Margin, Discount and WhatsApp Link";
-const DESCRIPTION = "Free calculators for shop owners that work on your phone: GST, profit margin, discount and Buy 2 Get 1, EMI, break-even, price per unit, a WhatsApp link maker and a WhatsApp quote maker. No signup, nothing you type is sent anywhere.";
+const DESCRIPTION = "Free calculators for shop owners that work on your phone: GST, profit margin, discount and Buy 2 Get 1, EMI, break-even, price per unit, a WhatsApp link maker and a WhatsApp quote maker. No sign-up, nothing you type is sent anywhere.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | AI Starter Kit` },
@@ -26,7 +26,7 @@ export default function ShopToolsPage() {
       <div className="prose">
         <h1>Free calculators for your shop 🧮</h1>
         <p>
-          <strong>Free. No signup.</strong> Everything works on your phone, and nothing you type leaves it. Each tool also has a ready AI prompt for the next question.
+          <strong>Free. No sign-up.</strong> Everything works on your phone, and nothing you type leaves it. Each tool also has a ready AI prompt for the next question.
         </p>
       </div>
       <div className="grid">

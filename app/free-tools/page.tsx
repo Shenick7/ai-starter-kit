@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/util";
 
 const URL = `${SITE_URL}/free-tools`;
 const TITLE = "Free AI Tools for Shops and Small Businesses";
-const DESCRIPTION = "Free tools for shop owners: 50 business prompts, a festival post maker, a Google review reply maker, Reel hooks, shop calculators and Claude skills. No signup.";
+const DESCRIPTION = "Free tools for shop owners: 50 business prompts, a festival post maker, a Google review reply maker, Reel hooks, shop calculators and Claude skills. No sign-up.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,7 +25,7 @@ export default function FreeToolsPage() {
       <div className="prose">
         <h1>Free tools for your shop</h1>
         <p className="muted" style={{ fontSize: 19 }}>
-          Ready-made helpers for everyday shop work. Free, no signup, and they work on your phone.
+          Ready-made helpers for everyday shop work. Free, no sign-up, and they work on your phone.
         </p>
       </div>
       <div className="grid tool-tiles">

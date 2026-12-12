@@ -8,10 +8,10 @@ import { GIFT_KITS } from "@/lib/gift-kits";
 import { SITE_URL } from "@/lib/util";
 
 // "Free AI kit for your shop": three long prompts that each set up an AI
-// chat for one whole job. Free, no signup, nothing to follow or unlock.
+// chat for one whole job. Free, no sign-up, nothing to follow or unlock.
 const URL = `${SITE_URL}/gift`;
 const TITLE = "Free AI Kit for Your Shop: 3 Ready-Made Prompts";
-const DESCRIPTION = "Three free, ready-made AI prompts for small shops: festival posters and Instagram carousels, a WhatsApp reply helper, and a Google and Instagram profile makeover. Copy or download. No signup.";
+const DESCRIPTION = "Three free, ready-made AI prompts for small shops: festival posters and Instagram carousels, a WhatsApp reply helper, and a Google and Instagram profile makeover. Copy or download. No sign-up.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | AI Starter Kit` },
@@ -31,7 +31,7 @@ export default function GiftPage() {
       <div className="prose">
         <h1>A free AI kit for your shop 🎁</h1>
         <p>
-          <strong>Three ready-made prompts that do a whole job for you.</strong> No designer, no software, no signup. Each one works in ChatGPT, Gemini or Claude, on your phone.
+          <strong>Three ready-made prompts that do a whole job for you.</strong> No designer, no software, no sign-up. Each one works in ChatGPT, Gemini or Claude, on your phone.
         </p>
         <h2>How it works</h2>
         <ol>
