@@ -222,6 +222,15 @@ export const TOOLS: Tool[] = [
     sourceUrl: "https://morphic.com/pricing",
   },
   {
+    slug: "codedex", name: "Codédex", url: "https://www.codedex.io", categories: ["study", "build"],
+    tagline: "Learn to code like a game: Python, HTML, CSS, JavaScript and more.",
+    what: "Codédex teaches coding through short lessons set in a game world, where you earn points and badges as you go. Courses cover Python, HTML, CSS, JavaScript, SQL, Java, C++, Git and more, with small projects you can share. It suits complete beginners, including children who can read and write.",
+    start: ["Open codedex.io and make a free account.", "Start with the HTML or Python course; both expect no experience.", "Do one short lesson a day and type every example yourself.", "Share a small project in Builds once you finish the first chapters."],
+    freePlan: "Codédex's pricing page lists Explorer, free forever, with access to the early chapters of courses (not the Club-only courses), Builds and the community. Club, which unlocks every course, certificates and mentor help, is $9.99 a month billed yearly; Club 4 Life is a one-time $399.",
+    verdict: "mostly", verdictNote: "Free covers the first chapters of most courses; finishing them needs Club.",
+    sourceUrl: "https://www.codedex.io/pricing",
+  },
+  {
     slug: "cutreel", name: "CutReel", url: "https://cutreel.co", categories: ["video"],
     tagline: "Turns a raw talking video into a tight, captioned Reel.",
     what: "CutReel is a video editor that works in your phone or computer browser. You upload a video of yourself talking, and its AI cuts out pauses, retakes and filler words, then adds word-by-word captions you can style. A simple timeline lets you trim, add music and text, and export without a watermark.",
