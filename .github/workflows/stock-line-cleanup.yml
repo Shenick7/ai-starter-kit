@@ -1,0 +1,55 @@
+name: Stock line clean-up
+
+# Removes off-topic stock lines from prompts (rules: lib/stock-lines.ts,
+# script: scripts/stock-line-cleanup.ts). MANUAL ONLY.
+# - target_host: a Neon TEST BRANCH endpoint host (ep-....neon.tech). The
+#   script swaps it into the DATABASE_URL_UNPOOLED secret, so the run never
+#   touches the live database. The live host is refused.
+# - mode: dry-run (reads only, prints counts and samples) or apply.
+# Running it on the live database is a separate, later step that needs
+# Shenick's explicit OK; this workflow cannot do it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_host:
+        description: "Neon test branch endpoint host (ep-....neon.tech)"
+        required: true
+      mode:
+        description: "dry-run or apply"
+        required: true
+        default: "dry-run"
+        type: choice
+        options:
+          - dry-run
+          - apply
+      limit:
+        description: "Stop after this many candidate prompts (0 = all)"
+        required: false
+        default: "0"
+
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - name: Dry run on the test branch
+        if: inputs.mode == 'dry-run'
+        run: npx tsx scripts/stock-line-cleanup.ts --limit "$LIMIT"
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+          TARGET_HOST: ${{ inputs.target_host }}
+          LIMIT: ${{ inputs.limit }}
+      - name: Apply on the test branch
+        if: inputs.mode == 'apply'
+        run: npx tsx scripts/stock-line-cleanup.ts --apply --confirm --limit "$LIMIT"
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+          TARGET_HOST: ${{ inputs.target_host }}
+          LIMIT: ${{ inputs.limit }}
