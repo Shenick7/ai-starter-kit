@@ -25,7 +25,7 @@ import { pipeline } from "node:stream/promises";
 import readline from "node:readline";
 import postgres from "postgres";
 import { applyPromptSchema, refreshCategoryCounts, refreshPromptStats } from "../lib/prompt-schema";
-import { groupBySlug, groupForSlug } from "../lib/prompt-groups";
+import { groupBySlug, groupForSlug, groupOverride } from "../lib/prompt-groups";
 import { loadAllSourcePrompts, readRegisteredCategories, sortKeyOf } from "./source-catalog";
 
 type InRow = {
@@ -244,9 +244,12 @@ async function ensureCategories(sql: ReturnType<typeof postgres>, rows: InRow[])
   for (const row of rows) if (!metas.has(row.category)) metas.set(row.category, row);
   const groups = new Map<string, { slug: string; name: string; emoji: string; blurb: string; sort: number }>();
   for (const row of metas.values()) {
-    const slug = canonicalGroupSlug(row.groupSlug || groupForSlug(row.category).slug);
+    const slug = canonicalGroupSlug(groupOverride(row.category)?.slug || row.groupSlug || groupForSlug(row.category).slug);
     const known = groupBySlug(slug) || groupForSlug(row.category);
-    groups.set(slug, { slug, name: row.groupName || known.name, emoji: known.emoji, blurb: known.blurb, sort: known.sort });
+    // A reviewed group comes with its own name; a source row's group name
+    // only describes the group that row named.
+    const name = groupOverride(row.category) ? known.name : row.groupName || known.name;
+    groups.set(slug, { slug, name, emoji: known.emoji, blurb: known.blurb, sort: known.sort });
   }
   for (const group of groups.values()) {
     await sql`
@@ -260,7 +263,7 @@ async function ensureCategories(sql: ReturnType<typeof postgres>, rows: InRow[])
     `;
   }
   for (const row of metas.values()) {
-    const group = canonicalGroupSlug(row.groupSlug || groupForSlug(row.category).slug);
+    const group = canonicalGroupSlug(groupOverride(row.category)?.slug || row.groupSlug || groupForSlug(row.category).slug);
     const name = row.categoryName || row.category;
     await sql`
       insert into prompt_categories (slug, name, parent_slug, emoji, blurb, sort_order)
