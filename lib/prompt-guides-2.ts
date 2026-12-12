@@ -587,6 +587,7 @@ export const PROMPT_GUIDES_2: Guide[] = [
     title: "AI study plan prompts for any exam",
     description: "Free prompts that turn your exam date, target score and notes into a daily study plan, quizzes and a last-week revision plan in ChatGPT, Claude or Gemini.",
     minutes: 6,
+    exampleFor: "a made-up student",
     updated: "2026-12-12",
     body: [
       { p: "You do not need a special app to plan your exam preparation. Give a chat AI your exam date, the score you want and your syllabus, and it can build a day-by-day plan, quiz you and adjust when you fall behind. Fill in the [brackets] with your real details and paste each prompt into ChatGPT, Claude or Gemini." },

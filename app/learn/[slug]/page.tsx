@@ -35,7 +35,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <PromptCard prompt={{ id: `${g.slug}-${i}`, title: b.prompt.title, category: "guide", text: b.prompt.text }} />
               {b.prompt.answer ? (
                 <div className="example-answer">
-                  <p className="example-label">Example answer, written with an AI assistant for a sample shop</p>
+                  <p className="example-label">Example answer, written with an AI assistant for {g.exampleFor ?? "a sample shop"}</p>
                   <p className="example-text">{b.prompt.answer}</p>
                 </div>
               ) : null}
