@@ -57,7 +57,7 @@ export default function ClaudeSkillsPage() {
                 <code style={{ fontSize: 13 }}>{`/${s.id}`}</code>
                 <h3>{s.title}</h3>
                 <p>{s.oneLine}</p>
-                <p style={{ fontSize: 13.5 }}><strong>It asks you for:</strong> {s.ask.join(", ").toLowerCase()}.</p>
+                <p style={{ fontSize: 13.5 }}><strong>It asks you for:</strong> {s.ask.map((a) => a.charAt(0).toLowerCase() + a.slice(1)).join(", ")}.</p>
                 {s.example && (
                   <details className="example">
                     <summary>See an example answer</summary>

@@ -4,7 +4,7 @@ import { ALL_GUIDES } from "./all-guides";
 import { PROMPT_GUIDES } from "./prompt-guides";
 
 test("business prompt guides have short titles, short descriptions and unique slugs", () => {
-  assert.equal(PROMPT_GUIDES.length, 31);
+  assert.equal(PROMPT_GUIDES.length, 32);
   const slugs = new Set<string>();
   for (const g of ALL_GUIDES) {
     assert.ok(!slugs.has(g.slug), `duplicate slug ${g.slug}`);
