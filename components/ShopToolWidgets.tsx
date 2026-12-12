@@ -332,7 +332,7 @@ export function PricePerUnitCalculator() {
     else {
       const cheap = a < b ? "Pack A" : "Pack B";
       const saving = Math.round((Math.abs(a - b) / Math.max(a, b)) * 1000) / 10;
-      verdict = `${cheap} is ${saving}% cheaper per ${unit}`;
+      verdict = saving < 0.5 ? `About the same per ${unit} (${cheap} is ${saving}% cheaper)` : `${cheap} is ${saving}% cheaper per ${unit}`;
     }
   }
 
