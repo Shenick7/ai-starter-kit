@@ -71,6 +71,7 @@ export default function GiftPage() {
         <h2>Want more?</h2>
         <ul>
           <li><Link href="/start">50 short prompts for your business</Link>, for customers, reviews, posts and offers.</li>
+          <li><Link href="/festival-posts">Festival post maker</Link>: a ready post for Pongal, New Year or any offer, in your language.</li>
           <li><Link href="/learn">A guide for each type of business</Link>, with example answers.</li>
           <li>Want a prompt made for your own shop, in your language? <Link href="/contact">Tell us what you sell</Link>.</li>
         </ul>
