@@ -192,6 +192,17 @@ test("only hand-written categories can be indexed", () => {
   assert.equal(isCategoryIndexable("marwari-language", 25, 0.1), false);
 });
 
+test("hand-checked template categories can be indexed, the rest of the wave cannot", () => {
+  for (const slug of ["10k-race", "5k-race", "ailet", "bobbin-lace"]) {
+    assert.equal(isHandWrittenCategory(slug), true);
+    assert.equal(isCategoryIndexable(slug, 25, 0.08), true);
+    assert.equal(isCategoryIndexable(slug, 25, 0.9), false);
+  }
+  for (const slug of ["khmer-script", "hebrew-language", "anti-inflammatory-diet", "5-2-diet"]) {
+    assert.equal(isHandWrittenCategory(slug), false);
+  }
+});
+
 test("unknown and non-lowercase categories are 404s", () => {
   assert.equal(categoryStatus("shoe-repair", true), 200);
   assert.equal(categoryStatus("shoe-repair", false), 404);

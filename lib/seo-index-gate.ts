@@ -22,8 +22,12 @@ import { PROMPT_CATEGORIES } from "./prompt-categories";
 export const INDEX_GATE_MAX_SAME_OPENING_SHARE = 0.5;
 export const INDEX_GATE_MIN_FREE = 20;
 
-/** Template-built categories that a person has read and fixed. Empty for now. */
-export const HAND_CHECKED_SLUGS: readonly string[] = [];
+/**
+ * Template-built categories that a person has read and fixed. Shenick approved
+ * these four on 12 Dec 2026 after a read of Muse's first rewrite wave; the
+ * other 17 rewritten categories stay noindex.
+ */
+export const HAND_CHECKED_SLUGS: readonly string[] = ["10k-race", "5k-race", "ailet", "bobbin-lace"];
 
 const INDEXABLE_SLUGS: ReadonlySet<string> = new Set([
   ...PROMPT_CATEGORIES.map((c) => c.slug),
