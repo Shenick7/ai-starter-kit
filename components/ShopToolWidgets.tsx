@@ -1,0 +1,225 @@
+"use client";
+import { useState } from "react";
+import { copyText } from "@/components/PromptCard";
+import {
+  GST_RATES,
+  addGst,
+  afterDiscount,
+  buyGetDiscount,
+  formatINR,
+  marginFrom,
+  percentOff,
+  priceForMargin,
+  readAmount,
+  removeGst,
+  waLink,
+} from "@/lib/shop-tools";
+
+// The four shop calculators. Plain arithmetic in the browser: nothing typed
+// here is saved or sent anywhere.
+
+function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
+  return (
+    <p style={{ margin: 0, display: "flex", justifyContent: "space-between", gap: 12, fontSize: strong ? 20 : 16, fontWeight: strong ? 800 : 500 }}>
+      <span>{label}</span>
+      <span>{value}</span>
+    </p>
+  );
+}
+
+function Result({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="card" aria-live="polite" style={{ maxWidth: 560 }}>
+      {children}
+    </div>
+  );
+}
+
+const amountInput = { inputMode: "decimal" as const, autoComplete: "off" };
+
+export function GstCalculator() {
+  const [amount, setAmount] = useState("1000");
+  const [rate, setRate] = useState("18");
+  const [other, setOther] = useState("");
+  const [mode, setMode] = useState<"add" | "remove">("add");
+  const r = rate === "other" ? readAmount(other) : Number(rate);
+  const a = readAmount(amount);
+  const res = mode === "add" ? addGst(a, r) : removeGst(a, r);
+
+  return (
+    <div className="grid" style={{ alignItems: "start" }}>
+      <form className="f" aria-label="GST calculator" onSubmit={(e) => e.preventDefault()}>
+        <div className="chips" role="radiogroup" aria-label="Add or remove GST" style={{ marginTop: 0 }}>
+          <button type="button" className="chip-btn" aria-pressed={mode === "add"} onClick={() => setMode("add")}>{mode === "add" ? "✓ " : ""}Add GST to a price</button>
+          <button type="button" className="chip-btn" aria-pressed={mode === "remove"} onClick={() => setMode("remove")}>{mode === "remove" ? "✓ " : ""}Remove GST from a total</button>
+        </div>
+        <label>
+          {mode === "add" ? "Price before GST (₹)" : "Total with GST (₹)"}
+          <input value={amount} onChange={(e) => setAmount(e.target.value)} {...amountInput} />
+        </label>
+        <label>
+          GST rate
+          <select value={rate} onChange={(e) => setRate(e.target.value)}>
+            {GST_RATES.map((g) => (
+              <option key={g} value={String(g)}>{`${g}%`}</option>
+            ))}
+            <option value="other">Other rate</option>
+          </select>
+        </label>
+        {rate === "other" && (
+          <label>
+            Other rate (%)
+            <input value={other} onChange={(e) => setOther(e.target.value)} {...amountInput} placeholder="e.g. 3" />
+          </label>
+        )}
+      </form>
+      <Result>
+        <Row label="Price before GST" value={formatINR(res.base)} />
+        <Row label={`GST at ${r}%`} value={formatINR(res.gst)} />
+        <Row label={`CGST ${r / 2}% + SGST ${r / 2}%`} value={`${formatINR(res.half)} + ${formatINR(res.half)}`} />
+        <Row label="Total" value={formatINR(res.total)} strong />
+        <p className="muted" style={{ fontSize: 13, margin: 0 }}>
+          CGST and SGST apply when you sell inside your own state. For a sale to another state, the whole amount is IGST. Check your item&apos;s rate with your accountant.
+        </p>
+      </Result>
+    </div>
+  );
+}
+
+export function ProfitMarginCalculator() {
+  const [cost, setCost] = useState("80");
+  const [sell, setSell] = useState("100");
+  const [want, setWant] = useState("25");
+  const c = readAmount(cost);
+  const m = marginFrom(c, readAmount(sell));
+  const target = priceForMargin(c, readAmount(want));
+
+  return (
+    <div className="grid" style={{ alignItems: "start" }}>
+      <form className="f" aria-label="Profit margin calculator" onSubmit={(e) => e.preventDefault()}>
+        <label>
+          Your cost (₹)
+          <input value={cost} onChange={(e) => setCost(e.target.value)} {...amountInput} />
+        </label>
+        <label>
+          Your selling price (₹)
+          <input value={sell} onChange={(e) => setSell(e.target.value)} {...amountInput} />
+        </label>
+        <label>
+          Margin you want (%)
+          <input value={want} onChange={(e) => setWant(e.target.value)} {...amountInput} />
+        </label>
+      </form>
+      <Result>
+        <Row label="Profit on each sale" value={formatINR(m.profit)} strong />
+        <Row label="Margin (profit ÷ selling price)" value={`${m.margin}%`} />
+        <Row label="Markup (profit ÷ cost)" value={`${m.markup}%`} />
+        <hr style={{ width: "100%", border: 0, borderTop: "1px solid #ddd", margin: "4px 0" }} />
+        <Row label={`Price for a ${readAmount(want)}% margin`} value={target === null ? "Pick a margin under 100%" : formatINR(target)} strong />
+        <p className="muted" style={{ fontSize: 13, margin: 0 }}>Margin and markup are not the same: a 25% markup gives a 20% margin.</p>
+      </Result>
+    </div>
+  );
+}
+
+export function DiscountCalculator() {
+  const [price, setPrice] = useState("1500");
+  const [pct, setPct] = useState("10");
+  const [before, setBefore] = useState("1000");
+  const [after, setAfter] = useState("750");
+  const [buy, setBuy] = useState("2");
+  const [free, setFree] = useState("1");
+  const d = afterDiscount(readAmount(price), readAmount(pct));
+
+  return (
+    <div style={{ display: "grid", gap: 24 }}>
+      <div className="grid" style={{ alignItems: "start" }}>
+        <form className="f" aria-label="Price after discount" onSubmit={(e) => e.preventDefault()}>
+          <h3 style={{ margin: 0 }}>Price after a discount</h3>
+          <label>
+            Price (₹)
+            <input value={price} onChange={(e) => setPrice(e.target.value)} {...amountInput} />
+          </label>
+          <label>
+            Discount (%)
+            <input value={pct} onChange={(e) => setPct(e.target.value)} {...amountInput} />
+          </label>
+        </form>
+        <Result>
+          <Row label="Offer price" value={formatINR(d.offer)} strong />
+          <Row label="Customer saves" value={formatINR(d.saved)} />
+        </Result>
+      </div>
+      <div className="grid" style={{ alignItems: "start" }}>
+        <form className="f" aria-label="Percent off between two prices" onSubmit={(e) => e.preventDefault()}>
+          <h3 style={{ margin: 0 }}>How much % off is it?</h3>
+          <label>
+            Old price (₹)
+            <input value={before} onChange={(e) => setBefore(e.target.value)} {...amountInput} />
+          </label>
+          <label>
+            New price (₹)
+            <input value={after} onChange={(e) => setAfter(e.target.value)} {...amountInput} />
+          </label>
+        </form>
+        <Result>
+          <Row label="Discount" value={`${percentOff(readAmount(before), readAmount(after))}% off`} strong />
+        </Result>
+      </div>
+      <div className="grid" style={{ alignItems: "start" }}>
+        <form className="f" aria-label="Buy and get free offer" onSubmit={(e) => e.preventDefault()}>
+          <h3 style={{ margin: 0 }}>What does &quot;Buy X Get Y free&quot; cost you?</h3>
+          <label>
+            Customer buys
+            <input value={buy} onChange={(e) => setBuy(e.target.value)} inputMode="numeric" />
+          </label>
+          <label>
+            Gets free
+            <input value={free} onChange={(e) => setFree(e.target.value)} inputMode="numeric" />
+          </label>
+        </form>
+        <Result>
+          <Row label="Same as a discount of" value={`${buyGetDiscount(readAmount(buy), readAmount(free))}%`} strong />
+          <p className="muted" style={{ fontSize: 13, margin: 0 }}>If your margin is lower than this number, the offer loses money on each set.</p>
+        </Result>
+      </div>
+    </div>
+  );
+}
+
+export function WhatsAppLinkMaker() {
+  const [number, setNumber] = useState("");
+  const [message, setMessage] = useState("Hi, I saw your shop online and want to know more.");
+  const [copied, setCopied] = useState(false);
+  const link = waLink(number, message);
+
+  return (
+    <div className="grid" style={{ alignItems: "start" }}>
+      <form className="f" aria-label="WhatsApp link maker" onSubmit={(e) => e.preventDefault()}>
+        <label>
+          Your WhatsApp number
+          <input value={number} onChange={(e) => { setNumber(e.target.value); setCopied(false); }} inputMode="tel" autoComplete="off" placeholder="10-digit mobile number" />
+        </label>
+        <label>
+          First message customers will see typed for them
+          <textarea value={message} onChange={(e) => { setMessage(e.target.value); setCopied(false); }} rows={3} maxLength={500} />
+        </label>
+        <p className="muted" style={{ fontSize: 13, margin: 0 }}>Indian numbers only for now. Nothing you type is saved or sent.</p>
+      </form>
+      <Result>
+        {link ? (
+          <>
+            <p style={{ margin: 0, wordBreak: "break-all", fontFamily: "monospace", fontSize: 14 }}>{link}</p>
+            <div className="chips" style={{ marginTop: 4 }}>
+              <button type="button" className="btn" onClick={() => copyText(link).then(setCopied)}>{copied ? "Copied ✓" : "Copy link"}</button>
+              <a className="chip-btn" href={link} target="_blank" rel="noopener noreferrer">Test it</a>
+            </div>
+            <p className="muted" style={{ fontSize: 13, margin: 0 }}>Put it in your Instagram bio, your Google Maps listing or on a poster as a QR code.</p>
+          </>
+        ) : (
+          <p className="muted" style={{ margin: 0 }}>Type your 10-digit mobile number to make the link.</p>
+        )}
+      </Result>
+    </div>
+  );
+}
