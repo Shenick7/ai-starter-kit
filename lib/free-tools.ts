@@ -56,6 +56,13 @@ export const FREE_TOOLS: readonly FreeTool[] = [
     footer: "Claude skills",
   },
   {
+    href: "/claude-prompts",
+    emoji: "🚀",
+    name: "100 Claude prompts for 2027",
+    blurb: "Customer replies, posts, Reels, pricing, CVs and trip plans. Fill the blanks and copy.",
+    footer: "Claude prompts",
+  },
+  {
     href: "/prompts/generator",
     emoji: "✍️",
     name: "Prompt generator",
