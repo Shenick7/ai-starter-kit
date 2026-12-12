@@ -1,6 +1,14 @@
 // Two-level browse: a handful of groups, then the categories inside one group.
 // New JSONL rows can name a group. Known slugs fall into a group by topic.
 // Anything else lands in "more" so a new category still has a home.
+//
+// data/category-groups.json is the reviewed slug -> group map for every
+// category in prompt_categories (11,216 on 2026-12-12, counting the ones
+// with no prompts yet). It wins over the keyword rules below and over a
+// group named in a source row, because the rules match substrings
+// ("german" put german-shepherd under Learn, "card" put greeting cards
+// under Money). The rules only place slugs the map lacks.
+import groupMap from "../data/category-groups.json";
 
 export type PromptGroup = { slug: string; name: string; emoji: string; blurb: string; sort: number };
 
@@ -23,6 +31,20 @@ export const PROMPT_GROUPS: PromptGroup[] = [
 
 const BY_SLUG = new Map(PROMPT_GROUPS.map((g) => [g.slug, g]));
 
+const OVERRIDES: Readonly<Record<string, string>> = groupMap;
+
+// The reviewed group for a known category, or undefined for a slug the
+// map does not list (a brand-new category).
+export function groupOverride(slug: string): PromptGroup | undefined {
+  const id = OVERRIDES[slug.toLowerCase()];
+  return id ? BY_SLUG.get(id) : undefined;
+}
+
+// Every slug in the reviewed map, for the regroup script and tests.
+export function reviewedGroupMap(): Readonly<Record<string, string>> {
+  return OVERRIDES;
+}
+
 const RULES: [RegExp, string][] = [
   [/food|cook|bake|tiffin|snack|sweet|pickle|spice|juice|tea-coffee|fasting|restaurant|cuisine|baking/, "food"],
   [/travel|beach|hill-station|road-trip|honeymoon|visa|passport|tirumala|char-dham|ajmer-sharif|amarnath|ayodhya|badrinath|dwarka|gangotri|kashi|kedarnath|sabarimala|shirdi|somnath|vaishno-devi|yamunotri|temples|yatra|pushkar-fair/, "travel-trips"],
@@ -40,6 +62,8 @@ const RULES: [RegExp, string][] = [
 ];
 
 export function groupForSlug(slug: string): PromptGroup {
+  const reviewed = groupOverride(slug);
+  if (reviewed) return reviewed;
   const s = slug.toLowerCase();
   for (const [re, id] of RULES) {
     if (re.test(s)) return BY_SLUG.get(id) || PROMPT_GROUPS[PROMPT_GROUPS.length - 1];
