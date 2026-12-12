@@ -8,8 +8,9 @@
 //
 // These render through app/learn/[slug]/page.tsx like every other guide.
 import type { Guide } from "./guides";
+import { PROMPT_GUIDES_2 } from "./prompt-guides-2";
 
-export const PROMPT_GUIDES: Guide[] = [
+const FIRST_PROMPT_GUIDES: Guide[] = [
   {
     slug: "chatgpt-prompts-for-bakery-business",
     title: "ChatGPT prompts for a bakery business",
@@ -265,3 +266,5 @@ export const PROMPT_GUIDES: Guide[] = [
     ],
   },
 ];
+
+export const PROMPT_GUIDES: Guide[] = [...FIRST_PROMPT_GUIDES, ...PROMPT_GUIDES_2];

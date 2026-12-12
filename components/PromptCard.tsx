@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { Prompt } from "@/lib/prompt-types";
 import { GEMINI_APP_URL, chatGptUrl, claudeUrl, grokUrl } from "@/lib/ai-launch";
+import { useSavedPrompts } from "@/components/useSavedPrompts";
 
 // One prompt with Copy and one-click launch buttons. Works without sign-up.
 export function copyText(text: string): Promise<boolean> {
@@ -41,6 +42,8 @@ function LaunchLink({ href, label }: { href: string; label: string }) {
 export default function PromptCard({ prompt }: { prompt: Prompt }) {
   const [copied, setCopied] = useState(false);
   const [geminiNote, setGeminiNote] = useState<string | null>(null);
+  const { saved, toggle } = useSavedPrompts();
+  const isSaved = saved.some((p) => p.text === prompt.text);
   async function onCopy() {
     const ok = await copyText(prompt.text);
     if (ok) {
@@ -62,6 +65,16 @@ export default function PromptCard({ prompt }: { prompt: Prompt }) {
       <div className="prompt-actions">
         <button type="button" className={`btn ghost copybtn${copied ? " copied" : ""}`} onClick={onCopy} aria-label={`Copy prompt: ${prompt.title}`}>
           {copied ? "Copied!" : "Copy"}
+        </button>
+        <button
+          type="button"
+          className={`btn ghost savebtn${isSaved ? " saved" : ""}`}
+          onClick={() => toggle(prompt)}
+          aria-pressed={isSaved}
+          aria-label={isSaved ? `Remove from saved: ${prompt.title}` : `Save prompt: ${prompt.title}`}
+          title={isSaved ? "Saved in this browser. Click to remove." : "Save to your list in this browser"}
+        >
+          {isSaved ? "★ Saved" : "☆ Save"}
         </button>
         <div className="launch">
           <span className="launch-label">Open in</span>
