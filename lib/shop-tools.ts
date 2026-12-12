@@ -67,8 +67,8 @@ export const SHOP_TOOLS: ShopTool[] = [
     slug: "emi-calculator",
     name: "EMI calculator",
     emoji: "🏦",
-    title: "EMI Calculator: Monthly Instalment, Total Interest and Total Cost",
-    description: "Free EMI calculator for a shop or business loan: enter the loan amount, yearly interest rate and months to see the monthly EMI, the total interest and what you pay back in all. Works on your phone.",
+    title: "EMI Calculator: Monthly EMI and Total Interest on a Loan",
+    description: "Free EMI calculator for a shop or business loan. Enter the amount, yearly rate and months to see the monthly EMI, total interest and total you pay back.",
     short: "Monthly EMI and total interest for a loan.",
     prompt: {
       title: "Check if a loan makes sense for my shop",
@@ -79,8 +79,8 @@ export const SHOP_TOOLS: ShopTool[] = [
     slug: "break-even",
     name: "Break-even calculator",
     emoji: "⚖️",
-    title: "Break-Even Calculator: How Many Sales to Cover Your Costs",
-    description: "Free break-even calculator for shops: enter your fixed monthly costs, selling price and cost per item to see how many sales you need each month and each day before you start making a profit.",
+    title: "Break-Even Calculator: Sales Needed to Cover Your Costs",
+    description: "Free break-even calculator for shops. Enter your monthly costs, selling price and cost per item to see how many sales a month and a day cover your costs.",
     short: "How many sales a month cover your rent and costs.",
     prompt: {
       title: "Help me reach break-even sooner",
@@ -91,8 +91,8 @@ export const SHOP_TOOLS: ShopTool[] = [
     slug: "price-per-unit",
     name: "Price per unit calculator",
     emoji: "🛒",
-    title: "Price Per Unit Calculator: Compare Pack Sizes (per kg, per litre, per piece)",
-    description: "Free price per unit calculator: compare two pack sizes and see which is cheaper per kg, per litre or per piece. Useful when buying stock from a wholesaler or setting your own pack prices.",
+    title: "Price Per Unit Calculator: Compare Pack Sizes per kg or litre",
+    description: "Free price per unit calculator. Compare two pack sizes and see which is cheaper per kg, litre or piece, for buying stock or setting your own pack prices.",
     short: "Which pack is cheaper per kg, litre or piece.",
     prompt: {
       title: "Plan my pack sizes and prices",
