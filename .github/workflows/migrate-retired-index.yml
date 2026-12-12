@@ -1,0 +1,27 @@
+name: Migrate retired index
+
+# One-time: builds prompts_retired_idx (scripts/migrate-retired-index.sql) so
+# the retired-prompt count on /largest-ai-prompt-library stops timing out.
+# MANUAL ONLY. It changes the live database, so run it only after Shenick's
+# explicit OK. Main-only. Uses the DATABASE_URL_UNPOOLED repo secret
+# (CREATE INDEX CONCURRENTLY needs the unpooled URL).
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "yes" to confirm this changes the live database'
+        required: true
+        default: "no"
+
+jobs:
+  migrate:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the retired-prompt index
+        run: psql "$DATABASE_URL_UNPOOLED" -v ON_ERROR_STOP=1 -f scripts/migrate-retired-index.sql
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
