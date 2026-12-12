@@ -44,7 +44,7 @@ export default function ShenickJainPage() {
       <h2>Who he is</h2>
       <p>
         AI Starter Kit is run by Shenick Jain from Ambur, Tamil Nadu, India. Shenick also runs
-        SJ Tours and Travels and the family two-wheeler parts shop, Arihant Auto Parts. He built this
+        <a href="https://sjtravel.in" target="_blank" rel="noopener me">SJ Tours and Travels</a> and the family two-wheeler parts shop, Arihant Auto Parts. He built this
         site because he kept getting the same question from friends, family and customers:
         &ldquo;Which AI tool should I use — and where do I start?&rdquo;
       </p>
