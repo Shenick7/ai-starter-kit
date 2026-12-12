@@ -66,6 +66,7 @@ export default async function Home() {
           <Link href="/festival-posts">Festival post maker 🪔</Link>
           <Link href="/review-reply">Google review reply maker ⭐</Link>
           <Link href="/reel-hooks">Reel hooks for shops 🎬</Link>
+          <Link href="/claude-skills">Free Claude skills 🧰</Link>
           <Link href="/shop-tools">Free shop calculators 🧮</Link>
           <Link href="/largest-ai-prompt-library">Live counts →</Link>
           <Link href="/open-source">Open Source, API & MCP →</Link>
