@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import PromptCard from "@/components/PromptCard";
+import { SignupForm } from "@/components/Forms";
 import {
   BreakEvenCalculator,
   DiscountCalculator,
@@ -72,6 +73,7 @@ export default async function ShopToolPage({ params }: { params: Promise<{ slug:
           <PromptCard prompt={{ id: `shop-tools-${tool.slug}`, title: tool.prompt.title, category: "shop-tools", text: tool.prompt.text }} />
         </div>
       </section>
+      <section className="signup"><h2>Get one AI trick for your shop each week</h2><p>5 minutes, every week. Free.</p><SignupForm source={`shop-tool:${tool.slug}`} /></section>
       <div className="prose">
         <h2>More free tools for your shop</h2>
         <ul>
