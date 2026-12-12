@@ -9,6 +9,7 @@ export const STATIC_SITEMAP_PATHS = [
   "/review-reply",
   "/reel-hooks",
   "/claude-skills",
+  "/claude-prompts",
   "/shop-tools",
   "/shop-tools/gst-calculator",
   "/shop-tools/profit-margin",
