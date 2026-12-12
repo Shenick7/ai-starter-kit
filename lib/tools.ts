@@ -42,7 +42,11 @@ export type Tool = {
 //     Otter's own referral page offers credits only, so treated as no programme.
 // Until a link is pasted here, /go/[slug] keeps using the plain tool URL and
 // no affiliate label is shown anywhere on the site.
-export const AFFILIATE_URLS: Record<string, string> = {};
+export const AFFILIATE_URLS: Record<string, string> = {
+  // CutReel partner programme (owner joined 12 Dec 2026): 25% of each payment.
+  // Its rules: disclose every placement as a partner link, no paid ads on the name.
+  cutreel: "https://cutreel.co/?ref=shenick",
+};
 
 export const CATEGORIES = [
   { slug: "write", label: "Write", emoji: "✍️", blurb: "Emails, essays, captions and cleaner writing." },
@@ -198,6 +202,15 @@ export const TOOLS: Tool[] = [
     freePlan: "CapCut's pricing page lists a Free plan to \"start with the basics\", including free templates. Pro and paid AI video generation cost extra.",
     verdict: "mostly", verdictNote: "Basics are free; advanced AI features are paid.",
     sourceUrl: "https://www.capcut.com/pricing",
+  },
+  {
+    slug: "cutreel", name: "CutReel", url: "https://cutreel.co", categories: ["video"],
+    tagline: "Turns a raw talking video into a tight, captioned Reel.",
+    what: "CutReel is a video editor that works in your phone or computer browser. You upload a video of yourself talking, and its AI cuts out pauses, retakes and filler words, then adds word-by-word captions you can style. A simple timeline lets you trim, add music and text, and export without a watermark.",
+    start: ["Open cutreel.co in your phone or computer browser. Nothing to install.", "Upload one short video of you talking, up to 15 minutes.", "Let the auto cut remove pauses and filler words, then check the captions.", "Export the MP4 and post it to Reels, Shorts or WhatsApp status."],
+    freePlan: "CutReel's site lists three paid monthly plans: Starter $19.99 (100 AI edits), Pro $49.99 (300 AI edits) and Ultimate $89.99 (unlimited). It lists no free plan.",
+    verdict: "no", verdictNote: "No free plan is listed; it starts at $19.99 a month.",
+    sourceUrl: "https://cutreel.co/#pricing",
   },
   {
     slug: "descript", name: "Descript", url: "https://www.descript.com", categories: ["video", "audio"],
