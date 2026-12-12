@@ -12,6 +12,9 @@
 // (prompt_categories.parent_slug) where its line is on topic and stays.
 //
 // What it never touches:
+// - medical, legal and "seek professional help" notes: they are harmless,
+//   and they matter in baby care, speech therapy, home gym or pilgrimage
+//   prompts that sit outside the health group
 // - the first sentence of a prompt (that is the ask itself; a prompt that
 //   opens with a stock line is reported for a rewrite, never cut)
 // - any sentence that is not an exact stock line below
@@ -21,10 +24,7 @@
 export type StockRuleId =
   | "consult-professional"
   | "fragment"
-  | "medical-note"
-  | "legal-note"
   | "money-note"
-  | "seek-help-note"
   | "investment-risk"
   | "glued-warning"
   | "shop-chore"
@@ -36,13 +36,12 @@ const set = (...g: string[]) => new Set(g);
 const NOWHERE = set();
 
 const RULES: StockRule[] = [
-  { id: "consult-professional", re: /^consult a qualified (professional|doctor) and check the (current|local) rules\.$/i, keepIn: set("money") },
+  // Kept where professional advice can matter; noise in craft, study, home,
+  // travel, faith and food prompts.
+  { id: "consult-professional", re: /^consult a qualified (professional|doctor) and check the (current|local) rules\.$/i, keepIn: set("money", "health-body", "sports-fitness", "family", "work", "animals") },
   // Starts in lower case: the tail of a cut sentence, kept nowhere.
   { id: "fragment", re: /^check with a qualified professional\.$/, keepIn: NOWHERE },
-  { id: "medical-note", re: /^(note: )?(this is )?general information only,? not medical advice\.$/i, keepIn: set("health-body", "sports-fitness") },
-  { id: "legal-note", re: /^note: (this is )?general information only,? not legal (or financial )?advice(;[^.]*)?\.$/i, keepIn: set("money", "work", "life", "family") },
   { id: "money-note", re: /^note: (this is )?general information only,? not (financial|tax) advice(;[^.]*)?\.$/i, keepIn: set("money") },
-  { id: "seek-help-note", re: /^note: (this is )?general information only; (please )?seek professional help when needed\.$/i, keepIn: set("health-body", "life", "family") },
   { id: "investment-risk", re: /^investments carry risk and past returns never promise future returns\.$/i, keepIn: set("money") },
   // A chore glued to a warning or a licence or tax rule: "Smile at every
   // visitor, and investments carry risk ...", "Pin the copy on the wall, and
@@ -104,4 +103,4 @@ export function cleanStockLines(body: string, group: string): StockCleanResult {
 
 /** A cheap SQL pre-filter: bodies that may hold a stock line. */
 export const STOCK_PREFILTER_SQL =
-  "(body ~* 'qualified (professional|doctor)|general information only|investments carry risk|trade licence rules|gst rules for your turnover|keep it neat, and open on time|keep the bills|write the (day )?sales|serve slowly, and answer|count the stock|take photos early|keep the day flexible|quietest time, and plan|last bus time|pack a light jacket|save your hotel address|keep a paper copy with you')";
+  "(body ~* 'qualified (professional|doctor)|not (financial|tax) advice|investments carry risk|trade licence rules|gst rules for your turnover|keep it neat, and open on time|keep the bills|write the (day )?sales|serve slowly, and answer|count the stock|take photos early|keep the day flexible|quietest time, and plan|last bus time|pack a light jacket|save your hotel address|keep a paper copy with you')";
