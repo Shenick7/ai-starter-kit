@@ -9,6 +9,7 @@ import {
   GstCalculator,
   PricePerUnitCalculator,
   ProfitMarginCalculator,
+  QuoteMaker,
   WhatsAppLinkMaker,
 } from "@/components/ShopToolWidgets";
 import JsonLd from "@/components/JsonLd";
@@ -24,6 +25,7 @@ const WIDGETS: Record<string, () => React.ReactElement> = {
   "emi-calculator": EmiCalculator,
   "break-even": BreakEvenCalculator,
   "price-per-unit": PricePerUnitCalculator,
+  "quote-maker": QuoteMaker,
 };
 
 export const dynamicParams = false;

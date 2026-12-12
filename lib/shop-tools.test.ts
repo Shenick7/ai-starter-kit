@@ -12,6 +12,8 @@ import {
   perUnit,
   percentOff,
   priceForMargin,
+  quoteText,
+  quoteTotals,
   readAmount,
   removeGst,
   toolBySlug,
@@ -78,4 +80,27 @@ test("EMI, break-even and price per unit", () => {
   assert.equal(perUnit(120, 0.5), 240);
   assert.equal(perUnit(450, 2), 225);
   assert.equal(perUnit(10, 0), null);
+});
+
+test("quote maker totals and text", () => {
+  const items = [
+    { name: "Brake pads", qty: 2, price: 450 },
+    { name: "Engine oil 1L", qty: 3, price: 380 },
+    { name: "", qty: 1, price: 999 },
+    { name: "Filter", qty: 0, price: 120 },
+  ];
+  const none = quoteTotals(items, "none", 18);
+  assert.equal(none.lines.length, 2);
+  assert.equal(none.total, 2040);
+  const add = quoteTotals(items, "add", 18);
+  assert.deepEqual([add.subtotal, add.gst, add.total], [2040, 367.2, 2407.2]);
+  const inc = quoteTotals(items, "included", 18);
+  assert.deepEqual([inc.subtotal, inc.gst, inc.total], [1728.81, 311.19, 2040]);
+  const text = quoteText({ shop: "Arun Stores", customer: "Ravi", validDays: 7, mode: "add", rate: 18, totals: add });
+  assert.equal(
+    text,
+    "*Price quote from Arun Stores*\nFor: Ravi\n\n1. Brake pads: 2 x ₹450 = ₹900\n2. Engine oil 1L: 3 x ₹380 = ₹1,140\n\nSubtotal: ₹2,040\nGST 18%: ₹367.20\n*Total: ₹2,407.20*\nPrices valid for 7 days.",
+  );
+  const t2 = quoteText({ shop: "", customer: "", validDays: 0, mode: "included", rate: 18, totals: inc });
+  assert.equal(t2, "*Price quote*\n\n1. Brake pads: 2 x ₹450 = ₹900\n2. Engine oil 1L: 3 x ₹380 = ₹1,140\n\n*Total: ₹2,040* (includes GST 18%: ₹311.19)");
 });

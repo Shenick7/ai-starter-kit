@@ -64,7 +64,7 @@ export default function StartHerePage() {
         <h2>Want more?</h2>
         <ul>
           <li><Link href="/review-reply">Google review reply maker</Link>: paste a review and get a calm, polite owner reply.</li>
-          <li><Link href="/shop-tools">Free shop calculators</Link>: GST, profit margin, discounts, EMI, break-even and more.</li>
+          <li><Link href="/shop-tools">Free shop calculators</Link>: GST, profit margin, discounts, EMI, a WhatsApp quote maker and more.</li>
           <li><Link href="/reel-hooks">Reel hooks for shops</Link>: opening lines for Instagram Reels and WhatsApp status, by type of shop.</li>
           <li><Link href="/festival-posts">Festival post maker</Link>: a WhatsApp status, Instagram post or poster for Pongal, New Year or any offer, in your language.</li>
           <li><Link href="/gift">A free AI kit for your shop</Link>: 3 ready-made prompts for posters, WhatsApp replies and your Google profile.</li>

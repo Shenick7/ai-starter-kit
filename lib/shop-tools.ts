@@ -99,6 +99,18 @@ export const SHOP_TOOLS: ShopTool[] = [
       text: "I run a small shop selling [product]. I buy it at Rs [cost] per [kg/litre/piece]. Suggest 3 pack sizes I could sell (small, medium, large) with a price for each, so the bigger pack is better value for the customer but I still keep at least [x]% margin on every pack. Show the price per unit for each.",
     },
   },
+  {
+    slug: "quote-maker",
+    name: "WhatsApp quote maker",
+    emoji: "📝",
+    title: "WhatsApp Quote Maker: Send a Price Quote with GST Total",
+    description: "Free quote maker for shops: add items, quantity and price, pick GST, and get a neat price quote with the total to copy or send on WhatsApp. Nothing is saved.",
+    short: "A neat price quote with GST total, ready for WhatsApp.",
+    prompt: {
+      title: "Write a polite follow-up on my quote",
+      text: "I run [your shop]. Two days ago I sent a customer a price quote for [items] totalling Rs [amount] on WhatsApp, and they have not replied. Write 3 short, polite follow-up messages in [your language]: one friendly check-in, one that mentions stock may run out, and one that offers to answer questions. Under 40 words each. Don't invent discounts.",
+    },
+  },
 ];
 
 export function toolBySlug(slug: string): ShopTool | undefined {
@@ -215,4 +227,44 @@ export function breakEven(fixed: number, price: number, cost: number): { perItem
 export function perUnit(price: number, qty: number): number | null {
   if (qty <= 0) return null;
   return round2(price / qty);
+}
+
+// A price quote: item lines, GST and a WhatsApp-ready text.
+export type QuoteItem = { name: string; qty: number; price: number };
+export type GstMode = "none" | "add" | "included";
+export type QuoteTotals = { lines: { name: string; qty: number; price: number; amount: number }[]; subtotal: number; gst: number; total: number };
+
+export function quoteTotals(items: QuoteItem[], mode: GstMode, rate: number): QuoteTotals {
+  const lines = items
+    .filter((i) => i.name.trim() && i.qty > 0 && i.price >= 0)
+    .map((i) => ({ name: i.name.trim(), qty: i.qty, price: round2(i.price), amount: round2(i.qty * i.price) }));
+  const sum = round2(lines.reduce((t, l) => t + l.amount, 0));
+  if (mode === "add" && rate > 0) {
+    const g = addGst(sum, rate);
+    return { lines, subtotal: g.base, gst: g.gst, total: g.total };
+  }
+  if (mode === "included" && rate > 0) {
+    const g = removeGst(sum, rate);
+    return { lines, subtotal: g.base, gst: g.gst, total: g.total };
+  }
+  return { lines, subtotal: sum, gst: 0, total: sum };
+}
+
+export function quoteText(opts: { shop: string; customer: string; validDays: number; mode: GstMode; rate: number; totals: QuoteTotals }): string {
+  const { shop, customer, validDays, mode, rate, totals } = opts;
+  const out: string[] = [];
+  out.push(`*Price quote${shop.trim() ? ` from ${shop.trim()}` : ""}*`);
+  if (customer.trim()) out.push(`For: ${customer.trim()}`);
+  out.push("");
+  totals.lines.forEach((l, i) => {
+    out.push(`${i + 1}. ${l.name}: ${l.qty} x ${formatINR(l.price)} = ${formatINR(l.amount)}`);
+  });
+  out.push("");
+  if (mode === "add" && rate > 0) {
+    out.push(`Subtotal: ${formatINR(totals.subtotal)}`);
+    out.push(`GST ${rate}%: ${formatINR(totals.gst)}`);
+  }
+  out.push(`*Total: ${formatINR(totals.total)}*${mode === "included" && rate > 0 ? ` (includes GST ${rate}%: ${formatINR(totals.gst)})` : ""}`);
+  if (validDays > 0) out.push(`Prices valid for ${Math.round(validDays)} day${Math.round(validDays) === 1 ? "" : "s"}.`);
+  return out.join("\n");
 }

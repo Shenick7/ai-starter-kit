@@ -13,9 +13,13 @@ import {
   perUnit,
   percentOff,
   priceForMargin,
+  quoteText,
+  quoteTotals,
   readAmount,
   removeGst,
   waLink,
+  waNumber,
+  type GstMode,
 } from "@/lib/shop-tools";
 
 // The shop calculators. Plain arithmetic in the browser: nothing typed
@@ -365,6 +369,107 @@ export function PricePerUnitCalculator() {
         <Row label={`Pack B per ${unit}`} value={b === null ? "-" : formatINR(b)} />
         <Row label={verdict} value="" strong />
         <p className="muted" style={{ fontSize: 13, margin: 0 }}>For grams or ml, type the size in kg or litres: 500 g is 0.5.</p>
+      </Result>
+    </div>
+  );
+}
+
+type ItemRow = { name: string; qty: string; price: string };
+const MAX_ITEMS = 10;
+
+export function QuoteMaker() {
+  const [shop, setShop] = useState("");
+  const [customer, setCustomer] = useState("");
+  const [rows, setRows] = useState<ItemRow[]>([
+    { name: "Item 1", qty: "2", price: "450" },
+    { name: "Item 2", qty: "1", price: "1200" },
+    { name: "", qty: "1", price: "" },
+  ]);
+  const [mode, setMode] = useState<GstMode>("add");
+  const [rate, setRate] = useState("18");
+  const [valid, setValid] = useState("7");
+  const [phone, setPhone] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const r = readAmount(rate);
+  const totals = quoteTotals(
+    rows.map((row) => ({ name: row.name, qty: readAmount(row.qty), price: readAmount(row.price) })),
+    mode,
+    r,
+  );
+  const text = quoteText({ shop, customer, validDays: readAmount(valid), mode, rate: r, totals });
+  const to = waNumber(phone);
+  const waHref = `https://wa.me/${to ?? ""}?text=${encodeURIComponent(text)}`;
+
+  const edit = (i: number, key: keyof ItemRow, value: string) => {
+    setRows((old) => old.map((row, j) => (j === i ? { ...row, [key]: value } : row)));
+    setCopied(false);
+  };
+
+  return (
+    <div className="grid" style={{ alignItems: "start" }}>
+      <form className="f" aria-label="Quote maker" onSubmit={(e) => e.preventDefault()}>
+        <label>
+          Your shop name
+          <input value={shop} onChange={(e) => { setShop(e.target.value); setCopied(false); }} autoComplete="off" maxLength={60} placeholder="e.g. Arun Stores" />
+        </label>
+        <label>
+          Customer name (optional)
+          <input value={customer} onChange={(e) => { setCustomer(e.target.value); setCopied(false); }} autoComplete="off" maxLength={60} />
+        </label>
+        {rows.map((row, i) => (
+          <fieldset key={i} style={{ border: 0, padding: 0, margin: 0, display: "grid", gridTemplateColumns: "2fr 1fr 1fr", gap: 8 }}>
+            <legend className="muted" style={{ fontSize: 13 }}>{`Item ${i + 1}`}</legend>
+            <label>
+              Name
+              <input value={row.name} onChange={(e) => edit(i, "name", e.target.value)} autoComplete="off" maxLength={60} />
+            </label>
+            <label>
+              Qty
+              <input value={row.qty} onChange={(e) => edit(i, "qty", e.target.value)} {...amountInput} />
+            </label>
+            <label>
+              Price (₹)
+              <input value={row.price} onChange={(e) => edit(i, "price", e.target.value)} {...amountInput} />
+            </label>
+          </fieldset>
+        ))}
+        {rows.length < MAX_ITEMS && (
+          <button type="button" className="chip-btn" onClick={() => setRows((old) => [...old, { name: "", qty: "1", price: "" }])}>+ Add item</button>
+        )}
+        <label>
+          GST
+          <select value={mode} onChange={(e) => { setMode(e.target.value as GstMode); setCopied(false); }}>
+            <option value="add">Add GST to these prices</option>
+            <option value="included">Prices already include GST</option>
+            <option value="none">No GST</option>
+          </select>
+        </label>
+        {mode !== "none" && (
+          <label>
+            GST rate (%)
+            <input value={rate} onChange={(e) => { setRate(e.target.value); setCopied(false); }} {...amountInput} />
+          </label>
+        )}
+        <label>
+          Prices valid for (days, 0 to leave out)
+          <input value={valid} onChange={(e) => { setValid(e.target.value); setCopied(false); }} inputMode="numeric" autoComplete="off" />
+        </label>
+        <label>
+          Customer&apos;s WhatsApp number (optional)
+          <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="off" placeholder="10-digit mobile number" />
+        </label>
+        <p className="muted" style={{ fontSize: 13, margin: 0 }}>Nothing you type is saved or sent. It stays on your phone until you send it yourself.</p>
+      </form>
+      <Result>
+        <Row label="Total" value={formatINR(totals.total)} strong />
+        {mode !== "none" && r > 0 && <Row label={`GST ${r}%`} value={formatINR(totals.gst)} />}
+        <pre style={{ margin: 0, whiteSpace: "pre-wrap", fontFamily: "inherit", fontSize: 14 }}>{text}</pre>
+        <div className="chips" style={{ marginTop: 4 }}>
+          <button type="button" className="btn" onClick={() => copyText(text).then(setCopied)}>{copied ? "Copied ✓" : "Copy quote"}</button>
+          <a className="chip-btn" href={waHref} target="_blank" rel="noopener noreferrer">{to ? "Send on WhatsApp" : "Open in WhatsApp"}</a>
+        </div>
+        <p className="muted" style={{ fontSize: 13, margin: 0 }}>This is a quote, not a GST tax invoice. Check rates with your accountant.</p>
       </Result>
     </div>
   );
