@@ -171,3 +171,10 @@ a.chip-btn{text-decoration:none}
   .cookiebar p{font-size:13px;line-height:1.4}
   .cookiebar .btn{flex:0 0 auto;padding:9px 14px}
 }
+/* Fill-in blanks on a prompt card: type your details once, then copy or open the finished prompt. */
+.blanks{border:2px dashed var(--hard);border-radius:var(--radius);padding:8px 12px;background:#fafaff}
+.blanks summary{cursor:pointer;font-weight:700;font-size:14px}
+.blanks[open] summary{margin-bottom:8px}
+.blanks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:6px}
+.blanks-grid label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600}
+.blanks-grid input{border:2px solid var(--hard);border-radius:8px;padding:7px 9px;font-size:15px;width:100%;box-sizing:border-box}
