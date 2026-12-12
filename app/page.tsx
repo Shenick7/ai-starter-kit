@@ -19,6 +19,7 @@ import { getSeoStats } from "@/lib/seo-stats";
 import { HOME_FEATURED_SLUGS } from "@/lib/priority-categories";
 import { getPopularCategoryCards } from "@/lib/seo-queries";
 import { PROMPTS_REPO_URL } from "@/lib/open-license";
+import { FREE_TOOLS } from "@/lib/free-tools";
 
 export const revalidate = 300;
 
@@ -56,20 +57,12 @@ export default async function Home() {
         <p className="claim-line">By our count · 100% Free</p>
         <h1>One of the World&apos;s Largest Free AI Prompt Libraries</h1>
         <p className="lede">{homeHeroSubline(counts, liveCategories)}</p>
-        <form className="search" action="/search" role="search">
-          <input name="q" placeholder="Describe your task, e.g. “write an email to my boss”" aria-label="Describe your task" />
+        <form className="search" action="/prompts/search" role="search">
+          <input name="q" placeholder="Search prompts, e.g. “email to my boss” or “Diwali poster”" aria-label="Search prompts" maxLength={80} />
           <button className="btn">Search</button>
         </form>
         <p className="hero-links">
-          <Link href="/start">50 prompts for your business →</Link>
-          <Link href="/gift">Free AI kit for your shop 🎁</Link>
-          <Link href="/festival-posts">Festival post maker 🪔</Link>
-          <Link href="/review-reply">Google review reply maker ⭐</Link>
-          <Link href="/reel-hooks">Reel hooks for shops 🎬</Link>
-          <Link href="/claude-skills">Free Claude skills 🧰</Link>
-          <Link href="/shop-tools">Free shop calculators 🧮</Link>
-          <Link href="/largest-ai-prompt-library">Live counts →</Link>
-          <Link href="/open-source">Open Source, API & MCP →</Link>
+          <Link href="/start">New here? Start with 50 prompts for your business →</Link>
         </p>
         <nav className="quick-row" aria-label="Quick categories">
           {quick.map((item) => (
@@ -79,6 +72,24 @@ export default async function Home() {
           ))}
           <Link href="/prompts">Browse all {cats.value} categories →</Link>
         </nav>
+      </section>
+
+      <section className="home-tools" aria-labelledby="free-tools-h">
+        <h2 className="sec" id="free-tools-h">Free tools for your shop</h2>
+        <div className="grid tool-tiles">
+          {FREE_TOOLS.map((t) => (
+            <article key={t.href} className="card">
+              <Link href={t.href} className="card-link">
+                <h3><span aria-hidden="true">{t.emoji} </span>{t.name}</h3>
+                <p>{t.blurb}</p>
+              </Link>
+            </article>
+          ))}
+        </div>
+        <p className="home-copy small-links">
+          <Link href="/largest-ai-prompt-library">Live counts →</Link>
+          <Link href="/open-source">Open Source, API & MCP →</Link>
+        </p>
       </section>
 
       <div className="home-tabs">
@@ -104,7 +115,6 @@ export default async function Home() {
 
         <section className="home-panel" id="hs-panel-prompts" aria-label="Prompts">
           <h2 className="sec">Browse by group</h2>
-          <p className="home-copy"><Link href="/prompts">Browse all {cats.value} categories →</Link></p>
           <div className="chips">
             {groups.map((g) => (
               <Link key={g.slug} href={`/prompts/groups/${g.slug}`} className="chip">{g.emoji} {g.name}</Link>

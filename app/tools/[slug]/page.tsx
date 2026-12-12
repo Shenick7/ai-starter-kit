@@ -47,8 +47,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       <div className="row"><VerdictPill v={t.verdict} /><a className="btn" href={`/go/${t.slug}`} rel="sponsored ugc nofollow">Open {t.name} ↗</a></div>
       {t.affiliateUrl && <p className="muted" style={{ fontSize: 14 }}>Affiliate link: if you sign up or pay through this link, we may earn a commission at no extra cost to you. It never affects our free-plan verdict above.</p>}
       {extra ? <ToolQuickAnswer extra={extra} /> : null}
-      <h2>What it is</h2><p>{t.what}</p>
-      <h2>How to start in 5 minutes</h2><ol>{t.start.map((s, i) => <li key={i}>{s}</li>)}</ol>
+      {t.what && t.what.trim() !== t.tagline.trim() ? <><h2>What it is</h2><p>{t.what}</p></> : null}
+      {t.start?.length ? <><h2>How to start in 5 minutes</h2><ol>{t.start.map((s, i) => <li key={i}>{s}</li>)}</ol></> : null}
       <h2>Is the free plan enough?</h2>
       <div className="box"><p><b>{t.verdictNote}</b></p><p>{t.freePlan}</p>
         <p className="muted" style={{ fontSize: 14 }}>Source: <a href={t.sourceUrl} rel="nofollow noopener" target="_blank">{t.name}'s own pricing page</a>, checked {FREE_PLAN_LAST_CHECKED}. Plans change; confirm before you pay.</p></div>

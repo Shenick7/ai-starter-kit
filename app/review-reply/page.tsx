@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/util";
 const URL = `${SITE_URL}/review-reply`;
 const TITLE = "Free Google Review Reply Maker for Shops (ChatGPT Prompt)";
 const DESCRIPTION =
-  "Paste a Google review, pick the stars and get a ready ChatGPT prompt for a calm, honest owner reply, in English, Tamil, Hindi and more. Free, no signup, nothing saved.";
+  "Paste a Google review, pick the stars and get a ready ChatGPT prompt for a calm, honest owner reply, in English, Tamil, Hindi and more. Free, no sign-up, nothing saved.";
 const SHARE_TEXT = `Free Google review reply maker for shop owners: paste the review, get a polite reply. ${URL}`;
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default function ReviewReplyPage() {
       <div className="prose">
         <h1>Reply to a Google review in a minute ⭐</h1>
         <p>
-          <strong>Free. No signup.</strong> Paste the review, pick the stars and tap <strong>ChatGPT</strong>. You get 2 polite replies to choose from, one warm and one formal.
+          <strong>Free. No sign-up.</strong> Paste the review, pick the stars and tap <strong>ChatGPT</strong>. You get 2 polite replies to choose from, one warm and one formal.
         </p>
       </div>
 

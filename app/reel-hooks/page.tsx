@@ -32,7 +32,7 @@ export default function ReelHooksPage() {
       <div className="prose">
         <h1>{`${HOOK_COUNT} Reel hooks for your shop 🎬`}</h1>
         <p>
-          The first line of a Reel decides whether people keep watching. Here are {HOOK_COUNT} opening lines written for small businesses, grouped by the kind of shop. <strong>Free. No signup.</strong> Change the words in [brackets] and film it on your phone.
+          The first line of a Reel decides whether people keep watching. Here are {HOOK_COUNT} opening lines written for small businesses, grouped by the kind of shop. <strong>Free. No sign-up.</strong> Change the words in [brackets] and film it on your phone.
         </p>
         <nav className="chips" aria-label="Jump to a section">
           <a className="chip-btn" href="#maker">Hook maker</a>

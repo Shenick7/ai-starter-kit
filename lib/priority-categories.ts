@@ -311,20 +311,24 @@ export const PRIORITY_CATEGORIES: readonly PriorityCategory[] = [
   { slug: "cooking-for-newlyweds", group: "Food", rank: 300 },
 ];
 
-/** The first-ranked category of each group, for the homepage section. */
+/**
+ * Categories shown first on the homepage. All are hand-written (in
+ * data/prompt-categories.json), so a first-time visitor lands on the
+ * library's best-written pages.
+ */
 export const HOME_FEATURED_SLUGS: readonly string[] = [
   "business",
-  "linkedin-profile",
+  "marketing",
   "learning",
   "travel",
-  "makeup-artist",
+  "career",
   "health",
   "personal-growth",
   "finance",
-  "badminton-smash",
-  "family-picnic",
-  "security-guard",
-  "cooking-for-roommates",
+  "cooking",
+  "exams",
+  "festivals",
+  "social-media",
 ];
 
 export const PRIORITY_SLUGS: readonly string[] = PRIORITY_CATEGORIES.map((c) => c.slug);

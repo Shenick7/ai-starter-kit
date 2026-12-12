@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LinkedText from "@/components/LinkedText";
 import { unstable_cache } from "next/cache";
 import type { Metadata } from "next";
 import { getLiveCategoryCount, listBrowseGroups } from "@/lib/prompt-store";
@@ -50,14 +51,14 @@ export default async function PromptsPage() {
         <p className="claim-line">By our count · 100% Free</p>
         <h1>One of the World&apos;s Largest Free AI Prompt Libraries</h1>
         <p className="muted" style={{ fontSize: 19 }}>
-          The whole library, free: {promptsInCategories(counts, liveCategories)}. Copy a prompt, or open it in ChatGPT, Claude, Gemini or Grok, and replace the [bracketed] parts with your own details. No sign-up. The entire library is free to read and copy.
+          {promptsInCategories(counts, liveCategories, { exact: true })}, all free. Copy a prompt or open it in ChatGPT, Claude, Gemini or Grok, then replace the [bracketed] parts with your own details.
         </p>
       </div>
       <div className="stats" aria-label="Prompt library size">
         <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}{counts.ok ? ` as of ${counts.asOf}` : ""}</span></div>
         <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
         <div className="stat"><b>100%</b><span>free to copy</span></div>
-        <div className="stat"><b>₹0</b><span>no pack to buy</span></div>
+        <div className="stat"><b>No</b><span>sign-up needed</span></div>
       </div>
       <CategorySearch query="" />
       <div className="group-row" role="tablist" aria-label="Category groups">
@@ -100,7 +101,7 @@ export default async function PromptsPage() {
         {faqs.map((f) => (
           <div key={f.q}>
             <h3>{f.q}</h3>
-            <p>{f.a}</p>
+            <p><LinkedText text={f.a} /></p>
           </div>
         ))}
       </div>

@@ -6,7 +6,7 @@ import { SITE_NAME } from "@/lib/util";
 
 const PAGE_TITLE = "Shenick Jain — founder of AI Starter Kit, Ambur, Tamil Nadu";
 const PAGE_DESCRIPTION =
-  "Shenick Jain runs AI Starter Kit (aikitstart.com), one of the world's largest free AI prompt libraries. Based in Ambur, Tamil Nadu, India.";
+  "Shenick Jain runs AI Starter Kit (aikitstart.com), one of the world's largest free AI prompt libraries, by our count. Based in Ambur, Tamil Nadu, India.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -44,19 +44,19 @@ export default function ShenickJainPage() {
       <h2>Who he is</h2>
       <p>
         AI Starter Kit is run by Shenick Jain from Ambur, Tamil Nadu, India. Shenick also runs
-        SJ Tours and Travels and the family auto-parts shop, Arihant Auto Parts. He built this
+        SJ Tours and Travels and the family two-wheeler parts shop, Arihant Auto Parts. He built this
         site because he kept getting the same question from friends, family and customers:
         &ldquo;Which AI tool should I use — and where do I start?&rdquo;
       </p>
 
       <h2>What he builds</h2>
       <p>
-        AI Starter Kit is a library of AI prompts and a beginner&apos;s guide to AI tools. The entire library is free to read and copy. No sign-up and no payment.
+        AI Starter Kit is a free library of AI prompts, a set of free tools for shops, and a beginner&apos;s guide to AI tools. Everything is free to read and use, with no sign-up and no payment.
       </p>
 
       <h2>The collection</h2>
       <p>
-        He built one of the world&apos;s largest free AI prompt libraries, on one website. <Link href="/largest-ai-prompt-library">See the live counts →</Link>
+        By our count, AI Starter Kit is one of the world&apos;s largest free AI prompt libraries. <Link href="/largest-ai-prompt-library">See the live counts →</Link>
       </p>
 
       <h2>Find him</h2>

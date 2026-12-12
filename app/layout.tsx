@@ -18,6 +18,7 @@ import { activeSponsor } from "@/lib/db";
 import { SITE_NAME, SITE_URL } from "@/lib/util";
 import { LOWEST_PRICE_LABEL } from "@/lib/prices";
 import { collectionBySlug, FOOTER_COLLECTION_SLUGS } from "@/lib/seo-collections";
+import { FREE_TOOLS } from "@/lib/free-tools";
 
 export const revalidate = 300;
 
@@ -51,7 +52,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <footer className="ft"><div className="wrap">
           <div><b>One of the World&apos;s Largest Free AI Prompt Libraries</b>, by our count. <Link href="/largest-ai-prompt-library">Live counts</Link> · <Link href="/largest-ai-prompt-library/methodology">How we compare</Link>.</div>
           <div>© {new Date().getFullYear()} {SITE_NAME}. Free-plan info is checked against each tool&apos;s own pricing page; plans change, so always confirm before paying.</div>
-          <div className="row"><Link href="/learn">Learn</Link><Link href="/tools">All tools</Link><Link href="/prompts">Prompts</Link><Link href="/open-source">Open source</Link><Link href="/collections">Collections</Link><Link href="/largest-ai-prompt-library">Largest collection</Link><Link href="/compare">Compare</Link><Link href="/submit">Submit a tool</Link><Link href="/sponsor">Advertise</Link><Link href="/contact">Contact</Link><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refund-policy">Refund policy</Link></div>
+          <div className="row">Free tools: {FREE_TOOLS.map((t) => <Link key={t.href} href={t.href}>{t.footer}</Link>)}</div>
+          <div className="row"><Link href="/prompts">Prompts</Link><Link href="/collections">Collections</Link><Link href="/learn">Learn</Link><Link href="/tools">AI tools</Link><Link href="/compare">Compare tools</Link><Link href="/open-source">Open source</Link><Link href="/largest-ai-prompt-library">Live counts</Link><Link href="/submit">Submit a tool</Link><Link href="/sponsor">Advertise</Link><Link href="/press">Press</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refund-policy">Refund policy</Link></div>
           <div className="row">Popular prompts: {FOOTER_COLLECTION_SLUGS.map((slug) => {
             const c = collectionBySlug(slug);
             return c ? <Link key={slug} href={`/collections/${slug}`}>{c.footerLabel}</Link> : null;

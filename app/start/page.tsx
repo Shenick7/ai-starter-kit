@@ -11,7 +11,7 @@ import { SITE_URL } from "@/lib/util";
 // hand-written prompts. Static: the prompts come from the business guides.
 const URL = `${SITE_URL}/start`;
 const TITLE = `${START_PROMPT_COUNT} Free ChatGPT Prompts for Small Business Owners`;
-const DESCRIPTION = `${START_PROMPT_COUNT} free, hand-written ChatGPT prompts for shops and small businesses: WhatsApp replies, reviews, Instagram posts, festival offers and listings. No signup.`;
+const DESCRIPTION = `${START_PROMPT_COUNT} free, hand-written ChatGPT prompts for shops and small businesses: WhatsApp replies, reviews, Instagram posts, festival offers and listings. No sign-up.`;
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | AI Starter Kit` },
@@ -30,7 +30,7 @@ export default function StartHerePage() {
       <div className="prose">
         <h1>{START_PROMPT_COUNT} free ChatGPT prompts for your shop or small business</h1>
         <p>
-          <strong>Free. No signup. Works in ChatGPT, Claude, Gemini or Grok.</strong> Pick a job below, fill in the [brackets] with your own details, and tap <strong>ChatGPT</strong> to open it with the prompt ready, or <strong>Copy</strong> to paste it anywhere.
+          <strong>Free. No sign-up. Works in ChatGPT, Claude, Gemini or Grok.</strong> Pick a job below, fill in the [brackets] with your own details, and tap <strong>ChatGPT</strong> to open it with the prompt ready, or <strong>Copy</strong> to paste it anywhere.
         </p>
         <p className="muted">Every prompt here was written and checked by hand. Read the answer before you send it to a customer.</p>
         <nav className="chips" aria-label="Jump to a section">

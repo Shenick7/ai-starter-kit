@@ -90,7 +90,7 @@ export default async function MethodologyPage() {
         <div className="stat"><b>{counts.ok ? cats.value : fmt(stats.categoryCount)}</b><span>categories today{counts.ok ? cats.completeNote : ""}</span></div>
         <div className="stat"><b>{fmt(stats.totalCount)}</b><span>prompts in total</span></div>
         <div className="stat"><b>100%</b><span>free to copy</span></div>
-        <div className="stat"><b>₹0</b><span>no pack to buy</span></div>
+        <div className="stat"><b>No</b><span>sign-up needed</span></div>
       </div>
       <p>
         All {fmt(stats.totalCount)} prompts counted are free to read and copy on this website. No sign-up and no payment.

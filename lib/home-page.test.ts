@@ -30,7 +30,8 @@ test("homepage states the claim once in the hero and keeps the routes crawlable"
   assert.match(page, /href="\/largest-ai-prompt-library"/);
   assert.match(page, /Open Source, API & MCP/);
   assert.match(page, /href="\/open-source"/);
-  assert.match(page, /action="\/search"/);
+  assert.match(page, /action="\/prompts\/search"/);
+  assert.match(page, /FREE_TOOLS\.map/);
   assert.match(page, /href="\/prompts"/);
   assert.match(page, /href="\/tools"/);
   assert.match(page, /href="\/learn"/);
@@ -40,11 +41,23 @@ test("homepage states the claim once in the hero and keeps the routes crawlable"
   assert.match(page, /href="\/api\/open\/categories"/);
   assert.match(page, /href="\/api\/mcp"/);
 
-  assert.match(nav, /href="\/open-source"/);
-  assert.match(nav, /href="\/sponsor"/);
+  // The menu keeps to what a visitor uses; open source and advertising live in the footer.
+  assert.match(nav, /href="\/prompts\/search"/);
+  assert.match(nav, /href="\/free-tools"/);
+  assert.match(layout, /href="\/sponsor"/);
+  assert.match(layout, /FREE_TOOLS\.map/);
   // Phones keep the hero left-aligned; wide screens centre it so the page isn't one-sided.
   assert.match(css, /^\.hero\{[^}]*text-align:left/m);
   assert.match(css, /@media\(min-width:701px\)\{[^@]*\.hero\{text-align:center\}/);
   assert.match(css, /\.prose,\.col\{margin-left:auto;margin-right:auto\}/);
   assert.match(config, /source: "\/advertise", destination: "\/sponsor"/);
+});
+
+test("every free tool links to a page that exists", () => {
+  const src = readRepo("lib/free-tools.ts");
+  const hrefs = [...src.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(hrefs.length >= 6);
+  for (const href of hrefs) {
+    assert.ok(existsSync(fileURLToPath(new URL(`../app${href}/page.tsx`, import.meta.url))), href);
+  }
 });

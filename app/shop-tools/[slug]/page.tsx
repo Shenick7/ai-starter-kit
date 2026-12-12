@@ -58,8 +58,8 @@ export default async function ShopToolPage({ params }: { params: Promise<{ slug:
 
   return (
     <div>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Shop tools", url: `${SITE_URL}/shop-tools` }, { name: tool.name, url }])} />
-      <p className="crumbs"><Link href="/">Home</Link> / <Link href="/shop-tools">Shop tools</Link> / {tool.name}</p>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Shop calculators", url: `${SITE_URL}/shop-tools` }, { name: tool.name, url }])} />
+      <p className="crumbs"><Link href="/">Home</Link> / <Link href="/shop-tools">Shop calculators</Link> / {tool.name}</p>
       <div className="prose">
         <h1>{`${tool.emoji} ${tool.name}`}</h1>
         <p>{tool.description}</p>

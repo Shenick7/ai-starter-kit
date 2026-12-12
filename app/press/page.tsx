@@ -53,7 +53,7 @@ export default async function PressPage() {
         <div className="stat"><b>{counts.ok ? counts.exact.total : counts.total}</b><span>prompts in total</span></div>
         <div className="stat"><b>{cats.value}</b><span>categories{cats.completeNote}</span></div>
         <div className="stat"><b>100%</b><span>free to copy</span></div>
-        <div className="stat"><b>₹0</b><span>no pack to buy</span></div>
+        <div className="stat"><b>No</b><span>sign-up needed</span></div>
       </div>
       {counts.ok ? <p>Live counts, as of {counts.asOf}.</p> : null}
       <p>
