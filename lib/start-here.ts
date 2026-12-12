@@ -9,7 +9,7 @@ import { PROMPT_GUIDES } from "./prompt-guides";
 
 export type StartPick = { guide: string; title: string };
 export type StartSection = { id: string; heading: string; intro: string; picks: StartPick[] };
-export type StartPrompt = { id: string; title: string; text: string; guideSlug: string; guideTitle: string };
+export type StartPrompt = { id: string; title: string; text: string; answer?: string; guideSlug: string; guideTitle: string };
 export type ResolvedStartSection = Omit<StartSection, "picks"> & { prompts: StartPrompt[] };
 
 const g = (slug: string) => `chatgpt-prompts-for-${slug}`;
@@ -118,6 +118,7 @@ function findPrompt(guides: Guide[], pick: StartPick): StartPrompt {
     id: `start-${guide.slug}-${pick.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
     title: block.prompt.title,
     text: block.prompt.text,
+    ...(block.prompt.answer ? { answer: block.prompt.answer } : {}),
     guideSlug: guide.slug,
     guideTitle: guide.title,
   };

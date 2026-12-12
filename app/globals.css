@@ -180,3 +180,7 @@ a.chip-btn{text-decoration:none}
 .blanks-grid input{border:2px solid var(--hard);border-radius:8px;padding:7px 9px;font-size:15px;width:100%;box-sizing:border-box}
 .blanks-filled{font-weight:400;color:var(--muted,#555)}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.example{margin-top:10px;border-top:1px solid #e5e5ef;padding-top:8px}
+.example summary{cursor:pointer;font-weight:700;font-size:14px}
+.example[open] summary{margin-bottom:6px}
+.example-text{white-space:pre-wrap;background:#f6fff6;border-left:4px solid #2e7d32;border-radius:6px;padding:8px 10px;font-size:14px;margin:0 0 6px}

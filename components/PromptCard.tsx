@@ -41,7 +41,9 @@ function LaunchLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-export default function PromptCard({ prompt }: { prompt: Prompt }) {
+// example: a worked answer for a made-up sample shop, shown folded under the
+// buttons so people can see what they will get before they try it.
+export default function PromptCard({ prompt, example }: { prompt: Prompt; example?: string }) {
   const [copied, setCopied] = useState(false);
   const [geminiNote, setGeminiNote] = useState<string | null>(null);
   const { saved, toggle } = useSavedPrompts();
@@ -122,6 +124,13 @@ export default function PromptCard({ prompt }: { prompt: Prompt }) {
         </div>
       </div>
       {geminiNote ? <p className="prompt-toast" role="status">{geminiNote}</p> : null}
+      {example ? (
+        <details className="example">
+          <summary>See an example answer</summary>
+          <p className="example-text">{example}</p>
+          <p className="muted" style={{ fontSize: 12, margin: 0 }}>For a made-up sample shop. Your answer will use your own details.</p>
+        </details>
+      ) : null}
     </article>
   );
 }

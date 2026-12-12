@@ -46,9 +46,9 @@ export default function StartHerePage() {
           <div className="grid">
             {s.prompts.map((p) => (
               <div key={p.id}>
-                <PromptCard prompt={{ id: p.id, title: p.title, category: "start", text: p.text }} />
+                <PromptCard prompt={{ id: p.id, title: p.title, category: "start", text: p.text }} example={p.answer} />
                 <p className="muted" style={{ fontSize: 13, margin: "6px 2px 0" }}>
-                  With a worked example in <Link href={`/learn/${p.guideSlug}`}>{p.guideTitle}</Link>
+                  {p.answer ? "More prompts like this in" : "With a worked example in"} <Link href={`/learn/${p.guideSlug}`}>{p.guideTitle}</Link>
                 </p>
               </div>
             ))}
