@@ -1,0 +1,76 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import PromptCard from "@/components/PromptCard";
+import { DiscountCalculator, GstCalculator, ProfitMarginCalculator, WhatsAppLinkMaker } from "@/components/ShopToolWidgets";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { SHOP_TOOLS, toolBySlug } from "@/lib/shop-tools";
+import { SITE_URL } from "@/lib/util";
+
+const WIDGETS: Record<string, () => React.ReactElement> = {
+  "gst-calculator": GstCalculator,
+  "profit-margin": ProfitMarginCalculator,
+  "discount-calculator": DiscountCalculator,
+  "whatsapp-link": WhatsAppLinkMaker,
+};
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return SHOP_TOOLS.map((t) => ({ slug: t.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const tool = toolBySlug((await params).slug);
+  if (!tool) return {};
+  const url = `${SITE_URL}/shop-tools/${tool.slug}`;
+  return {
+    title: { absolute: `${tool.title} | AI Starter Kit` },
+    description: tool.description,
+    alternates: { canonical: `/shop-tools/${tool.slug}` },
+    openGraph: { title: tool.title, description: tool.description, url },
+    twitter: { card: "summary_large_image", title: tool.title, description: tool.description },
+  };
+}
+
+export default async function ShopToolPage({ params }: { params: Promise<{ slug: string }> }) {
+  const tool = toolBySlug((await params).slug);
+  const Widget = tool ? WIDGETS[tool.slug] : undefined;
+  if (!tool || !Widget) notFound();
+  const url = `${SITE_URL}/shop-tools/${tool.slug}`;
+  const others = SHOP_TOOLS.filter((t) => t.slug !== tool.slug);
+  const share = `${tool.name}, free for shops: ${url}`;
+
+  return (
+    <div>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Shop tools", url: `${SITE_URL}/shop-tools` }, { name: tool.name, url }])} />
+      <p className="crumbs"><Link href="/">Home</Link> / <Link href="/shop-tools">Shop tools</Link> / {tool.name}</p>
+      <div className="prose">
+        <h1>{`${tool.emoji} ${tool.name}`}</h1>
+        <p>{tool.description}</p>
+      </div>
+      <section>
+        <Widget />
+      </section>
+      <section>
+        <h2 className="sec">Ask AI the next question</h2>
+        <div className="grid">
+          <PromptCard prompt={{ id: `shop-tools-${tool.slug}`, title: tool.prompt.title, category: "shop-tools", text: tool.prompt.text }} />
+        </div>
+      </section>
+      <div className="prose">
+        <h2>More free tools for your shop</h2>
+        <ul>
+          {others.map((t) => (
+            <li key={t.slug}><Link href={`/shop-tools/${t.slug}`}>{t.name}</Link>: {t.short}</li>
+          ))}
+          <li><Link href="/start">50 free ChatGPT prompts for your shop</Link>.</li>
+        </ul>
+        <p>
+          <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(share)}`} target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+        </p>
+      </div>
+    </div>
+  );
+}
