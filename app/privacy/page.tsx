@@ -38,9 +38,11 @@ export default function Privacy() {
         to anyone, and we do not share it with advertisers.
       </p>
       <p>
-        Two small settings are stored in your own browser: whether you dismissed the sponsor bar
-        at the top of the page, and whether you dismissed the cookie notice at the bottom. Both
-        stay on your device and are never sent to us.
+        A few things are stored in your own browser: whether you dismissed the sponsor bar
+        at the top of the page, whether you dismissed the cookie notice at the bottom, and any
+        prompts you save with the Save button. All of them stay on your device and are never
+        sent to us. You can remove saved prompts on the Saved page, or clear your browser&apos;s
+        site data.
       </p>
 
       <h2>Where your data is stored</h2>
