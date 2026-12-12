@@ -18,6 +18,7 @@ export default function MainNav() {
         {open ? "✕ Close" : "☰ Menu"}
       </button>
       <nav id="main-nav" className={`main${open ? " open" : ""}`} aria-label="Main" onClick={() => setOpen(false)}>
+        <Link href="/start">Start here</Link>
         <Link href="/search">Search</Link>
         <Link href="/prompts">Prompts</Link>
         <Link href="/prompts/saved">Saved</Link>
