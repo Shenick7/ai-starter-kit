@@ -63,6 +63,13 @@ export const FREE_TOOLS: readonly FreeTool[] = [
     footer: "Claude prompts",
   },
   {
+    href: "/math-steps",
+    emoji: "✏️",
+    name: "Maths step by step",
+    blurb: "Type any maths problem and get every step explained, your working checked or practice problems.",
+    footer: "Maths steps",
+  },
+  {
     href: "/prompts/generator",
     emoji: "✍️",
     name: "Prompt generator",
