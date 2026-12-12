@@ -63,6 +63,42 @@ export const SHOP_TOOLS: ShopTool[] = [
       text: "I run [your shop] and customers message me on WhatsApp Business. Write 6 short quick replies I can save: greeting, shop timings, location, price list request, order confirmation, and 'sorry, out of stock'. Friendly, under 40 words each, in [your language]. Leave anything I need to fill in, like timings, in [brackets].",
     },
   },
+  {
+    slug: "emi-calculator",
+    name: "EMI calculator",
+    emoji: "🏦",
+    title: "EMI Calculator: Monthly EMI and Total Interest on a Loan",
+    description: "Free EMI calculator for a shop or business loan. Enter the amount, yearly rate and months to see the monthly EMI, total interest and total you pay back.",
+    short: "Monthly EMI and total interest for a loan.",
+    prompt: {
+      title: "Check if a loan makes sense for my shop",
+      text: "I run a small shop. I am thinking of a loan of Rs [amount] at [rate]% a year for [months] months, to [what the money is for]. My shop makes about Rs [monthly profit] profit a month. In plain words, tell me if the EMI is safe for me, what could go wrong, and 5 questions I should ask the lender before I sign. Don't recommend any lender.",
+    },
+  },
+  {
+    slug: "break-even",
+    name: "Break-even calculator",
+    emoji: "⚖️",
+    title: "Break-Even Calculator: Sales Needed to Cover Your Costs",
+    description: "Free break-even calculator for shops. Enter your monthly costs, selling price and cost per item to see how many sales a month and a day cover your costs.",
+    short: "How many sales a month cover your rent and costs.",
+    prompt: {
+      title: "Help me reach break-even sooner",
+      text: "I run a small shop. My fixed costs are about Rs [amount] a month (rent, salary, power). I sell about [number] items a day at an average profit of Rs [profit] per item. Give me 6 practical ideas to reach break-even sooner, split into: sell more, earn more per sale, and cut costs. Keep each idea to one line and realistic for a small Indian shop.",
+    },
+  },
+  {
+    slug: "price-per-unit",
+    name: "Price per unit calculator",
+    emoji: "🛒",
+    title: "Price Per Unit Calculator: Compare Pack Sizes per kg or litre",
+    description: "Free price per unit calculator. Compare two pack sizes and see which is cheaper per kg, litre or piece, for buying stock or setting your own pack prices.",
+    short: "Which pack is cheaper per kg, litre or piece.",
+    prompt: {
+      title: "Plan my pack sizes and prices",
+      text: "I run a small shop selling [product]. I buy it at Rs [cost] per [kg/litre/piece]. Suggest 3 pack sizes I could sell (small, medium, large) with a price for each, so the bigger pack is better value for the customer but I still keep at least [x]% margin on every pack. Show the price per unit for each.",
+    },
+  },
 ];
 
 export function toolBySlug(slug: string): ShopTool | undefined {
@@ -152,4 +188,31 @@ export function waLink(number: string, message: string): string | null {
   if (!n) return null;
   const text = message.replace(/\s+$/g, "").slice(0, 500);
   return text ? `https://wa.me/${n}?text=${encodeURIComponent(text)}` : `https://wa.me/${n}`;
+}
+
+// Monthly instalment on a loan with yearly interest, reducing balance.
+export type EmiResult = { emi: number; interest: number; total: number };
+
+export function emi(principal: number, yearlyRate: number, months: number): EmiResult | null {
+  const n = Math.round(months);
+  if (principal <= 0 || n <= 0 || yearlyRate < 0) return null;
+  const r = yearlyRate / 12 / 100;
+  const raw = r === 0 ? principal / n : (principal * r * (1 + r) ** n) / ((1 + r) ** n - 1);
+  const e = round2(raw);
+  const total = round2(raw * n);
+  return { emi: e, interest: round2(total - principal), total };
+}
+
+// Items to sell to cover fixed costs. Null when each sale makes no profit.
+export function breakEven(fixed: number, price: number, cost: number): { perItem: number; units: number; revenue: number } | null {
+  const perItem = round2(price - cost);
+  if (perItem <= 0) return null;
+  const units = Math.ceil(fixed / perItem - 1e-9);
+  return { perItem, units, revenue: round2(units * price) };
+}
+
+// Price for one unit of a pack (per kg, litre, piece...).
+export function perUnit(price: number, qty: number): number | null {
+  if (qty <= 0) return null;
+  return round2(price / qty);
 }
