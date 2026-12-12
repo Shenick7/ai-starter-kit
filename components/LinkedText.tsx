@@ -6,7 +6,8 @@ import type { ReactNode } from "react";
 // show the words as a link and hide the raw path.
 const PATH = /([A-Za-z][A-Za-z ]*?) \((\/[a-z0-9/-]*)\)/g;
 
-export default function LinkedText({ text }: { text: string }) {
+export default function LinkedText({ text }: { text?: string | null }) {
+  if (typeof text !== "string") return null;
   const out: ReactNode[] = [];
   let last = 0;
   for (const m of text.matchAll(PATH)) {

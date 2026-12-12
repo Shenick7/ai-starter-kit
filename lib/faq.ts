@@ -30,11 +30,13 @@ const HANDWRITTEN: Record<string, Faq[]> = {
 export function toolFaqs(t: Tool): Faq[] {
   const hw = HANDWRITTEN[t.slug];
   if (hw) return hw;
-  return [
-    { q: `Is ${t.name} free?`, a: `${t.verdictNote} ${t.freePlan}` },
-    { q: `How do I start with ${t.name}?`, a: t.start[0] },
+  const faqs: Faq[] = [
+    { q: `Is ${t.name} free?`, a: `${t.verdictNote ?? ""} ${t.freePlan ?? ""}`.trim() },
+    { q: `How do I start with ${t.name}?`, a: t.start?.[0] ?? "" },
     { q: `Where can I check ${t.name}'s current pricing?`, a: `On ${t.name}'s own pricing page, linked from this page. Plans change often, so always confirm before you pay.` },
   ];
+  // A tool added from the submit form may not have start steps yet; skip empty answers.
+  return faqs.filter((f) => f.a.length > 0);
 }
 
 /** FAQs for a category page, built from the category and its tools. */
