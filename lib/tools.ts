@@ -213,6 +213,15 @@ export const TOOLS: Tool[] = [
     sourceUrl: "https://learnkata.ai/pricing",
   },
   {
+    slug: "morphic", name: "Morphic", url: "https://morphic.com", categories: ["video", "images"],
+    tagline: "An AI studio to generate, animate and edit images and video on one canvas.",
+    what: "Morphic is a browser-based AI studio for pictures and video. You can turn a prompt or a few still frames into a moving clip, add or remove objects with a sentence, stretch a picture or video into a new frame shape, and control camera moves. Saved characters and styles keep a series looking the same.",
+    start: ["Open morphic.com and make a free account.", "Start with one short clip or two still frames, not a whole project.", "Try one change at a time, such as a new frame shape for Reels or removing an object.", "Check your credit balance before bigger jobs: each action uses credits."],
+    freePlan: "Morphic's pricing page lists a Free plan for \"playing around\" with 1 user and limited models, but shows its credits as 0. Paid plans start at Basic, $19 a month billed yearly ($228), with 2,400 credits a month; an Education plan is $4 a month with a school email.",
+    verdict: "no", verdictNote: "You can make an account free, but real use needs a paid plan or credits.",
+    sourceUrl: "https://morphic.com/pricing",
+  },
+  {
     slug: "cutreel", name: "CutReel", url: "https://cutreel.co", categories: ["video"],
     tagline: "Turns a raw talking video into a tight, captioned Reel.",
     what: "CutReel is a video editor that works in your phone or computer browser. You upload a video of yourself talking, and its AI cuts out pauses, retakes and filler words, then adds word-by-word captions you can style. A simple timeline lets you trim, add music and text, and export without a watermark.",
