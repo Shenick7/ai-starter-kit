@@ -1,8 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { Prompt } from "@/lib/prompt-types";
 import { GEMINI_APP_URL, chatGptUrl, claudeUrl, grokUrl } from "@/lib/ai-launch";
 import { useSavedPrompts } from "@/components/useSavedPrompts";
+import { fillBlanks, findBlanks } from "@/lib/blanks";
 
 // One prompt with Copy and one-click launch buttons. Works without sign-up.
 export function copyText(text: string): Promise<boolean> {
@@ -44,15 +45,18 @@ export default function PromptCard({ prompt }: { prompt: Prompt }) {
   const [geminiNote, setGeminiNote] = useState<string | null>(null);
   const { saved, toggle } = useSavedPrompts();
   const isSaved = saved.some((p) => p.text === prompt.text);
+  const blanks = useMemo(() => findBlanks(prompt.text), [prompt.text]);
+  const [values, setValues] = useState<Record<string, string>>({});
+  const text = useMemo(() => fillBlanks(prompt.text, values), [prompt.text, values]);
   async function onCopy() {
-    const ok = await copyText(prompt.text);
+    const ok = await copyText(text);
     if (ok) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     }
   }
   async function onGemini() {
-    const ok = await copyText(prompt.text);
+    const ok = await copyText(text);
     setGeminiNote(ok ? "Copied — paste in Gemini" : "Couldn’t copy. Select the prompt and paste it in Gemini.");
     window.setTimeout(() => setGeminiNote(null), 2500);
     if (ok) window.open(GEMINI_APP_URL, "_blank", "noopener,noreferrer");
@@ -61,7 +65,28 @@ export default function PromptCard({ prompt }: { prompt: Prompt }) {
     <article className="card">
       <h3>{prompt.title}</h3>
       {prompt.useCase ? <p className="muted" style={{ fontSize: 13 }}>Use: {prompt.useCase}</p> : null}
-      <p className="prompt">{prompt.text}</p>
+      <p className="prompt">{text}</p>
+      {blanks.length ? (
+        <details className="blanks">
+          <summary>Fill in your details ({blanks.length})</summary>
+          <div className="blanks-grid">
+            {blanks.map((label) => (
+              <label key={label}>
+                <span>{label}</span>
+                <input
+                  type="text"
+                  value={values[label] ?? ""}
+                  onChange={(e) => setValues((v) => ({ ...v, [label]: e.target.value }))}
+                  placeholder={label}
+                  maxLength={120}
+                  autoComplete="off"
+                />
+              </label>
+            ))}
+          </div>
+          <p className="muted" style={{ fontSize: 12, margin: 0 }}>Stays in your browser. Copy and the Open buttons use your words.</p>
+        </details>
+      ) : null}
       <div className="prompt-actions">
         <button type="button" className={`btn ghost copybtn${copied ? " copied" : ""}`} onClick={onCopy} aria-label={`Copy prompt: ${prompt.title}`}>
           {copied ? "Copied!" : "Copy"}
@@ -78,9 +103,9 @@ export default function PromptCard({ prompt }: { prompt: Prompt }) {
         </button>
         <div className="launch">
           <span className="launch-label">Open in</span>
-          <LaunchLink href={chatGptUrl(prompt.text)} label="ChatGPT" />
-          <LaunchLink href={claudeUrl(prompt.text)} label="Claude" />
-          <LaunchLink href={grokUrl(prompt.text)} label="Grok" />
+          <LaunchLink href={chatGptUrl(text)} label="ChatGPT" />
+          <LaunchLink href={claudeUrl(text)} label="Claude" />
+          <LaunchLink href={grokUrl(text)} label="Grok" />
           <button type="button" className="chip-btn" onClick={onGemini} aria-label="Open in Gemini">
             Gemini
           </button>
