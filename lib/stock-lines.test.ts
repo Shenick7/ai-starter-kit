@@ -4,9 +4,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cleanStockLines, stockRule } from "./stock-lines";
 
-test("drops the professional line outside money prompts", () => {
-  const r = cleanStockLines("Plan feed rounds for my rabbits. Consult a qualified professional and check the current rules. Check the feed book weekly.", "animals");
-  assert.equal(r.body, "Plan feed rounds for my rabbits. Check the feed book weekly.");
+test("drops the professional line in craft prompts", () => {
+  const r = cleanStockLines("Plan a veneer panel. Consult a qualified professional and check the current rules. Sand the edge smooth.", "create");
+  assert.equal(r.body, "Plan a veneer panel. Sand the edge smooth.");
   assert.deepEqual(r.removed.map((x) => x.rule), ["consult-professional"]);
 });
 
@@ -26,10 +26,16 @@ test("glued warnings go everywhere, even money", () => {
   assert.equal(r.body, "Make a savings plan for my shop.");
 });
 
-test("medical note stays in health, goes in learn", () => {
-  const body = "Explain how sleep works. Note: this is general information only, not medical advice.";
-  assert.equal(cleanStockLines(body, "health-body").changed, false);
-  assert.equal(cleanStockLines(body, "learn").body, "Explain how sleep works.");
+test("medical and legal notes always stay", () => {
+  assert.equal(cleanStockLines("Plan my toddler's speech games. Note: this is general information only, not medical advice.", "learn").changed, false);
+  assert.equal(cleanStockLines("Draft a rent note. Note: this is general information only, not legal advice.", "home").changed, false);
+});
+
+test("professional line stays in family and animals, goes in craft", () => {
+  const body = "Plan my week. Consult a qualified professional and check the current rules.";
+  assert.equal(cleanStockLines(body, "family").changed, false);
+  assert.equal(cleanStockLines(body, "animals").changed, false);
+  assert.equal(cleanStockLines(body, "create").body, "Plan my week.");
 });
 
 test("shop chores stay in work, go in home", () => {
