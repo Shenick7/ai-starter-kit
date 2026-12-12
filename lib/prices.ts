@@ -14,3 +14,8 @@ export const NEWSLETTER_PRICE_INR = 850; // approx $9 at ~93.9 INR/USD, rounded
 export const NEWSLETTER_PRICE_LABEL = "$9/month (about ₹850)";
 export const SPONSOR_PRICE_LABEL: Record<string, string> = { featured: FEATURED_PRICE_LABEL, bar: BAR_PRICE_LABEL, newsletter: NEWSLETTER_PRICE_LABEL };
 export const SPONSOR_DEFAULT_PRICE_INR: Record<string, number> = { featured: FEATURED_PRICE_INR, bar: BAR_PRICE_INR, newsletter: NEWSLETTER_PRICE_INR };
+
+// The newsletter ad is only sold once the list is big enough to be worth paying for.
+export const NEWSLETTER_AD_MIN_SUBSCRIBERS = 500;
+// The cheapest slot on sale, used in the house ad ("from ...").
+export const LOWEST_PRICE_LABEL = BAR_PRICE_LABEL;

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getStats } from "@/lib/stats";
 import { InquiryForm } from "@/components/Forms";
-import { BAR_PRICE_LABEL, FEATURED_PRICE_LABEL, NEWSLETTER_PRICE_LABEL } from "@/lib/prices";
+import { BAR_PRICE_LABEL, FEATURED_PRICE_LABEL, NEWSLETTER_AD_MIN_SUBSCRIBERS, NEWSLETTER_PRICE_LABEL } from "@/lib/prices";
 import { SITE_URL, SITE_NAME } from "@/lib/util";
 
 export const metadata: Metadata = {
@@ -15,6 +15,7 @@ export const dynamic = "force-dynamic";
 export default async function Sponsor() {
   const s = await getStats();
   const fmt = (n: number) => n.toLocaleString("en-US");
+  const newsletterOpen = s.subscribers >= NEWSLETTER_AD_MIN_SUBSCRIBERS;
   return (
     <div>
       <div className="prose">
@@ -34,12 +35,26 @@ export default async function Sponsor() {
           <p>Your tool at the top of the home page picks and in the site-wide bar for a month, clearly labelled "Sponsored". All clicks go through a tracked link and we share the click count.</p><p><b>{FEATURED_PRICE_LABEL}</b></p></article>
         <article className="card"><span className="pill">Available now</span><h3>Site-wide bar slot</h3>
           <p>Your tool's name in the slim bar at the top of every page for a month, clearly labelled "Sponsored". A lighter way to be seen everywhere without the featured placement.</p><p><b>{BAR_PRICE_LABEL}</b></p></article>
-        <article className="card"><span className="pill">Available now</span><h3>Newsletter ad</h3>
-          <p>A "Sponsored by" line in the weekly email to our subscribers. Opening price while the list is small — the price goes up as the list grows.</p><p><b>{NEWSLETTER_PRICE_LABEL}</b></p></article>
+        {newsletterOpen ? (
+          <article className="card"><span className="pill">Available now</span><h3>Newsletter ad</h3>
+            <p>A "Sponsored by" line in the weekly email to our {fmt(s.subscribers)} subscribers.</p><p><b>{NEWSLETTER_PRICE_LABEL}</b></p></article>
+        ) : (
+          <article className="card"><span className="pill">Coming later</span><h3>Newsletter ad</h3>
+            <p>A "Sponsored by" line in the weekly email. We'll open this once the list passes {fmt(NEWSLETTER_AD_MIN_SUBSCRIBERS)} subscribers, so you only pay for real readers.</p></article>
+        )}
         <article className="card"><span className="pill">Always free</span><h3>Regular listing</h3><p>Listings are free and editorial: we only list tools that are beginner-friendly, and we never sell a "free plan is enough" verdict.</p></article>
       </div>
+      <div className="prose">
+        <h2>How it works</h2>
+        <ul>
+          <li>Every paid spot is labelled "Sponsored", and its links are marked as sponsored for search engines.</li>
+          <li>You get the click count for your link at the end of the month.</li>
+          <li>The price you agree is fixed for the month you book. Prices may go up for new bookings as traffic grows.</li>
+          <li>We don't promise sales, rankings or a set number of clicks.</li>
+        </ul>
+      </div>
       <div className="prose"><h2>Get in touch</h2><p className="muted">No payment here. Tell us about your tool and we'll reply by email with available dates.</p></div>
-      <InquiryForm />
+      <InquiryForm newsletterOpen={newsletterOpen} />
     </div>
   );
 }
