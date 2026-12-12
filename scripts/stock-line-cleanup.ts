@@ -100,9 +100,13 @@ async function main(): Promise<void> {
         const clashes = await sql<{ id: string; ch: string; sh: string | null; retired: boolean }[]>`
           select id::text as id, encode(content_hash, 'hex') as ch, encode(skeleton_hash, 'hex') as sh, retired
           from prompts
-          where content_hash in (select decode(x, 'hex') from unnest(${cands.map((c) => c.ch)}::text[]) x)
-             or (not retired and skeleton_hash in (select decode(x, 'hex') from unnest(${cands.map((c) => c.sh)}::text[]) x))
+          where content_hash = any(array(select decode(x, 'hex') from unnest(${cands.map((c) => c.ch)}::text[]) x))
+          union
+          select id::text as id, encode(content_hash, 'hex') as ch, encode(skeleton_hash, 'hex') as sh, retired
+          from prompts
+          where not retired and skeleton_hash = any(array(select decode(x, 'hex') from unnest(${cands.map((c) => c.sh)}::text[]) x))
         `;
+        // Two index lookups joined by union: an OR across both hash columns made Postgres read the whole table each batch.
         for (const c of clashes) {
           takenContent.set(c.ch, c.id);
           if (c.sh && !c.retired) takenSkeleton.set(c.sh, c.id);
