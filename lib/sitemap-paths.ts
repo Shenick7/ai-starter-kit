@@ -6,6 +6,7 @@ export const STATIC_SITEMAP_PATHS = [
   "/gift",
   "/festival-posts",
   "/review-reply",
+  "/reel-hooks",
   "/learn",
   "/submit",
   "/sponsor",
