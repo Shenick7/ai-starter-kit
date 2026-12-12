@@ -21,9 +21,10 @@ test("never cuts the first sentence", () => {
   assert.equal(r.needsRewrite, true);
 });
 
-test("glued warnings go everywhere, even money", () => {
-  const r = cleanStockLines("Make a savings plan for my shop. Smile at every visitor, and investments carry risk and past returns never promise future returns.", "money");
-  assert.equal(r.body, "Make a savings plan for my shop.");
+test("glued warnings lose the chore everywhere; money keeps the warning alone", () => {
+  const glued = "Make a savings plan for my shop. Smile at every visitor, and investments carry risk and past returns never promise future returns.";
+  assert.equal(cleanStockLines(glued, "money").body, "Make a savings plan for my shop. Investments carry risk, and past returns never promise future returns.");
+  assert.equal(cleanStockLines(glued, "work").body, "Make a savings plan for my shop.");
 });
 
 test("medical and legal notes always stay", () => {
@@ -60,4 +61,21 @@ test("ordinary sentences and general instructions are never matched", () => {
 test("blank brackets and spacing survive", () => {
   const r = cleanStockLines("Write a menu for [shop name].  Serve slowly, and answer in plain words. Add prices.", "learn");
   assert.equal(r.body, "Write a menu for [shop name]. Add prices.");
+});
+
+test("money prompts keep the investment warning as a clean sentence", async () => {
+  const { cleanStockLines, INVESTMENT_RISK_LINE } = await import("./stock-lines");
+  const body = "Explain how a minor's investment account works. Use simple words. Stay tidy, and investments carry risk and past returns never promise future returns.";
+  const money = cleanStockLines(body, "money");
+  assert.equal(money.body, `Explain how a minor's investment account works. Use simple words. ${INVESTMENT_RISK_LINE}`);
+  assert.equal(money.removed[0].rule, "glued-warning");
+  const study = cleanStockLines(body, "learn");
+  assert.equal(study.body, "Explain how a minor's investment account works. Use simple words.");
+});
+
+test("no second warning when the prompt already has one", async () => {
+  const { cleanStockLines } = await import("./stock-lines");
+  const body = "Plan my first SIP. Investments carry risk and past returns never promise future returns. Count it, and investments carry risk and past returns never promise future returns.";
+  const out = cleanStockLines(body, "money");
+  assert.equal(out.body, "Plan my first SIP. Investments carry risk and past returns never promise future returns.");
 });

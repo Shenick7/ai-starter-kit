@@ -30,7 +30,11 @@ export type StockRuleId =
   | "shop-chore"
   | "travel-tip";
 
-type StockRule = { id: StockRuleId; re: RegExp; keepIn: ReadonlySet<string> };
+// replaceIn: groups where the line is cut but its useful part comes back as
+// a clean sentence (the glued investment warning in money prompts).
+type StockRule = { id: StockRuleId; re: RegExp; keepIn: ReadonlySet<string>; replaceIn?: ReadonlySet<string>; replacement?: string };
+
+export const INVESTMENT_RISK_LINE = "Investments carry risk, and past returns never promise future returns.";
 
 const set = (...g: string[]) => new Set(g);
 const NOWHERE = set();
@@ -47,7 +51,9 @@ const RULES: StockRule[] = [
   // visitor, and investments carry risk ...", "Pin the copy on the wall, and
   // check the local trade licence rules." Read as nonsense in any group
   // except business ones for the licence and GST lines.
-  { id: "glued-warning", re: /^[^,.]{3,60}, and investments carry risk and past returns never promise future returns\.$/i, keepIn: NOWHERE },
+  // In money prompts the warning itself matters, so it comes back on its
+  // own (once) without the chore in front of it.
+  { id: "glued-warning", re: /^[^,.]{3,60}, and investments carry risk and past returns never promise future returns\.$/i, keepIn: NOWHERE, replaceIn: set("money"), replacement: INVESTMENT_RISK_LINE },
   { id: "shop-chore", re: /^([^,.]{3,60}, and check the (local trade licence rules|current gst rules for your turnover)|keep it neat, and open on time|keep the bills (filed, and match them weekly|in one file, and match them with the book each week)|write the sales down, and check the totals|write the day sales in your book, and check the totals before you close|serve slowly, and answer in plain words|count the stock(, and note the low items| each evening, and write the low items in your book))\.$/i, keepIn: set("work", "money", "food") },
   { id: "travel-tip", re: /^(take photos early, and keep your bag close in crowds|keep the day flexible, and swap any stop that feels tiring|ask the staff about the quietest time, and plan around it|leave early, and check the last bus time before you go|check the weather first, and pack a light jacket for the day|keep your phone charged, and save your hotel address in your notes|check the hours before you go, and keep a paper copy with you)\.$/i, keepIn: set("travel-trips", "faith", "food") },
 ];
@@ -85,6 +91,8 @@ export function cleanStockLines(body: string, group: string): StockCleanResult {
   const removed: StockCleanResult["removed"] = [];
   const kept: string[] = [];
   let needsRewrite = false;
+  // A risk warning already in the prompt, kept or added: never add a second.
+  let hasRisk = parts.some((s) => /investments carry risk/i.test(s) && !/,\s*and investments carry risk/i.test(s));
   parts.forEach((s, i) => {
     const rule = stockRule(s);
     if (!rule || rule.keepIn.has(group)) {
@@ -94,6 +102,11 @@ export function cleanStockLines(body: string, group: string): StockCleanResult {
       kept.push(s);
     } else {
       removed.push({ sentence: s.trim(), rule: rule.id });
+      if (rule.replacement && rule.replaceIn?.has(group) && !hasRisk) {
+        const tail = s.match(/\s*$/)?.[0] || " ";
+        kept.push(rule.replacement + (tail || " "));
+        hasRisk = true;
+      }
     }
   });
   if (removed.length === 0) return { ...none, needsRewrite };
