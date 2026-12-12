@@ -13,6 +13,7 @@ import { getSeoStats } from "@/lib/seo-stats";
 import { categoryStatus } from "@/lib/seo-http";
 import { isCategoryIndexable, isHandWrittenCategory } from "@/lib/seo-index-gate";
 import { collectionsForCategory } from "@/lib/seo-collections";
+import { guidesForCategory } from "@/lib/category-guides";
 import { getCategoryOpeningShare, getPopularCategoryCards, getRelatedCategories } from "@/lib/seo-queries";
 import { PRIORITY_CATEGORIES, PRIORITY_SLUGS, isPriorityCategory, priorityCategory } from "@/lib/priority-categories";
 import { buildPriorityContent } from "@/lib/priority-content";
@@ -80,6 +81,7 @@ export default async function CategoryPrompts({ category, page }: { category: st
   });
   if (!result.failed && page > pageCount) notFound();
   const collections = collectionsForCategory(c.slug);
+  const guides = page === 1 ? guidesForCategory(c.slug) : [];
   const priority = page === 1 && isPriorityCategory(c.slug) && !result.failed
     ? buildPriorityContent({ name: c.name, groupName: c.groupName ?? null, blurb: c.blurb ?? "", promptCount: c.promptCount, freeCount: c.promptCount, prompts: result.prompts })
     : null;
@@ -163,6 +165,13 @@ export default async function CategoryPrompts({ category, page }: { category: st
         <p className="row">
           Collections: {collections.map((col, i) => (
             <span key={col.slug}>{i > 0 ? " · " : ""}<Link href={`/collections/${col.slug}`}>{col.h1}</Link></span>
+          ))}
+        </p>
+      )}
+      {guides.length > 0 && (
+        <p className="row">
+          Guides: {guides.map((g, i) => (
+            <span key={g.slug}>{i > 0 ? " · " : ""}<Link href={`/learn/${g.slug}`}>{g.title}</Link></span>
           ))}
         </p>
       )}
