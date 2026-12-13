@@ -231,6 +231,15 @@ export const TOOLS: Tool[] = [
     sourceUrl: "https://www.codedex.io/pricing",
   },
   {
+    slug: "privro", name: "Privro", url: "https://privro.com", categories: ["audio", "video"],
+    tagline: "Free transcripts, captions and voiceovers that run inside your own browser.",
+    what: "Privro is a set of three browser tools: one turns audio or video into text, one styles and burns captions onto a video for Reels, Shorts or YouTube, and one reads your script aloud as a voiceover. The free tools run on your own phone or computer, so your files are not uploaded, and no account is needed. Paid cloud credits add extras such as speaker names and translation.",
+    start: ["Open privro.com and pick Transcribe, Caption Studio or Voice; no sign-up needed.", "Let the page load fully once; the first load downloads the AI model to your browser.", "Try a short clip first, as long files need a fast device with plenty of memory.", "Export captions as SRT or burn them onto the video, and check the spelling of names before posting."],
+    freePlan: "Privro's pricing page lists Free Forever at $0 with no registration: unlimited transcription, Caption Studio with burn-in up to 4K and unlimited AI voice, all processed on your device. It is slower on older phones and computers and has no speaker labels or translation. Cloud plans start at Starter, $4.99 a month for 270 credits.",
+    verdict: "yes", verdictNote: "The free tools are unlimited; your device's speed is the only limit.",
+    sourceUrl: "https://privro.com/pricing",
+  },
+  {
     slug: "cutreel", name: "CutReel", url: "https://cutreel.co", categories: ["video"],
     tagline: "Turns a raw talking video into a tight, captioned Reel.",
     what: "CutReel is a video editor that works in your phone or computer browser. You upload a video of yourself talking, and its AI cuts out pauses, retakes and filler words, then adds word-by-word captions you can style. A simple timeline lets you trim, add music and text, and export without a watermark.",
