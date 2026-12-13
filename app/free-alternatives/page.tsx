@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
+const lowerFirst = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
+
 const toolBySlug = new Map(TOOLS.map((t) => [t.slug, t]));
 
 export default function FreeAlternativesPage() {
@@ -46,7 +48,7 @@ export default function FreeAlternativesPage() {
         return (
           <section key={s.id} id={s.id}>
             <h2>
-              Instead of {s.paidSlug && toolBySlug.has(s.paidSlug) ? <Link href={`/tools/${s.paidSlug}`}>{s.paid}</Link> : s.paid}
+              Instead of {s.paidSlug && toolBySlug.has(s.paidSlug) ? <Link href={`/tools/${s.paidSlug}`}>{s.paid}</Link> : lowerFirst(s.paid).startsWith("paid ") ? lowerFirst(s.paid) : s.paid}
             </h2>
             <p className="muted">{s.job}</p>
             <ul>
@@ -65,7 +67,7 @@ export default function FreeAlternativesPage() {
                   <span key={t.slug}>
                     {i > 0 ? " or " : ""}
                     <Link href={`/tools/${t.slug}`}>{t.name}</Link>
-                    {` (${t.verdictNote.replace(/\.$/, "").toLowerCase()})`}
+                    {` (${lowerFirst(t.verdictNote.replace(/\.$/, ""))})`}
                   </span>
                 ))}
                 .
@@ -79,7 +81,7 @@ export default function FreeAlternativesPage() {
       <ul>
         <li><strong>MIT, Apache and BSD:</strong> {LICENCE_NOTES.permissive}</li>
         <li><strong>GPL, AGPL and LGPL:</strong> {LICENCE_NOTES.copyleft}</li>
-        <li><strong>Own or fair-code licence:</strong> {LICENCE_NOTES.custom}</li>
+        <li><strong>Own, fair-code or &quot;see repo&quot;:</strong> {LICENCE_NOTES.custom}</li>
       </ul>
       <p className="muted">
         The licence above covers the app&apos;s code. AI models you download inside it can have their own terms, so check the model&apos;s page before using its output for clients. Licences and repos change; this list was checked against each GitHub page on 13 December 2026.

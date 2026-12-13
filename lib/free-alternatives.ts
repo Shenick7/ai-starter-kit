@@ -35,10 +35,10 @@ export const PAID_SWAPS: PaidSwap[] = [
     paidSlug: "chatgpt",
     job: "Chat with an AI that runs on your own computer, even offline.",
     repos: [
-      { name: "Jan", repo: "janhq/jan", licence: "Own licence (see repo)", kind: "custom", setup: "app", what: "A desktop chat app that downloads open models and runs them on your computer, with no internet needed after setup." },
+      { name: "Jan", repo: "janhq/jan", licence: "see repo", kind: "custom", setup: "app", what: "A desktop chat app that downloads open models and runs them on your computer, with no internet needed after setup." },
       { name: "GPT4All", repo: "nomic-ai/gpt4all", licence: "MIT", kind: "permissive", setup: "app", what: "A desktop app for Windows, Mac and Linux that runs open chat models on an ordinary laptop." },
       { name: "Ollama", repo: "ollama/ollama", licence: "MIT", kind: "permissive", setup: "setup", what: "Downloads and runs open models with one command. Many other free apps use it underneath." },
-      { name: "Open WebUI", repo: "open-webui/open-webui", licence: "Own licence (see repo)", kind: "custom", setup: "setup", what: "A ChatGPT-style web screen for models you run yourself, good for a small team on one office computer." },
+      { name: "Open WebUI", repo: "open-webui/open-webui", licence: "see repo", kind: "custom", setup: "setup", what: "A ChatGPT-style web screen for models you run yourself, good for a small team on one office computer." },
     ],
   },
   {
@@ -98,8 +98,8 @@ export const PAID_SWAPS: PaidSwap[] = [
     paidSlug: "zapier",
     job: "Connect your apps so tasks run on their own.",
     repos: [
-      { name: "n8n", repo: "n8n-io/n8n", licence: "Fair-code licence (see repo)", kind: "custom", setup: "setup", what: "Drag-and-drop automations with AI steps that you host yourself. Free for your own business; read the licence before reselling it." },
-      { name: "Activepieces", repo: "activepieces/activepieces", licence: "Own licence (see repo)", kind: "custom", setup: "setup", what: "A simpler Zapier-style builder with hundreds of app connections, which you can host yourself." },
+      { name: "n8n", repo: "n8n-io/n8n", licence: "fair-code, see repo", kind: "custom", setup: "setup", what: "Drag-and-drop automations with AI steps that you host yourself. Free for your own business; read the licence before reselling it." },
+      { name: "Activepieces", repo: "activepieces/activepieces", licence: "see repo", kind: "custom", setup: "setup", what: "A simpler Zapier-style builder with hundreds of app connections, which you can host yourself." },
     ],
   },
   {
@@ -126,7 +126,7 @@ export const PAID_SWAPS: PaidSwap[] = [
     noSetup: ["capcut"],
     repos: [
       { name: "Shotcut", repo: "mltframework/shotcut", licence: "GPL-3.0", kind: "copyleft", setup: "app", what: "A full free video editor for Windows, Mac and Linux. No watermark." },
-      { name: "OpenShot", repo: "OpenShot/openshot-qt", licence: "Own licence (see repo)", kind: "custom", setup: "app", what: "A simple free video editor that is easy for beginners." },
+      { name: "OpenShot", repo: "OpenShot/openshot-qt", licence: "see repo", kind: "custom", setup: "app", what: "A simple free video editor that is easy for beginners." },
     ],
   },
   {
