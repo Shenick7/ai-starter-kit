@@ -11,6 +11,7 @@ export const STATIC_SITEMAP_PATHS = [
   "/claude-skills",
   "/claude-prompts",
   "/math-steps",
+  "/free-alternatives",
   "/shop-tools",
   "/shop-tools/gst-calculator",
   "/shop-tools/profit-margin",
