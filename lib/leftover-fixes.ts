@@ -6,8 +6,8 @@
 // - stop-comma: "buyer., use" becomes "buyer, use" (a word of 4+ letters, so "a.m.," is untouched)
 // - so-check: a closing ", so check with a qualified professional." clause is dropped. Where a safety
 //   note matters (SAFETY_GROUPS) it comes back as its own sentence: "Check with a qualified professional."
-// - fragment-tail: a lower-case "check with a qualified professional." left after a full stop is
-//   treated the same way (the tail of a cut sentence)
+// - fragment-tail: a lower-case "check with a qualified professional" (with or without a final full stop)
+//   left after a full stop at the end of a prompt is treated the same way (the tail of a cut sentence)
 // - glued-risk: "<chore>, and investments carry risk and past returns never promise future returns."
 //   (a chore with commas in it, which lib/stock-lines.ts glued-warning does not match). In money
 //   prompts the sentence becomes the investment-risk line (once); in other groups it is cut.
@@ -61,8 +61,10 @@ export function fixLeftovers(original: string, group: string, category = ""): Le
     }
   }
 
-  // 5. lower-case tail fragment after a full stop
-  const fr = body.match(/([.!?])\s+check with a qualified professional\.?\s*$/);
+  // 5. lower-case tail fragment after a full stop, with or without its own final full stop
+  //    (follow-up batch, 14 Dec 2026: 15,364 prompts ended ". check with a qualified professional").
+  //    Only the end of the prompt is matched, so mid-text mentions stay as they are.
+  const fr = body.match(/([.!?])\s+check with a qualified professional(?: before [a-z]+ (?:on )?(?:these|this) [a-z]+(?: [a-z]+){0,3})?\.?\s*$/);
   if (fr && fr.index !== undefined) {
     const prefix = body.slice(0, fr.index) + fr[1];
     if (prefix.length >= 20) {
