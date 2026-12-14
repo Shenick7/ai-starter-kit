@@ -52,7 +52,7 @@ export function NewsletterSignup({ source, headingId }: { source: string; headin
   const noteId = `${headingId}-note`;
   return (
     <section className="signup" aria-labelledby={headingId}>
-      <h2 id={headingId}>Get the best new AI prompts every Tuesday, free</h2>
+      <h2 id={headingId}>Get the best new AI prompts every Monday, free</h2>
       <p id={noteId}>Free, and you can unsubscribe anytime.</p>
       <SignupForm source={source} showLabel button="Subscribe free" fieldId={`${headingId}-email`} describedBy={noteId} />
     </section>

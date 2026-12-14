@@ -83,7 +83,7 @@ test("the signup block sits on the homepage and the live-counts page", () => {
   const signupAt = home.indexOf("<NewsletterSignup");
   assert.ok(heroEnd > 0 && signupAt > heroEnd, "signup follows the hero");
   assert.match(counts, /<NewsletterSignup source="world-record" headingId="counts-newsletter" \/>/);
-  assert.match(read("components/Forms.tsx"), /Get the best new AI prompts every Tuesday, free/);
+  assert.match(read("components/Forms.tsx"), /Get the best new AI prompts every Monday, free/);
   assert.match(read("components/Forms.tsx"), /Free, and you can unsubscribe anytime/);
   assert.match(read("components/Forms.tsx"), /\/api\/subscribe/);
 });
