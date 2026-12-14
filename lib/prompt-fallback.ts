@@ -98,3 +98,18 @@ export function fallbackSearchPage(query: string, cursor: string | null, limit =
 export function handWrittenFreePrompts(): readonly Prompt[] {
   return freePrompts;
 }
+
+const FULL_PACK = 1025;
+
+/** A hand-written category that ships only its free prompts, with no paid preview pack. */
+export function fallbackIsFreeOnly(category: string): boolean {
+  const free = freePrompts.filter((p) => p.category === category).length;
+  const paidPreview = (data.previewTitles[category] || []).length > 0;
+  return free > 0 && !paidPreview;
+}
+
+/** Prompts the public card should claim: the free set for a short category, otherwise a full pack. */
+export function fallbackListedCount(category: string): number {
+  if (fallbackIsFreeOnly(category)) return freePrompts.filter((p) => p.category === category).length;
+  return FULL_PACK;
+}

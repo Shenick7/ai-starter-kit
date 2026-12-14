@@ -28,19 +28,34 @@ function useForm(url: string, okMsg: string) {
 const Hp = () => <label className="hp" aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" aria-label="Leave this field empty" /></label>;
 const Status = ({ s }: { s: State }) => s.kind === "ok" ? <p className="note ok" role="status">{s.msg}</p> : s.kind === "err" ? <p className="note err" role="alert">{s.msg}</p> : null;
 
-export function SignupForm({ source = "site" }: { source?: string }) {
+export function SignupForm({ source = "site", button = "Get the weekly trick", showLabel = false, fieldId = "newsletter-email", describedBy }: { source?: string; button?: string; showLabel?: boolean; fieldId?: string; describedBy?: string }) {
   const { s, onSubmit } = useForm("/api/subscribe", "You're in! Look out for the next issue.");
+  const email = (
+    <input id={fieldId} type="email" name="email" required placeholder="you@email.com" aria-label={showLabel ? undefined : "Email address"} aria-describedby={describedBy} aria-invalid={s.kind === "err" ? true : undefined} autoComplete="email" />
+  );
   return (
     <>
       <form onSubmit={onSubmit} aria-label="Newsletter signup">
-        <input type="email" name="email" required placeholder="you@email.com" aria-label="Email address" />
+        {showLabel ? <label className="signup-email" htmlFor={fieldId}>Email address{email}</label> : email}
         <input type="hidden" name="source" value={source} />
         <Hp />
         <Turnstile />
-        <button className="btn" disabled={s.kind === "busy"}>{s.kind === "busy" ? "Adding…" : "Get the weekly trick"}</button>
+        <button className="btn" type="submit" disabled={s.kind === "busy"} aria-busy={s.kind === "busy"}>{s.kind === "busy" ? "Adding…" : button}</button>
       </form>
       <Status s={s} />
     </>
+  );
+}
+
+/** Prominent weekly signup. Reuses the existing subscribe form, honeypot and Turnstile check. */
+export function NewsletterSignup({ source, headingId }: { source: string; headingId: string }) {
+  const noteId = `${headingId}-note`;
+  return (
+    <section className="signup" aria-labelledby={headingId}>
+      <h2 id={headingId}>Get the best new AI prompts every Tuesday, free</h2>
+      <p id={noteId}>Free, and you can unsubscribe anytime.</p>
+      <SignupForm source={source} showLabel button="Subscribe free" fieldId={`${headingId}-email`} describedBy={noteId} />
+    </section>
   );
 }
 

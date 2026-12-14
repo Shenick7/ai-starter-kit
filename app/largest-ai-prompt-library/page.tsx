@@ -8,6 +8,7 @@ import { categoryFigure, COUNT_METHOD_PATH, formatExact, LARGEST_PATH, largestDe
 import { largestClaimAnswer, PROMPT_DEFINITION } from "@/lib/seo-copy";
 import { getSeoStats } from "@/lib/seo-stats";
 import { OWNER_EMAIL, SITE_NAME, SITE_URL } from "@/lib/util";
+import { NewsletterSignup } from "@/components/Forms";
 
 export const revalidate = 300;
 
@@ -114,6 +115,8 @@ export default async function LargestPage() {
       <p className="muted" style={{ fontSize: 19 }}>
         {promptsInCategories(counts, liveCategories, { ai: true })}, on one website. That is more than any other prompt site in <Link href={COUNT_METHOD_PATH}>our comparison</Link>.
       </p>
+
+      <NewsletterSignup source="world-record" headingId="counts-newsletter" />
 
       <div className="stats" aria-label="Live prompt library size">
         <div className="stat"><b>{total}</b><span>prompts in total</span></div>

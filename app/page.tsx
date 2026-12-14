@@ -5,7 +5,7 @@ import { JOBS } from "@/lib/jobs";
 import { GUIDES } from "@/lib/guides";
 import { getEntries, activeSponsor } from "@/lib/db";
 import ToolCard from "@/components/ToolCard";
-import { SignupForm, RequestCategoryForm } from "@/components/Forms";
+import { SignupForm, RequestCategoryForm, NewsletterSignup } from "@/components/Forms";
 import FaqBlock from "@/components/Faq";
 import HomeTabHash from "@/components/HomeTabHash";
 import JsonLd from "@/components/JsonLd";
@@ -73,6 +73,8 @@ export default async function Home() {
           <Link href="/prompts">Browse all {cats.value} categories →</Link>
         </nav>
       </section>
+
+      <NewsletterSignup source="home" headingId="home-newsletter" />
 
       <section className="home-tools" aria-labelledby="free-tools-h">
         <h2 className="sec" id="free-tools-h">Free tools for your shop</h2>

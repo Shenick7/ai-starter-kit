@@ -5,7 +5,8 @@ import { isConnectionFailure, isStatementTimeout, isUndefinedColumn } from "./db
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
 import { listCategoryPage, listChildCategories, listGroups, listPublicCategories, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
-import { fallbackCategoryPage, fallbackCategoryPrompts, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
+import { fallbackCategoryPage, fallbackCategoryPrompts, fallbackIsFreeOnly, fallbackListedCount, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
+import { categoryQueryMatch } from "./search-best";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
 import type { Prompt } from "./prompt-types";
 import { groupForSlug, PROMPT_GROUPS } from "./prompt-groups";
@@ -169,7 +170,13 @@ export async function listCategoryPrompts(category: string, page: number | null 
   const state = await databaseIsLoaded();
   if (!state.loaded) return fallbackCategoryPage(category, page);
   try {
-    return await indexedRead((tx) => listCategoryPage(tx, category, page));
+    const result = await indexedRead((tx) => listCategoryPage(tx, category, page));
+    const onFirst = page == null || page === 1;
+    if (onFirst && result.prompts.length === 0 && fallbackIsFreeOnly(category)) {
+      const local = fallbackCategoryPage(category, page);
+      if (local.prompts.length > 0) return local;
+    }
+    return result;
   } catch (e) {
     if (isTimeout(e)) return failedPage();
     console.error("listCategoryPrompts", e);
@@ -193,6 +200,10 @@ export async function listCategoryPromptsAll(category: string): Promise<{ prompt
   if (!state.loaded) return { prompts: fallbackCategoryPrompts(category), failed: false };
   try {
     const page = await bulkRead((tx) => listCategoryPage(tx, category, 1, CATEGORY_EXPORT_CAP));
+    if (page.prompts.length === 0 && fallbackIsFreeOnly(category)) {
+      const local = fallbackCategoryPrompts(category);
+      if (local.length > 0) return { prompts: local, failed: false };
+    }
     return { prompts: page.prompts, failed: false };
   } catch (e) {
     if (isTimeout(e)) return { prompts: [], failed: true };
@@ -240,11 +251,21 @@ export type BrowseCategory = DbCategory;
 function fallbackCategoryCards(): BrowseCategory[] {
   return PROMPT_CATEGORIES.map((c) => {
     const group = groupForSlug(c.slug);
+    const listed = fallbackListedCount(c.slug);
     return {
       slug: c.slug, name: c.label, emoji: c.emoji, blurb: c.blurb, caption: c.caption || null,
-      promptCount: 1025, freeCount: 25, groupSlug: group.slug, groupName: group.name,
+      promptCount: listed, freeCount: Math.min(25, listed), groupSlug: group.slug, groupName: group.name,
     };
   });
+}
+
+function freeOnlyCategoryMatches(query: string): BrowseCategory[] {
+  return fallbackCategoryCards().filter((c) => fallbackIsFreeOnly(c.slug) && categoryQueryMatch(query, { name: c.name, slug: c.slug, blurb: c.blurb }));
+}
+
+function mergeCategoryHits(primary: BrowseCategory[], extra: BrowseCategory[]): BrowseCategory[] {
+  const seen = new Set(primary.map((c) => c.slug));
+  return [...extra.filter((c) => !seen.has(c.slug)), ...primary].slice(0, 12);
 }
 
 export async function listBrowseGroups(): Promise<BrowseGroup[]> {
@@ -309,30 +330,31 @@ export async function searchBrowseCategories(query: string): Promise<BrowseCateg
   const state = await databaseIsLoaded();
   if (state.loaded && await countChildCategories(db()).catch(() => 0) > 0) {
     try {
-      return await timed((tx) => searchCategories(tx, query));
+      const dbHits = await timed((tx) => searchCategories(tx, query));
+      // Hand-written categories that exist only in the repo are searchable
+      // before any database import. Complete database rows still win on slug.
+      return mergeCategoryHits(dbHits, freeOnlyCategoryMatches(query));
     } catch (e) {
       console.error("searchBrowseCategories", e);
     }
   }
-  return fallbackCategoryCards().filter((c) => c.name.toLowerCase().includes(q) || c.slug.includes(q) || c.blurb.toLowerCase().includes(q)).slice(0, 12);
+  return fallbackCategoryCards().filter((c) => categoryQueryMatch(q, { name: c.name, slug: c.slug, blurb: c.blurb })).slice(0, 12);
 }
 
 export async function getBrowseCategory(slug: string): Promise<BrowseCategory | null> {
   const state = await databaseIsLoaded();
   if (state.loaded) {
     try {
-      // readCategory returns null for a missing OR incomplete category;
-      // return that null directly so the static fallback below cannot
-      // resurrect an incomplete category onto the public site.
-      return await timed((tx) => readCategory(tx, slug));
+      const row = await timed((tx) => readCategory(tx, slug));
+      // A missing complete row stays missing, so an incomplete database
+      // category is not resurrected. A hand-written category that ships
+      // only its free prompts in the repo is still a public page.
+      if (row || !fallbackIsFreeOnly(slug)) return row;
     } catch (e) {
       console.error("getBrowseCategory", e);
     }
   }
-  // Fallback cards are complete by construction (1,025 prompts, 25 free),
-  // but filter anyway so this path can never surface an incomplete
-  // category if a card's counts ever change.
-  return fallbackCategoryCards().filter(isCompleteCategory).find((c) => c.slug === slug) || null;
+  return fallbackCategoryCards().find((c) => c.slug === slug && (isCompleteCategory(c) || fallbackIsFreeOnly(slug))) || null;
 }
 
 export type CategoryPreviewPack = {
