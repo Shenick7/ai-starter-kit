@@ -53,6 +53,23 @@ test("homepage states the claim once in the hero and keeps the routes crawlable"
   assert.match(config, /source: "\/advertise", destination: "\/sponsor"/);
 });
 
+test("homepage search placeholder fits on a phone and the Monday signup stacks", () => {
+  const page = readRepo("app/page.tsx");
+  const search = readRepo("components/HomeSearchInput.tsx");
+  const css = readRepo("app/globals.css");
+  const forms = readRepo("components/Forms.tsx");
+  assert.match(page, /<HomeSearchInput \/>/);
+  assert.match(page, /action="\/prompts\/search"/);
+  assert.match(search, /Search prompts…/);
+  assert.match(search, /Search prompts, e\.g\. “email to my boss” or “Diwali poster”/);
+  assert.match(search, /max-width: 700px/);
+  assert.match(forms, /signup-labeled/);
+  assert.doesNotMatch(css, /\.signup-email\{flex:1 1 0\}/);
+  assert.match(css, /\.signup-email\{flex:1 1 100%;width:100%\}/);
+  assert.match(css, /\.signup-labeled \.turnstile-slot\{flex:1 1 100%;max-width:100%\}/);
+  assert.match(css, /\.signup-labeled \.btn\{flex:1 1 100%;width:100%\}/);
+});
+
 test("every free tool links to a page that exists", () => {
   const src = readRepo("lib/free-tools.ts");
   const hrefs = [...src.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
