@@ -1,6 +1,7 @@
 name: Stock line clean-up
 
-# Removes off-topic stock lines from prompts (rules: lib/stock-lines.ts,
+# Removes off-topic stock lines from prompts, then leftover boilerplate
+# (rules: lib/stock-lines.ts and lib/leftover-fixes.ts,
 # script: scripts/stock-line-cleanup.ts). MANUAL ONLY.
 # - target_host: a Neon TEST BRANCH endpoint host (ep-....neon.tech). The
 #   script swaps it into the DATABASE_URL_UNPOOLED secret, so the run never

@@ -7,6 +7,10 @@
 //   same skeleton) is retired with reason 'stock-cleanup duplicate of <id>'
 // - a prompt whose first sentence is a stock line is counted for a rewrite
 //   and left unchanged
+// Leftover fixes (lib/leftover-fixes.ts, 14 Dec 2026) run on every scanned
+// prompt after the stock-line rules: doubled full stops, ",.", ".,", the
+// closing ", so check with a qualified professional." clause and glued
+// investment warnings behind a chore with commas.
 //
 // TARGET_HOST points the run at a test branch: it replaces the host in
 // DATABASE_URL_UNPOOLED. Pointing it at the live host (or leaving it empty)
@@ -27,6 +31,7 @@ import {
   skeletonText,
 } from "../lib/ingest";
 import { cleanStockLines, STOCK_PREFILTER_SQL, type StockRuleId } from "../lib/stock-lines";
+import { fixLeftovers, rewriteProblem, LEFTOVER_PREFILTER_SQL, type LeftoverRuleId } from "../lib/leftover-fixes";
 
 const BATCH = 5_000;
 
@@ -59,6 +64,8 @@ async function main(): Promise<void> {
 
   const sql = postgres(url, { max: 1, prepare: false, ssl: dbSslFor(url), onnotice: () => {} });
   const byRule: Partial<Record<StockRuleId, number>> = {};
+  const leftoverByRule: Partial<Record<LeftoverRuleId, number>> = {};
+  let leftoverSkipped = 0;
   let seen = 0;
   let edited = 0;
   let retired = 0;
@@ -74,7 +81,7 @@ async function main(): Promise<void> {
         select p.id::text as id, p.category, coalesce(c.parent_slug, 'more') as grp, p.body,
                p.content_hash as ch, p.skeleton_hash as sh
         from prompts p left join prompt_categories c on c.slug = p.category
-        where not p.retired and p.id > ${lastId}::bigint and ${sql.unsafe(STOCK_PREFILTER_SQL.replace(/\bbody\b/, "p.body"))}
+        where not p.retired and p.id > ${lastId}::bigint and (${sql.unsafe(STOCK_PREFILTER_SQL.replace(/\bbody\b/, "p.body"))} or ${sql.unsafe(LEFTOVER_PREFILTER_SQL.replace(/\bbody\b/, "p.body"))})
         order by p.id limit ${BATCH}
       `;
       if (!rows.length) break;
@@ -88,10 +95,15 @@ async function main(): Promise<void> {
         seen++;
         const res = cleanStockLines(r.body, r.grp);
         if (res.needsRewrite) needsRewrite++;
-        if (!res.changed) continue;
-        const norm = normalizeBody(res.body);
+        const left = fixLeftovers(res.changed ? res.body : r.body, r.grp, r.category);
+        const leftOk = left.changed && rewriteProblem(r.body, left.body) === null;
+        if (left.changed && !leftOk) leftoverSkipped++;
+        if (!res.changed && !leftOk) continue;
+        const finalBody = leftOk ? left.body : res.body;
+        const norm = normalizeBody(finalBody);
         const skel = skeletonText(norm);
-        cands.push({ r, body: res.body, removed: res.removed, ch: contentHash(norm).toString("hex"), sh: skeletonHash(skel).toString("hex"), skel });
+        for (const x of leftOk ? left.rules : []) leftoverByRule[x] = (leftoverByRule[x] ?? 0) + 1;
+        cands.push({ r, body: finalBody, removed: res.removed, ch: contentHash(norm).toString("hex"), sh: skeletonHash(skel).toString("hex"), skel });
       }
       // One lookup per batch: other prompts that already hold a new text.
       const takenContent = new Map<string, string>();
@@ -173,7 +185,7 @@ async function main(): Promise<void> {
   } finally {
     await sql.end({ timeout: 10 });
   }
-  console.log(JSON.stringify({ mode: apply ? "apply" : "dry-run", seen, edited, retired, needsRewrite, sentencesByRule: byRule }, null, 2));
+  console.log(JSON.stringify({ mode: apply ? "apply" : "dry-run", seen, edited, retired, needsRewrite, sentencesByRule: byRule, leftoverByRule, leftoverSkipped }, null, 2));
   for (const s of samples) console.log("sample:", s);
 }
 
