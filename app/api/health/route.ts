@@ -16,9 +16,9 @@ export async function GET() {
     }
   }
   const stats = await getPromptStats();
-  const ok = db !== "error";
+  const ok = db === "ok" || (db === "unconfigured" && process.env.VERCEL_ENV !== "production");
   return NextResponse.json(
     { ok, db, prompts: stats.source, categories: stats.categoryCount, free: stats.freeCount, total: stats.totalCount },
-    { status: ok ? 200 : 503 },
+    { status: ok ? 200 : 503, headers: { "Cache-Control": "no-store" } },
   );
 }

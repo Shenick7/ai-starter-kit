@@ -1,3 +1,4 @@
+import { publicRetryAfter } from "@/lib/public-rate-limit";
 import { NextRequest, NextResponse } from "next/server";
 import { parseLimit } from "@/lib/open-feed";
 import { cachedJsonHeaders, openCorsHeaders, openErrorBody, openErrorHeaders } from "@/lib/open-http";
@@ -9,6 +10,8 @@ export async function OPTIONS() {
 }
 
 export async function GET(req: NextRequest) {
+  const retry = publicRetryAfter(req, "open");
+  if (retry) return NextResponse.json(openErrorBody("Too many requests. Try again later."), { status: 429, headers: { ...openErrorHeaders(), "Retry-After": String(retry) } });
   const query = req.nextUrl.searchParams.get("q") || "";
   const limit = parseLimit(req.nextUrl.searchParams.get("limit"), 20, 50);
   const loaded = await loadSearchFeed(query, limit);
