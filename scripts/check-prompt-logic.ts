@@ -26,7 +26,11 @@ assert.throws(() => sitemapIdsForCount(SITEMAP_URL_LIMIT * 50_001));
 
 const stats = fallbackStats();
 assert.equal(stats.free, PROMPT_CATEGORIES.length * 25);
-assert.equal(stats.total, PROMPT_CATEGORIES.length * 1025);
+// A full pack is 1,000 prompts past the free 25. A hand-written category may
+// ship only those 25. The extra count is then still a multiple of 1,000.
+assert.equal((stats.total - stats.free) % 1000, 0);
+assert.ok(stats.total <= PROMPT_CATEGORIES.length * 1025);
+assert.ok(stats.total >= stats.free);
 
 const art = fallbackCategoryPage("art", null);
 assert.equal(art.prompts.length, 25);

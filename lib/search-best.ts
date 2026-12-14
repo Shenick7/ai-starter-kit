@@ -7,6 +7,21 @@ import type { Prompt } from "./prompt-types";
 
 const STOP = new Set(["a", "an", "and", "the", "to", "of", "in", "for", "my", "me", "on", "with", "or", "is", "it", "at", "by", "ai", "prompt", "prompts", "chatgpt"]);
 
+/**
+ * True when a category name, blurb or slug contains the whole query.
+ * Hyphens in the slug count as spaces, so "festival offer post" matches
+ * festival-offer-post.
+ */
+export function categoryQueryMatch(query: string, parts: { name: string; slug: string; blurb: string }): boolean {
+  const q = query.trim().toLowerCase();
+  if (q.length < 2) return false;
+  const slug = parts.slug.toLowerCase();
+  return parts.name.toLowerCase().includes(q)
+    || parts.blurb.toLowerCase().includes(q)
+    || slug.includes(q)
+    || slug.replace(/-/g, " ").includes(q);
+}
+
 /** Lowercased search words of 2+ letters, without filler words. */
 export function searchWords(query: string): string[] {
   const words = query

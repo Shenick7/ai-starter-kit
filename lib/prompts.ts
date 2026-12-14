@@ -198,6 +198,8 @@ export const PROMPT_CATEGORIES: PromptCategory[] = [
   { slug: "tabla", label: "Tabla & Indian Instruments", emoji: "🥁", blurb: "Tabla, harmonium and Indian instruments.", caption: "Feel the beat, learn the tabla." },
   { slug: "blogging", label: "Blogging Basics", emoji: "🌐", blurb: "Starting a blog, writing posts and growing readers.", caption: "Your blog, your voice." },
   { slug: "storytelling", label: "Storytelling", emoji: "📚", blurb: "Telling stories, bedtime stories and story ideas.", caption: "Stories worth telling." },
+  { slug: "festival-offer-post", label: "Festival Offer Posts", emoji: "🪔", blurb: "WhatsApp posts, captions and flyers for a festival offer post: Diwali, Pongal, Eid, Christmas, Onam and other shop sales.", caption: "Festival sales, ready to post." },
+  { slug: "vehicle-service-schedule", label: "10,000 km Service Schedule", emoji: "🛠️", blurb: "Plan a 10,000 km service schedule for a car, bike or scooter, with a checklist and a cost estimate in rupees.", caption: "Service due, with a plan." },
 ];
 
 export function getPromptCategory(slug: string): PromptCategory | undefined {
@@ -418,6 +420,8 @@ import { PIANO_PROMPTS } from "./prompts-data/piano";
 import { TABLA_PROMPTS } from "./prompts-data/tabla";
 import { BLOGGING_PROMPTS } from "./prompts-data/blogging";
 import { STORYTELLING_PROMPTS } from "./prompts-data/storytelling";
+import { FESTIVAL_OFFER_POST_PROMPTS } from "./prompts-data/festival-offer-post";
+import { VEHICLE_SERVICE_SCHEDULE_PROMPTS } from "./prompts-data/vehicle-service-schedule";
 
 export const PROMPTS: Prompt[] = [
   ...ART_PROMPTS,
@@ -610,6 +614,8 @@ export const PROMPTS: Prompt[] = [
   ...TABLA_PROMPTS,
   ...BLOGGING_PROMPTS,
   ...STORYTELLING_PROMPTS,
+  ...FESTIVAL_OFFER_POST_PROMPTS,
+  ...VEHICLE_SERVICE_SCHEDULE_PROMPTS,
 ];
 
 // Free prompts only (25 per category, IDs 1-25). Defined after PROMPTS so the

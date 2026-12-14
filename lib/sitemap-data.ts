@@ -8,6 +8,7 @@ import { getEntries } from "@/lib/db";
 import { SITE_URL } from "@/lib/util";
 import { SITEMAP_URL_LIMIT } from "@/lib/sitemap-chunks";
 import { isHandWrittenCategory } from "@/lib/seo-index-gate";
+import { FREE_ONLY_CATEGORY_SLUGS } from "@/lib/free-only-categories";
 import { STATIC_SITEMAP_PATHS } from "@/lib/sitemap-paths";
 import { getGroupSitemap, getNoindexCategorySlugs, getPublishedCollections, listCategorySitemapRows, listCompleteCategorySlugs, promptStatsUpdatedAt, type CategorySitemapRow } from "@/lib/seo-queries";
 
@@ -42,8 +43,16 @@ export async function sitemapFileCount(): Promise<number> {
 
 async function indexableCategoryRows(): Promise<CategorySitemapRow[]> {
   const rows = await listCategorySitemapRows();
+  const base = rows ?? PROMPT_CATEGORIES.map((c) => ({ slug: c.slug, lastmod: null }));
+  // Hand-written categories that ship only their free prompts are not in the
+  // database yet. Include them the same way as the other hand-written slugs,
+  // without a database write. Complete rows already in `base` are not repeated.
+  const seen = new Set(base.map((row) => row.slug));
+  const extras = rows
+    ? FREE_ONLY_CATEGORY_SLUGS.filter((slug) => !seen.has(slug) && isHandWrittenCategory(slug)).map((slug) => ({ slug, lastmod: null }))
+    : [];
   // Template-built categories never go in the sitemap (lib/seo-index-gate.ts).
-  const all = (rows ?? PROMPT_CATEGORIES.map((c) => ({ slug: c.slug, lastmod: null }))).filter((row) => isHandWrittenCategory(row.slug));
+  const all = [...base, ...extras].filter((row) => isHandWrittenCategory(row.slug));
   try {
     const blocked = await getNoindexCategorySlugs();
     console.log(`seo noindex ${blocked.length} of ${all.length} complete categories`);
