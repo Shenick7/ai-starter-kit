@@ -35,7 +35,7 @@ export function SignupForm({ source = "site", button = "Get the weekly trick", s
   );
   return (
     <>
-      <form onSubmit={onSubmit} aria-label="Newsletter signup">
+      <form onSubmit={onSubmit} aria-label="Newsletter signup" className={showLabel ? "signup-labeled" : undefined}>
         {showLabel ? <label className="signup-email" htmlFor={fieldId}>Email address{email}</label> : email}
         <input type="hidden" name="source" value={source} />
         <Hp />

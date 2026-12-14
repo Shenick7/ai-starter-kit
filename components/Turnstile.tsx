@@ -60,7 +60,7 @@ export default function Turnstile() {
   if (!SITE_KEY || failed) return null;
   return (
     <>
-      <div ref={ref} />
+      <div ref={ref} className="turnstile-slot" />
       <input type="hidden" name="cf-turnstile-response" value={token} readOnly />
     </>
   );

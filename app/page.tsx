@@ -6,6 +6,7 @@ import { GUIDES } from "@/lib/guides";
 import { getEntries, activeSponsor } from "@/lib/db";
 import ToolCard from "@/components/ToolCard";
 import { SignupForm, RequestCategoryForm, NewsletterSignup } from "@/components/Forms";
+import HomeSearchInput from "@/components/HomeSearchInput";
 import FaqBlock from "@/components/Faq";
 import HomeTabHash from "@/components/HomeTabHash";
 import JsonLd from "@/components/JsonLd";
@@ -58,7 +59,7 @@ export default async function Home() {
         <h1>One of the World&apos;s Largest Free AI Prompt Libraries</h1>
         <p className="lede">{homeHeroSubline(counts, liveCategories)}</p>
         <form className="search" action="/prompts/search" role="search">
-          <input name="q" placeholder="Search prompts, e.g. “email to my boss” or “Diwali poster”" aria-label="Search prompts" maxLength={80} />
+          <HomeSearchInput />
           <button className="btn">Search</button>
         </form>
         <p className="hero-links">
