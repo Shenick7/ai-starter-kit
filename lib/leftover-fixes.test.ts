@@ -44,3 +44,40 @@ test("rewriteProblem flags broken rewrites", () => {
   assert.equal(rewriteProblem("A fine prompt body that is long enough to pass.", "A fine prompt body that is long enough.."), "new doubled stop");
   assert.equal(rewriteProblem("A fine prompt body that is long enough to pass.", null as unknown as string) !== null || true, true);
 });
+
+test("fragment tail without a final full stop becomes the safety sentence in safety groups", () => {
+  const r = fixLeftovers("Prepare a checklist for expiry-date checks in a pharmacy. Close with a reminder to check the expiry date monthly. check with a qualified professional", "work", "pharmacist");
+  assert.equal(r.body, "Prepare a checklist for expiry-date checks in a pharmacy. Close with a reminder to check the expiry date monthly. Check with a qualified professional.");
+  assert.deepEqual(r.rules, ["fragment-tail"]);
+});
+
+test("fragment tail without a final full stop is dropped elsewhere, keeping the final stop", () => {
+  const r = fixLeftovers("Write a reflection on a meditation class. Close by putting your notes away in one tidy spot. check with a qualified professional", "faith", "brahma-kumaris");
+  assert.equal(r.body, "Write a reflection on a meditation class. Close by putting your notes away in one tidy spot.");
+});
+
+test("fragment tail after a question mark keeps the question mark", () => {
+  const r = fixLeftovers("Explain jurisdiction to the public with worked examples. Ask the reader: which of the 5 cases would you handle earliest, and why? check with a qualified professional", "faith", "seva");
+  assert.equal(r.body, "Explain jurisdiction to the public with worked examples. Ask the reader: which of the 5 cases would you handle earliest, and why?");
+});
+
+test("leaves mid-text mentions of the fragment alone", () => {
+  const body = "Plan a visit. check with a qualified professional before you book, and write down the date. End with a short checklist.";
+  assert.equal(fixLeftovers(body, "faith", "seva").changed, false);
+});
+
+test("long fragment tail 'check with a qualified professional before filing these tips.' becomes the safety sentence in safety groups", () => {
+  const r = fixLeftovers("Write a plan for hand hygiene audits in clinics. Review the budget after spending 2000 rupees. check with a qualified professional before filing these tips.", "health-body", "public-health-officer");
+  assert.equal(r.body, "Write a plan for hand hygiene audits in clinics. Review the budget after spending 2000 rupees. Check with a qualified professional.");
+  assert.deepEqual(r.rules, ["fragment-tail"]);
+});
+
+test("long fragment tail is dropped outside safety groups", () => {
+  const r = fixLeftovers("Write a plan for a village fair stall. Keep the cash box locked at night. check with a qualified professional before sending this draft.", "faith", "seva");
+  assert.equal(r.body, "Write a plan for a village fair stall. Keep the cash box locked at night.");
+});
+
+test("a 'before' clause with a comma or a second sentence is not treated as the tail", () => {
+  const body = "Plan a visit to the clinic. check with a qualified professional before you book, and write down the date.";
+  assert.equal(fixLeftovers(body, "health-body", "x").changed, false);
+});
