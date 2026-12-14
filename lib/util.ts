@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from "crypto";
+import { createHash, randomBytes, timingSafeEqual } from "crypto";
 import { NextRequest } from "next/server";
 
 export { FEATURED_PRICE_USD, FEATURED_PRICE_INR, FEATURED_PRICE_LABEL, BAR_PRICE_USD, BAR_PRICE_INR, BAR_PRICE_LABEL, NEWSLETTER_PRICE_USD, NEWSLETTER_PRICE_INR, NEWSLETTER_PRICE_LABEL, SPONSOR_PRICE_LABEL, SPONSOR_DEFAULT_PRICE_INR } from "./prices";
@@ -10,15 +10,16 @@ export const FREE_PLAN_LAST_CHECKED = "Nov 2026";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")).replace(/\/$/, "");
 export const OWNER_EMAIL = "jainshenick@gmail.com"; // the only address the site may ever notify
 
+const ephemeralIpSalt = randomBytes(32).toString("hex");
+
 export function ipHash(req: NextRequest) {
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   // Salt for the IP hashes used in rate limiting. Set IP_HASH_SALT in Vercel
   // (Project Settings → Environment Variables) to a long random string, and
   // keep it the same across deploys: changing it changes every IP hash, so
-  // all rate-limit counters reset. It falls back to ADMIN_TOKEN, then to the
-  // literal "salt", only so the site keeps working before the variable is
-  // set — that fallback is not private, so set IP_HASH_SALT.
-  const salt = process.env.IP_HASH_SALT || process.env.ADMIN_TOKEN || "salt";
+  // all rate-limit counters reset. Without a configured salt, use a private
+  // per-instance fallback; persistent rate limits require IP_HASH_SALT.
+  const salt = process.env.IP_HASH_SALT || ephemeralIpSalt;
   return createHash("sha256").update(ip + salt).digest("hex").slice(0, 32);
 }
 

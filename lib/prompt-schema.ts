@@ -104,6 +104,10 @@ export async function refreshPromptStatsIfStale(sql: Sql): Promise<boolean> {
     insert into prompt_stats (id, total_count, free_count)
     select 1, coalesce(sum(prompt_count), 0), coalesce(sum(free_count), 0)
     from prompt_categories where parent_slug is not null
+    having not exists (
+      select 1 from prompt_stats where id = 1
+        and updated_at >= now() - interval '10 minutes'
+    )
     on conflict (id) do update set
       total_count = excluded.total_count,
       free_count = excluded.free_count,

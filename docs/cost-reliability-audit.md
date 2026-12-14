@@ -1,0 +1,9 @@
+# Cost and reliability release gates — 2026-12-14
+
+Read-only audit: Vercel team billed USD 39.12 for Dec 2–13; Neon integration reports USD 38.71 through Dec 14, including USD 35.53 compute. These are different reporting windows and team-level figures, not an AIKitStart-only invoice. Verify attribution and reconciliation before forecasting.
+
+Priority: reduce build churn, ISR writes and origin transfer; inspect Neon compute sizing, autosuspend, queue backlog and restore history. Historical runtime clusters include 49 ingestion function timeouts and 31 retired-count SQL timeouts. Current one-hour error query returned no groups. Do not infer current failure from historical clusters. Runtime Node 26 differs from CI Node 22; validate compatibility before changing either. Logs suggest cross-region DB access; verify region before proposing relocation.
+
+No production configuration or database changes authorised. Do not disable ingestion until pending, retry and in-flight jobs and Blob backlog are verified empty. Preserve newsletter schedule. Do not increase compute or buy services. Use read-only evidence and local fixtures for testing. Verify backup restoration only in an approved isolated environment.
+
+Dependency gate: CI previously reported four high findings rooted in Zod 4.1.11 through Vercel Blob/OIDC/CLI config (GHSA-mrhx-c7xc-m3w5). npm audit recommends a Blob downgrade; do not force it. On a trusted npm-enabled local checkout, inspect patched upstream versions or a compatible scoped override, regenerate lockfile using npm, run npm ci and npm audit --omit=dev --audit-level=high, and run all existing CI checks. Registry DNS unavailable in current execution environment; no lockfile change attempted. The security gate now runs last and fails CI for high/critical production findings, preserving preceding build/test results. No merge until security and operational gates pass.

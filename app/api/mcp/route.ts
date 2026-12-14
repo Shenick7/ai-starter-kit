@@ -1,3 +1,4 @@
+import { publicRetryAfter } from "@/lib/public-rate-limit";
 import { NextResponse } from "next/server";
 import {
   dispatchMcp,
@@ -44,6 +45,13 @@ export function DELETE() {
 }
 
 export async function POST(req: Request) {
+  const retry = publicRetryAfter(req, "mcp");
+  if (retry) {
+    const response = respond(req.headers.get("accept"), 429, rpcError(null, -32000, "Too many requests."));
+    response.headers.set("Retry-After", String(retry));
+    response.headers.set("Cache-Control", "no-store");
+    return response;
+  }
   const text = await req.text();
   const parsed = parseMcpJson(text);
   if (!parsed.ok) return respond(req.headers.get("accept"), 400, rpcError(null, -32700, "Parse error"));
