@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
+    // "groups" is the group index (/prompts/groups/more), not a category.
+    // A plain :category also matches that segment, so /prompts/groups/more
+    // was sent to /prompts/groups/p/2 and /prompts/groups/p/1 to /prompts/groups/p.
+    const category = ":category((?!groups(?:/|$))[^/]+)";
     return [
       {
         source: "/world-record",
@@ -50,23 +54,23 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/prompts/:category/p/1",
+        source: `/prompts/${category}/p/1`,
         destination: "/prompts/:category",
         permanent: true,
       },
       {
-        source: "/prompts/:category/more",
+        source: `/prompts/${category}/more`,
         destination: "/prompts/:category/p/2",
         permanent: true,
       },
       {
-        source: "/prompts/:category",
+        source: `/prompts/${category}`,
         has: [{ type: "query", key: "page", value: "1" }],
         destination: "/prompts/:category",
         permanent: true,
       },
       {
-        source: "/prompts/:category",
+        source: `/prompts/${category}`,
         has: [{ type: "query", key: "page", value: "(?<page>[2-9]|[1-9][0-9]+)" }],
         destination: "/prompts/:category/p/:page",
         permanent: true,
