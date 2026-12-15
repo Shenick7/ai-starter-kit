@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   creator: "Shenick Jain",
   openGraph: { type: "website", siteName: SITE_NAME, url: SITE_URL },
   twitter: { card: "summary_large_image", creator: "@Shenick_7" },
-  verification: { google: "OMV1aayOgp3OCvpHgVD2pFS5mJdjJJ20srwvZbw_jTo" },
+  verification: { google: "OMV1aayOgp3OCvpHgVD2pFS5mJdjJJ20srwvZbw_jTo", other: { "aiproducts-verification": "aip-775084cb028dad20052f059d" } },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#034694" };
 
