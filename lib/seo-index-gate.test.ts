@@ -1,0 +1,83 @@
+// Regression tests for the category indexing gate (lib/seo-index-gate.ts).
+// The gate is intentional scaled-content protection: template-built
+// categories stay noindex,follow and out of the sitemap; only hand-written
+// or hand-checked categories may be indexed, and only when they pass the
+// free-count and same-opening-share checks.
+// Run with: npx tsx --test lib/seo-index-gate.test.ts
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import {
+  HAND_CHECKED_SLUGS,
+  INDEX_GATE_MAX_SAME_OPENING_SHARE,
+  INDEX_GATE_MIN_FREE,
+  isCategoryIndexable,
+  isHandWrittenCategory,
+  passesIndexGate,
+} from "./seo-index-gate";
+
+// A complete template-built category that nobody has hand-checked. It earns
+// search clicks today, which is exactly why the gate must not bend for it.
+const UNCHECKED_COMPLETE_SLUG = "tatkal-booking";
+
+test("gate constants stay at the reviewed thresholds", () => {
+  assert.equal(INDEX_GATE_MIN_FREE, 20);
+  assert.equal(INDEX_GATE_MAX_SAME_OPENING_SHARE, 0.5);
+});
+
+test("unchecked complete category stays noindex however good its numbers look", () => {
+  assert.equal(isHandWrittenCategory(UNCHECKED_COMPLETE_SLUG), false);
+  assert.equal(isCategoryIndexable(UNCHECKED_COMPLETE_SLUG, 25, 0), false);
+  assert.equal(isCategoryIndexable(UNCHECKED_COMPLETE_SLUG, 25, 0.5), false);
+  assert.equal(isCategoryIndexable(UNCHECKED_COMPLETE_SLUG, 25, null), false);
+});
+
+test("hand-checked slug passes at exactly 20 free rows and 0.50 share", () => {
+  for (const slug of HAND_CHECKED_SLUGS) {
+    assert.equal(isHandWrittenCategory(slug), true, slug);
+    assert.equal(isCategoryIndexable(slug, 20, 0.5), true, slug);
+  }
+});
+
+test("hand-checked slug fails at 0.51 share and below 20 free rows", () => {
+  const slug = HAND_CHECKED_SLUGS[0];
+  assert.equal(isCategoryIndexable(slug, 20, 0.51), false);
+  assert.equal(isCategoryIndexable(slug, 19, 0), false);
+  assert.equal(passesIndexGate({ freeCount: 25, sameOpeningShare: 0.51 }), false);
+  assert.equal(passesIndexGate({ freeCount: 19, sameOpeningShare: 0 }), false);
+});
+
+test("null share fails open only for hand-written slugs with enough free rows", () => {
+  // Documented behaviour: a failed opening-share query must not hide a
+  // hand-written page, but it never promotes an unchecked category.
+  const slug = HAND_CHECKED_SLUGS[0];
+  assert.equal(isCategoryIndexable(slug, 20, null), true);
+  assert.equal(isCategoryIndexable(slug, 19, null), false);
+  assert.equal(isCategoryIndexable(UNCHECKED_COMPLETE_SLUG, 25, null), false);
+});
+
+test("invalid gate inputs never pass", () => {
+  assert.equal(passesIndexGate({ freeCount: Number.NaN, sameOpeningShare: 0 }), false);
+  assert.equal(passesIndexGate({ freeCount: 25, sameOpeningShare: Number.NaN }), false);
+  assert.equal(passesIndexGate({ freeCount: 25, sameOpeningShare: -0.1 }), false);
+  assert.equal(passesIndexGate({ freeCount: 25, sameOpeningShare: 1.1 }), false);
+});
+
+test("pagination stays noindex: metadata only indexes page 1", () => {
+  const source = readFileSync(
+    fileURLToPath(new URL("../components/CategoryPrompts.tsx", import.meta.url)),
+    "utf8",
+  );
+  assert.match(source, /const indexable = page === 1 && isCategoryIndexable\(/);
+  assert.match(source, /robots: indexable \? undefined : \{ index: false, follow: true \}/);
+});
+
+test("sitemap uses the same hand-written policy as page metadata", () => {
+  const source = readFileSync(
+    fileURLToPath(new URL("./sitemap-data.ts", import.meta.url)),
+    "utf8",
+  );
+  assert.match(source, /isHandWrittenCategory\(row\.slug\)/);
+  assert.match(source, /getNoindexCategorySlugs\(\)/);
+});
