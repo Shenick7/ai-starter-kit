@@ -7,6 +7,7 @@ import { listCategoryPage, listChildCategories, listGroups, listPublicCategories
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackCategoryPrompts, fallbackIsFreeOnly, fallbackListedCount, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { categoryQueryMatch } from "./search-best";
+import { withTimeoutRetry } from "./search-resilience";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
 import type { Prompt } from "./prompt-types";
 import { groupForSlug, PROMPT_GROUPS } from "./prompt-groups";
@@ -144,9 +145,23 @@ function isTimeout(e: unknown): boolean {
   return isStatementTimeout(e);
 }
 
-async function timed<T>(run: (tx: ReturnType<typeof db>) => Promise<T>): Promise<T> {
+async function timed<T>(
+  run: (tx: ReturnType<typeof db>) => Promise<T>,
+  opts?: { bitmap?: boolean },
+): Promise<T> {
   const result = await db().begin(async (tx) => {
     await tx.unsafe("set local statement_timeout = '2500ms'");
+    if (opts?.bitmap) {
+      // Rare or zero-match searches (e.g. "annaprashan") time out on the
+      // default plan: ORDER BY id LIMIT invites an id-ordered scan that
+      // filters row by row and only exits early when matches are plentiful.
+      // Forcing bitmap scans makes the GIN/trigram indexes answer first;
+      // a zero-match term then returns instantly instead of scanning the
+      // library. Only used as a retry after a timeout, so common searches
+      // keep today's fast path unchanged.
+      await tx.unsafe("set local enable_seqscan = off");
+      await tx.unsafe("set local enable_indexscan = off");
+    }
     return run(tx as unknown as ReturnType<typeof db>);
   });
   return result as T;
@@ -237,7 +252,11 @@ export async function searchPrompts(query: string, cursor: string | null): Promi
   const state = await databaseIsLoaded();
   if (!state.loaded) return fallbackSearchPage(q, cursor);
   try {
-    return await timed((tx) => searchPromptPage(tx, q, cursor, { trigram: state.trigram }));
+    return await withTimeoutRetry(
+      () => timed((tx) => searchPromptPage(tx, q, cursor, { trigram: state.trigram })),
+      () => timed((tx) => searchPromptPage(tx, q, cursor, { trigram: state.trigram }), { bitmap: true }),
+      isTimeout,
+    );
   } catch (e) {
     if (isTimeout(e)) return failedPage();
     console.error("searchPrompts", e);
