@@ -11,6 +11,7 @@ import { formatExact } from "@/lib/seo-counts";
 import { ALL_GUIDES } from "@/lib/all-guides";
 import { handWrittenFreePrompts } from "@/lib/prompt-fallback";
 import { bestGuides, bestPrompts } from "@/lib/search-best";
+import { rejectFailedSearch } from "@/lib/search-resilience";
 import { searchEntries } from "@/lib/jobs";
 import { getEntries, hasDb, sql, ready, logError } from "@/lib/db";
 import ToolCard from "@/components/ToolCard";
@@ -21,7 +22,11 @@ const cachedCategorySearch = unstable_cache(
   { revalidate: 300, tags: ["prompt-category-search"] },
 );
 const cachedPromptSearch = unstable_cache(
-  (q: string) => searchPrompts(q, null),
+  // A timed-out search must not be cached: unstable_cache would serve the
+  // failure for the full revalidate window even after the database
+  // recovers. Throwing keeps failures out of the cache; the page catches
+  // and renders the same "took too long" state.
+  (q: string) => rejectFailedSearch(searchPrompts(q, null)),
   ["prompt-search-v2"],
   { revalidate: 300, tags: ["prompt-search"] },
 );
@@ -41,7 +46,9 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
   const limited = q.length >= 2 && tooManyHits(`prompts:${ip}`, 40, 60_000);
   const [categoryHits, promptHits] = await Promise.all([
     q.length >= 2 && !limited ? cachedCategorySearch(q) : Promise.resolve([]),
-    q.length >= 2 && !limited ? cachedPromptSearch(q) : Promise.resolve(null),
+    q.length >= 2 && !limited
+      ? cachedPromptSearch(q).catch(() => ({ prompts: [], nextCursor: null, hasPrev: false, prevCursor: null, failed: true }))
+      : Promise.resolve(null),
   ]);
   const searching = q.length >= 2 && !limited;
   const guideHits = searching ? bestGuides(q, ALL_GUIDES) : [];
