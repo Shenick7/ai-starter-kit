@@ -78,6 +78,6 @@ test("failed search pages are rejected so they are never cached", async () => {
 test("successful and empty search pages pass through unchanged", async () => {
   const hit = { prompts: [{ id: "yoga-1" }], failed: undefined };
   assert.equal(await rejectFailedSearch(Promise.resolve(hit)), hit);
-  const empty = { prompts: [] as { id: string }[] };
+  const empty: { prompts: { id: string }[]; failed?: boolean } = { prompts: [] };
   assert.equal(await rejectFailedSearch(Promise.resolve(empty)), empty);
 });
