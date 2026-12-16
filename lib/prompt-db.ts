@@ -161,10 +161,15 @@ async function searchBranches(
     `);
   }
   if (useTitle) {
+    // "order by id + 0" keeps the same order but stops the planner from
+    // walking prompts_pkey and filtering every row for a common word: on
+    // 16 Dec "teacher" removed 480,723 rows that way and took 3.96s, past
+    // the search timeout. This way it reads the matches through
+    // prompts_title_trgm_idx and sorts them (teacher 84ms, '%ion%' 383ms).
     batches.push(await sql<Row[]>`
       select ${sql.unsafe(COLS)} from prompts
       where is_free and not retired and ${complete} and title ilike ${likeContains(dbq)} escape '\\' ${bound}
-      order by id ${direction}
+      order by id + 0 ${direction}
       limit ${take}
     `);
   }
