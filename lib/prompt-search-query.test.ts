@@ -4,7 +4,7 @@
 // covers that path end to end plus the trigram title-branch gate.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clampStatementTimeout, exactLexemeTsquery, formatSearchTiming, fullTextSearchPlan, FTS_FENCE_TIMEOUT_MS, FTS_WALK_TIMEOUT_MS, statementBudgetLeft, toPrefixTsquery, useTitleBranch } from "./prompt-db";
+import { clampStatementTimeout, exactLexemeTsquery, formatSearchTiming, fullTextSearchPlan, FTS_FENCE_TIMEOUT_MS, FTS_WALK_TIMEOUT_MS, searchPasses, statementBudgetLeft, toPrefixTsquery, useTitleBranch } from "./prompt-db";
 import { searchQueryForDb } from "./search-query";
 
 test("filler words are dropped before the tsquery (P0 query)", () => {
@@ -158,6 +158,34 @@ test("head terms are one word before the title branch is chosen", () => {
   assert.equal(useTitleBranch(teachers, true), true);
   assert.equal(useTitleBranch(searchQueryForDb("ai prompts for students"), true), true);
   assert.equal(useTitleBranch(searchQueryForDb("diwali poster"), true), false);
+});
+
+test("notes app is the production prefix on both passes, and a plural retry is not a heavier query", () => {
+  const notes = searchPasses("notes app");
+  assert.deepEqual(notes.map((pass) => pass.tsquery), ["notes:* & app:*", "notes:* & app:*"]);
+  assert.equal(notes[0].ftsFence, true);
+  assert.equal(notes[0].timeoutMs, 1600);
+  assert.equal(notes[1].ftsFence, true);
+  assert.equal(notes[1].timeoutMs, 1200);
+  assert.equal(exactLexemeTsquery(searchQueryForDb("notes app")), null);
+  assert.ok(notes.every((pass) => pass.tsquery.split(" & ").every((term) => term.endsWith(":*"))));
+
+  const deliveries = searchPasses("deliveries");
+  assert.deepEqual(deliveries.map((pass) => pass.tsquery), ["deliveries:*", "deliveries:*"]);
+  assert.equal(deliveries[0].ftsFence, false);
+  assert.equal(deliveries[0].timeoutMs, 1600);
+  assert.equal(deliveries[1].timeoutMs, 1200);
+  assert.equal(exactLexemeTsquery("deliveries"), "(deliveries:* | delivery)");
+  assert.equal(queryHits("(deliveries:* | delivery)", ["deliveries"]), true);
+  assert.equal(queryHits("(deliveries:* | delivery)", ["delivery"]), true);
+  assert.equal(queryHits("deliveries:*", ["delivery"]), false);
+
+  const lawyers = searchPasses("lawyers");
+  assert.equal(lawyers[0].ftsFence, false);
+  assert.equal(lawyers[0].tsquery, "lawyers:*");
+  assert.equal(lawyers[0].timeoutMs, 1600);
+  assert.equal(searchPasses("ai prompts for teachers")[0].tsquery, "teachers:*");
+  assert.equal(searchPasses("ai prompts for teachers")[0].ftsFence, false);
 });
 
 test("every query walks ids first and the fence is only the timeout retry", () => {

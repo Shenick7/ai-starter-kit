@@ -177,17 +177,53 @@ test("the notes search that is sent does not match notebook or footnote", async 
   assert.equal(matches("meeting notes for the class"), true);
 });
 
-test("the GIN retry searches the exact singular in one tsquery", async () => {
-  const { sql, queries } = mockSql([searchRow]);
-  await searchPromptPage(sql, "farriers", null, { trigram: true, ftsFence: true, ftsTimeoutMs: 1200 });
+test("the GIN retry searches the production prefix, not a replacement OR", async () => {
+  const { sql, queries, unsafeCalls } = mockSql([searchRow]);
+  await searchPromptPage(sql, "farriers", null, { trigram: true, ftsFence: true, ftsTimeoutMs: 1200, scope: "fts" });
   const texts = textsOf(queries);
   const fts = texts.find((t) => t.includes("search_vector"));
   assert.ok(fts);
   assert.match(fts, /materialized/);
-  assert.equal(queries.some((q) => q.values.includes("(farriers:* | farrier)")), true);
+  assert.equal(queries.some((q) => q.values.includes("farriers:*")), true);
+  assert.equal(queries.some((q) => q.values.includes("(farriers:* | farrier)")), false);
   assert.equal(queries.some((q) => q.values.includes("farrier:*")), false);
-  assert.equal(queries.some((q) => q.values.includes("%farriers%")), true);
-  assert.equal(queries.some((q) => q.values.includes("%farrier%")), false);
+  assert.equal(texts.some((t) => t.includes("ilike")), false);
+  const caps = unsafeCalls
+    .filter((call) => call.startsWith("set local statement_timeout"))
+    .map((call) => Number(call.match(/(\d+)ms/)?.[1]));
+  assert.equal(caps[0], 1200);
+});
+
+test("notes app keeps both prefixes on the walk and on the retry", async () => {
+  for (const ftsFence of [false, true]) {
+    const { sql, queries } = mockSql([searchRow]);
+    await searchPromptPage(sql, "notes app", null, {
+      trigram: true,
+      ftsFence,
+      ftsTimeoutMs: ftsFence ? 1200 : 1600,
+      scope: "fts",
+    });
+    const sent = queries.flatMap((q) => q.values).filter((v) => typeof v === "string" && String(v).includes("notes"));
+    assert.deepEqual(sent, ["notes:* & app:*"]);
+    assert.equal(queries.some((q) => q.values.includes("note:*")), false);
+    assert.equal(queries.some((q) => q.values.includes("(notes")), false);
+    assert.equal(queries.some((q) => q.values.includes(" app)")), false);
+    assert.equal(textsOf(queries).some((t) => t.includes("ilike")), false);
+  }
+});
+
+test("an -ies plural adds the other number only on the alternate pass", async () => {
+  const prefix = mockSql([searchRow]);
+  await searchPromptPage(prefix.sql, "deliveries", null, { trigram: true, ftsFence: true, ftsTimeoutMs: 1200, scope: "fts" });
+  assert.equal(prefix.queries.some((q) => q.values.includes("deliveries:*")), true);
+  assert.equal(prefix.queries.some((q) => q.values.includes("(deliveries:* | delivery)")), false);
+  assert.equal(prefix.unsafeCalls.filter((call) => call.startsWith("set local statement_timeout")).map((call) => Number(call.match(/(\d+)ms/)?.[1]))[0], 1200);
+
+  const added = mockSql([searchRow]);
+  await searchPromptPage(added.sql, "deliveries", null, { trigram: true, ftsFence: true, ftsTimeoutMs: 1000, scope: "alternate" });
+  assert.equal(added.queries.some((q) => q.values.includes("(deliveries:* | delivery)")), true);
+  assert.equal(added.queries.some((q) => q.values.includes("delivery:*")), false);
+  assert.match(textsOf(added.queries).find((t) => t.includes("search_vector")) ?? "", /materialized/);
 });
 
 test("a y-ending singular keeps one title scan and the walk prefix", async () => {

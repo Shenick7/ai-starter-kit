@@ -31,8 +31,8 @@ const cachedPromptSearch = unstable_cache(
   // recovers. Throwing keeps failures out of the cache; the page catches
   // and renders the same "took too long" state.
   (q: string) => rejectFailedSearch(searchPrompts(q, null)),
-  // v3 drops cached note-prefix results from v2.
-  ["prompt-search-v3"],
+  // v4 drops pages cached before the prefix query stopped being replaced.
+  ["prompt-search-v4"],
   { revalidate: 300, tags: ["prompt-search"] },
 );
 
@@ -151,7 +151,7 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
             </div>
           )}
           {(promptHits?.failed || moreHits.length === 0) && anyOther ? null : <h2 className="sec">{bestHits.length > 0 ? "More prompts" : "Prompts"}</h2>}
-          {promptHits?.failed ? (anyOther ? null : <p className="note err">That search took too long. Try fewer or more specific words.</p>) : (
+          {promptHits?.failed ? <p className="note err">That search took too long. Try fewer or more specific words.</p> : (
             <>
               {moreHits.length > 0 ? <p className="muted" style={{ fontSize: 14 }}>Showing {moreHits.length} matching prompts</p> : null}
               {promptHits && moreHits.length === 0 ? anyOther ? null : <p>No prompts match that yet. Try another word, or <Link href="/prompts">browse a group</Link>.</p> : (

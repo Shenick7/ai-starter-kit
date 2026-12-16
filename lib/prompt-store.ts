@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { hasDb, sql as db } from "./db";
 import { isConnectionFailure, isStatementTimeout, isUndefinedColumn } from "./db-errors";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
-import { listCategoryPage, listChildCategories, listGroups, listPublicCategories, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, fullTextSearchPlan, clampStatementTimeout, formatSearchTiming, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
+import { listCategoryPage, listChildCategories, listGroups, listPublicCategories, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, searchPasses, searchHasSupplements, mergePromptPages, exactLexemeTsquery, clampStatementTimeout, formatSearchTiming, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackCategoryPrompts, fallbackIsFreeOnly, fallbackListedCount, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { categoryQueryMatch } from "./search-best";
@@ -244,12 +244,51 @@ export async function searchPrompts(query: string, cursor: string | null): Promi
   if (q.length < 2) return { prompts: [], nextCursor: null, hasPrev: false, prevCursor: null };
   const state = await databaseIsLoaded();
   if (!state.loaded) return fallbackSearchPage(q, cursor);
-  const primary = fullTextSearchPlan(1);
-  const retry = fullTextSearchPlan(2);
-  const run = async (plan: { ftsFence: boolean; timeoutMs: number }, attempt: 1 | 2) => {
-    const page = await timed((tx) => searchPromptPage(tx, q, cursor, { trigram: state.trigram, ftsFence: plan.ftsFence, ftsTimeoutMs: plan.timeoutMs }), { timeoutMs: plan.timeoutMs });
+  const passes = searchPasses(q);
+  if (passes.length === 0) return { prompts: [], nextCursor: null, hasPrev: false, prevCursor: null };
+  const run = async (pass: (typeof passes)[number]) => {
+    const startedAt = Date.now();
+    // The prefix query gets the whole attempt budget. Title, category and
+    // the other number run after it commits, so a timeout there cannot
+    // throw away rows the prefix already returned.
+    let page = await timed((tx) => searchPromptPage(tx, q, cursor, {
+      trigram: state.trigram,
+      ftsFence: pass.ftsFence,
+      ftsTimeoutMs: pass.timeoutMs,
+      scope: "fts",
+    }), { timeoutMs: pass.timeoutMs });
+    const leftover = () => Math.trunc(pass.timeoutMs - (Date.now() - startedAt));
+    const follow = async (scope: "extra" | "alternate", timeoutMs: number) => {
+      const extra = await timed((tx) => searchPromptPage(tx, q, cursor, {
+        trigram: state.trigram,
+        ftsFence: scope === "alternate" || pass.ftsFence,
+        ftsTimeoutMs: timeoutMs,
+        scope,
+      }), { timeoutMs });
+      page = mergePromptPages(page, extra);
+    };
+    const extraBudget = leftover();
+    if (extraBudget >= 200 && searchHasSupplements(q, state.trigram)) {
+      try {
+        await follow("extra", extraBudget);
+      } catch (e) {
+        if (!isTimeout(e)) throw e;
+      }
+    }
+    // Only when the prefix page is short, and only with time still inside
+    // this attempt's cap. An empty prefix rethrows so the fence retry can
+    // spend its own full budget on the wider query.
+    const altBudget = leftover();
+    if (altBudget >= 200 && exactLexemeTsquery(searchQueryForDb(q)) && page.nextCursor == null) {
+      try {
+        await follow("alternate", altBudget);
+      } catch (e) {
+        if (!isTimeout(e)) throw e;
+        if (page.prompts.length === 0) throw e;
+      }
+    }
     if (!page.searchTiming) return page;
-    const searchTiming = { ...page.searchTiming, attempt };
+    const searchTiming = { ...page.searchTiming, attempt: pass.attempt, plan: pass.ftsFence ? "fence" as const : "walk" as const };
     // One line, no query text. Vercel runtime logs and the page attribute
     // both carry it, so a cold page load can be split into database time
     // and everything else.
@@ -258,14 +297,16 @@ export async function searchPrompts(query: string, cursor: string | null): Promi
   };
   try {
     return await withTimeoutRetry(
-      () => run(primary, 1),
-      () => run(retry, 2),
+      () => run(passes[0]),
+      () => run(passes[1]),
       isTimeout,
     );
   } catch (e) {
     if (isTimeout(e)) return failedPage();
+    // A database error must not be replaced by the local phrase search.
+    // That search is a different, narrower query and has no timing marker.
     console.error("searchPrompts", e);
-    return fallbackSearchPage(q, cursor);
+    return failedPage();
   }
 }
 

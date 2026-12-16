@@ -41,6 +41,8 @@ export type PromptPage = {
   page?: number;
   /** Database time for the forward page. Present only when this request queried the database. */
   searchTiming?: SearchTiming;
+  /** Numeric ids parallel to prompts. Server-side merge only. */
+  rank?: string[];
 };
 
 /** Machine-readable timing for the search page. No query text. */
@@ -76,13 +78,13 @@ function idOf(row: Row): string {
 
 // Words only, so the string is safe to hand to to_tsquery. "diwali poster"
 // becomes "diwali:* & poster:*", which matches word prefixes and stays on
-// the GIN index. The id walk uses that prefix alone, same as before, so a
-// plural that already fills the page does not pay for an OR. The GIN retry
-// keeps that prefix and adds the other number as an exact lexeme:
-// (farriers:* | farrier), (taxes:* | tax). copy:* still matches copywriting.
-// tax:* is not used, so taxi does not match. "notes" does not gain "note".
-// That word is the verb in "note it down in my notebook". A short alternate
-// is added only for a one-word query.
+// the GIN index. Every pass that can return the page uses this prefix, the
+// same string production sends. An alternate number is a later query that
+// can only add rows: (farriers:* | farrier), (taxes:* | tax). It never
+// replaces the prefix. copy:* still matches copywriting. tax:* is not used,
+// so taxi does not match. "notes" does not gain "note". That word is the
+// verb in "note it down in my notebook". A short alternate is added only
+// for a one-word query.
 // The string is only letters, digits, and the operators this function
 // writes, and it is always a bound parameter.
 export function toPrefixTsquery(q: string): string | null {
@@ -160,6 +162,33 @@ export function fullTextSearchPlan(attempt: 1 | 2): { ftsFence: boolean; timeout
   return { ftsFence: true, timeoutMs: FTS_FENCE_TIMEOUT_MS };
 }
 
+// The passes the public search runs, in order. Both send production's
+// prefix. A multi-word AND does not walk ids first: that scan runs until
+// the timeout and then leaves the GIN retry 1.2s on a cold cache, which
+// is how "notes app" came back empty. It starts on the GIN lookup with
+// the walk's 1.6s budget. A single word still walks, so "lawyers" does
+// no extra work before that timeout. The retry is the same prefix with
+// the 1.2s fence cap, never a heavier OR and never a shorter budget.
+export function searchHasSupplements(query: string, trigram: boolean): boolean {
+  const dbq = searchQueryForDb(query.trim().slice(0, 80));
+  return useTitleBranch(dbq, trigram) || matchingCategorySlugs(dbq, false).length > 0;
+}
+
+export function searchPasses(query: string): { attempt: 1 | 2; ftsFence: boolean; timeoutMs: number; tsquery: string }[] {
+  const dbq = searchQueryForDb(query.trim().slice(0, 80));
+  const tsquery = toPrefixTsquery(dbq);
+  if (!tsquery) return [];
+  const words = dbq.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  const first = words.length >= 2
+    ? { ftsFence: true, timeoutMs: FTS_WALK_TIMEOUT_MS }
+    : fullTextSearchPlan(1);
+  const second = fullTextSearchPlan(2);
+  return [
+    { attempt: 1, ftsFence: first.ftsFence, timeoutMs: first.timeoutMs, tsquery },
+    { attempt: 2, ftsFence: second.ftsFence, timeoutMs: second.timeoutMs, tsquery },
+  ];
+}
+
 // The trigram title branch matches the typed phrase as a substring of a
 // free prompt's title. For a multi-word query that is near-redundant: the
 // full-text branch already ANDs every meaningful word over title + body,
@@ -176,17 +205,18 @@ export function likeContains(q: string): string {
   return `%${q.replace(/[\\%_]/g, (ch) => `\\${ch}`)}%`;
 }
 
-function matchingCategorySlugs(q: string): string[] {
+function matchingCategorySlugs(q: string, singular: boolean): string[] {
   const n = q.toLowerCase();
-  // One typed word can also name the category by its other number
-  // ("farriers" -> a category labelled Farrier). Multi-word phrases stay
-  // an exact includes() check, same as before.
-  const extras = /^[a-z0-9]+$/.test(n) ? searchTermForms(n).slice(1) : [];
+  // The main pass matches the typed text, same as production. The additive
+  // pass can also name a category by the other number ("potteries" -> Pottery).
+  // Whole words only, so "note" cannot pull in a category named Notebook.
+  const extras = singular && /^[a-z0-9]+$/.test(n) ? searchTermForms(n).slice(1) : [];
   return PROMPT_CATEGORIES.filter((c) => {
     const label = c.label.toLowerCase();
     const slug = c.slug;
-    if (label.includes(n) || slug.includes(n)) return true;
-    // Whole words only. "note" must not pull in a category named Notebook.
+    const typed = label.includes(n) || slug.includes(n);
+    if (!singular) return typed;
+    if (typed) return false;
     const tokens = `${label} ${slug.replace(/-/g, " ")}`.split(/[^a-z0-9]+/);
     return extras.some((form) => tokens.includes(form));
   }).map((c) => c.slug);
@@ -236,16 +266,20 @@ function cmpId(a: string, b: string): number {
 async function searchBranches(
   sql: Sql,
   q: string,
-  opts: { trigram: boolean; limit: number; afterId?: string; beforeId?: string; ftsFence?: boolean; ftsTimeoutMs?: number; startedAt?: number },
+  opts: { trigram: boolean; limit: number; afterId?: string; beforeId?: string; ftsFence?: boolean; ftsTimeoutMs?: number; startedAt?: number; scope?: "all" | "fts" | "extra" | "alternate" },
 ): Promise<{ rows: Row[]; timing: Omit<SearchTiming, "attempt"> }> {
   // Drop filler words ("chatgpt prompts for ...") so head-term searches match.
   const dbq = searchQueryForDb(q);
-  // Walk: the prefix query production uses, so a full page does not pay for
-  // an OR. Fence: one exact-lexeme tsquery, one GIN scan, only after the
-  // walk times out.
-  const tsquery = (opts.ftsFence && exactLexemeTsquery(dbq)) || toPrefixTsquery(dbq);
-  const slugs = matchingCategorySlugs(dbq);
-  const useTitle = useTitleBranch(dbq, opts.trigram);
+  const scope = opts.scope ?? "all";
+  // The page-returning passes send production's prefix. "alternate" is a
+  // later query and can only add the other number. It is never the query
+  // the retry uses instead of the prefix.
+  const prefix = toPrefixTsquery(dbq);
+  const tsquery = scope === "extra" ? null
+    : scope === "alternate" ? exactLexemeTsquery(dbq)
+    : prefix;
+  const slugs = scope === "fts" ? [] : matchingCategorySlugs(dbq, scope === "alternate");
+  const useTitle = scope !== "fts" && scope !== "alternate" && useTitleBranch(dbq, opts.trigram);
   const bound = opts.beforeId
     ? sql`and id < ${opts.beforeId}::bigint`
     : opts.afterId
@@ -339,7 +373,7 @@ export async function searchPromptPage(
   sql: Sql,
   query: string,
   cursor: string | null,
-  opts: { trigram: boolean; limit?: number; ftsFence?: boolean; ftsTimeoutMs?: number },
+  opts: { trigram: boolean; limit?: number; ftsFence?: boolean; ftsTimeoutMs?: number; scope?: "all" | "fts" | "extra" | "alternate" },
 ): Promise<PromptPage> {
   const limit = opts.limit ?? PROMPT_PAGE_SIZE;
   const q = query.trim().slice(0, 80);
@@ -347,22 +381,56 @@ export async function searchPromptPage(
   if (opts.ftsTimeoutMs != null) clampStatementTimeout(opts.ftsTimeoutMs);
   const ftsFence = opts.ftsFence === true;
   const startedAt = opts.ftsTimeoutMs != null ? Date.now() : undefined;
-  const branch = { trigram: opts.trigram, limit, ftsFence, ftsTimeoutMs: opts.ftsTimeoutMs, startedAt };
+  const branch = { trigram: opts.trigram, limit, ftsFence, ftsTimeoutMs: opts.ftsTimeoutMs, startedAt, scope: opts.scope };
   const forward = await searchBranches(sql, q, { ...branch, afterId });
-  const searchTiming: SearchTiming = { ...forward.timing, attempt: 1 };
+  const searchTiming: SearchTiming = { ...forward.timing, attempt: 1, plan: ftsFence ? "fence" : "walk" };
   const rows = forward.rows;
   const hasNext = rows.length > limit;
   const page = hasNext ? rows.slice(0, limit) : rows;
   const nextCursor = hasNext ? encodeCursor({ i: idOf(page[page.length - 1]) }) : null;
   if (!afterId || page.length === 0) {
-    return { prompts: page.map(toPrompt), nextCursor, hasPrev: false, prevCursor: null, searchTiming };
+    return { prompts: page.map(toPrompt), rank: page.map(idOf), nextCursor, hasPrev: false, prevCursor: null, searchTiming };
   }
   const prev = await searchBranches(sql, q, { ...branch, beforeId: idOf(page[0]) });
   if (prev.rows.length === 0) {
-    return { prompts: page.map(toPrompt), nextCursor, hasPrev: false, prevCursor: null, searchTiming };
+    return { prompts: page.map(toPrompt), rank: page.map(idOf), nextCursor, hasPrev: false, prevCursor: null, searchTiming };
   }
   const prevCursor = prev.rows.length <= limit ? null : encodeCursor({ i: idOf(prev.rows[limit]) });
-  return { prompts: page.map(toPrompt), nextCursor, hasPrev: true, prevCursor, searchTiming };
+  return { prompts: page.map(toPrompt), rank: page.map(idOf), nextCursor, hasPrev: true, prevCursor, searchTiming };
+}
+
+// Combine a prefix page with a later page. Rows already in the prefix stay.
+// A full prefix page keeps its next cursor when the addition does not grow it.
+export function mergePromptPages(primary: PromptPage, extra: PromptPage, limit = PROMPT_PAGE_SIZE): PromptPage {
+  const items = new Map<string, { prompt: Prompt; rank: string }>();
+  const push = (page: PromptPage) => {
+    page.prompts.forEach((prompt, i) => {
+      items.set(prompt.id, { prompt, rank: page.rank?.[i] ?? "" });
+    });
+  };
+  push(primary);
+  push(extra);
+  const merged = [...items.values()].sort((a, b) => cmpId(a.rank, b.rank));
+  const sliced = merged.length > limit ? merged.slice(0, limit) : merged;
+  const hadMore = primary.nextCursor != null || extra.nextCursor != null;
+  const hasNext = merged.length > limit || (hadMore && sliced.length >= limit && sliced.length > 0);
+  const timing = primary.searchTiming
+    ? {
+        ...primary.searchTiming,
+        ftsMs: primary.searchTiming.ftsMs + (extra.searchTiming?.ftsMs ?? 0),
+        titleMs: primary.searchTiming.titleMs + (extra.searchTiming?.titleMs ?? 0),
+        categoryMs: primary.searchTiming.categoryMs + (extra.searchTiming?.categoryMs ?? 0),
+      }
+    : extra.searchTiming;
+  return {
+    prompts: sliced.map((x) => x.prompt),
+    rank: sliced.map((x) => x.rank),
+    nextCursor: hasNext && sliced.length > 0 ? encodeCursor({ i: sliced[sliced.length - 1].rank }) : null,
+    hasPrev: primary.hasPrev,
+    prevCursor: primary.prevCursor,
+    searchTiming: timing,
+    failed: primary.failed,
+  };
 }
 
 // Paid previews. The WHERE matches prompts_paid_preview_idx
