@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: [
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        // Stops other sites from framing these pages (clickjacking).
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        // Restricts framing, plugins, <base> and form targets only. Scripts,
+        // styles, images and analytics are not restricted by these directives.
+        { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+        // The site uses no camera, microphone, location or payment APIs.
+        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
       ] },
       {
         source: "/.well-known/mcp-registry-auth",
