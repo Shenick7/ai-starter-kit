@@ -4,7 +4,7 @@
 // covers that path end to end plus the trigram title-branch gate.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clampStatementTimeout, formatSearchTiming, fullTextSearchPlan, FTS_FENCE_TIMEOUT_MS, FTS_WALK_TIMEOUT_MS, toPrefixTsquery, useTitleBranch } from "./prompt-db";
+import { clampStatementTimeout, formatSearchTiming, fullTextSearchPlan, FTS_FENCE_TIMEOUT_MS, FTS_WALK_TIMEOUT_MS, statementBudgetLeft, toPrefixTsquery, useTitleBranch } from "./prompt-db";
 import { searchQueryForDb } from "./search-query";
 
 test("filler words are dropped before the tsquery (P0 query)", () => {
@@ -48,9 +48,8 @@ test("every query walks ids first and the fence is only the timeout retry", () =
   assert.deepEqual(fullTextSearchPlan(1), { ftsFence: false, timeoutMs: FTS_WALK_TIMEOUT_MS });
   assert.deepEqual(fullTextSearchPlan(2), { ftsFence: true, timeoutMs: FTS_FENCE_TIMEOUT_MS });
   assert.equal(FTS_WALK_TIMEOUT_MS, 1600);
-  assert.equal(FTS_FENCE_TIMEOUT_MS, 2500);
-  assert.ok(FTS_WALK_TIMEOUT_MS < FTS_FENCE_TIMEOUT_MS);
-  assert.ok(FTS_FENCE_TIMEOUT_MS <= 2500);
+  assert.equal(FTS_FENCE_TIMEOUT_MS, 1200);
+  assert.ok(FTS_WALK_TIMEOUT_MS + FTS_FENCE_TIMEOUT_MS <= 2800);
   assert.equal(fullTextSearchPlan(1).ftsFence, false);
 });
 
@@ -58,6 +57,12 @@ test("a statement timeout outside 200ms to 2.5s is rejected", () => {
   assert.equal(clampStatementTimeout(2500), 2500);
   assert.throws(() => clampStatementTimeout(5000), /statement timeout out of range/);
   assert.throws(() => clampStatementTimeout(50), /statement timeout out of range/);
+});
+
+test("later statements only get the time the attempt has left", () => {
+  assert.equal(statementBudgetLeft(1600, 1_000, 1_000), 1600);
+  assert.equal(statementBudgetLeft(1600, 1_000, 1_500), 1100);
+  assert.equal(statementBudgetLeft(1600, 1_000, 3_000), 200);
 });
 
 test("search timing is a header-sized string with no query text", () => {

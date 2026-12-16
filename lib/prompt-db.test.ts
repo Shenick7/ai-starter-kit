@@ -88,7 +88,7 @@ test("multi-word full-text reads the GIN index before ordering by id", async () 
 
 test("single-word full-text keeps id order, and the title branch still sorts by id + 0", async () => {
   const { sql, queries, unsafeCalls } = mockSql([searchRow]);
-  const page = await searchPromptPage(sql, "prompts for teachers", null, { trigram: true, ftsFence: false });
+  const page = await searchPromptPage(sql, "prompts for teachers", null, { trigram: true, ftsFence: false, ftsTimeoutMs: 1600 });
   const texts = textsOf(queries);
   const fts = texts.find((t) => t.includes("search_vector"));
   assert.ok(fts);
@@ -102,7 +102,19 @@ test("single-word full-text keeps id order, and the title branch still sorts by 
   assert.match(title, /not retired/);
   assert.equal(queries.some((q) => q.values.includes("%teachers%")), true);
   assert.equal(page.searchTiming?.plan, "walk");
-  assert.equal(unsafeCalls.some((call) => call.startsWith("set local statement_timeout")), false);
+  const caps = unsafeCalls
+    .filter((call) => call.startsWith("set local statement_timeout"))
+    .map((call) => Number(call.match(/(\d+)ms/)?.[1]));
+  assert.ok(caps.length >= 2);
+  assert.ok(caps.every((ms) => ms >= 200 && ms <= 1600));
+});
+
+test("a full-text timeout above the statement cap is rejected", async () => {
+  const { sql } = mockSql([searchRow]);
+  await assert.rejects(
+    searchPromptPage(sql, "teachers", null, { trigram: true, ftsTimeoutMs: 5000 }),
+    /statement timeout out of range/,
+  );
 });
 
 test("a fenced page keeps the cursor bound, the complete-category filter, and the title branch", async () => {

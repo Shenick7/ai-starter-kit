@@ -89,11 +89,26 @@ export function toPrefixTsquery(q: string): string | null {
 // the full 2.5s so a walk that is going to scan the table can switch to
 // the GIN lookup. The fence stays inside the 2.5s cap.
 export const FTS_WALK_TIMEOUT_MS = 1600;
-export const FTS_FENCE_TIMEOUT_MS = 2500;
+// Id-only fence lookups on the previous preview were 15–180ms. An older
+// full-body fence for nurses was about 1.2s, and bakers was 1.38s, so
+// 900ms can cancel a lookup that would have returned. 1.2s covers those
+// measurements. 1.6s + 1.2s stays under 2.8s.
+export const FTS_FENCE_TIMEOUT_MS = 1200;
 
 export function clampStatementTimeout(ms: number): number {
   if (!Number.isInteger(ms) || ms < 200 || ms > 2500) throw new Error("statement timeout out of range");
   return ms;
+}
+
+// Time left in this attempt for the next statement. Later reads cannot
+// each take the whole cap.
+export function statementBudgetLeft(budgetMs: number, startedAt: number, now = Date.now()): number {
+  const left = Math.trunc(budgetMs - (now - startedAt));
+  return Math.max(200, Math.min(budgetMs, left));
+}
+
+function statementTimeoutSql(ms: number): string {
+  return `set local statement_timeout = '${clampStatementTimeout(ms)}ms'`;
 }
 
 // Which full-text plan to run.
@@ -112,7 +127,8 @@ export function clampStatementTimeout(ms: number): number {
 // writing") the walk finds 51 rows early and returns first. Starting those
 // on the fence made them slower than production (16 Dec, India check).
 // Every query therefore walks ids first, for up to 1.6s. The fence is only
-// the timeout retry, still capped at 2.5s. It does not turn index scans off.
+// the timeout retry, capped at 1.2s. Later statements in the attempt share
+// what is left of that cap. The retry does not turn index scans off.
 export function fullTextSearchPlan(attempt: 1 | 2): { ftsFence: boolean; timeoutMs: number } {
   if (attempt === 1) return { ftsFence: false, timeoutMs: FTS_WALK_TIMEOUT_MS };
   return { ftsFence: true, timeoutMs: FTS_FENCE_TIMEOUT_MS };
@@ -185,7 +201,7 @@ function cmpId(a: string, b: string): number {
 async function searchBranches(
   sql: Sql,
   q: string,
-  opts: { trigram: boolean; limit: number; afterId?: string; beforeId?: string; ftsFence?: boolean },
+  opts: { trigram: boolean; limit: number; afterId?: string; beforeId?: string; ftsFence?: boolean; ftsTimeoutMs?: number; startedAt?: number },
 ): Promise<{ rows: Row[]; timing: Omit<SearchTiming, "attempt"> }> {
   // Drop filler words ("chatgpt prompts for ...") so head-term searches match.
   const dbq = searchQueryForDb(q);
@@ -204,7 +220,12 @@ async function searchBranches(
   const complete = sql`category in (select slug from prompt_categories where parent_slug is not null and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT})`;
   const batches: Row[][] = [];
   const timing = { plan: opts.ftsFence ? "fence" as const : "walk" as const, ftsMs: 0, titleMs: 0, categoryMs: 0 };
+  const budget = async () => {
+    if (opts.ftsTimeoutMs == null || opts.startedAt == null) return;
+    await sql.unsafe(statementTimeoutSql(statementBudgetLeft(opts.ftsTimeoutMs, opts.startedAt)));
+  };
   const started = Date.now();
+  await budget();
   if (tsquery && opts.ftsFence) {
     // GIN lookup first, then id order. The complete-category filter and
     // the cursor bound stay outside the fence so they don't pull the
@@ -238,6 +259,7 @@ async function searchBranches(
   }
   if (tsquery) timing.ftsMs = Date.now() - started;
   const afterFts = Date.now();
+  await budget();
   if (useTitle) {
     // "order by id + 0" keeps the same order but stops the planner from
     // walking prompts_pkey and filtering every row for a common word: on
@@ -253,6 +275,7 @@ async function searchBranches(
     timing.titleMs = Date.now() - afterFts;
   }
   const afterTitle = Date.now();
+  await budget();
   if (slugs.length) {
     batches.push(await sql<Row[]>`
       select ${sql.unsafe(COLS)} from prompts
@@ -275,13 +298,15 @@ export async function searchPromptPage(
   sql: Sql,
   query: string,
   cursor: string | null,
-  opts: { trigram: boolean; limit?: number; ftsFence?: boolean },
+  opts: { trigram: boolean; limit?: number; ftsFence?: boolean; ftsTimeoutMs?: number },
 ): Promise<PromptPage> {
   const limit = opts.limit ?? PROMPT_PAGE_SIZE;
   const q = query.trim().slice(0, 80);
   const afterId = decodeCursor(cursor)?.i;
+  if (opts.ftsTimeoutMs != null) clampStatementTimeout(opts.ftsTimeoutMs);
   const ftsFence = opts.ftsFence === true;
-  const branch = { trigram: opts.trigram, limit, ftsFence };
+  const startedAt = opts.ftsTimeoutMs != null ? Date.now() : undefined;
+  const branch = { trigram: opts.trigram, limit, ftsFence, ftsTimeoutMs: opts.ftsTimeoutMs, startedAt };
   const forward = await searchBranches(sql, q, { ...branch, afterId });
   const searchTiming: SearchTiming = { ...forward.timing, attempt: 1 };
   const rows = forward.rows;

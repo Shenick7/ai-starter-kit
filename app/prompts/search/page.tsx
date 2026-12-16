@@ -77,7 +77,7 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
   }
   const searchDb = formatSearchTiming(promptHits && "searchTiming" in promptHits ? promptHits.searchTiming : undefined);
   return (
-    <div data-search-db={searchDb}>
+    <div data-search-db={process.env.VERCEL_ENV === "production" ? undefined : searchDb}>
       <p className="crumbs"><Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link> / Search</p>
       <div className="prose">
         <h1>{searching ? `Results for “${q}”` : "Search prompts and tools"}</h1>

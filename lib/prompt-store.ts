@@ -247,7 +247,7 @@ export async function searchPrompts(query: string, cursor: string | null): Promi
   const primary = fullTextSearchPlan(1);
   const retry = fullTextSearchPlan(2);
   const run = async (plan: { ftsFence: boolean; timeoutMs: number }, attempt: 1 | 2) => {
-    const page = await timed((tx) => searchPromptPage(tx, q, cursor, { trigram: state.trigram, ftsFence: plan.ftsFence }), { timeoutMs: plan.timeoutMs });
+    const page = await timed((tx) => searchPromptPage(tx, q, cursor, { trigram: state.trigram, ftsFence: plan.ftsFence, ftsTimeoutMs: plan.timeoutMs }), { timeoutMs: plan.timeoutMs });
     if (!page.searchTiming) return page;
     const searchTiming = { ...page.searchTiming, attempt };
     // One line, no query text. Vercel runtime logs and the page attribute
