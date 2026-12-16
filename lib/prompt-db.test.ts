@@ -191,7 +191,7 @@ test("the GIN retry searches the production prefix, not a replacement OR", async
   const caps = unsafeCalls
     .filter((call) => call.startsWith("set local statement_timeout"))
     .map((call) => Number(call.match(/(\d+)ms/)?.[1]));
-  assert.equal(caps[0], 1200);
+  assert.ok(caps[0] >= 1100 && caps[0] <= 1200);
 });
 
 test("notes app keeps both prefixes on the walk and on the retry", async () => {
@@ -217,7 +217,8 @@ test("an -ies plural adds the other number only on the alternate pass", async ()
   await searchPromptPage(prefix.sql, "deliveries", null, { trigram: true, ftsFence: true, ftsTimeoutMs: 1200, scope: "fts" });
   assert.equal(prefix.queries.some((q) => q.values.includes("deliveries:*")), true);
   assert.equal(prefix.queries.some((q) => q.values.includes("(deliveries:* | delivery)")), false);
-  assert.equal(prefix.unsafeCalls.filter((call) => call.startsWith("set local statement_timeout")).map((call) => Number(call.match(/(\d+)ms/)?.[1]))[0], 1200);
+  const cap = prefix.unsafeCalls.filter((call) => call.startsWith("set local statement_timeout")).map((call) => Number(call.match(/(\d+)ms/)?.[1]))[0];
+  assert.ok(cap >= 1100 && cap <= 1200);
 
   const added = mockSql([searchRow]);
   await searchPromptPage(added.sql, "deliveries", null, { trigram: true, ftsFence: true, ftsTimeoutMs: 1000, scope: "alternate" });

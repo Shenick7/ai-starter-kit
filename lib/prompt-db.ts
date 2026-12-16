@@ -163,12 +163,11 @@ export function fullTextSearchPlan(attempt: 1 | 2): { ftsFence: boolean; timeout
 }
 
 // The passes the public search runs, in order. Both send production's
-// prefix. A multi-word AND does not walk ids first: that scan runs until
-// the timeout and then leaves the GIN retry 1.2s on a cold cache, which
-// is how "notes app" came back empty. It starts on the GIN lookup with
-// the walk's 1.6s budget. A single word still walks, so "lawyers" does
-// no extra work before that timeout. The retry is the same prefix with
-// the 1.2s fence cap, never a heavier OR and never a shorter budget.
+// prefix. Every query walks ids first for the full 1.6s, with no extra
+// statement before that query. "notes app" finds its page on that walk.
+// The GIN lookup of the same AND reads every match and timed out. The
+// retry is that same prefix, capped at 1.2s, never a heavier OR and never
+// a shorter budget than production's retry.
 export function searchHasSupplements(query: string, trigram: boolean): boolean {
   const dbq = searchQueryForDb(query.trim().slice(0, 80));
   return useTitleBranch(dbq, trigram) || matchingCategorySlugs(dbq, false).length > 0;
@@ -178,10 +177,7 @@ export function searchPasses(query: string): { attempt: 1 | 2; ftsFence: boolean
   const dbq = searchQueryForDb(query.trim().slice(0, 80));
   const tsquery = toPrefixTsquery(dbq);
   if (!tsquery) return [];
-  const words = dbq.toLowerCase().match(/[a-z0-9]+/g) ?? [];
-  const first = words.length >= 2
-    ? { ftsFence: true, timeoutMs: FTS_WALK_TIMEOUT_MS }
-    : fullTextSearchPlan(1);
+  const first = fullTextSearchPlan(1);
   const second = fullTextSearchPlan(2);
   return [
     { attempt: 1, ftsFence: first.ftsFence, timeoutMs: first.timeoutMs, tsquery },
