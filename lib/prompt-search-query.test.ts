@@ -1,0 +1,37 @@
+// Regression tests for the 16 Dec 2026 P0: /prompts/search?q=ai+prompts+for+teachers
+// timed out during prompt-search-v2 cache revalidation. Filler-word dropping
+// already landed on main via searchQueryForDb (lib/search-query.ts); this
+// covers that path end to end plus the trigram title-branch gate.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { toPrefixTsquery, useTitleBranch } from "./prompt-db";
+import { searchQueryForDb } from "./search-query";
+
+test("filler words are dropped before the tsquery (P0 query)", () => {
+  assert.equal(toPrefixTsquery(searchQueryForDb("ai prompts for teachers")), "teachers:*");
+  assert.equal(toPrefixTsquery(searchQueryForDb("chatgpt prompts for my bakery")), "bakery:*");
+});
+
+test("meaningful multi-word queries keep AND-of-prefixes semantics", () => {
+  assert.equal(toPrefixTsquery(searchQueryForDb("diwali poster")), "diwali:* & poster:*");
+  assert.equal(toPrefixTsquery("yoga"), "yoga:*");
+  assert.equal(toPrefixTsquery("annaprashan"), "annaprashan:*");
+});
+
+test("a query of only filler words still searches something", () => {
+  assert.equal(searchQueryForDb("ai prompts"), "ai prompts");
+});
+
+test("no searchable words returns null", () => {
+  assert.equal(toPrefixTsquery("!!!"), null);
+  assert.equal(toPrefixTsquery(""), null);
+});
+
+test("trigram title branch only runs for single-word queries", () => {
+  assert.equal(useTitleBranch("ai prompts for teachers", true), false);
+  assert.equal(useTitleBranch("diwali poster", true), false);
+  assert.equal(useTitleBranch("teachers", true), true);
+  assert.equal(useTitleBranch("annaprashan", true), true);
+  assert.equal(useTitleBranch("teachers", false), false);
+  assert.equal(useTitleBranch("ai", true), false);
+});
