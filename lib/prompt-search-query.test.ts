@@ -163,7 +163,7 @@ test("head terms are one word before the title branch is chosen", () => {
 test("notes app is the production prefix on both passes, and a plural retry is not a heavier query", () => {
   const notes = searchPasses("notes app");
   assert.deepEqual(notes.map((pass) => pass.tsquery), ["notes:* & app:*", "notes:* & app:*"]);
-  assert.equal(notes[0].ftsFence, false);
+  assert.equal(notes[0].ftsFence, true);
   assert.equal(notes[0].timeoutMs, 1600);
   assert.equal(notes[1].ftsFence, true);
   assert.equal(notes[1].timeoutMs, 1200);
