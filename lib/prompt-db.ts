@@ -83,10 +83,12 @@ export function toPrefixTsquery(q: string): string | null {
   return parts.slice(0, 8).map((part) => `${part}:*`).join(" & ");
 }
 
-// Same cap production uses for a search statement. The walk gets the
-// whole cap. The fence runs only after that statement times out, also
-// inside the cap. Nothing is raised above it.
-export const FTS_WALK_TIMEOUT_MS = 2500;
+// The id walk is production's plan. Give it long enough to finish when
+// matches show up within a couple of seconds (a 600ms cap aborted those
+// and made ordinary searches slower than production). Cut it off before
+// the full 2.5s so a walk that is going to scan the table can switch to
+// the GIN lookup. The fence stays inside the 2.5s cap.
+export const FTS_WALK_TIMEOUT_MS = 1600;
 export const FTS_FENCE_TIMEOUT_MS = 2500;
 
 export function clampStatementTimeout(ms: number): number {
@@ -109,8 +111,8 @@ export function clampStatementTimeout(ms: number): number {
 // common word or a common multi-word AND ("travel itinerary", "content
 // writing") the walk finds 51 rows early and returns first. Starting those
 // on the fence made them slower than production (16 Dec, India check).
-// Every query therefore walks ids first. The fence is the timeout retry.
-// It does not turn index scans off.
+// Every query therefore walks ids first, for up to 1.6s. The fence is only
+// the timeout retry, still capped at 2.5s. It does not turn index scans off.
 export function fullTextSearchPlan(attempt: 1 | 2): { ftsFence: boolean; timeoutMs: number } {
   if (attempt === 1) return { ftsFence: false, timeoutMs: FTS_WALK_TIMEOUT_MS };
   return { ftsFence: true, timeoutMs: FTS_FENCE_TIMEOUT_MS };

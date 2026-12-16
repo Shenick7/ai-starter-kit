@@ -47,8 +47,10 @@ test("head terms are one word before the title branch is chosen", () => {
 test("every query walks ids first and the fence is only the timeout retry", () => {
   assert.deepEqual(fullTextSearchPlan(1), { ftsFence: false, timeoutMs: FTS_WALK_TIMEOUT_MS });
   assert.deepEqual(fullTextSearchPlan(2), { ftsFence: true, timeoutMs: FTS_FENCE_TIMEOUT_MS });
-  assert.equal(FTS_WALK_TIMEOUT_MS, 2500);
+  assert.equal(FTS_WALK_TIMEOUT_MS, 1600);
   assert.equal(FTS_FENCE_TIMEOUT_MS, 2500);
+  assert.ok(FTS_WALK_TIMEOUT_MS < FTS_FENCE_TIMEOUT_MS);
+  assert.ok(FTS_FENCE_TIMEOUT_MS <= 2500);
   assert.equal(fullTextSearchPlan(1).ftsFence, false);
 });
 
