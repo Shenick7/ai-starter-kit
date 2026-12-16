@@ -1,8 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type postgres from "postgres";
-import { listCategoryPage, listPublicCategories, searchPromptPage } from "./prompt-db";
+import { finishWithAlternate, listCategoryPage, listPublicCategories, searchPromptPage, statementTimeoutError } from "./prompt-db";
 import { encodeCursor } from "./prompt-cursor";
+import { isStatementTimeout } from "./db-errors";
+import { withTimeoutRetry } from "./search-resilience";
 
 type Sql = ReturnType<typeof postgres>;
 
@@ -278,4 +280,63 @@ test("public category feed lists complete categories only, ordered by slug", asy
   assert.equal(queries[0].values.includes(25), true);
   assert.equal(queries[0].values.includes(48), true);
   assert.equal(queries[0].values.includes(24), true);
+});
+
+test("an empty prefix whose other-number query times out runs the fence retry", async () => {
+  const timeout = statementTimeoutError();
+  const empty = { prompts: [] as string[], nextCursor: null as string | null };
+  let passes = 0;
+  const result = await withTimeoutRetry(
+    async () => {
+      passes += 1;
+      return finishWithAlternate(empty, {
+        altBudget: 300,
+        hasAlternate: true,
+        isTimeout: isStatementTimeout,
+        runAlternate: async () => {
+          throw timeout;
+        },
+        merge: (page, extra) => ({ prompts: [...page.prompts, ...extra.prompts], nextCursor: extra.nextCursor }),
+      });
+    },
+    async () => {
+      passes += 1;
+      return { prompts: ["farrier"], nextCursor: "next" };
+    },
+    isStatementTimeout,
+  );
+  assert.equal(passes, 2);
+  assert.deepEqual(result.prompts, ["farrier"]);
+});
+
+test("a short prefix keeps its rows when the other-number query times out", async () => {
+  const page = { prompts: ["farriers-note"], nextCursor: null as string | null };
+  const kept = await finishWithAlternate(page, {
+    altBudget: 300,
+    hasAlternate: true,
+    isTimeout: isStatementTimeout,
+    runAlternate: async () => {
+      throw statementTimeoutError();
+    },
+    merge: (left, right) => ({ prompts: [...left.prompts, ...right.prompts], nextCursor: right.nextCursor }),
+  });
+  assert.deepEqual(kept.prompts, ["farriers-note"]);
+});
+
+test("an empty prefix with no time left for the other number asks for the fence retry", async () => {
+  await assert.rejects(
+    () => finishWithAlternate(
+      { prompts: [], nextCursor: null },
+      {
+        altBudget: 100,
+        hasAlternate: true,
+        isTimeout: isStatementTimeout,
+        runAlternate: async () => {
+          throw new Error("should not run");
+        },
+        merge: (page) => page,
+      },
+    ),
+    (e: unknown) => isStatementTimeout(e),
+  );
 });

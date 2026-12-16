@@ -398,6 +398,39 @@ export async function searchPromptPage(
   return { prompts: page.map(toPrompt), rank: page.map(idOf), nextCursor, hasPrev: true, prevCursor, searchTiming };
 }
 
+/** SQLSTATE 57014, the same code a statement_timeout raises. */
+export function statementTimeoutError(): Error {
+  return Object.assign(new Error("canceling statement due to statement timeout"), { code: "57014" });
+}
+
+// The other-number query is only an addition. A timeout on a page that
+// already has rows keeps those rows. A timeout on an empty page, or no
+// time left to try the addition, must throw so the fence retry runs with
+// its own budget. Otherwise "no results" is cached for five minutes.
+export async function finishWithAlternate<T extends { prompts: readonly unknown[]; nextCursor: string | null }>(
+  page: T,
+  opts: {
+    altBudget: number;
+    hasAlternate: boolean;
+    isTimeout: (e: unknown) => boolean;
+    runAlternate: () => Promise<T>;
+    merge: (page: T, extra: T) => T;
+  },
+): Promise<T> {
+  if (page.nextCursor != null || !opts.hasAlternate) return page;
+  if (opts.altBudget < 200) {
+    if (page.prompts.length === 0) throw statementTimeoutError();
+    return page;
+  }
+  try {
+    return opts.merge(page, await opts.runAlternate());
+  } catch (e) {
+    if (!opts.isTimeout(e)) throw e;
+    if (page.prompts.length === 0) throw e;
+    return page;
+  }
+}
+
 // Combine a prefix page with a later page. Rows already in the prefix stay.
 // A full prefix page keeps its next cursor when the addition does not grow it.
 export function mergePromptPages(primary: PromptPage, extra: PromptPage, limit = PROMPT_PAGE_SIZE): PromptPage {

@@ -31,8 +31,8 @@ const cachedPromptSearch = unstable_cache(
   // recovers. Throwing keeps failures out of the cache; the page catches
   // and renders the same "took too long" state.
   (q: string) => rejectFailedSearch(searchPrompts(q, null)),
-  // v6 drops pages cached while the single-word walk was split from its title scan.
-  ["prompt-search-v6"],
+  // v7 drops an empty farriers page cached when the other-number query timed out.
+  ["prompt-search-v7"],
   { revalidate: 300, tags: ["prompt-search"] },
 );
 
