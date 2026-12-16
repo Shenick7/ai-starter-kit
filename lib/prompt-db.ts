@@ -265,7 +265,7 @@ function cmpId(a: string, b: string): number {
 async function searchBranches(
   sql: Sql,
   q: string,
-  opts: { trigram: boolean; limit: number; afterId?: string; beforeId?: string; ftsFence?: boolean; ftsTimeoutMs?: number; startedAt?: number; scope?: "all" | "fts" | "extra" | "alternate" },
+  opts: { trigram: boolean; limit: number; afterId?: string; beforeId?: string; ftsFence?: boolean; ftsTimeoutMs?: number; startedAt?: number; scope?: "all" | "fts" | "extra" | "alternate"; steadyTimeout?: boolean },
 ): Promise<{ rows: Row[]; timing: Omit<SearchTiming, "attempt"> }> {
   // Drop filler words ("chatgpt prompts for ...") so head-term searches match.
   const dbq = searchQueryForDb(q);
@@ -293,7 +293,11 @@ async function searchBranches(
   const timing = { plan: opts.ftsFence ? "fence" as const : "walk" as const, ftsMs: 0, titleMs: 0, categoryMs: 0 };
   const budget = async () => {
     if (opts.ftsTimeoutMs == null || opts.startedAt == null) return;
-    await sql.unsafe(statementTimeoutSql(statementBudgetLeft(opts.ftsTimeoutMs, opts.startedAt)));
+    // The single-word walk gives every statement the full cap. Shrinking
+    // to the time left, then flooring at 200ms, cancelled the title scan
+    // after a walk of about 1.4s and threw that walk away.
+    const ms = opts.steadyTimeout ? opts.ftsTimeoutMs : statementBudgetLeft(opts.ftsTimeoutMs, opts.startedAt);
+    await sql.unsafe(statementTimeoutSql(ms));
   };
   const started = Date.now();
   await budget();
@@ -372,7 +376,7 @@ export async function searchPromptPage(
   sql: Sql,
   query: string,
   cursor: string | null,
-  opts: { trigram: boolean; limit?: number; ftsFence?: boolean; ftsTimeoutMs?: number; scope?: "all" | "fts" | "extra" | "alternate" },
+  opts: { trigram: boolean; limit?: number; ftsFence?: boolean; ftsTimeoutMs?: number; scope?: "all" | "fts" | "extra" | "alternate"; steadyTimeout?: boolean },
 ): Promise<PromptPage> {
   const limit = opts.limit ?? PROMPT_PAGE_SIZE;
   const q = query.trim().slice(0, 80);
@@ -380,7 +384,7 @@ export async function searchPromptPage(
   if (opts.ftsTimeoutMs != null) clampStatementTimeout(opts.ftsTimeoutMs);
   const ftsFence = opts.ftsFence === true;
   const startedAt = opts.ftsTimeoutMs != null ? Date.now() : undefined;
-  const branch = { trigram: opts.trigram, limit, ftsFence, ftsTimeoutMs: opts.ftsTimeoutMs, startedAt, scope: opts.scope };
+  const branch = { trigram: opts.trigram, limit, ftsFence, ftsTimeoutMs: opts.ftsTimeoutMs, startedAt, scope: opts.scope, steadyTimeout: opts.steadyTimeout };
   const forward = await searchBranches(sql, q, { ...branch, afterId });
   const searchTiming: SearchTiming = { ...forward.timing, attempt: 1, plan: ftsFence ? "fence" : "walk" };
   const rows = forward.rows;

@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { hasDb, sql as db } from "./db";
 import { isConnectionFailure, isStatementTimeout, isUndefinedColumn } from "./db-errors";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
-import { listCategoryPage, listChildCategories, listGroups, listPublicCategories, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, searchPasses, searchHasSupplements, mergePromptPages, exactLexemeTsquery, finishWithAlternate, clampStatementTimeout, formatSearchTiming, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
+import { listCategoryPage, listChildCategories, listGroups, listPublicCategories, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, searchPasses, searchHasSupplements, mergePromptPages, exactLexemeTsquery, finishWithAlternate, FTS_FENCE_TIMEOUT_MS, clampStatementTimeout, formatSearchTiming, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackCategoryPrompts, fallbackIsFreeOnly, fallbackListedCount, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { categoryQueryMatch } from "./search-best";
@@ -258,19 +258,39 @@ export async function searchPrompts(query: string, cursor: string | null): Promi
       trigram: state.trigram,
       ftsFence: pass.ftsFence,
       ftsTimeoutMs: pass.timeoutMs,
-      ...(single ? {} : { scope: "fts" as const }),
+      // Each statement keeps the full cap. The shared shrinking budget was
+      // cutting the title scan to 200ms and cancelling the walk.
+      ...(single ? { steadyTimeout: true } : { scope: "fts" as const }),
     }), { timeoutMs: pass.timeoutMs });
-    const leftover = () => Math.trunc(pass.timeoutMs - (Date.now() - startedAt));
-    const follow = async (scope: "extra" | "alternate", timeoutMs: number) => {
-      const extra = await timed((tx) => searchPromptPage(tx, q, cursor, {
-        trigram: state.trigram,
-        ftsFence: scope === "alternate" || pass.ftsFence,
-        ftsTimeoutMs: timeoutMs,
-        scope,
-      }), { timeoutMs });
-      page = mergePromptPages(page, extra);
-    };
-    if (!single) {
+    if (single) {
+      // The walk has returned. The other number is a new transaction with
+      // its own cap. It does not read the walk clock.
+      if (page.nextCursor == null && exactLexemeTsquery(searchQueryForDb(q))) {
+        try {
+          const extra = await timed((tx) => searchPromptPage(tx, q, cursor, {
+            trigram: state.trigram,
+            ftsFence: true,
+            ftsTimeoutMs: FTS_FENCE_TIMEOUT_MS,
+            scope: "alternate",
+            steadyTimeout: true,
+          }), { timeoutMs: FTS_FENCE_TIMEOUT_MS });
+          page = mergePromptPages(page, extra);
+        } catch (e) {
+          if (!isTimeout(e)) throw e;
+          if (page.prompts.length === 0) throw e;
+        }
+      }
+    } else {
+      const leftover = () => Math.trunc(pass.timeoutMs - (Date.now() - startedAt));
+      const follow = async (scope: "extra" | "alternate", timeoutMs: number) => {
+        const extra = await timed((tx) => searchPromptPage(tx, q, cursor, {
+          trigram: state.trigram,
+          ftsFence: scope === "alternate" || pass.ftsFence,
+          ftsTimeoutMs: timeoutMs,
+          scope,
+        }), { timeoutMs });
+        page = mergePromptPages(page, extra);
+      };
       const extraBudget = leftover();
       if (extraBudget >= 200 && searchHasSupplements(q, state.trigram)) {
         try {
@@ -279,21 +299,18 @@ export async function searchPrompts(query: string, cursor: string | null): Promi
           if (!isTimeout(e)) throw e;
         }
       }
+      const altBudget = leftover();
+      page = await finishWithAlternate(page, {
+        altBudget,
+        hasAlternate: exactLexemeTsquery(searchQueryForDb(q)) != null,
+        isTimeout,
+        runAlternate: async () => {
+          await follow("alternate", altBudget);
+          return page;
+        },
+        merge: (_kept, extra) => extra,
+      });
     }
-    // The prefix page is already back. The other number runs only when that
-    // page is not full. An empty page whose addition times out, or has no
-    // time left, throws so the fence retry gets its own budget.
-    const altBudget = leftover();
-    page = await finishWithAlternate(page, {
-      altBudget,
-      hasAlternate: exactLexemeTsquery(searchQueryForDb(q)) != null,
-      isTimeout,
-      runAlternate: async () => {
-        await follow("alternate", altBudget);
-        return page;
-      },
-      merge: (_page, extra) => extra,
-    });
     if (!page.searchTiming) return page;
     const searchTiming = { ...page.searchTiming, attempt: pass.attempt, plan: pass.ftsFence ? "fence" as const : "walk" as const };
     // One line, no query text. Vercel runtime logs and the page attribute

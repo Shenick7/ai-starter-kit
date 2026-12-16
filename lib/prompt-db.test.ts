@@ -282,6 +282,19 @@ test("public category feed lists complete categories only, ordered by slug", asy
   assert.equal(queries[0].values.includes(24), true);
 });
 
+test("a single-word walk gives every statement the full cap", async () => {
+  const { sql, queries, unsafeCalls } = mockSql([searchRow]);
+  await searchPromptPage(sql, "florists", null, { trigram: true, ftsFence: false, ftsTimeoutMs: 1600, steadyTimeout: true });
+  const caps = unsafeCalls
+    .filter((call) => call.startsWith("set local statement_timeout"))
+    .map((call) => Number(call.match(/(\d+)ms/)?.[1]));
+  assert.ok(caps.length >= 2);
+  assert.ok(caps.every((ms) => ms === 1600));
+  assert.equal(queries.some((q) => q.values.includes("florists:*")), true);
+  assert.equal(queries.some((q) => q.values.includes("(florists:* | florist)")), false);
+  assert.equal(queries.some((q) => q.values.includes("%florists%")), true);
+});
+
 test("an empty prefix whose other-number query times out runs the fence retry", async () => {
   const timeout = statementTimeoutError();
   const empty = { prompts: [] as string[], nextCursor: null as string | null };
