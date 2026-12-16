@@ -31,8 +31,8 @@ const cachedPromptSearch = unstable_cache(
   // recovers. Throwing keeps failures out of the cache; the page catches
   // and renders the same "took too long" state.
   (q: string) => rejectFailedSearch(searchPrompts(q, null)),
-  // v4 drops pages cached before the prefix query stopped being replaced.
-  ["prompt-search-v4"],
+  // v5 drops the notes-app page cached from the id walk.
+  ["prompt-search-v5"],
   { revalidate: 300, tags: ["prompt-search"] },
 );
 
