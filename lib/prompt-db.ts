@@ -339,8 +339,8 @@ export async function countRetiredPrompts(sql: Sql): Promise<number | null> {
  * Null is unknown, not zero.
  */
 export async function countCategoriesWithLivePrompts(sql: Sql): Promise<number | null> {
-  const visible = visibleOnly(sql, "prompt_categories", await hiddenColumnAvailable(sql));
   try {
+    const visible = visibleOnly(sql, "prompt_categories", await hiddenColumnAvailable(sql));
     const rows = await sql.begin(async (tx) => {
       await tx.unsafe("set local statement_timeout = '5s'");
       return await tx<{ n: number }[]>`
