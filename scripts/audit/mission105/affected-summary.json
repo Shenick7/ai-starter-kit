@@ -1,0 +1,1819 @@
+{
+ "basis": "11 Dec 2026 offline corpus, category-local, LSH candidates + exact Jaccard >=0.50, lower bound",
+ "categories_with_pairs50": 1082,
+ "categories_zero_pairs50": 9119,
+ "total_rows_audited": 10456025,
+ "unique_affected_rows_total": 858115,
+ "affected_share_of_audited_rows": 0.082069,
+ "pairs50_total_recomputed": 15225259,
+ "pairs50_total_original": 15225259,
+ "mismatched_categories": 0,
+ "categories_all_1025_affected": 0,
+ "categories_ge_1000_affected": 291,
+ "categories_ge_500_affected": 869,
+ "elapsed_s": 441.3,
+ "worst100_by_pairs50_with_affected": [
+  {
+   "slug": "bike-taxi",
+   "rows": 1025,
+   "pairs50_recomputed": 197793,
+   "pairs50_original": 197793,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "passwords",
+   "rows": 1025,
+   "pairs50_recomputed": 104513,
+   "pairs50_original": 104513,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "cybersecurity",
+   "rows": 1025,
+   "pairs50_recomputed": 104232,
+   "pairs50_original": 104232,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "internet-basics",
+   "rows": 1025,
+   "pairs50_recomputed": 102111,
+   "pairs50_original": 102111,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "mocktails",
+   "rows": 1025,
+   "pairs50_recomputed": 95275,
+   "pairs50_original": 95275,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "kashi",
+   "rows": 1025,
+   "pairs50_recomputed": 75730,
+   "pairs50_original": 75730,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "sabarimala",
+   "rows": 1025,
+   "pairs50_recomputed": 70243,
+   "pairs50_original": 70243,
+   "match": true,
+   "affected_rows": 998,
+   "affected_share": 0.9737
+  },
+  {
+   "slug": "wifi",
+   "rows": 1025,
+   "pairs50_recomputed": 66713,
+   "pairs50_original": 66713,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "vehicle-fitness",
+   "rows": 1025,
+   "pairs50_recomputed": 57834,
+   "pairs50_original": 57834,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "pollution-certificate",
+   "rows": 1025,
+   "pairs50_recomputed": 56879,
+   "pairs50_original": 56879,
+   "match": true,
+   "affected_rows": 990,
+   "affected_share": 0.9659
+  },
+  {
+   "slug": "spirituality",
+   "rows": 1025,
+   "pairs50_recomputed": 55681,
+   "pairs50_original": 55681,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "saving-money",
+   "rows": 1025,
+   "pairs50_recomputed": 54347,
+   "pairs50_original": 54347,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "insurance",
+   "rows": 1025,
+   "pairs50_recomputed": 53925,
+   "pairs50_original": 53925,
+   "match": true,
+   "affected_rows": 997,
+   "affected_share": 0.9727
+  },
+  {
+   "slug": "tigers",
+   "rows": 1025,
+   "pairs50_recomputed": 53572,
+   "pairs50_original": 53572,
+   "match": true,
+   "affected_rows": 993,
+   "affected_share": 0.9688
+  },
+  {
+   "slug": "naga-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 52025,
+   "pairs50_original": 52025,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "konkan-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 52024,
+   "pairs50_original": 52024,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "carpentry",
+   "rows": 1025,
+   "pairs50_recomputed": 52012,
+   "pairs50_original": 52012,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "electrical-work",
+   "rows": 1025,
+   "pairs50_recomputed": 52007,
+   "pairs50_original": 52007,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "franchise",
+   "rows": 1025,
+   "pairs50_recomputed": 52002,
+   "pairs50_original": 52002,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "import-export",
+   "rows": 1025,
+   "pairs50_recomputed": 51988,
+   "pairs50_original": 51988,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "juggling",
+   "rows": 1025,
+   "pairs50_recomputed": 51838,
+   "pairs50_original": 51838,
+   "match": true,
+   "affected_rows": 998,
+   "affected_share": 0.9737
+  },
+  {
+   "slug": "astronomy",
+   "rows": 1025,
+   "pairs50_recomputed": 51718,
+   "pairs50_original": 51718,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "car-pooling",
+   "rows": 1025,
+   "pairs50_recomputed": 51635,
+   "pairs50_original": 51635,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "zumba",
+   "rows": 1025,
+   "pairs50_recomputed": 51603,
+   "pairs50_original": 51603,
+   "match": true,
+   "affected_rows": 998,
+   "affected_share": 0.9737
+  },
+  {
+   "slug": "guitar",
+   "rows": 1025,
+   "pairs50_recomputed": 51150,
+   "pairs50_original": 51150,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "pan-card",
+   "rows": 1025,
+   "pairs50_recomputed": 50682,
+   "pairs50_original": 50682,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "meditation",
+   "rows": 1025,
+   "pairs50_recomputed": 50253,
+   "pairs50_original": 50253,
+   "match": true,
+   "affected_rows": 989,
+   "affected_share": 0.9649
+  },
+  {
+   "slug": "grandparents",
+   "rows": 1025,
+   "pairs50_recomputed": 49672,
+   "pairs50_original": 49672,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "christmas",
+   "rows": 1025,
+   "pairs50_recomputed": 49599,
+   "pairs50_original": 49599,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "adoption",
+   "rows": 1025,
+   "pairs50_recomputed": 49397,
+   "pairs50_original": 49397,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "elephants",
+   "rows": 1025,
+   "pairs50_recomputed": 47966,
+   "pairs50_original": 47966,
+   "match": true,
+   "affected_rows": 991,
+   "affected_share": 0.9668
+  },
+  {
+   "slug": "lego-building",
+   "rows": 1025,
+   "pairs50_recomputed": 47232,
+   "pairs50_original": 47232,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "miniature-art",
+   "rows": 1025,
+   "pairs50_recomputed": 47075,
+   "pairs50_original": 47075,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "eye-donation",
+   "rows": 1025,
+   "pairs50_recomputed": 44525,
+   "pairs50_original": 44525,
+   "match": true,
+   "affected_rows": 998,
+   "affected_share": 0.9737
+  },
+  {
+   "slug": "hair-donation",
+   "rows": 1025,
+   "pairs50_recomputed": 44349,
+   "pairs50_original": 44349,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "pune-travel",
+   "rows": 1025,
+   "pairs50_recomputed": 44029,
+   "pairs50_original": 44029,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "innovation",
+   "rows": 1025,
+   "pairs50_recomputed": 43254,
+   "pairs50_original": 43254,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "trekking",
+   "rows": 1025,
+   "pairs50_recomputed": 43229,
+   "pairs50_original": 43229,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "geography",
+   "rows": 1025,
+   "pairs50_recomputed": 43214,
+   "pairs50_original": 43214,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "sleep",
+   "rows": 1025,
+   "pairs50_recomputed": 43167,
+   "pairs50_original": 43167,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "camping",
+   "rows": 1025,
+   "pairs50_recomputed": 43153,
+   "pairs50_original": 43153,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "diabetes",
+   "rows": 1025,
+   "pairs50_recomputed": 43152,
+   "pairs50_original": 43152,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "road-trips",
+   "rows": 1025,
+   "pairs50_recomputed": 43060,
+   "pairs50_original": 43060,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "startup",
+   "rows": 1025,
+   "pairs50_recomputed": 43003,
+   "pairs50_original": 43003,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "siblings",
+   "rows": 1025,
+   "pairs50_recomputed": 42829,
+   "pairs50_original": 42829,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "civics",
+   "rows": 1025,
+   "pairs50_recomputed": 42828,
+   "pairs50_original": 42828,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "friendship",
+   "rows": 1025,
+   "pairs50_recomputed": 42789,
+   "pairs50_original": 42789,
+   "match": true,
+   "affected_rows": 997,
+   "affected_share": 0.9727
+  },
+  {
+   "slug": "holi",
+   "rows": 1025,
+   "pairs50_recomputed": 42590,
+   "pairs50_original": 42590,
+   "match": true,
+   "affected_rows": 993,
+   "affected_share": 0.9688
+  },
+  {
+   "slug": "mathura-vrindavan",
+   "rows": 1025,
+   "pairs50_recomputed": 42573,
+   "pairs50_original": 42573,
+   "match": true,
+   "affected_rows": 993,
+   "affected_share": 0.9688
+  },
+  {
+   "slug": "ayodhya",
+   "rows": 1025,
+   "pairs50_recomputed": 42547,
+   "pairs50_original": 42547,
+   "match": true,
+   "affected_rows": 993,
+   "affected_share": 0.9688
+  },
+  {
+   "slug": "hyderabadi-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 41845,
+   "pairs50_original": 41845,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "awadhi-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 41329,
+   "pairs50_original": 41329,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "ahmedabad-travel",
+   "rows": 1025,
+   "pairs50_recomputed": 41108,
+   "pairs50_original": 41108,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "zoom",
+   "rows": 1025,
+   "pairs50_recomputed": 40943,
+   "pairs50_original": 40943,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "instagram",
+   "rows": 1025,
+   "pairs50_recomputed": 40189,
+   "pairs50_original": 40189,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "moving-house",
+   "rows": 1025,
+   "pairs50_recomputed": 39865,
+   "pairs50_original": 39865,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "assamese-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 39734,
+   "pairs50_original": 39734,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "child-health",
+   "rows": 1025,
+   "pairs50_recomputed": 39620,
+   "pairs50_original": 39620,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "mutual-funds",
+   "rows": 1025,
+   "pairs50_recomputed": 39488,
+   "pairs50_original": 39488,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "eye-care",
+   "rows": 1025,
+   "pairs50_recomputed": 39446,
+   "pairs50_original": 39446,
+   "match": true,
+   "affected_rows": 998,
+   "affected_share": 0.9737
+  },
+  {
+   "slug": "pool",
+   "rows": 1025,
+   "pairs50_recomputed": 39227,
+   "pairs50_original": 39227,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "darts",
+   "rows": 1025,
+   "pairs50_recomputed": 39151,
+   "pairs50_original": 39151,
+   "match": true,
+   "affected_rows": 994,
+   "affected_share": 0.9698
+  },
+  {
+   "slug": "fixed-deposits",
+   "rows": 1025,
+   "pairs50_recomputed": 38570,
+   "pairs50_original": 38570,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "invitation-designs",
+   "rows": 1025,
+   "pairs50_recomputed": 38562,
+   "pairs50_original": 38562,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "upi-payments",
+   "rows": 1025,
+   "pairs50_recomputed": 37717,
+   "pairs50_original": 37717,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "spanish-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 36988,
+   "pairs50_original": 36988,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "french-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 36977,
+   "pairs50_original": 36977,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "phad-painting",
+   "rows": 1025,
+   "pairs50_recomputed": 36891,
+   "pairs50_original": 36891,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "beaches",
+   "rows": 1025,
+   "pairs50_recomputed": 36765,
+   "pairs50_original": 36765,
+   "match": true,
+   "affected_rows": 955,
+   "affected_share": 0.9317
+  },
+  {
+   "slug": "gond-art",
+   "rows": 1025,
+   "pairs50_recomputed": 36713,
+   "pairs50_original": 36713,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "road-signs",
+   "rows": 1025,
+   "pairs50_recomputed": 36623,
+   "pairs50_original": 36623,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "dinner-ideas",
+   "rows": 1025,
+   "pairs50_recomputed": 36610,
+   "pairs50_original": 36610,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "party-food",
+   "rows": 1025,
+   "pairs50_recomputed": 36507,
+   "pairs50_original": 36507,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "sri-lanka-travel",
+   "rows": 1025,
+   "pairs50_recomputed": 36496,
+   "pairs50_original": 36496,
+   "match": true,
+   "affected_rows": 991,
+   "affected_share": 0.9668
+  },
+  {
+   "slug": "vietnam-travel",
+   "rows": 1025,
+   "pairs50_recomputed": 36396,
+   "pairs50_original": 36396,
+   "match": true,
+   "affected_rows": 991,
+   "affected_share": 0.9668
+  },
+  {
+   "slug": "supplements",
+   "rows": 1025,
+   "pairs50_recomputed": 36141,
+   "pairs50_original": 36141,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "rti",
+   "rows": 1025,
+   "pairs50_recomputed": 35987,
+   "pairs50_original": 35987,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "bihari-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 35928,
+   "pairs50_original": 35928,
+   "match": true,
+   "affected_rows": 970,
+   "affected_share": 0.9463
+  },
+  {
+   "slug": "telegram",
+   "rows": 1025,
+   "pairs50_recomputed": 35492,
+   "pairs50_original": 35492,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "joint-family",
+   "rows": 1025,
+   "pairs50_recomputed": 35487,
+   "pairs50_original": 35487,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "live-in",
+   "rows": 1025,
+   "pairs50_recomputed": 35248,
+   "pairs50_original": 35248,
+   "match": true,
+   "affected_rows": 997,
+   "affected_share": 0.9727
+  },
+  {
+   "slug": "photo-editing",
+   "rows": 1025,
+   "pairs50_recomputed": 34991,
+   "pairs50_original": 34991,
+   "match": true,
+   "affected_rows": 995,
+   "affected_share": 0.9707
+  },
+  {
+   "slug": "report-writing",
+   "rows": 1025,
+   "pairs50_recomputed": 34509,
+   "pairs50_original": 34509,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "ice-skating",
+   "rows": 1025,
+   "pairs50_recomputed": 34506,
+   "pairs50_original": 34506,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "surfing",
+   "rows": 1025,
+   "pairs50_recomputed": 34475,
+   "pairs50_original": 34475,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "paneer",
+   "rows": 1025,
+   "pairs50_recomputed": 34473,
+   "pairs50_original": 34473,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "diorama",
+   "rows": 1025,
+   "pairs50_recomputed": 34466,
+   "pairs50_original": 34466,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "eggs",
+   "rows": 1025,
+   "pairs50_recomputed": 34464,
+   "pairs50_original": 34464,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "maharashtrian-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 34458,
+   "pairs50_original": 34458,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "deserts",
+   "rows": 1025,
+   "pairs50_recomputed": 34456,
+   "pairs50_original": 34456,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "bullet-journal",
+   "rows": 1025,
+   "pairs50_recomputed": 34432,
+   "pairs50_original": 34432,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "scooter",
+   "rows": 1025,
+   "pairs50_recomputed": 34425,
+   "pairs50_original": 34425,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "cng",
+   "rows": 1025,
+   "pairs50_recomputed": 34424,
+   "pairs50_original": 34424,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "bridal-shower",
+   "rows": 1025,
+   "pairs50_recomputed": 34420,
+   "pairs50_original": 34420,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "chaat",
+   "rows": 1025,
+   "pairs50_recomputed": 34415,
+   "pairs50_original": 34415,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "goan-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 34413,
+   "pairs50_original": 34413,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "canva",
+   "rows": 1025,
+   "pairs50_recomputed": 34389,
+   "pairs50_original": 34389,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "bachelor-party",
+   "rows": 1025,
+   "pairs50_recomputed": 34376,
+   "pairs50_original": 34376,
+   "match": true,
+   "affected_rows": 999,
+   "affected_share": 0.9746
+  },
+  {
+   "slug": "child-dental",
+   "rows": 1025,
+   "pairs50_recomputed": 34360,
+   "pairs50_original": 34360,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "google-sheets",
+   "rows": 1025,
+   "pairs50_recomputed": 34357,
+   "pairs50_original": 34357,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  }
+ ],
+ "worst100_by_affected_rows": [
+  {
+   "slug": "bike-taxi",
+   "rows": 1025,
+   "pairs50_recomputed": 197793,
+   "pairs50_original": 197793,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "passwords",
+   "rows": 1025,
+   "pairs50_recomputed": 104513,
+   "pairs50_original": 104513,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "cybersecurity",
+   "rows": 1025,
+   "pairs50_recomputed": 104232,
+   "pairs50_original": 104232,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "internet-basics",
+   "rows": 1025,
+   "pairs50_recomputed": 102111,
+   "pairs50_original": 102111,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "mocktails",
+   "rows": 1025,
+   "pairs50_recomputed": 95275,
+   "pairs50_original": 95275,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "wifi",
+   "rows": 1025,
+   "pairs50_recomputed": 66713,
+   "pairs50_original": 66713,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "vehicle-fitness",
+   "rows": 1025,
+   "pairs50_recomputed": 57834,
+   "pairs50_original": 57834,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "spirituality",
+   "rows": 1025,
+   "pairs50_recomputed": 55681,
+   "pairs50_original": 55681,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "saving-money",
+   "rows": 1025,
+   "pairs50_recomputed": 54347,
+   "pairs50_original": 54347,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "konkan-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 52024,
+   "pairs50_original": 52024,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "carpentry",
+   "rows": 1025,
+   "pairs50_recomputed": 52012,
+   "pairs50_original": 52012,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "electrical-work",
+   "rows": 1025,
+   "pairs50_recomputed": 52007,
+   "pairs50_original": 52007,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "franchise",
+   "rows": 1025,
+   "pairs50_recomputed": 52002,
+   "pairs50_original": 52002,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "import-export",
+   "rows": 1025,
+   "pairs50_recomputed": 51988,
+   "pairs50_original": 51988,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "astronomy",
+   "rows": 1025,
+   "pairs50_recomputed": 51718,
+   "pairs50_original": 51718,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "car-pooling",
+   "rows": 1025,
+   "pairs50_recomputed": 51635,
+   "pairs50_original": 51635,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "guitar",
+   "rows": 1025,
+   "pairs50_recomputed": 51150,
+   "pairs50_original": 51150,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "pan-card",
+   "rows": 1025,
+   "pairs50_recomputed": 50682,
+   "pairs50_original": 50682,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "christmas",
+   "rows": 1025,
+   "pairs50_recomputed": 49599,
+   "pairs50_original": 49599,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "lego-building",
+   "rows": 1025,
+   "pairs50_recomputed": 47232,
+   "pairs50_original": 47232,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "miniature-art",
+   "rows": 1025,
+   "pairs50_recomputed": 47075,
+   "pairs50_original": 47075,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "pune-travel",
+   "rows": 1025,
+   "pairs50_recomputed": 44029,
+   "pairs50_original": 44029,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "innovation",
+   "rows": 1025,
+   "pairs50_recomputed": 43254,
+   "pairs50_original": 43254,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "trekking",
+   "rows": 1025,
+   "pairs50_recomputed": 43229,
+   "pairs50_original": 43229,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "geography",
+   "rows": 1025,
+   "pairs50_recomputed": 43214,
+   "pairs50_original": 43214,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "sleep",
+   "rows": 1025,
+   "pairs50_recomputed": 43167,
+   "pairs50_original": 43167,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "camping",
+   "rows": 1025,
+   "pairs50_recomputed": 43153,
+   "pairs50_original": 43153,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "diabetes",
+   "rows": 1025,
+   "pairs50_recomputed": 43152,
+   "pairs50_original": 43152,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "siblings",
+   "rows": 1025,
+   "pairs50_recomputed": 42829,
+   "pairs50_original": 42829,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "hyderabadi-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 41845,
+   "pairs50_original": 41845,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "awadhi-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 41329,
+   "pairs50_original": 41329,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "ahmedabad-travel",
+   "rows": 1025,
+   "pairs50_recomputed": 41108,
+   "pairs50_original": 41108,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "zoom",
+   "rows": 1025,
+   "pairs50_recomputed": 40943,
+   "pairs50_original": 40943,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "moving-house",
+   "rows": 1025,
+   "pairs50_recomputed": 39865,
+   "pairs50_original": 39865,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "assamese-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 39734,
+   "pairs50_original": 39734,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "child-health",
+   "rows": 1025,
+   "pairs50_recomputed": 39620,
+   "pairs50_original": 39620,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "mutual-funds",
+   "rows": 1025,
+   "pairs50_recomputed": 39488,
+   "pairs50_original": 39488,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "pool",
+   "rows": 1025,
+   "pairs50_recomputed": 39227,
+   "pairs50_original": 39227,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "fixed-deposits",
+   "rows": 1025,
+   "pairs50_recomputed": 38570,
+   "pairs50_original": 38570,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "invitation-designs",
+   "rows": 1025,
+   "pairs50_recomputed": 38562,
+   "pairs50_original": 38562,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "spanish-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 36988,
+   "pairs50_original": 36988,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "french-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 36977,
+   "pairs50_original": 36977,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "phad-painting",
+   "rows": 1025,
+   "pairs50_recomputed": 36891,
+   "pairs50_original": 36891,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "gond-art",
+   "rows": 1025,
+   "pairs50_recomputed": 36713,
+   "pairs50_original": 36713,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "road-signs",
+   "rows": 1025,
+   "pairs50_recomputed": 36623,
+   "pairs50_original": 36623,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "dinner-ideas",
+   "rows": 1025,
+   "pairs50_recomputed": 36610,
+   "pairs50_original": 36610,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "party-food",
+   "rows": 1025,
+   "pairs50_recomputed": 36507,
+   "pairs50_original": 36507,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "supplements",
+   "rows": 1025,
+   "pairs50_recomputed": 36141,
+   "pairs50_original": 36141,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "rti",
+   "rows": 1025,
+   "pairs50_recomputed": 35987,
+   "pairs50_original": 35987,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "telegram",
+   "rows": 1025,
+   "pairs50_recomputed": 35492,
+   "pairs50_original": 35492,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "report-writing",
+   "rows": 1025,
+   "pairs50_recomputed": 34509,
+   "pairs50_original": 34509,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "ice-skating",
+   "rows": 1025,
+   "pairs50_recomputed": 34506,
+   "pairs50_original": 34506,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "surfing",
+   "rows": 1025,
+   "pairs50_recomputed": 34475,
+   "pairs50_original": 34475,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "paneer",
+   "rows": 1025,
+   "pairs50_recomputed": 34473,
+   "pairs50_original": 34473,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "diorama",
+   "rows": 1025,
+   "pairs50_recomputed": 34466,
+   "pairs50_original": 34466,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "eggs",
+   "rows": 1025,
+   "pairs50_recomputed": 34464,
+   "pairs50_original": 34464,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "maharashtrian-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 34458,
+   "pairs50_original": 34458,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "deserts",
+   "rows": 1025,
+   "pairs50_recomputed": 34456,
+   "pairs50_original": 34456,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "bullet-journal",
+   "rows": 1025,
+   "pairs50_recomputed": 34432,
+   "pairs50_original": 34432,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "scooter",
+   "rows": 1025,
+   "pairs50_recomputed": 34425,
+   "pairs50_original": 34425,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "cng",
+   "rows": 1025,
+   "pairs50_recomputed": 34424,
+   "pairs50_original": 34424,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "chaat",
+   "rows": 1025,
+   "pairs50_recomputed": 34415,
+   "pairs50_original": 34415,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "canva",
+   "rows": 1025,
+   "pairs50_recomputed": 34389,
+   "pairs50_original": 34389,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "child-dental",
+   "rows": 1025,
+   "pairs50_recomputed": 34360,
+   "pairs50_original": 34360,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "google-sheets",
+   "rows": 1025,
+   "pairs50_recomputed": 34357,
+   "pairs50_original": 34357,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "colleagues",
+   "rows": 1025,
+   "pairs50_recomputed": 34287,
+   "pairs50_original": 34287,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "child-speech",
+   "rows": 1025,
+   "pairs50_recomputed": 34278,
+   "pairs50_original": 34278,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "hra",
+   "rows": 1025,
+   "pairs50_recomputed": 34257,
+   "pairs50_original": 34257,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "orchids",
+   "rows": 1025,
+   "pairs50_recomputed": 34190,
+   "pairs50_original": 34190,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "tamil",
+   "rows": 1025,
+   "pairs50_recomputed": 34187,
+   "pairs50_original": 34187,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "family-traditions",
+   "rows": 1025,
+   "pairs50_recomputed": 34097,
+   "pairs50_original": 34097,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "learner-licence",
+   "rows": 1025,
+   "pairs50_recomputed": 34052,
+   "pairs50_original": 34052,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "family-stories",
+   "rows": 1025,
+   "pairs50_recomputed": 34038,
+   "pairs50_original": 34038,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "chemistry-experiments",
+   "rows": 1025,
+   "pairs50_recomputed": 34016,
+   "pairs50_original": 34016,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "international-driving",
+   "rows": 1025,
+   "pairs50_recomputed": 34011,
+   "pairs50_original": 34011,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "volcanoes",
+   "rows": 1025,
+   "pairs50_recomputed": 32525,
+   "pairs50_original": 32525,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "consumer-rights",
+   "rows": 1025,
+   "pairs50_recomputed": 32469,
+   "pairs50_original": 32469,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "seasons",
+   "rows": 1025,
+   "pairs50_recomputed": 32387,
+   "pairs50_original": 32387,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "child-manners",
+   "rows": 1025,
+   "pairs50_recomputed": 32047,
+   "pairs50_original": 32047,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "andaman-travel",
+   "rows": 1025,
+   "pairs50_recomputed": 31365,
+   "pairs50_original": 31365,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "security",
+   "rows": 1025,
+   "pairs50_recomputed": 31202,
+   "pairs50_original": 31202,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "protein",
+   "rows": 1025,
+   "pairs50_recomputed": 30825,
+   "pairs50_original": 30825,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "false-ceiling",
+   "rows": 1025,
+   "pairs50_recomputed": 30803,
+   "pairs50_original": 30803,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "traffic-rules",
+   "rows": 1025,
+   "pairs50_recomputed": 30361,
+   "pairs50_original": 30361,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "turkish-cuisine",
+   "rows": 1025,
+   "pairs50_recomputed": 30061,
+   "pairs50_original": 30061,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "fasting-food",
+   "rows": 1025,
+   "pairs50_recomputed": 29878,
+   "pairs50_original": 29878,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "child-confidence",
+   "rows": 1025,
+   "pairs50_recomputed": 29532,
+   "pairs50_original": 29532,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "bhai-dooj",
+   "rows": 1025,
+   "pairs50_recomputed": 29379,
+   "pairs50_original": 29379,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "bike-mechanic",
+   "rows": 1025,
+   "pairs50_recomputed": 29313,
+   "pairs50_original": 29313,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "thank-you-card-designs",
+   "rows": 1025,
+   "pairs50_recomputed": 29269,
+   "pairs50_original": 29269,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "guru-purnima",
+   "rows": 1025,
+   "pairs50_recomputed": 27828,
+   "pairs50_original": 27828,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "curries",
+   "rows": 1025,
+   "pairs50_recomputed": 27276,
+   "pairs50_original": 27276,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "workplace-ethics",
+   "rows": 1025,
+   "pairs50_recomputed": 26950,
+   "pairs50_original": 26950,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "vaishno-devi",
+   "rows": 1025,
+   "pairs50_recomputed": 26844,
+   "pairs50_original": 26844,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "terrace-garden",
+   "rows": 1025,
+   "pairs50_recomputed": 26766,
+   "pairs50_original": 26766,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "co-parenting",
+   "rows": 1025,
+   "pairs50_recomputed": 26681,
+   "pairs50_original": 26681,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "balcony-garden",
+   "rows": 1025,
+   "pairs50_recomputed": 26033,
+   "pairs50_original": 26033,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "mysore-travel",
+   "rows": 1025,
+   "pairs50_recomputed": 25729,
+   "pairs50_original": 25729,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "pest-control",
+   "rows": 1025,
+   "pairs50_recomputed": 25641,
+   "pairs50_original": 25641,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  },
+  {
+   "slug": "comic-making",
+   "rows": 1025,
+   "pairs50_recomputed": 25425,
+   "pairs50_original": 25425,
+   "match": true,
+   "affected_rows": 1000,
+   "affected_share": 0.9756
+  }
+ ]
+}
