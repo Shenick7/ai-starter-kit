@@ -151,7 +151,7 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
             </div>
           )}
           {(promptHits?.failed || moreHits.length === 0) && anyOther ? null : <h2 className="sec">{bestHits.length > 0 ? "More prompts" : "Prompts"}</h2>}
-          {promptHits?.failed ? <p className="note err">That search took too long. Try fewer or more specific words.</p> : (
+          {promptHits?.failed ? (anyOther ? null : <p className="note err">That search took too long. Try fewer or more specific words.</p>) : (
             <>
               {moreHits.length > 0 ? <p className="muted" style={{ fontSize: 14 }}>Showing {moreHits.length} matching prompts</p> : null}
               {promptHits && moreHits.length === 0 ? anyOther ? null : <p>No prompts match that yet. Try another word, or <Link href="/prompts">browse a group</Link>.</p> : (

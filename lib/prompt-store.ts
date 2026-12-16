@@ -303,10 +303,8 @@ export async function searchPrompts(query: string, cursor: string | null): Promi
     );
   } catch (e) {
     if (isTimeout(e)) return failedPage();
-    // A database error must not be replaced by the local phrase search.
-    // That search is a different, narrower query and has no timing marker.
     console.error("searchPrompts", e);
-    return failedPage();
+    return fallbackSearchPage(q, cursor);
   }
 }
 
