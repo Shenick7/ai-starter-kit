@@ -2,10 +2,11 @@
 //
 // Two failure modes, both observed live:
 // 1. A rare or zero-match term ("annaprashan", even nonsense "zzqxwkj")
-//    hits the 2500ms statement timeout on the default plan, because
-//    ORDER BY id LIMIT invites an id-ordered scan that filters row by row
-//    and only exits early when matches are plentiful. Retrying once with
-//    bitmap scans forced lets the GIN/trigram indexes answer first.
+//    hits the statement timeout on an id-ordered scan, because ORDER BY id
+//    LIMIT invites a walk that filters row by row and only exits early
+//    when matches are plentiful. searchPrompts retries once on the other
+//    full-text plan (GIN lookup first, or id order). This helper only
+//    decides whether that second attempt runs.
 // 2. The search page caches results for 300s, including failures, so one
 //    timeout kept serving "That search took too long" for five minutes.
 //    Rejecting failed pages inside the cached function keeps failures out

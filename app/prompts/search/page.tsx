@@ -18,6 +18,7 @@ import ToolCard from "@/components/ToolCard";
 import { COLLECTIONS } from "@/lib/seo-collections";
 import { getPublishedCollections } from "@/lib/seo-queries";
 import { matchCollections } from "@/lib/search-query";
+import { formatSearchTiming } from "@/lib/prompt-db";
 
 const cachedCategorySearch = unstable_cache(
   (q: string) => searchBrowseCategories(q),
@@ -74,8 +75,9 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
   if (nothing && hasDb()) {
     try { await ready(); await sql()`insert into zero_result_searches (query) values (${q.toLowerCase()})`; } catch (e) { await logError("zero_search", e); }
   }
+  const searchDb = formatSearchTiming(promptHits && "searchTiming" in promptHits ? promptHits.searchTiming : undefined);
   return (
-    <div>
+    <div data-search-db={process.env.VERCEL_ENV === "production" ? undefined : searchDb}>
       <p className="crumbs"><Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link> / Search</p>
       <div className="prose">
         <h1>{searching ? `Results for “${q}”` : "Search prompts and tools"}</h1>
