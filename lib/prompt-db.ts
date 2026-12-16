@@ -85,14 +85,20 @@ function idOf(row: Row): string {
 export function toPrefixTsquery(q: string): string | null {
   const parts = q.toLowerCase().match(/[a-z0-9]+/g);
   if (!parts?.length) return null;
-  return parts.slice(0, 8).map(prefixTerm).join(" & ");
+  const terms = parts.slice(0, 8);
+  // A one-word query can add a short exact alternate (tax, note, city).
+  // Inside an AND, "note" is too common: "notes app" became note AND app:*,
+  // and app:* already matches approach, so hockey prompts matched.
+  const allowShort = terms.length === 1;
+  return terms.map((part) => prefixTerm(part, allowShort)).join(" & ");
 }
 
-function prefixTerm(part: string): string {
+function prefixTerm(part: string, allowShort: boolean): string {
   if (!/^[a-z]+$/.test(part)) return `${part}:*`;
-  const forms = searchTermForms(part);
-  if (forms.length === 1) return `${part}:*`;
-  return `(${part}:* | ${forms.slice(1).join(" | ")})`;
+  const alt = searchTermForms(part)[1];
+  if (!alt) return `${part}:*`;
+  if (!allowShort && alt.length < 5) return `${part}:*`;
+  return `(${part}:* | ${alt})`;
 }
 
 // The id walk is production's plan. Give it long enough to finish when

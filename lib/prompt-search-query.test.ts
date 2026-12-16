@@ -66,14 +66,17 @@ test("exact alternates do not prefix-match a different word", () => {
   assert.equal(queryHits(coopers!, ["non", "cooperation"]), false);
 
   const notesApp = toPrefixTsquery("notes app")!;
-  assert.equal(notesApp, "(notes:* | note) & app:*");
+  // Two words: "note" is not added. app:* is the prefix the query already had.
+  assert.equal(notesApp, "notes:* & app:*");
   assert.equal(queryHits(notesApp, ["notes", "app"]), true);
-  assert.equal(queryHits(notesApp, ["note", "app"]), true);
+  assert.equal(queryHits(notesApp, ["note", "app"]), false);
   assert.equal(queryHits(notesApp, ["approach"]), false);
+  assert.equal(queryHits(notesApp, ["note", "approach"]), false);
   assert.equal(queryHits(notesApp, ["notebook", "approach"]), false);
   assert.equal(queryHits(notesApp, ["footnote", "approach"]), false);
   assert.equal(queryHits(notesApp, ["hockey", "approach"]), false);
   assert.equal(queryHits(notesApp, ["tennis", "approach"]), false);
+  assert.equal(toPrefixTsquery("wedding speeches brothers"), "wedding:* & (speeches:* | speech) & (brothers:* | brother)");
 
   const notes = toPrefixTsquery("notes")!;
   assert.equal(notes, "(notes:* | note)");
