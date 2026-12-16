@@ -76,7 +76,7 @@ test("multi-word full-text reads the GIN index before ordering by id", async () 
   const texts = textsOf(queries);
   const fts = texts.find((t) => t.includes("search_vector"));
   assert.ok(fts);
-  assert.match(fts, /offset 0/);
+  assert.match(fts, /materialized/);
   assert.match(fts, /not retired/);
   assert.match(fts, /order by id/);
   assert.match(fts, /limit/);
@@ -91,7 +91,7 @@ test("single-word full-text keeps id order, and the title branch still sorts by 
   const texts = textsOf(queries);
   const fts = texts.find((t) => t.includes("search_vector"));
   assert.ok(fts);
-  assert.doesNotMatch(fts, /offset 0/);
+  assert.doesNotMatch(fts, /materialized/);
   assert.match(fts, /order by id/);
   assert.equal(queries.some((q) => q.values.includes("teachers:*")), true);
   const title = texts.find((t) => t.includes("ilike"));
@@ -113,7 +113,7 @@ test("a fenced page keeps the cursor bound, the complete-category filter, and th
   const fts = texts.filter((t) => t.includes("search_vector"));
   assert.ok(fts.length >= 2);
   for (const query of fts) {
-    assert.match(query, /offset 0/);
+    assert.match(query, /materialized/);
     assert.match(query, /order by id/);
     assert.match(query, /limit/);
   }

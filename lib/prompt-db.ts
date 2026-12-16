@@ -65,12 +65,11 @@ export function toPrefixTsquery(q: string): string | null {
   return parts.slice(0, 8).map((part) => `${part}:*`).join(" & ");
 }
 
-// Caps stay under the 2.5s statement limit. The first attempt is long
-// enough for a common word (matches show up immediately in id order) and
-// short enough that a rare walk can switch plans and still finish the
-// page in about a second.
-export const FTS_PRIMARY_TIMEOUT_MS = 1000;
-export const FTS_RETRY_TIMEOUT_MS = 1200;
+// Caps stay under the 2.5s statement limit. The first attempt is the GIN
+// lookup. A very common word that cannot be sorted in that time falls
+// back to the id-ordered plan, which stops after 51 early matches.
+export const FTS_PRIMARY_TIMEOUT_MS = 1500;
+export const FTS_RETRY_TIMEOUT_MS = 1000;
 const STATEMENT_CAP_MS = 2500;
 
 function statementTimeoutSql(ms: number): string {
@@ -87,16 +86,16 @@ function statementTimeoutSql(ms: number): string {
 // "prompts for teachers" is already the single word "teachers" here,
 // because searchQueryForDb has dropped the filler words.
 //
-// The fenced plan reads matches from the GIN index first. OFFSET 0
-// keeps that lookup from being flattened into the id order. It is fast
-// for a small match list and slow for a huge one, so a multi-word AND
-// (small intersection) starts there, and a single word starts on the id
-// order. The timeout retry uses the other plan. It does not turn index
-// scans off.
+// The fenced plan is a MATERIALIZED CTE, so the GIN lookup cannot be
+// flattened into that id walk. It is fast for a small match list (a rare
+// word, or a multi-word AND) and slow for a huge one. Every query starts
+// there. The timeout retry is the id-ordered plan, which stops after 51
+// early matches when the word is very common. The retry does not turn
+// index scans off.
 export function fullTextSearchPlan(dbq: string, attempt: 1 | 2): { ftsFence: boolean; timeoutMs: number } {
-  const multi = (toPrefixTsquery(dbq) ?? "").includes(" & ");
-  if (attempt === 1) return { ftsFence: multi, timeoutMs: FTS_PRIMARY_TIMEOUT_MS };
-  return { ftsFence: !multi, timeoutMs: FTS_RETRY_TIMEOUT_MS };
+  void dbq;
+  if (attempt === 1) return { ftsFence: true, timeoutMs: FTS_PRIMARY_TIMEOUT_MS };
+  return { ftsFence: false, timeoutMs: FTS_RETRY_TIMEOUT_MS };
 }
 
 // The trigram title branch matches the typed phrase as a substring of a
@@ -192,11 +191,11 @@ async function searchBranches(
     // the cursor bound stay outside the fence so they don't pull the
     // planner back onto prompts_pkey.
     batches.push(await sql<Row[]>`
-      select ${sql.unsafe(COLS)} from (
+      with matches as materialized (
         select ${sql.unsafe(COLS)} from prompts
         where not retired and search_vector @@ to_tsquery('simple', ${tsquery})
-        offset 0
-      ) s
+      )
+      select ${sql.unsafe(COLS)} from matches
       where ${complete} ${bound}
       order by id ${direction}
       limit ${take}

@@ -44,21 +44,15 @@ test("head terms are one word before the title branch is chosen", () => {
   assert.equal(useTitleBranch(searchQueryForDb("diwali poster"), true), false);
 });
 
-test("single-word full-text stays id-ordered and retries through the GIN fence", () => {
-  assert.deepEqual(fullTextSearchPlan("teachers", 1), { ftsFence: false, timeoutMs: FTS_PRIMARY_TIMEOUT_MS });
-  assert.deepEqual(fullTextSearchPlan("moms", 2), { ftsFence: true, timeoutMs: FTS_RETRY_TIMEOUT_MS });
-  assert.equal(fullTextSearchPlan(searchQueryForDb("prompts for teachers"), 1).ftsFence, false);
-  assert.equal(fullTextSearchPlan(searchQueryForDb("ai prompts for students"), 1).ftsFence, false);
-  assert.equal(fullTextSearchPlan(searchQueryForDb("ai prompts for teachers"), 2).ftsFence, true);
-  assert.ok(FTS_PRIMARY_TIMEOUT_MS <= 2500);
-  assert.ok(FTS_RETRY_TIMEOUT_MS <= 2500);
-  assert.ok(FTS_PRIMARY_TIMEOUT_MS < 2500);
-});
-
-test("multi-word full-text uses the GIN fence first and falls back to id order", () => {
+test("full-text starts on the GIN fence and retries in id order", () => {
+  assert.deepEqual(fullTextSearchPlan("teachers", 1), { ftsFence: true, timeoutMs: FTS_PRIMARY_TIMEOUT_MS });
+  assert.deepEqual(fullTextSearchPlan("moms", 2), { ftsFence: false, timeoutMs: FTS_RETRY_TIMEOUT_MS });
+  assert.equal(fullTextSearchPlan(searchQueryForDb("prompts for teachers"), 1).ftsFence, true);
   assert.equal(fullTextSearchPlan("diwali poster", 1).ftsFence, true);
   assert.equal(fullTextSearchPlan("diwali poster", 2).ftsFence, false);
   assert.equal(fullTextSearchPlan(searchQueryForDb("social media captions"), 1).ftsFence, true);
-  assert.equal(fullTextSearchPlan(searchQueryForDb("email to my boss"), 1).ftsFence, true);
-  assert.equal(fullTextSearchPlan("!!!", 1).ftsFence, false);
+  assert.equal(fullTextSearchPlan(searchQueryForDb("email to my boss"), 2).ftsFence, false);
+  assert.ok(FTS_PRIMARY_TIMEOUT_MS <= 2500);
+  assert.ok(FTS_RETRY_TIMEOUT_MS <= 2500);
+  assert.ok(FTS_PRIMARY_TIMEOUT_MS < 2500);
 });
