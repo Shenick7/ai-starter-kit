@@ -101,10 +101,11 @@ test("single-word full-text keeps id order, and the title branch still sorts by 
   assert.match(title, /is_free/);
   assert.match(title, /not retired/);
   assert.equal(queries.some((q) => q.values.includes("%teachers%")), true);
-  assert.deepEqual(unsafeCalls.filter((call) => call.startsWith("set local statement_timeout")), [
-    "set local statement_timeout = '1000ms'",
-    "set local statement_timeout = '2500ms'",
-  ]);
+  const caps = unsafeCalls
+    .filter((call) => call.startsWith("set local statement_timeout"))
+    .map((call) => Number(call.match(/(\d+)ms/)?.[1]));
+  assert.ok(caps.length >= 2);
+  assert.ok(caps.every((ms) => ms >= 200 && ms <= 1000));
 });
 
 test("a fenced page keeps the cursor bound, the complete-category filter, and the title branch", async () => {
@@ -124,12 +125,11 @@ test("a fenced page keeps the cursor bound, the complete-category filter, and th
   const title = texts.find((t) => t.includes("ilike"));
   assert.ok(title);
   assert.match(title, /id \+ 0/);
-  assert.deepEqual(unsafeCalls.filter((call) => call.startsWith("set local statement_timeout")), [
-    "set local statement_timeout = '1200ms'",
-    "set local statement_timeout = '2500ms'",
-    "set local statement_timeout = '1200ms'",
-    "set local statement_timeout = '2500ms'",
-  ]);
+  const caps = unsafeCalls
+    .filter((call) => call.startsWith("set local statement_timeout"))
+    .map((call) => Number(call.match(/(\d+)ms/)?.[1]));
+  assert.equal(caps.length, 4);
+  assert.ok(caps.every((ms) => ms >= 200 && ms <= 1200));
 });
 
 test("a full-text timeout above the statement cap is rejected", async () => {

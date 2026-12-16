@@ -4,7 +4,7 @@
 // covers that path end to end plus the trigram title-branch gate.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fullTextSearchPlan, FTS_PRIMARY_TIMEOUT_MS, FTS_RETRY_TIMEOUT_MS, toPrefixTsquery, useTitleBranch } from "./prompt-db";
+import { fullTextSearchPlan, FTS_MULTI_TIMEOUT_MS, FTS_SINGLE_TIMEOUT_MS, statementBudgetLeft, toPrefixTsquery, useTitleBranch } from "./prompt-db";
 import { searchQueryForDb } from "./search-query";
 
 test("filler words are dropped before the tsquery (P0 query)", () => {
@@ -44,15 +44,28 @@ test("head terms are one word before the title branch is chosen", () => {
   assert.equal(useTitleBranch(searchQueryForDb("diwali poster"), true), false);
 });
 
-test("full-text starts on the GIN fence and retries in id order", () => {
-  assert.deepEqual(fullTextSearchPlan("teachers", 1), { ftsFence: true, timeoutMs: FTS_PRIMARY_TIMEOUT_MS });
-  assert.deepEqual(fullTextSearchPlan("moms", 2), { ftsFence: false, timeoutMs: FTS_RETRY_TIMEOUT_MS });
-  assert.equal(fullTextSearchPlan(searchQueryForDb("prompts for teachers"), 1).ftsFence, true);
+test("single words walk ids first and rare words retry on the GIN fence", () => {
+  assert.deepEqual(fullTextSearchPlan("teachers", 1), { ftsFence: false, timeoutMs: FTS_SINGLE_TIMEOUT_MS });
+  assert.equal(fullTextSearchPlan("prompt", 1).ftsFence, false);
+  assert.equal(fullTextSearchPlan("chatgpt", 1).ftsFence, false);
+  assert.equal(fullTextSearchPlan("moms", 2).ftsFence, true);
+  assert.equal(fullTextSearchPlan(searchQueryForDb("prompts for teachers"), 1).ftsFence, false);
+  assert.ok(FTS_SINGLE_TIMEOUT_MS <= 2500);
+  assert.ok(FTS_SINGLE_TIMEOUT_MS < 1000);
+});
+
+test("multi-word ANDs use the GIN fence first", () => {
   assert.equal(fullTextSearchPlan("diwali poster", 1).ftsFence, true);
-  assert.equal(fullTextSearchPlan("diwali poster", 2).ftsFence, false);
-  assert.equal(fullTextSearchPlan(searchQueryForDb("social media captions"), 1).ftsFence, true);
-  assert.equal(fullTextSearchPlan(searchQueryForDb("email to my boss"), 2).ftsFence, false);
-  assert.ok(FTS_PRIMARY_TIMEOUT_MS <= 2500);
-  assert.ok(FTS_RETRY_TIMEOUT_MS <= 2500);
-  assert.ok(FTS_PRIMARY_TIMEOUT_MS < 2500);
+  assert.equal(fullTextSearchPlan("diwali poster", 1).timeoutMs, FTS_MULTI_TIMEOUT_MS);
+  assert.equal(fullTextSearchPlan("instagram caption", 1).ftsFence, true);
+  assert.equal(fullTextSearchPlan("email marketing", 2).ftsFence, false);
+  assert.equal(fullTextSearchPlan(searchQueryForDb("email to my boss"), 1).ftsFence, true);
+  assert.ok(FTS_MULTI_TIMEOUT_MS <= 2500);
+});
+
+test("a title read cannot be given more time than the attempt has left", () => {
+  assert.equal(statementBudgetLeft(1500, 1_000, 1_000), 1500);
+  assert.equal(statementBudgetLeft(1500, 1_000, 1_400), 1100);
+  assert.equal(statementBudgetLeft(600, 1_000, 1_900), 200);
+  assert.ok(statementBudgetLeft(1500, 1_000, 1_200) <= 1500);
 });

@@ -65,16 +65,26 @@ export function toPrefixTsquery(q: string): string | null {
   return parts.slice(0, 8).map((part) => `${part}:*`).join(" & ");
 }
 
-// Caps stay under the 2.5s statement limit. The first attempt is the GIN
-// lookup. A very common word that cannot be sorted in that time falls
-// back to the id-ordered plan, which stops after 51 early matches.
-export const FTS_PRIMARY_TIMEOUT_MS = 1500;
-export const FTS_RETRY_TIMEOUT_MS = 1000;
+// Single words walk ids first and give up quickly when the matches are
+// rare. Multi-word ANDs read the GIN index first. Neither cap, and no
+// remainder of an attempt, goes above the existing 2.5s limit.
+export const FTS_SINGLE_TIMEOUT_MS = 600;
+export const FTS_SINGLE_RETRY_MS = 1200;
+export const FTS_MULTI_TIMEOUT_MS = 1500;
+export const FTS_MULTI_RETRY_MS = 1000;
 const STATEMENT_CAP_MS = 2500;
 
 function statementTimeoutSql(ms: number): string {
   if (!Number.isInteger(ms) || ms < 200 || ms > STATEMENT_CAP_MS) throw new Error("statement timeout out of range");
   return `set local statement_timeout = '${ms}ms'`;
+}
+
+// Time left in this search attempt for the next statement. A title read
+// cannot have more than the attempt's own budget, even when full-text
+// returned immediately.
+export function statementBudgetLeft(budgetMs: number, startedAt: number, now = Date.now()): number {
+  const left = Math.trunc(budgetMs - (now - startedAt));
+  return Math.max(200, Math.min(budgetMs, left));
 }
 
 // Which full-text plan to run.
@@ -86,16 +96,24 @@ function statementTimeoutSql(ms: number): string {
 // "prompts for teachers" is already the single word "teachers" here,
 // because searchQueryForDb has dropped the filler words.
 //
-// The fenced plan is a MATERIALIZED CTE, so the GIN lookup cannot be
-// flattened into that id walk. It is fast for a small match list (a rare
-// word, or a multi-word AND) and slow for a huge one. Every query starts
-// there. The timeout retry is the id-ordered plan, which stops after 51
-// early matches when the word is very common. The retry does not turn
-// index scans off.
+// The fenced plan is a MATERIALIZED CTE of ids, so the GIN lookup cannot
+// be flattened into that id walk. It is fast for a small match list and
+// slow when the word is in a large share of the library ("prompt").
+// A multi-word AND is the small case, so it starts on the fence. A single
+// word starts on the id walk, which stops after 51 early hits, and the
+// short cap sends a rare word ("nurses", "moms") to the fence before the
+// page is late. The retry uses the other plan and does not turn index
+// scans off.
 export function fullTextSearchPlan(dbq: string, attempt: 1 | 2): { ftsFence: boolean; timeoutMs: number } {
-  void dbq;
-  if (attempt === 1) return { ftsFence: true, timeoutMs: FTS_PRIMARY_TIMEOUT_MS };
-  return { ftsFence: false, timeoutMs: FTS_RETRY_TIMEOUT_MS };
+  const multi = (toPrefixTsquery(dbq) ?? "").includes(" & ");
+  if (attempt === 1) {
+    return multi
+      ? { ftsFence: true, timeoutMs: FTS_MULTI_TIMEOUT_MS }
+      : { ftsFence: false, timeoutMs: FTS_SINGLE_TIMEOUT_MS };
+  }
+  return multi
+    ? { ftsFence: false, timeoutMs: FTS_MULTI_RETRY_MS }
+    : { ftsFence: true, timeoutMs: FTS_SINGLE_RETRY_MS };
 }
 
 // The trigram title branch matches the typed phrase as a substring of a
@@ -165,7 +183,7 @@ function cmpId(a: string, b: string): number {
 async function searchBranches(
   sql: Sql,
   q: string,
-  opts: { trigram: boolean; limit: number; afterId?: string; beforeId?: string; ftsFence?: boolean; ftsTimeoutMs?: number },
+  opts: { trigram: boolean; limit: number; afterId?: string; beforeId?: string; ftsFence?: boolean; ftsTimeoutMs?: number; startedAt?: number },
 ): Promise<Row[]> {
   // Drop filler words ("chatgpt prompts for ...") so head-term searches match.
   const dbq = searchQueryForDb(q);
@@ -183,9 +201,12 @@ async function searchBranches(
   // prompts from complete categories are searchable on the public site.
   const complete = sql`category in (select slug from prompt_categories where parent_slug is not null and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT})`;
   const batches: Row[][] = [];
+  const budget = opts.ftsTimeoutMs != null && opts.startedAt != null
+    ? () => statementTimeoutSql(statementBudgetLeft(opts.ftsTimeoutMs as number, opts.startedAt as number))
+    : null;
   // Re-apply before every full-text statement. A cursor page runs this
-  // twice, and the first call raises the cap again for the title read.
-  if (tsquery && opts.ftsTimeoutMs) await sql.unsafe(statementTimeoutSql(opts.ftsTimeoutMs));
+  // twice, and the second call must not inherit a raised cap.
+  if (tsquery && budget) await sql.unsafe(budget());
   if (tsquery && opts.ftsFence) {
     // GIN lookup first, then id order. The complete-category filter and
     // the cursor bound stay outside the fence so they don't pull the
@@ -217,9 +238,9 @@ async function searchBranches(
       limit ${take}
     `);
   }
-  // The short cap is for the full-text statement. Title and category
-  // reads keep the normal cap; full-text has already returned by here.
-  if (tsquery) await sql.unsafe(statementTimeoutSql(STATEMENT_CAP_MS));
+  // Title and category reads share whatever is left of this attempt.
+  // They do not get a fresh 2.5s after a long full-text statement.
+  if (tsquery && budget) await sql.unsafe(budget());
   if (useTitle) {
     // "order by id + 0" keeps the same order but stops the planner from
     // walking prompts_pkey and filtering every row for a common word: on
@@ -258,8 +279,10 @@ export async function searchPromptPage(
   const limit = opts.limit ?? PROMPT_PAGE_SIZE;
   const q = query.trim().slice(0, 80);
   const afterId = decodeCursor(cursor)?.i;
+  if (opts.ftsTimeoutMs != null) statementTimeoutSql(opts.ftsTimeoutMs);
   const ftsFence = opts.ftsFence === true;
-  const branch = { trigram: opts.trigram, limit, ftsFence, ftsTimeoutMs: opts.ftsTimeoutMs };
+  const startedAt = opts.ftsTimeoutMs != null ? Date.now() : undefined;
+  const branch = { trigram: opts.trigram, limit, ftsFence, ftsTimeoutMs: opts.ftsTimeoutMs, startedAt };
   const rows = await searchBranches(sql, q, { ...branch, afterId });
   const hasNext = rows.length > limit;
   const page = hasNext ? rows.slice(0, limit) : rows;
