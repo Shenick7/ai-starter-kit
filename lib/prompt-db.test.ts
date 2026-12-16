@@ -184,7 +184,7 @@ test("the GIN retry searches the exact singular in one tsquery", async () => {
   const fts = texts.find((t) => t.includes("search_vector"));
   assert.ok(fts);
   assert.match(fts, /materialized/);
-  assert.equal(queries.some((q) => q.values.includes("(farriers | farrier)")), true);
+  assert.equal(queries.some((q) => q.values.includes("(farriers:* | farrier)")), true);
   assert.equal(queries.some((q) => q.values.includes("farrier:*")), false);
   assert.equal(queries.some((q) => q.values.includes("%farriers%")), true);
   assert.equal(queries.some((q) => q.values.includes("%farrier%")), false);
