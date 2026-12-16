@@ -94,14 +94,16 @@ test("single-word full-text keeps id order, and the title branch still sorts by 
   assert.ok(fts);
   assert.doesNotMatch(fts, /materialized/);
   assert.match(fts, /order by id/);
-  assert.equal(queries.some((q) => q.values.includes("(teachers:* | teacher:*)")), true);
+  assert.equal(queries.some((q) => q.values.includes("(teachers:* | teacher)")), true);
+  assert.equal(queries.some((q) => q.values.includes("teacher:*")), false);
   assert.equal(texts.some((t) => t.includes("teacher")), false);
   const title = texts.find((t) => t.includes("ilike"));
   assert.ok(title);
   assert.match(title, /id \+ 0/);
   assert.match(title, /is_free/);
   assert.match(title, /not retired/);
-  assert.equal(queries.some((q) => q.values.includes("%teacher%")), true);
+  assert.equal(queries.some((q) => q.values.includes("%teachers%")), true);
+  assert.equal(queries.some((q) => q.values.includes("%teacher%")), false);
   assert.equal(texts.filter((t) => t.includes("ilike")).length, 1);
   assert.equal(page.searchTiming?.plan, "walk");
   const caps = unsafeCalls
@@ -132,25 +134,38 @@ test("a plural query ORs the singular as a bound parameter and the title uses on
   assert.ok(fts);
   assert.doesNotMatch(fts, /materialized/);
   assert.match(fts, /order by id/);
-  assert.equal(queries.some((q) => q.values.includes("(farriers:* | farrier:*)")), true);
+  assert.equal(queries.some((q) => q.values.includes("(farriers:* | farrier)")), true);
+  assert.equal(queries.some((q) => q.values.includes("farrier:*")), false);
   assert.equal(texts.some((t) => t.includes("farrier")), false);
   const titles = texts.filter((t) => t.includes("ilike"));
   assert.equal(titles.length, 1);
   assert.match(titles[0], /id \+ 0/);
-  assert.equal(queries.some((q) => q.values.includes("%farrier%")), true);
-  assert.equal(queries.some((q) => q.values.includes("%farriers%")), false);
+  assert.equal(queries.some((q) => q.values.includes("%farriers%")), true);
+  assert.equal(queries.some((q) => q.values.includes("%farrier%")), false);
 });
 
-test("a y-ending word searches both title forms, each still ordered by id + 0", async () => {
+test("notes keeps one title pattern and does not prefix the singular", async () => {
+  const { sql, queries } = mockSql([searchRow]);
+  await searchPromptPage(sql, "notes", null, { trigram: true, ftsFence: false, ftsTimeoutMs: 1600 });
+  assert.equal(queries.some((q) => q.values.includes("(notes:* | note)")), true);
+  assert.equal(queries.some((q) => q.values.includes("note:*")), false);
+  const titles = textsOf(queries).filter((t) => t.includes("ilike"));
+  assert.equal(titles.length, 1);
+  assert.match(titles[0], /id \+ 0/);
+  assert.equal(queries.some((q) => q.values.includes("%notes%")), true);
+  assert.equal(queries.some((q) => q.values.includes("%note%")), false);
+});
+
+test("a y-ending singular keeps one title scan and an exact plural", async () => {
   const { sql, queries } = mockSql([searchRow]);
   await searchPromptPage(sql, "city", null, { trigram: true, ftsFence: false, ftsTimeoutMs: 1600 });
-  assert.equal(queries.some((q) => q.values.includes("(city:* | cities:*)")), true);
+  assert.equal(queries.some((q) => q.values.includes("(city:* | cities)")), true);
+  assert.equal(queries.some((q) => q.values.includes("cities:*")), false);
   const titles = textsOf(queries).filter((t) => t.includes("ilike"));
-  assert.equal(titles.length, 2);
-  assert.ok(titles.every((t) => /id \+ 0/.test(t)));
+  assert.equal(titles.length, 1);
+  assert.match(titles[0], /id \+ 0/);
   assert.equal(queries.some((q) => q.values.includes("%city%")), true);
-  assert.equal(queries.some((q) => q.values.includes("%cities%")), true);
-  assert.equal(textsOf(queries).some((t) => /[';]/.test(t) && t.includes("drop")), false);
+  assert.equal(queries.some((q) => q.values.includes("%cities%")), false);
 });
 
 test("a full-text timeout above the statement cap is rejected", async () => {
