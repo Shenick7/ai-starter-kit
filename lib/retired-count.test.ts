@@ -17,15 +17,17 @@ function client(result: { rows?: { n: number }[]; error?: unknown }): { sql: Fak
     return result.rows ?? [];
   };
   const tx = Object.assign(query, {
-    async unsafe(statement: string) {
-      sets.push(statement);
+    unsafe(statement: string) {
+      if (statement.startsWith("set local")) sets.push(statement);
+      return statement;
     },
   });
-  const sql = {
-    async begin(run: (transaction: typeof query & { unsafe: (statement: string) => Promise<void> }) => Promise<unknown>) {
+  const sql = Object.assign(query, {
+    unsafe: tx.unsafe,
+    async begin(run: (transaction: typeof tx) => Promise<unknown>) {
       return run(tx);
     },
-  };
+  });
   return { sql: sql as unknown as FakeSql, sets, queries };
 }
 
@@ -60,7 +62,7 @@ test("countCategoriesWithLivePrompts counts cached category rows, caps the read,
   const { sql, sets, queries } = client({ rows: [{ n: 10263 }] });
   assert.equal(await countCategoriesWithLivePrompts(sql), 10263);
   assert.deepEqual(sets, ["set local statement_timeout = '5s'"]);
-  const q = queries[0] ?? "";
+  const q = queries[queries.length - 1] ?? ""; // last: probe + fragment precede it
   assert.match(q, /from prompt_categories/i);
   assert.match(q, /parent_slug is not null/i);
   assert.match(q, /prompt_count > 0/i);
