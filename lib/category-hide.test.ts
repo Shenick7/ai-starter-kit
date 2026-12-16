@@ -61,24 +61,28 @@ test("lists, category read and sitemap exclude hidden categories", async () => {
   await listPublicCategories(list.sql, 0, 50);
   assert.equal(hasHiddenFilter(list.queries), true);
 
-  const read = mockSql([[], []]);
+  resetHiddenColumnCacheForTests();
+  const read = mockSql([[{ ok: 1 }], [], []]);
   assert.equal(await readCategory(read.sql, "bike-taxi"), null);
   assert.equal(hasHiddenFilter(read.queries), true);
 
-  const sitemap = mockSql([[], [{ slug: "yoga", lastmod: null }]]);
+  resetHiddenColumnCacheForTests();
+  const sitemap = mockSql([[{ ok: 1 }], [], [{ slug: "yoga", lastmod: null }]]);
   const rows = await categorySitemapSlugs(sitemap.sql, 0, 100);
   assert.equal(rows[0].slug, "yoga");
   assert.equal(hasHiddenFilter(sitemap.queries), true);
 });
 
 test("search only surfaces visible complete categories", async () => {
-  const { sql, queries } = mockSql([[], [], [], []]);
+  resetHiddenColumnCacheForTests();
+  const { sql, queries } = mockSql([[{ ok: 1 }], [], [], [], []]);
   await searchPromptPage(sql, "yoga", null, { trigram: true });
   assert.equal(hasHiddenFilter(queries), true);
 });
 
 test("hidden stats count complete hidden categories only", async () => {
-  const { sql, queries } = mockSql([[{ categories: 5, prompts: "5125", free: "125" }]]);
+  resetHiddenColumnCacheForTests();
+  const { sql, queries } = mockSql([[{ ok: 1 }], [{ categories: 5, prompts: "5125", free: "125" }]]);
   assert.deepEqual(await readHiddenCategoryStats(sql), { categories: 5, prompts: 5125, free: 125 });
-  assert.match(queries[0].text, /hidden_at is not null/);
+  assert.match(queries[1].text, /hidden_at is not null/);
 });
