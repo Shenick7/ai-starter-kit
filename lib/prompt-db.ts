@@ -76,12 +76,14 @@ function idOf(row: Row): string {
 
 // Words only, so the string is safe to hand to to_tsquery. "diwali poster"
 // becomes "diwali:* & poster:*", which matches word prefixes and stays on
-// the GIN index. A plural adds the other number as an exact lexeme
-// (farriers -> farriers:* | farrier, taxes -> taxes:* | tax). The typed
-// word keeps the prefix it had before. The alternate does not, so tax does
-// not match taxi and note does not match notebook. The string is only
-// letters, digits, and the operators this function writes, and it is always
-// a bound parameter.
+// the GIN index. When a word has a singular or plural alternate, both
+// lexemes are exact: (notes | note), (farriers | farrier), (taxes | tax).
+// Neither side gets :*, so note does not match notebook or footnote, and
+// tax does not match taxi. A word with no alternate stays word:*, which is
+// the old behaviour. A short alternate is added only for a one-word query,
+// so "notes app" stays notes:* & app:*. One @@ operator, one GIN scan.
+// The string is only letters, digits, and the operators this function
+// writes, and it is always a bound parameter.
 export function toPrefixTsquery(q: string): string | null {
   const parts = q.toLowerCase().match(/[a-z0-9]+/g);
   if (!parts?.length) return null;
@@ -98,7 +100,9 @@ function prefixTerm(part: string, allowShort: boolean): string {
   const alt = searchTermForms(part)[1];
   if (!alt) return `${part}:*`;
   if (!allowShort && alt.length < 5) return `${part}:*`;
-  return `(${part}:* | ${alt})`;
+  // Exact lexemes only. A prefix on either side matches a different word
+  // (notes:* does not, but note:* matches notebook; tax:* matches taxi).
+  return `(${part} | ${alt})`;
 }
 
 // The id walk is production's plan. Give it long enough to finish when
