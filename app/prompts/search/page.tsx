@@ -31,7 +31,8 @@ const cachedPromptSearch = unstable_cache(
   // recovers. Throwing keeps failures out of the cache; the page catches
   // and renders the same "took too long" state.
   (q: string) => rejectFailedSearch(searchPrompts(q, null)),
-  ["prompt-search-v2"],
+  // v3 drops cached note-prefix results from v2.
+  ["prompt-search-v3"],
   { revalidate: 300, tags: ["prompt-search"] },
 );
 
