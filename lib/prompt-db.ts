@@ -4,7 +4,7 @@ import { PROMPT_CATEGORIES } from "./prompt-categories";
 import { decodeCursor, encodeCursor } from "./prompt-cursor";
 import { isUndefinedColumn } from "./db-errors";
 import { PROMPT_PAGE_SIZE, categoryPageOffset } from "./prompt-paging";
-import { searchQueryForDb } from "./search-query";
+import { searchQueryForDb, searchTermForms, titleLikeNeedles } from "./search-query";
 
 type Sql = ReturnType<typeof postgres>;
 
@@ -76,11 +76,21 @@ function idOf(row: Row): string {
 
 // Words only, so the string is safe to hand to to_tsquery. "diwali poster"
 // becomes "diwali:* & poster:*", which matches word prefixes and stays on
-// the GIN index.
+// the GIN index. A plural or a -y noun becomes a small OR of surface forms
+// (farriers -> farriers:* | farrier:*, city -> city:* | cities:*). Each
+// form is still a prefix on the same GIN index. The string is only letters,
+// digits, and the operators this function writes; it is always passed as a
+// bound parameter.
 export function toPrefixTsquery(q: string): string | null {
   const parts = q.toLowerCase().match(/[a-z0-9]+/g);
   if (!parts?.length) return null;
-  return parts.slice(0, 8).map((part) => `${part}:*`).join(" & ");
+  return parts.slice(0, 8).map(prefixTerm).join(" & ");
+}
+
+function prefixTerm(part: string): string {
+  const forms = /^[a-z]+$/.test(part) ? searchTermForms(part) : [part];
+  const prefixed = forms.map((form) => `${form}:*`);
+  return prefixed.length === 1 ? prefixed[0] : `(${prefixed.join(" | ")})`;
 }
 
 // The id walk is production's plan. Give it long enough to finish when
@@ -115,7 +125,7 @@ function statementTimeoutSql(ms: number): string {
 //
 // "ORDER BY id LIMIT 51" lets the planner walk prompts_pkey and test the
 // tsquery on each row. That is quick when matches sit at the low ids, and
-// slow when they are rare or spread out (a plural, a zero-match word, or
+// slow when they are rare or spread out (a zero-match word, or
 // a multi-word AND): the walk continues until the statement timeout.
 // "prompts for teachers" is already the single word "teachers" here,
 // because searchQueryForDb has dropped the filler words.
@@ -152,9 +162,16 @@ export function likeContains(q: string): string {
 
 function matchingCategorySlugs(q: string): string[] {
   const n = q.toLowerCase();
-  return PROMPT_CATEGORIES.filter(
-    (c) => c.label.toLowerCase().includes(n) || c.slug.includes(n),
-  ).map((c) => c.slug);
+  // One typed word can also name the category by its other number
+  // ("farriers" -> a category labelled Farrier). Multi-word phrases stay
+  // an exact includes() check, same as before.
+  const extras = /^[a-z0-9]+$/.test(n) ? searchTermForms(n).slice(1) : [];
+  return PROMPT_CATEGORIES.filter((c) => {
+    const label = c.label.toLowerCase();
+    const slug = c.slug;
+    if (label.includes(n) || slug.includes(n)) return true;
+    return extras.some((form) => label.includes(form) || slug.includes(form));
+  }).map((c) => c.slug);
 }
 
 const COLS = "id, public_id, category, title, body, use_case, sort_key";
@@ -259,19 +276,24 @@ async function searchBranches(
   }
   if (tsquery) timing.ftsMs = Date.now() - started;
   const afterFts = Date.now();
-  await budget();
   if (useTitle) {
     // "order by id + 0" keeps the same order but stops the planner from
     // walking prompts_pkey and filtering every row for a common word: on
     // 16 Dec "teacher" removed 480,723 rows that way and took 3.96s, past
     // the search timeout. This way it reads the matches through
     // prompts_title_trgm_idx and sorts them (teacher 84ms, '%ion%' 383ms).
-    batches.push(await sql<Row[]>`
-      select ${sql.unsafe(COLS)} from prompts
-      where is_free and not retired and ${complete} and title ilike ${likeContains(dbq)} escape '\\' ${bound}
-      order by id + 0 ${direction}
-      limit ${take}
-    `);
+    // One ILIKE per surface form, same plan each time. farriers is a single
+    // "%farrier%" because that substring covers both numbers. city and
+    // cities need two lookups; the second uses only the time still left.
+    for (const needle of titleLikeNeedles(dbq).slice(0, 2)) {
+      await budget();
+      batches.push(await sql<Row[]>`
+        select ${sql.unsafe(COLS)} from prompts
+        where is_free and not retired and ${complete} and title ilike ${likeContains(needle)} escape '\\' ${bound}
+        order by id + 0 ${direction}
+        limit ${take}
+      `);
+    }
     timing.titleMs = Date.now() - afterFts;
   }
   const afterTitle = Date.now();
@@ -491,6 +513,10 @@ export async function searchCategories(sql: Sql, query: string, limit = 12): Pro
   const q = searchQueryForDb(query.trim().slice(0, 80));
   const ts = toPrefixTsquery(q);
   if (!ts) return [];
+  const needles = titleLikeNeedles(q).slice(0, 2);
+  const nameMatch = needles.length >= 2
+    ? sql`(c.name ilike ${likeContains(needles[0])} escape '\\' or c.name ilike ${likeContains(needles[1])} escape '\\')`
+    : sql`c.name ilike ${likeContains(needles[0])} escape '\\'`;
   return sql<DbCategory[]>`
     select c.slug, c.name, c.emoji, c.blurb, c.caption,
       c.prompt_count as "promptCount", c.free_count as "freeCount",
@@ -501,7 +527,7 @@ export async function searchCategories(sql: Sql, query: string, limit = 12): Pro
       and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
       and (
         c.search_vector @@ to_tsquery('simple', ${ts})
-        or c.name ilike ${likeContains(q)} escape '\\'
+        or ${nameMatch}
       )
     order by c.name
     limit ${limit}

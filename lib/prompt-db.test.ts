@@ -94,19 +94,63 @@ test("single-word full-text keeps id order, and the title branch still sorts by 
   assert.ok(fts);
   assert.doesNotMatch(fts, /materialized/);
   assert.match(fts, /order by id/);
-  assert.equal(queries.some((q) => q.values.includes("teachers:*")), true);
+  assert.equal(queries.some((q) => q.values.includes("(teachers:* | teacher:*)")), true);
+  assert.equal(texts.some((t) => t.includes("teacher")), false);
   const title = texts.find((t) => t.includes("ilike"));
   assert.ok(title);
   assert.match(title, /id \+ 0/);
   assert.match(title, /is_free/);
   assert.match(title, /not retired/);
-  assert.equal(queries.some((q) => q.values.includes("%teachers%")), true);
+  assert.equal(queries.some((q) => q.values.includes("%teacher%")), true);
+  assert.equal(texts.filter((t) => t.includes("ilike")).length, 1);
   assert.equal(page.searchTiming?.plan, "walk");
   const caps = unsafeCalls
     .filter((call) => call.startsWith("set local statement_timeout"))
     .map((call) => Number(call.match(/(\d+)ms/)?.[1]));
   assert.ok(caps.length >= 2);
   assert.ok(caps.every((ms) => ms >= 200 && ms <= 1600));
+});
+
+test("a regular singular query stays one prefix and one title pattern", async () => {
+  const { sql, queries } = mockSql([searchRow]);
+  await searchPromptPage(sql, "teacher", null, { trigram: true, ftsFence: false, ftsTimeoutMs: 1600 });
+  assert.equal(queries.some((q) => q.values.includes("teacher:*")), true);
+  assert.equal(queries.some((q) => q.values.includes("(teacher:*")), false);
+  assert.equal(queries.some((q) => q.values.includes("%teacher%")), true);
+  assert.equal(queries.some((q) => q.values.includes("%teachers%")), false);
+  const titles = textsOf(queries).filter((t) => t.includes("ilike"));
+  assert.equal(titles.length, 1);
+  assert.match(titles[0], /id \+ 0/);
+  assert.equal(textsOf(queries).some((t) => t.includes("teacher")), false);
+});
+
+test("a plural query ORs the singular as a bound parameter and the title uses one covering pattern", async () => {
+  const { sql, queries } = mockSql([searchRow]);
+  await searchPromptPage(sql, "farriers", null, { trigram: true, ftsFence: false, ftsTimeoutMs: 1600 });
+  const texts = textsOf(queries);
+  const fts = texts.find((t) => t.includes("search_vector"));
+  assert.ok(fts);
+  assert.doesNotMatch(fts, /materialized/);
+  assert.match(fts, /order by id/);
+  assert.equal(queries.some((q) => q.values.includes("(farriers:* | farrier:*)")), true);
+  assert.equal(texts.some((t) => t.includes("farrier")), false);
+  const titles = texts.filter((t) => t.includes("ilike"));
+  assert.equal(titles.length, 1);
+  assert.match(titles[0], /id \+ 0/);
+  assert.equal(queries.some((q) => q.values.includes("%farrier%")), true);
+  assert.equal(queries.some((q) => q.values.includes("%farriers%")), false);
+});
+
+test("a y-ending word searches both title forms, each still ordered by id + 0", async () => {
+  const { sql, queries } = mockSql([searchRow]);
+  await searchPromptPage(sql, "city", null, { trigram: true, ftsFence: false, ftsTimeoutMs: 1600 });
+  assert.equal(queries.some((q) => q.values.includes("(city:* | cities:*)")), true);
+  const titles = textsOf(queries).filter((t) => t.includes("ilike"));
+  assert.equal(titles.length, 2);
+  assert.ok(titles.every((t) => /id \+ 0/.test(t)));
+  assert.equal(queries.some((q) => q.values.includes("%city%")), true);
+  assert.equal(queries.some((q) => q.values.includes("%cities%")), true);
+  assert.equal(textsOf(queries).some((t) => /[';]/.test(t) && t.includes("drop")), false);
 });
 
 test("a full-text timeout above the statement cap is rejected", async () => {

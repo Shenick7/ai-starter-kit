@@ -8,14 +8,50 @@ import { clampStatementTimeout, formatSearchTiming, fullTextSearchPlan, FTS_FENC
 import { searchQueryForDb } from "./search-query";
 
 test("filler words are dropped before the tsquery (P0 query)", () => {
-  assert.equal(toPrefixTsquery(searchQueryForDb("ai prompts for teachers")), "teachers:*");
-  assert.equal(toPrefixTsquery(searchQueryForDb("chatgpt prompts for my bakery")), "bakery:*");
+  assert.equal(toPrefixTsquery(searchQueryForDb("ai prompts for teachers")), "(teachers:* | teacher:*)");
+  assert.equal(toPrefixTsquery(searchQueryForDb("ai prompts for plumbers")), "(plumbers:* | plumber:*)");
+  // bakery ends in consonant+y, so the plural is added. bakery:* is still there.
+  assert.equal(toPrefixTsquery(searchQueryForDb("chatgpt prompts for my bakery")), "(bakery:* | bakeries:*)");
 });
 
 test("meaningful multi-word queries keep AND-of-prefixes semantics", () => {
   assert.equal(toPrefixTsquery(searchQueryForDb("diwali poster")), "diwali:* & poster:*");
   assert.equal(toPrefixTsquery("yoga"), "yoga:*");
   assert.equal(toPrefixTsquery("annaprashan"), "annaprashan:*");
+  assert.equal(toPrefixTsquery("diwali posters"), "diwali:* & (posters:* | poster:*)");
+});
+
+test("a plural term is an OR of prefix forms and a regular singular is unchanged", () => {
+  assert.equal(toPrefixTsquery("farriers"), "(farriers:* | farrier:*)");
+  assert.equal(toPrefixTsquery("farrier"), "farrier:*");
+  assert.equal(toPrefixTsquery("stonemasons"), "(stonemasons:* | stonemason:*)");
+  assert.equal(toPrefixTsquery("stonemason"), "stonemason:*");
+  assert.equal(toPrefixTsquery("thatchers"), "(thatchers:* | thatcher:*)");
+  assert.equal(toPrefixTsquery("thatcher"), "thatcher:*");
+  assert.equal(toPrefixTsquery("teachers"), "(teachers:* | teacher:*)");
+  assert.equal(toPrefixTsquery("teacher"), "teacher:*");
+  assert.equal(toPrefixTsquery("nurses"), "(nurses:* | nurse:*)");
+  assert.equal(toPrefixTsquery("nurse"), "nurse:*");
+});
+
+test("ies and y forms cover both directions, and the query stays a safe parameter", () => {
+  assert.equal(toPrefixTsquery("cities"), "(cities:* | city:* | citie:*)");
+  assert.equal(toPrefixTsquery("city"), "(city:* | cities:*)");
+  assert.equal(toPrefixTsquery("cookies"), "(cookies:* | cooky:* | cookie:*)");
+  assert.equal(toPrefixTsquery("cookie"), "cookie:*");
+  assert.equal(toPrefixTsquery("boxes"), "(boxes:* | box:*)");
+  assert.equal(toPrefixTsquery("box"), "box:*");
+  for (const q of ["farriers", "city", "diwali poster", "90s", "farriers; drop", "city' or '1"]) {
+    const built = toPrefixTsquery(q);
+    assert.ok(built);
+    assert.match(built, /^[a-z0-9:*|&() ]+$/);
+    assert.doesNotMatch(built, /[';]/);
+  }
+  // Punctuation is not a tsquery operator. Extra words stay prefixes, AND-ed.
+  assert.equal(toPrefixTsquery("farriers; drop table prompts"), "(farriers:* | farrier:*) & drop:* & table:* & prompts:*");
+  assert.equal(toPrefixTsquery("90s"), "90s:*");
+  assert.equal(toPrefixTsquery("h1b"), "h1b:*");
+  assert.equal(toPrefixTsquery("ps5"), "ps5:*");
 });
 
 test("a query of only filler words still searches something", () => {
