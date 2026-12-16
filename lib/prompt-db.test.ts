@@ -77,6 +77,7 @@ test("multi-word full-text reads the GIN index before ordering by id", async () 
   const fts = texts.find((t) => t.includes("search_vector"));
   assert.ok(fts);
   assert.match(fts, /materialized/);
+  assert.match(fts, /select id, category from prompts/);
   assert.match(fts, /not retired/);
   assert.match(fts, /order by id/);
   assert.match(fts, /limit/);

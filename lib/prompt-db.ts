@@ -190,15 +190,22 @@ async function searchBranches(
     // GIN lookup first, then id order. The complete-category filter and
     // the cursor bound stay outside the fence so they don't pull the
     // planner back onto prompts_pkey.
+    // Keep the CTE to ids. Copying every matching body, then sorting,
+    // is what makes a cold rare-word lookup slow. The 51 ids are fetched
+    // by primary key afterwards, in the same order as the id walk.
     batches.push(await sql<Row[]>`
       with matches as materialized (
-        select ${sql.unsafe(COLS)} from prompts
+        select id, category from prompts
         where not retired and search_vector @@ to_tsquery('simple', ${tsquery})
       )
-      select ${sql.unsafe(COLS)} from matches
-      where ${complete} ${bound}
+      select ${sql.unsafe(COLS)} from prompts
+      where id in (
+        select id from matches
+        where ${complete} ${bound}
+        order by id ${direction}
+        limit ${take}
+      )
       order by id ${direction}
-      limit ${take}
     `);
   } else if (tsquery) {
     // GIN on search_vector covers every row. is_free stays on the trigram
