@@ -94,7 +94,8 @@ test("single-word full-text keeps id order, and the title branch still sorts by 
   assert.ok(fts);
   assert.doesNotMatch(fts, /materialized/);
   assert.match(fts, /order by id/);
-  assert.equal(queries.some((q) => q.values.includes("(teachers | teacher)")), true);
+  assert.equal(queries.some((q) => q.values.includes("teachers:*")), true);
+  assert.equal(queries.some((q) => q.values.includes("(teachers | teacher)")), false);
   assert.equal(queries.some((q) => q.values.includes("teacher:*")), false);
   assert.equal(texts.some((t) => t.includes("teacher")), false);
   const title = texts.find((t) => t.includes("ilike"));
@@ -134,8 +135,8 @@ test("a plural query ORs the singular as a bound parameter and the title uses on
   assert.ok(fts);
   assert.doesNotMatch(fts, /materialized/);
   assert.match(fts, /order by id/);
-  assert.equal(queries.some((q) => q.values.includes("(farriers | farrier)")), true);
-  assert.equal(queries.some((q) => q.values.includes("farrier:*")), false);
+  assert.equal(queries.some((q) => q.values.includes("farriers:*")), true);
+  assert.equal(queries.some((q) => q.values.includes("(farriers | farrier)")), false);
   assert.equal(texts.some((t) => t.includes("farrier")), false);
   const titles = texts.filter((t) => t.includes("ilike"));
   assert.equal(titles.length, 1);
@@ -176,12 +177,24 @@ test("the notes search that is sent does not match notebook or footnote", async 
   assert.equal(matches("meeting notes for the class"), true);
 });
 
-test("a y-ending singular keeps one title scan and an exact plural", async () => {
+test("the GIN retry searches the exact singular in one tsquery", async () => {
+  const { sql, queries } = mockSql([searchRow]);
+  await searchPromptPage(sql, "farriers", null, { trigram: true, ftsFence: true, ftsTimeoutMs: 1200 });
+  const texts = textsOf(queries);
+  const fts = texts.find((t) => t.includes("search_vector"));
+  assert.ok(fts);
+  assert.match(fts, /materialized/);
+  assert.equal(queries.some((q) => q.values.includes("(farriers | farrier)")), true);
+  assert.equal(queries.some((q) => q.values.includes("farrier:*")), false);
+  assert.equal(queries.some((q) => q.values.includes("%farriers%")), true);
+  assert.equal(queries.some((q) => q.values.includes("%farrier%")), false);
+});
+
+test("a y-ending singular keeps one title scan and the walk prefix", async () => {
   const { sql, queries } = mockSql([searchRow]);
   await searchPromptPage(sql, "city", null, { trigram: true, ftsFence: false, ftsTimeoutMs: 1600 });
-  assert.equal(queries.some((q) => q.values.includes("(city | cities)")), true);
-  assert.equal(queries.some((q) => q.values.includes("cities:*")), false);
-  assert.equal(queries.some((q) => q.values.includes("city:*")), false);
+  assert.equal(queries.some((q) => q.values.includes("city:*")), true);
+  assert.equal(queries.some((q) => q.values.includes("(city | cities)")), false);
   const titles = textsOf(queries).filter((t) => t.includes("ilike"));
   assert.equal(titles.length, 1);
   assert.match(titles[0], /id \+ 0/);

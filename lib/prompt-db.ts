@@ -76,34 +76,36 @@ function idOf(row: Row): string {
 
 // Words only, so the string is safe to hand to to_tsquery. "diwali poster"
 // becomes "diwali:* & poster:*", which matches word prefixes and stays on
-// the GIN index. When a word has a singular or plural alternate, both
-// lexemes are exact: (farriers | farrier), (taxes | tax). Neither side
-// gets :*. "notes" does not gain "note": that is the verb in "note it
-// down in my notebook", and it filled the page with notebook prompts.
-// A word with no alternate stays word:*, which is
-// the old behaviour. A short alternate is added only for a one-word query,
-// so "notes app" stays notes:* & app:*. One @@ operator, one GIN scan.
+// the GIN index. The id walk uses that prefix alone, same as before, so a
+// plural that already fills the page does not pay for an OR. The GIN retry
+// uses exactLexemeTsquery: (farriers | farrier), (taxes | tax), with no :*
+// on either side. "notes" does not gain "note". That word is the verb in
+// "note it down in my notebook", and searching it filled the page with
+// notebook prompts. A short alternate is added only for a one-word query.
 // The string is only letters, digits, and the operators this function
 // writes, and it is always a bound parameter.
 export function toPrefixTsquery(q: string): string | null {
   const parts = q.toLowerCase().match(/[a-z0-9]+/g);
   if (!parts?.length) return null;
-  const terms = parts.slice(0, 8);
-  // A one-word query can add a short exact alternate (tax, note, city).
-  // Inside an AND, "note" is too common: "notes app" became note AND app:*,
-  // and app:* already matches approach, so hockey prompts matched.
-  const allowShort = terms.length === 1;
-  return terms.map((part) => prefixTerm(part, allowShort)).join(" & ");
+  return parts.slice(0, 8).map((part) => `${part}:*`).join(" & ");
 }
 
-function prefixTerm(part: string, allowShort: boolean): string {
-  if (!/^[a-z]+$/.test(part)) return `${part}:*`;
-  const alt = searchTermForms(part)[1];
-  if (!alt) return `${part}:*`;
-  if (!allowShort && alt.length < 5) return `${part}:*`;
-  // Exact lexemes only. A prefix on either side matches a different word
-  // (notes:* does not, but note:* matches notebook; tax:* matches taxi).
-  return `(${part} | ${alt})`;
+// Exact singular/plural pair for the single GIN retry. Null when no word
+// has an alternate, so the retry stays on the same prefix query.
+export function exactLexemeTsquery(q: string): string | null {
+  const parts = q.toLowerCase().match(/[a-z0-9]+/g);
+  if (!parts?.length) return null;
+  const terms = parts.slice(0, 8);
+  const allowShort = terms.length === 1;
+  let any = false;
+  const rendered = terms.map((part) => {
+    if (!/^[a-z]+$/.test(part)) return `${part}:*`;
+    const alt = searchTermForms(part)[1];
+    if (!alt || (!allowShort && alt.length < 5)) return `${part}:*`;
+    any = true;
+    return `(${part} | ${alt})`;
+  });
+  return any ? rendered.join(" & ") : null;
 }
 
 // The id walk is production's plan. Give it long enough to finish when
@@ -237,7 +239,10 @@ async function searchBranches(
 ): Promise<{ rows: Row[]; timing: Omit<SearchTiming, "attempt"> }> {
   // Drop filler words ("chatgpt prompts for ...") so head-term searches match.
   const dbq = searchQueryForDb(q);
-  const tsquery = toPrefixTsquery(dbq);
+  // Walk: the prefix query production uses, so a full page does not pay for
+  // an OR. Fence: one exact-lexeme tsquery, one GIN scan, only after the
+  // walk times out.
+  const tsquery = (opts.ftsFence && exactLexemeTsquery(dbq)) || toPrefixTsquery(dbq);
   const slugs = matchingCategorySlugs(dbq);
   const useTitle = useTitleBranch(dbq, opts.trigram);
   const bound = opts.beforeId
