@@ -248,43 +248,61 @@ export async function searchPrompts(query: string, cursor: string | null): Promi
   if (passes.length === 0) return { prompts: [], nextCursor: null, hasPrev: false, prevCursor: null };
   const run = async (pass: (typeof passes)[number]) => {
     const startedAt = Date.now();
-    // The prefix query gets the whole attempt budget. Title, category and
-    // the other number run after it commits, so a timeout there cannot
-    // throw away rows the prefix already returned.
+    const words = searchQueryForDb(q).toLowerCase().match(/[a-z0-9]+/g) ?? [];
+    // A single word uses production's page exactly: one transaction, the id
+    // walk (or the fence retry), the title scan and the category check,
+    // under that pass's timeout. Nothing is split out and nothing is added
+    // before it returns.
+    const single = words.length < 2;
     let page = await timed((tx) => searchPromptPage(tx, q, cursor, {
       trigram: state.trigram,
       ftsFence: pass.ftsFence,
       ftsTimeoutMs: pass.timeoutMs,
-      scope: "fts",
+      ...(single ? {} : { scope: "fts" as const }),
     }), { timeoutMs: pass.timeoutMs });
     const leftover = () => Math.trunc(pass.timeoutMs - (Date.now() - startedAt));
-    const follow = async (scope: "extra" | "alternate", timeoutMs: number) => {
-      const extra = await timed((tx) => searchPromptPage(tx, q, cursor, {
-        trigram: state.trigram,
-        ftsFence: scope === "alternate" || pass.ftsFence,
-        ftsTimeoutMs: timeoutMs,
-        scope,
-      }), { timeoutMs });
-      page = mergePromptPages(page, extra);
-    };
-    const extraBudget = leftover();
-    if (extraBudget >= 200 && searchHasSupplements(q, state.trigram)) {
-      try {
-        await follow("extra", extraBudget);
-      } catch (e) {
-        if (!isTimeout(e)) throw e;
+    if (!single) {
+      const follow = async (scope: "extra" | "alternate", timeoutMs: number) => {
+        const extra = await timed((tx) => searchPromptPage(tx, q, cursor, {
+          trigram: state.trigram,
+          ftsFence: scope === "alternate" || pass.ftsFence,
+          ftsTimeoutMs: timeoutMs,
+          scope,
+        }), { timeoutMs });
+        page = mergePromptPages(page, extra);
+      };
+      const extraBudget = leftover();
+      if (extraBudget >= 200 && searchHasSupplements(q, state.trigram)) {
+        try {
+          await follow("extra", extraBudget);
+        } catch (e) {
+          if (!isTimeout(e)) throw e;
+        }
       }
-    }
-    // Only when the prefix page is short, and only with time still inside
-    // this attempt's cap. An empty prefix rethrows so the fence retry can
-    // spend its own full budget on the wider query.
-    const altBudget = leftover();
-    if (altBudget >= 200 && exactLexemeTsquery(searchQueryForDb(q)) && page.nextCursor == null) {
-      try {
-        await follow("alternate", altBudget);
-      } catch (e) {
-        if (!isTimeout(e)) throw e;
-        if (page.prompts.length === 0) throw e;
+      const altBudget = leftover();
+      if (altBudget >= 200 && exactLexemeTsquery(searchQueryForDb(q)) && page.nextCursor == null) {
+        try {
+          await follow("alternate", altBudget);
+        } catch (e) {
+          if (!isTimeout(e)) throw e;
+        }
+      }
+    } else if (page.nextCursor == null) {
+      // The prefix page is already returned. The other number is a separate
+      // query, and only when that page is not full. A timeout keeps the page.
+      const altBudget = leftover();
+      if (altBudget >= 200 && exactLexemeTsquery(searchQueryForDb(q))) {
+        try {
+          const extra = await timed((tx) => searchPromptPage(tx, q, cursor, {
+            trigram: state.trigram,
+            ftsFence: true,
+            ftsTimeoutMs: altBudget,
+            scope: "alternate",
+          }), { timeoutMs: altBudget });
+          page = mergePromptPages(page, extra);
+        } catch (e) {
+          if (!isTimeout(e)) throw e;
+        }
       }
     }
     if (!page.searchTiming) return page;

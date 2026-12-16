@@ -163,12 +163,11 @@ export function fullTextSearchPlan(attempt: 1 | 2): { ftsFence: boolean; timeout
 }
 
 // The passes the public search runs, in order. Both send production's
-// prefix. A single word walks ids first for 1.6s, with no extra statement
-// before that query. A multi-word AND walks until the timeout and does not
-// warm the GIN index, so the 1.2s retry then times out too ("notes app").
-// That query starts on the GIN lookup with the 1.6s budget. The retry is
-// the same prefix, capped at 1.2s, never a heavier OR and never a shorter
-// budget than production's retry.
+// prefix. A single word's first pass is production's id walk for 1.6s,
+// including the title scan in that same transaction. The other number is
+// not part of that pass. A multi-word AND starts on the GIN lookup with
+// the 1.6s budget, because the id walk does not warm that index. The
+// retry is the same prefix, capped at 1.2s.
 export function searchHasSupplements(query: string, trigram: boolean): boolean {
   const dbq = searchQueryForDb(query.trim().slice(0, 80));
   return useTitleBranch(dbq, trigram) || matchingCategorySlugs(dbq, false).length > 0;
