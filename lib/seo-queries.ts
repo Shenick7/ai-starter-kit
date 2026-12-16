@@ -46,10 +46,6 @@ function db(): Sql | null {
 // Hidden categories (Mission 10.5M) leave every public SEO surface.
 // Pre-migration the column is absent and nothing can be hidden, so the
 // fragment is empty and reads stay visible.
-async function visible(q: Sql, alias: string) {
-  return visibleOnly(q, alias, await hiddenColumnAvailable(q));
-}
-
 export async function listHiddenCategorySlugs(): Promise<string[]> {
   const q = db();
   if (!q || !(await hiddenColumnAvailable(q))) return [];
@@ -78,7 +74,7 @@ function sitemapLastmod(value: Date | string | null): string | null {
 export async function listCategorySitemapRows(): Promise<CategorySitemapRow[] | null> {
   const q = db();
   if (!q) return null;
-  const vis = await visible(q, "prompt_categories");
+  const vis = visibleOnly(q, "prompt_categories", await hiddenColumnAvailable(q));
   try {
     const rows = await q<{ slug: string; lastmod: Date | string | null }[]>`
       select slug, last_prompt_at as lastmod
@@ -104,7 +100,7 @@ export async function listCompleteCategorySlugs(): Promise<string[] | null> {
   const q = db();
   if (!q) return null;
   try {
-    const vis = await visible(q, "prompt_categories");
+    const vis = visibleOnly(q, "prompt_categories", await hiddenColumnAvailable(q));
     const rows = await q<{ slug: string }[]>`
       select slug from prompt_categories
       where parent_slug is not null
@@ -228,7 +224,7 @@ export async function readGroup(slug: string): Promise<SeoGroup | null> {
   if (!SLUG.test(slug)) return null;
   const q = db();
   if (!q) return null;
-  const vis = await visible(q, "c");
+  const vis = visibleOnly(q, "c", await hiddenColumnAvailable(q));
   try {
     const rows = await q<{ slug: string; name: string; emoji: string; blurb: string; categories: number }[]>`
       select g.slug, g.name, g.emoji, g.blurb,
@@ -252,7 +248,7 @@ export async function readGroup(slug: string): Promise<SeoGroup | null> {
 export async function listGroupSitemap(): Promise<{ slug: string; pages: number }[] | null> {
   const q = db();
   if (!q) return null;
-  const vis = await visible(q, "c");
+  const vis = visibleOnly(q, "c", await hiddenColumnAvailable(q));
   try {
     const rows = await q<{ slug: string; categories: number }[]>`
       select g.slug,
@@ -279,7 +275,7 @@ export async function listGroupCategories(group: string, page: number): Promise<
   const q = db();
   if (!q) return null;
   const offset = (page - 1) * GROUP_PAGE_SIZE;
-  const vis = await visible(q, "c");
+  const vis = visibleOnly(q, "c", await hiddenColumnAvailable(q));
   try {
     return await q<SeoCategoryCard[]>`
       select c.slug, c.name, c.emoji, c.blurb, c.caption,
@@ -306,7 +302,7 @@ export async function relatedCategories(group: string, slug: string): Promise<Re
   if (!SLUG.test(group) || !SLUG.test(slug)) return [];
   const q = db();
   if (!q) return [];
-  const vis = await visible(q, "prompt_categories");
+  const vis = visibleOnly(q, "prompt_categories", await hiddenColumnAvailable(q));
   try {
     const rows = await q<RelatedCategory[]>`
       (
@@ -343,7 +339,7 @@ async function categoriesBySlugs(slugs: string[]): Promise<SeoCategoryCard[]> {
   if (!wanted.length) return [];
   const q = db();
   if (!q) return [];
-  const vis = await visible(q, "c");
+  const vis = visibleOnly(q, "c", await hiddenColumnAvailable(q));
   const rows = await q<SeoCategoryCard[]>`
     select c.slug, c.name, c.emoji, c.blurb, c.caption,
       c.free_count as "freeCount", c.prompt_count as "promptCount",
@@ -362,8 +358,8 @@ async function categoriesBySlugs(slugs: string[]): Promise<SeoCategoryCard[]> {
 async function topGroupCategorySlugs(): Promise<string[]> {
   const q = db();
   if (!q) return [];
-  const vis = await visible(q, "c");
-  const visPlain = await visible(q, "prompt_categories");
+  const vis = visibleOnly(q, "c", await hiddenColumnAvailable(q));
+  const visPlain = visibleOnly(q, "prompt_categories", await hiddenColumnAvailable(q));
   const rows = await q<{ slug: string }[]>`
     with top_groups as (
       select g.slug

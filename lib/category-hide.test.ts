@@ -47,7 +47,7 @@ test("isHiddenCategory reads either column shape", () => {
 
 test("pre-migration fallback: no hidden_at in queries, everything visible", async () => {
   resetHiddenColumnCacheForTests();
-  const { sql, queries } = mockSql([[], []]);
+  const { sql, queries } = mockSql([[], [], []]);
   await listPublicCategories(sql, 0, 50);
   assert.equal(hasHiddenFilter(queries), false);
   const stats = mockSql([[]]);
@@ -57,15 +57,15 @@ test("pre-migration fallback: no hidden_at in queries, everything visible", asyn
 
 test("lists, category read and sitemap exclude hidden categories", async () => {
   resetHiddenColumnCacheForTests();
-  const list = mockSql([[{ ok: 1 }], []]);
+  const list = mockSql([[{ ok: 1 }], [], []]);
   await listPublicCategories(list.sql, 0, 50);
   assert.equal(hasHiddenFilter(list.queries), true);
 
-  const read = mockSql([[]]);
+  const read = mockSql([[], []]);
   assert.equal(await readCategory(read.sql, "bike-taxi"), null);
   assert.equal(hasHiddenFilter(read.queries), true);
 
-  const sitemap = mockSql([[{ slug: "yoga", lastmod: null }]]);
+  const sitemap = mockSql([[], [{ slug: "yoga", lastmod: null }]]);
   const rows = await categorySitemapSlugs(sitemap.sql, 0, 100);
   assert.equal(rows[0].slug, "yoga");
   assert.equal(hasHiddenFilter(sitemap.queries), true);

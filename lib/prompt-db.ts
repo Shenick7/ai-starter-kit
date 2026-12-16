@@ -51,11 +51,9 @@ export async function hiddenColumnAvailable(sql: Sql): Promise<boolean> {
 
 /** SQL fragment excluding hidden categories, or empty pre-migration. */
 export function visibleOnly(sql: Sql, alias: string, enabled: boolean) {
-  return sql.unsafe(enabled ? `and ${alias}.hidden_at is null` : "");
-}
-
-async function visibleFragment(sql: Sql, alias: string) {
-  return visibleOnly(sql, alias, await hiddenColumnAvailable(sql));
+  // A sql`` fragment (not a bare unsafe query): interpolating it never
+  // executes it, and awaiting the probe first keeps it out of thenables.
+  return enabled ? sql`${sql.unsafe(`and ${alias}.hidden_at is null`)}` : sql``;
 }
 
 /** Hidden complete categories and their cached row counts. Zeros pre-migration. */
@@ -195,7 +193,7 @@ async function searchBranches(
   const take = opts.limit + 1;
   // Prompt search must not surface an incomplete category either: only
   // prompts from complete categories are searchable on the public site.
-  const visible = await visibleFragment(sql, "prompt_categories");
+  const visible = visibleOnly(sql, "prompt_categories", await hiddenColumnAvailable(sql));
   const complete = sql`category in (select slug from prompt_categories where parent_slug is not null and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT} ${visible})`;
   const batches: Row[][] = [];
   if (tsquery) {
@@ -289,7 +287,7 @@ export type StoredCategoryPreview = {
 // until scripts/migrate-public-reads.sql has added them. NULL columns
 // mean the backfill has not filled this category yet.
 export async function readStoredCategoryPreview(sql: Sql, category: string): Promise<StoredCategoryPreview | null> {
-  const visible = await visibleFragment(sql, "prompt_categories");
+  const visible = visibleOnly(sql, "prompt_categories", await hiddenColumnAvailable(sql));
   const rows = await sql<StoredCategoryPreview[]>`
     select preview_titles as titles, preview_samples as samples
     from prompt_categories
@@ -341,7 +339,7 @@ export async function countRetiredPrompts(sql: Sql): Promise<number | null> {
  * Null is unknown, not zero.
  */
 export async function countCategoriesWithLivePrompts(sql: Sql): Promise<number | null> {
-  const visible = await visibleFragment(sql, "prompt_categories");
+  const visible = visibleOnly(sql, "prompt_categories", await hiddenColumnAvailable(sql));
   try {
     const rows = await sql.begin(async (tx) => {
       await tx.unsafe("set local statement_timeout = '5s'");
@@ -373,13 +371,13 @@ export async function countChildCategories(sql: Sql): Promise<number> {
 
 /** Complete child categories only — the public category count. */
 export async function countCompleteChildCategories(sql: Sql): Promise<number> {
-  const visible = await visibleFragment(sql, "prompt_categories");
+  const visible = visibleOnly(sql, "prompt_categories", await hiddenColumnAvailable(sql));
   const [row] = await sql<{ n: number }[]>`select count(*)::int as n from prompt_categories where parent_slug is not null and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT} ${visible}`;
   return Number(row?.n || 0);
 }
 
 export async function listGroups(sql: Sql): Promise<DbGroup[]> {
-  const visible = await visibleFragment(sql, "c");
+  const visible = visibleOnly(sql, "c", await hiddenColumnAvailable(sql));
   const rows = await sql<{ slug: string; name: string; emoji: string; blurb: string; categories: number; prompts: string }[]>`
     select g.slug, g.name, g.emoji, g.blurb,
       count(c.slug) filter (where c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT} ${visible})::int as categories,
@@ -394,7 +392,7 @@ export async function listGroups(sql: Sql): Promise<DbGroup[]> {
 }
 
 export async function listChildCategories(sql: Sql, group: string, cursor: string | null, limit = CATEGORY_PAGE): Promise<{ categories: DbCategory[]; nextCursor: string | null }> {
-  const visible = await visibleFragment(sql, "c");
+  const visible = visibleOnly(sql, "c", await hiddenColumnAvailable(sql));
   const after = cursor && /^[a-z0-9-]{1,80}$/.test(cursor) ? cursor : null;
   const rows = after
     ? await sql<DbCategory[]>`
@@ -425,7 +423,7 @@ export async function listChildCategories(sql: Sql, group: string, cursor: strin
 }
 
 export async function searchCategories(sql: Sql, query: string, limit = 12): Promise<DbCategory[]> {
-  const visible = await visibleFragment(sql, "c");
+  const visible = visibleOnly(sql, "c", await hiddenColumnAvailable(sql));
   const q = query.trim().slice(0, 80);
   const ts = toPrefixTsquery(q);
   if (!ts) return [];
@@ -447,7 +445,7 @@ export async function searchCategories(sql: Sql, query: string, limit = 12): Pro
 }
 
 export async function listPublicCategories(sql: Sql, offset: number, limit: number): Promise<DbCategory[]> {
-  const visible = await visibleFragment(sql, "c");
+  const visible = visibleOnly(sql, "c", await hiddenColumnAvailable(sql));
   const safeOffset = Number.isInteger(offset) && offset > 0 ? offset : 0;
   const safeLimit = Number.isInteger(limit) && limit > 0 ? Math.min(limit, 100) : 50;
   return sql<DbCategory[]>`
@@ -465,7 +463,7 @@ export async function listPublicCategories(sql: Sql, offset: number, limit: numb
 }
 
 export async function readCategory(sql: Sql, slug: string): Promise<DbCategory | null> {
-  const visible = await visibleFragment(sql, "c");
+  const visible = visibleOnly(sql, "c", await hiddenColumnAvailable(sql));
   // Incomplete categories read as missing: the single category page
   // 404s for them instead of rendering their partial prompts.
   const rows = await sql<DbCategory[]>`
@@ -488,7 +486,7 @@ export type CategorySitemapEntry = { slug: string; lastmod: Date | null };
 // not fall through to max(created_at) over prompts: that scan is the
 // ~23s sitemap query. A null lastmod means "no date", and the URL stays.
 export async function categorySitemapSlugs(sql: Sql, offset: number, limit: number): Promise<CategorySitemapEntry[]> {
-  const visible = await visibleFragment(sql, "prompt_categories");
+  const visible = visibleOnly(sql, "prompt_categories", await hiddenColumnAvailable(sql));
   try {
     return await sql<{ slug: string; lastmod: Date | null }[]>`
       select slug, last_prompt_at as lastmod
