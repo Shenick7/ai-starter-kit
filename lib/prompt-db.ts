@@ -78,10 +78,11 @@ function idOf(row: Row): string {
 // becomes "diwali:* & poster:*", which matches word prefixes and stays on
 // the GIN index. The id walk uses that prefix alone, same as before, so a
 // plural that already fills the page does not pay for an OR. The GIN retry
-// uses exactLexemeTsquery: (farriers | farrier), (taxes | tax), with no :*
-// on either side. "notes" does not gain "note". That word is the verb in
-// "note it down in my notebook", and searching it filled the page with
-// notebook prompts. A short alternate is added only for a one-word query.
+// keeps that prefix and adds the other number as an exact lexeme:
+// (farriers:* | farrier), (taxes:* | tax). copy:* still matches copywriting.
+// tax:* is not used, so taxi does not match. "notes" does not gain "note".
+// That word is the verb in "note it down in my notebook". A short alternate
+// is added only for a one-word query.
 // The string is only letters, digits, and the operators this function
 // writes, and it is always a bound parameter.
 export function toPrefixTsquery(q: string): string | null {
@@ -103,7 +104,7 @@ export function exactLexemeTsquery(q: string): string | null {
     const alt = searchTermForms(part)[1];
     if (!alt || (!allowShort && alt.length < 5)) return `${part}:*`;
     any = true;
-    return `(${part} | ${alt})`;
+    return `(${part}:* | ${alt})`;
   });
   return any ? rendered.join(" & ") : null;
 }

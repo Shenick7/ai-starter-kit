@@ -47,7 +47,8 @@ export function searchQueryForDb(query: string): string {
 //
 // -ies becomes -y (cities -> city). -es is removed only after s, x, z, ch,
 // or sh (taxes -> tax, boxes -> box, churches -> church). A final -s is
-// removed otherwise (farriers -> farrier, notes -> note). Short tokens,
+// removed otherwise (farriers -> farrier). "notes" does not become "note".
+// Short tokens,
 // digits, and filler words stay as typed. canvas is not a plural of canva.
 const UNINFLECTED = new Set([
   "series", "species", "christmas", "diabetes", "maths", "clothes", "basis", "tennis",

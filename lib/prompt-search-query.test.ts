@@ -9,11 +9,11 @@ import { searchQueryForDb } from "./search-query";
 
 test("filler words are dropped before the tsquery (P0 query)", () => {
   assert.equal(toPrefixTsquery(searchQueryForDb("ai prompts for teachers")), "teachers:*");
-  assert.equal(exactLexemeTsquery(searchQueryForDb("ai prompts for teachers")), "(teachers | teacher)");
+  assert.equal(exactLexemeTsquery(searchQueryForDb("ai prompts for teachers")), "(teachers:* | teacher)");
   assert.equal(toPrefixTsquery(searchQueryForDb("ai prompts for plumbers")), "plumbers:*");
-  assert.equal(exactLexemeTsquery(searchQueryForDb("ai prompts for plumbers")), "(plumbers | plumber)");
+  assert.equal(exactLexemeTsquery(searchQueryForDb("ai prompts for plumbers")), "(plumbers:* | plumber)");
   assert.equal(toPrefixTsquery(searchQueryForDb("chatgpt prompts for my bakery")), "bakery:*");
-  assert.equal(exactLexemeTsquery(searchQueryForDb("chatgpt prompts for my bakery")), "(bakery | bakeries)");
+  assert.equal(exactLexemeTsquery(searchQueryForDb("chatgpt prompts for my bakery")), "(bakery:* | bakeries)");
 });
 
 test("meaningful multi-word queries keep AND-of-prefixes semantics", () => {
@@ -21,24 +21,24 @@ test("meaningful multi-word queries keep AND-of-prefixes semantics", () => {
   assert.equal(toPrefixTsquery("yoga"), "yoga:*");
   assert.equal(toPrefixTsquery("annaprashan"), "annaprashan:*");
   assert.equal(toPrefixTsquery("diwali posters"), "diwali:* & posters:*");
-  assert.equal(exactLexemeTsquery("diwali posters"), "diwali:* & (posters | poster)");
+  assert.equal(exactLexemeTsquery("diwali posters"), "diwali:* & (posters:* | poster)");
 });
 
 test("the walk keeps the old prefix and the GIN retry uses an exact pair", () => {
   assert.equal(toPrefixTsquery("farriers"), "farriers:*");
-  assert.equal(exactLexemeTsquery("farriers"), "(farriers | farrier)");
+  assert.equal(exactLexemeTsquery("farriers"), "(farriers:* | farrier)");
   assert.equal(toPrefixTsquery("farrier"), "farrier:*");
   assert.equal(exactLexemeTsquery("farrier"), null);
   assert.equal(toPrefixTsquery("stonemasons"), "stonemasons:*");
-  assert.equal(exactLexemeTsquery("stonemasons"), "(stonemasons | stonemason)");
+  assert.equal(exactLexemeTsquery("stonemasons"), "(stonemasons:* | stonemason)");
   assert.equal(toPrefixTsquery("thatchers"), "thatchers:*");
-  assert.equal(exactLexemeTsquery("thatchers"), "(thatchers | thatcher)");
+  assert.equal(exactLexemeTsquery("thatchers"), "(thatchers:* | thatcher)");
   assert.equal(toPrefixTsquery("teachers"), "teachers:*");
-  assert.equal(exactLexemeTsquery("teachers"), "(teachers | teacher)");
+  assert.equal(exactLexemeTsquery("teachers"), "(teachers:* | teacher)");
   assert.equal(toPrefixTsquery("teacher"), "teacher:*");
   assert.equal(exactLexemeTsquery("teacher"), null);
   assert.equal(toPrefixTsquery("nurses"), "nurses:*");
-  assert.equal(exactLexemeTsquery("nurses"), "(nurses | nurse)");
+  assert.equal(exactLexemeTsquery("nurses"), "(nurses:* | nurse)");
   assert.equal(toPrefixTsquery("nurse"), "nurse:*");
   assert.equal(toPrefixTsquery("canvas"), "canvas:*");
   assert.equal(exactLexemeTsquery("canvas"), null);
@@ -62,7 +62,7 @@ function queryHits(tsquery: string, lexemes: string[]): boolean {
 test("exact alternates do not prefix-match a different word", () => {
   const taxes = exactLexemeTsquery("taxes");
   assert.equal(toPrefixTsquery("taxes"), "taxes:*");
-  assert.equal(taxes, "(taxes | tax)");
+  assert.equal(taxes, "(taxes:* | tax)");
   assert.equal(queryHits(taxes!, ["tax"]), true);
   assert.equal(queryHits(taxes!, ["taxes"]), true);
   assert.equal(queryHits(taxes!, ["taxi"]), false);
@@ -70,12 +70,20 @@ test("exact alternates do not prefix-match a different word", () => {
 
   const coopers = exactLexemeTsquery("coopers");
   assert.equal(toPrefixTsquery("coopers"), "coopers:*");
-  assert.equal(coopers, "(coopers | cooper)");
+  assert.equal(coopers, "(coopers:* | cooper)");
   assert.equal(queryHits(coopers!, ["cooper"]), true);
   assert.equal(queryHits(coopers!, ["coopers"]), true);
   assert.equal(queryHits(coopers!, ["cooperation"]), false);
   assert.equal(queryHits(coopers!, ["cooperative"]), false);
   assert.equal(queryHits(coopers!, ["non", "cooperation"]), false);
+
+  assert.equal(queryHits(exactLexemeTsquery("copy")!, ["copywriting"]), true);
+  assert.equal(queryHits(exactLexemeTsquery("copy")!, ["copywriter"]), true);
+  assert.equal(queryHits(exactLexemeTsquery("story")!, ["storytelling"]), true);
+  assert.equal(queryHits(exactLexemeTsquery("story")!, ["storyboard"]), true);
+  assert.equal(queryHits(exactLexemeTsquery("sales")!, ["salesforce"]), true);
+  assert.equal(queryHits(exactLexemeTsquery("sales")!, ["salesperson"]), true);
+  assert.equal(queryHits(exactLexemeTsquery("study")!, ["studying"]), true);
 
   const notesApp = toPrefixTsquery("notes app")!;
   // Two words: "note" is not added. app:* is the prefix the query already had.
@@ -89,7 +97,7 @@ test("exact alternates do not prefix-match a different word", () => {
   assert.equal(queryHits(notesApp, ["hockey", "approach"]), false);
   assert.equal(queryHits(notesApp, ["tennis", "approach"]), false);
   assert.equal(toPrefixTsquery("wedding speeches brothers"), "wedding:* & speeches:* & brothers:*");
-  assert.equal(exactLexemeTsquery("wedding speeches brothers"), "wedding:* & (speeches | speech) & (brothers | brother)");
+  assert.equal(exactLexemeTsquery("wedding speeches brothers"), "wedding:* & (speeches:* | speech) & (brothers:* | brother)");
 
   const notes = toPrefixTsquery("notes")!;
   // "note" is not added. notes:* is the production query.
@@ -103,14 +111,14 @@ test("exact alternates do not prefix-match a different word", () => {
 
 test("ies and y forms are exact alternates, and the query stays a safe parameter", () => {
   assert.equal(toPrefixTsquery("cities"), "cities:*");
-  assert.equal(exactLexemeTsquery("cities"), "(cities | city)");
+  assert.equal(exactLexemeTsquery("cities"), "(cities:* | city)");
   assert.equal(toPrefixTsquery("city"), "city:*");
-  assert.equal(exactLexemeTsquery("city"), "(city | cities)");
+  assert.equal(exactLexemeTsquery("city"), "(city:* | cities)");
   assert.equal(toPrefixTsquery("cookies"), "cookies:*");
-  assert.equal(exactLexemeTsquery("cookies"), "(cookies | cooky)");
+  assert.equal(exactLexemeTsquery("cookies"), "(cookies:* | cooky)");
   assert.equal(toPrefixTsquery("cookie"), "cookie:*");
   assert.equal(toPrefixTsquery("boxes"), "boxes:*");
-  assert.equal(exactLexemeTsquery("boxes"), "(boxes | box)");
+  assert.equal(exactLexemeTsquery("boxes"), "(boxes:* | box)");
   assert.equal(toPrefixTsquery("box"), "box:*");
   for (const q of ["farriers", "city", "diwali poster", "90s", "farriers; drop", "city' or '1"]) {
     const built = toPrefixTsquery(q);
@@ -120,7 +128,7 @@ test("ies and y forms are exact alternates, and the query stays a safe parameter
   }
   // Punctuation is not a tsquery operator. Extra words stay prefixes, AND-ed.
   assert.equal(toPrefixTsquery("farriers; drop table prompts"), "farriers:* & drop:* & table:* & prompts:*");
-  assert.equal(exactLexemeTsquery("farriers; drop table prompts"), "(farriers | farrier) & drop:* & table:* & prompts:*");
+  assert.equal(exactLexemeTsquery("farriers; drop table prompts"), "(farriers:* | farrier) & drop:* & table:* & prompts:*");
   assert.equal(toPrefixTsquery("90s"), "90s:*");
   assert.equal(toPrefixTsquery("h1b"), "h1b:*");
   assert.equal(toPrefixTsquery("ps5"), "ps5:*");
