@@ -65,6 +65,40 @@ export function toPrefixTsquery(q: string): string | null {
   return parts.slice(0, 8).map((part) => `${part}:*`).join(" & ");
 }
 
+// Caps stay under the 2.5s statement limit. The first attempt is long
+// enough for a common word (matches show up immediately in id order) and
+// short enough that a rare walk can switch plans and still finish the
+// page in about a second.
+export const FTS_PRIMARY_TIMEOUT_MS = 1000;
+export const FTS_RETRY_TIMEOUT_MS = 1200;
+const STATEMENT_CAP_MS = 2500;
+
+function statementTimeoutSql(ms: number): string {
+  if (!Number.isInteger(ms) || ms < 200 || ms > STATEMENT_CAP_MS) throw new Error("statement timeout out of range");
+  return `set local statement_timeout = '${ms}ms'`;
+}
+
+// Which full-text plan to run.
+//
+// "ORDER BY id LIMIT 51" lets the planner walk prompts_pkey and test the
+// tsquery on each row. That is quick when matches sit at the low ids, and
+// slow when they are rare or spread out (a plural, a zero-match word, or
+// a multi-word AND): the walk continues until the statement timeout.
+// "prompts for teachers" is already the single word "teachers" here,
+// because searchQueryForDb has dropped the filler words.
+//
+// The fenced plan reads matches from the GIN index first. OFFSET 0
+// keeps that lookup from being flattened into the id order. It is fast
+// for a small match list and slow for a huge one, so a multi-word AND
+// (small intersection) starts there, and a single word starts on the id
+// order. The timeout retry uses the other plan. It does not turn index
+// scans off.
+export function fullTextSearchPlan(dbq: string, attempt: 1 | 2): { ftsFence: boolean; timeoutMs: number } {
+  const multi = (toPrefixTsquery(dbq) ?? "").includes(" & ");
+  if (attempt === 1) return { ftsFence: multi, timeoutMs: FTS_PRIMARY_TIMEOUT_MS };
+  return { ftsFence: !multi, timeoutMs: FTS_RETRY_TIMEOUT_MS };
+}
+
 // The trigram title branch matches the typed phrase as a substring of a
 // free prompt's title. For a multi-word query that is near-redundant: the
 // full-text branch already ANDs every meaningful word over title + body,
@@ -132,7 +166,7 @@ function cmpId(a: string, b: string): number {
 async function searchBranches(
   sql: Sql,
   q: string,
-  opts: { trigram: boolean; limit: number; afterId?: string; beforeId?: string },
+  opts: { trigram: boolean; limit: number; afterId?: string; beforeId?: string; ftsFence?: boolean; ftsTimeoutMs?: number },
 ): Promise<Row[]> {
   // Drop filler words ("chatgpt prompts for ...") so head-term searches match.
   const dbq = searchQueryForDb(q);
@@ -150,7 +184,24 @@ async function searchBranches(
   // prompts from complete categories are searchable on the public site.
   const complete = sql`category in (select slug from prompt_categories where parent_slug is not null and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT})`;
   const batches: Row[][] = [];
-  if (tsquery) {
+  // Re-apply before every full-text statement. A cursor page runs this
+  // twice, and the first call raises the cap again for the title read.
+  if (tsquery && opts.ftsTimeoutMs) await sql.unsafe(statementTimeoutSql(opts.ftsTimeoutMs));
+  if (tsquery && opts.ftsFence) {
+    // GIN lookup first, then id order. The complete-category filter and
+    // the cursor bound stay outside the fence so they don't pull the
+    // planner back onto prompts_pkey.
+    batches.push(await sql<Row[]>`
+      select ${sql.unsafe(COLS)} from (
+        select ${sql.unsafe(COLS)} from prompts
+        where not retired and search_vector @@ to_tsquery('simple', ${tsquery})
+        offset 0
+      ) s
+      where ${complete} ${bound}
+      order by id ${direction}
+      limit ${take}
+    `);
+  } else if (tsquery) {
     // GIN on search_vector covers every row. is_free stays on the trigram
     // branch below, because that index is partial (WHERE is_free).
     batches.push(await sql<Row[]>`
@@ -160,6 +211,9 @@ async function searchBranches(
       limit ${take}
     `);
   }
+  // The short cap is for the full-text statement. Title and category
+  // reads keep the normal cap; full-text has already returned by here.
+  if (tsquery) await sql.unsafe(statementTimeoutSql(STATEMENT_CAP_MS));
   if (useTitle) {
     // "order by id + 0" keeps the same order but stops the planner from
     // walking prompts_pkey and filtering every row for a common word: on
@@ -193,19 +247,21 @@ export async function searchPromptPage(
   sql: Sql,
   query: string,
   cursor: string | null,
-  opts: { trigram: boolean; limit?: number },
+  opts: { trigram: boolean; limit?: number; ftsFence?: boolean; ftsTimeoutMs?: number },
 ): Promise<PromptPage> {
   const limit = opts.limit ?? PROMPT_PAGE_SIZE;
   const q = query.trim().slice(0, 80);
   const afterId = decodeCursor(cursor)?.i;
-  const rows = await searchBranches(sql, q, { trigram: opts.trigram, limit, afterId });
+  const ftsFence = opts.ftsFence === true;
+  const branch = { trigram: opts.trigram, limit, ftsFence, ftsTimeoutMs: opts.ftsTimeoutMs };
+  const rows = await searchBranches(sql, q, { ...branch, afterId });
   const hasNext = rows.length > limit;
   const page = hasNext ? rows.slice(0, limit) : rows;
   const nextCursor = hasNext ? encodeCursor({ i: idOf(page[page.length - 1]) }) : null;
   if (!afterId || page.length === 0) {
     return { prompts: page.map(toPrompt), nextCursor, hasPrev: false, prevCursor: null };
   }
-  const prev = await searchBranches(sql, q, { trigram: opts.trigram, limit, beforeId: idOf(page[0]) });
+  const prev = await searchBranches(sql, q, { ...branch, beforeId: idOf(page[0]) });
   if (prev.length === 0) {
     return { prompts: page.map(toPrompt), nextCursor, hasPrev: false, prevCursor: null };
   }

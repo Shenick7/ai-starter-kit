@@ -4,7 +4,7 @@
 // covers that path end to end plus the trigram title-branch gate.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { toPrefixTsquery, useTitleBranch } from "./prompt-db";
+import { fullTextSearchPlan, FTS_PRIMARY_TIMEOUT_MS, FTS_RETRY_TIMEOUT_MS, toPrefixTsquery, useTitleBranch } from "./prompt-db";
 import { searchQueryForDb } from "./search-query";
 
 test("filler words are dropped before the tsquery (P0 query)", () => {
@@ -34,4 +34,31 @@ test("trigram title branch only runs for single-word queries", () => {
   assert.equal(useTitleBranch("annaprashan", true), true);
   assert.equal(useTitleBranch("teachers", false), false);
   assert.equal(useTitleBranch("ai", true), false);
+});
+
+test("head terms are one word before the title branch is chosen", () => {
+  const teachers = searchQueryForDb("prompts for teachers");
+  assert.equal(teachers, "teachers");
+  assert.equal(useTitleBranch(teachers, true), true);
+  assert.equal(useTitleBranch(searchQueryForDb("ai prompts for students"), true), true);
+  assert.equal(useTitleBranch(searchQueryForDb("diwali poster"), true), false);
+});
+
+test("single-word full-text stays id-ordered and retries through the GIN fence", () => {
+  assert.deepEqual(fullTextSearchPlan("teachers", 1), { ftsFence: false, timeoutMs: FTS_PRIMARY_TIMEOUT_MS });
+  assert.deepEqual(fullTextSearchPlan("moms", 2), { ftsFence: true, timeoutMs: FTS_RETRY_TIMEOUT_MS });
+  assert.equal(fullTextSearchPlan(searchQueryForDb("prompts for teachers"), 1).ftsFence, false);
+  assert.equal(fullTextSearchPlan(searchQueryForDb("ai prompts for students"), 1).ftsFence, false);
+  assert.equal(fullTextSearchPlan(searchQueryForDb("ai prompts for teachers"), 2).ftsFence, true);
+  assert.ok(FTS_PRIMARY_TIMEOUT_MS <= 2500);
+  assert.ok(FTS_RETRY_TIMEOUT_MS <= 2500);
+  assert.ok(FTS_PRIMARY_TIMEOUT_MS < 2500);
+});
+
+test("multi-word full-text uses the GIN fence first and falls back to id order", () => {
+  assert.equal(fullTextSearchPlan("diwali poster", 1).ftsFence, true);
+  assert.equal(fullTextSearchPlan("diwali poster", 2).ftsFence, false);
+  assert.equal(fullTextSearchPlan(searchQueryForDb("social media captions"), 1).ftsFence, true);
+  assert.equal(fullTextSearchPlan(searchQueryForDb("email to my boss"), 1).ftsFence, true);
+  assert.equal(fullTextSearchPlan("!!!", 1).ftsFence, false);
 });

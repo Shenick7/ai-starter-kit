@@ -1,20 +1,27 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type postgres from "postgres";
-import { listCategoryPage, listPublicCategories } from "./prompt-db";
+import { listCategoryPage, listPublicCategories, searchPromptPage } from "./prompt-db";
+import { encodeCursor } from "./prompt-cursor";
 
 type Sql = ReturnType<typeof postgres>;
 
 function mockSql(rows: Record<string, unknown>[] = []) {
   const queries: { text: string; values: unknown[] }[] = [];
+  const unsafeCalls: string[] = [];
   const sql = Object.assign(
     (strings: TemplateStringsArray, ...values: unknown[]) => {
       queries.push({ text: strings.join("?"), values });
       return Promise.resolve(rows);
     },
-    { unsafe: (fragment: string) => fragment },
+    {
+      unsafe: (fragment: string) => {
+        unsafeCalls.push(fragment);
+        return fragment;
+      },
+    },
   );
-  return { sql: sql as unknown as Sql, queries };
+  return { sql: sql as unknown as Sql, queries, unsafeCalls };
 }
 
 test("category pages read every non-retired prompt, 50 at a time", async () => {
@@ -45,6 +52,91 @@ test("category pages read every non-retired prompt, 50 at a time", async () => {
   assert.equal(page21.nextCursor, null);
   assert.equal(page21.hasPrev, true);
   assert.equal(second.queries[0].values.includes(1000), true);
+});
+
+const searchRow = {
+  id: 10,
+  public_id: "yoga-10",
+  category: "yoga",
+  title: "Title",
+  body: "Body",
+  use_case: null,
+  sort_key: 1,
+};
+
+function textsOf(queries: { text: string }[]): string[] {
+  return queries.map((q) => q.text);
+}
+
+test("multi-word full-text reads the GIN index before ordering by id", async () => {
+  const { sql, queries } = mockSql([searchRow]);
+  const page = await searchPromptPage(sql, "diwali poster", null, { trigram: true, ftsFence: true });
+  assert.equal(page.prompts.length, 1);
+  assert.equal(page.prompts[0].id, "yoga-10");
+  const texts = textsOf(queries);
+  const fts = texts.find((t) => t.includes("search_vector"));
+  assert.ok(fts);
+  assert.match(fts, /offset 0/);
+  assert.match(fts, /not retired/);
+  assert.match(fts, /order by id/);
+  assert.match(fts, /limit/);
+  assert.equal(texts.some((t) => t.includes("ilike")), false);
+  assert.equal(texts.some((t) => t.includes("prompt_count >=")), true);
+  assert.equal(queries.some((q) => q.values.includes("diwali:* & poster:*")), true);
+});
+
+test("single-word full-text keeps id order, and the title branch still sorts by id + 0", async () => {
+  const { sql, queries, unsafeCalls } = mockSql([searchRow]);
+  await searchPromptPage(sql, "prompts for teachers", null, { trigram: true, ftsFence: false, ftsTimeoutMs: 1000 });
+  const texts = textsOf(queries);
+  const fts = texts.find((t) => t.includes("search_vector"));
+  assert.ok(fts);
+  assert.doesNotMatch(fts, /offset 0/);
+  assert.match(fts, /order by id/);
+  assert.equal(queries.some((q) => q.values.includes("teachers:*")), true);
+  const title = texts.find((t) => t.includes("ilike"));
+  assert.ok(title);
+  assert.match(title, /id \+ 0/);
+  assert.match(title, /is_free/);
+  assert.match(title, /not retired/);
+  assert.equal(queries.some((q) => q.values.includes("%teachers%")), true);
+  assert.deepEqual(unsafeCalls.filter((call) => call.startsWith("set local statement_timeout")), [
+    "set local statement_timeout = '1000ms'",
+    "set local statement_timeout = '2500ms'",
+  ]);
+});
+
+test("a fenced page keeps the cursor bound, the complete-category filter, and the title branch", async () => {
+  const { sql, queries, unsafeCalls } = mockSql([searchRow]);
+  await searchPromptPage(sql, "teachers", encodeCursor({ i: "10" }), { trigram: true, ftsFence: true, ftsTimeoutMs: 1200 });
+  const texts = textsOf(queries);
+  const fts = texts.filter((t) => t.includes("search_vector"));
+  assert.ok(fts.length >= 2);
+  for (const query of fts) {
+    assert.match(query, /offset 0/);
+    assert.match(query, /order by id/);
+    assert.match(query, /limit/);
+  }
+  assert.equal(texts.some((t) => t.includes("id >")), true);
+  assert.equal(texts.some((t) => t.includes("id <")), true);
+  assert.equal(texts.some((t) => t.includes("prompt_count >=")), true);
+  const title = texts.find((t) => t.includes("ilike"));
+  assert.ok(title);
+  assert.match(title, /id \+ 0/);
+  assert.deepEqual(unsafeCalls.filter((call) => call.startsWith("set local statement_timeout")), [
+    "set local statement_timeout = '1200ms'",
+    "set local statement_timeout = '2500ms'",
+    "set local statement_timeout = '1200ms'",
+    "set local statement_timeout = '2500ms'",
+  ]);
+});
+
+test("a full-text timeout above the statement cap is rejected", async () => {
+  const { sql } = mockSql([searchRow]);
+  await assert.rejects(
+    searchPromptPage(sql, "teachers", null, { trigram: true, ftsTimeoutMs: 5000 }),
+    /statement timeout out of range/,
+  );
 });
 
 test("public category feed lists complete categories only, ordered by slug", async () => {
