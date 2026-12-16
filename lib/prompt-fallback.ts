@@ -1,3 +1,4 @@
+import { searchQueryForDb } from "./search-query";
 // Free prompts used when Postgres has no prompt rows yet. This file is the
 // current library (25 free prompts per category) and must not be imported
 // from a Client Component. Paid prompt text is not in this file.
@@ -84,7 +85,7 @@ function cursorPage(items: Prompt[], cursor: string | null, limit: number): Prom
 }
 
 export function fallbackSearchPage(query: string, cursor: string | null, limit = PROMPT_PAGE_SIZE): PromptPage {
-  const n = query.trim().toLowerCase();
+  const n = searchQueryForDb(query).toLowerCase();
   if (n.length < 2) return { prompts: [], nextCursor: null, hasPrev: false, prevCursor: null };
   const items = freePrompts.filter((p) => {
     if (p.title.toLowerCase().includes(n) || p.text.toLowerCase().includes(n)) return true;

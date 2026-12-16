@@ -7,6 +7,7 @@ import { listCategoryPage, listChildCategories, listGroups, listPublicCategories
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackCategoryPrompts, fallbackIsFreeOnly, fallbackListedCount, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { categoryQueryMatch } from "./search-best";
+import { searchQueryForDb } from "./search-query";
 import { withTimeoutRetry } from "./search-resilience";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
 import type { Prompt } from "./prompt-types";
@@ -279,7 +280,8 @@ function fallbackCategoryCards(): BrowseCategory[] {
 }
 
 function freeOnlyCategoryMatches(query: string): BrowseCategory[] {
-  return fallbackCategoryCards().filter((c) => fallbackIsFreeOnly(c.slug) && categoryQueryMatch(query, { name: c.name, slug: c.slug, blurb: c.blurb }));
+  const q = searchQueryForDb(query);
+  return fallbackCategoryCards().filter((c) => fallbackIsFreeOnly(c.slug) && categoryQueryMatch(q, { name: c.name, slug: c.slug, blurb: c.blurb }));
 }
 
 function mergeCategoryHits(primary: BrowseCategory[], extra: BrowseCategory[]): BrowseCategory[] {
@@ -357,7 +359,8 @@ export async function searchBrowseCategories(query: string): Promise<BrowseCateg
       console.error("searchBrowseCategories", e);
     }
   }
-  return fallbackCategoryCards().filter((c) => categoryQueryMatch(q, { name: c.name, slug: c.slug, blurb: c.blurb })).slice(0, 12);
+  const fq = searchQueryForDb(q);
+  return fallbackCategoryCards().filter((c) => categoryQueryMatch(fq, { name: c.name, slug: c.slug, blurb: c.blurb })).slice(0, 12);
 }
 
 export async function getBrowseCategory(slug: string): Promise<BrowseCategory | null> {

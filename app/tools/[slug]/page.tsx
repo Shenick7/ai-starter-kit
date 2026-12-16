@@ -12,6 +12,7 @@ import ToolQuickAnswer, { ToolReadNext } from "@/components/ToolQuickAnswer";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, softwareApplicationJsonLd } from "@/lib/jsonld";
 import { SITE_URL, SITE_NAME, FREE_PLAN_LAST_CHECKED } from "@/lib/util";
+import { toolSeoTitle, toolSeoDescription } from "@/lib/tool-seo";
 
 export const revalidate = 300;
 export async function generateStaticParams() { return (await getEntries()).map((e) => ({ slug: e.slug })); }
@@ -19,7 +20,7 @@ export async function generateStaticParams() { return (await getEntries()).map((
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const t = await getEntry((await params).slug);
   if (!t) return {};
-  return { title: `Is ${t.name} free? What it is and how to start`, description: `${t.tagline} How to start in 5 minutes and whether ${t.name}'s free plan is enough.`, alternates: { canonical: `/tools/${t.slug}` }, openGraph: { url: `${SITE_URL}/tools/${t.slug}`, type: "website", siteName: SITE_NAME } };
+  return { title: toolSeoTitle(t.slug, t.name), description: toolSeoDescription(t.slug, t.name, t.tagline), alternates: { canonical: `/tools/${t.slug}` }, openGraph: { url: `${SITE_URL}/tools/${t.slug}`, type: "website", siteName: SITE_NAME } };
 }
 
 export default async function ToolPage({ params }: { params: Promise<{ slug: string }> }) {

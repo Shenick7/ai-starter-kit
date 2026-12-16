@@ -4,6 +4,7 @@ import { PROMPT_CATEGORIES } from "./prompt-categories";
 import { decodeCursor, encodeCursor } from "./prompt-cursor";
 import { isUndefinedColumn } from "./db-errors";
 import { PROMPT_PAGE_SIZE, categoryPageOffset } from "./prompt-paging";
+import { searchQueryForDb } from "./search-query";
 
 type Sql = ReturnType<typeof postgres>;
 
@@ -121,9 +122,11 @@ async function searchBranches(
   q: string,
   opts: { trigram: boolean; limit: number; afterId?: string; beforeId?: string },
 ): Promise<Row[]> {
-  const tsquery = toPrefixTsquery(q);
-  const slugs = matchingCategorySlugs(q);
-  const useTitle = opts.trigram && q.length >= 3;
+  // Drop filler words ("chatgpt prompts for ...") so head-term searches match.
+  const dbq = searchQueryForDb(q);
+  const tsquery = toPrefixTsquery(dbq);
+  const slugs = matchingCategorySlugs(dbq);
+  const useTitle = opts.trigram && dbq.length >= 3;
   const bound = opts.beforeId
     ? sql`and id < ${opts.beforeId}::bigint`
     : opts.afterId
@@ -148,7 +151,7 @@ async function searchBranches(
   if (useTitle) {
     batches.push(await sql<Row[]>`
       select ${sql.unsafe(COLS)} from prompts
-      where is_free and not retired and ${complete} and title ilike ${likeContains(q)} escape '\\' ${bound}
+      where is_free and not retired and ${complete} and title ilike ${likeContains(dbq)} escape '\\' ${bound}
       order by id ${direction}
       limit ${take}
     `);
@@ -357,7 +360,7 @@ export async function listChildCategories(sql: Sql, group: string, cursor: strin
 }
 
 export async function searchCategories(sql: Sql, query: string, limit = 12): Promise<DbCategory[]> {
-  const q = query.trim().slice(0, 80);
+  const q = searchQueryForDb(query.trim().slice(0, 80));
   const ts = toPrefixTsquery(q);
   if (!ts) return [];
   return sql<DbCategory[]>`

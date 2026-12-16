@@ -15,6 +15,9 @@ import { rejectFailedSearch } from "@/lib/search-resilience";
 import { searchEntries } from "@/lib/jobs";
 import { getEntries, hasDb, sql, ready, logError } from "@/lib/db";
 import ToolCard from "@/components/ToolCard";
+import { COLLECTIONS } from "@/lib/seo-collections";
+import { getPublishedCollections } from "@/lib/seo-queries";
+import { matchCollections } from "@/lib/search-query";
 
 const cachedCategorySearch = unstable_cache(
   (q: string) => searchBrowseCategories(q),
@@ -51,13 +54,23 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
       : Promise.resolve(null),
   ]);
   const searching = q.length >= 2 && !limited;
+  // Curated collections that match the query, only if they are published
+  // (a collection page with too few live categories returns 404).
+  const collectionHits = searching
+    ? await getPublishedCollections()
+        .then((pub) => {
+          const live = new Set(pub.map((p) => p.slug));
+          return matchCollections(q, COLLECTIONS.filter((c) => live.has(c.slug)));
+        })
+        .catch(() => [])
+    : [];
   const guideHits = searching ? bestGuides(q, ALL_GUIDES) : [];
   const bestHits = searching ? bestPrompts(q, handWrittenFreePrompts(), (slug) => getPromptCategory(slug)?.label) : [];
   const bestIds = new Set(bestHits.map((p) => p.id));
   const moreHits = (promptHits?.prompts ?? []).filter((p) => !bestIds.has(p.id));
   const toolHits = searching ? searchEntries(await getEntries(), q).slice(0, 6) : [];
-  const nothing = searching && !promptHits?.failed && guideHits.length === 0 && bestHits.length === 0 && categoryHits.length === 0 && moreHits.length === 0 && toolHits.length === 0;
-  const anyOther = guideHits.length > 0 || bestHits.length > 0 || toolHits.length > 0;
+  const nothing = searching && !promptHits?.failed && guideHits.length === 0 && bestHits.length === 0 && collectionHits.length === 0 && categoryHits.length === 0 && moreHits.length === 0 && toolHits.length === 0;
+  const anyOther = guideHits.length > 0 || bestHits.length > 0 || toolHits.length > 0 || collectionHits.length > 0;
   if (nothing && hasDb()) {
     try { await ready(); await sql()`insert into zero_result_searches (query) values (${q.toLowerCase()})`; } catch (e) { await logError("zero_search", e); }
   }
@@ -82,6 +95,22 @@ export default async function PromptSearchPage({ searchParams }: { searchParams:
                       <h3>{g.title}</h3>
                       <p>{g.description}</p>
                       <small className="muted">Guide · {g.minutes} min read</small>
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
+          {collectionHits.length > 0 && (
+            <>
+              <h2 className="sec">Collections</h2>
+              <div className="grid">
+                {collectionHits.map((c) => (
+                  <article key={c.slug} className="card">
+                    <Link href={`/collections/${c.slug}`} className="card-link">
+                      <h3>{c.h1}</h3>
+                      <p>{c.descPhrase}</p>
+                      <small className="muted">Collection · free</small>
                     </Link>
                   </article>
                 ))}
