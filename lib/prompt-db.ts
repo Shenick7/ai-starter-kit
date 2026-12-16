@@ -65,6 +65,18 @@ export function toPrefixTsquery(q: string): string | null {
   return parts.slice(0, 8).map((part) => `${part}:*`).join(" & ");
 }
 
+// The trigram title branch matches the typed phrase as a substring of a
+// free prompt's title. For a multi-word query that is near-redundant: the
+// full-text branch already ANDs every meaningful word over title + body,
+// and an exact typed phrase almost never appears verbatim in a title,
+// while the trigram scan over common words still costs a full sequential
+// statement inside the search transaction (16 Dec P0). Keep it for
+// single-word queries, where substring matching finds partial words the
+// prefix tsquery cannot (e.g. a mid-word fragment).
+export function useTitleBranch(q: string, trigram: boolean): boolean {
+  return trigram && q.length >= 3 && q.trim().split(/\s+/).length < 2;
+}
+
 export function likeContains(q: string): string {
   return `%${q.replace(/[\\%_]/g, (ch) => `\\${ch}`)}%`;
 }
@@ -126,7 +138,7 @@ async function searchBranches(
   const dbq = searchQueryForDb(q);
   const tsquery = toPrefixTsquery(dbq);
   const slugs = matchingCategorySlugs(dbq);
-  const useTitle = opts.trigram && dbq.length >= 3;
+  const useTitle = useTitleBranch(dbq, opts.trigram);
   const bound = opts.beforeId
     ? sql`and id < ${opts.beforeId}::bigint`
     : opts.afterId
