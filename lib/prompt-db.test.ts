@@ -144,25 +144,36 @@ test("a plural query ORs the singular as a bound parameter and the title uses on
   assert.equal(queries.some((q) => q.values.includes("%farrier%")), false);
 });
 
-test("notes keeps one title pattern and does not prefix the singular", async () => {
+test("the notes search that is sent does not match notebook or footnote", async () => {
   const { sql, queries } = mockSql([searchRow]);
   await searchPromptPage(sql, "notes", null, { trigram: true, ftsFence: false, ftsTimeoutMs: 1600 });
-  assert.equal(queries.some((q) => q.values.includes("(notes | note)")), true);
-  assert.equal(queries.some((q) => q.values.some((v) => typeof v === "string" && v.includes(":*"))), false);
-  assert.equal(queries.some((q) => q.values.includes("note:*")), false);
+  const tsquery = queries.flatMap((q) => q.values).find((v) => v === "notes:*");
+  const like = queries.flatMap((q) => q.values).find((v) => v === "%notes%");
+  assert.equal(tsquery, "notes:*");
+  assert.equal(like, "%notes%");
+  assert.equal(queries.some((q) => q.values.includes("(notes | note)")), false);
   assert.equal(queries.some((q) => q.values.includes("%note%")), false);
-  const notesQuery = queries.flatMap((q) => q.values).find((v) => v === "(notes | note)");
-  assert.equal(notesQuery, "(notes | note)");
-  const hits = (lexeme: string) => lexeme === "notes" || lexeme === "note";
-  assert.equal(hits("notebook"), false);
-  assert.equal(hits("footnote"), false);
-  assert.equal(hits("footnotes"), false);
-  assert.equal(hits("note"), true);
+  assert.equal(queries.some((q) => q.values.includes("note:*")), false);
   const titles = textsOf(queries).filter((t) => t.includes("ilike"));
   assert.equal(titles.length, 1);
   assert.match(titles[0], /id \+ 0/);
-  assert.equal(queries.some((q) => q.values.includes("%notes%")), true);
-  assert.equal(queries.some((q) => q.values.includes("%note%")), false);
+
+  // Apply the bound tsquery and the bound ILIKE, which is what the SQL runs.
+  const matches = (text: string) => {
+    const lexemes = text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+    const fts = String(tsquery).split(" & ").every((clause) => {
+      const body = clause.startsWith("(") ? clause.slice(1, -1) : clause;
+      return body.split(" | ").some((atom) => lexemes.some((lexeme) => (
+        atom.endsWith(":*") ? lexeme.startsWith(atom.slice(0, -2)) : lexeme === atom
+      )));
+    });
+    const needle = String(like).slice(1, -1);
+    return fts || text.toLowerCase().includes(needle);
+  };
+  assert.equal(matches("note it all down in my notebook"), false);
+  assert.equal(matches("a footnote on the page"), false);
+  assert.equal(matches("open your notebook"), false);
+  assert.equal(matches("meeting notes for the class"), true);
 });
 
 test("a y-ending singular keeps one title scan and an exact plural", async () => {

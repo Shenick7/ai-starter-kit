@@ -77,9 +77,10 @@ function idOf(row: Row): string {
 // Words only, so the string is safe to hand to to_tsquery. "diwali poster"
 // becomes "diwali:* & poster:*", which matches word prefixes and stays on
 // the GIN index. When a word has a singular or plural alternate, both
-// lexemes are exact: (notes | note), (farriers | farrier), (taxes | tax).
-// Neither side gets :*, so note does not match notebook or footnote, and
-// tax does not match taxi. A word with no alternate stays word:*, which is
+// lexemes are exact: (farriers | farrier), (taxes | tax). Neither side
+// gets :*. "notes" does not gain "note": that is the verb in "note it
+// down in my notebook", and it filled the page with notebook prompts.
+// A word with no alternate stays word:*, which is
 // the old behaviour. A short alternate is added only for a one-word query,
 // so "notes app" stays notes:* & app:*. One @@ operator, one GIN scan.
 // The string is only letters, digits, and the operators this function

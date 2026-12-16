@@ -54,7 +54,7 @@ test("plural occupation terms gain the singular, and the singular stays one form
   assert.deepEqual(searchTermForms("nurses"), ["nurses", "nurse"]);
   assert.deepEqual(searchTermForms("taxes"), ["taxes", "tax"]);
   assert.deepEqual(searchTermForms("tax"), ["tax"]);
-  assert.deepEqual(searchTermForms("notes"), ["notes", "note"]);
+  assert.deepEqual(searchTermForms("notes"), ["notes"]);
   assert.deepEqual(searchTermForms("note"), ["note"]);
   assert.deepEqual(searchTermForms("coopers"), ["coopers", "cooper"]);
   assert.deepEqual(searchTermForms("cooper"), ["cooper"]);

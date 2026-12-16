@@ -54,8 +54,12 @@ const UNINFLECTED = new Set([
   "news", "buses", "gases", "canvas",
 ]);
 
+// "note" is the verb in "note it down in my notebook". An exact note
+// lexeme fills a notes search with notebook prompts. It is not added.
+const TOO_COMMON = new Set(["note"]);
+
 function pushForm(forms: string[], variant: string, minLength: number) {
-  if (variant.length < minLength || forms.includes(variant) || FILLER.has(variant)) return;
+  if (variant.length < minLength || forms.includes(variant) || FILLER.has(variant) || TOO_COMMON.has(variant)) return;
   if (forms.length >= 2) return;
   forms.push(variant);
 }
@@ -82,7 +86,7 @@ export function searchTermForms(word: string): string[] {
     pushForm(forms, word.slice(0, -2), 3);
     return forms;
   }
-  // farriers -> farrier, notes -> note, coopers -> cooper.
+  // farriers -> farrier, coopers -> cooper, dosas -> dosa.
   if (word.length >= 5 && word.endsWith("s") && !/(?:ss|ous|us|sis|xis|ics)$/.test(word)) {
     pushForm(forms, word.slice(0, -1), 3);
     return forms;
