@@ -46,6 +46,11 @@ const STATEMENTS = [
   `create index if not exists prompt_categories_parent_name_idx on prompt_categories (parent_slug, name, slug)`,
   `create index if not exists prompt_categories_parent_slug_idx on prompt_categories (parent_slug, slug)`,
   `create index if not exists prompt_categories_search_idx on prompt_categories using gin (search_vector)`,
+  // Reversible category hide (Mission 10.5M): additive, null = visible.
+  // Clearing hidden_at restores the category; no rows are touched.
+  `alter table prompt_categories add column if not exists hidden_at timestamptz`,
+  `alter table prompt_categories add column if not exists hidden_reason text`,
+  `create index if not exists prompt_categories_hidden_idx on prompt_categories (slug) where hidden_at is not null`,
 ];
 
 export async function applyPromptSchema(sql: Sql): Promise<{ trigram: boolean }> {

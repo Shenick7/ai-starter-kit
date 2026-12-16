@@ -3,6 +3,7 @@ import type { Prompt } from "./prompt-types";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
 import { decodeCursor, encodeCursor } from "./prompt-cursor";
 import { isUndefinedColumn } from "./db-errors";
+import { NO_HIDDEN, type HiddenCategoryStats } from "./category-hide";
 import { PROMPT_PAGE_SIZE, categoryPageOffset } from "./prompt-paging";
 
 type Sql = ReturnType<typeof postgres>;
@@ -20,6 +21,67 @@ export const COMPLETE_FREE_COUNT = 25;
 
 export function isCompleteCategory(c: { promptCount: number; freeCount: number }): boolean {
   return c.promptCount >= COMPLETE_PROMPT_COUNT && c.freeCount >= COMPLETE_FREE_COUNT;
+}
+
+// Reversible hide: prompt_categories.hidden_at / hidden_reason (additive,
+// scripts/migrate-category-hide.sql; applyPromptSchema also adds them).
+// Until the column exists nothing can be hidden, so reads fall back to
+// visible. The probe is cached per process; it runs before the read, so a
+// missing column never aborts the surrounding transaction with 42703.
+let hiddenColumnCache: { at: number; value: boolean } | null = null;
+
+export async function hiddenColumnAvailable(sql: Sql): Promise<boolean> {
+  if (hiddenColumnCache && Date.now() - hiddenColumnCache.at < 10 * 60_000) {
+    return hiddenColumnCache.value;
+  }
+  let value = false;
+  try {
+    const rows = await sql<{ ok: number }[]>`
+      select 1 as ok from information_schema.columns
+      where table_schema = 'public' and table_name = 'prompt_categories'
+        and column_name = 'hidden_at'
+    `;
+    value = rows.length > 0;
+  } catch {
+    value = false;
+  }
+  hiddenColumnCache = { at: Date.now(), value };
+  return value;
+}
+
+/** SQL fragment excluding hidden categories, or empty pre-migration. */
+export function visibleOnly(sql: Sql, alias: string, enabled: boolean) {
+  return sql.unsafe(enabled ? `and ${alias}.hidden_at is null` : "");
+}
+
+async function visibleFragment(sql: Sql, alias: string) {
+  return visibleOnly(sql, alias, await hiddenColumnAvailable(sql));
+}
+
+/** Hidden complete categories and their cached row counts. Zeros pre-migration. */
+export async function readHiddenCategoryStats(sql: Sql): Promise<HiddenCategoryStats> {
+  if (!(await hiddenColumnAvailable(sql))) return NO_HIDDEN;
+  const rows = await sql<{ categories: number; prompts: string; free: string }[]>`
+    select count(*)::int as categories,
+      coalesce(sum(prompt_count), 0)::text as prompts,
+      coalesce(sum(free_count), 0)::text as free
+    from prompt_categories
+    where parent_slug is not null and hidden_at is not null
+      and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT}
+  `;
+  const row = rows[0];
+  if (!row) return NO_HIDDEN;
+  return { categories: Number(row.categories || 0), prompts: Number(row.prompts || 0), free: Number(row.free || 0) };
+}
+
+export async function isCategoryHidden(sql: Sql, slug: string): Promise<boolean> {
+  if (!(await hiddenColumnAvailable(sql))) return false;
+  const rows = await sql<{ hidden: boolean }[]>`
+    select hidden_at is not null as hidden from prompt_categories
+    where slug = ${slug} and parent_slug is not null
+    limit 1
+  `;
+  return rows[0]?.hidden === true;
 }
 
 export type PromptPage = {
@@ -133,7 +195,8 @@ async function searchBranches(
   const take = opts.limit + 1;
   // Prompt search must not surface an incomplete category either: only
   // prompts from complete categories are searchable on the public site.
-  const complete = sql`category in (select slug from prompt_categories where parent_slug is not null and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT})`;
+  const visible = await visibleFragment(sql, "prompt_categories");
+  const complete = sql`category in (select slug from prompt_categories where parent_slug is not null and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT} ${visible})`;
   const batches: Row[][] = [];
   if (tsquery) {
     // GIN on search_vector covers every row. is_free stays on the trigram
@@ -226,10 +289,11 @@ export type StoredCategoryPreview = {
 // until scripts/migrate-public-reads.sql has added them. NULL columns
 // mean the backfill has not filled this category yet.
 export async function readStoredCategoryPreview(sql: Sql, category: string): Promise<StoredCategoryPreview | null> {
+  const visible = await visibleFragment(sql, "prompt_categories");
   const rows = await sql<StoredCategoryPreview[]>`
     select preview_titles as titles, preview_samples as samples
     from prompt_categories
-    where slug = ${category} and parent_slug is not null
+    where slug = ${category} and parent_slug is not null ${visible}
     limit 1
   `;
   return rows[0] ?? null;
@@ -277,12 +341,13 @@ export async function countRetiredPrompts(sql: Sql): Promise<number | null> {
  * Null is unknown, not zero.
  */
 export async function countCategoriesWithLivePrompts(sql: Sql): Promise<number | null> {
+  const visible = await visibleFragment(sql, "prompt_categories");
   try {
     const rows = await sql.begin(async (tx) => {
       await tx.unsafe("set local statement_timeout = '5s'");
       return await tx<{ n: number }[]>`
         select count(*)::int as n from prompt_categories
-        where parent_slug is not null and prompt_count > 0
+        where parent_slug is not null and prompt_count > 0 ${visible}
       `;
     });
     const n = Number(rows[0]?.n);
@@ -308,15 +373,17 @@ export async function countChildCategories(sql: Sql): Promise<number> {
 
 /** Complete child categories only — the public category count. */
 export async function countCompleteChildCategories(sql: Sql): Promise<number> {
-  const [row] = await sql<{ n: number }[]>`select count(*)::int as n from prompt_categories where parent_slug is not null and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT}`;
+  const visible = await visibleFragment(sql, "prompt_categories");
+  const [row] = await sql<{ n: number }[]>`select count(*)::int as n from prompt_categories where parent_slug is not null and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT} ${visible}`;
   return Number(row?.n || 0);
 }
 
 export async function listGroups(sql: Sql): Promise<DbGroup[]> {
+  const visible = await visibleFragment(sql, "c");
   const rows = await sql<{ slug: string; name: string; emoji: string; blurb: string; categories: number; prompts: string }[]>`
     select g.slug, g.name, g.emoji, g.blurb,
-      count(c.slug) filter (where c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT})::int as categories,
-      coalesce(sum(c.prompt_count) filter (where c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}), 0)::text as prompts
+      count(c.slug) filter (where c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT} ${visible})::int as categories,
+      coalesce(sum(c.prompt_count) filter (where c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT} ${visible}), 0)::text as prompts
     from prompt_categories g
     left join prompt_categories c on c.parent_slug = g.slug
     where g.parent_slug is null
@@ -327,6 +394,7 @@ export async function listGroups(sql: Sql): Promise<DbGroup[]> {
 }
 
 export async function listChildCategories(sql: Sql, group: string, cursor: string | null, limit = CATEGORY_PAGE): Promise<{ categories: DbCategory[]; nextCursor: string | null }> {
+  const visible = await visibleFragment(sql, "c");
   const after = cursor && /^[a-z0-9-]{1,80}$/.test(cursor) ? cursor : null;
   const rows = after
     ? await sql<DbCategory[]>`
@@ -336,7 +404,7 @@ export async function listChildCategories(sql: Sql, group: string, cursor: strin
         from prompt_categories c
         join prompt_categories g on g.slug = c.parent_slug
         where c.parent_slug = ${group} and c.slug > ${after}
-          and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
+          and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT} ${visible}
         order by c.slug
         limit ${limit + 1}
       `
@@ -347,7 +415,7 @@ export async function listChildCategories(sql: Sql, group: string, cursor: strin
         from prompt_categories c
         join prompt_categories g on g.slug = c.parent_slug
         where c.parent_slug = ${group}
-          and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
+          and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT} ${visible}
         order by c.slug
         limit ${limit + 1}
       `;
@@ -357,6 +425,7 @@ export async function listChildCategories(sql: Sql, group: string, cursor: strin
 }
 
 export async function searchCategories(sql: Sql, query: string, limit = 12): Promise<DbCategory[]> {
+  const visible = await visibleFragment(sql, "c");
   const q = query.trim().slice(0, 80);
   const ts = toPrefixTsquery(q);
   if (!ts) return [];
@@ -367,7 +436,7 @@ export async function searchCategories(sql: Sql, query: string, limit = 12): Pro
     from prompt_categories c
     left join prompt_categories g on g.slug = c.parent_slug
     where c.parent_slug is not null
-      and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
+      and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT} ${visible}
       and (
         c.search_vector @@ to_tsquery('simple', ${ts})
         or c.name ilike ${likeContains(q)} escape '\\'
@@ -378,6 +447,7 @@ export async function searchCategories(sql: Sql, query: string, limit = 12): Pro
 }
 
 export async function listPublicCategories(sql: Sql, offset: number, limit: number): Promise<DbCategory[]> {
+  const visible = await visibleFragment(sql, "c");
   const safeOffset = Number.isInteger(offset) && offset > 0 ? offset : 0;
   const safeLimit = Number.isInteger(limit) && limit > 0 ? Math.min(limit, 100) : 50;
   return sql<DbCategory[]>`
@@ -387,7 +457,7 @@ export async function listPublicCategories(sql: Sql, offset: number, limit: numb
     from prompt_categories c
     left join prompt_categories g on g.slug = c.parent_slug
     where c.parent_slug is not null
-      and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
+      and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT} ${visible}
     order by c.slug
     offset ${safeOffset}
     limit ${safeLimit}
@@ -395,6 +465,7 @@ export async function listPublicCategories(sql: Sql, offset: number, limit: numb
 }
 
 export async function readCategory(sql: Sql, slug: string): Promise<DbCategory | null> {
+  const visible = await visibleFragment(sql, "c");
   // Incomplete categories read as missing: the single category page
   // 404s for them instead of rendering their partial prompts.
   const rows = await sql<DbCategory[]>`
@@ -404,7 +475,7 @@ export async function readCategory(sql: Sql, slug: string): Promise<DbCategory |
     from prompt_categories c
     left join prompt_categories g on g.slug = c.parent_slug
     where c.slug = ${slug} and c.parent_slug is not null
-      and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
+      and c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT} ${visible}
     limit 1
   `;
   return rows[0] || null;
@@ -417,12 +488,13 @@ export type CategorySitemapEntry = { slug: string; lastmod: Date | null };
 // not fall through to max(created_at) over prompts: that scan is the
 // ~23s sitemap query. A null lastmod means "no date", and the URL stays.
 export async function categorySitemapSlugs(sql: Sql, offset: number, limit: number): Promise<CategorySitemapEntry[]> {
+  const visible = await visibleFragment(sql, "prompt_categories");
   try {
     return await sql<{ slug: string; lastmod: Date | null }[]>`
       select slug, last_prompt_at as lastmod
       from prompt_categories
       where parent_slug is not null
-        and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT}
+        and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT} ${visible}
       order by slug
       offset ${offset}
       limit ${limit}
@@ -433,10 +505,14 @@ export async function categorySitemapSlugs(sql: Sql, offset: number, limit: numb
       select slug, null::timestamptz as lastmod
       from prompt_categories
       where parent_slug is not null
-        and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT}
+        and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT} ${visible}
       order by slug
       offset ${offset}
       limit ${limit}
     `;
   }
+}
+
+export function resetHiddenColumnCacheForTests(): void {
+  hiddenColumnCache = null;
 }
