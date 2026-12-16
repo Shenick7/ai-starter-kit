@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { hasDb, sql as db } from "./db";
 import { isConnectionFailure, isStatementTimeout, isUndefinedColumn } from "./db-errors";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
-import { listCategoryPage, listChildCategories, listGroups, listPublicCategories, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, fullTextSearchPlan, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
+import { listCategoryPage, listChildCategories, listGroups, listPublicCategories, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, fullTextSearchPlan, clampStatementTimeout, formatSearchTiming, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackCategoryPrompts, fallbackIsFreeOnly, fallbackListedCount, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { categoryQueryMatch } from "./search-best";
@@ -152,10 +152,7 @@ async function timed<T>(
 ): Promise<T> {
   // Never above the existing 2.5s cap. Search passes a shorter cap so a
   // bad plan can switch before the page is late.
-  const timeoutMs = opts?.timeoutMs ?? 2500;
-  if (!Number.isInteger(timeoutMs) || timeoutMs < 200 || timeoutMs > 2500) {
-    throw new Error("statement timeout out of range");
-  }
+  const timeoutMs = clampStatementTimeout(opts?.timeoutMs ?? 2500);
   const result = await db().begin(async (tx) => {
     await tx.unsafe(`set local statement_timeout = '${timeoutMs}ms'`);
     return run(tx as unknown as ReturnType<typeof db>);
@@ -247,12 +244,22 @@ export async function searchPrompts(query: string, cursor: string | null): Promi
   if (q.length < 2) return { prompts: [], nextCursor: null, hasPrev: false, prevCursor: null };
   const state = await databaseIsLoaded();
   if (!state.loaded) return fallbackSearchPage(q, cursor);
-  const primary = fullTextSearchPlan(searchQueryForDb(q), 1);
-  const retry = fullTextSearchPlan(searchQueryForDb(q), 2);
+  const primary = fullTextSearchPlan(1);
+  const retry = fullTextSearchPlan(2);
+  const run = async (plan: { ftsFence: boolean; timeoutMs: number }, attempt: 1 | 2) => {
+    const page = await timed((tx) => searchPromptPage(tx, q, cursor, { trigram: state.trigram, ftsFence: plan.ftsFence }), { timeoutMs: plan.timeoutMs });
+    if (!page.searchTiming) return page;
+    const searchTiming = { ...page.searchTiming, attempt };
+    // One line, no query text. Vercel runtime logs and the page attribute
+    // both carry it, so a cold page load can be split into database time
+    // and everything else.
+    console.info(`search-db ${formatSearchTiming(searchTiming)}`);
+    return { ...page, searchTiming };
+  };
   try {
     return await withTimeoutRetry(
-      () => timed((tx) => searchPromptPage(tx, q, cursor, { trigram: state.trigram, ftsFence: primary.ftsFence, ftsTimeoutMs: primary.timeoutMs }), { timeoutMs: primary.timeoutMs }),
-      () => timed((tx) => searchPromptPage(tx, q, cursor, { trigram: state.trigram, ftsFence: retry.ftsFence, ftsTimeoutMs: retry.timeoutMs }), { timeoutMs: retry.timeoutMs }),
+      () => run(primary, 1),
+      () => run(retry, 2),
       isTimeout,
     );
   } catch (e) {
