@@ -61,6 +61,11 @@ const TRIGRAM_STATEMENTS = [
 
 /** The table, index or extension a "create ... if not exists <name>" statement makes. */
 export function createdObjectName(statement: string): string | null {
+  // "alter table t add column if not exists c" names the column as "t.c":
+  // ALTER TABLE takes an ACCESS EXCLUSIVE lock before it checks the column,
+  // so it must be skipped once the column is there, like an index.
+  const column = statement.match(/alter table\s+([a-z_][a-z0-9_]*)\s+add column if not exists\s+([a-z_][a-z0-9_]*)/i);
+  if (column) return `${column[1]}.${column[2]}`;
   return statement.match(/if not exists\s+([a-z_][a-z0-9_]*)/i)?.[1] ?? null;
 }
 
@@ -85,6 +90,9 @@ async function existingObjects(sql: Sql, statements: string[]): Promise<Set<stri
     where c.relname = any(${names}) and c.relnamespace = to_regnamespace(current_schema())
     union all
     select extname as name from pg_extension where extname = any(${names})
+    union all
+    select table_name || '.' || column_name as name from information_schema.columns
+    where table_schema = current_schema() and (table_name || '.' || column_name) = any(${names})
   `;
   return new Set(rows.map((r) => r.name));
 }

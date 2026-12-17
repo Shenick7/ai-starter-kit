@@ -19,3 +19,15 @@ test("a missing index is still created", () => {
   assert.equal(todo.length, 1);
   assert.match(todo[0], /prompts_search_idx/);
 });
+
+test("add-column statements are named table.column and skipped once the column exists", () => {
+  const alters = STATEMENTS.filter((s) => /^alter table/i.test(s));
+  assert.ok(alters.length >= 2);
+  assert.deepEqual(alters.map((s) => createdObjectName(s)), ["prompt_categories.hidden_at", "prompt_categories.hidden_reason"]);
+  const all = new Set(STATEMENTS.map((s) => createdObjectName(s)!));
+  assert.deepEqual(missingStatements(STATEMENTS, all), []);
+  all.delete("prompt_categories.hidden_reason");
+  const todo = missingStatements(STATEMENTS, all);
+  assert.equal(todo.length, 1);
+  assert.match(todo[0], /hidden_reason/);
+});
