@@ -7,7 +7,7 @@ type Sql = ReturnType<typeof postgres>;
 // pg_trgm index on the title for short substrings. A category page reads
 // one category's rows through (category, is_free, sort_key, id) and returns
 // 50 at a time, so the page does not scan the table or ship every prompt.
-const STATEMENTS = [
+export const STATEMENTS = [
   `create table if not exists prompts (
     id bigint generated always as identity primary key,
     public_id text not null unique,
@@ -53,13 +53,48 @@ const STATEMENTS = [
   `create index if not exists prompt_categories_hidden_idx on prompt_categories (slug) where hidden_at is not null`,
 ];
 
+const TRIGRAM_STATEMENTS = [
+  "create extension if not exists pg_trgm",
+  "create index if not exists prompts_title_trgm_idx on prompts using gin (title gin_trgm_ops) where is_free",
+  "create index if not exists prompt_categories_name_trgm_idx on prompt_categories using gin (name gin_trgm_ops)",
+];
+
+/** The table, index or extension a "create ... if not exists <name>" statement makes. */
+export function createdObjectName(statement: string): string | null {
+  return statement.match(/if not exists\s+([a-z_][a-z0-9_]*)/i)?.[1] ?? null;
+}
+
+/**
+ * Statements whose object is not there yet. "create index if not exists"
+ * takes a SHARE lock on the table before it checks whether the index
+ * exists, so on every cold start it waits behind a VACUUM or any other
+ * SHARE UPDATE EXCLUSIVE lock, and the request hangs. Reading the catalog
+ * takes no table lock, so existing objects are skipped without waiting.
+ */
+export function missingStatements(statements: string[], existing: Set<string>): string[] {
+  return statements.filter((s) => {
+    const name = createdObjectName(s);
+    return !name || !existing.has(name.toLowerCase());
+  });
+}
+
+async function existingObjects(sql: Sql, statements: string[]): Promise<Set<string>> {
+  const names = statements.map(createdObjectName).filter((n): n is string => Boolean(n)).map((n) => n.toLowerCase());
+  const rows = await sql<{ name: string }[]>`
+    select c.relname as name from pg_class c
+    where c.relname = any(${names}) and c.relnamespace = to_regnamespace(current_schema())
+    union all
+    select extname as name from pg_extension where extname = any(${names})
+  `;
+  return new Set(rows.map((r) => r.name));
+}
+
 export async function applyPromptSchema(sql: Sql): Promise<{ trigram: boolean }> {
-  for (const statement of STATEMENTS) await sql.unsafe(statement);
+  const existing = await existingObjects(sql, [...STATEMENTS, ...TRIGRAM_STATEMENTS]);
+  for (const statement of missingStatements(STATEMENTS, existing)) await sql.unsafe(statement);
   let trigram = false;
   try {
-    await sql.unsafe("create extension if not exists pg_trgm");
-    await sql.unsafe("create index if not exists prompts_title_trgm_idx on prompts using gin (title gin_trgm_ops) where is_free");
-    await sql.unsafe("create index if not exists prompt_categories_name_trgm_idx on prompt_categories using gin (name gin_trgm_ops)");
+    for (const statement of missingStatements(TRIGRAM_STATEMENTS, existing)) await sql.unsafe(statement);
     trigram = true;
   } catch (e) {
     console.error("pg_trgm unavailable; title substring search will use full-text only", e);
