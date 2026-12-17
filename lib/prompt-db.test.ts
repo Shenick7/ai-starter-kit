@@ -272,14 +272,16 @@ test("a fenced page keeps the cursor bound, the complete-category filter, and th
 test("public category feed lists complete categories only, ordered by slug", async () => {
   const { sql, queries } = mockSql([]);
   await listPublicCategories(sql, 48, 24);
-  assert.match(queries[0].text, /parent_slug is not null/);
-  assert.match(queries[0].text, /prompt_count >=/);
-  assert.match(queries[0].text, /free_count >=/);
-  assert.match(queries[0].text, /order by c.slug/);
-  assert.equal(queries[0].values.includes(1025), true);
-  assert.equal(queries[0].values.includes(25), true);
-  assert.equal(queries[0].values.includes(48), true);
-  assert.equal(queries[0].values.includes(24), true);
+  // queries[0] is the hidden_at column probe; the feed read is last.
+  const feed = queries[queries.length - 1];
+  assert.match(feed.text, /parent_slug is not null/);
+  assert.match(feed.text, /prompt_count >=/);
+  assert.match(feed.text, /free_count >=/);
+  assert.match(feed.text, /order by c.slug/);
+  assert.equal(feed.values.includes(1025), true);
+  assert.equal(feed.values.includes(25), true);
+  assert.equal(feed.values.includes(48), true);
+  assert.equal(feed.values.includes(24), true);
 });
 
 test("a single-word walk gives every statement the full cap", async () => {

@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { hasDb, sql as db } from "./db";
 import { isConnectionFailure, isStatementTimeout, isUndefinedColumn } from "./db-errors";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
-import { listCategoryPage, listChildCategories, listGroups, listPublicCategories, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, searchPasses, searchHasSupplements, mergePromptPages, exactLexemeTsquery, finishWithAlternate, FTS_FENCE_TIMEOUT_MS, clampStatementTimeout, formatSearchTiming, countChildCategories, countCompleteChildCategories, isCompleteCategory, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
+import { listCategoryPage, listChildCategories, listGroups, listPublicCategories, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, searchPasses, searchHasSupplements, mergePromptPages, exactLexemeTsquery, finishWithAlternate, FTS_FENCE_TIMEOUT_MS, clampStatementTimeout, formatSearchTiming, countChildCategories, countCompleteChildCategories, isCompleteCategory, readHiddenCategoryStats, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackCategoryPrompts, fallbackIsFreeOnly, fallbackListedCount, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { categoryQueryMatch } from "./search-best";
@@ -12,14 +12,22 @@ import { withTimeoutRetry } from "./search-resilience";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
 import type { Prompt } from "./prompt-types";
 import { groupForSlug, PROMPT_GROUPS } from "./prompt-groups";
+import { NO_HIDDEN, visibleStats } from "./category-hide";
 
 export type { PromptPage } from "./prompt-db";
 export { PROMPT_PAGE_SIZE } from "./prompt-db";
 
 export type PromptStats = {
+  /** Publicly accessible prompts (hidden categories excluded). */
   totalCount: number;
   freeCount: number;
+  /** Complete visible categories. */
   categoryCount: number;
+  /** Complete categories currently hidden (reversible, Mission 10.5M). */
+  hiddenCategoryCount: number;
+  hiddenPromptCount: number;
+  /** Total including hidden, so the library headline never silently shrinks. */
+  libraryTotalCount: number;
   /** Child categories whose cached prompt_count is at least 1. Null when that cache cannot be read. */
   liveCategoryCount: number | null;
   source: "database" | "fallback";
@@ -67,7 +75,7 @@ export async function getPromptStats(): Promise<PromptStats> {
   const fallback = fallbackStats();
   let value: PromptStats;
   if (!dbState.loaded) {
-    value = { totalCount: fallback.total, freeCount: fallback.free, categoryCount: PROMPT_CATEGORIES.length, liveCategoryCount: null, source: "fallback", updatedAt: null };
+    value = { totalCount: fallback.total, freeCount: fallback.free, categoryCount: PROMPT_CATEGORIES.length, hiddenCategoryCount: 0, hiddenPromptCount: 0, libraryTotalCount: fallback.total, liveCategoryCount: null, source: "fallback", updatedAt: null };
   } else {
     const stats = await readPromptStats(db());
     // The public category count is complete categories only. A null
@@ -76,13 +84,18 @@ export async function getPromptStats(): Promise<PromptStats> {
     // static count. The live span is the same prompt_categories cache,
     // counted where prompt_count > 0, so static generation can read it
     // with the other totals and never scans prompts.
-    const [children, liveCategories] = await Promise.all([
+    const [children, liveCategories, hidden] = await Promise.all([
       countCompleteChildCategories(db()).catch(() => null),
       countCategoriesWithLivePrompts(db()),
+      readHiddenCategoryStats(db()).catch(() => NO_HIDDEN),
     ]);
+    const visible = visibleStats(stats?.total ?? fallback.total, stats?.free ?? fallback.free, hidden);
     value = {
-      totalCount: stats?.total ?? fallback.total,
-      freeCount: stats?.free ?? fallback.free,
+      totalCount: visible.totalCount,
+      freeCount: visible.freeCount,
+      hiddenCategoryCount: visible.hiddenCategoryCount,
+      hiddenPromptCount: visible.hiddenPromptCount,
+      libraryTotalCount: visible.libraryTotalCount,
       categoryCount: children ?? PROMPT_CATEGORIES.length,
       liveCategoryCount: liveCategories,
       source: "database",
@@ -508,6 +521,18 @@ async function categoryPreviewPackUncached(category: string): Promise<CategoryPr
     samples: previewSamplesFor(category).slice(0, 3),
   });
   if (!hasDb()) return fallback();
+
+  // Pack previews are blocked for hidden (and incomplete) categories:
+  // readCategory only returns complete visible rows. Hand-written
+  // free-only categories keep their repo previews.
+  if (!fallbackIsFreeOnly(category)) {
+    try {
+      const row = await timed((tx) => readCategory(tx, category));
+      if (!row) return { titles: [], samples: [] };
+    } catch (e) {
+      console.error("categoryPreviewPack visibility", e);
+    }
+  }
 
   if (Date.now() >= storedPreviewDisabledUntil) {
     try {

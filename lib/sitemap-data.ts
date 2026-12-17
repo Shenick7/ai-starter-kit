@@ -10,7 +10,7 @@ import { SITEMAP_URL_LIMIT } from "@/lib/sitemap-chunks";
 import { isHandWrittenCategory } from "@/lib/seo-index-gate";
 import { FREE_ONLY_CATEGORY_SLUGS } from "@/lib/free-only-categories";
 import { STATIC_SITEMAP_PATHS } from "@/lib/sitemap-paths";
-import { getGroupSitemap, getNoindexCategorySlugs, getPublishedCollections, listCategorySitemapRows, listCompleteCategorySlugs, promptStatsUpdatedAt, type CategorySitemapRow } from "@/lib/seo-queries";
+import { getGroupSitemap, getNoindexCategorySlugs, getPublishedCollections, listCategorySitemapRows, listCompleteCategorySlugs, listHiddenCategorySlugs, promptStatsUpdatedAt, type CategorySitemapRow } from "@/lib/seo-queries";
 
 export type SitemapEntry = { loc: string; lastmod?: string };
 export type SitemapFile = { id: number; lastmod?: string };
@@ -48,8 +48,10 @@ async function indexableCategoryRows(): Promise<CategorySitemapRow[]> {
   // database yet. Include them the same way as the other hand-written slugs,
   // without a database write. Complete rows already in `base` are not repeated.
   const seen = new Set(base.map((row) => row.slug));
+  // A hidden category is absent from `base`; never re-add it as an extra.
+  const hidden = new Set(rows ? await listHiddenCategorySlugs() : []);
   const extras = rows
-    ? FREE_ONLY_CATEGORY_SLUGS.filter((slug) => !seen.has(slug) && isHandWrittenCategory(slug)).map((slug) => ({ slug, lastmod: null }))
+    ? FREE_ONLY_CATEGORY_SLUGS.filter((slug) => !seen.has(slug) && !hidden.has(slug) && isHandWrittenCategory(slug)).map((slug) => ({ slug, lastmod: null }))
     : [];
   // Template-built categories never go in the sitemap (lib/seo-index-gate.ts).
   const all = [...base, ...extras].filter((row) => isHandWrittenCategory(row.slug));
