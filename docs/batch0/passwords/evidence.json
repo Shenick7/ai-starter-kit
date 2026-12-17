@@ -1,0 +1,20 @@
+{
+ "category": "passwords",
+ "rows": 1025,
+ "free": 25,
+ "paid": 1000,
+ "titles_unique": 1025,
+ "texts_unique": 1025,
+ "words_min": 34,
+ "words_max": 58,
+ "words_mean": 46.9,
+ "within_pairs_ge_050": 0,
+ "within_max_j": 0.459,
+ "pairs": [],
+ "vs_original_pairs_ge_050": 0,
+ "vs_original_max_j": 0,
+ "opening_share_all": 0.333,
+ "opening_share_first25": 0.0,
+ "original_audit_pairs50": 104513,
+ "original_first25_share": 1.0
+}

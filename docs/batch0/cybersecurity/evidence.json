@@ -1,0 +1,27 @@
+{
+ "category": "cybersecurity",
+ "rows": 1025,
+ "free": 25,
+ "paid": 1000,
+ "titles_unique": 1025,
+ "texts_unique": 1025,
+ "words_min": 39,
+ "words_max": 60,
+ "words_mean": 51.1,
+ "within_pairs_ge_050": 0,
+ "within_max_j": 0.385,
+ "within_max_pair": [
+  319,
+  819
+ ],
+ "pairs": [],
+ "vs_original_pairs_ge_050": 0,
+ "vs_original_max_j": 0.0,
+ "vs_original_max_pair": null,
+ "opening_share_all": 0.331,
+ "opening_share_first25": 0.0,
+ "original_audit_pairs50": 104550,
+ "original_max_j": 0.92,
+ "original_first25_share": 1.0,
+ "safety_pattern_hits": []
+}

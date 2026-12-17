@@ -1,0 +1,27 @@
+{
+ "category": "mocktails",
+ "rows": 1025,
+ "free": 25,
+ "paid": 1000,
+ "titles_unique": 1025,
+ "texts_unique": 1025,
+ "words_min": 46,
+ "words_max": 60,
+ "words_mean": 55.7,
+ "within_pairs_ge_050": 0,
+ "within_max_j": 0.433,
+ "within_max_pair": [
+  401,
+  901
+ ],
+ "pairs": [],
+ "vs_original_pairs_ge_050": 0,
+ "vs_original_max_j": 0.0,
+ "vs_original_max_pair": null,
+ "opening_share_all": 0.323,
+ "opening_share_first25": 0.0,
+ "original_audit_pairs50": 95466,
+ "original_max_j": 1.0,
+ "original_first25_share": 0.92,
+ "safety_pattern_hits": []
+}

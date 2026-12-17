@@ -1,0 +1,20 @@
+{
+  "category": "bike-taxi",
+  "rows": 1025,
+  "free": 25,
+  "paid": 1000,
+  "titles_unique": 1025,
+  "texts_unique": 1025,
+  "words_min": 32,
+  "words_max": 55,
+  "words_mean": 42.6,
+  "within_pairs_ge_050": 0,
+  "within_max_j": 0.491,
+  "pairs": [],
+  "vs_original_pairs_ge_050": 0,
+  "vs_original_max_j": 0.013,
+  "opening_share_all": 0.488,
+  "opening_share_first25": 0.0,
+  "original_audit_pairs50": 197793,
+  "original_first25_share": 1.0
+}

@@ -1,0 +1,27 @@
+{
+ "category": "internet-basics",
+ "rows": 1025,
+ "free": 25,
+ "paid": 1000,
+ "titles_unique": 1025,
+ "texts_unique": 1025,
+ "words_min": 43,
+ "words_max": 60,
+ "words_mean": 51.3,
+ "within_pairs_ge_050": 0,
+ "within_max_j": 0.381,
+ "within_max_pair": [
+  46,
+  946
+ ],
+ "pairs": [],
+ "vs_original_pairs_ge_050": 0,
+ "vs_original_max_j": 0.0,
+ "vs_original_max_pair": null,
+ "opening_share_all": 0.306,
+ "opening_share_first25": 0.0,
+ "original_audit_pairs50": 103108,
+ "original_max_j": 0.891,
+ "original_first25_share": 1.0,
+ "safety_pattern_hits": []
+}
