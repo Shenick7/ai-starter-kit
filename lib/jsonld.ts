@@ -375,6 +375,45 @@ export function hubCollectionJsonLd(input: {
   });
 }
 
+/**
+ * Hub CollectionPage whose ItemList includes every link. Unlike itemListNode,
+ * this list is not capped at 50.
+ */
+export function hubItemListJsonLd(input: {
+  url: string;
+  name: string;
+  description: string;
+  crumbs: BreadcrumbItem[];
+  items: { name: string; url: string }[];
+}) {
+  return context({
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${input.url}#page`,
+        url: input.url,
+        name: input.name,
+        description: input.description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        breadcrumb: { "@id": `${input.url}#crumbs` },
+        mainEntity: { "@id": `${input.url}#list` },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${input.url}#list`,
+        numberOfItems: input.items.length,
+        itemListElement: input.items.map((it, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: it.name,
+          url: it.url,
+        })),
+      },
+      breadcrumbNode(input.crumbs, `${input.url}#crumbs`),
+    ],
+  });
+}
+
 /** Article for a Learn guide page. */
 export function articleJsonLd(g: Guide) {
   return context({
