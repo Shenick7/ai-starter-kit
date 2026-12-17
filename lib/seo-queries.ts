@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import type postgres from "postgres";
 import { hasDb, sql } from "@/lib/db";
 import { isUndefinedColumn } from "@/lib/db-errors";
-import { COMPLETE_FREE_COUNT, COMPLETE_PROMPT_COUNT } from "@/lib/prompt-db";
+import { COMPLETE_FREE_COUNT, COMPLETE_PROMPT_COUNT, hiddenColumnAvailable, visibleOnly } from "@/lib/prompt-db";
 import { COLLECTIONS, MIN_COLLECTION_CATEGORIES, type CollectionDef } from "@/lib/seo-collections";
 import { INDEX_GATE_MAX_SAME_OPENING_SHARE } from "@/lib/seo-index-gate";
 
@@ -43,6 +43,24 @@ function db(): Sql | null {
   return sql();
 }
 
+// Hidden categories (Mission 10.5M) leave every public SEO surface.
+// Pre-migration the column is absent and nothing can be hidden, so the
+// fragment is empty and reads stay visible.
+export async function listHiddenCategorySlugs(): Promise<string[]> {
+  const q = db();
+  if (!q || !(await hiddenColumnAvailable(q))) return [];
+  try {
+    const rows = await q<{ slug: string }[]>`
+      select slug from prompt_categories
+      where parent_slug is not null and hidden_at is not null
+    `;
+    return rows.map((r) => r.slug);
+  } catch (e) {
+    console.error("seo hidden slugs", e);
+    return [];
+  }
+}
+
 export type CategorySitemapRow = { slug: string; lastmod: string | null };
 
 function sitemapLastmod(value: Date | string | null): string | null {
@@ -56,13 +74,14 @@ function sitemapLastmod(value: Date | string | null): string | null {
 export async function listCategorySitemapRows(): Promise<CategorySitemapRow[] | null> {
   const q = db();
   if (!q) return null;
+  const vis = visibleOnly(q, "prompt_categories", await hiddenColumnAvailable(q));
   try {
     const rows = await q<{ slug: string; lastmod: Date | string | null }[]>`
       select slug, last_prompt_at as lastmod
       from prompt_categories
       where parent_slug is not null
         and prompt_count >= ${COMPLETE_PROMPT_COUNT}
-        and free_count >= ${COMPLETE_FREE_COUNT}
+        and free_count >= ${COMPLETE_FREE_COUNT} ${vis}
       order by slug
     `;
     return rows.map((r) => ({ slug: r.slug, lastmod: sitemapLastmod(r.lastmod) }));
@@ -81,11 +100,12 @@ export async function listCompleteCategorySlugs(): Promise<string[] | null> {
   const q = db();
   if (!q) return null;
   try {
+    const vis = visibleOnly(q, "prompt_categories", await hiddenColumnAvailable(q));
     const rows = await q<{ slug: string }[]>`
       select slug from prompt_categories
       where parent_slug is not null
         and prompt_count >= ${COMPLETE_PROMPT_COUNT}
-        and free_count >= ${COMPLETE_FREE_COUNT}
+        and free_count >= ${COMPLETE_FREE_COUNT} ${vis}
       order by slug
     `;
     return rows.map((r) => r.slug);
@@ -101,6 +121,7 @@ export async function listCompleteCategorySlugs(): Promise<string[] | null> {
 export async function listNoindexCategorySlugs(): Promise<string[] | null> {
   const q = db();
   if (!q) return null;
+  const vis = (await hiddenColumnAvailable(q)) ? "and c.hidden_at is null" : "";
   try {
     const rows = await q.begin(async (tx) => {
       // The category index has to be used. A sequential scan of prompts is
@@ -124,7 +145,7 @@ export async function listNoindexCategorySlugs(): Promise<string[] | null> {
               ) p on true
               where c.parent_slug is not null
                 and c.prompt_count >= ${Number(COMPLETE_PROMPT_COUNT)}
-                and c.free_count >= ${Number(COMPLETE_FREE_COUNT)}
+                and c.free_count >= ${Number(COMPLETE_FREE_COUNT)} ${vis}
             ) openings
             where opening is not null and opening <> ''
           ) marked
@@ -203,11 +224,12 @@ export async function readGroup(slug: string): Promise<SeoGroup | null> {
   if (!SLUG.test(slug)) return null;
   const q = db();
   if (!q) return null;
+  const vis = visibleOnly(q, "c", await hiddenColumnAvailable(q));
   try {
     const rows = await q<{ slug: string; name: string; emoji: string; blurb: string; categories: number }[]>`
       select g.slug, g.name, g.emoji, g.blurb,
         count(c.slug) filter (
-          where c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
+          where c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT} ${vis}
         )::int as categories
       from prompt_categories g
       left join prompt_categories c on c.parent_slug = g.slug
@@ -226,11 +248,12 @@ export async function readGroup(slug: string): Promise<SeoGroup | null> {
 export async function listGroupSitemap(): Promise<{ slug: string; pages: number }[] | null> {
   const q = db();
   if (!q) return null;
+  const vis = visibleOnly(q, "c", await hiddenColumnAvailable(q));
   try {
     const rows = await q<{ slug: string; categories: number }[]>`
       select g.slug,
         count(c.slug) filter (
-          where c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT}
+          where c.prompt_count >= ${COMPLETE_PROMPT_COUNT} and c.free_count >= ${COMPLETE_FREE_COUNT} ${vis}
         )::int as categories
       from prompt_categories g
       left join prompt_categories c on c.parent_slug = g.slug
@@ -252,6 +275,7 @@ export async function listGroupCategories(group: string, page: number): Promise<
   const q = db();
   if (!q) return null;
   const offset = (page - 1) * GROUP_PAGE_SIZE;
+  const vis = visibleOnly(q, "c", await hiddenColumnAvailable(q));
   try {
     return await q<SeoCategoryCard[]>`
       select c.slug, c.name, c.emoji, c.blurb, c.caption,
@@ -261,7 +285,7 @@ export async function listGroupCategories(group: string, page: number): Promise<
       join prompt_categories g on g.slug = c.parent_slug
       where c.parent_slug = ${group}
         and c.prompt_count >= ${COMPLETE_PROMPT_COUNT}
-        and c.free_count >= ${COMPLETE_FREE_COUNT}
+        and c.free_count >= ${COMPLETE_FREE_COUNT} ${vis}
       order by c.slug
       limit ${GROUP_PAGE_SIZE}
       offset ${offset}
@@ -278,12 +302,13 @@ export async function relatedCategories(group: string, slug: string): Promise<Re
   if (!SLUG.test(group) || !SLUG.test(slug)) return [];
   const q = db();
   if (!q) return [];
+  const vis = visibleOnly(q, "prompt_categories", await hiddenColumnAvailable(q));
   try {
     const rows = await q<RelatedCategory[]>`
       (
         select slug, name, emoji from prompt_categories
         where parent_slug = ${group} and slug > ${slug}
-          and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT}
+          and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT} ${vis}
         order by slug
         limit 4
       )
@@ -291,7 +316,7 @@ export async function relatedCategories(group: string, slug: string): Promise<Re
       (
         select slug, name, emoji from prompt_categories
         where parent_slug = ${group} and slug < ${slug}
-          and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT}
+          and prompt_count >= ${COMPLETE_PROMPT_COUNT} and free_count >= ${COMPLETE_FREE_COUNT} ${vis}
         order by slug desc
         limit 4
       )
@@ -314,6 +339,7 @@ async function categoriesBySlugs(slugs: string[]): Promise<SeoCategoryCard[]> {
   if (!wanted.length) return [];
   const q = db();
   if (!q) return [];
+  const vis = visibleOnly(q, "c", await hiddenColumnAvailable(q));
   const rows = await q<SeoCategoryCard[]>`
     select c.slug, c.name, c.emoji, c.blurb, c.caption,
       c.free_count as "freeCount", c.prompt_count as "promptCount",
@@ -323,7 +349,7 @@ async function categoriesBySlugs(slugs: string[]): Promise<SeoCategoryCard[]> {
     where c.slug = any(${wanted})
       and c.parent_slug is not null
       and c.prompt_count >= ${COMPLETE_PROMPT_COUNT}
-      and c.free_count >= ${COMPLETE_FREE_COUNT}
+      and c.free_count >= ${COMPLETE_FREE_COUNT} ${vis}
   `;
   const bySlug = new Map(rows.map((r) => [r.slug, r]));
   return wanted.map((s) => bySlug.get(s)).filter((r): r is SeoCategoryCard => Boolean(r));
@@ -332,6 +358,8 @@ async function categoriesBySlugs(slugs: string[]): Promise<SeoCategoryCard[]> {
 async function topGroupCategorySlugs(): Promise<string[]> {
   const q = db();
   if (!q) return [];
+  const vis = visibleOnly(q, "c", await hiddenColumnAvailable(q));
+  const visPlain = visibleOnly(q, "prompt_categories", await hiddenColumnAvailable(q));
   const rows = await q<{ slug: string }[]>`
     with top_groups as (
       select g.slug
@@ -339,7 +367,7 @@ async function topGroupCategorySlugs(): Promise<string[]> {
       join prompt_categories c on c.parent_slug = g.slug
       where g.parent_slug is null
         and c.prompt_count >= ${COMPLETE_PROMPT_COUNT}
-        and c.free_count >= ${COMPLETE_FREE_COUNT}
+        and c.free_count >= ${COMPLETE_FREE_COUNT} ${vis}
       group by g.slug, g.sort_order
       order by count(*) desc, g.sort_order
       limit 12
@@ -349,7 +377,7 @@ async function topGroupCategorySlugs(): Promise<string[]> {
       select slug from prompt_categories
       where parent_slug = tg.slug
         and prompt_count >= ${COMPLETE_PROMPT_COUNT}
-        and free_count >= ${COMPLETE_FREE_COUNT}
+        and free_count >= ${COMPLETE_FREE_COUNT} ${visPlain}
       order by slug
       limit 4
     ) picked on true
