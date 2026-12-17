@@ -2,6 +2,7 @@ import postgres from "postgres";
 import { unstable_cache } from "next/cache";
 import { TOOLS, AFFILIATE_URLS, type Tool, type Verdict } from "./tools";
 import { isConnectionFailure } from "./db-errors";
+import { applyListingCorrection } from "./listing-corrections";
 
 // The app should use Neon's pooled URL (host contains "pooler"). The import
 // script uses the unpooled URL on purpose. COPY cannot run through the pooler.
@@ -97,12 +98,12 @@ function rowToEntry(r: any): Entry {
 }
 
 export async function getEntries(): Promise<Entry[]> {
-  if (!hasDb()) return TOOLS;
+  if (!hasDb()) return TOOLS.map(applyListingCorrection);
   try {
     await ready();
     const rows = await sql()`select * from entries where status='published' order by pick desc, name asc`;
-    return rows.map(rowToEntry);
-  } catch (e) { await logError("getEntries", e); return TOOLS; }
+    return rows.map(rowToEntry).map(applyListingCorrection);
+  } catch (e) { await logError("getEntries", e); return TOOLS.map(applyListingCorrection); }
 }
 
 export async function getEntry(slug: string) {
