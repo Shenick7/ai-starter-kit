@@ -5,6 +5,7 @@ import { decodeCursor, encodeCursor } from "./prompt-cursor";
 import { isUndefinedColumn } from "./db-errors";
 import { NO_HIDDEN, type HiddenCategoryStats } from "./category-hide";
 import { PROMPT_PAGE_SIZE, categoryPageOffset } from "./prompt-paging";
+import { searchQueryForDb } from "./search-query";
 
 type Sql = ReturnType<typeof postgres>;
 
@@ -124,6 +125,18 @@ export function toPrefixTsquery(q: string): string | null {
   return parts.slice(0, 8).map((part) => `${part}:*`).join(" & ");
 }
 
+// The trigram title branch matches the typed phrase as a substring of a
+// free prompt's title. For a multi-word query that is near-redundant: the
+// full-text branch already ANDs every meaningful word over title + body,
+// and an exact typed phrase almost never appears verbatim in a title,
+// while the trigram scan over common words still costs a full sequential
+// statement inside the search transaction (16 Dec P0). Keep it for
+// single-word queries, where substring matching finds partial words the
+// prefix tsquery cannot (e.g. a mid-word fragment).
+export function useTitleBranch(q: string, trigram: boolean): boolean {
+  return trigram && q.length >= 3 && q.trim().split(/\s+/).length < 2;
+}
+
 export function likeContains(q: string): string {
   return `%${q.replace(/[\\%_]/g, (ch) => `\\${ch}`)}%`;
 }
@@ -181,9 +194,11 @@ async function searchBranches(
   q: string,
   opts: { trigram: boolean; limit: number; afterId?: string; beforeId?: string },
 ): Promise<Row[]> {
-  const tsquery = toPrefixTsquery(q);
-  const slugs = matchingCategorySlugs(q);
-  const useTitle = opts.trigram && q.length >= 3;
+  // Drop filler words ("chatgpt prompts for ...") so head-term searches match.
+  const dbq = searchQueryForDb(q);
+  const tsquery = toPrefixTsquery(dbq);
+  const slugs = matchingCategorySlugs(dbq);
+  const useTitle = useTitleBranch(dbq, opts.trigram);
   const bound = opts.beforeId
     ? sql`and id < ${opts.beforeId}::bigint`
     : opts.afterId
@@ -207,10 +222,13 @@ async function searchBranches(
     `);
   }
   if (useTitle) {
+    // "order by id + 0" keeps the same order but stops the planner from
+    // walking prompts_pkey and filtering every row for a common word
+    // (PR #141): reads matches through prompts_title_trgm_idx and sorts.
     batches.push(await sql<Row[]>`
       select ${sql.unsafe(COLS)} from prompts
-      where is_free and not retired and ${complete} and title ilike ${likeContains(q)} escape '\\' ${bound}
-      order by id ${direction}
+      where is_free and not retired and ${complete} and title ilike ${likeContains(dbq)} escape '\\' ${bound}
+      order by id + 0 ${direction}
       limit ${take}
     `);
   }
@@ -424,7 +442,7 @@ export async function listChildCategories(sql: Sql, group: string, cursor: strin
 
 export async function searchCategories(sql: Sql, query: string, limit = 12): Promise<DbCategory[]> {
   const visible = visibleOnly(sql, "c", await hiddenColumnAvailable(sql));
-  const q = query.trim().slice(0, 80);
+  const q = searchQueryForDb(query.trim().slice(0, 80));
   const ts = toPrefixTsquery(q);
   if (!ts) return [];
   return sql<DbCategory[]>`
