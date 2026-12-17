@@ -39,6 +39,66 @@ export function searchQueryForDb(query: string): string {
   return words.slice(0, 8).join(" ");
 }
 
+// Same word, singular or plural. The database text search config is
+// 'simple', which stores the word as typed and does not stem. The typed
+// word keeps the prefix it already had (farriers:*). The other number is
+// an exact lexeme (farrier), not a prefix: tax:* also matches taxi, and
+// note:* also matches notebook. No dictionary, index, or config change.
+//
+// -ies becomes -y (cities -> city). -es is removed only after s, x, z, ch,
+// or sh (taxes -> tax, boxes -> box, churches -> church). A final -s is
+// removed otherwise (farriers -> farrier). "notes" does not become "note".
+// Short tokens,
+// digits, and filler words stay as typed. canvas is not a plural of canva.
+const UNINFLECTED = new Set([
+  "series", "species", "christmas", "diabetes", "maths", "clothes", "basis", "tennis",
+  "news", "buses", "gases", "canvas",
+]);
+
+// "note" is the verb in "note it down in my notebook". An exact note
+// lexeme fills a notes search with notebook prompts. It is not added.
+const TOO_COMMON = new Set(["note"]);
+
+function pushForm(forms: string[], variant: string, minLength: number) {
+  if (variant.length < minLength || forms.includes(variant) || FILLER.has(variant) || TOO_COMMON.has(variant)) return;
+  if (forms.length >= 2) return;
+  forms.push(variant);
+}
+
+/**
+ * The typed word, plus at most one singular or plural alternate.
+ * The original is always first. The alternate is a whole word, never a stem
+ * to be prefixed. Unknown or unsafe words come back unchanged.
+ */
+export function searchTermForms(word: string): string[] {
+  const forms = [word];
+  if (FILLER.has(word) || UNINFLECTED.has(word)) return forms;
+  if (!/^[a-z]+$/.test(word)) return forms;
+
+  // cities -> city. Not cookies -> cookie: both spellings end in -ies,
+  // and the extra "drop s" form also invented citie.
+  if (word.length >= 5 && /[^aeiou]ies$/.test(word)) {
+    pushForm(forms, word.slice(0, -3) + "y", 3);
+    return forms;
+  }
+  // taxes -> tax, boxes -> box, churches -> church, dishes -> dish, classes -> class.
+  // nurses ends in "ses" but the e belongs to the word, so it is not this rule.
+  if (word.length >= 5 && /(?:ss|sh|ch|x|z)es$/.test(word)) {
+    pushForm(forms, word.slice(0, -2), 3);
+    return forms;
+  }
+  // farriers -> farrier, coopers -> cooper, dosas -> dosa.
+  if (word.length >= 5 && word.endsWith("s") && !/(?:ss|ous|us|sis|xis|ics)$/.test(word)) {
+    pushForm(forms, word.slice(0, -1), 3);
+    return forms;
+  }
+  // city -> cities. city:* does not match the lexeme cities.
+  if (word.length >= 4 && /[^aeiou]y$/.test(word)) {
+    pushForm(forms, word.slice(0, -1) + "ies", 5);
+  }
+  return forms;
+}
+
 // Collections for head-term searches. The curated /collections pages are the
 // site's landing pages for queries like "ai prompts for teachers", but the
 // search page never linked to them, and Search Console shows them as
