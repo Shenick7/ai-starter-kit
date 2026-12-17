@@ -13,6 +13,10 @@ function client(result: { rows?: { n: number }[]; error?: unknown }): { sql: Fak
   const queries: string[] = [];
   const query = async (first: unknown) => {
     if (Array.isArray(first)) queries.push(first.join(" "));
+    // Fragment constructions (e.g. visibleOnly's sql``) are not queries:
+    // in postgres.js they never execute, so they must not throw here or
+    // the rejected fragment promise fails the file as unhandled.
+    if (Array.isArray(first) && first.join(" ").trim() === "") return [];
     if (result.error) throw result.error;
     return result.rows ?? [];
   };
