@@ -3,9 +3,22 @@ import type { Metadata } from "next";
 import PromptCard from "@/components/PromptCard";
 import { SignupForm } from "@/components/Forms";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { guideBySlug } from "@/lib/all-guides";
 import { CLAUDE_SKILLS, SKILL_COUNT, SKILL_PACKS, skillPrompt, skillsInPack } from "@/lib/claude-skills";
+import { hubItemListJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
+
+const BUSINESS_GUIDES = [
+  "best-ai-tools-for-small-business-in-india",
+  "best-ai-tools-for-whatsapp-business-in-india",
+  "chatgpt-prompts-for-retail-shop",
+  "chatgpt-prompts-in-tamil-for-shop-owners",
+  "chatgpt-prompts-for-bakery-business",
+  "chatgpt-vs-gemini-which-is-best-for-beginners-in-india",
+].flatMap((slug) => {
+  const guide = guideBySlug(slug);
+  return guide ? [guide] : [];
+});
 
 // Free Claude skills for shops: downloadable SKILL.md folders, grouped in
 // packs, each with a plain prompt version for any chat AI. Static page.
@@ -26,7 +39,13 @@ export const metadata: Metadata = {
 export default function ClaudeSkillsPage() {
   return (
     <div>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Claude skills", url: URL }])} />
+      <JsonLd data={hubItemListJsonLd({
+        url: URL,
+        name: TITLE,
+        description: DESCRIPTION,
+        crumbs: [{ name: "Home", url: SITE_URL }, { name: "Claude skills", url: URL }],
+        items: CLAUDE_SKILLS.map((s) => ({ name: s.title, url: `${URL}#${s.id}` })),
+      })} />
       <p className="crumbs"><Link href="/">Home</Link> / Claude skills</p>
       <div className="prose">
         <h1>{`${SKILL_COUNT} free Claude skills for your shop 🧰`}</h1>
@@ -131,6 +150,13 @@ export default function ClaudeSkillsPage() {
           <p>One AI trick a week for your business. Free, and you can leave any time.</p>
           <SignupForm source="claude-skills" />
         </section>
+        <h2>Guides for Indian small businesses</h2>
+        <ul>
+          {BUSINESS_GUIDES.map((g) => (
+            <li key={g.slug}><Link href={`/learn/${g.slug}`}>{g.title}</Link></li>
+          ))}
+        </ul>
+        <p><Link href="/learn">All Learn guides</Link></p>
         <h2>Want more?</h2>
         <ul>
           <li><Link href="/start">50 free ChatGPT prompts for your shop</Link>: WhatsApp replies, reviews, offers and listings.</li>

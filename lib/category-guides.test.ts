@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CATEGORY_GUIDES, guidesForCategory } from "./category-guides";
-import { guideBySlug } from "./all-guides";
+import { ALL_GUIDES, guideBySlug } from "./all-guides";
 import { PROMPT_CATEGORIES } from "./prompt-categories";
 
 test("every linked category is a hand-written category and every guide exists", () => {
@@ -24,4 +24,11 @@ test("every new prompt guide gets at least one link from a category page", () =>
   for (const slug of ["chatgpt-prompts-for-excel-formulas", "chatgpt-prompts-for-lawyers", "chatgpt-prompts-for-lesson-plans", "chatgpt-prompts-for-youtubers"]) {
     assert.ok(linked.has(slug), `${slug} has no category link`);
   }
+});
+
+test("every learn guide appears in at least one indexable category", () => {
+  assert.equal(ALL_GUIDES.length, 51);
+  const linked = new Set(Object.values(CATEGORY_GUIDES).flat());
+  const missing = ALL_GUIDES.map((g) => g.slug).filter((slug) => !linked.has(slug));
+  assert.deepEqual(missing, []);
 });

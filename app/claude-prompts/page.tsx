@@ -3,9 +3,22 @@ import type { Metadata } from "next";
 import PromptCard from "@/components/PromptCard";
 import { SignupForm } from "@/components/Forms";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/jsonld";
-import { CLAUDE_PROMPT_COUNT, PROMPT_SECTIONS, promptId, promptsInSection } from "@/lib/claude-prompts-2027";
+import { guideBySlug } from "@/lib/all-guides";
+import { CLAUDE_PROMPT_COUNT, CLAUDE_PROMPTS_2027, PROMPT_SECTIONS, promptId, promptsInSection } from "@/lib/claude-prompts-2027";
+import { hubItemListJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
+
+const BUSINESS_GUIDES = [
+  "best-ai-tools-for-small-business-in-india",
+  "best-ai-tools-for-whatsapp-business-in-india",
+  "chatgpt-prompts-for-retail-shop",
+  "chatgpt-prompts-in-tamil-for-shop-owners",
+  "how-to-make-a-resume-with-ai-in-india",
+  "chatgpt-vs-gemini-which-is-best-for-beginners-in-india",
+].flatMap((slug) => {
+  const guide = guideBySlug(slug);
+  return guide ? [guide] : [];
+});
 
 // 100 Claude prompts for 2027, grouped by job. Static page, our own wording.
 const URL = `${SITE_URL}/claude-prompts`;
@@ -24,7 +37,13 @@ export const metadata: Metadata = {
 export default function ClaudePromptsPage() {
   return (
     <div>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Claude prompts", url: URL }])} />
+      <JsonLd data={hubItemListJsonLd({
+        url: URL,
+        name: TITLE,
+        description: DESCRIPTION,
+        crumbs: [{ name: "Home", url: SITE_URL }, { name: "Claude prompts", url: URL }],
+        items: CLAUDE_PROMPTS_2027.map((x) => ({ name: x.title, url: `${URL}#${x.section}` })),
+      })} />
       <p className="crumbs"><Link href="/">Home</Link> / Claude prompts</p>
       <div className="prose">
         <h1>{`${CLAUDE_PROMPT_COUNT} Claude prompts for 2027 🚀`}</h1>
@@ -67,6 +86,13 @@ export default function ClaudePromptsPage() {
           <p>One AI trick a week for your work. Free, and you can leave any time.</p>
           <SignupForm source="claude-prompts" />
         </section>
+        <h2>Guides for Indian small businesses</h2>
+        <ul>
+          {BUSINESS_GUIDES.map((g) => (
+            <li key={g.slug}><Link href={`/learn/${g.slug}`}>{g.title}</Link></li>
+          ))}
+        </ul>
+        <p><Link href="/learn">All Learn guides</Link></p>
         <h2>Want more?</h2>
         <ul>
           <li><Link href="/claude-skills">Free Claude skills for shops</Link>: add a job to Claude once and reuse it.</li>
