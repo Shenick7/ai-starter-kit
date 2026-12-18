@@ -1,0 +1,720 @@
+id,old_title,label,reason,new_title
+307,Adding a New NEFT Beneficiary Safely,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+308,AePS Fingerprint Banking Without Surprises,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+309,Banking Correspondent Agent Verification,KEEP,fraud-prevention/verification or incident response,
+310,Micro-ATM Withdrawal Receipt Habits,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+311,Jan Dhan Account Dormancy Reactivation,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Recovery Email and Phone Audit
+312,Joint Account Operating Instructions Review,KEEP,account/device/system security,
+313,Minor Account to Adult Conversion,KEEP,account/device/system security,
+314,NRE and NRO Account Access From Abroad,KEEP,account/device/system security,
+315,Forex Card Loading and Unloading,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Backup Codes Storage and Rotation
+316,Credit Card Chargeback for Undelivered Goods,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+317,BNPL Checkout Debt and Data Risks,KEEP,privacy/digital-safety controls,
+318,Co-Branded Card Reward Point Theft,KEEP,fraud-prevention/verification or incident response,
+319,RuPay Credit Card on UPI Safety,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+320,Payment Bank Wallet KYC Limits,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Passkey Sync Across Your Devices
+321,Prepaid Meal Card Balance Protection,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+322,Metro Smart Card Auto-Recharge Controls,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+323,NCMC Card Use Across Transport Systems,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Hardware Security Key Enrolment Steps
+324,Toll Plaza FASTag Double Deduction Disputes,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+325,Vehicle Hypothecation Removal After Loan Closure,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Password Manager Emergency Access Setup
+326,Driving Licence Details on mParivahan,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+327,E-Challan Payment Without Fake Portals,KEEP,fraud-prevention/verification or incident response,
+328,Land Record Mutation Online Checks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+329,Property Registration Document Verification,KEEP,fraud-prevention/verification or incident response,
+330,Stamp Duty E-Payment Receipt Safety,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+331,Birth Certificate Correction Online,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Revoking Sessions After Foreign Travel
+332,Marriage Registration Portal Privacy,KEEP,privacy/digital-safety controls,
+333,Ration Card Member Addition Scams,KEEP,fraud-prevention/verification or incident response,
+334,Ayushman Card Hospital Admission Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Login Alert Tuning Without Fatigue
+335,E-Shram Card Registration Without Agents,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+336,EPFO UAN Activation and Passbook Access,KEEP,account/device/system security,
+337,ESIC Health Card and Dispensary Records,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Trusted Device List Cleanup Routine
+338,NPS Account Tier Choices and Passwords,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Security Question Answers That Resist Guessing
+339,PPF Account Online Deposit Verification,KEEP,fraud-prevention/verification or incident response,
+340,Sukanya Samriddhi Account Guardian Access,KEEP,account/device/system security,
+341,Senior Citizen Savings Scheme Deposit Safety,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Biometric Fallback PIN Weakness Check
+342,Post Office Monthly Income Scheme Records,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Card PIN and App PIN Separation
+343,Kisan Vikas Patra Certificate Custody,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",OTP Autofill Permission Risks on Android
+344,Sovereign Gold Bond Demat Holding Checks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+345,RBI Retail Direct Gilt Account Security,KEEP,account/device/system security,
+346,DigiLocker Document Sharing Controls,KEEP,privacy/digital-safety controls,
+347,UMANG App Service Permissions Review,KEEP,account/device/system security,
+348,Income Tax E-Filing Account Lockdown,KEEP,account/device/system security,
+349,Form 16 and Salary Slip Sharing Limits,KEEP,privacy/digital-safety controls,
+350,GST Portal Login and Return Filing Access,KEEP,account/device/system security,
+351,MCA Company Director DIN Misuse Signs,KEEP,fraud-prevention/verification or incident response,
+352,Trademark Journal Watch for Brand Misuse,KEEP,fraud-prevention/verification or incident response,
+353,Passport Seva Appointment Slot Scams,KEEP,fraud-prevention/verification or incident response,
+354,OCI Card Holder Travel Document Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Authenticator Clock Drift Login Failures
+355,Voter ID Correction and Booth Information,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Browser Credential Manager Sync Risks
+356,Aadhaar Virtual ID for Safer Sharing,KEEP,privacy/digital-safety controls,
+357,Aadhaar Biometric Locking and Unlocking,KEEP,account/device/system security,
+358,Offline Aadhaar XML Verification Risks,KEEP,fraud-prevention/verification or incident response,
+359,PAN Card Reprint and Correction Routes,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Email Aliases for Shopping Sign-Ups
+360,Bank Account Nominee Registration Audit,KEEP,account/device/system security,
+361,Safe Deposit Locker Agreement Renewal,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Username Reuse and Account Enumeration
+362,Dormant Locker and Unclaimed Deposit Searches,KEEP,account/device/system security,
+363,Cheque Book Custody at Home and Office,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+364,Demand Draft Purchase and Cancellation,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Android Unknown Sources Per-App Control
+365,NEFT RTGS IMPS Cut-Off and Limits,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Removing Suspicious iPhone Configuration Profiles
+366,Standing Instruction Cancellation at Banks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+367,ECS Mandate Revocation for Old Loans,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+368,Credit Card EMI Conversion Traps,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Windows Standard Account for Daily Use
+369,Balance Transfer Offer Verification,KEEP,fraud-prevention/verification or incident response,
+370,Debt Settlement Company Warning Signs,KEEP,fraud-prevention/verification or incident response,
+371,Gold Loan Online Application Privacy,KEEP,privacy/digital-safety controls,
+372,Home Loan DSA Agent Document Handling,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+373,Education Loan Guarantor Fraud Risks,KEEP,fraud-prevention/verification or incident response,
+374,Car Loan Foreclosure and NOC Collection,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",macOS Gatekeeper and App Source Checks
+375,Two-Wheeler Loan Dealer Add-On Traps,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Router Firmware Update and Backup Routine
+376,Kisan Credit Card Limit Renewal Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Disabling Router UPnP and Remote Management
+377,Self-Help Group Loan Record Keeping,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Port Forwarding Audit for Home Networks
+378,Microfinance Collection Agent Conduct,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+379,Chit Fund Auction Record Verification,KEEP,fraud-prevention/verification or incident response,
+380,Nidhi Company Deposit Warning Signs,KEEP,fraud-prevention/verification or incident response,
+381,Cooperative Bank Deposit Insurance Limits,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Private DNS Settings on Android Phones
+382,Small Finance Bank Account Opening Checks,KEEP,account/device/system security,
+383,Digital-Only Bank App Account Recovery,KEEP,account/device/system security,
+384,Salary Account Conversion After Job Change,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Device Encryption Recovery Key Custody
+385,Student Bank Account Campus Offer Traps,KEEP,fraud-prevention/verification or incident response,
+386,NRI Property Sale Repatriation Paperwork,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Secure Boot and BIOS Password Decisions
+387,Foreign Remittance Purpose Code Accuracy,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Clipboard Risks With Copied Passwords
+388,International Wire Recall for Wrong Details,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+389,SWIFT Copy and Payment Tracking Requests,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Notification Listener Access Audit
+390,Currency Exchange at Airports and Agents,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+391,Smart Door Lock Guest Code Management,KEEP,account/device/system security,
+392,Video Doorbell Footage Sharing Limits,KEEP,privacy/digital-safety controls,
+393,Smart Refrigerator Account and Camera Privacy,KEEP,privacy/digital-safety controls,
+394,Robot Vacuum Floor Map Data,KEEP,privacy/digital-safety controls,
+395,Smart Air Conditioner Remote Access,KEEP,account/device/system security,
+396,Inverter and Solar App Account Safety,KEEP,account/device/system security,
+397,EV Home Charger Access Controls,KEEP,account/device/system security,
+398,Dashcam Footage and GPS Privacy,KEEP,privacy/digital-safety controls,
+399,Baby Monitor Camera Account Hardening,KEEP,privacy/digital-safety controls,
+400,Pet Feeder and Pet Camera Accounts,KEEP,privacy/digital-safety controls,
+401,Home Printer Network Exposure,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+402,Network Storage Drive Remote Access,KEEP,account/device/system security,
+403,Mesh Wi-Fi Node Placement and Admin Access,KEEP,account/device/system security,
+404,Wi-Fi Repeater Default Password Cleanup,KEEP,account/device/system security,
+405,Smart Plug Energy Monitoring Privacy,KEEP,privacy/digital-safety controls,
+406,Smart Bulb and Switch App Permissions,KEEP,account/device/system security,
+407,Water Purifier Service App Data,KEEP,privacy/digital-safety controls,
+408,Geyser and Smart Water Heater Controls,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+409,Air Purifier Filter Subscription Scams,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Device Administrator Apps Audit
+410,Smart Washing Machine Service Diagnostics,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+411,Television Camera and Microphone Settings,KEEP,privacy/digital-safety controls,
+412,Set-Top Box and Streaming Stick Accounts,KEEP,account/device/system security,
+413,Gaming Console Account and Purchase Controls,KEEP,account/device/system security,
+414,VR Headset Data and Room Scanning,KEEP,privacy/digital-safety controls,
+415,Smart Glasses Recording Indicator Etiquette,KEEP,privacy/digital-safety controls,
+416,Drone Camera Privacy Over Neighbourhoods,KEEP,privacy/digital-safety controls,
+417,Smartwatch Health and Location Sharing,KEEP,privacy/digital-safety controls,
+418,Fitness Band Sleep Data Sensitivity,KEEP,privacy/digital-safety controls,
+419,Hearing Aid App Pairing Security,KEEP,account/device/system security,
+420,Blood Pressure Monitor App Records,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+421,Glucometer and CGM Data Sharing,KEEP,privacy/digital-safety controls,
+422,Smart Scale Body Composition Profiles,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+423,Electric Toothbrush and Bathroom Gadget Apps,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+424,Smart Mirror and Beauty Device Cameras,KEEP,privacy/digital-safety controls,
+425,Home Security Alarm Panel Codes,KEEP,account/device/system security,
+426,CCTV NVR Remote Viewing Hardening,KEEP,account/device/system security,
+427,IP Camera Firmware Update Routine,KEEP,privacy/digital-safety controls,
+428,Gate Automation and Boom Barrier Remotes,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+429,Lift Access Card and Floor Restriction Systems,KEEP,account/device/system security,
+430,Biometric Attendance Device Data Retention,KEEP,privacy/digital-safety controls,
+431,RFID Access Card Cloning Awareness,KEEP,account/device/system security,
+432,Vehicle Key Fob Relay Theft Prevention,KEEP,fraud-prevention/verification or incident response,
+433,Car Infotainment Account and Phone Pairing,KEEP,account/device/system security,
+434,OBD Dongle and Car Tracker Data,KEEP,privacy/digital-safety controls,
+435,Two-Wheeler Smart Helmet and Tracker Apps,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+436,E-Bike Battery and Motor Controller Apps,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+437,Smart Helmet Camera Footage Handling,KEEP,privacy/digital-safety controls,
+438,Home Theatre Receiver Network Settings,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+439,Soundbar Voice Assistant Microphone Controls,KEEP,privacy/digital-safety controls,
+440,Wi-Fi Photo Frame Family Sharing,KEEP,privacy/digital-safety controls,
+441,Digital Calendar Display Household Information,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+442,Smart Thermostat Occupancy Data,KEEP,privacy/digital-safety controls,
+443,Leak Sensor and Smart Water Valve Setup,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Remote Wipe Test Before You Need It
+444,Smoke and Carbon Monoxide Smart Alarms,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake Wedding Invitation APK Messages
+445,Smart Lockbox for Keys and Documents,KEEP,account/device/system security,
+446,Garage Door Opener App Access,KEEP,account/device/system security,
+447,Pool and Garden Automation Controllers,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+448,Solar Water Heater and Pump Controllers,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+449,Generator and UPS Monitoring Apps,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+450,Elevator Intercom and Emergency Phone Privacy,KEEP,privacy/digital-safety controls,
+451,Intercom and Video Entry Panel Records,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+452,Smart Meter Data and Usage Pattern Privacy,KEEP,privacy/digital-safety controls,
+453,Prepaid Electricity Meter Recharge Scams,KEEP,fraud-prevention/verification or incident response,
+454,Piped Natural Gas KYC Update Scams,KEEP,fraud-prevention/verification or incident response,
+455,LPG Refill Booking and Subsidy Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake Court Summons PDF Attachments
+456,Water Tanker Booking and Society Payments,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake Police Verification Calls for Passports
+457,Borewell and Pump Maintenance Contractor Access,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Electricity Meter Replacement Scam Calls
+458,Home Renovation Contractor Camera Access,KEEP,privacy/digital-safety controls,
+459,Interior Designer Advance and Material Verification,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake Property Tax Rebate Links
+460,Architect Plan Approval Portal Submissions,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",FASTag Annual Pass Impersonation Offers
+461,House Construction Stage Payment Controls,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake Metro Card Recharge Websites
+462,Tenant Police Verification Data Handling,KEEP,fraud-prevention/verification or incident response,
+463,Landlord CCTV Limits in Rental Homes,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+464,Flatmate Shared Account Exit Checklist,KEEP,account/device/system security,
+465,Paying Guest Wi-Fi and Device Privacy,KEEP,privacy/digital-safety controls,
+466,Co-Living Space App and Access Cards,KEEP,account/device/system security,
+467,Hostel Room Smart Lock and Visitor Rules,KEEP,account/device/system security,
+468,Old Age Home Digital Access Support,KEEP,account/device/system security,
+469,Domestic Staff Phone Charging and Wi-Fi Boundaries,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+470,Driver and Chauffeur Trip Data Boundaries,KEEP,privacy/digital-safety controls,
+471,Nanny Camera Disclosure and Consent,KEEP,privacy/digital-safety controls,
+472,Home Tutor Online Class Account Safety,KEEP,account/device/system security,
+473,Music Teacher Video Lesson Recordings,KEEP,privacy/digital-safety controls,
+474,Dance Academy Student Video Consent,KEEP,privacy/digital-safety controls,
+475,Sports Coaching Fitness Data of Minors,KEEP,privacy/digital-safety controls,
+476,HRMS Payroll Data Access Roles,KEEP,privacy/digital-safety controls,
+477,CRM Customer Export Controls,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+478,ERP Vendor Master Bank Detail Changes,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+479,Tally Data Backup and User Rights,KEEP,privacy/digital-safety controls,
+480,Vyapar and Khatabook Ledger Sharing,KEEP,privacy/digital-safety controls,
+481,Razorpay Payment Link Verification,KEEP,fraud-prevention/verification or incident response,
+482,UPI Soundbox QR Sticker Swap Fraud,KEEP,fraud-prevention/verification or incident response,
+483,Barcode Label Swapping in Retail Stores,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+484,GST E-Invoice IRN and Portal Access,KEEP,account/device/system security,
+485,E-Way Bill Generation Account Safety,KEEP,account/device/system security,
+486,Transporter Lorry Receipt Verification,KEEP,fraud-prevention/verification or incident response,
+487,Warehouse Management System User Roles,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+488,Restaurant Aggregator Partner Account Protection,KEEP,account/device/system security,
+489,Cloud Kitchen Order Tablet Security,KEEP,account/device/system security,
+490,Salon Booking App Customer Data,KEEP,privacy/digital-safety controls,
+491,Gym Membership App and Biometric Entry,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+492,Diagnostic Lab Report Delivery Privacy,KEEP,privacy/digital-safety controls,
+493,Hospital Information System Role Access,KEEP,account/device/system security,
+494,Pharmacy Billing Software Schedule Drug Records,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+495,School ERP Parent Data Access,KEEP,privacy/digital-safety controls,
+496,College Learning Management System Accounts,KEEP,account/device/system security,
+497,Coaching Institute Test Series Data,KEEP,privacy/digital-safety controls,
+498,Law Firm Document Management Permissions,KEEP,account/device/system security,
+499,Chartered Accountant Client Portal Access,KEEP,account/device/system security,
+500,Real Estate CRM Lead Data Theft Prevention,KEEP,fraud-prevention/verification or incident response,
+501,Hotel Property Management System Guest Data,KEEP,privacy/digital-safety controls,
+502,Travel Agency GDS Terminal Credentials,KEEP,account/device/system security,
+503,Fleet GPS Tracking Driver Privacy,KEEP,privacy/digital-safety controls,
+504,Cold Chain Temperature Sensor Records,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+505,Factory Machine PLC Network Segmentation,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+506,CNC Machine Program File Integrity,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+507,POS Terminal Tamper Inspection Routine,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+508,ATM Cash Replenishment Vendor Verification,KEEP,fraud-prevention/verification or incident response,
+509,Bank Branch CCTV and Customer Privacy,KEEP,privacy/digital-safety controls,
+510,Call Centre Screen Recording Consent,KEEP,privacy/digital-safety controls,
+511,BPO Client Data Handling at Home,KEEP,privacy/digital-safety controls,
+512,IT Helpdesk Identity Verification for Resets,KEEP,fraud-prevention/verification or incident response,
+513,Privileged Access Management for Administrators,KEEP,account/device/system security,
+514,Service Account Credential Rotation,KEEP,account/device/system security,
+515,API Key Storage for Small Websites,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+516,Secrets Accidentally Committed to Git,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+517,SSH Key Management for Server Access,KEEP,account/device/system security,
+518,Cloud Root Account Lockdown,KEEP,account/device/system security,
+519,Public Cloud Storage Bucket Audits,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+520,Database Backup Encryption and Restore Tests,KEEP,privacy/digital-safety controls,
+521,Patch Management for Office Computers,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+522,Endpoint Detection Alert Triage Basics,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+523,Firewall Rule Review for Small Offices,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+524,VPN Split Tunnelling Policy Choices,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+525,Zero Trust Access for Contractors,KEEP,account/device/system security,
+526,CI CD Pipeline Secret Handling,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+527,Container Image Vulnerability Scanning,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+528,Kubernetes Secret and RBAC Review,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+529,WordPress Plugin and Theme Supply Chain,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+530,Shopify Staff Account Permissions,KEEP,account/device/system security,
+531,WooCommerce Checkout Fraud Signals,KEEP,fraud-prevention/verification or incident response,
+532,Payment Gateway Webhook Signature Checks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+533,Website Rate Limiting and Bot Traffic,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+534,Credential Stuffing Defence for Site Owners,KEEP,account/device/system security,
+535,Account Lockout Policy Without Denial Risks,KEEP,account/device/system security,
+536,CAPTCHA Accessibility and Bot Balance,KEEP,account/device/system security,
+537,Session Cookie Security Flags Audit,KEEP,account/device/system security,
+538,Content Security Policy Rollout Safety,KEEP,account/device/system security,
+539,HSTS and TLS Certificate Expiry Monitoring,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+540,Domain Registrar Lock and Transfer Protection,KEEP,account/device/system security,
+541,DNSSEC and CAA Record Configuration,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+542,Subdomain Takeover Prevention Audits,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+543,Typosquatting Domain Monitoring for Brands,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+544,Email Authentication Alignment for Senders,KEEP,account/device/system security,
+545,BIMI Logo and Brand Indicator Setup,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+546,MTA-STS and TLS Reporting for Mail Servers,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+547,Backup MX and Mail Continuity Planning,KEEP,account/device/system security,
+548,Shared Mailbox Access and Audit Trails,KEEP,account/device/system security,
+549,Calendar Free Busy Privacy at Work,KEEP,privacy/digital-safety controls,
+550,Meeting Recording Retention Policies,KEEP,privacy/digital-safety controls,
+551,Screen Sharing Presenter Mode Habits,KEEP,privacy/digital-safety controls,
+552,Remote Desktop Access for Accountants,KEEP,account/device/system security,
+553,USB Device Control on Office Computers,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+554,Print Release Codes for Confidential Documents,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+555,Visitor Management System Data Retention,KEEP,privacy/digital-safety controls,
+556,Employee Exit Data Return Checklist,KEEP,privacy/digital-safety controls,
+557,Intern and Trainee System Access Limits,KEEP,account/device/system security,
+558,Volunteer Access in NGO Operations,KEEP,account/device/system security,
+559,Trust and Society Office Bearer Handovers,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+560,Housing Society Maintenance App Admin Rights,KEEP,account/device/system security,
+561,Temple Trust Donation Receipt Systems,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+562,School Fee Payment Portal Reconciliation,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+563,Library Management System Member Privacy,KEEP,privacy/digital-safety controls,
+564,Museum and Archive Digitisation Access,KEEP,account/device/system security,
+565,Wedding Hall Booking Advance Verification,KEEP,fraud-prevention/verification or incident response,
+566,Caterer Tasting and Advance Payment Terms,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Airline Reschedule Fee Phishing Messages
+567,Honeymoon Package Operator Verification,KEEP,fraud-prevention/verification or incident response,
+568,House Shifting Packers Damage and Theft Claims,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake Hospital Bill Payment Links
+569,Car Rental Self-Drive Deposit Disputes,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake University Fee Payment Portals
+570,Bike Rental Tourist Town Scams,KEEP,fraud-prevention/verification or incident response,
+571,Houseboat and Cruise Booking Verification,KEEP,fraud-prevention/verification or incident response,
+572,Adventure Activity Operator Safety Credentials,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Exam Admit Card Download Impersonation
+573,Trekking Guide and Porter Payment Safety,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+574,Homestay Host Verification on Booking Apps,KEEP,fraud-prevention/verification or incident response,
+575,Airbnb Host Cancellation and Relocation Scams,KEEP,fraud-prevention/verification or incident response,
+576,Cab Driver OTP Sharing at Airports,KEEP,privacy/digital-safety controls,
+577,Train PNR Sharing and Ticket Fraud,KEEP,fraud-prevention/verification or incident response,
+578,Flight PNR Retrieval With Surname Risks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+579,Visa Appointment Slot Broker Scams,KEEP,fraud-prevention/verification or incident response,
+580,Passport Agent Document Custody Risks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+581,Haj and Umrah Package Operator Checks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+582,Char Dham Yatra Registration Scams,KEEP,fraud-prevention/verification or incident response,
+583,Amarnath Yatra Permit and Helicopter Fraud,KEEP,fraud-prevention/verification or incident response,
+584,Vaishno Devi Helicopter Ticket Scams,KEEP,fraud-prevention/verification or incident response,
+585,Sabarimala Virtual Queue Booking Safety,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+586,Shirdi Darshan Pass and Accommodation Fraud,KEEP,fraud-prevention/verification or incident response,
+587,Kailash Mansarovar Yatra Operator Verification,KEEP,fraud-prevention/verification or incident response,
+588,Golden Temple Sarai Booking Impersonation,KEEP,fraud-prevention/verification or incident response,
+589,Church and Mosque Donation Appeal Verification,KEEP,fraud-prevention/verification or incident response,
+590,Astrology Remedy Upselling and Fear Tactics,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+591,Vastu Consultant Report Manipulation,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+592,Tarot and Psychic Reading Payment Traps,KEEP,fraud-prevention/verification or incident response,
+593,Crystal Healing and Wellness Product Claims,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Scholarship DBT Credit Scam Messages
+594,Ayurvedic Medicine Online Seller Verification,KEEP,fraud-prevention/verification or incident response,
+595,Homeopathy Clinic Package Payment Traps,KEEP,fraud-prevention/verification or incident response,
+596,Physiotherapy Home Visit Practitioner Verification,KEEP,fraud-prevention/verification or incident response,
+597,Dental Clinic Treatment Plan Price Transparency,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake Pension Arrears Release Agents
+598,Eye Surgery Package and Lens Upselling,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Deepfake Chief Executive Payment Requests
+599,Hair Transplant Clinic Result Claim Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Pig Butchering Exit Fee Traps
+600,Fertility Clinic Package and Success Rate Claims,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake Job Equipment Cheque Scams
+601,Weight Loss Clinic Injection Safety Claims,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Rental Viewing Fee Advance Scams
+602,Skin Clinic Laser Package Expiry Traps,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Utility Meter Reading App Impersonation
+603,Mental Health Therapy Platform Privacy,KEEP,privacy/digital-safety controls,
+604,Addiction Deaddiction Centre Admission Verification,KEEP,fraud-prevention/verification or incident response,
+605,Old Age Care Home Admission Contract Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake Broadband Upgrade Engineer Visits
+606,Child Adoption Agency Process Verification,KEEP,fraud-prevention/verification or incident response,
+607,Surrogacy and Egg Donation Agency Risks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+608,Organ Donation Pledge and Family Consent,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake Gas Bill Disconnection Messages
+609,Blood Bank Replacement Donor Scams,KEEP,fraud-prevention/verification or incident response,
+610,Ambulance Booking and Hospital Commission Traps,KEEP,fraud-prevention/verification or incident response,
+611,Funeral Service Package Price Transparency,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Water Bill Payment Portal Impersonation
+612,Memorial and Obituary Website Scams,KEEP,fraud-prevention/verification or incident response,
+613,Missing Person Social Media Appeal Safety,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+614,Lost Pet Recovery Scam Calls,KEEP,fraud-prevention/verification or incident response,
+615,Pet Breeder Puppy Sale Verification,KEEP,fraud-prevention/verification or incident response,
+616,Exotic Bird and Wildlife Trade Illegality,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake Credit Card Reward Expiry Calls
+617,Aquarium Fish and Equipment Seller Fraud,KEEP,fraud-prevention/verification or incident response,
+618,Plant Nursery Rare Species Scams,KEEP,fraud-prevention/verification or incident response,
+619,Seed and Sapling Government Scheme Fraud,KEEP,fraud-prevention/verification or incident response,
+620,Tractor Rental and Custom Hiring Centre Booking,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Insurance Bonus Release Fee Scams
+621,Drone Spraying Service Operator Verification,KEEP,fraud-prevention/verification or incident response,
+622,Warehouse Receipt and Cold Storage Fraud,KEEP,fraud-prevention/verification or incident response,
+623,FPO Membership and Share Certificate Checks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+624,Sericulture and Beekeeping Scheme Scams,KEEP,fraud-prevention/verification or incident response,
+625,Horticulture Subsidy Application Middlemen,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+626,Drip Irrigation Subsidy Dealer Verification,KEEP,fraud-prevention/verification or incident response,
+627,Solar Pump PM-KUSUM Application Fraud,KEEP,fraud-prevention/verification or incident response,
+628,Land Record Khatauni and Circle Rate Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake PF Withdrawal Assistance Agents
+629,Stamp Paper and Notary Fraud Prevention,KEEP,fraud-prevention/verification or incident response,
+630,Rent Agreement Registration and Police Intimation,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Voice Clone Grandparent Emergency Calls
+631,Property Title Search Lawyer Verification,KEEP,fraud-prevention/verification or incident response,
+632,Home Inspection Service Before Purchase,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Screen Sharing Investment Demonstration Scams
+633,Vastu and Structural Safety Conflict Decisions,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake SEBI Registered Adviser Claims
+634,Society Redevelopment Builder Agreement Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake Bank Video KYC Invitations
+635,Flat Buyer Possession Letter and OC Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Courier Address Update Fee Messages
+636,Under-Construction Flat Payment Schedule Risks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+637,Plot Purchase Layout Approval Verification,KEEP,fraud-prevention/verification or incident response,
+638,Farm Land Purchase Ceiling and Conversion Rules,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fake Toll Violation Payment Notices
+639,Timeshare Membership Resale and Exit Scams,KEEP,fraud-prevention/verification or incident response,
+640,Holiday Membership Club Cancellation Rights,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",PDF Redaction Failures Before Sharing
+641,Gym Membership Transfer and Freeze Scams,KEEP,fraud-prevention/verification or incident response,
+642,Salon Prepaid Package Expiry and Closure Risk,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Screenshot Crop Leaks in Shared Images
+643,Restaurant Prepaid Wallet and Dineout Credits,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Contact Sync Permissions in Messaging Apps
+644,Movie Ticket Resale and Fan Screening Fraud,KEEP,fraud-prevention/verification or incident response,
+645,Concert Ticket Platinum Resale Verification,KEEP,fraud-prevention/verification or incident response,
+646,Sports Match Ticket Hospitality Package Fraud,KEEP,fraud-prevention/verification or incident response,
+647,Marathon and Running Event Registration Scams,KEEP,fraud-prevention/verification or incident response,
+648,Yoga Retreat and Wellness Camp Verification,KEEP,fraud-prevention/verification or incident response,
+649,Meditation Course Upselling and Guru Claims,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+650,Music Instrument Purchase and Lesson Bundles,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Email CC and BCC Privacy Mistakes
+651,Photography Workshop and Portfolio Review Scams,KEEP,fraud-prevention/verification or incident response,
+652,Writing Course and Publishing Package Scams,KEEP,fraud-prevention/verification or incident response,
+653,Self-Publishing Vanity Press Contract Traps,KEEP,fraud-prevention/verification or incident response,
+654,Book Launch and Author Marketing Scams,KEEP,fraud-prevention/verification or incident response,
+655,Instagram DM Brand Collaboration Scams,KEEP,fraud-prevention/verification or incident response,
+656,LinkedIn Fake Recruiter Interview Scams,KEEP,fraud-prevention/verification or incident response,
+657,X Impersonation and Verified Badge Confusion,KEEP,fraud-prevention/verification or incident response,
+658,Snapchat Snap Map Location Exposure,KEEP,privacy/digital-safety controls,
+659,BeReal Photo Timing and Location Leaks,KEEP,privacy/digital-safety controls,
+660,Threads Account Linking and Privacy Controls,KEEP,privacy/digital-safety controls,
+661,Pinterest Board Privacy and Idea Theft,KEEP,fraud-prevention/verification or incident response,
+662,Quora Answer Plagiarism and Profile Impersonation,KEEP,fraud-prevention/verification or incident response,
+663,Medium Publication Editor Access Risks,KEEP,account/device/system security,
+664,Substack Subscriber Email List Protection,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+665,Patreon Creator Payout Account Changes,KEEP,account/device/system security,
+666,Twitch Stream Key Leak Prevention,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+667,YouTube Channel Brand Account Permissions,KEEP,account/device/system security,
+668,Spotify Family Plan Member Removal,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+669,Netflix Household Verification Code Scams,KEEP,fraud-prevention/verification or incident response,
+670,Disney Hotstar Profile PIN and Kids Controls,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+671,Amazon Seller Account Hijack Prevention,KEEP,fraud-prevention/verification or incident response,
+672,Flipkart Seller Listing Hijack and Brand Registry,KEEP,fraud-prevention/verification or incident response,
+673,Meesho Reseller Customer Data Handling,KEEP,privacy/digital-safety controls,
+674,Instagram Shop Checkout and Payment Links,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+675,WhatsApp Locked Chats and Chat Lock Codes,KEEP,account/device/system security,
+676,WhatsApp Encrypted Backup Password Custody,KEEP,account/device/system security,
+677,Signal Safety Number Verification Habits,KEEP,fraud-prevention/verification or incident response,
+678,Telegram Secret Chats and Self-Destruct Timers,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+679,Discord Nitro Gift Scam Links,KEEP,fraud-prevention/verification or incident response,
+680,Reddit Account Recovery and Email Verification,KEEP,fraud-prevention/verification or incident response,
+681,Facebook Page Admin Role Cleanup,KEEP,account/device/system security,
+682,Facebook Group Member Approval and Spam Bots,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+683,Meta Business Manager Asset Ownership,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+684,Google Account Activity and Device Review,KEEP,account/device/system security,
+685,YouTube Watch History and Recommendation Privacy,KEEP,privacy/digital-safety controls,
+686,Google Maps Timeline Location History Controls,KEEP,privacy/digital-safety controls,
+687,Google Photos Face Grouping and Sharing Links,KEEP,privacy/digital-safety controls,
+688,Google Assistant Voice Recording Retention,KEEP,privacy/digital-safety controls,
+689,Alexa Skills Permissions and Purchase Controls,KEEP,account/device/system security,
+690,Siri Suggestions and Lock Screen Exposure,KEEP,account/device/system security,
+691,Windows Telemetry and Diagnostic Data Settings,KEEP,privacy/digital-safety controls,
+692,macOS App Permission and Screen Recording Grants,KEEP,privacy/digital-safety controls,
+693,Android Private Space and Hidden Apps,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+694,iOS Lockdown Mode for High-Risk Users,KEEP,account/device/system security,
+695,Samsung Secure Folder Account Separation,KEEP,account/device/system security,
+696,Dual Apps and App Cloning Account Risks,KEEP,account/device/system security,
+697,Call Recording Consent and Storage,KEEP,privacy/digital-safety controls,
+698,Screenshot Detection and Disappearing Messages,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+699,View-Once Media Forwarding Misconceptions,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+700,AI Photo Editor Face Upload Privacy,KEEP,privacy/digital-safety controls,
+701,AI Transcription of Confidential Meetings,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+702,AI Coding Assistant Secret Leakage,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+703,AI Browser Extension Page Reading Risks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+704,AI Companion App Emotional Data Privacy,KEEP,privacy/digital-safety controls,
+705,Voice Banking Authentication Weaknesses,KEEP,account/device/system security,
+706,Face Recognition Attendance Consent at Work,KEEP,privacy/digital-safety controls,
+707,Liveness Check Video KYC Privacy,KEEP,privacy/digital-safety controls,
+708,Smart Glasses Workplace Recording Policies,KEEP,privacy/digital-safety controls,
+709,Bodycam Footage Handling for Security Staff,KEEP,account/device/system security,
+710,CCTV Footage Requests From Strangers,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+711,Neighbourhood Watch Group Photo Sharing,KEEP,privacy/digital-safety controls,
+712,School WhatsApp Group Photo Consent,KEEP,privacy/digital-safety controls,
+713,Office Party Photo Posting Consent,KEEP,privacy/digital-safety controls,
+714,Wedding Photography Guest Upload Portals,KEEP,privacy/digital-safety controls,
+715,Funeral Livestream Privacy and Access Links,KEEP,privacy/digital-safety controls,
+716,Religious Ceremony Recording Consent,KEEP,privacy/digital-safety controls,
+717,Hospital Ward Photography Restrictions,KEEP,privacy/digital-safety controls,
+718,Court Premises Phone and Recording Rules,KEEP,privacy/digital-safety controls,
+719,Police Station Visit Documentation Safety,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Cookie Consent Dark Pattern Choices
+720,Traffic Stop Dashcam and Phone Recording,KEEP,privacy/digital-safety controls,
+721,Workplace Harassment Chat Evidence Handling,KEEP,fraud-prevention/verification or incident response,
+722,Whistleblower Reporting Channel Anonymity,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+723,Journalist Source Protection Basics,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+724,Activist Protest Phone Safety Planning,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+725,Election Campaign Volunteer Data Handling,KEEP,privacy/digital-safety controls,
+726,Census Enumerator Identity Verification at Door,KEEP,fraud-prevention/verification or incident response,
+727,Survey Caller Data Collection Boundaries,KEEP,privacy/digital-safety controls,
+728,Market Research Panel Data Selling Awareness,KEEP,privacy/digital-safety controls,
+729,Loyalty Programme Data Sharing With Partners,KEEP,privacy/digital-safety controls,
+730,Airline Frequent Flyer Account Audits,KEEP,account/device/system security,
+731,Hotel Loyalty Points Expiry and Theft,KEEP,fraud-prevention/verification or incident response,
+732,Railway Loyalty and Season Ticket Accounts,KEEP,account/device/system security,
+733,Bus Pass and City Transport App Accounts,KEEP,account/device/system security,
+734,Parking App Vehicle and Location Data,KEEP,privacy/digital-safety controls,
+735,Toll and Fuel Fleet Card Controls,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+736,Corporate Travel Booking Profile Data,KEEP,privacy/digital-safety controls,
+737,Expense Management App Receipt Privacy,KEEP,privacy/digital-safety controls,
+738,First Smartphone Family Agreement for Teens,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+739,School Chromebook Student Account Boundaries,KEEP,account/device/system security,
+740,Roblox Friend Requests and Robux Scams,KEEP,fraud-prevention/verification or incident response,
+741,Minecraft Server Whitelisting for Children,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+742,Fortnite V-Bucks Generator Scam Recognition,KEEP,fraud-prevention/verification or incident response,
+743,YouTube Kids Supervised Account Settings,KEEP,account/device/system security,
+744,Kids Smartwatch GPS and Calling Controls,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+745,School Bag GPS Tracker Privacy Choices,KEEP,privacy/digital-safety controls,
+746,Online Exam Proctoring Privacy at Home,KEEP,privacy/digital-safety controls,
+747,University Alumni Portal Account Access,KEEP,account/device/system security,
+748,Teen First Bank Account Debit Card Limits,KEEP,account/device/system security,
+749,Screen Time Bypass and App Timer Workarounds,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+750,In-App Purchase Refund Requests for Parents,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+751,Esports Tournament Entry Fee Scams,KEEP,fraud-prevention/verification or incident response,
+752,Child Influencer Account Earnings and Consent,KEEP,privacy/digital-safety controls,
+753,Baby Photo Sharing With Extended Family,KEEP,privacy/digital-safety controls,
+754,New Parent Hospital Document Organisation,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",DPDP Data Deletion Request Steps
+755,Divorce Digital Separation Checklist,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+756,Death in Family Account Closure Process,KEEP,account/device/system security,
+757,Job Loss Access Revocation Personal Checklist,KEEP,account/device/system security,
+758,Retirement Digital Transition Planning,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+759,Moving House Digital Address Change List,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Children Data Consent Under DPDP Rules
+760,Starting a Business Digital Foundations,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+761,Closing a Business Data Retention Duties,KEEP,privacy/digital-safety controls,
+762,Selling a House Document Handover Safety,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+763,Buying a Car Digital Ownership Transfer,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Data Breach Notification Rights for Customers
+764,Wedding Planning Shared Spreadsheet Privacy,KEEP,privacy/digital-safety controls,
+765,Baby Shower Registry Address Privacy,KEEP,privacy/digital-safety controls,
+766,School Admission Document Upload Safety,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+767,Parent Teacher Meeting Recording Consent,KEEP,privacy/digital-safety controls,
+768,Tuition Teacher Background Verification Online,KEEP,fraud-prevention/verification or incident response,
+769,Elderly Parent Smartphone Simplification Setup,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+770,Senior Citizen Property Fraud Prevention,KEEP,fraud-prevention/verification or incident response,
+771,Reverse Mortgage Offer Evaluation for Seniors,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",PAN Copy Sharing for Hotel Check-In
+772,Annuity Mis-Selling to Retirees,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+773,Health Insurance Claim Denial Appeal Process,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Passport Copy Risks for SIM Registration
+774,Cashless Hospitalisation Pre-Authorisation Delays,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Voter ID Photocopy Misuse Prevention
+775,Medical Report Sharing With Insurers,KEEP,privacy/digital-safety controls,
+776,Prescription Medicine Delivery App Privacy,KEEP,privacy/digital-safety controls,
+777,Lab Test Home Collection Identity Verification,KEEP,fraud-prevention/verification or incident response,
+778,Vaccination Certificate Download and Correction,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Bank Statement Sharing for Visa Applications
+779,Health Locker and ABHA Account Controls,KEEP,account/device/system security,
+780,Sleep Clinic Study Data and Device Returns,KEEP,privacy/digital-safety controls,
+781,Dietitian Meal Plan Subscription Traps,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Signature Image Reuse on Documents
+782,Yoga Teacher Online Class Recording Rights,KEEP,privacy/digital-safety controls,
+783,Physiotherapy Exercise App Data Sharing,KEEP,privacy/digital-safety controls,
+784,Mental Health Crisis Helpline Verification,KEEP,fraud-prevention/verification or incident response,
+785,Sleep Tracking Employer Wellness Programme Risks,KEEP,privacy/digital-safety controls,
+786,Travel Insurance Claim Documentation Abroad,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Blank Signed Paper and Thumb Impression Risks
+787,Passport Lost Abroad Emergency Certificate,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+788,Wallet Stolen Abroad Card Blocking Sequence,KEEP,account/device/system security,
+789,Hostel Locker and Dormitory Valuables Safety,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Address Proof Oversharing With Delivery Apps
+790,Airbnb Abroad Address and Host Verification,KEEP,fraud-prevention/verification or incident response,
+791,Foreign SIM and Airport Connectivity Scams,KEEP,fraud-prevention/verification or incident response,
+792,International Roaming Bill Shock Prevention,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Photo Metadata Removal Before Public Posting
+793,Forex Cash Declaration and Customs Rules,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Screen Recording Notification Leak Prevention
+794,Duty Free Shopping Receipt and Allowance Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Calendar Invite Guest List Exposure
+795,Airport Porter and Taxi Tout Scams,KEEP,fraud-prevention/verification or incident response,
+796,Railway Station Coolie and Cloak Room Safety,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Unsubscribe Links That Confirm Active Addresses
+797,Bus Travel Luggage and Ticket Verification,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Ad Identifier Reset and Limit Ad Tracking
+798,Ferry and Boat Ride Life Jacket Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Location Sharing Expiry in Chat Apps
+799,Mountain Road Travel Weather Alert Sources,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Smart Speaker Household Voice Profile Controls
+800,Desert Safari Operator and Vehicle Safety,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fitness Route Privacy Near Home Address
+801,Backwater Houseboat Safety Equipment Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Health Record Sharing With Family Members
+802,Pilgrimage Crowd Safety and Mobile Connectivity,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Genetic Test Data Sharing With Insurers
+803,Festival Crowd Pickpocket Prevention Habits,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Menstrual App Data After Account Deletion
+804,Wedding Venue Valuables Custody Planning,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Hospital Patient Portal Proxy Access
+805,Housewarming Guest Photo and Address Sharing,KEEP,privacy/digital-safety controls,
+806,New Baby Hospital Visitor Photo Boundaries,KEEP,privacy/digital-safety controls,
+807,Child Modelling Agency Scam Recognition,KEEP,fraud-prevention/verification or incident response,
+808,Teen Part-Time Job Offer Verification,KEEP,fraud-prevention/verification or incident response,
+809,Student Internship Stipend Payment Scams,KEEP,fraud-prevention/verification or incident response,
+810,Scholarship Essay Writing Service Risks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Baby Monitor Account Sharing With Relatives
+811,Study Abroad Loan and Visa Document Fraud,KEEP,fraud-prevention/verification or incident response,
+812,Work Permit Abroad Agent Verification,KEEP,fraud-prevention/verification or incident response,
+813,Au Pair and Nanny Placement Abroad Scams,KEEP,fraud-prevention/verification or incident response,
+814,Cruise Ship Job Offer Scams,KEEP,fraud-prevention/verification or incident response,
+815,Airline Cabin Crew Training Institute Claims,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+816,Pilot Training School Fee and Licence Checks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+817,Merchant Navy Training Institute Verification,KEEP,fraud-prevention/verification or incident response,
+818,SIP Mandate Amount Change Verification,KEEP,fraud-prevention/verification or incident response,
+819,Mutual Fund Folio Nominee and Bank Updates,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+820,Demat Account Pledge and Margin Risks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",School Photo Consent Withdrawal Process
+821,Stock Tips Telegram Paid Group Traps,KEEP,fraud-prevention/verification or incident response,
+822,IPO Application ASBA and UPI Mandate Safety,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+823,Rights Issue and Buyback Offer Verification,KEEP,fraud-prevention/verification or incident response,
+824,Dividend Credit and Unclaimed Dividend Searches,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+825,Share Transfer Physical Certificate Risks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+826,Bond Platform Yield Claim Verification,KEEP,fraud-prevention/verification or incident response,
+827,Invoice Discounting Platform Risks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Event Registration Badge QR Privacy
+828,P2P Lending Platform Default Risks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Vendor Bank Detail Change Callback Verification
+829,Digital Gold Platform Custody Questions,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+830,Gold ETF and Gold Fund Account Safety,KEEP,account/device/system security,
+831,Silver ETF and Commodity Fund Volatility,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Payroll Account Change Fraud Prevention
+832,REIT and InvIT Distribution Claim Checks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+833,Index Fund Direct Plan Expense Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Dual Approval for Unusual Business Payments
+834,ELSS Lock-In and Tax Saving Misconceptions,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Petty Cash UPI Account Controls
+835,NPS Corporate Tier and Employer Contributions,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Employee Personal Device Work Data Separation
+836,Atal Pension Yojana Contribution Continuity,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Departing Employee Mailbox Access Closure
+837,PMJJBY and PMSBY Insurance Renewal Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Shared Inbox Multi-Factor Protection
+838,Term Insurance Medical Disclosure Honesty,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Offline Backup Rotation for Small Offices
+839,Health Insurance Waiting Period Understanding,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Ransomware Tabletop Exercise for Shop Owners
+840,Super Top-Up Health Policy Deductible Logic,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Incident Contact List Outside Email
+841,Critical Illness Policy Definition Traps,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Customer OTP Never Ask Policy Training
+842,Personal Accident Policy Coverage Gaps,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Printer Hard Drive Data Disposal
+843,Motor Insurance NCB Transfer and Claim History,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Old Laptop Sanitisation Before Resale
+844,Two-Wheeler Insurance Long-Term Policy Traps,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Cloud Sharing Link Expiry for Client Files
+845,Home Insurance Contents Valuation Records,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Team Chat Guest Access Review
+846,Shop Insurance Fire and Burglary Coverage,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Dependency Pinning for Small Websites
+847,Professional Indemnity Insurance for Consultants,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Software Bill of Materials Basics
+848,Cyber Insurance for Small Businesses,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+849,Crop Insurance PMFBY Claim Documentation,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Pre-Commit Secret Scanning for Developers
+850,Livestock Insurance Animal Identification Records,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Least Privilege Database User Accounts
+851,Marine Transit Insurance for Goods Shipments,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",SQL Injection Defence Checklist for Forms
+852,Travel Insurance Adventure Activity Exclusions,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Cross-Site Scripting Output Encoding Habits
+853,Student Travel Insurance University Requirements,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",CSRF Token Checks on Sensitive Actions
+854,Loan Against Property Valuation Fraud,KEEP,fraud-prevention/verification or incident response,
+855,Loan Against Shares Margin Call Readiness,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Password Hashing Choices for User Accounts
+856,Education Loan Moratorium Interest Accumulation,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Session Fixation Prevention After Login
+857,Home Loan Prepayment and Part-Payment Strategy,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",File Upload Validation for Customer Portals
+858,Car Loan Top-Up and Refinancing Offers,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Server-Side Request Forgery Prevention Basics
+859,Personal Loan App Permission and Contact Access,KEEP,account/device/system security,
+860,Instant Loan Disbursal Without Consent Fraud,KEEP,fraud-prevention/verification or incident response,
+861,Credit Card Cash Withdrawal Cost Awareness,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Insecure Direct Object Reference Checks
+862,Credit Utilisation and Score Improvement Myths,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",CORS Configuration Without Wildcard Risks
+863,Loan Guarantor Release After Repayment,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",JWT Expiry and Revocation Planning
+864,Co-Applicant Liability in Family Loans,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",OAuth Redirect URI Allowlist Discipline
+865,Will Registration and Executor Digital Access,KEEP,account/device/system security,
+866,Power of Attorney Scope and Revocation,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+867,Family Settlement Deed Document Safety,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+868,Hindu Undivided Family Account Operations,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Logging Sensitive Data in Application Logs
+869,Trust Registration and Trustee Bank Mandates,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+870,Partnership Firm Current Account Controls,KEEP,account/device/system security,
+871,LLP Designated Partner Digital Signature Custody,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+872,Private Limited Company Board Resolution Records,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Error Message Leakage to Attackers
+873,Startup ESOP Grant Documentation Safety,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Staging Database Masking for Developers
+874,Angel Investment Term Sheet Fraud Checks,KEEP,fraud-prevention/verification or incident response,
+875,Franchise Disclosure Document Verification,KEEP,fraud-prevention/verification or incident response,
+876,Distributorship Security Deposit Protection,KEEP,account/device/system security,
+877,Wholesale Credit Terms and Cheque Security,KEEP,account/device/system security,
+878,Export Advance Payment and LC Verification,KEEP,fraud-prevention/verification or incident response,
+879,Import Duty Payment and Clearing Agent Fraud,KEEP,fraud-prevention/verification or incident response,
+880,Tender Earnest Money Deposit Safety,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+881,Government Contract Performance Security Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Vulnerability Disclosure Policy for Small Firms
+882,Digital Signature Certificate Renewal Reminders,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+883,GST Input Credit Vendor Compliance Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Penetration Test Vendor Selection Checks
+884,Income Tax Notice Response Document Handling,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+885,Tax Refund Bank Account Pre-Validation,KEEP,account/device/system security,
+886,Capital Gains Property Sale Tax Documentation,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Security Questionnaire Answers Without Oversharing
+887,Email Account Sending Spam to Contacts,KEEP,account/device/system security,
+888,Instagram Account Hacked Recovery Steps,KEEP,account/device/system security,
+889,Bank Account Lien by Cyber Cell,KEEP,account/device/system security,
+890,Money Sent to Wrong UPI ID Recovery,KEEP,account/device/system security,
+891,Wrong NEFT Beneficiary Transfer Recall,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+892,Card Cloned and Used Abroad Response,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+893,Phone Snatched While Unlocked Response,KEEP,account/device/system security,
+894,Laptop Stolen From Car Data Exposure,KEEP,privacy/digital-safety controls,
+895,Bag With Documents Lost While Travelling,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+896,House Burglary Document and Jewellery Records,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+897,Fire or Flood Document Recovery Planning,KEEP,account/device/system security,
+898,Ransomware at a Small Clinic Response,KEEP,fraud-prevention/verification or incident response,
+899,Website Defaced Recovery and Hardening,KEEP,account/device/system security,
+900,Fake Profile Impersonating You Online,KEEP,fraud-prevention/verification or incident response,
+901,Morphed Photo Circulation Response Plan,KEEP,privacy/digital-safety controls,
+902,Exam Result Portal Fake Link Scams,KEEP,fraud-prevention/verification or incident response,
+903,Child Contacted by Stranger in Game,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+904,Missing Child Online Contact Investigation Support,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+905,Elderly Parent Victim of Digital Arrest,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+906,Spouse Account Compromise Household Response,KEEP,account/device/system security,
+907,Employee Clicked Phishing Link Incident Steps,KEEP,fraud-prevention/verification or incident response,
+908,Vendor Email Compromise Payment Recall,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+909,Customer Data Breach Notification Duties,KEEP,fraud-prevention/verification or incident response,
+910,Ransomware Note on Office Server Triage,KEEP,fraud-prevention/verification or incident response,
+911,Cryptocurrency Sent to Scam Wallet Recovery Myths,KEEP,fraud-prevention/verification or incident response,
+912,Gift Cards Given to Scammers Recovery Options,KEEP,fraud-prevention/verification or incident response,
+913,Wire Transfer to Romance Scammer Response,KEEP,fraud-prevention/verification or incident response,
+914,Investment App Withdrawal Blocked Response,KEEP,account/device/system security,
+915,Loan App Harassment and Contact List Abuse,KEEP,fraud-prevention/verification or incident response,
+916,Children Library Card Account Privacy,KEEP,privacy/digital-safety controls,
+917,Stalkerware Discovery Safe Removal Planning,KEEP,fraud-prevention/verification or incident response,
+918,Doxxing of Home Address Response,KEEP,fraud-prevention/verification or incident response,
+919,Online Harassment Mob Targeting Response,KEEP,fraud-prevention/verification or incident response,
+920,Fake News About Your Business Response,KEEP,fraud-prevention/verification or incident response,
+921,Review Bombing Attack on Business Listings,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+922,Competitor Click Fraud on Ad Campaigns,KEEP,fraud-prevention/verification or incident response,
+923,Domain Hijack Recovery Through Registrar,KEEP,fraud-prevention/verification or incident response,
+924,Social Account Recovery After SIM Loss,KEEP,account/device/system security,
+925,Two-Factor Device Lost Account Recovery,KEEP,account/device/system security,
+926,Password Manager Vault Corruption Recovery,KEEP,account/device/system security,
+927,Cloud Drive Ransomware Sync Damage Control,KEEP,fraud-prevention/verification or incident response,
+928,Photo Library Accidental Deletion Recovery,KEEP,privacy/digital-safety controls,
+929,WhatsApp Chat History Transfer Failures,KEEP,privacy/digital-safety controls,
+930,Banking App Locked After Failed Attempts,KEEP,account/device/system security,
+931,Demat Account Frozen for KYC Non-Compliance,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Card Skimming at Fuel Station Pumps
+932,Mutual Fund Folio Frozen for Nominee Rules,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Loyalty Points Drained Account Response
+933,Insurance Policy Lapsed Revival Process,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Number Ported Without Consent Recovery
+934,Credit Card Blocked for Suspicious Activity,KEEP,account/device/system security,
+935,UPI Account Blocked by Bank Risk Systems,KEEP,account/device/system security,
+936,FASTag Blacklisted at Toll Plazas,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Aadhaar Biometric Misuse Response Steps
+937,Vehicle Challan Wrongly Issued Dispute,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",PAN Used for Unknown Loan Response
+938,Electricity Meter Tampering Accusation Defence,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",GST Registration Misuse by Strangers
+939,Water Bill Abnormally High Dispute Process,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Parent Response to School Data Breach
+940,Broadband Bill Charges After Disconnection,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Hospital Records Breach Patient Response
+941,Mobile Bill Value-Added Service Charges,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+942,DTH Account Recharge Not Reflecting,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Cooperative Society App Account Takeover
+943,Flight Cancellation Refund Escalation Process,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Smart Lock Code Leak Response Plan
+944,Hotel Booking Denied at Check-In Response,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Doorbell Camera Footage Leak Response
+945,Train Ticket Waitlist and Tatkal Agent Fraud,KEEP,fraud-prevention/verification or incident response,
+946,Bus Operator Cancellation Refund Recovery,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Baby Monitor Intrusion Warning Signs
+947,Courier Parcel Lost Claim Documentation,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Home Network Storage Encryption Incident Response
+948,E-Commerce Wrong Item Delivered Evidence,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Router DNS Hijack Warning Signs
+949,Food Delivery Foreign Object Complaint Process,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Gaming Account Theft Recovery Steps
+950,Restaurant Billing Service Charge Disputes,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Creator Channel Hijack First Response
+951,Salon Service Injury and Allergy Complaints,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Seller Account Hijack Order Fraud Response
+952,Gym Closure Membership Refund Recovery,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Clinic Appointment System Breach Response
+953,Coaching Institute Closure Fee Refunds,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Pharmacy Customer Data Leak Response
+954,Builder Delay Possession Compensation Claims,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Gym Biometric Data Leak Member Response
+955,Landlord Deposit Deduction Dispute Evidence,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Fleet GPS Account Misuse Response
+956,Employer Salary Non-Payment Documentation,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Warehouse System Account Compromise Response
+957,Freelancer Non-Payment Client Escalation,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Factory Control Network Incident Isolation
+958,Online Degree University Recognition Checks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+959,Distance Education Study Centre Fraud,KEEP,fraud-prevention/verification or incident response,
+960,Vocational Course NSDC Certification Claims,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+961,Computer Course Institute Placement Promises,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+962,Spoken English App Subscription Cancellation,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Family Code Word for Emergency Calls
+963,Coding Bootcamp Income Share Agreement Risks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Teen Image Sharing Pressure Response
+964,Data Science Course Job Promise Claims,KEEP,privacy/digital-safety controls,
+965,Digital Marketing Course Agency Internship Traps,KEEP,fraud-prevention/verification or incident response,
+966,Stock Market Course Mentor Track Records,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+967,Real Estate Course and Property Tour Scams,KEEP,fraud-prevention/verification or incident response,
+968,Franchise Expo Lead Data Sharing,KEEP,privacy/digital-safety controls,
+969,Business Opportunity Seminar Pressure Tactics,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+970,Network Marketing Product Return Rights,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Online Grooming Warning Signs for Parents
+971,Cryptocurrency Mining Package Scams,KEEP,fraud-prevention/verification or incident response,
+972,Forex Trading Signal and Account Management Scams,KEEP,fraud-prevention/verification or incident response,
+973,Binary Options Platform Withdrawal Traps,KEEP,fraud-prevention/verification or incident response,
+974,Online Rummy and Poker Platform Legality,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Senior Banking Transaction Limit Setting
+975,Fantasy Sports Tax and Withdrawal Documentation,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Emergency Contact Information on Lock Screen
+976,Lottery Ticket Online Purchase Legality,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Hotel Key Card Data Myth Checking
+977,Horse Racing Betting Tipster Scams,KEEP,fraud-prevention/verification or incident response,
+978,Casino Junket and Credit Marker Risks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Airbnb Hidden Camera Check Routine
+979,Chit Auction Online Platform Verification,KEEP,fraud-prevention/verification or incident response,
+980,Crowdfunding Platform Donation Verification,KEEP,fraud-prevention/verification or incident response,
+981,Charity NGO Registration and FCRA Checks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+982,Temple Renovation Fund Collection Verification,KEEP,fraud-prevention/verification or incident response,
+983,School Building Fund Alumni Collection Scams,KEEP,fraud-prevention/verification or incident response,
+984,Disaster Relief Fund Official Channel Verification,KEEP,fraud-prevention/verification or incident response,
+985,Blood Donation Camp Organiser Verification,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Train Charging Port Data Safety
+986,Organ Donation Pledge Card Misuse Myths,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Bus Ticket QR Screenshot Sharing Risks
+987,Eye Donation Pledge and Family Awareness,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Foreign ATM Skimming and Fee Traps
+988,Body Donation to Medical Colleges Process,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Card Travel Notice and Fraud Alert Setup
+989,Medical Second Opinion Online Platform Privacy,KEEP,privacy/digital-safety controls,
+990,Genetic Test Result Insurance Implications,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+991,Fertility App Cycle Data Privacy,KEEP,privacy/digital-safety controls,
+992,Pregnancy App Hospital Marketing Data,KEEP,privacy/digital-safety controls,
+993,Baby Name and Astrology App Data,KEEP,privacy/digital-safety controls,
+994,Matrimonial Biodata Sharing Boundaries,KEEP,privacy/digital-safety controls,
+995,Wedding Invitation Website Guest Data,KEEP,privacy/digital-safety controls,
+996,Funeral Announcement Contact Number Exposure,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+997,Property Sale Listing Photo Privacy,KEEP,privacy/digital-safety controls,
+998,Vehicle Sale Listing Number Plate Exposure,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+999,Furniture Resale Buyer Visit Safety,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+1000,Electronics Resale IMEI and Serial Checks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+1001,Jewellery Sale to Online Buyers Risks,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+1002,Antique and Collectible Valuation Scams,KEEP,fraud-prevention/verification or incident response,
+1003,Stamp and Coin Collection Online Trading,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+1004,Comic and Trading Card Investment Hype,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Travel Document Backup Encryption Choices
+1005,Sneaker Resale Authentication Platform Risks,KEEP,account/device/system security,
+1006,Luxury Watch Purchase Authentication Checks,KEEP,account/device/system security,
+1007,Designer Handbag Resale Verification,KEEP,fraud-prevention/verification or incident response,
+1008,Perfume and Cosmetic Counterfeit Online Sales,KEEP,"defensive security, fraud prevention or digital safety (body-checked)",
+1009,Protein Supplement Authenticity Verification,KEEP,fraud-prevention/verification or incident response,
+1010,Baby Formula and Diaper Subscription Scams,KEEP,fraud-prevention/verification or incident response,
+1011,Pet Food Subscription and Recall Alerts,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Ride App PIN Verification Habits
+1012,Home Cleaning Service Staff Verification,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",International SIM Registration Document Safety
+1013,Plumber and Electrician Aggregator Verification,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Public Computer Logout Verification Routine
+1014,Pest Control Chemical Safety Documentation,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Webhook Replay Attack Prevention Checks
+1015,Water Tank Cleaning Service Verification,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",API Rate Limiting for Login Endpoints
+1016,Septic Tank Cleaning Safety and Legality,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Bug Bounty Scope and Safe Harbour Wording
+1017,Lift Maintenance Contract and Safety Audits,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Code Review Security Checklist for Teams
+1018,Fire Extinguisher Refilling Service Verification,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Backup Restore Drill for Accounting Data
+1019,Gas Pipeline Leak Emergency Response,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Email Forwarding Rule Attack Detection
+1020,Electrical Earthing and Lightning Protection Checks,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Calendar Invitation Malware Attachment Checks
+1021,Water Quality Testing Laboratory Verification,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",QR Code Payment Amount Verification Habit
+1022,Air Quality Monitor Calibration and Placement,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",UPI Lite Wallet Balance Risk Limits
+1023,Noise Pollution Complaint Documentation Process,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Contactless Payment Limit and Tap Controls
+1024,Stray Animal Feeding and Society Disputes,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Virtual Card Numbers for Online Subscriptions
+1025,Tree Felling Permission and Neighbour Disputes,OFF-TOPIC,"core task is generic insurance/finance/admin, consumer dispute, physical safety, service quality or travel logistics; no central defensive cybersecurity/fraud-prevention/digital-safety action",Cheque Image Sharing Risks With Buyers

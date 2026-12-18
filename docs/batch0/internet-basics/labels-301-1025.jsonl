@@ -1,0 +1,725 @@
+{"id": 301, "title": "What An IP Address Does", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 302, "title": "How Domain Names Find Servers", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 303, "title": "Bandwidth Latency And Jitter Differences", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 304, "title": "What Ping Numbers Tell Me", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 305, "title": "How Data Travels In Packets", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 306, "title": "Modem Router And Access Point Roles", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 307, "title": "What My Internet Provider Actually Supplies", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 308, "title": "Fibre Copper And Wireless Broadband Compared", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 309, "title": "Satellite Internet Strengths And Limits", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 310, "title": "Reading 404 And Server Error Pages", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 311, "title": "What A VPN Changes And Hides", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 312, "title": "Firewalls In Plain Language", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 313, "title": "Encryption Without The Mathematics", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 314, "title": "Why Speed Tests Disagree With Each Other", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 315, "title": "Upload Speed And Video Call Quality", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 316, "title": "Fair Usage Limits On Unlimited Plans", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 317, "title": "Undersea Cables And Global Internet", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 318, "title": "What A Data Centre Looks Like", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 319, "title": "Content Delivery Networks Explained Simply", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 320, "title": "Peer To Peer Sharing And Its Risks", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 321, "title": "What An API Lets Apps Do", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 322, "title": "Algorithms And Why Feeds Differ", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 323, "title": "Captcha Tests And Proving Humanity", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 324, "title": "Bluetooth Wi-Fi And Mobile Data Compared", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 325, "title": "How GPS Finds My Location", "label": "OFF", "area": "internet concepts", "reason": "non-internet technology/software subject"}
+{"id": 326, "title": "NFC Taps For Payments And Cards", "label": "OFF", "area": "internet concepts", "reason": "non-internet technology/software subject"}
+{"id": 327, "title": "Barcodes Versus QR Codes", "label": "ON", "area": "internet concepts", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 328, "title": "Open Source Software Meaning", "label": "OFF", "area": "internet concepts", "reason": "non-internet technology/software subject"}
+{"id": 329, "title": "Finding A Word Inside A Page", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 330, "title": "Printing A Web Page Cleanly", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 331, "title": "Managing Browser Downloads Safely", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 332, "title": "Stopping Pop Ups And Autoplay Videos", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 333, "title": "Site Permissions For Camera And Microphone", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 334, "title": "Clearing Data For One Website Only", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 335, "title": "Restoring A Closed Browser Session", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 336, "title": "Grouping Tabs For A Trip Or Project", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 337, "title": "Pinning Tabs I Use Daily", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 338, "title": "Saving Pages To Read Later", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 339, "title": "Translating A Whole Web Page", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 340, "title": "Autofill Addresses Without Errors", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 341, "title": "Saved Cards Inside The Browser", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 342, "title": "Syncing Browser Across My Devices", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 343, "title": "Guest Mode On A Shared Computer", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 344, "title": "Separate Browser Profiles For Work And Home", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 345, "title": "Setting Homepage And Startup Pages", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 346, "title": "Changing My Default Search Engine", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 347, "title": "Browser Safe Browsing Warnings", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 348, "title": "Certificate Warnings And Date Errors", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 349, "title": "Removing A Suspicious Browser Extension", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 350, "title": "Updating My Browser On Time", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 351, "title": "Keyboard Shortcuts For Everyday Browsing", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 352, "title": "Long Press And Right Click Menus", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 353, "title": "Copying A Link Address Accurately", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 354, "title": "Saving Images From Web Pages", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 355, "title": "Video Captions And Playback Speed", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 356, "title": "Cookie Consent Banners Decoded", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 357, "title": "Paywalls And Metered Articles", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 358, "title": "Comment Sections And Moderation", "label": "ON", "area": "browser", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 359, "title": "Filetype Search For Documents", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 360, "title": "Filtering Results By Date", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 361, "title": "Near Me Searches And Location Accuracy", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 362, "title": "Synonyms When Search Finds Nothing", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 363, "title": "Featured Snippets And Their Errors", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 364, "title": "Sponsored Results And Shopping Ads", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 365, "title": "People Also Ask Boxes", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 366, "title": "Knowledge Panels And Wrong Details", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 367, "title": "Searching A Phone Number Safely", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 368, "title": "Searching Inside A Long PDF", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 369, "title": "Regional Language Script Searches", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 370, "title": "Calculator And Unit Conversion Searches", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 371, "title": "Checking Whether A Company Is Genuine", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 372, "title": "Finding The Official Website Among Copies", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 373, "title": "Deleting Search History And Suggestions", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 374, "title": "Personalised Results And Filter Bubbles", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 375, "title": "Safe Search Settings For Children", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 376, "title": "Searching For Error Messages Exactly", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 377, "title": "Reverse Searching A Product Photo", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 378, "title": "Searching Flight And Train Schedules", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 379, "title": "Weather Search Beyond The Temperature", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 380, "title": "Searching For Government Scheme Eligibility", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 381, "title": "Map Results Versus Web Results", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 382, "title": "Search Operators For Price Ranges", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 383, "title": "Voice Search Accent Troubleshooting", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 384, "title": "Searching Old Emails And Chats", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 385, "title": "Trending Searches And Rumour Risk", "label": "ON", "area": "search", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 386, "title": "Hyphenated Domains And Impersonation", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 387, "title": "Trusted Names Hidden In The Path", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 388, "title": "Question Marks And Tracking In Links", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 389, "title": "At Sign Tricks In Web Addresses", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 390, "title": "Lookalike Letters From Other Alphabets", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 391, "title": "Previewing Shortened Links Before Opening", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 392, "title": "Payment QR Versus Website QR", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 393, "title": "Deep Links That Open Apps", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 394, "title": "Redirect Chains And Affiliate Links", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 395, "title": "Typing Https And Www Correctly", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 396, "title": "IP Address Links As Warning Signs", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 397, "title": "Parked Domains And Expired Sites", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 398, "title": "Typosquatting On Misspelled Names", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 399, "title": "Country Domains And Co In Endings", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 400, "title": "Ac In And Edu In Institutions", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 401, "title": "Org Com And Trust Assumptions", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 402, "title": "Blog Subdomains On Publishing Platforms", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 403, "title": "Profile Address Impersonation Checks", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 404, "title": "Hover And Long Press Link Previews", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 405, "title": "Email Link Text Versus Destination", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 406, "title": "Buttons And Images That Hide Links", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 407, "title": "Port Numbers In Strange Addresses", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 408, "title": "Unicode And Emoji Domains", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 409, "title": "Subdomain For Genuine Services", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 410, "title": "Reading Addresses Aloud To Family", "label": "ON", "area": "urls and links", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 411, "title": "Choosing A Professional Email Address", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 412, "title": "Email Verification Links And Codes", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 413, "title": "Drafts Autosave And Accidental Sends", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 414, "title": "Forwarding Without Exposing Addresses", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 415, "title": "Reply Versus Reply All Mistakes", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 416, "title": "Email Signatures With Contact Details", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 417, "title": "Scheduling Email For Later Delivery", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 418, "title": "Email Filters And Automatic Sorting", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 419, "title": "Archiving Versus Deleting Email", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 420, "title": "Searching Email By Attachment Type", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 421, "title": "Large Attachments And Cloud Links", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 422, "title": "Opening Attachments From Strangers", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 423, "title": "Email Headers And Sender Spoofing", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 424, "title": "Unsubscribe Links That Are Safe", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 425, "title": "Multiple Email Accounts In One App", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 426, "title": "Email Storage Full Warnings", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 427, "title": "Writing A Leave Application Email", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 428, "title": "Emailing A Teacher Or Professor", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 429, "title": "Job Application Email With Resume", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 430, "title": "Email Etiquette For Angry Moments", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 431, "title": "Out Of Office Automatic Replies", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 432, "title": "Email Aliases And Plus Addressing", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 433, "title": "Recovering A Hacked Email Account", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 434, "title": "Email Backup And Export Basics", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 435, "title": "Reading Email On Slow Connections", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 436, "title": "Phishing Quizzes For Family Practice", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 437, "title": "Email Threads And Changing Subjects", "label": "ON", "area": "email", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 438, "title": "Muting Noisy Group Chats", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 439, "title": "Pinning Important Chat Messages", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 440, "title": "Starring Messages For Later", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 441, "title": "Chat Backup And Restore Choices", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 442, "title": "Disappearing Messages Explained", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 443, "title": "View Once Photos And Limits", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 444, "title": "Broadcast Lists Versus Groups", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 445, "title": "Community Announcement Channels", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 446, "title": "Video Call Lighting And Framing", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 447, "title": "Screen Sharing On A Video Call", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 448, "title": "Recording Calls And Consent", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 449, "title": "Chat Reactions And Polls", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 450, "title": "Editing And Deleting Sent Messages", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 451, "title": "Transcribing Voice Notes To Text", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 452, "title": "Sending Documents Through Chat", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 453, "title": "Contact Names And Duplicate Chats", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 454, "title": "Unknown Number Chat Safety", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 455, "title": "Chat Spam And Fake Offers", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 456, "title": "Status Audience Privacy Choices", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 457, "title": "Profile Photo Visibility Controls", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 458, "title": "Two Devices For One Chat Account", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 459, "title": "Chat Search By Date And Media", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 460, "title": "Group Admin Powers And Rules", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 461, "title": "Forwarded Many Times Labels", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 462, "title": "Voice Call Versus Video Call Data", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 463, "title": "International Calling Through Apps", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 464, "title": "Emergency Location Sharing In Chat", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 465, "title": "Chat Folders And Archived Chats", "label": "ON", "area": "messaging and calls", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 466, "title": "Passkeys Explained For Beginners", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 467, "title": "Password Length Versus Complexity", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 468, "title": "Password Reuse After A Data Breach", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 469, "title": "Checking If My Email Was Breached", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 470, "title": "Authenticator Apps Versus SMS Codes", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 471, "title": "Recovery Email And Phone Updates", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 472, "title": "Security Questions That Fail", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 473, "title": "Login Alerts And Unknown Devices", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 474, "title": "Account Deletion Versus Deactivation", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 475, "title": "Username Choices And Impersonation", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 476, "title": "Sign In With Google Or Apple", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 477, "title": "Biometric Unlock Risks And Benefits", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 478, "title": "Pin Patterns And Shoulder Surfing", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 479, "title": "Child Account Age Settings", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 480, "title": "Shared Streaming Account Rules", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 481, "title": "Account Recovery Scams", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 482, "title": "Email Change On Important Accounts", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 483, "title": "Phone Number Change Checklist Online", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 484, "title": "Two Accounts For Work Separation", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 485, "title": "Guest Mode In Shopping Apps", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 486, "title": "Account Freezing After Phone Theft", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 487, "title": "Password Manager Family Sharing", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 488, "title": "One Time Codes And Expiry Windows", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 489, "title": "Captcha And Login Lockouts", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 490, "title": "Dormant Accounts And Cleanup", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 491, "title": "Sign Out Versus Uninstall Confusion", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 492, "title": "Account Names And Legal Names", "label": "ON", "area": "accounts and passwords", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 493, "title": "Location History And Timeline Controls", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 494, "title": "Ad Personalisation Settings Cleanup", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 495, "title": "Contact Uploading By Social Apps", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 496, "title": "Photo Metadata And Hidden Details", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 497, "title": "Microphone Access For Voice Assistants", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 498, "title": "Camera Access And Indicator Lights", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 499, "title": "Clipboard Access By Apps", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 500, "title": "Bluetooth Tracking And Nearby Sharing", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 501, "title": "Wi-Fi Network Names And Privacy", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 502, "title": "Public Posts And Search Indexing", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 503, "title": "Tagging Approval On Social Profiles", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 504, "title": "Data Download From A Platform", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 505, "title": "Right To Erasure Requests", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 506, "title": "Privacy Policies In Ten Minutes", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 507, "title": "Children Data And Consent Rules", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 508, "title": "Health App Data Sharing Choices", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 509, "title": "Smart Speaker Recordings Review", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 510, "title": "Browser Fingerprinting Explained", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 511, "title": "Email Tracking Pixels In Newsletters", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 512, "title": "Location Sharing With Delivery Apps", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 513, "title": "Permission Auto Reset For Unused Apps", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 514, "title": "Screen Lock Notification Previews", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 515, "title": "Privacy On Office Devices", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 516, "title": "Selling A Phone Privacy Wipe", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 517, "title": "Privacy Settings Annual Review", "label": "ON", "area": "privacy and permissions", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 518, "title": "Digital Arrest Scam Warning Signs", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 519, "title": "Fake Bank KYC Update Messages", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 520, "title": "Electricity Bill Disconnection Threats", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 521, "title": "Traffic Challan Payment Scams", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 522, "title": "Fake Income Tax Refund Messages", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 523, "title": "Loan Apps And Harassment Risks", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 524, "title": "Work From Home Task Scams", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 525, "title": "Cryptocurrency Doubler Schemes", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 526, "title": "Fake Scholarship And Admission Offers", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 527, "title": "Matrimonial Profile Fraud Checks", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 528, "title": "Rental Deposit Scams Online", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 529, "title": "Used Vehicle Sale Fraud", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 530, "title": "Fake Army Officer Buyer Tricks", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 531, "title": "QR Code Receive Money Myth", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 532, "title": "Screen Sharing And Remote Access Fraud", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 533, "title": "Fake Antivirus Pop Up Warnings", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 534, "title": "Prize Scratch Card App Traps", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 535, "title": "Charity Disaster Relief Fraud", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 536, "title": "Fake Customer Refund Calls", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 537, "title": "SIM Swap Fraud Protection", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 538, "title": "Call Forwarding Code Tricks", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 539, "title": "Fake Job Interview Fee Demands", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 540, "title": "Investment Tip Groups On Chat", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 541, "title": "Online Game Currency Scams", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 542, "title": "Fake Travel Agent Ticket Fraud", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 543, "title": "Hotel Booking Fake Confirmation Calls", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 544, "title": "Courier Customs Fee Scams", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 545, "title": "Gas Connection Update Scams", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 546, "title": "Pension And Senior Citizen Schemes Fraud", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 547, "title": "Reporting Cyber Fraud Step By Step", "label": "ON", "area": "scams and fraud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 548, "title": "Choosing Router Placement At Home", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 549, "title": "Wi-Fi Password Strength And Sharing", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 550, "title": "Guest Network For Visitors", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 551, "title": "Router Firmware Updates", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 552, "title": "Mesh Wi-Fi For Large Homes", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 553, "title": "Wi-Fi Extender Trade Offs", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 554, "title": "Ethernet Cable For Stable Calls", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 555, "title": "Wi-Fi Channels And Neighbour Interference", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 556, "title": "Hidden Wi-Fi Network Myths", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 557, "title": "Modern Wi-Fi Encryption Choices", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 558, "title": "Router Admin Page Safety", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 559, "title": "Broadband Modem Bridge Mode Basics", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 560, "title": "Fibre Splicing And Damage Reporting", "label": "OFF", "area": "wifi and home network", "reason": "physical plant / hardware, not internet use"}
+{"id": 561, "title": "Power Backup For Router During Cuts", "label": "OFF", "area": "wifi and home network", "reason": "physical plant / hardware, not internet use"}
+{"id": 562, "title": "Wi-Fi Calling On Weak Mobile Signal", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 563, "title": "Public Wi-Fi Safety Habits", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 564, "title": "Captive Portal Login Pages", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 565, "title": "Evil Twin Hotspot Attacks", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 566, "title": "Smart TV Wi-Fi Buffering Fixes", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 567, "title": "Printer On Home Wi-Fi Setup", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 568, "title": "Home Network Device Inventory", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 569, "title": "Parental Controls On The Router", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 570, "title": "Broadband Outage Communication Plan", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 571, "title": "Speed Differences Room By Room", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 572, "title": "Router Heat And Ventilation", "label": "OFF", "area": "wifi and home network", "reason": "physical plant / hardware, not internet use"}
+{"id": 573, "title": "Changing Wi-Fi Name And Password Together", "label": "ON", "area": "wifi and home network", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 574, "title": "Checking Daily Data Balance Quickly", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 575, "title": "Data Usage By App Investigation", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 576, "title": "Video Quality And Data Consumption", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 577, "title": "Music Streaming Data Saver Modes", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 578, "title": "Auto Download Settings In Chat Apps", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 579, "title": "International Roaming Packs Compared", "label": "OFF", "area": "mobile data and sim", "reason": "general telecom plan/service shopping"}
+{"id": 580, "title": "Porting My Number To Another Operator", "label": "OFF", "area": "mobile data and sim", "reason": "general telecom plan/service shopping"}
+{"id": 581, "title": "Prepaid Versus Postpaid Decision", "label": "OFF", "area": "mobile data and sim", "reason": "general telecom plan/service shopping"}
+{"id": 582, "title": "Recharge Failure And Money Deduction", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 583, "title": "Validity Recharge Versus Data Top Up", "label": "OFF", "area": "mobile data and sim", "reason": "general telecom plan/service shopping"}
+{"id": 584, "title": "5G Availability And Phone Settings", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 585, "title": "Signal Strength Numbers Decoded", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 586, "title": "Airplane Mode Troubleshooting Trick", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 587, "title": "Hotspot Password And Device Limits", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 588, "title": "USB Tethering To A Laptop", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 589, "title": "Dual SIM Call And Data Defaults", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 590, "title": "Embedded SIM Activation And Transfer", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 591, "title": "Lost SIM Blocking And Replacement", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 592, "title": "Mobile Number Recycling Risks", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 593, "title": "Data Rollover Fine Print", "label": "OFF", "area": "mobile data and sim", "reason": "general telecom plan/service shopping"}
+{"id": 594, "title": "Night Data And Weekend Offers", "label": "OFF", "area": "mobile data and sim", "reason": "general telecom plan/service shopping"}
+{"id": 595, "title": "Operator App Permissions And Offers", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 596, "title": "Call Drops And Network Complaints", "label": "OFF", "area": "mobile data and sim", "reason": "general telecom plan/service shopping"}
+{"id": 597, "title": "Mobile Data For Rural Work", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 598, "title": "Data Packs For Examinations And Classes", "label": "OFF", "area": "mobile data and sim", "reason": "general telecom plan/service shopping"}
+{"id": 599, "title": "Phone Storage Versus Data Confusion", "label": "ON", "area": "mobile data and sim", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 600, "title": "Reading App Permission Lists Before Install", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 601, "title": "Official Store Versus Apk Files", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 602, "title": "App Subscriptions Inside Stores", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 603, "title": "In App Purchases And Child Locks", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 604, "title": "App Cache Clearing Without Data Loss", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 605, "title": "Force Stop And Restarting Apps", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 606, "title": "App Notifications Categories Control", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 607, "title": "Background Refresh And Battery Drain", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 608, "title": "App Language Settings Per App", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 609, "title": "Dark Mode Inside Individual Apps", "label": "OFF", "area": "apps and stores", "reason": "device appearance / generic assistant use"}
+{"id": 610, "title": "Accessibility Features Inside Apps", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 611, "title": "Fake Apps Copying Bank Names", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 612, "title": "App Update Failures And Storage", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 613, "title": "Beta Apps And Early Access Risks", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 614, "title": "App Data Export Before Deletion", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 615, "title": "Default Apps For Links And Files", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 616, "title": "App Clones And Dual Accounts", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 617, "title": "Lite Apps For Low Storage Phones", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 618, "title": "Progressive Web Apps Explained", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 619, "title": "App Ratings Manipulation Signs", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 620, "title": "Developer Contact And Support Routes", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 621, "title": "App Permissions One Time Access", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 622, "title": "Unused App Archiving Features", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 623, "title": "App Size And Offline Data Growth", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 624, "title": "Family Library App Sharing", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 625, "title": "Work Profile Apps Separation", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 626, "title": "App Lock Versus Phone Lock", "label": "ON", "area": "apps and stores", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 627, "title": "Voice Assistant App Commands", "label": "OFF", "area": "apps and stores", "reason": "device appearance / generic assistant use"}
+{"id": 628, "title": "File Extensions And What Opens Them", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 629, "title": "Compressing Files Into A ZIP Folder", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 630, "title": "Extracting ZIP Files Safely", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 631, "title": "Cloud Drive Folder Sharing Levels", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 632, "title": "Link Sharing Anyone With Link Risk", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 633, "title": "Version History In Cloud Documents", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 634, "title": "Offline Files In Cloud Apps", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 635, "title": "File Naming For Easy Searching", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 636, "title": "Duplicate File Cleanup Safely", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 637, "title": "Trash Recycle Bin And Recovery Windows", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 638, "title": "Memory Card And USB Drive Care", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 639, "title": "Transferring Files Between Phone And Computer", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 640, "title": "File Upload Size Limits On Portals", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 641, "title": "Scanning Resolution For Documents", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 642, "title": "PDF Password Protection And Unlocking", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 643, "title": "Merging And Splitting PDF Files", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 644, "title": "Converting Word To PDF Faithfully", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 645, "title": "Image Formats JPG PNG And Newer Image Formats", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 646, "title": "Audio Formats And Voice Recordings", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 647, "title": "Video Formats And Playback Problems", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 648, "title": "Backup Rule Three Two One", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 649, "title": "External Hard Drive Health Signs", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 650, "title": "Cloud Storage Plans Compared Honestly", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 651, "title": "Sync Versus Backup Difference", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 652, "title": "Shared Family Document Vault", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 653, "title": "File Permissions On A Computer", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 654, "title": "Searching File Contents Not Names", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 655, "title": "Optical Character Recognition Basics", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 656, "title": "Photo Backup Quality Settings", "label": "ON", "area": "files and cloud", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 657, "title": "Organising Photos By People And Places", "label": "ON", "area": "photos video media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 658, "title": "Editing Exposure And Cropping Basics", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 659, "title": "Filters And Over Editing Traps", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 660, "title": "Portrait Mode And Background Blur", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 661, "title": "Night Mode Photography Tips", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 662, "title": "Panorama And Wide Angle Shots", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 663, "title": "Slow Motion And Time Lapse Video", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 664, "title": "Video Resolution And Frame Rates", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 665, "title": "Photo Printing Sizes And Cropping", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 666, "title": "Scanning Old Printed Photos", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 667, "title": "Restoring Faded Family Photographs", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 668, "title": "Screenshot Editing And Annotation", "label": "ON", "area": "photos video media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 669, "title": "Screen Recording For Tutorials", "label": "ON", "area": "photos video media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 670, "title": "Photo Location Tags Privacy Review", "label": "ON", "area": "photos video media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 671, "title": "Shared Albums Permissions And Downloads", "label": "ON", "area": "photos video media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 672, "title": "Duplicate And Blurry Photo Cleanup", "label": "ON", "area": "photos video media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 673, "title": "Music Streaming Playlists And Downloads", "label": "ON", "area": "photos video media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 674, "title": "Podcast Apps And Episode Downloads", "label": "ON", "area": "photos video media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 675, "title": "Audiobooks And Listening Bookmarks", "label": "ON", "area": "photos video media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 676, "title": "Video Streaming Quality And Buffering", "label": "ON", "area": "photos video media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 677, "title": "Live Photos And Motion Stills", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 678, "title": "Photo Collages And Invitations", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 679, "title": "Watermarking Photos For Business", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 680, "title": "Stock Photos And Licence Terms", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 681, "title": "Photo Evidence For Deliveries", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 682, "title": "Camera Lens Cleaning And Protection", "label": "OFF", "area": "photos video media", "reason": "photography technique/ethics, not internet use"}
+{"id": 683, "title": "Profile Bio Writing Without Oversharing", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 684, "title": "Friend Requests From Strangers", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 685, "title": "Following Versus Friending Differences", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 686, "title": "Posting Reels And Short Videos", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 687, "title": "Stories Highlights And Archives", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 688, "title": "Live Video Safety And Moderation", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 689, "title": "Social Media Verification Badges", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 690, "title": "Influencer Sponsored Post Labels", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 691, "title": "Giveaway Scams On Social Media", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 692, "title": "Comment Moderation And Word Filters", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 693, "title": "Blocking Muting And Restricting Differences", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 694, "title": "Reporting Impersonation Accounts", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 695, "title": "Old Posts Privacy Cleanup", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 696, "title": "Social Media For A Small Shop", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 697, "title": "Customer Reviews On Social Pages", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 698, "title": "Group Rules And Admin Approval", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 699, "title": "Event Invitations And Rsvp Privacy", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 700, "title": "Fundraising Posts Verification", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 701, "title": "Memorial Accounts And Legacy Contacts", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 702, "title": "Social Media Breaks And App Limits", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 703, "title": "Comparing Platforms For My Purpose", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 704, "title": "Username Squatting And Brand Protection", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 705, "title": "Posting Children Photos Consent", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 706, "title": "Viral Challenges And Safety", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 707, "title": "Social Listening For A Local Business", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 708, "title": "Link In Bio Tools And Risks", "label": "ON", "area": "social media", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 709, "title": "Cash On Delivery Versus Prepaid Orders", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 710, "title": "Delivery Address And Pin Code Errors", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 711, "title": "Order Tracking And Delivery Delays", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 712, "title": "Return Pickup And Refund Timelines", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 713, "title": "Warranty Claims Through Online Sellers", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 714, "title": "Price History And Fake Discounts", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 715, "title": "Coupons Cashback And Wallet Offers", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 716, "title": "Grocery Delivery Substitutions And Quality", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 717, "title": "Medicine Ordering Online Safely", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 718, "title": "Ticket Booking Convenience Fees", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 719, "title": "UPI Payment Failure And Debit", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 720, "title": "UPI Lite And Small Payments", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 721, "title": "Credit Card Billing Cycle Basics", "label": "OFF", "area": "shopping banking payments", "reason": "finance product subject, online incidental"}
+{"id": 722, "title": "Debit Card Online Transaction Limits", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 723, "title": "Net Banking Session Safety", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 724, "title": "Bank Alerts For Every Transaction", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 725, "title": "Cheque Book And Passbook Online Requests", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 726, "title": "Fixed Deposit Booking Online", "label": "OFF", "area": "shopping banking payments", "reason": "finance product subject, online incidental"}
+{"id": 727, "title": "Recurring Deposit And Goal Saving", "label": "OFF", "area": "shopping banking payments", "reason": "finance product subject, online incidental"}
+{"id": 728, "title": "Mutual Fund Sip App Basics", "label": "OFF", "area": "shopping banking payments", "reason": "finance product subject, online incidental"}
+{"id": 729, "title": "Demat Account And Share Trading Risks", "label": "OFF", "area": "shopping banking payments", "reason": "finance product subject, online incidental"}
+{"id": 730, "title": "Insurance Policy Buying Online", "label": "OFF", "area": "shopping banking payments", "reason": "finance product subject, online incidental"}
+{"id": 731, "title": "Loan EMI Calculator Reading", "label": "OFF", "area": "shopping banking payments", "reason": "finance product subject, online incidental"}
+{"id": 732, "title": "Credit Score Reports And Errors", "label": "OFF", "area": "shopping banking payments", "reason": "finance product subject, online incidental"}
+{"id": 733, "title": "Digital Gold And Silver Claims", "label": "OFF", "area": "shopping banking payments", "reason": "finance product subject, online incidental"}
+{"id": 734, "title": "Foreign Currency Card For Travel", "label": "OFF", "area": "shopping banking payments", "reason": "finance product subject, online incidental"}
+{"id": 735, "title": "International Shopping Customs Duty", "label": "OFF", "area": "shopping banking payments", "reason": "finance product subject, online incidental"}
+{"id": 736, "title": "Subscription Price Increases Notices", "label": "ON", "area": "shopping banking payments", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 737, "title": "Passport Application And Appointment Online", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 738, "title": "Voter ID Registration And Correction", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 739, "title": "PAN Card Application And Correction", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 740, "title": "Driving Licence Renewal Online", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 741, "title": "Vehicle Registration Certificate Download", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 742, "title": "Traffic Challan Checking Officially", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 743, "title": "Birth Certificate Application Online", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 744, "title": "Death Certificate And Legal Heir Basics", "label": "OFF", "area": "government online services", "reason": "civic/legal/utility subject, online incidental"}
+{"id": 745, "title": "Marriage Certificate Registration Steps", "label": "OFF", "area": "government online services", "reason": "civic/legal/utility subject, online incidental"}
+{"id": 746, "title": "Ration Card Services Online", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 747, "title": "Income Certificate Application Online", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 748, "title": "Community Certificate Application Steps", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 749, "title": "Residence Certificate Proof Options", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 750, "title": "Electricity New Connection Application", "label": "OFF", "area": "government online services", "reason": "civic/legal/utility subject, online incidental"}
+{"id": 751, "title": "Water Connection And Tax Payments", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 752, "title": "Property Tax Assessment Corrections", "label": "OFF", "area": "government online services", "reason": "civic/legal/utility subject, online incidental"}
+{"id": 753, "title": "Land Records Patta And Chitta", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 754, "title": "Encumbrance Certificate Online Search", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 755, "title": "Court Case Status Checking", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 756, "title": "Police Complaint And FIR Copy", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 757, "title": "Passport Police Verification Preparation", "label": "OFF", "area": "government online services", "reason": "civic/legal/utility subject, online incidental"}
+{"id": 758, "title": "Visa Application Form Accuracy", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 759, "title": "OCI And Foreign Registration Basics", "label": "OFF", "area": "government online services", "reason": "civic/legal/utility subject, online incidental"}
+{"id": 760, "title": "Scholarship Portal Application Care", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 761, "title": "Exam Hall Ticket Download Problems", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 762, "title": "University Admission Portal Documents", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 763, "title": "Job Portal Registration For Government Posts", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 764, "title": "Pension Life Certificate Digital Submission", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 765, "title": "Employee Provident Fund Account Access", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 766, "title": "ESIC And Health Scheme Cards", "label": "OFF", "area": "government online services", "reason": "civic/legal/utility subject, online incidental"}
+{"id": 767, "title": "Ayushman Health Card Eligibility", "label": "OFF", "area": "government online services", "reason": "civic/legal/utility subject, online incidental"}
+{"id": 768, "title": "Crop Insurance And Farmer Portals", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 769, "title": "Weather Advisories For Farmers", "label": "OFF", "area": "government online services", "reason": "civic/legal/utility subject, online incidental"}
+{"id": 770, "title": "Municipal Grievance Complaint Tracking", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 771, "title": "Consumer Court Complaint Online", "label": "OFF", "area": "government online services", "reason": "civic/legal/utility subject, online incidental"}
+{"id": 772, "title": "Right To Information Application Online", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 773, "title": "Digital Locker Document Validity", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 774, "title": "Common Service Centre Services And Fees", "label": "ON", "area": "government online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 775, "title": "Offline Maps Download For Journeys", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 776, "title": "Map Pin Sharing And Accuracy", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 777, "title": "Public Transport Directions In Maps", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 778, "title": "Train Seat Availability And Waitlist", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 779, "title": "Train Pnr Status Meaning", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 780, "title": "Flight Check In And Boarding Pass", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 781, "title": "Flight Delay Compensation Rights", "label": "OFF", "area": "travel and maps online", "reason": "travel subject / generic productivity, online incidental"}
+{"id": 782, "title": "Hotel Cancellation Policies Reading", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 783, "title": "Homestay And Rental Verification", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 784, "title": "Cab Fare Estimates And Surge Pricing", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 785, "title": "Bus Ticket Booking And Boarding Points", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 786, "title": "Metro Card Recharge Online", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 787, "title": "Fastag Toll Recharge And Balance", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 788, "title": "Fuel Price And Petrol Pump Search", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 789, "title": "Travel Insurance Claim Documents", "label": "OFF", "area": "travel and maps online", "reason": "travel subject / generic productivity, online incidental"}
+{"id": 790, "title": "Currency Conversion And Card Use Abroad", "label": "OFF", "area": "travel and maps online", "reason": "travel subject / generic productivity, online incidental"}
+{"id": 791, "title": "Language Translation For Travel Signs", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 792, "title": "Restaurant Reviews While Travelling", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 793, "title": "Emergency Numbers And Embassy Contacts", "label": "OFF", "area": "travel and maps online", "reason": "travel subject / generic productivity, online incidental"}
+{"id": 794, "title": "Lost Passport Abroad Steps", "label": "OFF", "area": "travel and maps online", "reason": "travel subject / generic productivity, online incidental"}
+{"id": 795, "title": "Travel Document Expiry Checks", "label": "OFF", "area": "travel and maps online", "reason": "travel subject / generic productivity, online incidental"}
+{"id": 796, "title": "Packing Lists In Notes Apps", "label": "OFF", "area": "travel and maps online", "reason": "travel subject / generic productivity, online incidental"}
+{"id": 797, "title": "Itinerary Sharing With Family", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 798, "title": "Weather Planning For Hill Trips", "label": "OFF", "area": "travel and maps online", "reason": "travel subject / generic productivity, online incidental"}
+{"id": 799, "title": "Pilgrimage Booking And Queue Systems", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 800, "title": "Senior Citizen Travel Concessions", "label": "OFF", "area": "travel and maps online", "reason": "travel subject / generic productivity, online incidental"}
+{"id": 801, "title": "Group Travel Expense Splitting Apps", "label": "OFF", "area": "travel and maps online", "reason": "travel subject / generic productivity, online incidental"}
+{"id": 802, "title": "Road Trip Navigation And Rest Stops", "label": "ON", "area": "travel and maps online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 803, "title": "Online Course Certificates Value", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 804, "title": "Free Learning Resources From Universities", "label": "ON", "area": "online learning", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 805, "title": "Language Learning With Spaced Repetition", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 806, "title": "Typing Practice And Speed Goals", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 807, "title": "Spreadsheet Formulas For Beginners", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 808, "title": "Document Formatting For Resumes", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 809, "title": "Presentation Slides That Stay Readable", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 810, "title": "Video Lesson Note Taking Methods", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 811, "title": "Homework Help Without Copying", "label": "ON", "area": "online learning", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 812, "title": "Exam Mock Tests Online", "label": "ON", "area": "online learning", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 813, "title": "Coding Practice For Absolute Beginners", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 814, "title": "Digital Drawing And Design Apps", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 815, "title": "Music Lessons Through Apps", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 816, "title": "Photography Courses And Practice Tasks", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 817, "title": "Public Speaking Practice Online", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 818, "title": "Career Skills And Job Portals", "label": "ON", "area": "online learning", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 819, "title": "Freelancing Platforms For Beginners", "label": "ON", "area": "online learning", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 820, "title": "Online Tutoring Safety And Quality", "label": "ON", "area": "online learning", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 821, "title": "Research Skills For School Projects", "label": "ON", "area": "online learning", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 822, "title": "Library Ebooks And Audiobooks Borrowing", "label": "ON", "area": "online learning", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 823, "title": "Study Groups And Shared Notes", "label": "ON", "area": "online learning", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 824, "title": "Memory Techniques With Digital Tools", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 825, "title": "Science Simulations And Virtual Labs", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 826, "title": "History Timelines And Map Resources", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 827, "title": "Financial Literacy Courses Selection", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 828, "title": "Health Information Learning Safely", "label": "ON", "area": "online learning", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 829, "title": "Parenting Resources And Expert Claims", "label": "OFF", "area": "online learning", "reason": "subject learning / generic productivity, online incidental"}
+{"id": 830, "title": "Exam Results And Revaluation Portals", "label": "ON", "area": "online learning", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 831, "title": "Breaking News Verification Pause", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 832, "title": "Reverse Image Search For Viral Photos", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 833, "title": "Video Context And Cropped Clips", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 834, "title": "Deepfake Videos And Voice Cloning", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 835, "title": "Health Misinformation And Miracle Cures", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 836, "title": "Election Misinformation And Voting Dates", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 837, "title": "Weather Warning Colours Explained", "label": "OFF", "area": "news verification online", "reason": "weather/civic subject, not internet task"}
+{"id": 838, "title": "Sports Rumours And Transfer News", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 839, "title": "Stock Market News And Tips Caution", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 840, "title": "Price Rise Rumours And Hoarding", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 841, "title": "Government Scheme Forward Verification", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 842, "title": "Communal And Sensitive Forward Handling", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 843, "title": "Obituary And Death Hoaxes", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 844, "title": "Missing Person Appeals Verification", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 845, "title": "Blood Donation Requests Checking", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 846, "title": "Charity Appeal Fact Checking", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 847, "title": "Headline Clickbait And Curiosity Gaps", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 848, "title": "Opinion Versus News Reporting", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 849, "title": "Data Charts In News Explained", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 850, "title": "Local News And Municipal Accountability", "label": "OFF", "area": "news verification online", "reason": "weather/civic subject, not internet task"}
+{"id": 851, "title": "News Notifications Diet Control", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 852, "title": "Paying For News Subscriptions Wisely", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 853, "title": "Fact Check Websites How They Work", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 854, "title": "Satire Sites Mistaken As News", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 855, "title": "Old News Recycled As Current", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 856, "title": "Anonymous Sources And Credibility", "label": "ON", "area": "news verification online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 857, "title": "Magnification Gestures On Phone", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 858, "title": "Display Size Versus Font Size", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 859, "title": "Bold Text And High Contrast", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 860, "title": "Screen Reader Gestures Practice", "label": "ON", "area": "accessibility and language online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 861, "title": "Voice Control For Hands Free Use", "label": "ON", "area": "accessibility and language online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 862, "title": "Live Captions For Videos And Calls", "label": "ON", "area": "accessibility and language online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 863, "title": "Hearing Aid Bluetooth Pairing", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 864, "title": "Mono Audio And Balance Settings", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 865, "title": "Flash Alerts For Calls And Messages", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 866, "title": "Vibration Patterns For Contacts", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 867, "title": "One Handed Keyboard And Reachability", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 868, "title": "Assistive Touch Floating Buttons", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 869, "title": "Colour Blind Friendly Display Settings", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 870, "title": "Reduce Motion And Animation Settings", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 871, "title": "Reading Mode For Long Articles", "label": "ON", "area": "accessibility and language online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 872, "title": "Text To Speech Speed And Voice", "label": "ON", "area": "accessibility and language online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 873, "title": "Voice Typing Punctuation Commands", "label": "ON", "area": "accessibility and language online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 874, "title": "Translation Camera For Signboards", "label": "ON", "area": "accessibility and language online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 875, "title": "Keyboard Languages And Transliteration", "label": "ON", "area": "accessibility and language online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 876, "title": "Simple Launcher For Elderly Users", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 877, "title": "Emergency Sos Button Setup", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 878, "title": "Medical ID On Lock Screen", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 879, "title": "Fall Detection And Safety Check Features", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 880, "title": "Magnifier App For Labels And Menus", "label": "OFF", "area": "accessibility and language online", "reason": "device accessibility/hardware settings, not internet use"}
+{"id": 881, "title": "Subtitle Languages And Font Size", "label": "ON", "area": "accessibility and language online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 882, "title": "First Smartphone Contract With Children", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 883, "title": "Parental Control App Setup Steps", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 884, "title": "Family Link Location Sharing Choices", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 885, "title": "In App Purchase Approval For Kids", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 886, "title": "Online Games Voice Chat Safety", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 887, "title": "Stranger Danger In Chat And Games", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 888, "title": "Cyberbullying Evidence And Reporting", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 889, "title": "Sextortion Warning For Teenagers", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 890, "title": "Screen Time Routines For Study", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 891, "title": "Homework Search Skills For Students", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 892, "title": "Sharing Baby Photos Safely", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 893, "title": "Grandparents Video Call Confidence", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 894, "title": "Family Password Emergency Access", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 895, "title": "Digital Inheritance And Account Nominees", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 896, "title": "Shared Family Calendar Coordination", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 897, "title": "Family Photo Archive Organisation", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 898, "title": "Online Safety Talk For Relatives", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 899, "title": "Helping Parents Avoid Fraud Calls", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 900, "title": "Children And AI Chatbot Safety", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 901, "title": "Social Media Age Limits Explained", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 902, "title": "Family Device Charging Station Rules", "label": "OFF", "area": "family online safety", "reason": "household routine / generic productivity"}
+{"id": 903, "title": "Online Shopping For Elderly Parents", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 904, "title": "Medical Appointments For Parents Online", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 905, "title": "Family Emergency Information Sheet", "label": "OFF", "area": "family online safety", "reason": "household routine / generic productivity"}
+{"id": 906, "title": "Teaching Children Copyright Respect", "label": "ON", "area": "family online safety", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 907, "title": "Phone Will Not Charge Checklist", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 908, "title": "Phone Screen Flickering Causes", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 909, "title": "Touch Screen Dead Spots Testing", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 910, "title": "Speaker Crackling And Low Volume", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 911, "title": "Microphone Not Working On Calls", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 912, "title": "Camera Blurry And Focus Problems", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 913, "title": "Flashlight And Torch Not Working", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 914, "title": "Bluetooth Pairing Failures Fixed", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 915, "title": "Wi-Fi Connected But No Internet", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 916, "title": "Mobile Data On But No Browsing", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 917, "title": "App Login Loop Troubleshooting", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 918, "title": "OTP Not Arriving Solutions", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 919, "title": "Email Not Syncing On Phone", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 920, "title": "Photos Not Uploading To Cloud", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 921, "title": "Printer Offline Troubleshooting Steps", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 922, "title": "Computer Slow Startup Cleanup", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 923, "title": "Laptop Fan Noise And Heating", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 924, "title": "Keyboard Keys Not Working", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 925, "title": "Mouse And Touchpad Problems", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 926, "title": "Monitor No Signal Diagnosis", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 927, "title": "Software Update Stuck Recovery", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 928, "title": "Storage Full Despite Deleting Files", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 929, "title": "Battery Percentage Jumping Suddenly", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 930, "title": "Phone Restarting Randomly Causes", "label": "OFF", "area": "internet troubleshooting", "reason": "device hardware troubleshooting, not internet use"}
+{"id": 931, "title": "Network Signal Weak Indoors Only", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 932, "title": "Website Not Opening On One Network", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 933, "title": "Payment App Stuck On Processing", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 934, "title": "Video Call Echo And Feedback Fixes", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 935, "title": "Forgotten Screen Lock Options", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 936, "title": "Data Recovery After Accidental Deletion", "label": "ON", "area": "internet troubleshooting", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 937, "title": "Reading A Broadband Bill Line By Line", "label": "ON", "area": "bills and subscriptions online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 938, "title": "Mobile Bill Postpaid Charges Explained", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 939, "title": "Family Mobile Plan Sharing Maths", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 940, "title": "Student Plans And Campus Offers", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 941, "title": "Senior Citizen Plan Benefits", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 942, "title": "Device EMI And No Cost Claims", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 943, "title": "Buy Now Pay Later Risks", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 944, "title": "Subscription Audit For Streaming Services", "label": "ON", "area": "bills and subscriptions online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 945, "title": "Free Trial Cancellation Reminders", "label": "ON", "area": "bills and subscriptions online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 946, "title": "Annual Versus Monthly Subscription Maths", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 947, "title": "Broadband Renewal Negotiation Script", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 948, "title": "Mobile Number Porting Offers Evaluation", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 949, "title": "Data Add On Versus Plan Upgrade", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 950, "title": "International Calling Packs Value", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 951, "title": "Value Added Services Unwanted Charges", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 952, "title": "Warranty Extension Plans Judgement", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 953, "title": "Insurance Bundled With Devices", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 954, "title": "Cloud Storage Subscription Sizing", "label": "ON", "area": "bills and subscriptions online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 955, "title": "App Subscription Family Sharing Value", "label": "ON", "area": "bills and subscriptions online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 956, "title": "Telecom Complaint Escalation Route", "label": "OFF", "area": "bills and subscriptions online", "reason": "telecom plan / finance shopping"}
+{"id": 957, "title": "Doctor Appointment Booking Online", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 958, "title": "Telemedicine Consultation Preparation", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 959, "title": "Lab Report Download And Understanding", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 960, "title": "Medicine Reminder Apps Setup", "label": "OFF", "area": "everyday online services", "reason": "health/business subject app, online incidental"}
+{"id": 961, "title": "Health Records Folder Organisation", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 962, "title": "Fitness Tracker Data Interpretation", "label": "OFF", "area": "everyday online services", "reason": "health/business subject app, online incidental"}
+{"id": 963, "title": "Food Delivery Order Tracking And Refunds", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 964, "title": "Restaurant Table Reservation Online", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 965, "title": "Grocery List Sharing With Family", "label": "OFF", "area": "everyday online services", "reason": "health/business subject app, online incidental"}
+{"id": 966, "title": "Home Services Booking Verification", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 967, "title": "Electrician And Plumber Ratings Judgement", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 968, "title": "Property Search Portals Filters", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 969, "title": "Rental Agreement Digital Copies", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 970, "title": "Vehicle Service Booking And History", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 971, "title": "Vehicle Insurance Renewal Online", "label": "OFF", "area": "everyday online services", "reason": "health/business subject app, online incidental"}
+{"id": 972, "title": "Fuel Expense Tracking Apps", "label": "OFF", "area": "everyday online services", "reason": "health/business subject app, online incidental"}
+{"id": 973, "title": "Job Search Alerts And Resume Upload", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 974, "title": "Interview Video Call Preparation", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 975, "title": "Business Invoice Apps For Small Shops", "label": "OFF", "area": "everyday online services", "reason": "health/business subject app, online incidental"}
+{"id": 976, "title": "Inventory And Stock Apps Basics", "label": "OFF", "area": "everyday online services", "reason": "health/business subject app, online incidental"}
+{"id": 977, "title": "Customer Appointment Reminders For Salons", "label": "OFF", "area": "everyday online services", "reason": "health/business subject app, online incidental"}
+{"id": 978, "title": "Online Reviews Reply For Businesses", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 979, "title": "Local Business Listing On Maps", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 980, "title": "Selling Used Items Online Safely", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 981, "title": "Buying Used Phones Verification", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 982, "title": "Donating Old Devices And Data Wipe", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 983, "title": "Event Ticket Booking And Seat Maps", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 984, "title": "Movie Ticket Booking And Cancellation", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 985, "title": "Religious Livestream And Donation Safety", "label": "ON", "area": "everyday online services", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 986, "title": "Astrology Apps And Paid Consultations", "label": "OFF", "area": "everyday online services", "reason": "health/business subject app, online incidental"}
+{"id": 987, "title": "Smart Television App Installation", "label": "ON", "area": "connected devices online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 988, "title": "Casting Photos To Television", "label": "ON", "area": "connected devices online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 989, "title": "Streaming Stick Versus Smart Television", "label": "ON", "area": "connected devices online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 990, "title": "Smart Speaker Routines For Home", "label": "OFF", "area": "connected devices online", "reason": "smart-home/health device subject"}
+{"id": 991, "title": "Home Camera Placement And Privacy", "label": "ON", "area": "connected devices online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 992, "title": "Video Doorbell Visitor Alerts", "label": "ON", "area": "connected devices online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 993, "title": "Smart Lights Schedules And Scenes", "label": "OFF", "area": "connected devices online", "reason": "smart-home/health device subject"}
+{"id": 994, "title": "Smart Plugs And Energy Monitoring", "label": "OFF", "area": "connected devices online", "reason": "smart-home/health device subject"}
+{"id": 995, "title": "Air Conditioner App Controls", "label": "OFF", "area": "connected devices online", "reason": "smart-home/health device subject"}
+{"id": 996, "title": "Washing Machine App Notifications", "label": "OFF", "area": "connected devices online", "reason": "smart-home/health device subject"}
+{"id": 997, "title": "Robot Vacuum Mapping And Privacy", "label": "OFF", "area": "connected devices online", "reason": "smart-home/health device subject"}
+{"id": 998, "title": "Smart Watch Health And Notifications", "label": "OFF", "area": "connected devices online", "reason": "smart-home/health device subject"}
+{"id": 999, "title": "Fitness Band Sleep Tracking Limits", "label": "OFF", "area": "connected devices online", "reason": "smart-home/health device subject"}
+{"id": 1000, "title": "Smart Home Hub And Matter Basics", "label": "ON", "area": "connected devices online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1001, "title": "Selling Smart Devices Account Removal", "label": "ON", "area": "connected devices online", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1002, "title": "Phone Backup Before Repair Or Exchange", "label": "ON", "area": "backup and security", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1003, "title": "Computer Backup To External Drive", "label": "ON", "area": "backup and security", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1004, "title": "Contacts Export And Cleanup", "label": "ON", "area": "backup and security", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1005, "title": "Password Manager Vault Backup", "label": "ON", "area": "backup and security", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1006, "title": "Backup Codes Printed And Stored Safely", "label": "ON", "area": "backup and security", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1007, "title": "Lost Phone Remote Lock And Erase", "label": "ON", "area": "backup and security", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1008, "title": "Stolen Phone SIM And Bank Protection", "label": "ON", "area": "backup and security", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1009, "title": "Old Phone Trade In Preparation", "label": "ON", "area": "backup and security", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1010, "title": "System Update Backup Precautions", "label": "ON", "area": "backup and security", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1011, "title": "Antivirus Scans And False Positives", "label": "ON", "area": "backup and security", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1012, "title": "Malware Removal After Suspicious Download", "label": "ON", "area": "backup and security", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1013, "title": "Ransomware Prevention For Families", "label": "ON", "area": "backup and security", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1014, "title": "Digital Document Expiry Reminders", "label": "OFF", "area": "backup and security", "reason": "generic routine / photography consent ethics"}
+{"id": 1015, "title": "Emergency Tech Kit For Home", "label": "OFF", "area": "backup and security", "reason": "generic routine / photography consent ethics"}
+{"id": 1016, "title": "Copyright Music In Videos", "label": "ON", "area": "online etiquette and copyright", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1017, "title": "Crediting Photos And Quotes Online", "label": "ON", "area": "online etiquette and copyright", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1018, "title": "Writing Fair Online Reviews", "label": "ON", "area": "online etiquette and copyright", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1019, "title": "Selling Online Honest Descriptions", "label": "ON", "area": "online etiquette and copyright", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1020, "title": "Workplace Chat Manners And Timing", "label": "ON", "area": "online etiquette and copyright", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1021, "title": "Email Tone And Professional Sign Off", "label": "ON", "area": "online etiquette and copyright", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1022, "title": "Online Disagreement Without Abuse", "label": "ON", "area": "online etiquette and copyright", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1023, "title": "Doxxing And Personal Information Harm", "label": "ON", "area": "online etiquette and copyright", "reason": "internet/web/email/online-safety/search/files/cloud task central"}
+{"id": 1024, "title": "Screen Free Meals And Meetings", "label": "OFF", "area": "online etiquette and copyright", "reason": "generic routine / photography consent ethics"}
+{"id": 1025, "title": "Photographing Strangers Consent", "label": "OFF", "area": "online etiquette and copyright", "reason": "generic routine / photography consent ethics"}
