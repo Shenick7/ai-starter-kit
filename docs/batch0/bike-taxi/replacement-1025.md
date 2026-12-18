@@ -1,6 +1,6 @@
 # Bike Taxi — fresh replacement draft (1,025 prompts, offline)
 
-Status: OFFLINE DRAFT, Claude spot-check pass after small fixes applied 18 Dec 2026 (doubled words, glued sentences rows 33/898, row 503 safe/legal carriage). No DB swap/unhide yet. First 25 = free, remaining 1,000 = paid.
+Status: OFFLINE DRAFT, repaired 18 Dec 2026 per ChatGPT specification (rows 33, 317, 503, 645, 646, 810, 898, 977) plus intent-cluster diversification. No DB swap/unhide yet. First 25 = free, remaining 1,000 = paid.
 
 ### 1. Book Morning Office Ride Calmly
 
@@ -640,7 +640,7 @@ Make a troubleshooting checklist for starting problems on a [bike model] used in
 
 ### 160. Hospital Discharge Pickup Ride
 
-Checklist needed for this for bringing a discharged patient home only if a doctor allows bike travel. Take [home locality] and [appointment time] as the key details. Never delay urgent care; say clearly when an ambulance or hospital help comes first.
+Checklist needed for bringing a discharged patient home only if a doctor allows bike travel. Take [home locality] and [appointment time] as the key details. Never delay urgent care; say clearly when an ambulance or hospital help comes first.
 
 ### 161. Comfortable Seating Posture Basics
 
@@ -880,7 +880,7 @@ Devise a calm recovery checklist if I lose my [document type] while riding in [c
 
 ### 220. Hospital Documents Emergency Folder
 
-Please draft a checklist for carrying insurance and ID papers for hospital admission. Take [home locality] and [appointment time] as the key details. Never delay urgent care; say clearly when an ambulance or hospital help comes first. Put the most urgent step first.
+Draft a checklist for carrying insurance and ID papers for hospital admission, ordered by what the desk asks first. Use [hospital name] and [admission time], keep originals in a waterproof folder, and note which copies to hand over.
 
 ### 221. Sudden Braking Makes Me Anxious
 
@@ -1268,7 +1268,7 @@ Wedding functions at [venue name] end late with crowds, heavy clothes, and tired
 
 ### 317. Helmet Not Available
 
-Please list checks for a bike-taxi issue where the driver arrived without a spare helmet for my ride through busy traffic. State the reason briefly and check whether any charge is shown before confirming. Include [pickup point] plus [driver arrival time], mention the pickup landmark, and keep personal details out.
+Please list checks for a bike-taxi issue where the driver arrived without a spare helmet for my ride through busy traffic. Decline the ride if no suitable helmet is available, state the reason briefly, and check whether any charge is shown before confirming. Include [pickup point] plus [driver arrival time], and keep personal details out.
 
 ### 318. New Job First Week Commute Trial
 
@@ -1348,7 +1348,7 @@ Mobile data drops inside the basement parking at [shopping complex] where riders
 
 ### 337. Long Wait At Gate
 
-Write a checklist for the moment when I have waited at the society gate while the arrival time keeps increasing. Keep a backup plan ready so cancelling does not leave me stranded at the gate. Include [booking time] and [reason for cancelling], keep it polite, and end with one clear request.
+Write a checklist for the moment when I have waited at the society gate while the arrival time keeps increasing. Include [booking time] and [reason for cancelling], a polite message to the driver, and when to switch to a backup ride.
 
 ### 338. Teacher School Arrival Commute Plan
 
@@ -2012,7 +2012,7 @@ Prepare a message after this happened: we reached the building but payment and g
 
 ### 503. Fragile Parcel Hand Carry Plan
 
-Create a routine for hand-carrying a fragile parcel by bike taxi from [origin] to [destination]: grip, cushioning, and when delivery is safer. Carry it only if the rider agrees, transport is legal and safe, it blocks nothing, and I can hold on securely; otherwise use delivery. Output decision rules and preparation steps.
+Create a routine for hand-carrying a fragile parcel by bike taxi from [origin] to [destination]: grip, cushioning, and when delivery is safer. Carry it only with rider agreement, where carriage is locally lawful, without obstructing controls or my ability to hold on; otherwise use delivery. Output decision rules and preparation steps.
 
 ### 504. Avoiding Rating Manipulation Traps
 
@@ -2028,7 +2028,7 @@ A colleague and I sometimes share costs by booking separate bikes to [client sit
 
 ### 507. Waiting In Crowded Market
 
-Shape into words a checklist when the driver could not stop near me because the market lane was packed. Explain gate, security, or crowd delays factually without blaming the driver unfairly. Work in [waiting charge shown] and [ride time], separate facts from requests, and end with one clear next step.
+Shape into words a checklist when the driver could not stop near me because the market lane was packed. Work in [waiting charge shown] and [ride time], suggest a safer meeting corner, and end with one clear next step.
 
 ### 508. Office Files And Lunch Combo
 
@@ -2308,7 +2308,7 @@ If a rider insists I travel without a helmet to [nearby market], I need a firm r
 
 ### 577. Sharing Parking Cost Fairly
 
-Write a checklist for the moment when my friend and I shared the ride and need to split parking charges. Keep cash reimbursement separate from app payment so nothing is paid twice. Add [drop point] and [ride time], note the ride time, and phrase it ready for app chat or a call.
+Write a checklist for the moment when my friend and I shared the ride and need to split parking charges. Add [drop point] and [ride time], show the split calculation, and keep the request friendly and specific.
 
 ### 578. Bank Work Document Trip Plan
 
@@ -2584,7 +2584,7 @@ I am planning transport for a wheelchair user without assuming a bike works; cre
 
 ### 646. Wallet And Phone Pocket Check
 
-Shallow pockets in my trousers make phones slide during rides to [gym]. Create a routine for zip pockets, bag placement, seat checks at signals, and confirming belongings before dismounting at crowded drop points.
+Shallow pockets in my trousers make phones slide during rides to [gym]. Create a routine for zip pockets and bag placement, checking belongings only at a stationary safe location before mounting and after dismounting, never at traffic signals or while moving.
 
 ### 647. Receipt For Cancelled Ride
 
@@ -2800,7 +2800,7 @@ Construct a mental-wellbeing plan for a bike-taxi rider in [city] facing traffic
 
 ### 700. Service Animal Transport Question
 
-Outline a plan for confirming platform policy before travelling with a service animal, step by step. Take [pickup area] and [mobility need] as the key details. Never assume a bike is suitable; include a safer alternative whenever needed.
+Outline a plan for confirming platform policy before travelling with a service animal, step by step. Take [pickup area] and [mobility need] as the key details. Include what to tell the rider in advance and a backup transport option.
 
 ### 701. Teach Elderly Relative App Booking
 
@@ -3240,7 +3240,7 @@ Create a station-trip planning guide for bike-taxi rides to [station or airport]
 
 ### 810. Wallet Left On Bike
 
-Make my checklist for realising my wallet was left on the bike. My details are [current location] and [emergency type]. Put calling emergency services and reaching a safe public place first. Flag anything that makes a bike taxi unsuitable and suggest a safer alternative.
+Make my checklist for realising my wallet was left on the bike. Use [ride ID] and [drop point], contact the platform lost-property channel promptly, and meet only at a safe public place. Do not chase or pursue the rider; flag when a safer alternative is needed.
 
 ### 811. Ride With Partner Separately Coordinated
 
@@ -3472,7 +3472,7 @@ Help draft a message when searching my office name shows locations in another pa
 
 ### 868. Bike Taxi Versus Walking Last Kilometre
 
-Think like a local commuter: Decide between bike taxi and walking the last kilometre to [destination], checking footpaths, heat, bag weight, lighting and time saved. Leave buffer for lifts and security checks. Please output departure steps, what to carry, and a short message to send if delayed.
+Decide between bike taxi and walking the last kilometre to [destination], checking footpaths, heat, bag weight, lighting and time saved. Output a comparison table with a weather-based switch rule and a safe pickup point if I ride.
 
 ### 869. Food Expense On Shift Control
 
@@ -3592,7 +3592,7 @@ Build a checklist around this situation: the app drains my battery quickly durin
 
 ### 898. Bus Versus Bike Taxi College Route
 
-Build out of this a checklist: Compare bus and bike taxi for college at [college], weighing timetable fit, standing crowd, bag space and first lecture punctuality. Please output a packing list, route notes, and an arrival buffer that feels realistic.
+Build a mode-comparison table comparing bus and bike taxi for college at [college], weighing timetable fit, standing crowd, bag space, cost, weather exposure and first-lecture punctuality. End with a clear recommendation and an arrival buffer that feels realistic.
 
 ### 899. Side Hustle Record Separation
 
@@ -3708,7 +3708,7 @@ When [mall name] closes, hundreds book rides simultaneously at the same exit. Pr
 
 ### 927. App Update Booking Issue
 
-Prepare wording for a message when after updating the app, the confirm booking button stopped responding. Check location, notifications, and internet permissions before booking another ride. Work in [pickup area] and [time of problem], separate facts from requests, and end with one clear next step.
+Prepare wording for a message when after updating the app, the confirm booking button stopped responding. Work in [pickup area] and [time of problem], list the phone and app details support will ask for, and end with one clear step.
 
 ### 928. Walking Auto Metro Combined Decision
 
@@ -3832,7 +3832,7 @@ Build a checklist around this situation: a small carry bag stayed with the drive
 
 ### 958. Bike Taxi Versus Bus Monsoon Commute
 
-Build a simple daily habit: Compare bus and bike taxi in monsoon from [origin] to [destination], covering waterlogging, wet clothes, waiting shelter and arrival time spread. Watch footpath access at the drop point. Please output a packing list, route notes, and an arrival buffer that feels realistic.
+Compare bus and bike taxi in monsoon from [origin] to [destination], covering waterlogging, wet clothes, waiting shelter and arrival time spread. Output a rain-day decision chart keyed to rainfall intensity and road conditions on my route.
 
 ### 959. Avoiding Distracted Riding Habits
 
@@ -3852,7 +3852,7 @@ Create a step list for this bike-taxi situation: a folder with office papers was
 
 ### 963. Cab Versus Metro Interview Day
 
-Plan this carefully: Compare cab, metro plus bike taxi and direct bike taxi for an interview at [venue], scoring calmness, outfit protection and early arrival. Keep phone charged and share live location. Please output a timed checklist, key risks, and one backup move if the first rider cancels.
+Compare cab, metro plus bike taxi and direct bike taxi for an interview at [venue], scoring calmness, outfit protection and early arrival. Output a ranked shortlist with the latest safe departure time for each option.
 
 ### 964. Weather Forecast Shift Planning
 
@@ -3952,7 +3952,7 @@ Create text for a script when my lunch bag was left behind when I got down at th
 
 ### 988. Walking Versus Bike Taxi Temple Visit
 
-Think like a local commuter: Compare walking and bike taxi for a temple visit to [temple], considering footwear, crowd, prasad carry and peaceful arrival. Choose a visible, shaded waiting spot nearby. Please output departure steps, what to carry, and a short message to send if delayed.
+Compare walking and bike taxi for a temple visit to [temple], considering footwear, crowd, prasad carry and peaceful arrival. Output a short recommendation covering where to remove footwear and how to keep offerings upright.
 
 ### 989. Seasonal Bike Preparation Calendar
 
@@ -3988,7 +3988,7 @@ If my rider and I witness an accident near [junction name], I want to help respo
 
 ### 997. Shopping Bag Left Behind
 
-Write a checklist for the moment when a shopping bag with clothes stayed on the bike after market drop. Check the drop location and my own bag again before assuming the driver has it. Include [ride date and time] and [pickup area], keep it polite, and end with one clear request.
+Write a checklist for the moment when a shopping bag with clothes stayed on the bike after market drop. Include [ride date and time] and [pickup area], describe the bag contents briefly, and arrange a safe public handover point.
 
 ### 998. Bike Taxi Versus Metro Monthly Pass Value
 
