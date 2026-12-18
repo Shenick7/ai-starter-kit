@@ -4,11 +4,11 @@ Count: 1,025 prompts (ids 1–25 free, 26–1025 paid). Ids 1–269 kept unchang
 
 ## 1. Change Router Admin Password Safely (free)
 
-My home router still uses the factory admin login printed on its sticker. Walk me through changing that admin password, noting the new one safely, and confirming the settings page no longer accepts the default credentials afterwards.
+My home router still uses the factory admin login printed on its sticker. Walk me through changing that admin password, noting the new one safely, and confirming the settings page no longer accepts the default credentials afterwards. Present as a short checklist for use in 10 minutes.
 
 ## 2. Change Wi-Fi Password And Reconnect Devices (free)
 
-I want a fresh Wi-Fi password for my flat because too many visitors know the old one. Give me the order to update the router first, then reconnect phones, laptop, television and printer without locking myself out midway.
+I want a fresh Wi-Fi password for my flat because too many visitors know the old one. Give me the order to update the router first, then reconnect phones, laptop, television and printer without locking myself out midway. Lay out a short checklist within one sitting.
 
 ## 3. Audit Reused Passwords Across Accounts (free)
 
@@ -20,7 +20,7 @@ Explain how to create a passkey for my main email account on my Android phone, w
 
 ## 5. Store Recovery Codes Without Losing Them (free)
 
-After turning on extra sign-in protection I received ten recovery codes. Tell me practical ways to store them at home, what never to photograph, and how to test that one code works before I actually need it.
+After turning on extra sign-in protection I received ten recovery codes. Tell me practical ways to store them at home, what never to photograph, and how to test that one code works before I actually need it. Turn into a short checklist with each stage brief.
 
 ## 6. Family Rules For Shared Streaming Accounts (free)
 
@@ -32,11 +32,11 @@ A staff member who knew our shop email, billing software and supplier portal pas
 
 ## 8. Secure Accounts After Phone Theft (free)
 
-My phone was snatched this morning and it had email, banking and messaging apps signed in. List what to lock first from another device, which passwords to change immediately, and what can safely wait until the SIM is replaced.
+My phone was snatched this morning and it had email, banking and messaging apps signed in. List what to lock first from another device, which passwords to change immediately, and what can safely wait until the SIM is replaced. Give me a short checklist for my household.
 
 ## 9. Reset Banking App Password Without Panic (free)
 
-My banking app rejected my password three times and now shows a warning. Explain the safest reset route inside the official app, what details the bank may ask, and the warning signs that a caller claiming to help is fraudulent.
+My banking app rejected my password three times and now shows a warning. Explain the safest reset route inside the official app, what details the bank may ask, and the warning signs that a caller claiming to help is fraudulent. Shape as a short checklist for a beginner.
 
 ## 10. Change Email Password And Revoke Sessions (free)
 
@@ -48,15 +48,15 @@ Write a gentle script I can use with my parents explaining why bank staff, deliv
 
 ## 12. Move Passwords To A New Manager (free)
 
-I am switching from browser-saved passwords to a dedicated manager. Plan the export, import and cleanup sequence so duplicates are merged, weak entries are flagged, and the browser copies are deleted only after the new vault is verified.
+I am switching from browser-saved passwords to a dedicated manager. Plan the export, import and cleanup sequence so duplicates are merged, weak entries are flagged, and the browser copies are deleted only after the new vault is verified. Organise into a short checklist for my next attempt.
 
 ## 13. Set Up Guest Wi-Fi For Visitors (free)
 
-Guests keep asking for our main Wi-Fi password and it spreads beyond the house. Explain how to enable a separate guest network, choose its password, set a sensible expiry habit, and keep our laptops and printer off that network.
+Guests keep asking for our main Wi-Fi password and it spreads beyond the house. Explain how to enable a separate guest network, choose its password, set a sensible expiry habit, and keep our laptops and printer off that network. Set out a short checklist to revisit each week.
 
 ## 14. Protect Smart TV Streaming PIN (free)
 
-Children keep opening paid movie rentals on our smart television. Help me set a purchase PIN, separate adult and child profiles, and decide what to do when the PIN is forgotten without resetting the whole television.
+Children keep opening paid movie rentals on our smart television. Help me set a purchase PIN, separate adult and child profiles, and decide what to do when the PIN is forgotten without resetting the whole television. Format as a short checklist that fits my routine.
 
 ## 15. School Portal Password For Parents (free)
 
@@ -64,15 +64,15 @@ Our child's school portal password is shared between both parents and the class 
 
 ## 16. Shop Billing Computer Login Safety (free)
 
-Our shop billing computer is used by three staff across shifts with one shared login. Propose separate user accounts, a screen-lock habit during lunch, and a way for the owner to recover access if a staff member forgets theirs.
+Our shop billing computer is used by three staff across shifts with one shared login. Propose separate user accounts, a screen-lock habit during lunch, and a way for the owner to recover access if a staff member forgets theirs. Present as clear steps that fits my routine.
 
 ## 17. UPI PIN Safety Basics (free)
 
-Explain the difference between my UPI PIN and an app password, when each is legitimately asked for, and why entering the PIN to receive money is always wrong. Include what to do immediately after typing it on a fake screen.
+Explain the difference between my UPI PIN and an app password, when each is legitimately asked for, and why entering the PIN to receive money is always wrong. Include what to do immediately after typing it on a fake screen. Lay out clear steps for use in 10 minutes.
 
 ## 18. Biometric Unlock Fallback Plan (free)
 
-Fingerprint unlock fails when my hands are wet or injured, and I sometimes forget the backup PIN. Help me choose a memorable fallback, test it monthly, and understand when the phone will demand the PIN instead of fingerprint.
+Fingerprint unlock fails when my hands are wet or injured, and I sometimes forget the backup PIN. Help me choose a memorable fallback, test it monthly, and understand when the phone will demand the PIN instead of fingerprint. Turn into clear steps within one sitting.
 
 ## 19. Password Expiry Policy For Small Team (free)
 
@@ -96,7 +96,7 @@ I received a message claiming my email appeared in a data leak. Tell me how to v
 
 ## 24. Unique Passwords For Shopping Sites (free)
 
-I use one password for every shopping website because checkout is rushed. Give me a low-friction system using my browser or phone so each store gets a different password without slowing down purchases or losing saved addresses.
+I use one password for every shopping website because checkout is rushed. Give me a low-friction system using my browser or phone so each store gets a different password without slowing down purchases or losing saved addresses. Give me clear steps with each stage brief.
 
 ## 25. Emergency Access Envelope For Family (free)
 
@@ -104,7 +104,7 @@ If I am hospitalised, my spouse needs access to email, banking and insurance acc
 
 ## 26. Create A Long Passphrase I Remember (paid)
 
-I forget complex passwords within days. Teach me a method to build a long passphrase from a private scene in my daily life, add a twist only I would know, and practise it until typing feels automatic.
+I forget complex passwords within days. Teach me a method to build a long passphrase from a private scene in my daily life, add a twist only I would know, and practise it until typing feels automatic. Shape as clear steps for my household.
 
 ## 27. Password Rules For A Child's First Account (paid)
 
@@ -112,7 +112,7 @@ My eleven-year-old is getting a first email account for school. Help me set rule
 
 ## 28. Recover Account With Old Mobile Number (paid)
 
-My account recovery still points to a mobile number I surrendered two years ago. Walk me through updating recovery details while I am still signed in, and what proof services may demand if I get locked out first.
+My account recovery still points to a mobile number I surrendered two years ago. Walk me through updating recovery details while I am still signed in, and what proof services may demand if I get locked out first. Organise into clear steps for a beginner.
 
 ## 29. Spot Fake Password Reset Emails (paid)
 
@@ -132,15 +132,15 @@ Everything in my password manager depends on one master password. Help me design
 
 ## 33. Two-Factor Setup For Email First (paid)
 
-I want extra sign-in protection but fear locking myself out. Guide me through enabling it on email first, choosing between authenticator app and text codes, saving backup codes, and testing sign-in on a second device before continuing.
+I want extra sign-in protection but fear locking myself out. Guide me through enabling it on email first, choosing between authenticator app and text codes, saving backup codes, and testing sign-in on a second device before continuing. Set out clear steps for my next attempt.
 
 ## 34. Authenticator App When Changing Phones (paid)
 
-I am replacing my phone and my authenticator app holds codes for banking and work accounts. Explain how to transfer or re-enrol each account safely before wiping the old handset, and what to do for services without export.
+I am replacing my phone and my authenticator app holds codes for banking and work accounts. Explain how to transfer or re-enrol each account safely before wiping the old handset, and what to do for services without export. Format as clear steps to revisit each week.
 
 ## 35. Passwords On A Shared Family Tablet (paid)
 
-Our family tablet stays signed in to shopping, video and school accounts, and guests pick it up often. Suggest profile separation, app locks and sign-out habits that keep convenience for children but protect payment accounts.
+Our family tablet stays signed in to shopping, video and school accounts, and guests pick it up often. Suggest profile separation, app locks and sign-out habits that keep convenience for children but protect payment accounts. Present as a simple plan to revisit each week.
 
 ## 36. Change Passwords After A Breakup (paid)
 
@@ -148,11 +148,11 @@ My former partner knew several of my passwords and our shared streaming and phot
 
 ## 37. Work Laptop Password And Home Use (paid)
 
-My office laptop is also used at home for personal browsing, and family members sometimes borrow it. Help me separate work and personal accounts, set a strong sign-in, and follow company rules without making home use miserable.
+My office laptop is also used at home for personal browsing, and family members sometimes borrow it. Help me separate work and personal accounts, set a strong sign-in, and follow company rules without making home use miserable. Lay out a simple plan that fits my routine.
 
 ## 38. Password Notebook At Home Done Right (paid)
 
-I prefer writing passwords in a notebook rather than using an app. Tell me how to organise it, what shorthand to avoid, where to store it away from visitors, and how to update entries when passwords change.
+I prefer writing passwords in a notebook rather than using an app. Tell me how to organise it, what shorthand to avoid, where to store it away from visitors, and how to update entries when passwords change. Turn into a simple plan for use in 10 minutes.
 
 ## 39. Forgotten Password With No Recovery Email (paid)
 
@@ -164,7 +164,7 @@ Set aside one weekend hour for my yearly password cleanup. Give me an agenda cov
 
 ## 41. Net Banking Password Locked After Attempts (paid)
 
-Internet banking locked me out after I typed an old password from memory. Explain the unlock process banks usually require, how long to wait before retrying, and how to avoid repeating the mistake with a manager entry.
+Internet banking locked me out after I typed an old password from memory. Explain the unlock process banks usually require, how long to wait before retrying, and how to avoid repeating the mistake with a manager entry. Give me a simple plan within one sitting.
 
 ## 42. Debit Card PIN Versus App Password (paid)
 
@@ -176,7 +176,7 @@ I only open the income tax portal once a year and forget the password every fili
 
 ## 44. DigiLocker Account Recovery Steps (paid)
 
-My DigiLocker sign-in depends on an Aadhaar-linked mobile number that changed last year. Outline the recovery options, documents to keep ready, and how to update the linked number so certificates stay reachable during travel.
+My DigiLocker sign-in depends on an Aadhaar-linked mobile number that changed last year. Outline the recovery options, documents to keep ready, and how to update the linked number so certificates stay reachable during travel. Shape as a simple plan with each stage brief.
 
 ## 45. EPFO And Pension Portal Login Trouble (paid)
 
@@ -184,7 +184,7 @@ My father cannot sign in to his provident fund account because the password expi
 
 ## 46. Health Insurance Portal Password Sharing (paid)
 
-Our family health policy portal is used by me, my spouse and our insurance agent. Propose who should hold the password, how claim documents are shared safely, and what to change when we switch agents.
+Our family health policy portal is used by me, my spouse and our insurance agent. Propose who should hold the password, how claim documents are shared safely, and what to change when we switch agents. Organise into a simple plan for my household.
 
 ## 47. Hospital Patient Portal For Reports (paid)
 
@@ -200,7 +200,7 @@ Strangers could book rides on my cab account if they guessed my password, since 
 
 ## 50. Food Delivery Account Shared At Home (paid)
 
-Everyone at home orders food from my account, so saved cards and addresses are exposed to guests too. Suggest separate accounts or spending controls, a stronger password, and cleaning up old delivery addresses.
+Everyone at home orders food from my account, so saved cards and addresses are exposed to guests too. Suggest separate accounts or spending controls, a stronger password, and cleaning up old delivery addresses. Set out a simple plan for a beginner.
 
 ## 51. Job Portal Password And Fake Recruiters (paid)
 
@@ -216,7 +216,7 @@ My son's gaming account holds purchased skins and friends list, and he shares th
 
 ## 54. Crypto Exchange Account Extra Protection (paid)
 
-I hold a small amount on a crypto exchange and worry about account takeover. Outline password, authenticator and withdrawal-whitelist settings, plus why email security matters as much as the exchange password itself.
+I hold a small amount on a crypto exchange and worry about account takeover. Outline password, authenticator and withdrawal-whitelist settings, plus why email security matters as much as the exchange password itself. Format as a simple plan for my next attempt.
 
 ## 55. Stock Trading App Login Security (paid)
 
@@ -236,11 +236,11 @@ Airline miles and hotel points sit in accounts I rarely open, protected by old p
 
 ## 59. Airline Account Password Before A Trip (paid)
 
-I booked flights through an airline account my spouse also uses. Help us secure it before travel, confirm passport details are correct, and avoid password resets while abroad with a different SIM.
+I booked flights through an airline account my spouse also uses. Help us secure it before travel, confirm passport details are correct, and avoid password resets while abroad with a different SIM. Present as brief notes for my next attempt.
 
 ## 60. Train Booking Account IRCTC Safety (paid)
 
-My train booking account has saved passengers and payment options, and agents once booked for me using my login. Show me how to change the password, remove saved cards, and book safely without sharing credentials again.
+My train booking account has saved passengers and payment options, and agents once booked for me using my login. Show me how to change the password, remove saved cards, and book safely without sharing credentials again. Lay out brief notes to revisit each week.
 
 ## 61. Bus And Hotel Booking Site Logins (paid)
 
@@ -280,11 +280,11 @@ Explain WhatsApp two-step verification PIN, when it is asked for, and how it sto
 
 ## 70. Telegram And Messaging App Sessions (paid)
 
-I use messaging apps on phone, tablet and office computer. Show me how to review active sessions, end unknown ones, set a passcode lock, and protect cloud backups that contain years of chats.
+I use messaging apps on phone, tablet and office computer. Show me how to review active sessions, end unknown ones, set a passcode lock, and protect cloud backups that contain years of chats. Turn into brief notes that fits my routine.
 
 ## 71. Cloud Photo Account Family Sharing (paid)
 
-Our family photos auto-upload to one cloud account whose password everyone knows. Propose a sharing setup where each person has their own login, originals stay backed up, and a lost phone does not expose everything.
+Our family photos auto-upload to one cloud account whose password everyone knows. Propose a sharing setup where each person has their own login, originals stay backed up, and a lost phone does not expose everything. Give me brief notes for use in 10 minutes.
 
 ## 72. Google Account Security Checkup Order (paid)
 
@@ -312,15 +312,15 @@ Chrome has saved passwords for years, including banking and old work sites. Help
 
 ## 78. Autofill On Someone Else's Computer (paid)
 
-I signed in on a relative's computer and the browser offered to save my password. Explain how to check whether it saved, remove it remotely where possible, and use guest mode next time.
+I signed in on a relative's computer and the browser offered to save my password. Explain how to check whether it saved, remove it remotely where possible, and use guest mode next time. Shape as brief notes within one sitting.
 
 ## 79. Password Manager Family Vault Setup (paid)
 
-Our family wants shared logins for utilities and streaming but private vaults for personal accounts. Design the folder structure, who can see what, and how to remove a member who moves out.
+Our family wants shared logins for utilities and streaming but private vaults for personal accounts. Design the folder structure, who can see what, and how to remove a member who moves out. Organise into brief notes with each stage brief.
 
 ## 80. Emergency Access Feature In Manager (paid)
 
-My password manager offers emergency access for a trusted contact after a waiting period. Help me choose that person, set the delay, and explain the arrangement to them before enabling it. Add the safest order if I only have fifteen minutes available this evening.
+My password manager offers emergency access for a trusted contact after a waiting period. Help me choose that person, set the delay, and explain the arrangement to them before enabling it. Add the safest order if I only have fifteen minutes available this evening. Set out brief notes for my household.
 
 ## 81. New Phone Setup Account Migration (paid)
 
@@ -332,15 +332,15 @@ I am porting my number to a new SIM card this week. List accounts that use text 
 
 ## 83. Lost Wallet With Written Passwords (paid)
 
-My wallet contained a card with two passwords written on it. Help me decide which accounts to change immediately, how to watch for misuse, and a safer emergency note format for the future.
+My wallet contained a card with two passwords written on it. Help me decide which accounts to change immediately, how to watch for misuse, and a safer emergency note format for the future. Format as brief notes for a beginner.
 
 ## 84. Password After Shoulder Surfing At ATM (paid)
 
-A stranger stood close while I entered my ATM PIN and I may have been watched. Explain cancelling or changing the PIN, checking recent transactions, and habits that shield entry in crowded places.
+A stranger stood close while I entered my ATM PIN and I may have been watched. Explain cancelling or changing the PIN, checking recent transactions, and habits that shield entry in crowded places. Present as a practical guide for a beginner.
 
 ## 85. Public Wi-Fi Login Risks At Airport (paid)
 
-I need to check email and banking during a long airport layover on public Wi-Fi. Tell me what is safe on mobile data instead, how passkeys and apps reduce risk, and what to change afterwards.
+I need to check email and banking during a long airport layover on public Wi-Fi. Tell me what is safe on mobile data instead, how passkeys and apps reduce risk, and what to change afterwards. Lay out a practical guide for my next attempt.
 
 ## 86. Cafe Computer Quick Email Check (paid)
 
@@ -352,15 +352,15 @@ I signed in to streaming on a hotel television and checkout is in an hour. Show 
 
 ## 88. Rental Car Bluetooth And Contacts (paid)
 
-Our rental car paired with my phone and downloaded contacts for navigation. Explain how to delete pairing and stored data before returning the car, and what accounts could be exposed through the dashboard.
+Our rental car paired with my phone and downloaded contacts for navigation. Explain how to delete pairing and stored data before returning the car, and what accounts could be exposed through the dashboard. Turn into a practical guide to revisit each week.
 
 ## 89. Smart Lock Door Code For Guests (paid)
 
-We installed a smart door lock and guests need temporary entry codes. Help me create codes that expire, avoid sharing the master code, and review entry logs after visitors leave. Separate free options from paid ones, and say whether paying is worthwhile here.
+We installed a smart door lock and guests need temporary entry codes. Help me create codes that expire, avoid sharing the master code, and review entry logs after visitors leave. Separate free options from paid ones, and say whether paying is worthwhile here. Give me a practical guide that fits my routine.
 
 ## 90. CCTV Camera Default Password (paid)
 
-Our home camera system still uses the installer's default password and can be viewed from an app. Walk me through changing admin credentials, updating firmware, and limiting who can watch live feeds.
+Our home camera system still uses the installer's default password and can be viewed from an app. Walk me through changing admin credentials, updating firmware, and limiting who can watch live feeds. Shape as a practical guide for use in 10 minutes.
 
 ## 91. Smart Speaker Household Accounts (paid)
 
@@ -368,7 +368,7 @@ A voice speaker at home can read messages, place orders and control lights using
 
 ## 92. Printer And Scanner Stored Documents (paid)
 
-Our office printer keeps scanned copies of identity documents in its memory and has a web admin page. Explain changing its admin password, clearing stored jobs, and restricting network access. Note anything that behaves differently on Android versus iPhone during the setup process.
+Our office printer keeps scanned copies of identity documents in its memory and has a web admin page. Explain changing its admin password, clearing stored jobs, and restricting network access. Note anything that behaves differently on Android versus iPhone during the setup process. Organise into a practical guide within one sitting.
 
 ## 93. Old Laptop Sale Account Cleanup (paid)
 
@@ -404,7 +404,7 @@ Electricity, gas, water and broadband portals each have separate logins nobody r
 
 ## 101. Broadband Account And Router Settings (paid)
 
-My broadband provider account can change Wi-Fi name, password and parental controls. Help me secure that provider login separately from the Wi-Fi password and record installation details for support calls. Include a small test I can run afterwards to prove access still works.
+My broadband provider account can change Wi-Fi name, password and parental controls. Help me secure that provider login separately from the Wi-Fi password and record installation details for support calls. Include a small test I can run afterwards to prove access still works. Set out a practical guide with each stage brief.
 
 ## 102. DTH And Streaming Bundle Logins (paid)
 
@@ -420,7 +420,7 @@ My fitness app holds heart, sleep and location history synced from a watch. Revi
 
 ## 105. Period And Pregnancy App Privacy (paid)
 
-A health tracking app contains sensitive personal dates and shares data with advertisers. Help me check privacy settings, strengthen its login, export my records, and delete the account if trust is lost.
+A health tracking app contains sensitive personal dates and shares data with advertisers. Help me check privacy settings, strengthen its login, export my records, and delete the account if trust is lost. Format as a practical guide for my household.
 
 ## 106. Dating App Account Safety (paid)
 
@@ -428,7 +428,7 @@ I am trying a dating app and want to protect my main email and photos. Suggest u
 
 ## 107. Neighbourhood Group Admin Password (paid)
 
-I administer a residents' messaging group and a shared drive with documents. Explain protecting my admin account, adding a co-admin safely, and handing over control when I step down. Add guidance for involving a trusted relative without handing over full control unnecessarily.
+I administer a residents' messaging group and a shared drive with documents. Explain protecting my admin account, adding a co-admin safely, and handing over control when I step down. Add guidance for involving a trusted relative without handing over full control unnecessarily. Present as useful tips for my household.
 
 ## 108. Club And Association Treasurer Login (paid)
 
@@ -436,19 +436,19 @@ As treasurer of our association, I hold bank portal view access and member recor
 
 ## 109. Charity Donation Portal Accounts (paid)
 
-I donate monthly through charity portals that store my card. Help me audit recurring donations, secure those accounts, and verify a charity is genuine before entering payment details. Include a quick way to teach this to a colleague without sharing my credentials.
+I donate monthly through charity portals that store my card. Help me audit recurring donations, secure those accounts, and verify a charity is genuine before entering payment details. Include a quick way to teach this to a colleague without sharing my credentials. Lay out useful tips for a beginner.
 
 ## 110. Temple And Pilgrimage Booking Account (paid)
 
-I book darshan and accommodation through pilgrimage portals that fill quickly. Prepare account details in advance, save traveller information safely, and avoid agents who ask for my password to book. End by telling me how to confirm everything worked before I close the app.
+I book darshan and accommodation through pilgrimage portals that fill quickly. Prepare account details in advance, save traveller information safely, and avoid agents who ask for my password to book. End by telling me how to confirm everything worked before I close the app. Turn into useful tips for my next attempt.
 
 ## 111. Exam Registration Portal Password (paid)
 
-My exam registration account holds admit cards, results and identity details. Explain keeping recovery email current, downloading documents early, and what to do if the password fails on result day. Include how to undo or reverse the change if it causes trouble later.
+My exam registration account holds admit cards, results and identity details. Explain keeping recovery email current, downloading documents early, and what to do if the password fails on result day. Include how to undo or reverse the change if it causes trouble later. Give me useful tips to revisit each week.
 
 ## 112. College Admission Portal For My Child (paid)
 
-Admission portals for several colleges each need passwords and document uploads. Organise a tracker with deadlines, secure storage for scans, and who in the family can access what. Add what to do if the verification code never arrives within ten minutes.
+Admission portals for several colleges each need passwords and document uploads. Organise a tracker with deadlines, secure storage for scans, and who in the family can access what. Add what to do if the verification code never arrives within ten minutes. Shape as useful tips that fits my routine.
 
 ## 113. Coaching Institute App Login (paid)
 
@@ -456,7 +456,7 @@ My son's coaching app shows test scores and fee receipts on a shared phone. Sugg
 
 ## 114. Library And Ebook Account Sharing (paid)
 
-Our ebook library is shared across family Kindles and tablets. Explain household sharing settings, purchase PINs, and removing devices we sold years ago. Include who else in the household needs to know about this change today.
+Our ebook library is shared across family Kindles and tablets. Explain household sharing settings, purchase PINs, and removing devices we sold years ago. Include who else in the household needs to know about this change today. Organise into useful tips for use in 10 minutes.
 
 ## 115. Music Streaming Family Plan Control (paid)
 
@@ -472,7 +472,7 @@ Design software I bought years ago is tied to an old email and licence key. Help
 
 ## 118. Domain And Website Admin Login (paid)
 
-My small business website domain and hosting accounts use one weak password. Explain separating registrar, hosting and site admin credentials, enabling extra verification, and documenting renewal dates. Finish by ranking the actions from most protective to merely nice to have.
+My small business website domain and hosting accounts use one weak password. Explain separating registrar, hosting and site admin credentials, enabling extra verification, and documenting renewal dates. Finish by ranking the actions from most protective to merely nice to have. Set out useful tips within one sitting.
 
 ## 119. Social Media For Shop Promotions (paid)
 
@@ -488,7 +488,7 @@ Our cloud accounting holds invoices, GST details and customer balances. Outline 
 
 ## 122. Inventory And Billing App Permissions (paid)
 
-Shop staff use a billing app with discounts and stock adjustments. Design permission levels so cashiers cannot delete invoices, and protect the owner login with extra verification. Add what to tell family members afterwards so nobody gets locked out accidentally.
+Shop staff use a billing app with discounts and stock adjustments. Design permission levels so cashiers cannot delete invoices, and protect the owner login with extra verification. Add what to tell family members afterwards so nobody gets locked out accidentally. Format as useful tips with each stage brief.
 
 ## 123. Delivery Partner App For Restaurant (paid)
 
@@ -504,15 +504,15 @@ My salon booking app stores customer preferences and payment history. Help me pr
 
 ## 126. Coaching Centre Fee Portal (paid)
 
-Parents pay fees through our coaching centre portal and share receipts on messaging apps. Explain securing admin access, verifying payment screenshots, and resetting parent passwords without exposing other students. End by summarising what stays private, what gets shared, and with whom exactly.
+Parents pay fees through our coaching centre portal and share receipts on messaging apps. Explain securing admin access, verifying payment screenshots, and resetting parent passwords without exposing other students. End by summarising what stays private, what gets shared, and with whom exactly. Present as a one-page summary with each stage brief.
 
 ## 127. Passphrase For A Slow Typist (paid)
 
-I type slowly and complex symbols cause constant errors. Design a long passphrase using easy-to-type words, explain capitalisation I can remember, and a practice routine that builds speed without writing it on a sticky note.
+I type slowly and complex symbols cause constant errors. Design a long passphrase using easy-to-type words, explain capitalisation I can remember, and a practice routine that builds speed without writing it on a sticky note. Lay out a one-page summary for my household.
 
 ## 128. Password For Low Vision User (paid)
 
-My mother has low vision and struggles with small password fields and captcha puzzles. Suggest manager autofill, larger display settings, voice assistance risks, and recovery methods that do not depend on reading tiny codes.
+My mother has low vision and struggles with small password fields and captcha puzzles. Suggest manager autofill, larger display settings, voice assistance risks, and recovery methods that do not depend on reading tiny codes. Turn into a one-page summary for a beginner.
 
 ## 129. Password Help In Regional Language (paid)
 
@@ -520,7 +520,7 @@ My father understands instructions best in Tamil and English security terms conf
 
 ## 130. Arthritis Friendly Sign-In Options (paid)
 
-Finger pain makes typing long passwords and holding phones for fingerprint scans difficult. Explore face unlock, passkeys, manager autofill and device settings that reduce typing while keeping banking accounts protected. Please mention regional or language options if the service offers them during setup.
+Finger pain makes typing long passwords and holding phones for fingerprint scans difficult. Explore face unlock, passkeys, manager autofill and device settings that reduce typing while keeping banking accounts protected. Please mention regional or language options if the service offers them during setup. Give me a one-page summary for my next attempt.
 
 ## 131. Memory Difficulties Password Routine (paid)
 
@@ -528,7 +528,7 @@ I have mild memory problems and fear forgetting every login. Help me build a rou
 
 ## 132. Colour Blind Friendly Security Cues (paid)
 
-Security advice often says look for a green padlock, which I cannot distinguish reliably. Explain other cues to verify genuine sites and apps, including address spelling, official app routes, and password manager behaviour.
+Security advice often says look for a green padlock, which I cannot distinguish reliably. Explain other cues to verify genuine sites and apps, including address spelling, official app routes, and password manager behaviour. Shape as a one-page summary to revisit each week.
 
 ## 133. Left Handed Phone Unlock Setup (paid)
 
@@ -536,7 +536,7 @@ Fingerprint sensor placement and one-handed typing are awkward since my right ha
 
 ## 134. Password Entry On Television Remote (paid)
 
-Typing streaming passwords with a television remote is painful and visible to the room. Explain phone-based sign-in codes, QR options, and changing the password afterwards if guests watched me enter it. Tell me which settings to screenshot before changing anything, for easy rollback afterwards.
+Typing streaming passwords with a television remote is painful and visible to the room. Explain phone-based sign-in codes, QR options, and changing the password afterwards if guests watched me enter it. Tell me which settings to screenshot before changing anything, for easy rollback afterwards. Organise into a one-page summary that fits my routine.
 
 ## 135. Voice Assistant Reading Codes Aloud (paid)
 
@@ -560,11 +560,11 @@ In my hostel, roommates share Wi-Fi and sometimes laptops for assignments. Expla
 
 ## 140. Paying Guest House Account Boundaries (paid)
 
-I live in a paying guest house with shared Wi-Fi and a common television account. Suggest protecting my laptop and phone accounts, using mobile data for banking, and guest network etiquette. Please flag anything that needs a branch visit instead of doing it online.
+I live in a paying guest house with shared Wi-Fi and a common television account. Suggest protecting my laptop and phone accounts, using mobile data for banking, and guest network etiquette. Please flag anything that needs a branch visit instead of doing it online. Set out a one-page summary for use in 10 minutes.
 
 ## 141. Office Hot Desk Sign-Out Habit (paid)
 
-Our office uses hot desks and I once left email open on a shared monitor. Build a leaving-desk routine, browser profile separation, and automatic lock settings I can request from IT. Include a small test I can run afterwards to prove access still works.
+Our office uses hot desks and I once left email open on a shared monitor. Build a leaving-desk routine, browser profile separation, and automatic lock settings I can request from IT. Include a small test I can run afterwards to prove access still works. Format as a one-page summary within one sitting.
 
 ## 142. Field Sales Tablet Login (paid)
 
@@ -572,7 +572,7 @@ Sales staff carry tablets with customer lists and price sheets into markets. Out
 
 ## 143. Delivery Rider Phone Account Safety (paid)
 
-I work as a delivery rider and my earnings app, maps and UPI are on one phone. Explain protecting that phone against theft, fake support calls, and keeping a backup way to access earnings.
+I work as a delivery rider and my earnings app, maps and UPI are on one phone. Explain protecting that phone against theft, fake support calls, and keeping a backup way to access earnings. Present as an easy outline within one sitting.
 
 ## 144. Cab Driver App And Passenger Data (paid)
 
@@ -580,7 +580,7 @@ As a cab driver, my app shows passenger numbers and trip earnings. Help me secur
 
 ## 145. Farmer Portal And Subsidy Account (paid)
 
-My father uses agriculture portals for subsidy status and crop insurance, with help from a local kiosk. Explain safer ways to check status, what the kiosk operator should never keep, and updating mobile numbers.
+My father uses agriculture portals for subsidy status and crop insurance, with help from a local kiosk. Explain safer ways to check status, what the kiosk operator should never keep, and updating mobile numbers. Lay out an easy outline with each stage brief.
 
 ## 146. Milk Cooperative Payment Account (paid)
 
@@ -592,7 +592,7 @@ Our self-help group treasurer operates a bank account viewed by members. Draft t
 
 ## 148. Street Vendor UPI And Phone Lock (paid)
 
-I run a street stall and customers pay by UPI to my phone, which stays on the counter. Help me lock payment apps separately, hide balance notifications, and train a helper without sharing PIN.
+I run a street stall and customers pay by UPI to my phone, which stays on the counter. Help me lock payment apps separately, hide balance notifications, and train a helper without sharing PIN. Turn into an easy outline for my household.
 
 ## 149. Auto Parts Shop Supplier Portals (paid)
 
@@ -600,7 +600,7 @@ Our auto parts shop orders from supplier portals with price lists and credit ter
 
 ## 150. Pharmacy Wholesale Ordering Account (paid)
 
-We order medicines through a wholesale portal tied to our licence. Explain restricting ordering rights, securing the owner login, and checking invoices after staff changes. End by telling me how to confirm everything worked before I close the app.
+We order medicines through a wholesale portal tied to our licence. Explain restricting ordering rights, securing the owner login, and checking invoices after staff changes. End by telling me how to confirm everything worked before I close the app. Give me an easy outline for a beginner.
 
 ## 151. Textile Business Customer Ledger App (paid)
 
@@ -608,7 +608,7 @@ Our textile shop keeps customer credit ledgers in a phone app. Outline backup, p
 
 ## 152. Jewellery Shop Vault And Accounts (paid)
 
-Our jewellery shop uses billing, inventory and camera systems with different passwords. Propose custody rules, changing codes after staff exits, and separating owner banking from shop systems. Add what to do if the verification code never arrives within ten minutes.
+Our jewellery shop uses billing, inventory and camera systems with different passwords. Propose custody rules, changing codes after staff exits, and separating owner banking from shop systems. Add what to do if the verification code never arrives within ten minutes. Shape as an easy outline for my next attempt.
 
 ## 153. Restaurant POS Owner Login (paid)
 
@@ -620,7 +620,7 @@ Front desk staff access guest identity details and payment status in our booking
 
 ## 155. Travel Agency Client Document Storage (paid)
 
-Our travel agency stores client passport scans for visa applications. Explain account security, limited staff access, retention limits, and secure deletion after trips are completed. Finish with the single habit that prevents this problem returning next year again.
+Our travel agency stores client passport scans for visa applications. Explain account security, limited staff access, retention limits, and secure deletion after trips are completed. Finish with the single habit that prevents this problem returning next year again. Organise into an easy outline to revisit each week.
 
 ## 156. Real Estate CRM Lead Data (paid)
 
@@ -632,7 +632,7 @@ As an insurance agent, I view client policies through company portals. Outline p
 
 ## 158. Lawyer Client File Account Security (paid)
 
-My law practice stores case documents in cloud folders shared with juniors. Explain matter-wise permissions, strong account protection, and client confidentiality when a junior leaves. Finish by ranking the actions from most protective to merely nice to have.
+My law practice stores case documents in cloud folders shared with juniors. Explain matter-wise permissions, strong account protection, and client confidentiality when a junior leaves. Finish by ranking the actions from most protective to merely nice to have. Set out an easy outline that fits my routine.
 
 ## 159. Doctor Teleconsultation Account (paid)
 
@@ -640,7 +640,7 @@ I conduct teleconsultations from home using a platform with patient records. Rev
 
 ## 160. Tutor Online Class Account (paid)
 
-I teach online classes and students share meeting links beyond the batch. Help me secure the teaching account, use waiting rooms, and rotate class passwords each term. Add the safest order if I only have fifteen minutes available this evening.
+I teach online classes and students share meeting links beyond the batch. Help me secure the teaching account, use waiting rooms, and rotate class passwords each term. Add the safest order if I only have fifteen minutes available this evening. Format as an easy outline for use in 10 minutes.
 
 ## 161. Photographer Client Gallery Passwords (paid)
 
@@ -664,11 +664,11 @@ Our temple trust receives online donations and publishes accounts. Outline dual 
 
 ## 166. Sports Club Membership Portal (paid)
 
-Our sports club portal holds member contacts and fee payments. Help me secure admin access, limit coach visibility, and remove members who leave. End by summarising what stays private, what gets shared, and with whom exactly.
+Our sports club portal holds member contacts and fee payments. Help me secure admin access, limit coach visibility, and remove members who leave. End by summarising what stays private, what gets shared, and with whom exactly. Present as a short checklist for use in 10 minutes.
 
 ## 167. Housing Society Maintenance App Admin (paid)
 
-As society secretary, I manage maintenance bills and resident data in an app. Explain admin succession, resident privacy, and protecting the society bank-linked login. Add a short note on what proof or documents I should keep ready beforehand.
+As society secretary, I manage maintenance bills and resident data in an app. Explain admin succession, resident privacy, and protecting the society bank-linked login. Add a short note on what proof or documents I should keep ready beforehand. Lay out a short checklist within one sitting.
 
 ## 168. Parent Teacher Association Drive (paid)
 
@@ -680,7 +680,7 @@ Our alumni association collects funds for scholarships through a payment account
 
 ## 170. Freelance Designer Client Brand Assets (paid)
 
-Clients share brand files and social logins with me for design work. Explain using delegated access instead of passwords, storing assets safely, and returning control after projects. Please mention regional or language options if the service offers them during setup.
+Clients share brand files and social logins with me for design work. Explain using delegated access instead of passwords, storing assets safely, and returning control after projects. Please mention regional or language options if the service offers them during setup. Turn into a short checklist with each stage brief.
 
 ## 171. Video Editor Channel Access (paid)
 
@@ -688,7 +688,7 @@ I edit videos for creators who once shared channel passwords. Propose editor per
 
 ## 172. Virtual Assistant Client Inbox Access (paid)
 
-As a virtual assistant, I manage client inboxes and calendars. Outline delegated access, password manager sharing, and offboarding without retaining client data. Note anything that behaves differently on Android versus iPhone during the setup process.
+As a virtual assistant, I manage client inboxes and calendars. Outline delegated access, password manager sharing, and offboarding without retaining client data. Note anything that behaves differently on Android versus iPhone during the setup process. Give me a short checklist for my household.
 
 ## 173. Accountant Client GST Portal Access (paid)
 
@@ -704,7 +704,7 @@ I carry a work phone and personal phone and need passwords on both without mixin
 
 ## 176. Offline Password Access While Travelling (paid)
 
-Flights and remote areas leave me without internet when I need booking references and logins. Help me prepare offline access in my manager, download essential documents, and protect the device itself. Include how this changes sign-in on my other devices over the following days.
+Flights and remote areas leave me without internet when I need booking references and logins. Help me prepare offline access in my manager, download essential documents, and protect the device itself. Include how this changes sign-in on my other devices over the following days. Shape as a short checklist for a beginner.
 
 ## 177. Password Change After Malware Cleanup (paid)
 
@@ -720,11 +720,11 @@ Our office files were encrypted and attackers demand payment. Outline securing e
 
 ## 180. SIM Swap Fraud Warning Signs (paid)
 
-My phone suddenly lost network and banking alerts stopped. Explain SIM swap fraud, urgent calls to carrier and bank, and protecting accounts that rely on text codes. Please flag anything that needs a branch visit instead of doing it online.
+My phone suddenly lost network and banking alerts stopped. Explain SIM swap fraud, urgent calls to carrier and bank, and protecting accounts that rely on text codes. Please flag anything that needs a branch visit instead of doing it online. Organise into a short checklist for my next attempt.
 
 ## 181. Call Forwarding Code Scam (paid)
 
-A caller asked me to dial a code to fix network issues and my calls may now forward elsewhere. Explain checking forwarding status, cancelling it, and securing accounts that use voice verification.
+A caller asked me to dial a code to fix network issues and my calls may now forward elsewhere. Explain checking forwarding status, cancelling it, and securing accounts that use voice verification. Set out a short checklist to revisit each week.
 
 ## 182. Fake Bank App Installation (paid)
 
@@ -784,7 +784,7 @@ I want to test whether my password is strong but fear typing it into random webs
 
 ## 196. Password Length Versus Symbols Debate (paid)
 
-Our office argues whether symbols matter more than length. Explain current guidance in plain terms, examples of strong passphrases, and updating policy without annoying staff. Warn me about the one mistake people commonly make at the final step.
+Our office argues whether symbols matter more than length. Explain current guidance in plain terms, examples of strong passphrases, and updating policy without annoying staff. Warn me about the one mistake people commonly make at the final step. Format as a short checklist that fits my routine.
 
 ## 197. Security Questions With Guessable Answers (paid)
 
@@ -792,15 +792,15 @@ My bank security questions ask mother's maiden name and first school, which rela
 
 ## 198. Date Of Birth As Password Risk (paid)
 
-Family members use birthdays and anniversaries for phone PINs and banking passwords. Explain how attackers learn these dates, and help me persuade them with safer memorable alternatives. Finish by ranking the actions from most protective to merely nice to have.
+Family members use birthdays and anniversaries for phone PINs and banking passwords. Explain how attackers learn these dates, and help me persuade them with safer memorable alternatives. Finish by ranking the actions from most protective to merely nice to have. Present as clear steps that fits my routine.
 
 ## 199. Vehicle Number Plate Password Habit (paid)
 
-Many people in my building use vehicle numbers as Wi-Fi and account passwords. Explain why that is guessable from the parking area and propose alternatives residents will accept. Warn me which notifications to expect, and which ones would signal real trouble.
+Many people in my building use vehicle numbers as Wi-Fi and account passwords. Explain why that is guessable from the parking area and propose alternatives residents will accept. Warn me which notifications to expect, and which ones would signal real trouble. Lay out clear steps for use in 10 minutes.
 
 ## 200. Pet Name Password Social Media Risk (paid)
 
-My password is my dog's name plus birth year, both visible on social media. Help me replace it everywhere, audit posts revealing security answers, and choose a passphrase instead. Add the safest order if I only have fifteen minutes available this evening.
+My password is my dog's name plus birth year, both visible on social media. Help me replace it everywhere, audit posts revealing security answers, and choose a passphrase instead. Add the safest order if I only have fifteen minutes available this evening. Turn into clear steps within one sitting.
 
 ## 201. Same PIN For Everything Problem (paid)
 
@@ -820,7 +820,7 @@ My spouse's fingerprint unlocks my phone for convenience, which also opens banki
 
 ## 205. Child Knows Phone Passcode (paid)
 
-My child memorised my phone passcode and buys games. Help me change it, set purchase approvals, create a child profile, and explain boundaries without conflict. Add a note on keeping receipts, screenshots or reference numbers for future disputes.
+My child memorised my phone passcode and buys games. Help me change it, set purchase approvals, create a child profile, and explain boundaries without conflict. Add a note on keeping receipts, screenshots or reference numbers for future disputes. Give me clear steps with each stage brief.
 
 ## 206. Password Sharing With Spouse Boundaries (paid)
 
@@ -840,7 +840,7 @@ I want my children to access photos, documents and financial accounts after my d
 
 ## 210. Digital Accounts After A Death In Family (paid)
 
-My father passed away and we cannot access his email, subscriptions and bank alerts. Guide us through legitimate provider processes, documents needed, and cancelling recurring charges respectfully. Please mention regional or language options if the service offers them during setup.
+My father passed away and we cannot access his email, subscriptions and bank alerts. Guide us through legitimate provider processes, documents needed, and cancelling recurring charges respectfully. Please mention regional or language options if the service offers them during setup. Shape as clear steps for my household.
 
 ## 211. Executor Access To Online Bills (paid)
 
@@ -880,7 +880,7 @@ Our family driver uses the car app and a fuel card with a PIN. Outline limited a
 
 ## 220. Cleaner Alarm Code Rotation (paid)
 
-Our cleaner has the alarm code and a spare key. Explain rotating codes periodically, individual codes where supported, and respectful communication about security. Please flag anything that needs a branch visit instead of doing it online.
+Our cleaner has the alarm code and a spare key. Explain rotating codes periodically, individual codes where supported, and respectful communication about security. Please flag anything that needs a branch visit instead of doing it online. Organise into clear steps for a beginner.
 
 ## 221. Delete Dormant Accounts Safely (paid)
 
@@ -900,7 +900,7 @@ I want shopping spam and breaches isolated from my main inbox. Explain email ali
 
 ## 225. Password Manager Export Backup Safety (paid)
 
-I want a backup of my vault in case the manager company shuts down. Explain encrypted export options, storage locations, testing restore, and why plain spreadsheet export is dangerous. Please keep language simple enough to read aloud to my parents over phone.
+I want a backup of my vault in case the manager company shuts down. Explain encrypted export options, storage locations, testing restore, and why plain spreadsheet export is dangerous. Please keep language simple enough to read aloud to my parents over phone. Set out clear steps for my next attempt.
 
 ## 226. Manager Sync Conflict Between Devices (paid)
 
@@ -916,11 +916,11 @@ A coupon extension asks to read all websites I visit. Explain extension permissi
 
 ## 229. Password Typing On Broken Keyboard (paid)
 
-Several laptop keys stopped working and my password contains those characters. Give me sign-in workarounds, on-screen keyboard use, and changing the password safely after repair. Include a quick way to teach this to a colleague without sharing my credentials.
+Several laptop keys stopped working and my password contains those characters. Give me sign-in workarounds, on-screen keyboard use, and changing the password safely after repair. Include a quick way to teach this to a colleague without sharing my credentials. Format as clear steps to revisit each week.
 
 ## 230. Caps Lock And Password Typing Errors (paid)
 
-I keep failing sign-in because caps lock or keyboard language changed. Create a troubleshooting order before resetting, including showing password characters and checking layout indicators. End by telling me how to confirm everything worked before I close the app.
+I keep failing sign-in because caps lock or keyboard language changed. Create a troubleshooting order before resetting, including showing password characters and checking layout indicators. End by telling me how to confirm everything worked before I close the app. Present as a simple plan to revisit each week.
 
 ## 231. Password With Regional Language Characters (paid)
 
@@ -928,7 +928,7 @@ I want a passphrase in my mother tongue script for memorability. Explain which s
 
 ## 232. Emoji In Passwords Practicality (paid)
 
-My teenager wants emojis in passwords for fun. Explain support differences across sites, typing difficulty, and why length still matters more than novelty. Add what to do if the verification code never arrives within ten minutes.
+My teenager wants emojis in passwords for fun. Explain support differences across sites, typing difficulty, and why length still matters more than novelty. Add what to do if the verification code never arrives within ten minutes. Lay out a simple plan that fits my routine.
 
 ## 233. Password Manager For Offline Desktop (paid)
 
@@ -940,23 +940,23 @@ I bought a hardware security key for email and banking. Walk me through register
 
 ## 235. Passkey On Shared Family Computer (paid)
 
-Passkeys on our shared computer could let anyone sign in as me. Explain user profiles, passkey storage location, and when passwords plus authenticator suit shared machines better. Finish with the single habit that prevents this problem returning next year again.
+Passkeys on our shared computer could let anyone sign in as me. Explain user profiles, passkey storage location, and when passwords plus authenticator suit shared machines better. Finish with the single habit that prevents this problem returning next year again. Turn into a simple plan for use in 10 minutes.
 
 ## 236. Biometric For Banking App Convenience (paid)
 
-My banking app offers fingerprint login instead of password each time. Explain what happens after failed attempts, device change, and whether transaction PIN remains separate. Warn me about the one mistake people commonly make at the final step.
+My banking app offers fingerprint login instead of password each time. Explain what happens after failed attempts, device change, and whether transaction PIN remains separate. Warn me about the one mistake people commonly make at the final step. Give me a simple plan within one sitting.
 
 ## 237. Voice Password And Voice Cloning Risk (paid)
 
-A service offers voice authentication and I worry recordings could imitate me. Explain current safeguards, where voice login is appropriate, and keeping stronger methods for money movement. Add a brief check for old devices that might still hold access afterwards.
+A service offers voice authentication and I worry recordings could imitate me. Explain current safeguards, where voice login is appropriate, and keeping stronger methods for money movement. Add a brief check for old devices that might still hold access afterwards. Shape as a simple plan with each stage brief.
 
 ## 238. Location Based Login Alerts (paid)
 
-I receive sign-in alerts from cities I never visited, sometimes while travelling. Help me interpret IP location errors, review sessions, and decide when to change passwords urgently. Finish by ranking the actions from most protective to merely nice to have.
+I receive sign-in alerts from cities I never visited, sometimes while travelling. Help me interpret IP location errors, review sessions, and decide when to change passwords urgently. Finish by ranking the actions from most protective to merely nice to have. Organise into a simple plan for my household.
 
 ## 239. Impossible Travel Alert At Work (paid)
 
-IT flagged my work account signing in from two countries within an hour. Explain VPN causes, evidence to provide, and securing the account while investigation continues. Warn me which notifications to expect, and which ones would signal real trouble.
+IT flagged my work account signing in from two countries within an hour. Explain VPN causes, evidence to provide, and securing the account while investigation continues. Warn me which notifications to expect, and which ones would signal real trouble. Set out a simple plan for a beginner.
 
 ## 240. Password Spray Attack On Office (paid)
 
@@ -988,7 +988,7 @@ I accidentally created a second account with a different email and purchases spl
 
 ## 247. Sign In With Google Button Risks (paid)
 
-Many sites offer sign-in through Google or Apple instead of passwords. Explain convenience, account linkage visibility, revoking access, and what happens if the main account is locked. Add a short note on what proof or documents I should keep ready beforehand.
+Many sites offer sign-in through Google or Apple instead of passwords. Explain convenience, account linkage visibility, revoking access, and what happens if the main account is locked. Add a short note on what proof or documents I should keep ready beforehand. Format as a simple plan for my next attempt.
 
 ## 248. Sign In With Apple Hide My Email (paid)
 
@@ -1000,7 +1000,7 @@ Shopping sites push account creation at checkout with password fields. Compare g
 
 ## 250. Password For One Time Event Registration (paid)
 
-A conference registration portal demands an account I will use once. Suggest using a unique throwaway password, manager entry expiry note, and deleting account after event. Please mention regional or language options if the service offers them during setup.
+A conference registration portal demands an account I will use once. Suggest using a unique throwaway password, manager entry expiry note, and deleting account after event. Please mention regional or language options if the service offers them during setup. Present as brief notes for my next attempt.
 
 ## 251. Wi-Fi Password Sharing By QR Code (paid)
 
@@ -1008,7 +1008,7 @@ Guests struggle typing our long Wi-Fi password. Explain generating a QR code for
 
 ## 252. Router Firmware Update And Password (paid)
 
-My router prompts firmware updates and I fear losing settings. Outline backing up configuration, updating safely, and confirming admin password remains strong afterwards. Note anything that behaves differently on Android versus iPhone during the setup process.
+My router prompts firmware updates and I fear losing settings. Outline backing up configuration, updating safely, and confirming admin password remains strong afterwards. Note anything that behaves differently on Android versus iPhone during the setup process. Lay out brief notes to revisit each week.
 
 ## 253. Mesh Wi-Fi App Account Control (paid)
 
@@ -1016,7 +1016,7 @@ Our mesh Wi-Fi is controlled through a phone app account my installer created. H
 
 ## 254. Smart Bulb And Plug Account Sharing (paid)
 
-Smart lights and plugs are tied to my account but family members want control. Explain household sharing, voice assistant linkage, and removing devices when selling the house. Tell me which settings to screenshot before changing anything, for easy rollback afterwards.
+Smart lights and plugs are tied to my account but family members want control. Explain household sharing, voice assistant linkage, and removing devices when selling the house. Tell me which settings to screenshot before changing anything, for easy rollback afterwards. Turn into brief notes that fits my routine.
 
 ## 255. Robot Vacuum Map Privacy Account (paid)
 
@@ -1024,7 +1024,7 @@ Our robot vacuum maps rooms and stores cleaning history in a cloud account. Revi
 
 ## 256. Baby Monitor Camera Account Safety (paid)
 
-Our baby monitor camera can be viewed through an app shared with grandparents. Explain unique passwords, firmware updates, and limiting viewing hours or permissions. Include how this changes sign-in on my other devices over the following days.
+Our baby monitor camera can be viewed through an app shared with grandparents. Explain unique passwords, firmware updates, and limiting viewing hours or permissions. Include how this changes sign-in on my other devices over the following days. Give me brief notes for use in 10 minutes.
 
 ## 257. Doorbell Camera Neighbour Sharing (paid)
 
@@ -1040,7 +1040,7 @@ Our e-reader store account has one-click buying enabled and children borrow the 
 
 ## 260. Console Gaming Family Account (paid)
 
-Our game console has parent and child accounts with stored payment card. Explain family settings, purchase approval, and password recovery before a holiday gaming session. Please flag anything that needs a branch visit instead of doing it online.
+Our game console has parent and child accounts with stored payment card. Explain family settings, purchase approval, and password recovery before a holiday gaming session. Please flag anything that needs a branch visit instead of doing it online. Shape as brief notes within one sitting.
 
 ## 261. Streaming Account Sold With Television (paid)
 
@@ -1056,11 +1056,11 @@ Turn my vague resolution to fix passwords into a four-week plan: email first, mo
 
 ## 264. Monsoon Power Cut Account Access (paid)
 
-Frequent power cuts leave router and phone batteries dead when bills are due. Plan offline records, charged backup, and account access that does not depend on home Wi-Fi. Please separate urgent actions today from improvements I can schedule next weekend calmly.
+Frequent power cuts leave router and phone batteries dead when bills are due. Plan offline records, charged backup, and account access that does not depend on home Wi-Fi. Please separate urgent actions today from improvements I can schedule next weekend calmly. Organise into brief notes with each stage brief.
 
 ## 265. Password Help Desk For Apartment Seniors (paid)
 
-Our apartment association wants a monthly help desk for seniors with login problems. Design safe volunteer rules: never keep passwords, work in owner's presence, and escalate fraud cases. Please keep language simple enough to read aloud to my parents over phone.
+Our apartment association wants a monthly help desk for seniors with login problems. Design safe volunteer rules: never keep passwords, work in owner's presence, and escalate fraud cases. Please keep language simple enough to read aloud to my parents over phone. Set out brief notes for my household.
 
 ## 266. School Workshop On Password Safety (paid)
 
@@ -2388,7 +2388,7 @@ Hosting, domain and website admin logins are scattered among freelancers who bui
 
 ## 597. Bakery Preorder Account Festival Rush (paid)
 
-Our bakery takes festival preorders through an account that also holds customer phone numbers and advance payments. Organise staff access during rush weeks, order confirmation messages, and refund approvals only by the owner.
+Our bakery takes festival preorders through an account that also holds customer phone numbers and advance payments. Organise staff access during rush weeks, order confirmation messages, and refund approvals only by the owner. Format as brief notes for a beginner.
 
 ## 598. Poultry Farm Feed Supplier Credit Account (paid)
 

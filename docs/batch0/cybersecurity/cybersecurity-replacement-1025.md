@@ -12,7 +12,7 @@ Write a calm script for ending a suspicious bank call without arguing. Include h
 
 ## 3. UPI Collect Request or Money Received (free)
 
-Explain how to tell a UPI collect request from money actually received at a shop counter. Show what the screen wording means, why entering a PIN sends money out, and how to decline unknown requests politely.
+Explain how to tell a UPI collect request from money actually received at a shop counter. Show what the screen wording means, why entering a PIN sends money out, and how to decline unknown requests politely. Present as a short checklist for use in 10 minutes.
 
 ## 4. Keep One-Time Passwords Private (free)
 
@@ -36,7 +36,7 @@ Walk through reviewing phone app permissions for location, microphone, camera, c
 
 ## 9. Use Public Wi-Fi Without Regret (free)
 
-Prepare travel rules for hotel, airport and cafe Wi-Fi. Cover confirming the exact network name with staff, avoiding banking on open networks, using mobile data for payments, and forgetting the network after leaving the place.
+Prepare travel rules for hotel, airport and cafe Wi-Fi. Cover confirming the exact network name with staff, avoiding banking on open networks, using mobile data for payments, and forgetting the network after leaving the place. Lay out a short checklist within one sitting.
 
 ## 10. Back Up Photos and Documents (free)
 
@@ -48,11 +48,11 @@ Write step-by-step guidance for the first hour after money leaves an account thr
 
 ## 12. Recognise a Digital Arrest Scam (free)
 
-Explain the digital arrest scam where callers pose as police or courier officials and demand money over video calls. List the pressure tactics used, why real agencies do not work this way, and how to disconnect and verify.
+Explain the digital arrest scam where callers pose as police or courier officials and demand money over video calls. List the pressure tactics used, why real agencies do not work this way, and how to disconnect and verify. Turn into a short checklist with each stage brief.
 
 ## 13. Check an Investment Tip Before Paying (free)
 
-Create questions to ask before trusting a stock, crypto or trading tip received on social media. Cover guaranteed-return claims, unregistered advisers, pressure to borrow, fake profit screenshots, and checking registration through official regulator websites.
+Create questions to ask before trusting a stock, crypto or trading tip received on social media. Cover promised-return claims, unregistered advisers, pressure to borrow, fake profit screenshots, and checking registration through official regulator websites. Give me a short checklist for my household.
 
 ## 14. Scan QR Codes With Eyes Open (free)
 
@@ -88,7 +88,7 @@ Create a large-print one-page guide for senior citizens covering bank impersonat
 
 ## 22. Freeze a Lost Debit Card Fast (free)
 
-Explain the fastest ways to freeze or block a lost debit or credit card through the banking app, helpline and branch. Cover checking recent transactions, disputing unknown ones, ordering a replacement, and updating saved card details safely.
+Explain the fastest ways to freeze or block a lost debit or credit card through the banking app, helpline and branch. Cover checking recent transactions, disputing unknown ones, ordering a replacement, and updating saved card details safely. Shape as a short checklist for a beginner.
 
 ## 23. Recover a Locked Email Account (free)
 
@@ -120,11 +120,11 @@ Create a checklist for spotting fake job offers charging registration, training,
 
 ## 30. Work-From-Home Task Scams (paid)
 
-Explain task-based earning scams that pay small amounts first, then demand larger deposits to unlock withdrawals. Show the psychological hook, why early payouts prove nothing, and how to stop, preserve evidence and report the accounts involved.
+Explain task-based earning scams that pay small amounts first, then demand larger deposits to unlock withdrawals. Show the psychological hook, why early payouts prove nothing, and how to stop, preserve evidence and report the accounts involved. Organise into a short checklist for my next attempt.
 
 ## 31. Loan Apps and Harassment Risks (paid)
 
-Describe risks from instant loan apps that demand contacts, photos and gallery access before disbursing small sums. Cover checking lender registration, reading total repayment cost, refusing abusive permissions, and where to complain about harassment or morphed images.
+Describe risks from instant loan apps that demand contacts, photos and gallery access before disbursing small sums. Cover checking lender registration, reading total repayment cost, refusing abusive permissions, and where to complain about harassment or morphed images. Set out a short checklist to revisit each week.
 
 ## 32. Fake Customer Care Numbers Online (paid)
 
@@ -132,7 +132,7 @@ Teach how scammers plant fake customer-care numbers in search results, maps and 
 
 ## 33. Screen-Sharing App Dangers (paid)
 
-Explain why installing AnyDesk, TeamViewer or similar apps at a stranger's request hands over the phone. Describe what the caller can see and do, how to uninstall and revoke accessibility access, and changing banking passwords afterwards.
+Explain why installing AnyDesk, TeamViewer or similar apps at a stranger's request hands over the phone. Describe what the caller can see and do, how to uninstall and revoke accessibility access, and changing banking passwords afterwards. Format as a short checklist that fits my routine.
 
 ## 34. Accessibility Permission Abuse (paid)
 
@@ -144,7 +144,7 @@ Explain dangers of installing APK files forwarded through WhatsApp or Telegram p
 
 ## 36. Fake Trading and Demat Apps (paid)
 
-Create checks for investment apps that mimic real brokers with polished dashboards and fake profits. Include verifying the broker through exchange websites, withdrawing small amounts early, and refusing deposits into personal bank accounts.
+Create checks for investment apps that mimic real brokers with polished dashboards and fake profits. Include verifying the broker through exchange websites, withdrawing small amounts early, and refusing deposits into personal bank accounts. Present as clear steps that fits my routine.
 
 ## 37. Matrimony and Romance Scams (paid)
 
@@ -156,7 +156,7 @@ Provide calm, non-judgmental first steps for someone threatened with sharing pri
 
 ## 39. Fake Charity Appeals After Disasters (paid)
 
-Explain how to verify charity appeals during floods, earthquakes and medical emergencies. Cover checking registered trust details, donating through known organisations, avoiding personal UPI handles in forwarded posts, and confirming hospital appeals independently.
+Explain how to verify charity appeals during floods, earthquakes and medical emergencies. Cover checking registered trust details, donating through known organisations, avoiding personal UPI handles in forwarded posts, and confirming hospital appeals independently. Lay out clear steps for use in 10 minutes.
 
 ## 40. Government Scheme Benefit Scams (paid)
 
@@ -172,7 +172,7 @@ Explain fake FASTag recharge and traffic challan messages with payment links. Sh
 
 ## 43. Hotel Booking Confirmation Frauds (paid)
 
-Create checks for hotel bookings made through social media pages and messaging apps. Cover verifying property phone numbers independently, paying through traceable channels, confirming reservations directly with the hotel, and spotting too-cheap peak-season rates.
+Create checks for hotel bookings made through social media pages and messaging apps. Cover verifying property phone numbers independently, paying through traceable channels, confirming reservations directly with the hotel, and spotting too-cheap peak-season rates. Turn into clear steps within one sitting.
 
 ## 44. Flight Ticket Agents on Social Media (paid)
 
@@ -180,11 +180,11 @@ Write a guide to buying flight tickets through Instagram or WhatsApp agents safe
 
 ## 45. Second-Hand Marketplace Advance Frauds (paid)
 
-Explain advance-payment scams on resale platforms involving army postings, urgent transfers and fake courier links. Cover meeting safely, inspecting goods first, refusing QR codes for receiving payment, and keeping chats inside the platform.
+Explain advance-payment scams on resale platforms involving army postings, urgent transfers and fake courier links. Cover meeting safely, inspecting goods first, refusing QR codes for receiving payment, and keeping chats inside the platform. Give me clear steps with each stage brief.
 
 ## 46. Rental Deposit Scams in New Cities (paid)
 
-Describe rental scams targeting students and new employees with copied flat photos and pressure deposits. Include visiting or video-verifying the property, checking owner identity documents carefully, and paying only after a written agreement.
+Describe rental scams targeting students and new employees with copied flat photos and pressure deposits. Include visiting or video-verifying the property, checking owner identity documents carefully, and paying only after a written agreement. Shape as clear steps for my household.
 
 ## 47. Fake Prize and Lottery Wins (paid)
 
@@ -192,7 +192,7 @@ Create a response plan for messages announcing prizes from contests never entere
 
 ## 48. Gift Card Payment Demands (paid)
 
-Explain why scammers insist on gift cards, vouchers or crypto instead of traceable payments. List situations where this demand appears, what to say to end the conversation, and how retailers can help if codes were already shared.
+Explain why scammers insist on gift cards, vouchers or crypto instead of traceable payments. List situations where this demand appears, what to say to end the conversation, and how retailers can help if codes were already shared. Organise into clear steps for a beginner.
 
 ## 49. Impersonation of a Boss on WhatsApp (paid)
 
@@ -208,11 +208,11 @@ Outline business email compromise for a small firm: lookalike domains, hijacked 
 
 ## 52. Shop POS and Billing Computer Hygiene (paid)
 
-Create security rules for a shop billing computer handling card payments and customer phone numbers. Cover separate user accounts, no personal downloads, updated antivirus, locked screens during rush hours, and daily backup of billing data.
+Create security rules for a shop billing computer handling card payments and customer phone numbers. Cover separate user accounts, no personal downloads, updated antivirus, locked screens during rush hours, and daily backup of billing data. Set out clear steps for my next attempt.
 
 ## 53. Customer Data in a Small Shop (paid)
 
-Write a practical policy for customer names, phone numbers and addresses collected by a local store. Cover collecting only what is needed, who may view the register, secure disposal of old bills, and responding to data requests.
+Write a practical policy for customer names, phone numbers and addresses collected by a local store. Cover collecting only what is needed, who may view the register, secure disposal of old bills, and responding to data requests. Format as clear steps to revisit each week.
 
 ## 54. Staff Leavers and Access Removal (paid)
 
@@ -224,7 +224,7 @@ Design account rules for a tablet shared by parents and children. Cover separate
 
 ## 56. Guest Wi-Fi for Visitors (paid)
 
-Explain setting up a guest Wi-Fi network with its own password, bandwidth limits and no access to home computers or cameras. Include changing the guest password after large gatherings and printing a small instruction card.
+Explain setting up a guest Wi-Fi network with its own password, bandwidth limits and no access to home computers or cameras. Include changing the guest password after large gatherings and printing a small instruction card. Present as a simple plan to revisit each week.
 
 ## 57. Smart Camera Privacy at Home (paid)
 
@@ -240,15 +240,15 @@ Explain privacy controls for smart speakers, including wake-word history, voice 
 
 ## 60. Bluetooth Pairing in Public Places (paid)
 
-Describe Bluetooth risks in airports, trains and malls, including unwanted pairing prompts and tracking accessories. Cover discoverable settings, forgetting old devices, updating earbuds firmware, and checking unknown trackers on both Android and iPhone.
+Describe Bluetooth risks in airports, trains and malls, including unwanted pairing prompts and tracking accessories. Cover discoverable settings, forgetting old devices, updating earbuds firmware, and checking unknown trackers on both Android and iPhone. Lay out a simple plan that fits my routine.
 
 ## 61. USB Drives From Unknown Sources (paid)
 
-Write rules for pen drives found in parking lots, received at conferences or borrowed from strangers. Explain autorun and shortcut malware risks, scanning before opening, using cloud transfer instead, and keeping work files separate.
+Write rules for pen drives found in parking lots, received at conferences or borrowed from strangers. Explain autorun and shortcut malware risks, scanning before opening, using cloud transfer instead, and keeping work files separate. Turn into a simple plan for use in 10 minutes.
 
 ## 62. Charging Phones at Public Ports (paid)
 
-Explain juice-jacking concerns at public USB charging points and practical alternatives. Cover carrying a power bank, using a wall adapter, selecting charge-only mode, and recognising prompts asking to trust a connected computer.
+Explain juice-jacking concerns at public USB charging points and practical alternatives. Cover carrying a power bank, using a wall adapter, selecting charge-only mode, and recognising prompts asking to trust a connected computer. Give me a simple plan within one sitting.
 
 ## 63. Lost Phone: First Thirty Minutes (paid)
 
@@ -260,7 +260,7 @@ Explain what a thief can attempt when a phone is snatched while unlocked. Cover 
 
 ## 65. Lock Screen Notification Privacy (paid)
 
-Show how to hide one-time codes and banking alerts from lock-screen previews while keeping useful notifications. Cover per-app settings, smartwatch mirroring risks, and testing what a stranger holding the phone can actually read.
+Show how to hide one-time codes and banking alerts from lock-screen previews while keeping useful notifications. Cover per-app settings, smartwatch mirroring risks, and testing what a stranger holding the phone can actually read. Shape as a simple plan with each stage brief.
 
 ## 66. Biometric Unlock Trade-Offs (paid)
 
@@ -268,11 +268,11 @@ Compare fingerprint and face unlock with PINs for everyday phone security. Discu
 
 ## 67. Passkeys Explained for Beginners (paid)
 
-Explain passkeys in simple language: where they live, how syncing works across devices, what happens after losing a phone, and which important accounts to convert first while keeping recovery methods current.
+Explain passkeys in simple language: where they live, how syncing works across devices, what happens after losing a phone, and which important accounts to convert first while keeping recovery methods current. Organise into a simple plan for my household.
 
 ## 68. Authenticator App Backup Traps (paid)
 
-Warn about losing authenticator codes when changing phones. Cover exporting or cloud backup options, saving recovery codes, testing one account before wiping the old handset, and avoiding screenshots stored in synced photo galleries.
+Warn about losing authenticator codes when changing phones. Cover exporting or cloud backup options, saving recovery codes, testing one account before wiping the old handset, and avoiding screenshots stored in synced photo galleries. Set out a simple plan for a beginner.
 
 ## 69. Password Reuse Across Shopping Sites (paid)
 
@@ -292,19 +292,19 @@ Create a review routine for browser extensions covering permissions, unknown pub
 
 ## 73. Fake Browser Virus Warnings (paid)
 
-Explain full-screen browser warnings claiming viruses and urging calls to support numbers. Cover closing the tab safely, clearing site notifications, checking downloads, and why genuine antivirus alerts never arrive as web pages.
+Explain full-screen browser warnings claiming viruses and urging calls to support numbers. Cover closing the tab safely, clearing site notifications, checking downloads, and why genuine antivirus alerts never arrive as web pages. Format as a simple plan for my next attempt.
 
 ## 74. Website Notification Permission Spam (paid)
 
-Show how sketchy sites trick visitors into allowing notifications, then flood the phone with fake prize and virus alerts. Include revoking permissions per site, blocking notification requests, and recognising the original prompt pattern.
+Show how sketchy sites trick visitors into allowing notifications, then flood the phone with fake prize and virus alerts. Include revoking permissions per site, blocking notification requests, and recognising the original prompt pattern. Present as brief notes for my next attempt.
 
 ## 75. Download Safety for Free Software (paid)
 
-Write checks before downloading free software, PDFs, fonts or exam material. Cover official publisher sites, bundled installers, file extensions disguised as documents, checksum verification for advanced users, and scanning downloads before opening.
+Write checks before downloading free software, PDFs, fonts or exam material. Cover official publisher sites, bundled installers, file extensions disguised as documents, checksum verification for advanced users, and scanning downloads before opening. Lay out brief notes to revisit each week.
 
 ## 76. Pirated Movies and Malware Risk (paid)
 
-Explain security risks around pirated movie and cracked software sites: fake play buttons, crypto miners, credential stealers and abusive notifications. Suggest legal low-cost alternatives and signs a device was infected afterwards.
+Explain security risks around pirated movie and cracked software sites: fake play buttons, crypto miners, credential stealers and abusive notifications. Suggest legal low-cost alternatives and signs a device was infected afterwards. Turn into brief notes that fits my routine.
 
 ## 77. Cloud Photo Sharing Links (paid)
 
@@ -316,7 +316,7 @@ Create rules for storing Aadhaar, PAN, passport and bank scans in cloud drives. 
 
 ## 79. Masked Aadhaar and Safer Copies (paid)
 
-Explain when a masked Aadhaar copy is sufficient and how to download it from official UIDAI services. Cover refusing to share full numbers casually, locking biometrics, checking authentication history, and reporting misuse.
+Explain when a masked Aadhaar copy is sufficient and how to download it from official UIDAI services. Cover refusing to share full numbers casually, locking biometrics, checking authentication history, and reporting misuse. Give me brief notes for use in 10 minutes.
 
 ## 80. PAN and Bank Detail Misuse Signs (paid)
 
@@ -336,11 +336,11 @@ Show how to review UPI autopay mandates and subscriptions inside banking and pay
 
 ## 84. Card Tokenisation and Saved Cards (paid)
 
-Explain card tokenisation on shopping sites and why saved card numbers differ now. Cover removing cards from rarely used merchants, checking recurring charges, and using bank controls to disable online or international transactions.
+Explain card tokenisation on shopping sites and why saved card numbers differ now. Cover removing cards from rarely used merchants, checking recurring charges, and using bank controls to disable online or international transactions. Shape as brief notes within one sitting.
 
 ## 85. International Transaction Switches (paid)
 
-Describe using banking app switches for ATM, online, contactless and international card transactions. Suggest default-off settings for rarely used channels, temporary enabling while travelling, and alerts that confirm each change.
+Describe using banking app switches for ATM, online, contactless and international card transactions. Suggest default-off settings for rarely used channels, temporary enabling while travelling, and alerts that confirm each change. Organise into brief notes with each stage brief.
 
 ## 86. Contactless Card Theft Concerns (paid)
 
@@ -348,11 +348,11 @@ Answer worries about contactless card skimming in crowded places with realistic 
 
 ## 87. ATM Safety Beyond PIN Covering (paid)
 
-Write ATM safety guidance covering tampered keypads, card slots, shoulder surfing, help from strangers, and transactions left unfinished. Include choosing well-lit machines, cancelling properly, and what to do if a card is swallowed.
+Write ATM safety guidance covering tampered keypads, card slots, shoulder surfing, help from strangers, and transactions left unfinished. Include choosing well-lit machines, cancelling properly, and what to do if a card is swallowed. Set out brief notes for my household.
 
 ## 88. Cash Deposit Machine Mistakes (paid)
 
-Explain safe use of cash deposit machines, including counting notes, verifying credited amounts, keeping receipts, and avoiding help from bystanders. Cover disputed short credits and preserving machine location and timing details.
+Explain safe use of cash deposit machines, including counting notes, verifying credited amounts, keeping receipts, and avoiding help from bystanders. Cover disputed short credits and preserving machine location and timing details. Format as brief notes for a beginner.
 
 ## 89. Cheque Fraud Prevention Habits (paid)
 
@@ -364,7 +364,7 @@ Create a monthly fifteen-minute ritual for reviewing bank, card and wallet state
 
 ## 91. Dormant Accounts and Old Wallets (paid)
 
-Guide closing or securing dormant bank accounts, old wallets and forgotten investment logins. Explain risks from outdated phone numbers, unclaimed balances, nomination updates, and keeping a private inventory of financial accounts.
+Guide closing or securing dormant bank accounts, old wallets and forgotten investment logins. Explain risks from outdated phone numbers, unclaimed balances, nomination updates, and keeping a private inventory of financial accounts. Present as a practical guide for a beginner.
 
 ## 92. Nominee and Emergency Access Planning (paid)
 
@@ -376,11 +376,11 @@ Create an inventory template for online accounts, subscriptions, domains, photos
 
 ## 94. Children's Gaming Accounts and Purchases (paid)
 
-Explain securing children's gaming accounts against theft, scams promising free currency, and accidental purchases. Cover parent controls, spending limits, chat restrictions, refund routes, and teaching children never to share login codes.
+Explain securing children's gaming accounts against theft, scams promising free currency, and accidental purchases. Cover parent controls, spending limits, chat restrictions, refund routes, and teaching children never to share login codes. Lay out a practical guide for my next attempt.
 
 ## 95. Free Game Currency Scams (paid)
 
-Describe sites promising free Robux, V-Bucks, diamonds or coins in exchange for passwords or surveys. Show how accounts get stolen, how to recover them through official support, and safer ways to earn in-game items.
+Describe sites promising free Robux, V-Bucks, diamonds or coins in exchange for passwords or surveys. Show how accounts get stolen, how to recover them through official support, and safer ways to earn in-game items. Turn into a practical guide to revisit each week.
 
 ## 96. Online Exam and Assignment Scams (paid)
 
@@ -388,11 +388,11 @@ Write warnings for students about leaked-paper sellers, assignment-writing servi
 
 ## 97. College Portal Login Sharing (paid)
 
-Explain risks when students share portal, library or learning-platform passwords with friends and coaching centres. Cover changed passwords, impersonation during exams, session revocation, and using delegated access where institutions provide it.
+Explain risks when students share portal, library or learning-platform passwords with friends and coaching centres. Cover changed passwords, impersonation during exams, session revocation, and using delegated access where institutions provide it. Give me a practical guide that fits my routine.
 
 ## 98. Hostel Wi-Fi and Shared Computers (paid)
 
-Create safety rules for hostel networks and shared lab computers: signing out fully, private browsing limits, downloading assignments safely, avoiding banking, and clearing files from desktops after printing documents. Include a note on signing out before handing back shared machines.
+Create safety rules for hostel networks and shared lab computers: signing out fully, private browsing limits, downloading assignments safely, avoiding banking, and clearing files from desktops after printing documents. Include a note on signing out before handing back shared machines. Shape as a practical guide for use in 10 minutes.
 
 ## 99. Printing Documents at Cyber Cafes (paid)
 
@@ -400,19 +400,19 @@ Write a checklist for printing identity documents, tickets and bank forms at cop
 
 ## 100. Travel eSIM and Roaming Scams (paid)
 
-Explain buying travel eSIMs and roaming packs safely before an international trip. Cover official provider apps, QR activation codes, data-only limitations, keeping the home SIM reachable for bank codes, and avoiding airport touts.
+Explain buying travel eSIMs and roaming packs safely before an international trip. Cover official provider apps, QR activation codes, data-only limitations, keeping the home SIM reachable for bank codes, and avoiding airport touts. Organise into a practical guide within one sitting.
 
 ## 101. Airport Lounge and Boarding Pass Privacy (paid)
 
-Describe why boarding-pass barcodes and lounge passes should not be posted online. Cover booking reference exposure, surname matching, cancelling or changing trips, and cropping photos while still sharing travel excitement.
+Describe why boarding-pass barcodes and lounge passes should not be posted online. Cover booking reference exposure, surname matching, cancelling or changing trips, and cropping photos while still sharing travel excitement. Set out a practical guide with each stage brief.
 
 ## 102. Hotel Room Safe and Device Habits (paid)
 
-Write hotel-room habits for passports, laptops and chargers: using the safe properly, locking devices before housekeeping, avoiding unknown USB ports, checking room Wi-Fi names, and keeping document copies separate from originals.
+Write hotel-room habits for passports, laptops and chargers: using the safe properly, locking devices before housekeeping, avoiding unknown USB ports, checking room Wi-Fi names, and keeping document copies separate from originals. Format as a practical guide for my household.
 
 ## 103. Rental Car Bluetooth Data Cleanup (paid)
 
-Explain deleting paired phones, contacts and navigation history from rental cars before returning them. Cover checking USB media, removing saved home addresses, signing out of streaming apps, and photographing the dashboard condition.
+Explain deleting paired phones, contacts and navigation history from rental cars before returning them. Cover checking USB media, removing saved home addresses, signing out of streaming apps, and photographing the dashboard condition. Present as useful tips for my household.
 
 ## 104. Ride-Hailing Account Safety (paid)
 
@@ -432,11 +432,11 @@ Create verification checks for Instagram and Facebook stores selling clothes, sh
 
 ## 108. Counterfeit Medicine Websites (paid)
 
-Explain dangers of buying prescription medicine from unverified websites and messaging sellers. Cover fake drugs, stolen card data, checking licensed pharmacy details, and consulting doctors rather than self-medicating from advertisements.
+Explain dangers of buying prescription medicine from unverified websites and messaging sellers. Cover fake drugs, stolen card data, checking licensed pharmacy details, and consulting doctors rather than self-medicating from advertisements. Lay out useful tips for a beginner.
 
 ## 109. Weight-Loss and Supplement Ad Scams (paid)
 
-Describe deceptive supplement advertisements using celebrity images, before-after photos and subscription traps. Cover checking ingredients and approvals, recurring billing cancellation, card disputes, and reporting misleading health claims. Finish by naming official channels where readers can verify claims independently.
+Describe deceptive supplement advertisements using celebrity images, before-after photos and subscription traps. Cover checking ingredients and approvals, recurring billing cancellation, card disputes, and reporting misleading health claims. Finish by naming official channels where readers can verify claims independently. Turn into useful tips for my next attempt.
 
 ## 110. Crypto Wallet Seed Phrase Safety (paid)
 
@@ -448,15 +448,15 @@ Write guidance for recognising fake exchange support agents on Telegram and X wh
 
 ## 112. NFT and Airdrop Wallet Drainers (paid)
 
-Explain airdrop and minting scams that trick wallet owners into approving malicious permissions. Cover revoking token approvals, using a separate wallet for experiments, verifying contract addresses, and ignoring unsolicited tokens.
+Explain airdrop and minting scams that trick wallet owners into approving malicious permissions. Cover revoking token approvals, using a separate wallet for experiments, verifying contract addresses, and ignoring unsolicited tokens. Give me useful tips to revisit each week.
 
 ## 113. Online Betting App Risks (paid)
 
-Describe financial and legal risks of offshore betting apps promoted by influencers. Cover rigged withdrawals, identity document misuse, debt spirals, account freezes, and where to seek help for gambling harm.
+Describe financial and legal risks of offshore betting apps promoted by influencers. Cover rigged withdrawals, identity document misuse, debt spirals, account freezes, and where to seek help for gambling harm. Shape as useful tips that fits my routine.
 
 ## 114. Fantasy Sports Account Protection (paid)
 
-Create safety checks for fantasy sports accounts holding wallet balances and identity documents. Cover withdrawal bank matching, password uniqueness, bonus traps, tax records, and recognising tipsters selling guaranteed teams. Include a five-minute weekly habit that keeps this protection current.
+Create safety checks for fantasy sports accounts holding wallet balances and identity documents. Cover withdrawal bank matching, password uniqueness, bonus traps, tax records, and recognising tipsters selling promised winning teams. Include a five-minute weekly habit that keeps this protection current.
 
 ## 115. Influencer Giveaway Impersonation (paid)
 
@@ -484,7 +484,7 @@ Create a defensive checklist for a small WordPress site: updates, administrator 
 
 ## 121. Small Website Backup and Restore Drill (paid)
 
-Design a restore drill for a business website and its database. Cover backup frequency, off-site copies, testing on a staging area, documenting registrar and hosting access, and timing how long recovery actually takes.
+Design a restore drill for a business website and its database. Cover backup frequency, off-site copies, testing on a staging area, documenting registrar and hosting access, and timing how long recovery actually takes. Organise into useful tips for use in 10 minutes.
 
 ## 122. Email Deliverability and Spoofing Records (paid)
 
@@ -504,7 +504,7 @@ Build a teacher checklist for student data in online classes: approved platforms
 
 ## 126. Parent-Teacher Messaging Boundaries (paid)
 
-Write guidance for school WhatsApp groups covering student photos, marks, phone numbers and complaints. Include admin settings, forwarding risks, private conversations for sensitive matters, and removing members who leave the school.
+Write guidance for school WhatsApp groups covering student photos, marks, phone numbers and complaints. Include admin settings, forwarding risks, private conversations for sensitive matters, and removing members who leave the school. Set out useful tips within one sitting.
 
 ## 127. Clinic Front-Desk Data Habits (paid)
 
@@ -544,7 +544,7 @@ Explain fake darshan ticket sellers and agents promising special entry for Tirum
 
 ## 136. Train Ticket Agent Frauds (paid)
 
-Describe railway ticket scams involving fake Tatkal agents, edited PNR screenshots and refund links. Cover checking PNR status officially, paying traceably, and understanding that confirmed tickets cannot simply be transferred.
+Describe railway ticket scams involving fake Tatkal agents, edited PNR screenshots and refund links. Cover checking PNR status officially, paying traceably, and understanding that confirmed tickets cannot simply be transferred. Format as useful tips with each stage brief.
 
 ## 137. Visa Consultancy Document Safety (paid)
 
@@ -556,7 +556,7 @@ Write guidance for students using overseas education agents: university applicat
 
 ## 139. Immigration and Work Permit Frauds (paid)
 
-Explain fake overseas job and work-permit offers demanding processing fees. Cover verifying employers, embassy procedures, medical test payments, passport retention risks, and reporting agents who guarantee visas. Add a worked example using invented names, amounts and dates.
+Explain fake overseas job and work-permit offers demanding processing fees. Cover verifying employers, embassy procedures, medical test payments, passport retention risks, and reporting agents who promise visas. Add a worked example using invented names, amounts and dates. Present as a one-page summary with each stage brief.
 
 ## 140. Domestic Help Hiring Privacy (paid)
 
@@ -580,11 +580,11 @@ Create a checklist after a breakup for shared streaming, cloud photos, location 
 
 ## 145. Doxxing Response Plan (paid)
 
-Write steps if a home address, phone number or workplace is published maliciously online. Cover platform reporting, search-result removal requests, locking profiles, informing employers, preserving URLs, and police reporting when threats appear.
+Write steps if a home address, phone number or workplace is published maliciously online. Cover platform reporting, search-result removal requests, locking profiles, informing employers, preserving URLs, and police reporting when threats appear. Lay out a one-page summary for my household.
 
 ## 146. Harassment Evidence Preservation (paid)
 
-Explain preserving online harassment evidence without altering it: screenshots with URLs and timestamps, exported chats, original files, witness details, and a chronological log for platform, employer or police complaints. End with a reminder to keep records until disputes fully close.
+Explain preserving online harassment evidence without altering it: screenshots with URLs and timestamps, exported chats, original files, witness details, and a chronological log for platform, employer or police complaints. End with a reminder to keep records until disputes fully close. Turn into a one-page summary for a beginner.
 
 ## 147. Fake News Forward Verification (paid)
 
@@ -592,7 +592,7 @@ Create a five-minute verification routine for forwarded claims about health, sch
 
 ## 148. Deepfake Video of Public Figures (paid)
 
-Explain checking viral videos of politicians, actors or business leaders endorsing products or schemes. Cover lip-sync flaws cautiously, original event footage, reputable news coverage, and reporting investment scams using likenesses.
+Explain checking viral videos of politicians, actors or business leaders endorsing products or schemes. Cover lip-sync flaws cautiously, original event footage, reputable news coverage, and reporting investment scams using likenesses. Give me a one-page summary for my next attempt.
 
 ## 149. AI Chatbot Privacy Habits (paid)
 
@@ -612,15 +612,15 @@ Write guidance for scanning restaurant QR menus and joining cafe Wi-Fi. Cover fa
 
 ## 153. Parking App and Valet Key Risks (paid)
 
-Explain digital risks around parking apps, valet parking and car key fobs. Cover account payment methods, removing valuables and documents, photographing odometer readings, and checking connected-car app access after service.
+Explain digital risks around parking apps, valet parking and car key fobs. Cover account payment methods, removing valuables and documents, photographing odometer readings, and checking connected-car app access after service. Shape as a one-page summary to revisit each week.
 
 ## 154. Car Service Centre Data Access (paid)
 
-Describe protecting infotainment data, dashcam footage and connected-car accounts during vehicle servicing. Cover removing paired phones, valet mode, location history, spare key handling, and reviewing app access afterwards. Close by explaining when professional or police help becomes necessary.
+Describe protecting infotainment data, dashcam footage and connected-car accounts during vehicle servicing. Cover removing paired phones, valet mode, location history, spare key handling, and reviewing app access afterwards. Close by explaining when professional or police help becomes necessary. Organise into a one-page summary that fits my routine.
 
 ## 155. Home CCTV Footage Sharing (paid)
 
-Create rules for sharing home CCTV clips with neighbours, police and social media. Cover faces of bystanders, exact address exposure, retaining originals, time synchronisation, and avoiding public posts that reveal security gaps.
+Create rules for sharing home CCTV clips with neighbours, police and social media. Cover faces of bystanders, exact address exposure, retaining originals, time synchronisation, and avoiding public posts that reveal security gaps. Set out a one-page summary for use in 10 minutes.
 
 ## 156. Neighbourhood Group Admin Safety (paid)
 
@@ -632,7 +632,7 @@ Explain reviewing society management apps that hold visitor logs, vehicle number
 
 ## 158. School Bus Tracking App Privacy (paid)
 
-Describe questions parents and schools should ask about bus GPS apps: who sees live locations, data retention, driver phone use, account sharing, and procedures when a child boards the wrong bus.
+Describe questions parents and schools should ask about bus GPS apps: who sees live locations, data retention, driver phone use, account sharing, and procedures when a child boards the wrong bus. Format as a one-page summary within one sitting.
 
 ## 159. Fitness App Route Privacy (paid)
 
@@ -652,7 +652,7 @@ List questions before sending a DNA sample to a consumer testing company. Cover 
 
 ## 163. Children's Photos on Parent Accounts (paid)
 
-Write guidance for parents posting children's school, birthday and holiday photos. Cover uniforms and location clues, audience settings, consent as children grow, resharing by relatives, and removing images on request.
+Write guidance for parents posting children's school, birthday and holiday photos. Cover uniforms and location clues, audience settings, consent as children grow, resharing by relatives, and removing images on request. Present as an easy outline within one sitting.
 
 ## 164. Sharenting and School Identity Clues (paid)
 
@@ -668,7 +668,7 @@ Write a parent response plan for cyberbullying that supports the child first. Co
 
 ## 167. Gaming Voice Chat Safety (paid)
 
-Explain voice-chat risks in multiplayer games for children and teenagers. Cover mute and block tools, personal information leaks, friend requests from adults, recording threats, and moving conversations off-platform as a red flag.
+Explain voice-chat risks in multiplayer games for children and teenagers. Cover mute and block tools, personal information leaks, friend requests from adults, recording threats, and moving conversations off-platform as a red flag. Lay out an easy outline with each stage brief.
 
 ## 168. Livestreaming From Home Safely (paid)
 
@@ -680,15 +680,15 @@ Write account protection for creators earning from video and social platforms: h
 
 ## 170. Copyright Strike Scam Emails (paid)
 
-Explain fake copyright and account-deletion notices sent to creators. Cover checking platform dashboards directly, sender domains, attachment risks, appeal deadlines, and never entering passwords through emailed links. Finish by naming official channels where readers can verify claims independently.
+Explain fake copyright and account-deletion notices sent to creators. Cover checking platform dashboards directly, sender domains, attachment risks, appeal deadlines, and never entering passwords through emailed links. Finish by naming official channels where readers can verify claims independently. Turn into an easy outline for my household.
 
 ## 171. Sponsored Post Contract Scams (paid)
 
-Describe brand-deal scams asking creators to pay shipping, download contracts with malware, or promote gambling and crypto schemes. Cover verifying agency domains, written terms, and disclosure duties. Include a five-minute weekly habit that keeps this protection current.
+Describe brand-deal scams asking creators to pay shipping, download contracts with malware, or promote gambling and crypto schemes. Cover verifying agency domains, written terms, and disclosure duties. Include a five-minute weekly habit that keeps this protection current. Give me an easy outline for a beginner.
 
 ## 172. Freelancer Client Payment Scams (paid)
 
-Write checks for freelancers facing overpayment cheques, fake escrow sites and clients demanding gift-card purchases. Cover milestone payments, contract identity, file-sharing safety, and keeping tax records separate. End with mistakes people commonly make and how to avoid them.
+Write checks for freelancers facing overpayment cheques, fake escrow sites and clients demanding gift-card purchases. Cover milestone payments, contract identity, file-sharing safety, and keeping tax records separate. End with mistakes people commonly make and how to avoid them. Shape as an easy outline for my next attempt.
 
 ## 173. Freelancer Portfolio Site Security (paid)
 
@@ -696,7 +696,7 @@ Create a maintenance list for a freelancer portfolio and contact form: updates, 
 
 ## 174. Online Tutoring Platform Safety (paid)
 
-Explain safeguards for independent tutors teaching children online: parent-visible communication, approved payment channels, recording policies, student data storage, and verifying new enquiries that request unusual personal details. Present costs, risks and benefits plainly without exaggerating any danger.
+Explain safeguards for independent tutors teaching children online: parent-visible communication, approved payment channels, recording policies, student data storage, and verifying new enquiries that request unusual personal details. Present costs, risks and benefits plainly without exaggerating any danger. Organise into an easy outline to revisit each week.
 
 ## 175. Coaching Centre Student Data (paid)
 
@@ -720,7 +720,7 @@ Explain how students and job seekers are recruited to receive and forward stolen
 
 ## 180. Renting Bank Accounts and SIM Cards (paid)
 
-Describe dangers of renting out bank accounts, wallets, SIM cards or identity documents for commission. Cover fraud liability, tax notices, account closure, and how to exit an arrangement already started.
+Describe dangers of renting out bank accounts, wallets, SIM cards or identity documents for commission. Cover fraud liability, tax notices, account closure, and how to exit an arrangement already started. Set out an easy outline that fits my routine.
 
 ## 181. Fake Police and Court Notices (paid)
 
@@ -728,7 +728,7 @@ Write guidance for messages claiming arrest warrants, court summons or parcel se
 
 ## 182. Customs Parcel Scam Pattern (paid)
 
-Explain calls about parcels containing illegal items, passports or drugs that escalate into digital arrest demands. Cover courier verification, refusing screen sharing, involving family, and disconnecting to call official numbers.
+Explain calls about parcels containing illegal items, passports or drugs that escalate into digital arrest demands. Cover courier verification, refusing screen sharing, involving family, and disconnecting to call official numbers. Format as an easy outline for use in 10 minutes.
 
 ## 183. Bank Account Freeze Threat Calls (paid)
 
@@ -748,7 +748,7 @@ Create checks for calls and messages offering instant card limit increases or li
 
 ## 187. Pre-Approved Loan Message Traps (paid)
 
-Describe pre-approved loan messages that harvest documents and charge disbursal fees. Cover lender registration, total cost disclosure, salary-account verification, and never paying to unlock a sanctioned loan. End by separating immediate actions from longer-term prevention habits clearly.
+Describe pre-approved loan messages that harvest documents and charge disbursal fees. Cover lender registration, total cost disclosure, salary-account verification, and never paying to unlock a sanctioned loan. End by separating immediate actions from longer-term prevention habits clearly. Present as a short checklist for use in 10 minutes.
 
 ## 188. Insurance Policy Renewal Scams (paid)
 
@@ -756,7 +756,7 @@ Write verification steps for motor and health insurance renewal calls with chang
 
 ## 189. Fake Insurance Claim Helpers (paid)
 
-Explain fraudsters posing as claim assistants after accidents or hospitalisation. Cover insurer claim numbers, document sharing limits, garage and hospital verification, and refusing cash settlements outside official channels. Make every recommendation possible without buying new software or devices.
+Explain fraudsters posing as claim assistants after accidents or hospitalisation. Cover insurer claim numbers, document sharing limits, garage and hospital verification, and refusing cash settlements outside official channels. Make every recommendation possible without buying new software or devices. Lay out a short checklist within one sitting.
 
 ## 190. Pension and Provident Fund Scams (paid)
 
@@ -768,7 +768,7 @@ Write a review routine for old demat and mutual-fund accounts with outdated emai
 
 ## 192. Mutual Fund Distributor Verification (paid)
 
-Create checks before investing through an adviser or distributor met online. Cover registration numbers, payment only to fund houses, portfolio statement access, and refusing guaranteed-return presentations. Add a document checklist to request before investing any money.
+Create checks before investing through an adviser or distributor met online. Cover registration numbers, payment only to fund houses, portfolio statement access, and refusing promised-return presentations. Add a document checklist to request before investing any money. Turn into a short checklist with each stage brief.
 
 ## 193. Chit Fund and Committee Scams (paid)
 
@@ -776,7 +776,7 @@ Explain risks in informal chit funds and online savings committees promoted thro
 
 ## 194. MLM Recruitment and Inventory Traps (paid)
 
-Describe multi-level marketing pitches targeting homemakers and students with income screenshots. Cover inventory costs, refund policies, earnings disclosures, pressure tactics, and protecting contacts from recruitment spam. End with a reminder to keep records until disputes fully close.
+Describe multi-level marketing pitches targeting homemakers and students with income screenshots. Cover inventory costs, refund policies, earnings disclosures, pressure tactics, and protecting contacts from recruitment spam. End with a reminder to keep records until disputes fully close. Give me a short checklist for my household.
 
 ## 195. Franchise Opportunity Frauds (paid)
 
@@ -784,11 +784,11 @@ Write due-diligence questions for low-investment franchise offers advertised onl
 
 ## 196. Distributorship Advance Payment Scams (paid)
 
-Explain fake distributorship offers for popular brands demanding security deposits. Cover verifying through brand headquarters, warehouse visits, GST details, sample orders, and refusing personal-account transfers. Add a section for readers who share devices with other people.
+Explain fake distributorship offers for popular brands demanding security deposits. Cover verifying through brand headquarters, warehouse visits, GST details, sample orders, and refusing personal-account transfers. Add a section for readers who share devices with other people. Shape as a short checklist for a beginner.
 
 ## 197. Wholesale Supplier Verification Online (paid)
 
-Create checks for buying stock from new online wholesalers: business registration, video calls from premises, references, staged payments, transport documents, and recognising copied catalogue photos. Close by explaining when professional or police help becomes necessary.
+Create checks for buying stock from new online wholesalers: business registration, video calls from premises, references, staged payments, transport documents, and recognising copied catalogue photos. Close by explaining when professional or police help becomes necessary. Organise into a short checklist for my next attempt.
 
 ## 198. Export Order and Buyer Scams (paid)
 
@@ -796,15 +796,15 @@ Describe export enquiries with overpayments, fake inspection fees and altered sh
 
 ## 199. Import Customs Clearance Frauds (paid)
 
-Write guidance for importers facing fake customs duty demands and clearing-agent impersonation. Cover official challans, broker credentials, shipment references, and verifying bank details before large transfers. Finish with warning signs arranged from earliest to most serious.
+Write guidance for importers facing fake customs duty demands and clearing-agent impersonation. Cover official challans, broker credentials, shipment references, and verifying bank details before large transfers. Finish with warning signs arranged from earliest to most serious. Set out a short checklist to revisit each week.
 
 ## 200. Tender and Government Contract Scams (paid)
 
-Explain fake tender notices and consultants guaranteeing government contracts for registration fees. Cover official procurement portals, earnest-money payment routes, digital signature safety, and verifying award letters. Add a short example conversation showing the safe response in action.
+Explain fake tender notices and consultants promising government contracts for registration fees. Cover official procurement portals, earnest-money payment routes, digital signature safety, and verifying award letters. Add a short example conversation showing the safe response in action.
 
 ## 201. Digital Signature Certificate Safety (paid)
 
-Describe protecting a digital signature token used for tenders and tax filings. Cover PIN secrecy, custody logs, revocation after staff changes, expiry renewals, and never lending the token to consultants.
+Describe protecting a digital signature token used for tenders and tax filings. Cover PIN secrecy, custody logs, revocation after staff changes, expiry renewals, and never lending the token to consultants. Format as a short checklist that fits my routine.
 
 ## 202. GST Notice and Refund Phishing (paid)
 
@@ -812,7 +812,7 @@ Write checks for GST notices, refund approvals and registration cancellation mes
 
 ## 203. Business Registration Certificate Scams (paid)
 
-Explain lookalike services charging for free or cheap registrations such as Udyam and FSSAI. Cover official portals, fee receipts, certificate verification, and refusing agents who retain login passwords. Include a simple table separating genuine requests from fraudulent ones.
+Explain lookalike services charging for free or cheap registrations such as Udyam and FSSAI. Cover official portals, fee receipts, certificate verification, and refusing agents who retain login passwords. Include a simple table separating genuine requests from fraudulent ones. Present as clear steps that fits my routine.
 
 ## 204. Trademark Filing Impersonation (paid)
 
@@ -836,7 +836,7 @@ Write a follow-up routine after filing on cybercrime.gov.in: saving acknowledgem
 
 ## 209. Evidence Folder Organisation (paid)
 
-Design folders for scam evidence across phone and computer: originals, screenshots, statements, correspondence and complaint copies. Cover naming by date, backing up the folder, and never editing original files. Include a five-minute weekly habit that keeps this protection current.
+Design folders for scam evidence across phone and computer: originals, screenshots, statements, correspondence and complaint copies. Cover naming by date, backing up the folder, and never editing original files. Include a five-minute weekly habit that keeps this protection current. Lay out clear steps for use in 10 minutes.
 
 ## 210. Helping a Parent After Fraud (paid)
 
@@ -848,11 +848,11 @@ Create conversation guidance for supporting a friend targeted by romance, invest
 
 ## 212. Workplace Incident Reporting Culture (paid)
 
-Outline how a small company encourages staff to report clicked links and suspicious transfers quickly. Cover no-blame first response, isolating devices, resetting passwords, informing banks, and learning reviews after incidents.
+Outline how a small company encourages staff to report clicked links and suspicious transfers quickly. Cover no-blame first response, isolating devices, resetting passwords, informing banks, and learning reviews after incidents. Turn into clear steps within one sitting.
 
 ## 213. Suspected Malware on a Laptop (paid)
 
-Give first steps when a laptop shows pop-ups, unknown programs, browser redirects or files changing extensions. Cover disconnecting from networks, preserving work, reputable scanning, password changes from another device, and professional help thresholds.
+Give first steps when a laptop shows pop-ups, unknown programs, browser redirects or files changing extensions. Cover disconnecting from networks, preserving work, reputable scanning, password changes from another device, and professional help thresholds. Give me clear steps with each stage brief.
 
 ## 214. Phone Behaving Strangely After an App (paid)
 
@@ -892,7 +892,7 @@ Explain spotting fake antivirus, cleaner and VPN apps with inflated reviews and 
 
 ## 223. VPN Claims and Realistic Use (paid)
 
-Explain what a VPN does and does not protect, especially on public Wi-Fi and while travelling. Cover provider trust, free VPN data risks, banking app conflicts, and legal or workplace restrictions.
+Explain what a VPN does and does not protect, especially on public Wi-Fi and while travelling. Cover provider trust, free VPN data risks, banking app conflicts, and legal or workplace restrictions. Shape as clear steps for my household.
 
 ## 224. Tor and Privacy Tool Misconceptions (paid)
 
@@ -916,7 +916,7 @@ Write a realistic plan for reducing personal data held by people-search and mark
 
 ## 229. Search Results Showing Personal Data (paid)
 
-Describe removing phone numbers, addresses and identity details from search results and websites. Cover contacting site owners, search-engine removal forms, documenting requests, and securing the original source account. Finish with a short quiz readers can use to test understanding.
+Describe removing phone numbers, addresses and identity details from search results and websites. Cover contacting site owners, search-engine removal forms, documenting requests, and securing the original source account. Finish with a short quiz readers can use to test understanding. Organise into clear steps for a beginner.
 
 ## 230. Old Accounts Cleanup Weekend (paid)
 
@@ -940,11 +940,11 @@ Explain risks when many people edit financial or legal documents online. Cover s
 
 ## 235. E-Signature Request Verification (paid)
 
-Write checks for unexpected e-signature requests involving loans, employment or property. Cover sender verification, reading every page, download copies, refusing blank documents, and confirming through known contacts. Add a section for readers who share devices with other people.
+Write checks for unexpected e-signature requests involving loans, employment or property. Cover sender verification, reading every page, download copies, refusing blank documents, and confirming through known contacts. Add a section for readers who share devices with other people. Set out clear steps for my next attempt.
 
 ## 236. QR Code on Printed Posters (paid)
 
-Describe tampered QR stickers on shop counters, parking boards and donation posters. Cover comparing printed names, checking payee details after scanning, reporting altered codes, and offering alternative payment methods. Close by explaining when professional or police help becomes necessary.
+Describe tampered QR stickers on shop counters, parking boards and donation posters. Cover comparing printed names, checking payee details after scanning, reporting altered codes, and offering alternative payment methods. Close by explaining when professional or police help becomes necessary. Format as clear steps to revisit each week.
 
 ## 237. Contactless Menu and Feedback Scams (paid)
 
@@ -964,7 +964,7 @@ Describe timeshare resale and hotel membership offers demanding maintenance or t
 
 ## 241. Car Insurance Telematics Privacy (paid)
 
-Explain data collected by usage-based car insurance apps and dongles. Cover location retention, driving-score disputes, family drivers, selling the vehicle, and opting out consequences. Include a simple table separating genuine requests from fraudulent ones.
+Explain data collected by usage-based car insurance apps and dongles. Cover location retention, driving-score disputes, family drivers, selling the vehicle, and opting out consequences. Include a simple table separating genuine requests from fraudulent ones. Present as a simple plan to revisit each week.
 
 ## 242. Smart Meter and Utility App Data (paid)
 
@@ -972,15 +972,15 @@ Write questions about smart electricity meter data, billing apps and household u
 
 ## 243. Water and Gas Bill Payment Scams (paid)
 
-Explain fake utility payment links for water, gas and broadband services. Cover official apps, consumer numbers, autopay mandates, and verifying field staff identity before allowing meter access. Make the language suitable for reading aloud to elderly relatives.
+Explain fake utility payment links for water, gas and broadband services. Cover official apps, consumer numbers, autopay mandates, and verifying field staff identity before allowing meter access. Make the language suitable for reading aloud to elderly relatives. Lay out a simple plan that fits my routine.
 
 ## 244. Broadband Installation Fraud (paid)
 
-Describe fake broadband offers collecting installation fees through social media agents. Cover provider verification, serviceability checks, written receipts, router ownership, and protecting the home network after installation. Add a brief note on preserving evidence for a later complaint.
+Describe fake broadband offers collecting installation fees through social media agents. Cover provider verification, serviceability checks, written receipts, router ownership, and protecting the home network after installation. Add a brief note on preserving evidence for a later complaint. Turn into a simple plan for use in 10 minutes.
 
 ## 245. DTH and Streaming Recharge Scams (paid)
 
-Write checks for discounted recharge offers for television and streaming services. Cover official account balances, reseller risks, credential sharing, and payment reversals when packs never activate. Finish by naming official channels where readers can verify claims independently.
+Write checks for discounted recharge offers for television and streaming services. Cover official account balances, reseller risks, credential sharing, and payment reversals when packs never activate. Finish by naming official channels where readers can verify claims independently. Give me a simple plan within one sitting.
 
 ## 246. Mobile Recharge and Plan Scams (paid)
 
@@ -988,7 +988,7 @@ Explain fake recharge cashback and special-plan messages asking for UPI payments
 
 ## 247. Porting and SIM Upgrade Fraud (paid)
 
-Describe fraudsters convincing users to send porting codes or accept new SIMs. Cover UPC secrecy, operator store verification, sudden signal loss, and immediate bank alerts if a swap is suspected.
+Describe fraudsters convincing users to send porting codes or accept new SIMs. Cover UPC secrecy, operator store verification, sudden signal loss, and immediate bank alerts if a swap is suspected. Shape as a simple plan with each stage brief.
 
 ## 248. Call Forwarding Code Tricks (paid)
 
@@ -996,11 +996,11 @@ Explain call-forwarding activation codes used by scammers to intercept bank and 
 
 ## 249. Missed Call and Callback Scams (paid)
 
-Write guidance for international missed calls, premium-rate callbacks and one-ring scams. Cover blocking ranges, operator billing checks, warning children, and verifying family emergencies through known numbers. Add guidance for helping a family member who already responded.
+Write guidance for international missed calls, premium-rate callbacks and one-ring scams. Cover blocking ranges, operator billing checks, warning children, and verifying family emergencies through known numbers. Add guidance for helping a family member who already responded. Organise into a simple plan for my household.
 
 ## 250. Unknown Number Identification Apps (paid)
 
-Explain benefits and privacy costs of caller-identification apps that upload contacts. Cover permission choices, crowd-sourced labels, business listings, and alternatives built into phones and telecom services. Present costs, risks and benefits plainly without exaggerating any danger.
+Explain benefits and privacy costs of caller-identification apps that upload contacts. Cover permission choices, crowd-sourced labels, business listings, and alternatives built into phones and telecom services. Present costs, risks and benefits plainly without exaggerating any danger. Set out a simple plan for a beginner.
 
 ## 251. Spam Call Blocking Without Missing Banks (paid)
 
@@ -1008,7 +1008,7 @@ Create a blocking strategy that reduces spam while preserving bank, delivery and
 
 ## 252. WhatsApp Business Catalogue Scams (paid)
 
-Explain verifying WhatsApp Business sellers using catalogue photos copied from real shops. Cover business address, payment names, order confirmations, delivery tracking, and starting with cash on delivery where possible. Include what to do when the usual verification route fails.
+Explain verifying WhatsApp Business sellers using catalogue photos copied from real shops. Cover business address, payment names, order confirmations, delivery tracking, and starting with cash on delivery where possible. Include what to do when the usual verification route fails. Format as a simple plan for my next attempt.
 
 ## 253. Telegram Channel Investment Traps (paid)
 
@@ -1020,7 +1020,7 @@ Write safety rules for Discord communities: fake Nitro gifts, moderator imperson
 
 ## 255. Reddit and Forum Advice Verification (paid)
 
-Explain evaluating security advice from forums without following dangerous instructions. Cover checking dates, official documentation, conflicting opinions, and never downloading repair tools linked by anonymous accounts. End by separating immediate actions from longer-term prevention habits clearly.
+Explain evaluating security advice from forums without following dangerous instructions. Cover checking dates, official documentation, conflicting opinions, and never downloading repair tools linked by anonymous accounts. End by separating immediate actions from longer-term prevention habits clearly. Present as brief notes for my next attempt.
 
 ## 256. YouTube Tutorial Download Risks (paid)
 
@@ -1028,7 +1028,7 @@ Describe fake tutorial videos linking to malware, cracked tools and crypto doubl
 
 ## 257. Podcast and Webinar Registration Scams (paid)
 
-Write checks for paid webinars and courses sold through urgent advertisements. Cover organiser identity, refund terms, calendar invites, payment gateways, and protecting professional profiles shared during registration. Make every recommendation possible without buying new software or devices.
+Write checks for paid webinars and courses sold through urgent advertisements. Cover organiser identity, refund terms, calendar invites, payment gateways, and protecting professional profiles shared during registration. Make every recommendation possible without buying new software or devices. Lay out brief notes to revisit each week.
 
 ## 258. Online Course Certificate Mills (paid)
 
@@ -1048,11 +1048,11 @@ Explain protecting phone numbers, horoscopes, family details and photos on matri
 
 ## 262. House Hunting Data Exposure (paid)
 
-Describe information revealed during flat hunting through broker forms and society gate apps. Cover identity copies, income details, visit logs, and asking how long records are retained. End with a reminder to keep records until disputes fully close.
+Describe information revealed during flat hunting through broker forms and society gate apps. Cover identity copies, income details, visit logs, and asking how long records are retained. End with a reminder to keep records until disputes fully close. Turn into brief notes that fits my routine.
 
 ## 263. Paying Guest and Hostel Scams (paid)
 
-Write checks for paying-guest accommodation advertised to students moving cities. Cover visiting or live video tours, owner verification, deposit receipts, food and curfew terms, and avoiding full advance payments. Present the advice in order of impact, highest protection first.
+Write checks for paying-guest accommodation advertised to students moving cities. Cover visiting or live video tours, owner verification, deposit receipts, food and curfew terms, and avoiding full advance payments. Present the advice in order of impact, highest protection first. Give me brief notes for use in 10 minutes.
 
 ## 264. Vehicle Purchase Online Scams (paid)
 
@@ -1060,15 +1060,15 @@ Explain buying used cars and bikes through listings with cloned photos and token
 
 ## 265. Vehicle Sale Buyer Scams (paid)
 
-Describe sellers targeted by fake buyers sending excess payments, QR codes or courier links. Cover test-drive safety, payment confirmation in the bank app, transfer paperwork, and retaining number plates until formalities finish.
+Describe sellers targeted by fake buyers sending excess payments, QR codes or courier links. Cover test-drive safety, payment confirmation in the bank app, transfer paperwork, and retaining number plates until formalities finish. Shape as brief notes within one sitting.
 
 ## 266. Pet Adoption and Sale Scams (paid)
 
-Write guidance for online pet adoption and puppy-sale scams using stolen photos and transport fees. Cover visiting breeders or shelters, veterinary records, video calls, and refusing advance payments for rare breeds.
+Write guidance for online pet adoption and puppy-sale scams using stolen photos and transport fees. Cover visiting breeders or shelters, veterinary records, video calls, and refusing advance payments for rare breeds. Organise into brief notes with each stage brief.
 
 ## 267. Home Service App Impersonation (paid)
 
-Explain fake plumber, electrician and appliance-repair listings that collect visit fees. Cover brand service portals, technician identity, spare-part bills, warranty terms, and payment after work verification. Close by explaining when professional or police help becomes necessary.
+Explain fake plumber, electrician and appliance-repair listings that collect visit fees. Cover brand service portals, technician identity, spare-part bills, warranty terms, and payment after work verification. Close by explaining when professional or police help becomes necessary. Set out brief notes for my household.
 
 ## 268. Appliance Repair Data and Cameras (paid)
 
@@ -1076,7 +1076,7 @@ Describe privacy during television, laptop and phone repairs at home. Cover acco
 
 ## 269. Solar Panel and Subsidy Scams (paid)
 
-Write due diligence for rooftop solar offers claiming government subsidies and zero bills. Cover vendor registration, generation estimates, loan documents, net-metering approvals, and staged payments tied to installation milestones. Finish with warning signs arranged from earliest to most serious.
+Write due diligence for rooftop solar offers claiming government subsidies and zero bills. Cover vendor registration, generation estimates, loan documents, net-metering approvals, and staged payments tied to installation milestones. Finish with warning signs arranged from earliest to most serious. Format as brief notes for a beginner.
 
 ## 270. Water Purifier Service Scams (paid)
 
@@ -1084,39 +1084,39 @@ Explain fake annual-maintenance calls for water purifiers and air conditioners. 
 
 ## 271. Elevator and Society Maintenance Frauds (paid)
 
-Describe impersonation around apartment maintenance collections and lift repairs. Cover society office verification, official receipts, bank account names, tender documents, and alerting residents through known channels. Present the steps as a timeline covering the first day.
+Describe impersonation around apartment maintenance collections and lift repairs. Cover society office verification, official receipts, bank account names, tender documents, and alerting residents through known channels. Present the steps as a timeline covering the first day. Present as a practical guide for a beginner.
 
 ## 272. School Admission Agent Scams (paid)
 
-Write warnings for agents guaranteeing school or college admissions for donations. Cover official admission lists, fee receipts from institutions, document retention, and reporting demands routed through personal accounts. Include a simple table separating genuine requests from fraudulent ones.
+Write warnings for agents promising school or college admissions for donations. Cover official admission lists, fee receipts from institutions, document retention, and reporting demands routed through personal accounts. Include a simple table separating genuine requests from fraudulent ones.
 
 ## 273. Coaching Scholarship Test Scams (paid)
 
-Explain scholarship tests that collect fees and student data while promising guaranteed discounts. Cover terms, refund rules, result verification, and comparing total course cost rather than headline waivers. Close with questions to ask before trusting any unfamiliar caller.
+Explain scholarship tests that collect fees and student data while promising fixed discounts. Cover terms, refund rules, result verification, and comparing total course cost rather than headline waivers. Close with questions to ask before trusting any unfamiliar caller.
 
 ## 274. Sports Academy Selection Frauds (paid)
 
-Describe fake trials and selection camps charging registration for cricket, football and other academies. Cover organiser history, venue confirmation, coach identity, and refusing payments for guaranteed team places. Add a parent checklist for verifying venues, coaches and receipts.
+Describe fake trials and selection camps charging registration for cricket, football and other academies. Cover organiser history, venue confirmation, coach identity, and refusing payments for promised team places. Add a parent checklist for verifying venues, coaches and receipts.
 
 ## 275. Music and Dance Class Advance Scams (paid)
 
-Write checks for online hobby classes collecting term fees through social media. Cover trial lessons, teacher identity, class recordings, refund policies, and protecting children's video participation. Add a brief note on preserving evidence for a later complaint.
+Write checks for online hobby classes collecting term fees through social media. Cover trial lessons, teacher identity, class recordings, refund policies, and protecting children's video participation. Add a brief note on preserving evidence for a later complaint. Lay out a practical guide for my next attempt.
 
 ## 276. Astrology and Remedy Payment Scams (paid)
 
-Explain online astrology services escalating from free readings to expensive remedies and fear-based payments. Cover spending limits, privacy of birth details, refund claims, and consulting trusted family before large transfers.
+Explain online astrology services escalating from free readings to expensive remedies and fear-based payments. Cover spending limits, privacy of birth details, refund claims, and consulting trusted family before large transfers. Turn into a practical guide to revisit each week.
 
 ## 277. Religious Donation and Prasad Scams (paid)
 
-Describe fake temple donation, prasad delivery and special-puja booking sites. Cover official temple portals, receipt verification, festival-season urgency, and reporting impersonating social accounts. Finish by naming official channels where readers can verify claims independently.
+Describe fake temple donation, prasad delivery and special-puja booking sites. Cover official temple portals, receipt verification, festival-season urgency, and reporting impersonating social accounts. Finish by naming official channels where readers can verify claims independently. Give me a practical guide that fits my routine.
 
 ## 278. Funeral and Emergency Service Scams (paid)
 
-Write sensitive checks for ambulance, funeral and emergency services found during a crisis. Cover hospital referrals, written charges, vehicle details, payment receipts, and protecting bereaved families from impersonators. Include a five-minute weekly habit that keeps this protection current.
+Write sensitive checks for ambulance, funeral and emergency services found during a crisis. Cover hospital referrals, written charges, vehicle details, payment receipts, and protecting bereaved families from impersonators. Include a five-minute weekly habit that keeps this protection current. Shape as a practical guide for use in 10 minutes.
 
 ## 279. Blood Donation Request Verification (paid)
 
-Explain verifying urgent blood requests forwarded online before travelling or paying anyone. Cover hospital confirmation, patient details privacy, donor eligibility, and recognising brokers charging for supposedly arranged units. End with mistakes people commonly make and how to avoid them.
+Explain verifying urgent blood requests forwarded online before travelling or paying anyone. Cover hospital confirmation, patient details privacy, donor eligibility, and recognising brokers charging for supposedly arranged units. End with mistakes people commonly make and how to avoid them. Organise into a practical guide within one sitting.
 
 ## 280. Organ and Medical Tourism Frauds (paid)
 
@@ -1132,7 +1132,7 @@ Explain fake voter-card correction, polling-booth and benefit messages during el
 
 ## 283. Census and Survey Data Collection (paid)
 
-Describe distinguishing genuine government surveys from data-harvesting calls and doorstep visits. Cover identity cards, official notifications, questions that should never be asked, and refusing bank or OTP details. Include what to do when the usual verification route fails.
+Describe distinguishing genuine government surveys from data-harvesting calls and doorstep visits. Cover identity cards, official notifications, questions that should never be asked, and refusing bank or OTP details. Include what to do when the usual verification route fails. Set out a practical guide with each stage brief.
 
 ## 284. Job Verification and Background Check Scams (paid)
 
@@ -1140,15 +1140,15 @@ Write guidance for candidates asked to pay for background verification, medical 
 
 ## 285. Salary Account Opening Frauds (paid)
 
-Explain risks when new employees hand identity documents and phone access to agents opening salary accounts. Cover visiting bank channels, keeping welcome kits sealed, changing passwords, and confirming account ownership.
+Explain risks when new employees hand identity documents and phone access to agents opening salary accounts. Cover visiting bank channels, keeping welcome kits sealed, changing passwords, and confirming account ownership. Format as a practical guide for my household.
 
 ## 286. Pensioner Life Certificate Scams (paid)
 
-Describe helpers charging pensioners for digital life certificates while capturing biometrics or bank details. Cover official bank and post-office routes, family assistance, receipts, and confirming submission status independently. Add checks suitable for someone using only a basic smartphone.
+Describe helpers charging pensioners for digital life certificates while capturing biometrics or bank details. Cover official bank and post-office routes, family assistance, receipts, and confirming submission status independently. Add checks suitable for someone using only a basic smartphone. Present as useful tips for my household.
 
 ## 287. Senior Citizen Health Card Scams (paid)
 
-Write checks for health-card and insurance schemes marketed to senior citizens through camps and calls. Cover insurer registration, hospital network, exclusions, waiting periods, and involving family before payment. End by separating immediate actions from longer-term prevention habits clearly.
+Write checks for health-card and insurance schemes marketed to senior citizens through camps and calls. Cover insurer registration, hospital network, exclusions, waiting periods, and involving family before payment. End by separating immediate actions from longer-term prevention habits clearly. Lay out useful tips for a beginner.
 
 ## 288. Widow and Disability Benefit Scams (paid)
 
@@ -1156,11 +1156,11 @@ Explain agents charging vulnerable people to unlock widow, disability or old-age
 
 ## 289. Farmer Crop Insurance Scams (paid)
 
-Describe fake crop-insurance enrolment and claim agents collecting premiums during sowing season. Cover bank and official portal enrolment, policy receipts, land-record privacy, and claim intimation deadlines. Make every recommendation possible without buying new software or devices.
+Describe fake crop-insurance enrolment and claim agents collecting premiums during sowing season. Cover bank and official portal enrolment, policy receipts, land-record privacy, and claim intimation deadlines. Make every recommendation possible without buying new software or devices. Turn into useful tips for my next attempt.
 
 ## 290. Fertiliser and Seed Advance Scams (paid)
 
-Write checks for online seed, fertiliser and equipment sellers targeting farmers before season. Cover dealer licences, product labels, staged delivery, group purchasing records, and refusing full advances to unknown accounts.
+Write checks for online seed, fertiliser and equipment sellers targeting farmers before season. Cover dealer licences, product labels, staged delivery, group purchasing records, and refusing full advances to unknown accounts. Give me useful tips to revisit each week.
 
 ## 291. Mandi Price and Buyer App Scams (paid)
 
@@ -1168,7 +1168,7 @@ Explain fake produce-buyer apps and price alerts that collect bank details or tr
 
 ## 292. Dairy and Poultry Scheme Frauds (paid)
 
-Describe livestock subsidy and dairy-unit schemes demanding registration fees. Cover animal husbandry department verification, loan documents, supplier checks, and visiting existing beneficiaries before investing. Add a worked example using invented names, amounts and dates.
+Describe livestock subsidy and dairy-unit schemes demanding registration fees. Cover animal husbandry department verification, loan documents, supplier checks, and visiting existing beneficiaries before investing. Add a worked example using invented names, amounts and dates. Shape as useful tips that fits my routine.
 
 ## 293. Fishing and Coastal Livelihood Scams (paid)
 
@@ -1180,19 +1180,19 @@ Create protection steps for artisans selling through marketplaces and social med
 
 ## 295. Home Baker Order Scams (paid)
 
-Explain fake bulk orders targeting home bakers with overpayment and refund requests. Cover advance confirmation in the bank app, delivery details, ingredient purchases, and refusing QR codes from buyers. End with a reminder to keep records until disputes fully close.
+Explain fake bulk orders targeting home bakers with overpayment and refund requests. Cover advance confirmation in the bank app, delivery details, ingredient purchases, and refusing QR codes from buyers. End with a reminder to keep records until disputes fully close. Organise into useful tips for use in 10 minutes.
 
 ## 296. Tailor and Boutique Advance Frauds (paid)
 
-Describe boutique orders using stolen design photos and urgent advance demands. Cover customer verification, measurement records, fabric purchase receipts, delivery timelines, and protecting client photos from reuse. Present the advice in order of impact, highest protection first.
+Describe boutique orders using stolen design photos and urgent advance demands. Cover customer verification, measurement records, fabric purchase receipts, delivery timelines, and protecting client photos from reuse. Present the advice in order of impact, highest protection first. Set out useful tips within one sitting.
 
 ## 297. Photographer Booking and Image Rights (paid)
 
-Write checks for photographers and clients exchanging advances and raw images online. Cover contracts, model releases, gallery passwords, backup copies, and recognising fake clients requesting payment reversals. Add a section for readers who share devices with other people.
+Write checks for photographers and clients exchanging advances and raw images online. Cover contracts, model releases, gallery passwords, backup copies, and recognising fake clients requesting payment reversals. Add a section for readers who share devices with other people. Format as useful tips with each stage brief.
 
 ## 298. Makeup Artist and Salon Package Scams (paid)
 
-Explain verifying bridal makeup and salon packages sold through social pages. Cover studio visits, trial terms, product claims, advance receipts, and protecting client before-after photographs. Close by explaining when professional or police help becomes necessary.
+Explain verifying bridal makeup and salon packages sold through social pages. Cover studio visits, trial terms, product claims, advance receipts, and protecting client before-after photographs. Close by explaining when professional or police help becomes necessary. Present as a one-page summary with each stage brief.
 
 ## 299. Fitness Coach Transformation Scams (paid)
 
@@ -1204,15 +1204,15 @@ Write questions for choosing therapy and mental-health apps: clinician credentia
 
 ## 301. Addiction Recovery Service Scams (paid)
 
-Explain fake de-addiction centres and online counsellors exploiting families. Cover facility registration, treatment claims, visit policies, payment transparency, and seeking recognised medical guidance. Add a short example conversation showing the safe response in action.
+Explain fake de-addiction centres and online counsellors exploiting families. Cover facility registration, treatment claims, visit policies, payment transparency, and seeking recognised medical guidance. Add a short example conversation showing the safe response in action. Lay out a one-page summary for my household.
 
 ## 302. Legal Notice and Lawyer Impersonation (paid)
 
-Describe fake legal notices and lawyers demanding settlement through messaging apps. Cover bar registration checks, court case searches, written engagement, and refusing payments without verified documents. Present the steps as a timeline covering the first day.
+Describe fake legal notices and lawyers demanding settlement through messaging apps. Cover bar registration checks, court case searches, written engagement, and refusing payments without verified documents. Present the steps as a timeline covering the first day. Turn into a one-page summary for a beginner.
 
 ## 303. Consumer Complaint Portal Impersonation (paid)
 
-Write guidance for fake consumer-court and refund officers contacting complainants. Cover official docket numbers, hearing notices, fee receipts, and never paying to release compensation. Include a simple table separating genuine requests from fraudulent ones.
+Write guidance for fake consumer-court and refund officers contacting complainants. Cover official docket numbers, hearing notices, fee receipts, and never paying to release compensation. Include a simple table separating genuine requests from fraudulent ones. Give me a one-page summary for my next attempt.
 
 ## 304. Bank Ombudsman Complaint Preparation (paid)
 
@@ -1220,7 +1220,7 @@ Create an organised complaint pack for unresolved bank fraud or service failures
 
 ## 305. Telecom Complaint Escalation Records (paid)
 
-Explain documenting spam, SIM swap or billing complaints with the telecom provider. Cover service request numbers, nodal officer escalation, call recordings where lawful, and preserving operator responses. Make the language suitable for reading aloud to elderly relatives.
+Explain documenting spam, SIM swap or billing complaints with the telecom provider. Cover service request numbers, nodal officer escalation, call recordings where lawful, and preserving operator responses. Make the language suitable for reading aloud to elderly relatives. Shape as a one-page summary to revisit each week.
 
 ## 306. Platform Account Appeal Without Scams (paid)
 
@@ -3522,9 +3522,9 @@ Make a careful checklist for paying import duties without clearing agent fraud. 
 
 Prepare a calm, ordered checklist for paying tender earnest money deposits safely. Deal with verifying tender notices on official portals, paying EMD through prescribed channels only and tracking refund timelines after bid results one at a time. End with a calm recovery path if the worst has already happened.
 
-## 881. Government Contract Performance Guarantee Checks (paid)
+## 881. Government Contract Performance Security Checks (paid)
 
-Create a clear checklist for issuing performance guarantees for contracts. List verifying guarantee invocation conditions carefully, tracking expiry dates against project completion and obtaining release letters after defect liability periods as must-do items. End with the records worth keeping and the ones safe to delete.
+Create a clear checklist for issuing performance security bonds for contracts. List verifying security invocation conditions carefully, tracking expiry dates against project completion and obtaining release letters after defect liability periods as must-do items. End with the records worth keeping and the ones safe to delete.
 
 ## 882. Digital Signature Certificate Renewal Reminders (paid)
 

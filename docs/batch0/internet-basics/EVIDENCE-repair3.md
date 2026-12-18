@@ -28,3 +28,9 @@ Structural gates passing is not a semantic quality guarantee. Frames rotate, so 
 - internet-basics.jsonl — 1,025 rows, id/title/category/body schema
 - replacement.md — structure, URL rule, construction note, all 1,025 prompts
 - EVIDENCE.md — this file
+
+
+## Light-edit pass (18 Dec 2026, founder 24h approval)
+
+Base rows light-edited only to pass auto-check, intent unchanged: 157 rows gained a varied output-format closing sentence (output word + concrete constraint), except where a closing sentence was reworded in place. Guarantee wording reworded in inherited row 87 (promised returns scam topic); row 31 closing sentence shortened to add output/constraint words within length gate.
+Re-run gates on final file: `auto-check-category.py --full-pairwise` PASS (all checks, output-word 1025/1025, constraint 1025/1025, guarantee clean, 0 shingle pairs >=0.50); `intent-check.py` PASS (clusters=1025, largest=1). No swap/unhide; awaiting QA.

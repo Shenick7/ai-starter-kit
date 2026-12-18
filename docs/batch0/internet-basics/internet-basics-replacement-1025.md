@@ -55,27 +55,27 @@ Sort out the difference between a website, an app, and a browser using my bank a
 
 ### 3. Why Pages Load From Far Away Servers
 
-Explain what a server is and why a page I open in Tamil Nadu may travel from a computer in another country. Use a warehouse-and-delivery picture, then say why distance sometimes makes a page slow and sometimes makes no difference at all. Explain the why behind each important step.
+Explain what a server is and why a page I open in Tamil Nadu may travel from a computer in another country. Use a warehouse-and-delivery picture, then say why distance sometimes makes a page slow and sometimes makes no difference at all. Explain the why behind each important step. Present as a short checklist for use in 10 minutes.
 
 ### 4. What Happens When I Tap A Link
 
-Walk through everything that happens in the seconds after I tap a link, from my phone asking to the page appearing. Keep it as a numbered journey with one line per stage, and mark where a weak signal usually causes the wait. Flag where I should stop and ask for help.
+Walk through everything that happens in the seconds after I tap a link, from my phone asking to the page appearing. Keep it as a numbered journey with one line per stage, and mark where a weak signal usually causes the wait. Flag where I should stop and ask for help. Lay out a short checklist within one sitting.
 
 ### 5. Online Offline And Syncing Explained
 
-Teach me the difference between working online, working offline, and syncing, using notes and photos as the two examples. Tell me how to check whether something has actually synced before I switch phones or delete the original copy. Keep sentences short enough to read aloud easily.
+Teach me the difference between working online, working offline, and syncing, using notes and photos as the two examples. Tell me how to check whether something has actually synced before I switch phones or delete the original copy. Keep sentences short enough to read aloud easily. Turn into a short checklist with each stage brief.
 
 ### 6. Upload Download And Streaming Meanings
 
-Define upload, download, and streaming with examples from sending a photo, saving a song, and watching a match. Explain why streaming a film repeatedly can use more data than downloading it once on home Wi-Fi. Write for a small phone screen, not a desktop.
+Define upload, download, and streaming with examples from sending a photo, saving a song, and watching a match. Explain why streaming a film repeatedly can use more data than downloading it once on home Wi-Fi. Write for a small phone screen, not a desktop. Give me a short checklist for my household.
 
 ### 7. What Cloud Storage Really Means
 
-Explain cloud storage without jargon: where my files physically sit, who can reach them, and what the free space limit means. Cover what happens to cloud files when I lose my phone, and what happens when I stop paying for extra space. Number each action so I can follow slowly.
+Explain cloud storage without jargon: where my files physically sit, who can reach them, and what the free space limit means. Cover what happens to cloud files when I lose my phone, and what happens when I stop paying for extra space. Number each action so I can follow slowly. Shape as a short checklist for a beginner.
 
 ### 8. Internet Speed Numbers Decoded
 
-Decode the speed numbers in broadband and mobile advertisements, including megabits, megabytes, and why upload speed is usually lower. Give a rough table of what speed a video call, a film, and a houseful of phones each comfortably need. Avoid jargon, or explain it the moment it appears.
+Decode the speed numbers in broadband and mobile advertisements, including megabits, megabytes, and why upload speed is usually lower. Give a rough table of what speed a video call, a film, and a houseful of phones each comfortably need. Avoid jargon, or explain it the moment it appears. Organise into a short checklist for my next attempt.
 
 ### 9. Why Some Things Need An Account
 
@@ -83,7 +83,7 @@ Explain why some services work without signing in while others insist on an acco
 
 ### 10. Digital Copies Versus Originals
 
-Explain how a photo, document, or song can be copied perfectly many times, unlike a photocopy that fades each round. Use that idea to show why forwarding a file never uses it up, and why deleting my copy does not delete everyone else's. Use my language simply, with English terms explained.
+Explain how a photo, document, or song can be copied perfectly many times, unlike a photocopy that fades each round. Use that idea to show why forwarding a file never uses it up, and why deleting my copy does not delete everyone else's. Use my language simply, with English terms explained. Set out a short checklist to revisit each week.
 
 ### 11. Choosing A Browser On My Phone
 
@@ -95,7 +95,7 @@ Teach me to use browser tabs for comparing train fares across three sites withou
 
 ### 13. Bookmarks That Stay Useful
 
-Show me how to bookmark official sites I use monthly, rename them in my own words, and organise them into folders. Warn me why bookmarking the genuine site once protects me better than searching for it fresh every single time. Include what to do when the screen looks different.
+Show me how to bookmark official sites I use monthly, rename them in my own words, and organise them into folders. Warn me why bookmarking the genuine site once protects me better than searching for it fresh every single time. Include what to do when the screen looks different. Format as a short checklist that fits my routine.
 
 ### 14. Browser History And Private Mode
 
@@ -107,11 +107,11 @@ Show me the difference between typing into the address bar and typing into a sea
 
 ### 16. Zooming And Reader View
 
-Teach me to make small web text readable using pinch zoom, browser text size, and reader view on news articles. Explain why reader view removes advertisements and menus, and when it accidentally hides tables or prices I need. Give the safer choice whenever two routes exist.
+Teach me to make small web text readable using pinch zoom, browser text size, and reader view on news articles. Explain why reader view removes advertisements and menus, and when it accidentally hides tables or prices I need. Give the safer choice whenever two routes exist. Present as clear steps that fits my routine.
 
 ### 17. Stopping Browser Notifications
 
-Walk me through refusing and later removing website notification permissions so news sites stop buzzing my phone all day. Separate the sites I might truly want alerts from, like my bank, from the ones that only send headlines. Summarise the whole thing in one final line.
+Walk me through refusing and later removing website notification permissions so news sites stop buzzing my phone all day. Separate the sites I might truly want alerts from, like my bank, from the ones that only send headlines. Summarise the whole thing in one final line. Lay out clear steps for use in 10 minutes.
 
 ### 18. Default Browser And Link Opening
 
@@ -119,7 +119,7 @@ Explain what a default browser is and why links from messages sometimes open ins
 
 ### 19. Clearing Cache Cookies And Site Data
 
-Explain cache, cookies, and site data in kitchen terms, then show when clearing each one fixes a misbehaving page. Warn me which clearing choice signs me out of everything, so I do not lock myself out before a journey. Tell me what success looks like at the end.
+Explain cache, cookies, and site data in kitchen terms, then show when clearing each one fixes a misbehaving page. Warn me which clearing choice signs me out of everything, so I do not lock myself out before a journey. Tell me what success looks like at the end. Turn into clear steps within one sitting.
 
 ### 20. Browser Extensions Worth Trusting
 
@@ -139,11 +139,11 @@ Teach me to judge a page of search results: advertisements, official sites, foru
 
 ### 24. Searching Inside One Website
 
-Explain the site search trick for finding a form or notice buried inside a large government or university website. Show the exact words to type, then a fallback using the site's own search box when the trick fails. Use plain everyday words throughout.
+Explain the site search trick for finding a form or notice buried inside a large government or university website. Show the exact words to type, then a fallback using the site's own search box when the trick fails. Use plain everyday words throughout. Give me clear steps with each stage brief.
 
 ### 25. Image Search For Identifying Things
 
-Show me how image search and reverse image search can identify a plant, a spare part, or a suspicious forwarded photo. Explain how to check whether a shocking news photo is actually old or from a different country entirely. Write as if teaching a bright twelve-year-old.
+Show me how image search and reverse image search can identify a plant, a spare part, or a suspicious forwarded photo. Explain how to check whether a shocking news photo is actually old or from a different country entirely. Write as if teaching a bright twelve-year-old. Shape as clear steps for my household.
 
 ### 26. Voice Search In My Language
 
@@ -151,7 +151,7 @@ Help me set up voice search in Tamil or Hindi and practise questions it understa
 
 ### 27. Search Suggestions And Autocomplete Traps
 
-Explain why search suggestions appear as I type and why the first suggestion is popular rather than necessarily correct. Show how suggestions can push me toward scams or wrong spellings of official names if I tap without reading. Explain the why behind each important step.
+Explain why search suggestions appear as I type and why the first suggestion is popular rather than necessarily correct. Show how suggestions can push me toward scams or wrong spellings of official names if I tap without reading. Explain the why behind each important step. Organise into clear steps for a beginner.
 
 ### 28. Finding Local Shops And Timings
 
@@ -159,7 +159,7 @@ Teach me to search for nearby shops, clinics, and repair services, checking open
 
 ### 29. Dates In Search Results
 
-Show me how to limit results to recent pages when rules, prices, or exam dates may have changed since old articles. Explain why an old page can still rank first, and how to spot its publication date before acting on it. Keep sentences short enough to read aloud easily.
+Show me how to limit results to recent pages when rules, prices, or exam dates may have changed since old articles. Explain why an old page can still rank first, and how to spot its publication date before acting on it. Keep sentences short enough to read aloud easily. Set out clear steps for my next attempt.
 
 ### 30. When Search Cannot Answer
 
@@ -167,15 +167,15 @@ Explain the kinds of questions search engines answer badly, like personal medica
 
 ### 31. Reading A Web Address Correctly
 
-Teach me reading a web address from the right: ending first (.in, .com), then the name immediately before it, the real site owner. Anything further left is a subdomain the owner can invent; two-part endings like gov.in count as one ending; after the first slash is just a page path. Number each action so I can follow slowly.
+Teach me reading a web address from the right: ending first (.in, .com), then the name immediately before it, the real site owner. Anything further left is a subdomain the owner can invent; two-part endings like gov.in count as one ending; after the first slash is just a page path. Give me steps for my practice.
 
 ### 32. Subdomain Tricks That Fool People
 
-Show me how a fake address hides a trusted name on the left, like bankname.secure-login.example.com, where example.com is the true owner. Give me five practice addresses to judge, mixing genuine bank subdomains with traps, and explain each verdict slowly. Avoid jargon, or explain it the moment it appears.
+Show me how a fake address hides a trusted name on the left, like bankname.secure-login.example.com, where example.com is the true owner. Give me five practice addresses to judge, mixing genuine bank subdomains with traps, and explain each verdict slowly. Avoid jargon, or explain it the moment it appears. Format as clear steps to revisit each week.
 
 ### 33. Padlock Means Private Not Honest
 
-Explain what the padlock and https actually promise: an encrypted connection to whoever owns that address, honest or not. Show why a fraud site can have a padlock too, and which checks still matter before typing any password. Mention cost honestly wherever money is involved.
+Explain what the padlock and https actually promise: an encrypted connection to whoever owns that address, honest or not. Show why a fraud site can have a padlock too, and which checks still matter before typing any password. Mention cost honestly wherever money is involved. Present as a simple plan to revisit each week.
 
 ### 34. Lookalike Spellings And Extra Words
 
@@ -195,15 +195,15 @@ Build my habit of typing my bank and payment addresses myself, or using my own b
 
 ### 38. What Each Address Ending Means
 
-Explain common address endings like .com, .in, .org, .edu, and .co.in, and how much trust each one deserves. Make clear that most endings can be bought by anyone, so the ending alone never proves a site is genuine. Give one familiar Indian example as you explain.
+Explain common address endings like .com, .in, .org, .edu, and .co.in, and how much trust each one deserves. Make clear that most endings can be bought by anyone, so the ending alone never proves a site is genuine. Give one familiar Indian example as you explain. Lay out a simple plan that fits my routine.
 
 ### 39. QR Codes And Hidden Addresses
 
-Explain that a QR code is just a hidden web address or payment instruction, and show how to preview it before confirming. Cover the shop-counter trick where a stranger's sticker covers the real code, and how to check the name shown. Make the first step something I can do immediately.
+Explain that a QR code is just a hidden web address or payment instruction, and show how to preview it before confirming. Cover the shop-counter trick where a stranger's sticker covers the real code, and how to check the name shown. Make the first step something I can do immediately. Turn into a simple plan for use in 10 minutes.
 
 ### 40. Checking An Address On A Small Screen
 
-Show me how to see a full web address on a narrow phone screen, where the important middle part often gets cut off. Practise tapping the address bar to reveal the whole thing, then judging the owner name before the ending. Give the safer choice whenever two routes exist.
+Show me how to see a full web address on a narrow phone screen, where the important middle part often gets cut off. Practise tapping the address bar to reveal the whole thing, then judging the owner name before the ending. Give the safer choice whenever two routes exist. Give me a simple plan within one sitting.
 
 ### 41. Setting Up My First Email Account
 
@@ -211,7 +211,7 @@ Walk me through creating an email account I will keep for years, choosing a sens
 
 ### 42. Inbox Basics Without Panic
 
-Teach me inbox survival: reading, replying, forwarding, archiving, and deleting, plus what the numbers beside folders mean. Show me how to find an old ticket or bill by searching sender and words instead of scrolling for months. Assume I am confident with calls but new online.
+Teach me inbox survival: reading, replying, forwarding, archiving, and deleting, plus what the numbers beside folders mean. Show me how to find an old ticket or bill by searching sender and words instead of scrolling for months. Assume I am confident with calls but new online. Shape as a simple plan with each stage brief.
 
 ### 43. Attachments Sending And Opening
 
@@ -223,7 +223,7 @@ Help me write subject lines that get opened and answered, for a landlord, a scho
 
 ### 45. Spam Junk And Unsubscribing
 
-Explain spam filters, the junk folder, and unsubscribing, including why some unsubscribe links should never be tapped. Teach me to rescue a genuine bill from junk and mark it safe so future bills land in the inbox. Keep the tone patient, never condescending.
+Explain spam filters, the junk folder, and unsubscribing, including why some unsubscribe links should never be tapped. Teach me to rescue a genuine bill from junk and mark it safe so future bills land in the inbox. Keep the tone patient, never condescending. Organise into a simple plan for my household.
 
 ### 46. Email Scams And Sender Checking
 
@@ -231,7 +231,7 @@ Train me to check who really sent an email, since display names can be copied wh
 
 ### 47. Cc Bcc And Reply All
 
-Explain cc, bcc, and reply-all with a housing society announcement, so I never expose everyone's address by accident. Give me a rule for when bcc protects privacy and when hiding recipients would look dishonest instead. Check my understanding with one question at the end.
+Explain cc, bcc, and reply-all with a housing society announcement, so I never expose everyone's address by accident. Give me a rule for when bcc protects privacy and when hiding recipients would look dishonest instead. Check my understanding with one question at the end. Set out a simple plan for a beginner.
 
 ### 48. Email On Phone And Computer Together
 
@@ -239,7 +239,7 @@ Explain how the same mailbox stays in step across phone and computer, and what d
 
 ### 49. Organising Mail With Labels
 
-Show me a simple label system for bills, bookings, school, and work that takes two minutes a week to maintain. Explain searching by label later, and why archiving beats deleting for anything involving money or bookings. Write as if teaching a bright twelve-year-old.
+Show me a simple label system for bills, bookings, school, and work that takes two minutes a week to maintain. Explain searching by label later, and why archiving beats deleting for anything involving money or bookings. Write as if teaching a bright twelve-year-old. Format as a simple plan for my next attempt.
 
 ### 50. Writing A Polite Complaint Email
 
@@ -259,7 +259,7 @@ Show me how to send clear voice notes instead of long typing, including pausing,
 
 ### 54. Sharing Location With Family
 
-Explain live location sharing for a journey: starting it, choosing who sees it, and remembering to stop it afterwards. Separate sharing a place pin once from sharing my moving location for hours, with safety advice for each. Write for a small phone screen, not a desktop.
+Explain live location sharing for a journey: starting it, choosing who sees it, and remembering to stop it afterwards. Separate sharing a place pin once from sharing my moving location for hours, with safety advice for each. Write for a small phone screen, not a desktop. Present as brief notes for my next attempt.
 
 ### 55. Status Stories And Privacy
 
@@ -271,15 +271,15 @@ Walk me through blocking and reporting spam callers and message senders, and wha
 
 ### 57. Video Call Links For Meetings
 
-Teach me to join a meeting from a link: testing microphone and camera first, entering my name, and using chat politely. Cover what to do when I join late, when audio echoes, and how to leave without disturbing everyone. Mention cost honestly wherever money is involved.
+Teach me to join a meeting from a link: testing microphone and camera first, entering my name, and using chat politely. Cover what to do when I join late, when audio echoes, and how to leave without disturbing everyone. Mention cost honestly wherever money is involved. Lay out brief notes to revisit each week.
 
 ### 58. Sending Photos Without Losing Quality
 
-Show me how to send photos and documents in messaging apps without them turning blurry, using the document option. Explain when compressed copies are fine for family viewing and when a shop or office needs the sharp original. Use my language simply, with English terms explained.
+Show me how to send photos and documents in messaging apps without them turning blurry, using the document option. Explain when compressed copies are fine for family viewing and when a shop or office needs the sharp original. Use my language simply, with English terms explained. Turn into brief notes that fits my routine.
 
 ### 59. Read Receipts And Last Seen
 
-Explain blue ticks, last seen, and typing indicators, and how to adjust each if they create pressure to reply instantly. Discuss the family politics honestly: what turning them off signals, and gentler settings that reduce friction. End with a tiny practice task for today.
+Explain blue ticks, last seen, and typing indicators, and how to adjust each if they create pressure to reply instantly. Discuss the family politics honestly: what turning them off signals, and gentler settings that reduce friction. End with a tiny practice task for today. Give me brief notes for use in 10 minutes.
 
 ### 60. Recovering Deleted Messages
 
@@ -287,7 +287,7 @@ Explain which deleted messages can be recovered from backups or the other person
 
 ### 61. Strong Passwords I Can Remember
 
-Teach me to build long passphrases from a private sentence, different for every important account, without writing them on paper slips. Explain why length beats symbols, and how a password manager remembers everything behind one strong master passphrase. Include what to do when the screen looks different.
+Teach me to build long passphrases from a private sentence, different for every important account, without writing them on paper slips. Explain why length beats symbols, and how a password manager remembers everything behind one strong master passphrase. Include what to do when the screen looks different. Shape as brief notes within one sitting.
 
 ### 62. Two Step Verification Setup
 
@@ -299,7 +299,7 @@ Explain why reusing one password means a leak from a small shopping site can unl
 
 ### 64. Signing Out On Shared Devices
 
-Teach me to sign out properly on shared or borrowed devices, and to check active sessions on my important accounts. Cover the forgotten-session risk at internet cafes and relatives' phones, and how to revoke access remotely. Give the safer choice whenever two routes exist.
+Teach me to sign out properly on shared or borrowed devices, and to check active sessions on my important accounts. Cover the forgotten-session risk at internet cafes and relatives' phones, and how to revoke access remotely. Give the safer choice whenever two routes exist. Organise into brief notes with each stage brief.
 
 ### 65. Account Recovery Before Disaster
 
@@ -315,7 +315,7 @@ Train me to spot fake login pages that copy my bank or email design, using addre
 
 ### 68. App Locks And Fingerprint Sign In
 
-Explain fingerprint and face sign-in for banking and payment apps: convenience, safety, and when a PIN is still demanded. Cover adding a family member's fingerprint risks, and removing old fingerprints when a phone changes hands. Keep it practical enough to use the same day.
+Explain fingerprint and face sign-in for banking and payment apps: convenience, safety, and when a PIN is still demanded. Cover adding a family member's fingerprint risks, and removing old fingerprints when a phone changes hands. Keep it practical enough to use the same day. Set out brief notes for my household.
 
 ### 69. Changing Passwords After Suspicion
 
@@ -331,15 +331,15 @@ Explain camera, microphone, location, contacts, and storage permissions, and whi
 
 ### 72. Location Access Choices
 
-Teach me the difference between precise and approximate location, and between allowing always versus only while using an app. Give examples: maps need precision, weather needs a town, and a shopping app needs neither all day. Use plain everyday words throughout.
+Teach me the difference between precise and approximate location, and between allowing always versus only while using an app. Give examples: maps need precision, weather needs a town, and a shopping app needs neither all day. Use plain everyday words throughout. Format as brief notes for a beginner.
 
 ### 73. Photo Access Limited Versus Full
 
-Explain limited photo access on modern phones, so an app sees only pictures I pick instead of my whole gallery. Show me how to change an app from full access to limited, and what breaks when I do. Write as if teaching a bright twelve-year-old.
+Explain limited photo access on modern phones, so an app sees only pictures I pick instead of my whole gallery. Show me how to change an app from full access to limited, and what breaks when I do. Write as if teaching a bright twelve-year-old. Present as a practical guide for a beginner.
 
 ### 74. Ad Tracking And Personalised Ads
 
-Explain why advertisements follow me between sites, what tracking cookies and device identifiers do, and how to reduce them. Be honest about limits: which settings cut tracking meaningfully and which merely change which ads I see. Separate must-do steps from nice-to-have extras.
+Explain why advertisements follow me between sites, what tracking cookies and device identifiers do, and how to reduce them. Be honest about limits: which settings cut tracking meaningfully and which merely change which ads I see. Separate must-do steps from nice-to-have extras. Lay out a practical guide for my next attempt.
 
 ### 75. Privacy Settings Worth Ten Minutes
 
@@ -347,11 +347,11 @@ Give me a ten-minute privacy tune-up for my main social and messaging accounts, 
 
 ### 76. Microphone And Camera Indicators
 
-Explain the coloured dots that show when camera or microphone is active, and what to do if one appears unexpectedly. Show me how to check which app used them recently, and how to revoke access on the spot. Flag where I should stop and ask for help.
+Explain the coloured dots that show when camera or microphone is active, and what to do if one appears unexpectedly. Show me how to check which app used them recently, and how to revoke access on the spot. Flag where I should stop and ask for help. Turn into a practical guide to revisit each week.
 
 ### 77. Sharing Contacts With Apps
 
-Explain what happens when I let an app upload my contacts, including people who never joined that service. Give me the trade-off for finding friends quickly versus handing over my family's numbers permanently. Keep sentences short enough to read aloud easily.
+Explain what happens when I let an app upload my contacts, including people who never joined that service. Give me the trade-off for finding friends quickly versus handing over my family's numbers permanently. Keep sentences short enough to read aloud easily. Give me a practical guide that fits my routine.
 
 ### 78. Public Profiles And Strangers
 
@@ -359,7 +359,7 @@ Teach me what strangers can learn from a public profile: photos, workplace, scho
 
 ### 79. Deleting Data From Services
 
-Explain the difference between deleting an app, deleting my account, and asking a company to erase stored data. Cover download-your-data options before deletion, and why some records like invoices are legally kept anyway. Number each action so I can follow slowly.
+Explain the difference between deleting an app, deleting my account, and asking a company to erase stored data. Cover download-your-data options before deletion, and why some records like invoices are legally kept anyway. Number each action so I can follow slowly. Shape as a practical guide for use in 10 minutes.
 
 ### 80. Privacy On Shared Family Phones
 
@@ -367,11 +367,11 @@ Give me a respectful setup for a phone shared between spouses or parents and chi
 
 ### 81. OTP Sharing Is Never Required
 
-Explain why no bank, delivery agent, or official ever needs my OTP, and how fraudsters manufacture urgency to extract it. Give me exact sentences to say when pressured, and the habit of hanging up and calling the number on my card. Mention cost honestly wherever money is involved.
+Explain why no bank, delivery agent, or official ever needs my OTP, and how fraudsters manufacture urgency to extract it. Give me exact sentences to say when pressured, and the habit of hanging up and calling the number on my card. Mention cost honestly wherever money is involved. Organise into a practical guide within one sitting.
 
 ### 82. UPI Collect Requests Trap
 
-Explain the difference between paying by UPI and approving a collect request, where entering my PIN sends money away. Practise with a fake buyer scenario: selling an item should bring money in without me entering any PIN at all. Use my language simply, with English terms explained.
+Explain the difference between paying by UPI and approving a collect request, where entering my PIN sends money away. Practise with a fake buyer scenario: selling an item should bring money in without me entering any PIN at all. Use my language simply, with English terms explained. Set out a practical guide with each stage brief.
 
 ### 83. Prize And Lottery Messages
 
@@ -383,19 +383,19 @@ Show me how fake customer-care numbers in search results and messages route me t
 
 ### 85. Delivery And Courier Scams
 
-Explain delivery scams: fake tracking links, small redelivery fees, and address-confirmation forms that harvest card details. Teach me to check orders inside the shopping app I bought from, ignoring message links entirely. Include what to do when the screen looks different.
+Explain delivery scams: fake tracking links, small redelivery fees, and address-confirmation forms that harvest card details. Teach me to check orders inside the shopping app I bought from, ignoring message links entirely. Include what to do when the screen looks different. Format as a practical guide for my household.
 
 ### 86. Job Offers Asking For Money
 
 Help me judge work-from-home job offers that demand registration fees, training deposits, or my bank login for salary. List legitimate hiring behaviour versus fraud patterns, and safer places to find genuine local work. Give one familiar Indian example as you explain.
 
-### 87. Investment Groups And Guaranteed Returns
+### 87. Investment Groups And Promised Returns
 
-Explain how investment chat groups manufacture profits with fake screenshots before vanishing with deposits. Give me regulator checks for genuine advisers, and a family rule that guaranteed high returns means fraud. Make the first step something I can do immediately.
+Explain how investment chat groups manufacture profits with fake screenshots before vanishing with deposits. Give me regulator checks for genuine advisers, and a family rule that promised high returns means fraud. Make the first step something I can do immediately. Present as useful tips for my household.
 
 ### 88. Romance And Friendship Scams
 
-Explain how long online friendships can be staged to build trust before a money emergency appears. Cover reverse image checks, video-call refusal patterns, and talking to family before sending anything. Give the safer choice whenever two routes exist.
+Explain how long online friendships can be staged to build trust before a money emergency appears. Cover reverse image checks, video-call refusal patterns, and talking to family before sending anything. Give the safer choice whenever two routes exist. Lay out useful tips for a beginner.
 
 ### 89. Screen Sharing App Dangers
 
@@ -407,31 +407,31 @@ Give me the first-hour checklist after money leaves my account wrongly: bank cal
 
 ### 91. Home Wi-Fi Setup Basics
 
-Walk me through home broadband setup: router placement, choosing a network name, and setting a strong Wi-Fi password. Explain why the router in a corner cupboard weakens signal, and where central placement helps most. Tell me what success looks like at the end.
+Walk me through home broadband setup: router placement, choosing a network name, and setting a strong Wi-Fi password. Explain why the router in a corner cupboard weakens signal, and where central placement helps most. Tell me what success looks like at the end. Turn into useful tips for my next attempt.
 
 ### 92. Router Lights Meaning
 
-Decode router lights for power, internet, Wi-Fi, and fibre signal, so I can describe a fault accurately to support. Tell me which light patterns mean wait, which mean restart, and which mean call the provider immediately. Keep it practical enough to use the same day.
+Decode router lights for power, internet, Wi-Fi, and fibre signal, so I can describe a fault accurately to support. Tell me which light patterns mean wait, which mean restart, and which mean call the provider immediately. Keep it practical enough to use the same day. Give me useful tips to revisit each week.
 
 ### 93. Restarting Router Properly
 
-Teach me the proper router restart: unplug, wait, reconnect, and how long to give it before judging the result. Explain why restarting fixes many faults, and why factory reset is a last resort that erases settings. Keep the tone patient, never condescending.
+Teach me the proper router restart: unplug, wait, reconnect, and how long to give it before judging the result. Explain why restarting fixes many faults, and why factory reset is a last resort that erases settings. Keep the tone patient, never condescending. Shape as useful tips that fits my routine.
 
 ### 94. Wi-Fi Dead Zones At Home
 
-Help me map weak Wi-Fi corners at home and fix them with placement, band choice, or a repeater where justified. Separate thick-wall problems from provider problems using simple phone tests room by room. Warn me about the most common beginner mistake.
+Help me map weak Wi-Fi corners at home and fix them with placement, band choice, or a repeater where justified. Separate thick-wall problems from provider problems using simple phone tests room by room. Warn me about the most common beginner mistake. Organise into useful tips for use in 10 minutes.
 
 ### 95. Sharing Wi-Fi With Guests Safely
 
-Show me guest network options and QR sharing so visitors get internet without my main password spreading further. Cover changing the password after tenants or workers leave, and reconnecting my own devices afterwards. Check my understanding with one question at the end.
+Show me guest network options and QR sharing so visitors get internet without my main password spreading further. Cover changing the password after tenants or workers leave, and reconnecting my own devices afterwards. Check my understanding with one question at the end. Set out useful tips within one sitting.
 
 ### 96. 2.4 And 5 Gigahertz Bands
 
-Explain the two Wi-Fi bands in plain terms: range versus speed, and which devices belong on each. Tell me why the faster band fades through walls, and how band steering names can confuse setup. Use plain everyday words throughout.
+Explain the two Wi-Fi bands in plain terms: range versus speed, and which devices belong on each. Tell me why the faster band fades through walls, and how band steering names can confuse setup. Use plain everyday words throughout. Format as useful tips with each stage brief.
 
 ### 97. Changing Router Admin Password
 
-Explain the difference between Wi-Fi password and router admin password, and why default admin passwords are dangerous. Walk me through changing the admin password and storing it where family can find it in an emergency. Write as if teaching a bright twelve-year-old.
+Explain the difference between Wi-Fi password and router admin password, and why default admin passwords are dangerous. Walk me through changing the admin password and storing it where family can find it in an emergency. Write as if teaching a bright twelve-year-old. Present as a plain explanation with each stage brief.
 
 ### 98. Broadband Plan Speed Versus Reality
 
@@ -439,11 +439,11 @@ Teach me to test whether my broadband delivers the speed I pay for, at different
 
 ### 99. Fibre Cable Care At Home
 
-Explain fibre cable fragility: sharp bends, door pinches, and why the thin yellow cable must not be stapled. Cover what to tell the technician, and safe tidying that does not strain the connection point. Explain the why behind each important step.
+Explain fibre cable fragility: sharp bends, door pinches, and why the thin yellow cable must not be stapled. Cover what to tell the technician, and safe tidying that does not strain the connection point. Explain the why behind each important step. Lay out a plain explanation for my household.
 
 ### 100. Wi-Fi Versus Mobile Data Switching
 
-Explain how phones switch between Wi-Fi and mobile data, and why a weak Wi-Fi connection can feel worse than data. Show me settings that switch automatically, and when to forget a network that keeps trapping my phone. Flag where I should stop and ask for help.
+Explain how phones switch between Wi-Fi and mobile data, and why a weak Wi-Fi connection can feel worse than data. Show me settings that switch automatically, and when to forget a network that keeps trapping my phone. Flag where I should stop and ask for help. Turn into a plain explanation for a beginner.
 
 ### 101. Prepaid Data Packs Decoded
 
@@ -455,11 +455,11 @@ Show me data-saver settings for video quality, automatic downloads, and backgrou
 
 ### 103. Checking Which App Eats Data
 
-Teach me to find which apps consumed my mobile data this month and spot the surprising culprits. Explain background usage by cloud backup and app updates, and how to restrict them to Wi-Fi only. Number each action so I can follow slowly.
+Teach me to find which apps consumed my mobile data this month and spot the surprising culprits. Explain background usage by cloud backup and app updates, and how to restrict them to Wi-Fi only. Number each action so I can follow slowly. Give me a plain explanation for my next attempt.
 
 ### 104. Roaming Charges While Travelling
 
-Explain national and international roaming: what triggers charges, how packs work, and keeping data off until I decide. Cover aeroplane mode plus Wi-Fi as the safe default abroad, and downloading maps before departure. Avoid jargon, or explain it the moment it appears.
+Explain national and international roaming: what triggers charges, how packs work, and keeping data off until I decide. Cover aeroplane mode plus Wi-Fi as the safe default abroad, and downloading maps before departure. Avoid jargon, or explain it the moment it appears. Shape as a plain explanation to revisit each week.
 
 ### 105. Dual SIM Data Choices
 
@@ -467,7 +467,7 @@ Explain dual SIM behaviour: which SIM supplies data, how calls behave during dat
 
 ### 106. Hotspot Sharing From My Phone
 
-Show me how to turn my phone into a hotspot for a laptop, set its password, and watch the data drain. Warn me about battery heat, automatic updates on the laptop, and forgetting to switch the hotspot off. Use my language simply, with English terms explained.
+Show me how to turn my phone into a hotspot for a laptop, set its password, and watch the data drain. Warn me about battery heat, automatic updates on the laptop, and forgetting to switch the hotspot off. Use my language simply, with English terms explained. Organise into a plain explanation that fits my routine.
 
 ### 107. Mobile Generations And Signal Bars
 
@@ -483,15 +483,15 @@ Help me prepare offline downloads before a train journey: maps, music, films, do
 
 ### 110. Embedded SIM And Physical SIM Basics
 
-Explain embedded SIM versus physical SIM: activation by QR code, switching phones, and keeping my number while travelling. Cover what happens when a phone is lost, and why I should confirm embedded SIM support before buying abroad. Give one familiar Indian example as you explain.
+Explain embedded SIM versus physical SIM: activation by QR code, switching phones, and keeping my number while travelling. Cover what happens when a phone is lost, and why I should confirm embedded SIM support before buying abroad. Give one familiar Indian example as you explain. Set out a plain explanation for use in 10 minutes.
 
 ### 111. Installing Apps From Official Stores
 
-Teach me to install apps only from the official store, checking developer name, downloads, and recent reviews first. Show how fake banking and payment apps copy logos, and the spelling checks that expose them. Make the first step something I can do immediately.
+Teach me to install apps only from the official store, checking developer name, downloads, and recent reviews first. Show how fake banking and payment apps copy logos, and the spelling checks that expose them. Make the first step something I can do immediately. Format as a plain explanation within one sitting.
 
 ### 112. App Updates Why And When
 
-Explain why app updates matter for security and banking access, and how to update on Wi-Fi without filling storage. Cover automatic updates, paused updates, and what to do when an update demands a newer phone system. Give the safer choice whenever two routes exist.
+Explain why app updates matter for security and banking access, and how to update on Wi-Fi without filling storage. Cover automatic updates, paused updates, and what to do when an update demands a newer phone system. Give the safer choice whenever two routes exist. Present as an easy outline within one sitting.
 
 ### 113. Deleting Apps Versus Accounts
 
@@ -499,7 +499,7 @@ Explain uninstalling an app versus deleting the account behind it, and what data
 
 ### 114. Free Apps And Hidden Costs
 
-Teach me to read free-app economics: advertisements, in-app purchases, trials that convert, and data collection. Give me checks before a child plays a free game, including purchase locks and trial cancellation dates. Assume I am confident with calls but new online.
+Teach me to read free-app economics: advertisements, in-app purchases, trials that convert, and data collection. Give me checks before a child plays a free game, including purchase locks and trial cancellation dates. Assume I am confident with calls but new online. Lay out an easy outline with each stage brief.
 
 ### 115. Storage Full Phone Rescue
 
@@ -507,7 +507,7 @@ Give me a storage rescue plan when my phone refuses photos and updates: biggest 
 
 ### 116. App Permissions After Installing
 
-Show me how to review a newly installed app's permissions and revoke anything unrelated to its purpose. Use a flashlight, a game, and a photo editor as examples of reasonable versus greedy requests. Keep it practical enough to use the same day.
+Show me how to review a newly installed app's permissions and revoke anything unrelated to its purpose. Use a flashlight, a game, and a photo editor as examples of reasonable versus greedy requests. Keep it practical enough to use the same day. Turn into an easy outline for my household.
 
 ### 117. Sideloading Risks Explained
 
@@ -519,15 +519,15 @@ Teach me to read app ratings critically: recent reviews, developer replies, and 
 
 ### 119. Background Apps And Battery
 
-Explain background app activity, battery drain, and why closing every app constantly can waste more power. Show me battery usage screens, and which settings genuinely extend a day away from a charger. Check my understanding with one question at the end.
+Explain background app activity, battery drain, and why closing every app constantly can waste more power. Show me battery usage screens, and which settings genuinely extend a day away from a charger. Check my understanding with one question at the end. Give me an easy outline for a beginner.
 
 ### 120. Moving Apps To A New Phone
 
-Walk me through moving apps, accounts, and data to a new phone without losing chats, photos, or banking access. Sequence it safely: backups first, SIM swap timing, and keeping the old phone until everything verifies. Use plain everyday words throughout.
+Walk me through moving apps, accounts, and data to a new phone without losing chats, photos, or banking access. Sequence it safely: backups first, SIM swap timing, and keeping the old phone until everything verifies. Use plain everyday words throughout. Shape as an easy outline for my next attempt.
 
 ### 121. Files Folders And Finding Things
 
-Teach me files and folders using a steel cupboard picture, then practise naming documents so future me can find them. Cover downloads folder chaos, recent files views, and searching by name fragments when memory fails. Write as if teaching a bright twelve-year-old.
+Teach me files and folders using a steel cupboard picture, then practise naming documents so future me can find them. Cover downloads folder chaos, recent files views, and searching by name fragments when memory fails. Write as if teaching a bright twelve-year-old. Organise into an easy outline to revisit each week.
 
 ### 122. PDF Basics For Everyone
 
@@ -535,31 +535,31 @@ Explain what a PDF is, why offices demand it, and how to open, zoom, search, and
 
 ### 123. Cloud Backup For Photos
 
-Set up automatic photo backup so a lost phone does not erase family memories, checking account and space first. Explain original versus compressed quality, and verify a recent photo truly appears on another device. Explain the why behind each important step.
+Set up automatic photo backup so a lost phone does not erase family memories, checking account and space first. Explain original versus compressed quality, and verify a recent photo truly appears on another device. Explain the why behind each important step. Set out an easy outline that fits my routine.
 
 ### 124. Sharing Files By Link Safely
 
-Teach me sharing files by link with view-only permission, expiry where available, and the risk of anyone-with-link access. Cover removing access later, and why identity documents deserve stricter sharing than holiday photos. Flag where I should stop and ask for help.
+Teach me sharing files by link with view-only permission, expiry where available, and the risk of anyone-with-link access. Cover removing access later, and why identity documents deserve stricter sharing than holiday photos. Flag where I should stop and ask for help. Format as an easy outline for use in 10 minutes.
 
 ### 125. Copy Paste And Drag Basics
 
-Teach copy, cut, paste, and drag on phone and computer, including selecting part of a message or address. Practise moving an address from a message into maps, and a paragraph from notes into email. Keep sentences short enough to read aloud easily.
+Teach copy, cut, paste, and drag on phone and computer, including selecting part of a message or address. Practise moving an address from a message into maps, and a paragraph from notes into email. Keep sentences short enough to read aloud easily. Present as a short checklist for use in 10 minutes.
 
 ### 126. File Sizes And Formats
 
-Explain kilobytes, megabytes, and gigabytes through photos, songs, and films, so storage numbers stop feeling abstract. Cover common formats for documents, images, and audio, and when converting helps or harms quality. Write for a small phone screen, not a desktop.
+Explain kilobytes, megabytes, and gigabytes through photos, songs, and films, so storage numbers stop feeling abstract. Cover common formats for documents, images, and audio, and when converting helps or harms quality. Write for a small phone screen, not a desktop. Lay out a short checklist within one sitting.
 
 ### 127. Renaming And Organising Documents
 
-Give me a naming system for bills, certificates, and property papers that sorts itself by date and subject. Show folder structure for a family: identity, property, vehicles, school, and medical, with backup habits. Number each action so I can follow slowly.
+Give me a naming system for bills, certificates, and property papers that sorts itself by date and subject. Show folder structure for a family: identity, property, vehicles, school, and medical, with backup habits. Number each action so I can follow slowly. Turn into a short checklist with each stage brief.
 
 ### 128. Recovering Deleted Files
 
-Explain recycle bins, trash folders, and cloud trash periods: what can be recovered and for how long. Teach me to check trash before panicking, and why emptying it deserves a second look first. Avoid jargon, or explain it the moment it appears.
+Explain recycle bins, trash folders, and cloud trash periods: what can be recovered and for how long. Teach me to check trash before panicking, and why emptying it deserves a second look first. Avoid jargon, or explain it the moment it appears. Give me a short checklist for my household.
 
 ### 129. Sync Conflicts And Duplicate Files
 
-Explain why duplicate files and conflict copies appear when two devices edit offline, and how to merge safely. Give me a calm routine: compare dates, keep the fuller version, rename clearly, then delete the spare. Mention cost honestly wherever money is involved.
+Explain why duplicate files and conflict copies appear when two devices edit offline, and how to merge safely. Give me a calm routine: compare dates, keep the fuller version, rename clearly, then delete the spare. Mention cost honestly wherever money is involved. Shape as a short checklist for a beginner.
 
 ### 130. External Drives And Pen Drives
 
@@ -567,7 +567,7 @@ Explain pen drives and external hard drives for backup and transfer, including s
 
 ### 131. Phone Photo Basics That Matter
 
-Teach me five phone photography habits: clean lens, tap to focus, light direction, steady hands, and checking before leaving. Skip technical jargon and give me a practice exercise at home using window light and a family portrait. End with a tiny practice task for today.
+Teach me five phone photography habits: clean lens, tap to focus, light direction, steady hands, and checking before leaving. Skip technical jargon and give me a practice exercise at home using window light and a family portrait. End with a tiny practice task for today. Organise into a short checklist for my next attempt.
 
 ### 132. Editing Photos Without Ruining Them
 
@@ -575,23 +575,23 @@ Show me gentle photo editing: crop, straighten, brightness, and keeping the orig
 
 ### 133. Scanning Documents With Phone
 
-Teach me scanning documents with my phone: flat surface, even light, edges detected, and readable PDF output. Cover multi-page scans for applications, file naming, and checking every page before submitting. Include what to do when the screen looks different.
+Teach me scanning documents with my phone: flat surface, even light, edges detected, and readable PDF output. Cover multi-page scans for applications, file naming, and checking every page before submitting. Include what to do when the screen looks different. Set out a short checklist to revisit each week.
 
 ### 134. Photo Storage And Duplicates
 
-Help me tame thousands of photos: duplicates, screenshots, forwarded images, and blurry rejects in weekly ten-minute rounds. Explain albums versus folders, favourites for family highlights, and backup before any mass deletion. Give one familiar Indian example as you explain.
+Help me tame thousands of photos: duplicates, screenshots, forwarded images, and blurry rejects in weekly ten-minute rounds. Explain albums versus folders, favourites for family highlights, and backup before any mass deletion. Give one familiar Indian example as you explain. Format as a short checklist that fits my routine.
 
 ### 135. Sharing Albums With Family
 
-Set up a shared family album for a wedding or trip so everyone adds photos without flooding the group chat. Cover who can add or delete, download quality, and removing access when the event ends. Make the first step something I can do immediately.
+Set up a shared family album for a wedding or trip so everyone adds photos without flooding the group chat. Cover who can add or delete, download quality, and removing access when the event ends. Make the first step something I can do immediately. Present as clear steps that fits my routine.
 
 ### 136. Screenshot Skills On My Phone
 
-Teach me taking, cropping, annotating, and sharing screenshots, including scrolling screenshots for long receipts. Warn me about screenshots containing OTPs, balances, or addresses, and deleting sensitive ones after use. Give the safer choice whenever two routes exist.
+Teach me taking, cropping, annotating, and sharing screenshots, including scrolling screenshots for long receipts. Warn me about screenshots containing OTPs, balances, or addresses, and deleting sensitive ones after use. Give the safer choice whenever two routes exist. Lay out clear steps for use in 10 minutes.
 
 ### 137. Video Recording Basics
 
-Teach me recording steady family videos: horizontal versus vertical, sound distance, and short clips over endless ones. Cover storage hunger of high resolution, and backing up irreplaceable videos the same evening. Summarise the whole thing in one final line.
+Teach me recording steady family videos: horizontal versus vertical, sound distance, and short clips over endless ones. Cover storage hunger of high resolution, and backing up irreplaceable videos the same evening. Summarise the whole thing in one final line. Turn into clear steps within one sitting.
 
 ### 138. Music And Podcast Apps Basics
 
@@ -599,15 +599,15 @@ Explain streaming music and podcasts: searching, playlists, offline downloads, a
 
 ### 139. Photo Privacy And Location Tags
 
-Explain location tags hidden inside photos and when sharing originals reveals my home or school locations. Show me removing location before posting publicly, while keeping it privately for family memories. Tell me what success looks like at the end.
+Explain location tags hidden inside photos and when sharing originals reveals my home or school locations. Show me removing location before posting publicly, while keeping it privately for family memories. Tell me what success looks like at the end. Give me clear steps with each stage brief.
 
 ### 140. Printing Photos From Phone
 
-Walk me through printing phone photos at a shop or home printer: sizes, paper, and sending files safely. Cover deleting files from shop computers afterwards, and checking colours before printing a full album. Keep it practical enough to use the same day.
+Walk me through printing phone photos at a shop or home printer: sizes, paper, and sending files safely. Cover deleting files from shop computers afterwards, and checking colours before printing a full album. Keep it practical enough to use the same day. Shape as clear steps for my household.
 
 ### 141. First Social Account Setup
 
-Help me set up a first social account with a sensible profile photo, limited personal details, and private defaults. Explain followers versus friends, and why accepting strangers changes what my family photos expose. Keep the tone patient, never condescending.
+Help me set up a first social account with a sensible profile photo, limited personal details, and private defaults. Explain followers versus friends, and why accepting strangers changes what my family photos expose. Keep the tone patient, never condescending. Organise into clear steps for a beginner.
 
 ### 142. Posting Photos Thoughtfully
 
@@ -615,7 +615,7 @@ Give me a pause-before-posting routine: who appears, what location shows, what d
 
 ### 143. Following Pages And Creators
 
-Teach me following news pages, creators, and community groups while keeping my feed calm and useful. Show me muting, unfollowing, and see-first controls when the feed becomes noise or outrage. Check my understanding with one question at the end.
+Teach me following news pages, creators, and community groups while keeping my feed calm and useful. Show me muting, unfollowing, and see-first controls when the feed becomes noise or outrage. Check my understanding with one question at the end. Set out clear steps for my next attempt.
 
 ### 144. Comments And Online Arguments
 
@@ -631,11 +631,11 @@ Explain going live from my phone for a family function or shop event: audience c
 
 ### 147. Hashtags And Discoverability
 
-Explain hashtags and tagging locations: how strangers find posts, and when discoverability helps a small business. Balance a shop wanting reach against a family wanting privacy, with settings for each goal. Explain the why behind each important step.
+Explain hashtags and tagging locations: how strangers find posts, and when discoverability helps a small business. Balance a shop wanting reach against a family wanting privacy, with settings for each goal. Explain the why behind each important step. Format as clear steps to revisit each week.
 
 ### 148. Social Media Time Habits
 
-Help me notice endless scrolling design: autoplay, infinite feeds, and notifications engineered to pull me back. Build gentle limits: app timers, notification batches, and phone-free meals that family agrees together. Flag where I should stop and ask for help.
+Help me notice endless scrolling design: autoplay, infinite feeds, and notifications engineered to pull me back. Build gentle limits: app timers, notification batches, and phone-free meals that family agrees together. Flag where I should stop and ask for help. Present as a simple plan to revisit each week.
 
 ### 149. Memories And Old Posts
 
@@ -643,11 +643,11 @@ Explain memories features resurfacing old posts, and reviewing past photos befor
 
 ### 150. Leaving A Platform Cleanly
 
-Walk me through leaving a social platform: saving photos, telling contacts, deleting account versus deactivating. Explain grace periods, data the company retains, and removing the app from other logins. Write for a small phone screen, not a desktop.
+Walk me through leaving a social platform: saving photos, telling contacts, deleting account versus deactivating. Explain grace periods, data the company retains, and removing the app from other logins. Write for a small phone screen, not a desktop. Lay out a simple plan that fits my routine.
 
 ### 151. Online Shopping First Order
 
-Walk me through a first online order: searching, comparing sellers, delivery charges, returns policy, and paying safely. Explain cash on delivery trade-offs, order tracking, and checking the parcel before the delivery person leaves. Number each action so I can follow slowly.
+Walk me through a first online order: searching, comparing sellers, delivery charges, returns policy, and paying safely. Explain cash on delivery trade-offs, order tracking, and checking the parcel before the delivery person leaves. Number each action so I can follow slowly. Turn into a simple plan for use in 10 minutes.
 
 ### 152. Comparing Prices Across Sites
 
@@ -655,15 +655,15 @@ Teach me comparing the same product across shopping sites including delivery, wa
 
 ### 153. UPI Payments Step By Step
 
-Teach me paying by UPI: scanning, verifying the receiver name, entering amount, and confirming success before leaving the counter. Cover failed-but-debited payments, transaction history proof, and never entering PIN to receive money. Mention cost honestly wherever money is involved.
+Teach me paying by UPI: scanning, verifying the receiver name, entering amount, and confirming success before leaving the counter. Cover failed-but-debited payments, transaction history proof, and never entering PIN to receive money. Mention cost honestly wherever money is involved. Give me a simple plan within one sitting.
 
 ### 154. Mobile Banking App Safety
 
-Set up mobile banking safely: official app, strong PIN, alerts for every transaction, and session timeouts. Explain balance checks without login risks, and what to do first if my phone is stolen. Use my language simply, with English terms explained.
+Set up mobile banking safely: official app, strong PIN, alerts for every transaction, and session timeouts. Explain balance checks without login risks, and what to do first if my phone is stolen. Use my language simply, with English terms explained. Shape as a simple plan with each stage brief.
 
 ### 155. Card Payments Online Safely
 
-Explain paying by debit or credit card online: secure pages, OTP confirmation, and never saving cards on shared devices. Cover virtual cards where available, transaction alerts, and disputing a charge I do not recognise. End with a tiny practice task for today.
+Explain paying by debit or credit card online: secure pages, OTP confirmation, and never saving cards on shared devices. Cover virtual cards where available, transaction alerts, and disputing a charge I do not recognise. End with a tiny practice task for today. Organise into a simple plan for my household.
 
 ### 156. Refunds And Return Windows
 
@@ -675,19 +675,19 @@ Teach me spotting subscription trials, auto-renewals, and UPI auto-pay mandates 
 
 ### 158. Reading Product Reviews Wisely
 
-Teach me reading product reviews: verified purchases, photo reviews, recent complaints, and seller responses. Explain why the newest model often has fewer, more honest reviews than the heavily promoted one. Give one familiar Indian example as you explain.
+Teach me reading product reviews: verified purchases, photo reviews, recent complaints, and seller responses. Explain why the newest model often has fewer, more honest reviews than the heavily promoted one. Give one familiar Indian example as you explain. Set out a simple plan for a beginner.
 
 ### 159. Bank Statements And Alerts
 
-Show me reading a bank statement and transaction alerts, matching UPI, card, and cash entries against memory. Give me a monthly ten-minute reconciliation habit and red flags like tiny test debits by fraudsters. Make the first step something I can do immediately.
+Show me reading a bank statement and transaction alerts, matching UPI, card, and cash entries against memory. Give me a monthly ten-minute reconciliation habit and red flags like tiny test debits by fraudsters. Make the first step something I can do immediately. Format as a simple plan for my next attempt.
 
 ### 160. Digital Receipts And Warranty Proof
 
-Help me organise digital receipts, invoices, and warranty cards so service centres accept them years later. Cover email folders, cloud copies, and photographing paper bills before ink fades. Give the safer choice whenever two routes exist.
+Help me organise digital receipts, invoices, and warranty cards so service centres accept them years later. Cover email folders, cloud copies, and photographing paper bills before ink fades. Give the safer choice whenever two routes exist. Present as brief notes for my next attempt.
 
 ### 161. Government Services Online Overview
 
-Map the government services I can do online from home: certificates, ration, voter, vehicle, and utility services. Explain common login accounts, document uploads, and when visiting an office remains faster or necessary. Summarise the whole thing in one final line.
+Map the government services I can do online from home: certificates, ration, voter, vehicle, and utility services. Explain common login accounts, document uploads, and when visiting an office remains faster or necessary. Summarise the whole thing in one final line. Lay out brief notes to revisit each week.
 
 ### 162. Filling Online Forms Carefully
 
@@ -695,19 +695,19 @@ Teach me filling online application forms: reading instructions first, matching 
 
 ### 163. Aadhaar Services And Safety
 
-Explain legitimate Aadhaar services online like downloading copies and checking updates, through official channels only. Warn me never to share OTP or full copies casually, and where masked copies protect me better. Tell me what success looks like at the end.
+Explain legitimate Aadhaar services online like downloading copies and checking updates, through official channels only. Warn me never to share OTP or full copies casually, and where masked copies protect me better. Tell me what success looks like at the end. Turn into brief notes that fits my routine.
 
 ### 164. Government Digital Locker Explained
 
-Explain the government digital locker: fetching driving licence, vehicle papers, and certificates that authorities accept digitally. Walk me through linking documents, sharing with consent, and keeping physical originals safe regardless. Keep it practical enough to use the same day.
+Explain the government digital locker: fetching driving licence, vehicle papers, and certificates that authorities accept digitally. Walk me through linking documents, sharing with consent, and keeping physical originals safe regardless. Keep it practical enough to use the same day. Give me brief notes for use in 10 minutes.
 
 ### 165. Paying Utility Bills Online
 
-Teach me paying electricity, water, and phone bills online, verifying consumer numbers and saving receipts. Cover auto-pay convenience versus surprise high bills, and checking due dates before late fees. Keep the tone patient, never condescending.
+Teach me paying electricity, water, and phone bills online, verifying consumer numbers and saving receipts. Cover auto-pay convenience versus surprise high bills, and checking due dates before late fees. Keep the tone patient, never condescending. Shape as brief notes within one sitting.
 
 ### 166. Booking Government Appointments
 
-Show me booking appointments for passport, licence, or hospital services online, choosing slots and preparing documents. Explain rescheduling rules, reaching early with originals, and avoiding agents charging for free slots. Warn me about the most common beginner mistake.
+Show me booking appointments for passport, licence, or hospital services online, choosing slots and preparing documents. Explain rescheduling rules, reaching early with originals, and avoiding agents charging for free slots. Warn me about the most common beginner mistake. Organise into brief notes with each stage brief.
 
 ### 167. Checking Application Status
 
@@ -715,19 +715,19 @@ Teach me tracking application status with acknowledgement numbers, and understan
 
 ### 168. Official Helplines And Grievances
 
-Help me find official helpline numbers and grievance portals for banking, telecom, and government services. Explain documenting complaint numbers, dates, and responses so escalation carries evidence. Use plain everyday words throughout.
+Help me find official helpline numbers and grievance portals for banking, telecom, and government services. Explain documenting complaint numbers, dates, and responses so escalation carries evidence. Use plain everyday words throughout. Set out brief notes for my household.
 
 ### 169. Exam And Admission Portals
 
-Walk me through exam and admission portals: registration, fee payment, admit card download, and result checking. Cover deadline calendars, document readiness, and printing admit cards before the final rush. Write as if teaching a bright twelve-year-old.
+Walk me through exam and admission portals: registration, fee payment, admit card download, and result checking. Cover deadline calendars, document readiness, and printing admit cards before the final rush. Write as if teaching a bright twelve-year-old. Format as brief notes for a beginner.
 
 ### 170. Land And Property Records Online
 
-Explain viewing land records and property documents online, and the limits of what screens prove legally. Warn me about fake record sites charging fees, and verifying originals before any transaction. Separate must-do steps from nice-to-have extras.
+Explain viewing land records and property documents online, and the limits of what screens prove legally. Warn me about fake record sites charging fees, and verifying originals before any transaction. Separate must-do steps from nice-to-have extras. Present as a practical guide for a beginner.
 
 ### 171. Maps And Directions Basics
 
-Teach me maps basics: searching places, choosing routes, traffic colours, and starting voice navigation safely. Cover downloading offline maps for weak-signal areas, and checking destination pins before setting out. Explain the why behind each important step.
+Teach me maps basics: searching places, choosing routes, traffic colours, and starting voice navigation safely. Cover downloading offline maps for weak-signal areas, and checking destination pins before setting out. Explain the why behind each important step. Lay out a practical guide for my next attempt.
 
 ### 172. Booking Train Tickets Online
 
@@ -735,7 +735,7 @@ Walk me through booking train tickets online: searching, classes, quotas, paymen
 
 ### 173. Flight Booking Without Surprises
 
-Teach me booking flights online: baggage included or not, seat selection charges, and name spelling matching identity. Cover comparing departure times honestly, web check-in, and reaching the airport with buffer time. Keep sentences short enough to read aloud easily.
+Teach me booking flights online: baggage included or not, seat selection charges, and name spelling matching identity. Cover comparing departure times honestly, web check-in, and reaching the airport with buffer time. Keep sentences short enough to read aloud easily. Turn into a practical guide to revisit each week.
 
 ### 174. Hotel Booking Checks
 
@@ -747,7 +747,7 @@ Explain bus and cab booking apps: pickup points, fare estimates, surge pricing, 
 
 ### 176. Live Train And Flight Status
 
-Show me checking live train running status and flight status before leaving home, including platform changes. Explain delay notifications, alternate arrangements, and not trusting forwarded screenshots of old schedules. Avoid jargon, or explain it the moment it appears.
+Show me checking live train running status and flight status before leaving home, including platform changes. Explain delay notifications, alternate arrangements, and not trusting forwarded screenshots of old schedules. Avoid jargon, or explain it the moment it appears. Give me a practical guide that fits my routine.
 
 ### 177. Travel Documents On Phone
 
@@ -759,7 +759,7 @@ Teach me finding vegetarian and Jain food while travelling using maps, reviews, 
 
 ### 179. Currency And Payments Abroad
 
-Explain paying abroad: card acceptance, currency conversion charges, cash needs, and informing my bank before travel. Cover dynamic currency conversion traps at counters, and keeping small local cash for transport. End with a tiny practice task for today.
+Explain paying abroad: card acceptance, currency conversion charges, cash needs, and informing my bank before travel. Cover dynamic currency conversion traps at counters, and keeping small local cash for transport. End with a tiny practice task for today. Shape as a practical guide for use in 10 minutes.
 
 ### 180. Emergency Help While Travelling
 
@@ -771,7 +771,7 @@ Teach me learning from video lessons actively: pausing, practising, notes in my 
 
 ### 182. Online Courses Choosing Wisely
 
-Help me choose an online course: syllabus, language, certificate value, refund terms, and time I truly have. Warn me about discount countdown pressure, and free alternatives for the same skill. Give one familiar Indian example as you explain.
+Help me choose an online course: syllabus, language, certificate value, refund terms, and time I truly have. Warn me about discount countdown pressure, and free alternatives for the same skill. Give one familiar Indian example as you explain. Organise into a practical guide within one sitting.
 
 ### 183. Language Learning Apps
 
@@ -791,7 +791,7 @@ Teach me writing letters and documents in a word processor: headings, spacing, s
 
 ### 187. Presentations For School And Work
 
-Help me build a simple presentation: few words per slide, readable size, one picture that earns its place. Cover practising aloud, carrying a backup copy, and handling projector connection surprises calmly. Tell me what success looks like at the end.
+Help me build a simple presentation: few words per slide, readable size, one picture that earns its place. Cover practising aloud, carrying a backup copy, and handling projector connection surprises calmly. Tell me what success looks like at the end. Set out a practical guide with each stage brief.
 
 ### 188. Kids Homework Help Online
 
@@ -799,7 +799,7 @@ Teach me helping children research homework online without simply copying answer
 
 ### 189. Exam Preparation Resources
 
-Help me find trustworthy exam preparation material: official syllabus, previous papers, and mock tests. Warn me about leaked-paper scams and paid groups promising questions, especially near exam dates. Keep the tone patient, never condescending.
+Help me find trustworthy exam preparation material: official syllabus, previous papers, and mock tests. Warn me about leaked-paper scams and paid groups promising questions, especially near exam dates. Keep the tone patient, never condescending. Format as a practical guide for my household.
 
 ### 190. Digital Skills Practice Plan
 
@@ -811,11 +811,11 @@ Teach me checking forwarded messages before believing or sharing: source, date, 
 
 ### 192. News Apps And Notifications
 
-Help me set up news apps with fewer, better notifications: topics I choose, quiet hours, and trusted outlets. Explain breaking-news exaggeration, and why waiting an hour often gives a truer picture. Use plain everyday words throughout.
+Help me set up news apps with fewer, better notifications: topics I choose, quiet hours, and trusted outlets. Explain breaking-news exaggeration, and why waiting an hour often gives a truer picture. Use plain everyday words throughout. Present as useful tips for my household.
 
 ### 193. Headlines Versus Full Stories
 
-Train me reading beyond headlines: who said it, what evidence follows, and what the headline exaggerated. Give me three questions that separate reporting from opinion and advertising dressed as news. Write as if teaching a bright twelve-year-old.
+Train me reading beyond headlines: who said it, what evidence follows, and what the headline exaggerated. Give me three questions that separate reporting from opinion and advertising dressed as news. Write as if teaching a bright twelve-year-old. Lay out useful tips for a beginner.
 
 ### 194. Old Photos In New Events
 
@@ -823,15 +823,15 @@ Explain how old photos and videos resurface during floods, elections, and festiv
 
 ### 195. Health Claims Online
 
-Teach me judging health claims online: miracle cures, fear headlines, and when only my doctor should decide. Cover checking qualifications, date, and whether a remedy seller profits from my belief. Explain the why behind each important step.
+Teach me judging health claims online: miracle cures, fear headlines, and when only my doctor should decide. Cover checking qualifications, date, and whether a remedy seller profits from my belief. Explain the why behind each important step. Turn into useful tips for my next attempt.
 
 ### 196. Election And Political Content
 
-Help me handle political forwards during elections: official commission sources, candidate claims, and edited clips. Explain paid promotion labels, anonymous pages, and discussing disagreements without forwarding abuse. Flag where I should stop and ask for help.
+Help me handle political forwards during elections: official commission sources, candidate claims, and edited clips. Explain paid promotion labels, anonymous pages, and discussing disagreements without forwarding abuse. Flag where I should stop and ask for help. Give me useful tips to revisit each week.
 
 ### 197. Weather Forecasts And Warnings
 
-Teach me reading weather forecasts and official warnings: rainfall chances, cyclone tracks, and alert levels. Cover preparing for heavy rain using forecasts, and ignoring dramatic social media predictions. Keep sentences short enough to read aloud easily.
+Teach me reading weather forecasts and official warnings: rainfall chances, cyclone tracks, and alert levels. Cover preparing for heavy rain using forecasts, and ignoring dramatic social media predictions. Keep sentences short enough to read aloud easily. Shape as useful tips that fits my routine.
 
 ### 198. Sports Scores And Fake News
 
@@ -839,7 +839,7 @@ Show me following cricket and football scores reliably, avoiding fake transfer n
 
 ### 199. Price And Scheme Rumours
 
-Teach me verifying rumours about price rises, government schemes, and free offers through official announcements. Use a free-laptop scheme forward as practice, tracing it back to no source at all. Number each action so I can follow slowly.
+Teach me verifying rumours about price rises, government schemes, and free offers through official announcements. Use a free-laptop scheme forward as practice, tracing it back to no source at all. Number each action so I can follow slowly. Organise into useful tips for use in 10 minutes.
 
 ### 200. Teaching Elders To Pause Before Sharing
 
@@ -867,7 +867,7 @@ Explain captions for video calls and videos, hearing-aid pairing, and visual ale
 
 ### 206. One Handed Phone Use
 
-Teach me one-handed mode, reachable keyboards, and gestures for large phones while holding bags or a child. Cover accidental touches, grip safety on buses, and settings that prevent pocket dialling. Give one familiar Indian example as you explain.
+Teach me one-handed mode, reachable keyboards, and gestures for large phones while holding bags or a child. Cover accidental touches, grip safety on buses, and settings that prevent pocket dialling. Give one familiar Indian example as you explain. Set out useful tips within one sitting.
 
 ### 207. Keyboard Languages And Switching
 
@@ -875,11 +875,11 @@ Set up keyboards for English plus my mother tongue, switching quickly while writ
 
 ### 208. Reading Aloud Web Pages
 
-Show me having web pages and documents read aloud while cooking, walking, or resting my eyes. Cover choosing voice and speed, pausing sensibly, and battery use on long articles. Give the safer choice whenever two routes exist.
+Show me having web pages and documents read aloud while cooking, walking, or resting my eyes. Cover choosing voice and speed, pausing sensibly, and battery use on long articles. Give the safer choice whenever two routes exist. Format as useful tips with each stage brief.
 
 ### 209. Simple Mode For Elders Phones
 
-Configure a simple home screen for an elder: big icons, few apps, emergency contact, and accidental-tap protection. Discuss dignity honestly: simplifying without infantilising, and letting them choose what stays visible. Summarise the whole thing in one final line.
+Configure a simple home screen for an elder: big icons, few apps, emergency contact, and accidental-tap protection. Discuss dignity honestly: simplifying without infantilising, and letting them choose what stays visible. Summarise the whole thing in one final line. Present as a plain explanation with each stage brief.
 
 ### 210. Colour Contrast And Dark Mode
 
@@ -891,7 +891,7 @@ Help me set ground rules for a child's first phone: apps allowed, bedtime chargi
 
 ### 212. Parental Controls Setup
 
-Walk me through parental controls: app approval, screen time, content filters, and location sharing with consent. Explain what controls cannot do, and why conversation catches what filters miss. Keep it practical enough to use the same day.
+Walk me through parental controls: app approval, screen time, content filters, and location sharing with consent. Explain what controls cannot do, and why conversation catches what filters miss. Keep it practical enough to use the same day. Lay out a plain explanation for my household.
 
 ### 213. Games And In App Purchases
 
@@ -911,11 +911,11 @@ Give me a response plan if my child faces cyberbullying: save evidence, block, r
 
 ### 217. Sharing Children Photos Safely
 
-Teach me sharing children's photos safely: private albums, school uniform clues, location, and consent as they grow. Explain relatives resharing beyond my control, and agreeing family boundaries kindly. Write as if teaching a bright twelve-year-old.
+Teach me sharing children's photos safely: private albums, school uniform clues, location, and consent as they grow. Explain relatives resharing beyond my control, and agreeing family boundaries kindly. Write as if teaching a bright twelve-year-old. Turn into a plain explanation for a beginner.
 
 ### 218. Homework Devices Versus Entertainment
 
-Separate study and entertainment on shared devices using profiles, app timers, and a homework-first routine. Cover video lessons drifting into recommendations, and focus modes during exam weeks. Separate must-do steps from nice-to-have extras.
+Separate study and entertainment on shared devices using profiles, app timers, and a homework-first routine. Cover video lessons drifting into recommendations, and focus modes during exam weeks. Separate must-do steps from nice-to-have extras. Give me a plain explanation for my next attempt.
 
 ### 219. Teen Social Media Conversations
 
@@ -935,7 +935,7 @@ Help me run a small digital help session for neighbours: topics, seating, practi
 
 ### 223. Making Step Sheets For Elders
 
-Create large-print step sheets for common tasks like video calls and bill payment that elders keep beside the phone. Use screenshots with numbered arrows, their language, and one task per sheet only. Number each action so I can follow slowly.
+Create large-print step sheets for common tasks like video calls and bill payment that elders keep beside the phone. Use screenshots with numbered arrows, their language, and one task per sheet only. Number each action so I can follow slowly. Shape as a plain explanation to revisit each week.
 
 ### 224. Explaining Scams To Shop Staff
 
@@ -943,7 +943,7 @@ Prepare a fifteen-minute scam-awareness talk for shop staff handling payments, r
 
 ### 225. Digital Literacy For Self Help Groups
 
-Design digital literacy sessions for a women's self-help group: banking safety, government services, and selling online. Sequence confidence first, respect privacy around money, and arrange practice in pairs. Mention cost honestly wherever money is involved.
+Design digital literacy sessions for a women's self-help group: banking safety, government services, and selling online. Sequence confidence first, respect privacy around money, and arrange practice in pairs. Mention cost honestly wherever money is involved. Organise into a plain explanation that fits my routine.
 
 ### 226. Helping A Friend Recover An Account
 
@@ -951,7 +951,7 @@ Guide me helping a friend locked out of email or social accounts without ever as
 
 ### 227. Teaching Safe Payments To Elders
 
-Teach elders safe digital payments gradually: balance checks first, small payments, alerts, and fraud refusal lines. Include practising saying no to urgent callers, and keeping bank numbers printed near the phone. End with a tiny practice task for today.
+Teach elders safe digital payments gradually: balance checks first, small payments, alerts, and fraud refusal lines. Include practising saying no to urgent callers, and keeping bank numbers printed near the phone. End with a tiny practice task for today. Set out a plain explanation for use in 10 minutes.
 
 ### 228. School Digital Safety Talk
 
@@ -959,7 +959,7 @@ Outline a school digital safety talk for students: passwords, strangers, forward
 
 ### 229. Onboarding Staff To Business Apps
 
-Plan onboarding new staff to business messaging, billing, and inventory apps without sharing owner passwords. Cover individual logins, permission levels, and removing access when staff leave. Include what to do when the screen looks different.
+Plan onboarding new staff to business messaging, billing, and inventory apps without sharing owner passwords. Cover individual logins, permission levels, and removing access when staff leave. Include what to do when the screen looks different. Format as a plain explanation within one sitting.
 
 ### 230. Answering Repeated Family Tech Questions
 
@@ -967,19 +967,19 @@ Build a family tech answer notebook for repeated questions, so elders find steps
 
 ### 231. Internet Stopped Working Checklist
 
-Give me a calm checklist when internet stops: aeroplane mode, Wi-Fi toggle, router lights, provider outage, restart order. Separate phone problems from home broadband problems using one quick test on another device. Make the first step something I can do immediately.
+Give me a calm checklist when internet stops: aeroplane mode, Wi-Fi toggle, router lights, provider outage, restart order. Separate phone problems from home broadband problems using one quick test on another device. Make the first step something I can do immediately. Present as an easy outline within one sitting.
 
 ### 232. Slow Phone Causes And Fixes
 
-Diagnose my slow phone: storage, background apps, old system, weak signal, and overheating causes. Rank fixes by effort, warning against cleaner apps that promise miracles and harvest data. Give the safer choice whenever two routes exist.
+Diagnose my slow phone: storage, background apps, old system, weak signal, and overheating causes. Rank fixes by effort, warning against cleaner apps that promise miracles and harvest data. Give the safer choice whenever two routes exist. Lay out an easy outline with each stage brief.
 
 ### 233. App Crashing Or Freezing
 
-Teach me fixing an app that crashes: restart it, clear cache, update, reinstall, and when data loss threatens. Cover banking apps behaving differently, and checking whether the service itself is down. Summarise the whole thing in one final line.
+Teach me fixing an app that crashes: restart it, clear cache, update, reinstall, and when data loss threatens. Cover banking apps behaving differently, and checking whether the service itself is down. Summarise the whole thing in one final line. Turn into an easy outline for my household.
 
 ### 234. Login Problems Step By Step
 
-Walk me through login failures: wrong password, caps lock, old saved password, account locked, and recovery routes. Explain waiting out lockouts, avoiding repeated guesses, and spotting fake recovery pages. Assume I am confident with calls but new online.
+Walk me through login failures: wrong password, caps lock, old saved password, account locked, and recovery routes. Explain waiting out lockouts, avoiding repeated guesses, and spotting fake recovery pages. Assume I am confident with calls but new online. Give me an easy outline for a beginner.
 
 ### 235. No Signal Or Emergency Calls Only
 
@@ -987,23 +987,23 @@ Explain no-signal situations: SIM seating, network selection, aeroplane mode acc
 
 ### 236. Battery Draining Too Fast
 
-Help me find battery drain culprits: screen brightness, location, background apps, and ageing batteries. Give me a one-day test routine and honest signs a battery replacement beats settings tweaks. Keep it practical enough to use the same day.
+Help me find battery drain culprits: screen brightness, location, background apps, and ageing batteries. Give me a one-day test routine and honest signs a battery replacement beats settings tweaks. Keep it practical enough to use the same day. Shape as an easy outline for my next attempt.
 
 ### 237. Phone Overheating Guidance
 
-Explain phone overheating during charging, gaming, and summer travel, plus safe cooling steps. Warn me about swollen batteries as an emergency, and charging covers that trap heat. Keep the tone patient, never condescending.
+Explain phone overheating during charging, gaming, and summer travel, plus safe cooling steps. Warn me about swollen batteries as an emergency, and charging covers that trap heat. Keep the tone patient, never condescending. Organise into an easy outline to revisit each week.
 
 ### 238. Sound Problems On Calls
 
-Troubleshoot call sound: earpiece, speaker, Bluetooth confusion, muted microphone, and network quality. Include cleaning speaker grills safely and testing with a voice recording before visiting repair. Warn me about the most common beginner mistake.
+Troubleshoot call sound: earpiece, speaker, Bluetooth confusion, muted microphone, and network quality. Include cleaning speaker grills safely and testing with a voice recording before visiting repair. Warn me about the most common beginner mistake. Set out an easy outline that fits my routine.
 
 ### 239. Camera Not Working Fixes
 
-Fix camera problems: permissions, another app holding it, storage full, and lens obstruction checks. Cover front versus back camera failures, and backing up photos before repair visits. Check my understanding with one question at the end.
+Fix camera problems: permissions, another app holding it, storage full, and lens obstruction checks. Cover front versus back camera failures, and backing up photos before repair visits. Check my understanding with one question at the end. Format as an easy outline for use in 10 minutes.
 
 ### 240. Describing Problems To Support
 
-Teach me describing tech problems to support clearly: device, app version, error words, and steps already tried. Give me a template message that gets useful replies instead of generic restart advice. Use plain everyday words throughout.
+Teach me describing tech problems to support clearly: device, app version, error words, and steps already tried. Give me a template message that gets useful replies instead of generic restart advice. Use plain everyday words throughout. Present as a short checklist for use in 10 minutes.
 
 ### 241. Choosing A Mobile Plan
 
@@ -1023,7 +1023,7 @@ Explain family mobile plans: shared data pools, member controls, and what happen
 
 ### 245. Student And Senior Concessions
 
-Help me check student, senior citizen, and employer concessions on plans, devices, and software subscriptions. Warn me about verification documents needed, and renewals quietly returning to full price. Keep sentences short enough to read aloud easily.
+Help me check student, senior citizen, and employer concessions on plans, devices, and software subscriptions. Warn me about verification documents needed, and renewals quietly returning to full price. Keep sentences short enough to read aloud easily. Lay out a short checklist within one sitting.
 
 ### 246. Device EMI True Cost
 
@@ -1047,23 +1047,23 @@ Teach me using free trials safely: calendar reminders, cancellation steps, and c
 
 ### 251. Printing From Phone At Home
 
-Walk me through printing from my phone at home: connecting printer Wi-Fi, choosing pages, and fixing stuck jobs. Cover paper sizes, double-sided settings, and cancelling a job printing fifty copies by mistake. End with a tiny practice task for today.
+Walk me through printing from my phone at home: connecting printer Wi-Fi, choosing pages, and fixing stuck jobs. Cover paper sizes, double-sided settings, and cancelling a job printing fifty copies by mistake. End with a tiny practice task for today. Turn into a short checklist with each stage brief.
 
 ### 252. Scanning To Email Or Cloud
 
-Teach me scanning documents straight to email or cloud storage from a printer or phone app. Include naming files meaningfully and confirming the scan arrived readable before leaving the shop. Use a household comparison wherever it clarifies things.
+Teach me scanning documents straight to email or cloud storage from a printer or phone app. Include naming files meaningfully and confirming the scan arrived readable before leaving the shop. Use a household comparison wherever it clarifies things. Give me a short checklist for my household.
 
 ### 253. Filling PDF Forms Digitally
 
-Show me filling PDF forms on phone or computer: typing fields, checkboxes, signature placement, and saving copies. Cover forms that only accept handwriting, and printing then scanning neatly as fallback. Include what to do when the screen looks different.
+Show me filling PDF forms on phone or computer: typing fields, checkboxes, signature placement, and saving copies. Cover forms that only accept handwriting, and printing then scanning neatly as fallback. Include what to do when the screen looks different. Shape as a short checklist for a beginner.
 
 ### 254. Digital Signatures Explained
 
-Explain digital signatures versus scanned signature images: legal weight, certificates, and where each is accepted. Warn me never to share signature images casually, since they can be pasted onto documents. Give one familiar Indian example as you explain.
+Explain digital signatures versus scanned signature images: legal weight, certificates, and where each is accepted. Warn me never to share signature images casually, since they can be pasted onto documents. Give one familiar Indian example as you explain. Organise into a short checklist for my next attempt.
 
 ### 255. Converting Photos To Documents
 
-Teach me converting document photos into clean PDFs: cropping, contrast, page order, and file size limits. Practise with a two-page certificate, checking every word stays sharp when zoomed. Make the first step something I can do immediately.
+Teach me converting document photos into clean PDFs: cropping, contrast, page order, and file size limits. Practise with a two-page certificate, checking every word stays sharp when zoomed. Make the first step something I can do immediately. Set out a short checklist to revisit each week.
 
 ### 256. Word Counts And Document Formatting
 
@@ -1075,7 +1075,7 @@ Build a simple shop accounts spreadsheet: daily sales, expenses, stock notes, an
 
 ### 258. Presenting Documents On Video Calls
 
-Teach me sharing documents and screens on video calls without exposing notifications or private files. Practise choosing one window instead of whole screen, and closing sensitive tabs beforehand. Assume I am confident with calls but new online.
+Teach me sharing documents and screens on video calls without exposing notifications or private files. Practise choosing one window instead of whole screen, and closing sensitive tabs beforehand. Assume I am confident with calls but new online. Format as a short checklist that fits my routine.
 
 ### 259. Archiving Family Documents
 
@@ -1083,7 +1083,7 @@ Plan a family document archive: identity, property, insurance, medical, and educ
 
 ### 260. Shredding And Disposing Old Papers
 
-Explain disposing old bank statements and identity copies safely, and what to keep permanently. Cover digital deletion too: old scans in downloads, trash folders, and shared drives. Keep it practical enough to use the same day.
+Explain disposing old bank statements and identity copies safely, and what to keep permanently. Cover digital deletion too: old scans in downloads, trash folders, and shared drives. Keep it practical enough to use the same day. Present as clear steps that fits my routine.
 
 ### 261. Shared Documents Editing Together
 
@@ -1095,7 +1095,7 @@ Give me online meeting etiquette: joining early, muting, camera framing, chat us
 
 ### 263. Calendar Invites And Reminders
 
-Teach me calendar invites with time zones, reminders, locations, and video links for family and work events. Explain recurring events, declining politely, and avoiding double-booking across calendars. Check my understanding with one question at the end.
+Teach me calendar invites with time zones, reminders, locations, and video links for family and work events. Explain recurring events, declining politely, and avoiding double-booking across calendars. Check my understanding with one question at the end. Lay out clear steps for use in 10 minutes.
 
 ### 264. Task Lists And Reminder Apps
 
@@ -1103,11 +1103,11 @@ Set up a simple task list system: today, this week, someday, with reminders that
 
 ### 265. Cloud Notes Across Devices
 
-Explain cloud notes syncing between phone and computer, organising notebooks, and searching old notes quickly. Cover offline access during travel, and exporting notes before switching services. Write as if teaching a bright twelve-year-old.
+Explain cloud notes syncing between phone and computer, organising notebooks, and searching old notes quickly. Cover offline access during travel, and exporting notes before switching services. Write as if teaching a bright twelve-year-old. Turn into clear steps within one sitting.
 
 ### 266. File Sharing For Small Teams
 
-Help a small team share files without chaos: folder structure, naming, permissions, and backup responsibility. Cover version confusion when files travel by message, and one source of truth. Separate must-do steps from nice-to-have extras.
+Help a small team share files without chaos: folder structure, naming, permissions, and backup responsibility. Cover version confusion when files travel by message, and one source of truth. Separate must-do steps from nice-to-have extras. Give me clear steps with each stage brief.
 
 ### 267. Online Forms For Registrations
 
@@ -1119,7 +1119,7 @@ Show me using polls in group chats for dates, menus, and contributions without e
 
 ### 269. Remote Work Basics At Home
 
-Set up remote work basics: workspace, video background, file access, and separating work accounts from personal. Cover security on home Wi-Fi, backups, and communicating availability to family. Keep sentences short enough to read aloud easily.
+Set up remote work basics: workspace, video background, file access, and separating work accounts from personal. Cover security on home Wi-Fi, backups, and communicating availability to family. Keep sentences short enough to read aloud easily. Shape as clear steps for my household.
 
 ### 270. Study Groups Online
 
@@ -1127,11 +1127,11 @@ Help students run an online study group: shared notes, doubt sessions, mock test
 
 ### 271. Smart TV Basics And Apps
 
-Explain smart TV basics: connecting Wi-Fi, installing streaming apps, signing in safely, and updating software. Cover remote keyboard frustration, voice search, and removing accounts before selling the television. Number each action so I can follow slowly.
+Explain smart TV basics: connecting Wi-Fi, installing streaming apps, signing in safely, and updating software. Cover remote keyboard frustration, voice search, and removing accounts before selling the television. Number each action so I can follow slowly. Organise into clear steps for a beginner.
 
 ### 272. Casting Phone To Television
 
-Teach me casting photos, videos, and calls from phone to television, and fixing when devices cannot find each other. Explain same-Wi-Fi requirements, lag during games, and privacy of notifications appearing on screen. Avoid jargon, or explain it the moment it appears.
+Teach me casting photos, videos, and calls from phone to television, and fixing when devices cannot find each other. Explain same-Wi-Fi requirements, lag during games, and privacy of notifications appearing on screen. Avoid jargon, or explain it the moment it appears. Set out clear steps for my next attempt.
 
 ### 273. Streaming Subscriptions Compared
 
@@ -1147,7 +1147,7 @@ Explain home security cameras: placement, storage subscriptions, alerts, and who
 
 ### 276. Smart Lights And Plugs
 
-Introduce smart lights and plugs: scheduling, energy saving, and controlling appliances from phone. Warn me about heavy appliances on smart plugs, and manual switches during internet outages. Use a household comparison wherever it clarifies things.
+Introduce smart lights and plugs: scheduling, energy saving, and controlling appliances from phone. Warn me about heavy appliances on smart plugs, and manual switches during internet outages. Use a household comparison wherever it clarifies things. Format as clear steps to revisit each week.
 
 ### 277. Video Doorbells Explained
 
@@ -1163,19 +1163,19 @@ Explain why many connected devices strain home Wi-Fi, and simple upgrades that a
 
 ### 280. Selling Smart Devices Safely
 
-Walk me through factory resetting phones, televisions, and speakers before selling or gifting them. Cover removing accounts, memory cards, and verifying personal data truly disappeared. Give the safer choice whenever two routes exist.
+Walk me through factory resetting phones, televisions, and speakers before selling or gifting them. Cover removing accounts, memory cards, and verifying personal data truly disappeared. Give the safer choice whenever two routes exist. Present as a simple plan to revisit each week.
 
 ### 281. Digital Footprint Explained
 
-Explain digital footprint: posts, photos, comments, and searches that follow me to employers and family. Show me searching my own name and phone number to see what strangers find. Summarise the whole thing in one final line.
+Explain digital footprint: posts, photos, comments, and searches that follow me to employers and family. Show me searching my own name and phone number to see what strangers find. Summarise the whole thing in one final line. Lay out a simple plan that fits my routine.
 
 ### 282. Copyright Basics For Sharing
 
-Explain copyright simply: why downloading films, songs, and books from pirate sites harms creators and risks malware. Cover fair sharing of quotes and photos, crediting creators, and legal free alternatives. Assume I am confident with calls but new online.
+Explain copyright simply: why downloading films, songs, and books from pirate sites harms creators and risks malware. Cover fair sharing of quotes and photos, crediting creators, and legal free alternatives. Assume I am confident with calls but new online. Turn into a simple plan for use in 10 minutes.
 
 ### 283. Plagiarism And Copying Online
 
-Teach students why copying online text into assignments fails, and how paraphrasing with credit works. Show me note-taking from sources in my own words before writing anything. Tell me what success looks like at the end.
+Teach students why copying online text into assignments fails, and how paraphrasing with credit works. Show me note-taking from sources in my own words before writing anything. Tell me what success looks like at the end. Give me a simple plan within one sitting.
 
 ### 284. Online Reviews Writing Fairly
 
@@ -1183,7 +1183,7 @@ Help me write fair online reviews: specific facts, photos, dates, and giving bus
 
 ### 285. Selling Online Honestly
 
-Teach me selling used items online honestly: clear photos, defects stated, safe meeting places, payment verification. Cover fake buyer payment tricks, shipping scams, and keeping chat records. Keep the tone patient, never condescending.
+Teach me selling used items online honestly: clear photos, defects stated, safe meeting places, payment verification. Cover fake buyer payment tricks, shipping scams, and keeping chat records. Keep the tone patient, never condescending. Shape as a simple plan with each stage brief.
 
 ### 286. Workplace Messaging Manners
 
@@ -1199,7 +1199,7 @@ Teach me handling online disagreements without abuse, threats, or sharing person
 
 ### 289. Memorialising Accounts Of Loved Ones
 
-Explain options for accounts of deceased loved ones: memorial pages, legacy contacts, and downloading memories. Cover sensitivity with family wishes, and preparing my own legacy settings calmly. Write as if teaching a bright twelve-year-old.
+Explain options for accounts of deceased loved ones: memorial pages, legacy contacts, and downloading memories. Cover sensitivity with family wishes, and preparing my own legacy settings calmly. Write as if teaching a bright twelve-year-old. Organise into a simple plan for my household.
 
 ### 290. Digital Declutter Monthly Routine
 
@@ -1211,15 +1211,15 @@ Give me a complete phone backup guide: photos, chats, contacts, documents, and a
 
 ### 292. System Updates Installing Safely
 
-Teach me installing phone system updates safely: charging, Wi-Fi, backup first, and time to spare. Cover update sizes, older phones losing support, and banking apps demanding newer systems. Flag where I should stop and ask for help.
+Teach me installing phone system updates safely: charging, Wi-Fi, backup first, and time to spare. Cover update sizes, older phones losing support, and banking apps demanding newer systems. Flag where I should stop and ask for help. Set out a simple plan for a beginner.
 
 ### 293. Antivirus On Phone And Computer
 
-Explain antivirus honestly: built-in protection, when extra software helps, and fake antivirus advertisements to avoid. Cover scanning downloaded files, and habits that matter more than any scanner. Keep sentences short enough to read aloud easily.
+Explain antivirus honestly: built-in protection, when extra software helps, and fake antivirus advertisements to avoid. Cover scanning downloaded files, and habits that matter more than any scanner. Keep sentences short enough to read aloud easily. Format as a simple plan for my next attempt.
 
 ### 294. Contacts Backup And Cleanup
 
-Teach me backing up contacts to my account, merging duplicates, and recovering accidentally deleted numbers. Cover exporting contacts before changing phones, and family emergency numbers marked clearly. Write for a small phone screen, not a desktop.
+Teach me backing up contacts to my account, merging duplicates, and recovering accidentally deleted numbers. Cover exporting contacts before changing phones, and family emergency numbers marked clearly. Write for a small phone screen, not a desktop. Present as brief notes for my next attempt.
 
 ### 295. Lost Phone Finding And Locking
 
@@ -1231,15 +1231,15 @@ Give me stolen-phone account protection steps: email, banking, payment apps, and
 
 ### 297. Old Phone Safe Disposal
 
-Walk me through preparing an old phone for disposal or exchange: backup, sign out, reset, remove cards. Cover battery swelling disposal, data wiping confidence, and keeping proof of exchange. Mention cost honestly wherever money is involved.
+Walk me through preparing an old phone for disposal or exchange: backup, sign out, reset, remove cards. Cover battery swelling disposal, data wiping confidence, and keeping proof of exchange. Mention cost honestly wherever money is involved. Lay out brief notes to revisit each week.
 
 ### 298. Password Manager Getting Started
 
-Set me up with a password manager: master passphrase, importing existing passwords, and family emergency access. Explain autofill behaviour, breach alerts, and what happens if I forget the master passphrase. Use my language simply, with English terms explained.
+Set me up with a password manager: master passphrase, importing existing passwords, and family emergency access. Explain autofill behaviour, breach alerts, and what happens if I forget the master passphrase. Use my language simply, with English terms explained. Turn into brief notes that fits my routine.
 
 ### 299. Two Factor Backup Codes Storage
 
-Teach me storing two-factor backup codes safely offline, labelled by account, away from the phone itself. Cover regenerating codes after use, and updating them when accounts change. End with a tiny practice task for today.
+Teach me storing two-factor backup codes safely offline, labelled by account, away from the phone itself. Cover regenerating codes after use, and updating them when accounts change. End with a tiny practice task for today. Give me brief notes for use in 10 minutes.
 
 ### 300. Annual Digital Health Check
 

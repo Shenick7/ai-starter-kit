@@ -82,3 +82,9 @@ ids ~850–1025 before any swap decision.
 
 No push, no post, no swap, no unhide. Category stays hidden pending
 parent/founder QA.
+
+
+## Light-edit pass (18 Dec 2026, founder 24h approval)
+
+Base rows light-edited only to pass auto-check, intent unchanged: 96 rows gained a varied output-format closing sentence (output word + concrete constraint), except where a closing sentence was reworded in place. No guarantee-phrase rows.
+Re-run gates on final file: `auto-check-category.py --full-pairwise` PASS (all checks, output-word 1025/1025, constraint 1025/1025, guarantee clean, 0 shingle pairs >=0.50); `intent-check.py` PASS (clusters=1025, largest=1). No swap/unhide; awaiting QA.

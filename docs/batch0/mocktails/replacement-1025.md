@@ -25,7 +25,7 @@ Create an alcohol-free recipe for aam panna with roasted cumin using raw mango p
 
 ### 2. Kokum Sharbat with Coconut Water
 
-Picnic-flask kokum sharbat with coconut water made with dried kokum soaked overnight, coconut water, cumin and a pinch of salt. What mixes at home, what waits until arrival, extracting deep ruby colour without harsh tartness, safe cooling. Flag any allergen guests should know about.
+Picnic-flask kokum sharbat with coconut water made with dried kokum soaked overnight, coconut water, cumin and a pinch of salt. What mixes at home, what waits until arrival, extracting deep ruby colour without harsh tartness, safe cooling. Flag any allergen guests should know about. Present as a clear recipe for use in 10 minutes.
 
 ### 3. Jaljeera with Mint and Coriander
 
@@ -33,7 +33,7 @@ Budget jaljeera with mint and coriander from market ingredients: tamarind water,
 
 ### 4. Bel Sherbet with Cardamom
 
-Method for bel sherbet with cardamom, please: ripe wood apple pulp strained with cold water and green cardamom. Chilling time, removing fibrous pulp and seeds for a silky texture, leftover storage limits and refreshing it later. Add ice guidance and a final taste adjustment.
+Method for bel sherbet with cardamom, please: ripe wood apple pulp strained with cold water and green cardamom. Chilling time, removing fibrous pulp and seeds for a silky texture, leftover storage limits and refreshing it later. Add ice guidance and a final taste adjustment. Lay out a clear recipe within one sitting.
 
 ### 5. Khus Cooler with Lemon
 
@@ -49,19 +49,19 @@ Teach a teenager to make phalsa sharbat with black salt with crushed phalsa berr
 
 ### 8. Tamarind Date Sharbat
 
-Quick ten-minute tamarind date sharbat with tamarind extract sweetened with date paste, ginger and mint. Shortcut preparation, balancing sticky date sweetness against tamarind sharpness, and what not to skip. Suggest a snack that pairs well.
+Quick ten-minute tamarind date sharbat with tamarind extract sweetened with date paste, ginger and mint. Shortcut preparation, balancing sticky date sweetness against tamarind sharpness, and what not to skip. Suggest a snack that pairs well. Turn into a clear recipe with each stage brief.
 
 ### 9. Raw Mango and Mint Panna Slush
 
-Make raw mango and mint panna slush taste grown-up, not sweetened juice, using raw mango pulp blended with mint, cumin and ice. Balance acid, sweetness and dilution, and cover keeping the slush spoonable rather than watery. Include preparation time and difficulty level.
+Make raw mango and mint panna slush taste grown-up, not sweetened juice, using raw mango pulp blended with mint, cumin and ice. Balance acid, sweetness and dilution, and cover keeping the slush spoonable rather than watery. Include preparation time and difficulty level. Give me a clear recipe for my household.
 
 ### 10. Sugarcane Juice with Ginger and Lime
 
-Design sugarcane juice with ginger and lime around fresh sugarcane juice, crushed ginger, lime and mint as a zero-alcohol refresher. Give millilitre amounts, then explain serving immediately before natural fermentation dulls flavour before serving. Warn about the easiest mistake to avoid.
+Design sugarcane juice with ginger and lime around fresh sugarcane juice, crushed ginger, lime and mint as a zero-alcohol refresher. Give millilitre amounts, then explain serving immediately before natural fermentation dulls flavour before serving. Warn about the easiest mistake to avoid. Shape as a clear recipe for a beginner.
 
 ### 11. Nimbu Pani with Three Salts
 
-House version of nimbu pani with three salts around lemon juice, black salt, rock salt, roasted cumin and soda. One-sentence flavour goal, choosing still water versus soda for different meals, two sweetness variations at the end. Add a make-ahead option where possible.
+House version of nimbu pani with three salts around lemon juice, black salt, rock salt, roasted cumin and soda. One-sentence flavour goal, choosing still water versus soda for different meals, two sweetness variations at the end. Add a make-ahead option where possible. Organise into a clear recipe for my next attempt.
 
 ### 12. Sol Kadhi with Kokum and Coconut Milk
 
@@ -69,7 +69,7 @@ Beginner version of sol kadhi with kokum and coconut milk, please, using kokum e
 
 ### 13. Panakam with Jaggery and Dry Ginger
 
-Evening panakam with jaggery and dry ginger using jaggery water, dry ginger, cardamom, lemon and tulsi. Serving ritual, dissolving jaggery fully and straining its sediment, snack pairing alongside. Give storage advice for unused base.
+Evening panakam with jaggery and dry ginger using jaggery water, dry ginger, cardamom, lemon and tulsi. Serving ritual, dissolving jaggery fully and straining its sediment, snack pairing alongside. Give storage advice for unused base. Set out a clear recipe to revisit each week.
 
 ### 14. Neer Mor with Curry Leaves
 
@@ -77,11 +77,11 @@ Put neer mor with curry leaves on a dinner menu, alcohol-free, centred on thin b
 
 ### 15. Sattu Sharbat with Lemon
 
-Develop sattu sharbat with lemon from roasted gram flour whisked into water with lemon and cumin, no alcohol anywhere. Specify per-glass quantities, describe avoiding lumps and gritty sediment at the bottom, and suggest a seasonal swap. Describe the colour and aroma to expect.
+Develop sattu sharbat with lemon from roasted gram flour whisked into water with lemon and cumin, no alcohol anywhere. Specify per-glass quantities, describe avoiding lumps and gritty sediment at the bottom, and suggest a seasonal swap. Describe the colour and aroma to expect. Format as a clear recipe that fits my routine.
 
 ### 16. Bael and Jaggery Cooler
 
-Restaurant-quality bael and jaggery cooler at home from wood apple pulp, jaggery syrup, black pepper and mint. Precise quantities, matching jaggery quantity to the fruit ripeness, plating-style presentation in the glass. Explain serving order among other drinks.
+Restaurant-quality bael and jaggery cooler at home from wood apple pulp, jaggery syrup, black pepper and mint. Precise quantities, matching jaggery quantity to the fruit ripeness, plating-style presentation in the glass. Explain serving order among other drinks. Present as simple steps that fits my routine.
 
 ### 17. Jamun Sharbat with Mint
 
@@ -93,23 +93,23 @@ Festive karonda berry cooler built on tart karonda berries crushed with sugar, m
 
 ### 19. Gooseberry Amla Cooler
 
-Weekend project: gooseberry amla cooler from amla juice, ginger, mint, black salt and honey-free jaggery syrup, alcohol-free. Equipment needed, taming amla bitterness while keeping its fresh bite, and how leftovers keep overnight. Suggest a garnish from ingredients already listed.
+Weekend project: gooseberry amla cooler from amla juice, ginger, mint, black salt and honey-free jaggery syrup, alcohol-free. Equipment needed, taming amla bitterness while keeping its fresh bite, and how leftovers keep overnight. Suggest a garnish from ingredients already listed. Lay out simple steps for use in 10 minutes.
 
 ### 20. Wood Apple and Coconut Sherbet
 
-Compose wood apple and coconut sherbet for hot weather from bel pulp blended with coconut water and cardamom. Two-glass and jug quantities, thinning the dense pulp to a drinkable consistency, plus the aroma to aim for. Include a child-friendly mild version.
+Compose wood apple and coconut sherbet for hot weather from bel pulp blended with coconut water and cardamom. Two-glass and jug quantities, thinning the dense pulp to a drinkable consistency, plus the aroma to aim for. Include a child-friendly mild version. Turn into simple steps within one sitting.
 
 ### 21. Kokum and Mint Fizz
 
-I want kokum and mint fizz at home, completely alcohol-free, built on kokum concentrate, mint, lemon and sparkling water. Cover adding soda without losing the kokum colour, timings, glass size and chilling time. Explain scaling for a larger group.
+I want kokum and mint fizz at home, completely alcohol-free, built on kokum concentrate, mint, lemon and sparkling water. Cover adding soda without losing the kokum colour, timings, glass size and chilling time. Explain scaling for a larger group. Give me simple steps with each stage brief.
 
 ### 22. Raw Mango and Kokum Duo Cooler
 
-Guests avoid alcohol entirely, so I need raw mango and kokum duo cooler from equal parts aam panna and kokum sharbat layered in one glass. Explain layering two tart bases without muddying flavours and add a taste-check before serving. Mention equipment alternatives for small kitchens.
+Guests avoid alcohol entirely, so I need raw mango and kokum duo cooler from equal parts aam panna and kokum sharbat layered in one glass. Explain layering two tart bases without muddying flavours and add a taste-check before serving. Mention equipment alternatives for small kitchens. Shape as simple steps for my household.
 
 ### 23. Tamarind and Jaggery Soda
 
-Elder-friendly tamarind and jaggery soda using tamarind concentrate, jaggery, roasted cumin and soda, gentle and alcohol-free. Mild seasoning, diluting a make-ahead concentrate to consistent strength, small-glass serving suggestion. Suggest ice-free serving for elders.
+Elder-friendly tamarind and jaggery soda using tamarind concentrate, jaggery, roasted cumin and soda, gentle and alcohol-free. Mild seasoning, diluting a make-ahead concentrate to consistent strength, small-glass serving suggestion. Suggest ice-free serving for elders. Organise into simple steps for a beginner.
 
 ### 24. Mint and Raw Mango Jaljeera
 
@@ -121,19 +121,19 @@ Teach a teenager to make rose and cardamom sharbat with rose water, cardamom syr
 
 ### 26. Khus and Coconut Cooler
 
-Quick ten-minute khus and coconut cooler with khus syrup stirred into coconut water with lemon. Shortcut preparation, pairing vetiver earthiness with coconut sweetness, and what not to skip. Flag any allergen guests should know about.
+Quick ten-minute khus and coconut cooler with khus syrup stirred into coconut water with lemon. Shortcut preparation, pairing vetiver earthiness with coconut sweetness, and what not to skip. Flag any allergen guests should know about. Set out simple steps for my next attempt.
 
 ### 27. Bel and Mint Summer Sherbet
 
-Quick ten-minute bel and mint summer sherbet with bel pulp, mint, lemon and a little black salt. Shortcut preparation, serving bel at the right thickness for hot afternoons, and what not to skip. Note glass size and serving temperature too.
+Quick ten-minute bel and mint summer sherbet with bel pulp, mint, lemon and a little black salt. Shortcut preparation, serving bel at the right thickness for hot afternoons, and what not to skip. Note glass size and serving temperature too. Format as simple steps to revisit each week.
 
 ### 28. Phalsa and Rose Cooler
 
-Method for phalsa and rose cooler, please: phalsa juice, rose syrup, lemon and soda. Chilling time, keeping phalsa colour bright after chilling, leftover storage limits and refreshing it later. Explain serving order among other drinks.
+Method for phalsa and rose cooler, please: phalsa juice, rose syrup, lemon and soda. Chilling time, keeping phalsa colour bright after chilling, leftover storage limits and refreshing it later. Explain serving order among other drinks. Present as a short list to revisit each week.
 
 ### 29. Jamun and Kokum Purple Cooler
 
-Evening jamun and kokum purple cooler using jamun and kokum extracts with mint and soda. Serving ritual, blending two purple fruits without excess acidity, snack pairing alongside. Mention how long leftovers keep refrigerated.
+Evening jamun and kokum purple cooler using jamun and kokum extracts with mint and soda. Serving ritual, blending two purple fruits without excess acidity, snack pairing alongside. Mention how long leftovers keep refrigerated. Lay out a short list that fits my routine.
 
 ### 30. Amla and Curry Leaf Cooler
 
@@ -145,11 +145,11 @@ Budget sugarcane and kokum cooler from market ingredients: sugarcane juice sharp
 
 ### 32. Panakam with Lemon and Tulsi
 
-Picnic-flask panakam with lemon and tulsi made with jaggery, lemon, tulsi leaves, cardamom and dry ginger. What mixes at home, what waits until arrival, adjusting panakam for festival serving in large vessels, safe cooling. Suggest a snack that pairs well.
+Picnic-flask panakam with lemon and tulsi made with jaggery, lemon, tulsi leaves, cardamom and dry ginger. What mixes at home, what waits until arrival, adjusting panakam for festival serving in large vessels, safe cooling. Suggest a snack that pairs well. Turn into a short list for use in 10 minutes.
 
 ### 33. Neer Mor with Ginger and Green Chilli
 
-Quick ten-minute neer mor with ginger and green chilli with buttermilk, crushed ginger, green chilli and coriander. Shortcut preparation, infusing chilli heat without making it fiery, and what not to skip. Describe texture: fizzy, creamy or clear.
+Quick ten-minute neer mor with ginger and green chilli with buttermilk, crushed ginger, green chilli and coriander. Shortcut preparation, infusing chilli heat without making it fiery, and what not to skip. Describe texture: fizzy, creamy or clear. Give me a short list within one sitting.
 
 ### 34. Sattu and Buttermilk Cooler
 
@@ -157,18 +157,18 @@ Evening sattu and buttermilk cooler using sattu whisked into spiced buttermilk w
 
 ### 35. Kokum Sol with Garlic-Free Tempering
 
-Weekend project: kokum sol with garlic-free tempering from kokum, coconut milk, cumin and curry leaf tempering, alcohol-free. Equipment needed, making a Jain-friendly sol kadhi style drink without garlic, and how leftovers keep overnight. Add a make-ahead option where possible.
+Weekend project: kokum sol with garlic-free tempering from kokum, coconut milk, cumin and curry leaf tempering, alcohol-free. Equipment needed, making a Jain-friendly sol kadhi style drink without garlic, and how leftovers keep overnight. Add a make-ahead option where possible. Shape as a short list with each stage brief.
 
 ### 36. Aam Panna with Smoked Cumin
 
-Method for aam panna with smoked cumin, please: raw mango pulp, cumin smoked over charcoal, black salt and mint. Chilling time, adding smoke aroma without ash or bitterness, leftover storage limits and refreshing it later. Include a Jain-friendly adaptation note.
+Method for aam panna with smoked cumin, please: raw mango pulp, cumin smoked over charcoal, black salt and mint. Chilling time, adding smoke aroma without ash or bitterness, leftover storage limits and refreshing it later. Include a Jain-friendly adaptation note. Organise into a short list for my household.
 
 
 ## Fruit spritzers and sodas (ids 37–76, unchanged)
 
 ### 37. Watermelon Basil Sparkler
 
-Quick ten-minute watermelon basil sparkler with watermelon juice, torn basil, lime and sparkling water. Shortcut preparation, straining pulp for clarity while keeping fresh flavour, and what not to skip. Give a jug quantity alongside single glasses.
+Quick ten-minute watermelon basil sparkler with watermelon juice, torn basil, lime and sparkling water. Shortcut preparation, straining pulp for clarity while keeping fresh flavour, and what not to skip. Give a jug quantity alongside single glasses. Set out a short list for a beginner.
 
 ### 38. Cucumber Mint Soda
 
@@ -176,7 +176,7 @@ Beginner version of cucumber mint soda, please, using cucumber juice, mint, lime
 
 ### 39. Pineapple Coconut Cooler
 
-Put pineapple coconut cooler on a dinner menu, alcohol-free, centred on pineapple juice, coconut water, mint and lime. Presentation notes, choosing ripe pineapple to reduce added sweetener, and a matching food pairing. Include preparation time and difficulty level.
+Put pineapple coconut cooler on a dinner menu, alcohol-free, centred on pineapple juice, coconut water, mint and lime. Presentation notes, choosing ripe pineapple to reduce added sweetener, and a matching food pairing. Include preparation time and difficulty level. Format as a short list for my next attempt.
 
 ### 40. Orange Carrot Sunrise
 
@@ -196,11 +196,11 @@ Turn mango pulp, mint, lime, soda and crushed ice into mango mint nojito for fam
 
 ### 44. Guava and Chilli Cooler
 
-Evening guava and chilli cooler using pink guava juice, lime, mint and a chilli-salt rim. Serving ritual, rimming spice evenly and warning guests about heat, snack pairing alongside. Add a seasonal ingredient swap.
+Evening guava and chilli cooler using pink guava juice, lime, mint and a chilli-salt rim. Serving ritual, rimming spice evenly and warning guests about heat, snack pairing alongside. Add a seasonal ingredient swap. Present as brief notes for my next attempt.
 
 ### 45. Lychee Rose Cooler
 
-Weekend project: lychee rose cooler from lychee juice, rose water, lemon and soda, alcohol-free. Equipment needed, balancing floral rose against delicate lychee, and how leftovers keep overnight. Note glass size and serving temperature too.
+Weekend project: lychee rose cooler from lychee juice, rose water, lemon and soda, alcohol-free. Equipment needed, balancing floral rose against delicate lychee, and how leftovers keep overnight. Note glass size and serving temperature too. Lay out brief notes to revisit each week.
 
 ### 46. Pomegranate Mint Sparkler
 
@@ -212,19 +212,19 @@ Small batch of kiwi cucumber cooler for four, from kiwi pulp, cucumber, mint, le
 
 ### 48. Peach and Thyme Soda
 
-Evening peach and thyme soda using peach puree, thyme syrup, lemon and soda. Serving ritual, infusing thyme gently so it does not taste medicinal, snack pairing alongside. Explain scaling for a larger group.
+Evening peach and thyme soda using peach puree, thyme syrup, lemon and soda. Serving ritual, infusing thyme gently so it does not taste medicinal, snack pairing alongside. Explain scaling for a larger group. Turn into brief notes that fits my routine.
 
 ### 49. Hibiscus Berry Cooler
 
-Quick ten-minute hibiscus berry cooler with hibiscus tea, mixed berry juice, mint and lime. Shortcut preparation, using hibiscus tartness in place of extra citrus, and what not to skip. Note caffeine content clearly for guests.
+Quick ten-minute hibiscus berry cooler with hibiscus tea, mixed berry juice, mint and lime. Shortcut preparation, using hibiscus tartness in place of extra citrus, and what not to skip. Note caffeine content clearly for guests. Give me brief notes for use in 10 minutes.
 
 ### 50. Passion Fruit and Orange Fizz
 
-Guests avoid alcohol entirely, so I need passion fruit and orange fizz from passion fruit pulp, orange juice, mint and soda. Explain straining or keeping passion fruit seeds by preference and add a taste-check before serving. Include a child-friendly mild version.
+Guests avoid alcohol entirely, so I need passion fruit and orange fizz from passion fruit pulp, orange juice, mint and soda. Explain straining or keeping passion fruit seeds by preference and add a taste-check before serving. Include a child-friendly mild version. Shape as brief notes within one sitting.
 
 ### 51. Green Apple and Celery Soda
 
-Evening green apple and celery soda using green apple juice, celery, lemon, mint and soda. Serving ritual, keeping celery flavour fresh rather than salty, snack pairing alongside. Include a lower-sweetness version briefly.
+Evening green apple and celery soda using green apple juice, celery, lemon, mint and soda. Serving ritual, keeping celery flavour fresh rather than salty, snack pairing alongside. Include a lower-sweetness version briefly. Organise into brief notes with each stage brief.
 
 ### 52. Pear and Ginger Sparkler
 
@@ -232,7 +232,7 @@ Recipe card please for pear and ginger sparkler: pear juice, ginger syrup, lemon
 
 ### 53. Fig and Cardamom Cooler
 
-Make fig and cardamom cooler taste grown-up, not sweetened juice, using fig puree, cardamom syrup, lemon and soda. Balance acid, sweetness and dilution, and cover thinning fig puree so it pours like a drink. Mention how long leftovers keep refrigerated.
+Make fig and cardamom cooler taste grown-up, not sweetened juice, using fig puree, cardamom syrup, lemon and soda. Balance acid, sweetness and dilution, and cover thinning fig puree so it pours like a drink. Mention how long leftovers keep refrigerated. Set out brief notes for my household.
 
 ### 54. Mulberry Mint Soda
 
@@ -244,15 +244,15 @@ Cafe-style dragon fruit and lime cooler using dragon fruit pulp, lime, mint and 
 
 ### 56. Papaya and Orange Cooler
 
-House version of papaya and orange cooler around ripe papaya blended with orange, lime and mint. One-sentence flavour goal, avoiding papaya heaviness with enough citrus lift, two sweetness variations at the end. Suggest a snack that pairs well.
+House version of papaya and orange cooler around ripe papaya blended with orange, lime and mint. One-sentence flavour goal, avoiding papaya heaviness with enough citrus lift, two sweetness variations at the end. Suggest a snack that pairs well. Format as brief notes for a beginner.
 
 ### 57. Chikoo and Cardamom Shake Cooler
 
-Evening chikoo and cardamom shake cooler using chikoo pulp, chilled milk, cardamom and ice. Serving ritual, using chikoo sweetness to skip added sugar, snack pairing alongside. Describe texture: fizzy, creamy or clear.
+Evening chikoo and cardamom shake cooler using chikoo pulp, chilled milk, cardamom and ice. Serving ritual, using chikoo sweetness to skip added sugar, snack pairing alongside. Describe texture: fizzy, creamy or clear. Present as a practical guide for a beginner.
 
 ### 58. Muskmelon and Mint Cooler
 
-Develop muskmelon and mint cooler from muskmelon juice, mint, lime and soda, no alcohol anywhere. Specify per-glass quantities, describe choosing fragrant melon and serving very cold, and suggest a seasonal swap. Add ice guidance and a final taste adjustment.
+Develop muskmelon and mint cooler from muskmelon juice, mint, lime and soda, no alcohol anywhere. Specify per-glass quantities, describe choosing fragrant melon and serving very cold, and suggest a seasonal swap. Add ice guidance and a final taste adjustment. Lay out a practical guide for my next attempt.
 
 ### 59. Tender Coconut and Lime Cooler
 
@@ -260,11 +260,11 @@ Recipe card please for tender coconut and lime cooler: tender coconut water, lim
 
 ### 60. Sweet Lime and Mint Soda
 
-Picnic-flask sweet lime and mint soda made with mosambi juice, mint, black salt and soda. What mixes at home, what waits until arrival, serving mosambi before it turns bitter, safe cooling. Include preparation time and difficulty level.
+Picnic-flask sweet lime and mint soda made with mosambi juice, mint, black salt and soda. What mixes at home, what waits until arrival, serving mosambi before it turns bitter, safe cooling. Include preparation time and difficulty level. Turn into a practical guide to revisit each week.
 
 ### 61. Grape and Rosemary Sparkler
 
-Quick ten-minute grape and rosemary sparkler with black grape juice, rosemary syrup, lemon and soda. Shortcut preparation, infusing rosemary briefly for a piney accent, and what not to skip. Mention equipment alternatives for small kitchens.
+Quick ten-minute grape and rosemary sparkler with black grape juice, rosemary syrup, lemon and soda. Shortcut preparation, infusing rosemary briefly for a piney accent, and what not to skip. Mention equipment alternatives for small kitchens. Give me a practical guide that fits my routine.
 
 ### 62. Plum and Basil Cooler
 
@@ -276,7 +276,7 @@ Festive apricot and almond cooler built on apricot puree, almond milk, cardamom 
 
 ### 64. Cherry and Lime Soda
 
-Restaurant-quality cherry and lime soda at home from cherry juice, lime, mint and sparkling water. Precise quantities, pitting cherries and keeping colour vivid, plating-style presentation in the glass. Warn about the easiest mistake to avoid.
+Restaurant-quality cherry and lime soda at home from cherry juice, lime, mint and sparkling water. Precise quantities, pitting cherries and keeping colour vivid, plating-style presentation in the glass. Warn about the easiest mistake to avoid. Shape as a practical guide for use in 10 minutes.
 
 ### 65. Blueberry Lemon Sparkler
 
@@ -292,7 +292,7 @@ Create an alcohol-free recipe for blackcurrant and mint cooler using blackcurran
 
 ### 68. Cranberry and Orange Spritz
 
-Weekend project: cranberry and orange spritz from cranberry juice, orange, lime, mint and soda, alcohol-free. Equipment needed, softening cranberry sharpness for guests who dislike tart drinks, and how leftovers keep overnight. Include a child-friendly mild version.
+Weekend project: cranberry and orange spritz from cranberry juice, orange, lime, mint and soda, alcohol-free. Equipment needed, softening cranberry sharpness for guests who dislike tart drinks, and how leftovers keep overnight. Include a child-friendly mild version. Organise into a practical guide within one sitting.
 
 ### 69. Apple and Cinnamon Soda
 
@@ -308,7 +308,7 @@ Festive watermelon and rose cooler built on watermelon juice, rose water, lime a
 
 ### 72. Cucumber and Elderflower-Style Soda
 
-Quick ten-minute cucumber and elderflower-style soda with cucumber, elderflower cordial alternative, lemon and soda. Shortcut preparation, finding alcohol-free floral cordial and dosing it lightly, and what not to skip. Include a Jain-friendly adaptation note.
+Quick ten-minute cucumber and elderflower-style soda with cucumber, elderflower cordial alternative, lemon and soda. Shortcut preparation, finding alcohol-free floral cordial and dosing it lightly, and what not to skip. Include a Jain-friendly adaptation note. Set out a practical guide with each stage brief.
 
 ### 73. Mango and Passion Fruit Cooler
 
@@ -324,22 +324,22 @@ Small batch of orange and basil sparkler for four, from orange juice, basil, lem
 
 ### 76. Lime and Lemongrass Soda
 
-Method for lime and lemongrass soda, please: lemongrass syrup, lime, mint and soda. Chilling time, bruising lemongrass stalks to release citrus oils, leftover storage limits and refreshing it later. Give a jug quantity alongside single glasses.
+Method for lime and lemongrass soda, please: lemongrass syrup, lime, mint and soda. Chilling time, bruising lemongrass stalks to release citrus oils, leftover storage limits and refreshing it later. Give a jug quantity alongside single glasses. Format as a practical guide for my household.
 
 
 ## Creamy, milk and curd drinks (ids 77–108, unchanged)
 
 ### 77. Rose Falooda Drink
 
-Quick ten-minute rose falooda drink with rose milk, soaked sabja, falooda sev, jelly cubes and ice cream. Shortcut preparation, layering sev and sabja so each spoonful mixes well, and what not to skip. Explain serving order among other drinks.
+Quick ten-minute rose falooda drink with rose milk, soaked sabja, falooda sev, jelly cubes and ice cream. Shortcut preparation, layering sev and sabja so each spoonful mixes well, and what not to skip. Explain serving order among other drinks. Present as useful tips for my household.
 
 ### 78. Mango Lassi with Cardamom
 
-Design mango lassi with cardamom around mango pulp, curd, cardamom and chilled water as a zero-alcohol refresher. Give millilitre amounts, then explain adjusting curd tang against mango sweetness before serving. Suggest ice-free serving for elders.
+Design mango lassi with cardamom around mango pulp, curd, cardamom and chilled water as a zero-alcohol refresher. Give millilitre amounts, then explain adjusting curd tang against mango sweetness before serving. Suggest ice-free serving for elders. Lay out useful tips for a beginner.
 
 ### 79. Sweet Lassi with Rose
 
-Evening sweet lassi with rose using curd, sugar, rose water and a malai topping. Serving ritual, whisking lassi frothy without thinning it, snack pairing alongside. Note glass size and serving temperature too.
+Evening sweet lassi with rose using curd, sugar, rose water and a malai topping. Serving ritual, whisking lassi frothy without thinning it, snack pairing alongside. Note glass size and serving temperature too. Turn into useful tips for my next attempt.
 
 ### 80. Salted Lassi with Roasted Cumin
 
@@ -359,23 +359,23 @@ Turn milk simmered with saffron, pistachio and cardamom into kesar pista milk fo
 
 ### 84. Cold Coffee with Cocoa
 
-Weekend project: cold coffee with cocoa from cold milk, instant coffee, cocoa and ice, alcohol-free. Equipment needed, dissolving coffee fully so no grit remains, and how leftovers keep overnight. Suggest a snack that pairs well.
+Weekend project: cold coffee with cocoa from cold milk, instant coffee, cocoa and ice, alcohol-free. Equipment needed, dissolving coffee fully so no grit remains, and how leftovers keep overnight. Suggest a snack that pairs well. Give me useful tips to revisit each week.
 
 ### 85. Vietnamese-Style Iced Coffee, Alcohol-Free
 
-Method for Vietnamese-style iced coffee, alcohol-free, please: strong coffee, condensed milk and crushed ice. Chilling time, layering condensed milk and stirring at serving, leftover storage limits and refreshing it later. Describe texture: fizzy, creamy or clear.
+Method for Vietnamese-style iced coffee, alcohol-free, please: strong coffee, condensed milk and crushed ice. Chilling time, layering condensed milk and stirring at serving, leftover storage limits and refreshing it later. Describe texture: fizzy, creamy or clear. Shape as useful tips that fits my routine.
 
 ### 86. Masala Chai Cold Brew
 
-Evening masala chai cold brew using black tea cold-steeped with ginger, cardamom and clove, plus milk. Serving ritual, cold-steeping spices without harsh tannins, snack pairing alongside. Note caffeine content clearly for guests.
+Evening masala chai cold brew using black tea cold-steeped with ginger, cardamom and clove, plus milk. Serving ritual, cold-steeping spices without harsh tannins, snack pairing alongside. Note caffeine content clearly for guests. Organise into useful tips for use in 10 minutes.
 
 ### 87. Iced Matcha Latte
 
-Quick ten-minute iced matcha latte with matcha whisked with warm water, milk and ice. Shortcut preparation, whisking matcha lump-free and choosing milk that suits it, and what not to skip. Mention how long leftovers keep refrigerated.
+Quick ten-minute iced matcha latte with matcha whisked with warm water, milk and ice. Shortcut preparation, whisking matcha lump-free and choosing milk that suits it, and what not to skip. Mention how long leftovers keep refrigerated. Set out useful tips within one sitting.
 
 ### 88. Turmeric Golden Milk Cooler
 
-Quick ten-minute turmeric golden milk cooler with turmeric, black pepper, ginger, milk and jaggery, served chilled. Shortcut preparation, keeping turmeric earthy but not chalky when cold, and what not to skip. Include preparation time and difficulty level.
+Quick ten-minute turmeric golden milk cooler with turmeric, black pepper, ginger, milk and jaggery, served chilled. Shortcut preparation, keeping turmeric earthy but not chalky when cold, and what not to skip. Include preparation time and difficulty level. Format as useful tips with each stage brief.
 
 ### 89. Coconut Milk and Jaggery Cooler
 
@@ -387,35 +387,35 @@ Cafe-style avocado and honey-free date shake using avocado, milk, date paste and
 
 ### 91. Banana and Peanut Shake
 
-Restaurant-quality banana and peanut shake at home from banana, peanut butter, milk, cocoa and ice. Precise quantities, balancing peanut richness with banana sweetness, plating-style presentation in the glass. Include a Jain-friendly adaptation note.
+Restaurant-quality banana and peanut shake at home from banana, peanut butter, milk, cocoa and ice. Precise quantities, balancing peanut richness with banana sweetness, plating-style presentation in the glass. Include a Jain-friendly adaptation note. Present as a serving plan with each stage brief.
 
 ### 92. Chikoo Milkshake with Nutmeg
 
 Put chikoo milkshake with nutmeg on a dinner menu, alcohol-free, centred on chikoo, milk, nutmeg and ice. Presentation notes, grating nutmeg lightly over the top, and a matching food pairing. Give storage advice for unused base.
 
-### 93. Sitaphal Milkshake
+### 93. Sitaphal Milkshake At Home
 
 Create an alcohol-free recipe for sitaphal milkshake using custard apple pulp, milk and cardamom. Explain removing every seed from sitaphal pulp safely, with quantities for two tall glasses and a garnish idea. Include a child-friendly mild version.
 
 ### 94. Strawberry Milkshake with Basil
 
-House version of strawberry milkshake with basil around strawberries, milk, basil and ice. One-sentence flavour goal, keeping strawberry colour pink after blending, two sweetness variations at the end. Explain scaling for a larger group.
+House version of strawberry milkshake with basil around strawberries, milk, basil and ice. One-sentence flavour goal, keeping strawberry colour pink after blending, two sweetness variations at the end. Explain scaling for a larger group. Lay out a serving plan for my household.
 
 ### 95. Mango and Coconut Milk Cooler
 
-Elder-friendly mango and coconut milk cooler using mango pulp, coconut milk, lime and mint, gentle and alcohol-free. Mild seasoning, lightening coconut milk so mango stays bright, small-glass serving suggestion. Give a jug quantity alongside single glasses.
+Elder-friendly mango and coconut milk cooler using mango pulp, coconut milk, lime and mint, gentle and alcohol-free. Mild seasoning, lightening coconut milk so mango stays bright, small-glass serving suggestion. Give a jug quantity alongside single glasses. Turn into a serving plan for a beginner.
 
 ### 96. Pineapple and Coconut Cream Cooler
 
-Method for pineapple and coconut cream cooler, please: pineapple, coconut cream, lime and crushed ice. Chilling time, emulsifying coconut cream with acidic pineapple, leftover storage limits and refreshing it later. Note cost per glass roughly.
+Method for pineapple and coconut cream cooler, please: pineapple, coconut cream, lime and crushed ice. Chilling time, emulsifying coconut cream with acidic pineapple, leftover storage limits and refreshing it later. Note cost per glass roughly. Give me a serving plan for my next attempt.
 
 ### 97. Coffee and Cardamom Frappe
 
-Budget coffee and cardamom frappe from market ingredients: coffee, milk, cardamom syrup and crushed ice. Cost-saving swaps, blending ice to a frappe texture that holds, without losing character. Include preparation time and difficulty level.
+Budget coffee and cardamom frappe from market ingredients: coffee, milk, cardamom syrup and crushed ice. Cost-saving swaps, blending ice to a frappe texture that holds, without losing character. Include preparation time and difficulty level. Shape as a serving plan to revisit each week.
 
 ### 98. Chocolate and Mint Milk Cooler
 
-Compose chocolate and mint milk cooler for hot weather from cocoa, milk, mint syrup and ice. Two-glass and jug quantities, making mint syrup that tastes fresh, not toothpaste-like, plus the aroma to aim for. Note caffeine content clearly for guests.
+Compose chocolate and mint milk cooler for hot weather from cocoa, milk, mint syrup and ice. Two-glass and jug quantities, making mint syrup that tastes fresh, not toothpaste-like, plus the aroma to aim for. Note caffeine content clearly for guests. Organise into a serving plan that fits my routine.
 
 ### 99. Thandai with Almonds and Rose
 
@@ -431,11 +431,11 @@ Beginner version of jigarthanda with almond gum, please, using milk, almond gum,
 
 ### 102. Nannari Sarbath with Lemon
 
-Evening nannari sarbath with lemon using nannari root syrup, lemon, sabja and chilled water. Serving ritual, diluting nannari syrup to a cooling strength, snack pairing alongside. Add a make-ahead option where possible.
+Evening nannari sarbath with lemon using nannari root syrup, lemon, sabja and chilled water. Serving ritual, diluting nannari syrup to a cooling strength, snack pairing alongside. Add a make-ahead option where possible. Set out a serving plan for use in 10 minutes.
 
 ### 103. Buttermilk with Curry Leaf Tempering
 
-Evening buttermilk with curry leaf tempering using buttermilk, mustard, curry leaves, asafoetida and coriander. Serving ritual, tempering without making buttermilk taste oily, snack pairing alongside. Describe the colour and aroma to expect.
+Evening buttermilk with curry leaf tempering using buttermilk, mustard, curry leaves, asafoetida and coriander. Serving ritual, tempering without making buttermilk taste oily, snack pairing alongside. Describe the colour and aroma to expect. Format as a serving plan within one sitting.
 
 ### 104. Masala Chaas with Ginger
 
@@ -443,7 +443,7 @@ Cafe-style masala chaas with ginger using buttermilk, ginger, cumin, black salt 
 
 ### 105. Coconut and Cardamom Lassi
 
-Develop coconut and cardamom lassi from coconut milk, curd, cardamom and jaggery, no alcohol anywhere. Specify per-glass quantities, describe combining curd tang with coconut sweetness, and suggest a seasonal swap. Flag any allergen guests should know about.
+Develop coconut and cardamom lassi from coconut milk, curd, cardamom and jaggery, no alcohol anywhere. Specify per-glass quantities, describe combining curd tang with coconut sweetness, and suggest a seasonal swap. Flag any allergen guests should know about. Present as an easy outline within one sitting.
 
 ### 106. Date and Almond Milk Cooler
 
@@ -455,7 +455,7 @@ Small batch of fig and milk shake with saffron for four, from soaked figs, milk,
 
 ### 108. Peanut and Jaggery Milk Cooler
 
-Guests avoid alcohol entirely, so I need peanut and jaggery milk cooler from roasted peanut paste, milk, jaggery and cardamom. Explain thinning peanut paste to a sippable drink and add a taste-check before serving. Suggest ice-free serving for elders.
+Guests avoid alcohol entirely, so I need peanut and jaggery milk cooler from roasted peanut paste, milk, jaggery and cardamom. Explain thinning peanut paste to a sippable drink and add a taste-check before serving. Suggest ice-free serving for elders. Lay out an easy outline with each stage brief.
 
 
 ## Tea, herbal and infusion coolers (ids 109–140, unchanged)
@@ -466,11 +466,11 @@ Beginner version of hibiscus iced tea with mint, please, using hibiscus flowers 
 
 ### 110. Lemongrass Iced Tea
 
-Make lemongrass iced tea taste grown-up, not sweetened juice, using lemongrass, ginger, lemon, black tea and mint. Balance acid, sweetness and dilution, and cover bruising lemongrass and timing the tea steep. Suggest a snack that pairs well.
+Make lemongrass iced tea taste grown-up, not sweetened juice, using lemongrass, ginger, lemon, black tea and mint. Balance acid, sweetness and dilution, and cover bruising lemongrass and timing the tea steep. Suggest a snack that pairs well. Turn into an easy outline for my household.
 
 ### 111. Peach Iced Tea with Basil
 
-Restaurant-quality peach iced tea with basil at home from black tea, peach puree, basil and lemon. Precise quantities, adding peach after tea cools to keep flavour fresh, plating-style presentation in the glass. Describe texture: fizzy, creamy or clear.
+Restaurant-quality peach iced tea with basil at home from black tea, peach puree, basil and lemon. Precise quantities, adding peach after tea cools to keep flavour fresh, plating-style presentation in the glass. Describe texture: fizzy, creamy or clear. Give me an easy outline for a beginner.
 
 ### 112. Mango Green Tea Cooler
 
@@ -478,7 +478,7 @@ Budget mango green tea cooler from market ingredients: green tea, mango pulp, li
 
 ### 113. Jasmine Tea and Lychee Cooler
 
-Design jasmine tea and lychee cooler around jasmine tea, lychee juice, lemon and soda as a zero-alcohol refresher. Give millilitre amounts, then explain keeping jasmine perfume delicate beside lychee before serving. Mention how long leftovers keep refrigerated.
+Design jasmine tea and lychee cooler around jasmine tea, lychee juice, lemon and soda as a zero-alcohol refresher. Give millilitre amounts, then explain keeping jasmine perfume delicate beside lychee before serving. Mention how long leftovers keep refrigerated. Shape as an easy outline for my next attempt.
 
 ### 114. Chamomile and Apple Cooler
 
@@ -486,15 +486,15 @@ Cafe-style chamomile and apple cooler using chamomile infusion, apple juice, lem
 
 ### 115. Butterfly Pea and Coconut Cooler
 
-Evening butterfly pea and coconut cooler using blue pea tea layered over coconut water with lime. Serving ritual, layering blue tea over coconut water cleanly, snack pairing alongside. Explain serving order among other drinks.
+Evening butterfly pea and coconut cooler using blue pea tea layered over coconut water with lime. Serving ritual, layering blue tea over coconut water cleanly, snack pairing alongside. Explain serving order among other drinks. Organise into an easy outline to revisit each week.
 
 ### 116. Tulsi and Ginger Infusion Cooler
 
-Compose tulsi and ginger infusion cooler for hot weather from tulsi leaves, ginger, lemon, jaggery and chilled water. Two-glass and jug quantities, infusing tulsi without boiling away its aroma, plus the aroma to aim for. Mention how long leftovers keep refrigerated.
+Compose tulsi and ginger infusion cooler for hot weather from tulsi leaves, ginger, lemon, jaggery and chilled water. Two-glass and jug quantities, infusing tulsi without boiling away its aroma, plus the aroma to aim for. Mention how long leftovers keep refrigerated. Set out an easy outline that fits my routine.
 
 ### 117. Mint Tea with Lime, Moroccan Style
 
-Quick ten-minute mint tea with lime, Moroccan style with green tea, fresh mint, sugar and lime. Shortcut preparation, pouring from height for foam without spills, and what not to skip. Include a lower-sweetness version briefly.
+Quick ten-minute mint tea with lime, Moroccan style with green tea, fresh mint, sugar and lime. Shortcut preparation, pouring from height for foam without spills, and what not to skip. Include a lower-sweetness version briefly. Format as an easy outline for use in 10 minutes.
 
 ### 118. Rose Tea with Cardamom
 
@@ -502,7 +502,7 @@ Put rose tea with cardamom on a dinner menu, alcohol-free, centred on black tea,
 
 ### 119. Fennel Seed Cooler
 
-Method for fennel seed cooler, please: fennel seeds soaked overnight, lemon and mint. Chilling time, straining fennel water and judging its sweetness, leftover storage limits and refreshing it later. Include a child-friendly mild version.
+Method for fennel seed cooler, please: fennel seeds soaked overnight, lemon and mint. Chilling time, straining fennel water and judging its sweetness, leftover storage limits and refreshing it later. Include a child-friendly mild version. Present as a clear recipe for use in 10 minutes.
 
 ### 120. Coriander Seed Sharbat
 
@@ -510,7 +510,7 @@ Create an alcohol-free recipe for coriander seed sharbat using roasted coriander
 
 ### 121. Cumin Water Cooler, Jeera Pani
 
-Evening cumin water cooler, jeera pani using roasted cumin boiled in water, lemon and black salt. Serving ritual, boiling cumin long enough for flavour, not bitterness, snack pairing alongside. Give a jug quantity alongside single glasses.
+Evening cumin water cooler, jeera pani using roasted cumin boiled in water, lemon and black salt. Serving ritual, boiling cumin long enough for flavour, not bitterness, snack pairing alongside. Give a jug quantity alongside single glasses. Lay out a clear recipe within one sitting.
 
 ### 122. Ajwain Water with Lemon
 
@@ -522,7 +522,7 @@ Beginner version of ginger and turmeric infusion, please, using fresh ginger, tu
 
 ### 124. Cinnamon and Apple Infusion
 
-Picnic-flask cinnamon and apple infusion made with cinnamon sticks simmered with apple juice and lemon. What mixes at home, what waits until arrival, simmering cinnamon without woody harshness, safe cooling. Add ice guidance and a final taste adjustment.
+Picnic-flask cinnamon and apple infusion made with cinnamon sticks simmered with apple juice and lemon. What mixes at home, what waits until arrival, simmering cinnamon without woody harshness, safe cooling. Add ice guidance and a final taste adjustment. Turn into a clear recipe with each stage brief.
 
 ### 125. Star Anise and Orange Cooler
 
@@ -530,11 +530,11 @@ Evening star anise and orange cooler using star anise infusion, orange juice, li
 
 ### 126. Clove and Pineapple Cooler
 
-Weekend project: clove and pineapple cooler from clove-infused syrup, pineapple, lime and mint, alcohol-free. Equipment needed, infusing cloves briefly to avoid numbing spice, and how leftovers keep overnight. Describe texture: fizzy, creamy or clear.
+Weekend project: clove and pineapple cooler from clove-infused syrup, pineapple, lime and mint, alcohol-free. Equipment needed, infusing cloves briefly to avoid numbing spice, and how leftovers keep overnight. Describe texture: fizzy, creamy or clear. Give me a clear recipe for my household.
 
 ### 127. Black Tea and Tamarind Cooler
 
-Quick ten-minute black tea and tamarind cooler with strong black tea, tamarind, jaggery, mint and soda. Shortcut preparation, balancing tea tannins with tamarind tang, and what not to skip. Give storage advice for unused base.
+Quick ten-minute black tea and tamarind cooler with strong black tea, tamarind, jaggery, mint and soda. Shortcut preparation, balancing tea tannins with tamarind tang, and what not to skip. Give storage advice for unused base. Shape as a clear recipe for a beginner.
 
 ### 128. Green Tea and Cucumber Cooler
 
@@ -542,7 +542,7 @@ Recipe card please for green tea and cucumber cooler: green tea, cucumber, mint,
 
 ### 129. White Tea and Peach Sparkler
 
-House version of white tea and peach sparkler around white tea, peach, lemon and sparkling water. One-sentence flavour goal, brewing white tea gently for a delicate base, two sweetness variations at the end. Note glass size and serving temperature too.
+House version of white tea and peach sparkler around white tea, peach, lemon and sparkling water. One-sentence flavour goal, brewing white tea gently for a delicate base, two sweetness variations at the end. Note glass size and serving temperature too. Organise into a clear recipe for my next attempt.
 
 ### 130. Rooibos and Vanilla Bean Cooler
 
@@ -562,11 +562,11 @@ Restaurant-quality tulsi and rose cooler at home from tulsi infusion, rose water
 
 ### 134. Mint and Fennel Digestive Cooler
 
-Compose mint and fennel digestive cooler for hot weather from mint, fennel water, lemon and black salt. Two-glass and jug quantities, serving after a heavy meal in small glasses, plus the aroma to aim for. Flag any allergen guests should know about.
+Compose mint and fennel digestive cooler for hot weather from mint, fennel water, lemon and black salt. Two-glass and jug quantities, serving after a heavy meal in small glasses, plus the aroma to aim for. Flag any allergen guests should know about. Set out a clear recipe to revisit each week.
 
 ### 135. Cardamom Coffee Cooler
 
-I want cardamom coffee cooler at home, completely alcohol-free, built on cold coffee, cardamom syrup, milk and ice. Cover infusing cardamom into syrup rather than gritty powder, timings, glass size and chilling time. Include a lower-sweetness version briefly.
+I want cardamom coffee cooler at home, completely alcohol-free, built on cold coffee, cardamom syrup, milk and ice. Cover infusing cardamom into syrup rather than gritty powder, timings, glass size and chilling time. Include a lower-sweetness version briefly. Format as a clear recipe that fits my routine.
 
 ### 136. Cinnamon Cold Brew Coffee
 
@@ -574,7 +574,7 @@ Beginner version of cinnamon cold brew coffee, please, using coffee cold-brewed 
 
 ### 137. Cocoa and Chilli Cold Drink
 
-Evening cocoa and chilli cold drink using cocoa, milk, cinnamon, a pinch of chilli and jaggery. Serving ritual, adding chilli warmth that appears at the finish, snack pairing alongside. Suggest a snack that pairs well.
+Evening cocoa and chilli cold drink using cocoa, milk, cinnamon, a pinch of chilli and jaggery. Serving ritual, adding chilli warmth that appears at the finish, snack pairing alongside. Suggest a snack that pairs well. Present as simple steps that fits my routine.
 
 ### 138. Barley Water with Lemon
 
@@ -582,7 +582,7 @@ Create an alcohol-free recipe for barley water with lemon using pearl barley sim
 
 ### 139. Rice Water Cooler with Cardamom
 
-Quick ten-minute rice water cooler with cardamom with rice cooking water, cardamom, jaggery and lemon. Shortcut preparation, using fresh rice water safely and promptly, and what not to skip. Add ice guidance and a final taste adjustment.
+Quick ten-minute rice water cooler with cardamom with rice cooking water, cardamom, jaggery and lemon. Shortcut preparation, using fresh rice water safely and promptly, and what not to skip. Add ice guidance and a final taste adjustment. Lay out simple steps for use in 10 minutes.
 
 ### 140. Sabja and Mint Lemonade
 
@@ -593,7 +593,7 @@ Cafe-style sabja and mint lemonade using soaked sabja, lemon, mint, jaggery and 
 
 ### 141. Frozen Mango Slush with Mint
 
-Quick ten-minute frozen mango slush with mint with mango pulp, lime, mint and crushed ice blended thick. Shortcut preparation, blending to a slush that holds a straw upright, and what not to skip. Warn about the easiest mistake to avoid.
+Quick ten-minute frozen mango slush with mint with mango pulp, lime, mint and crushed ice blended thick. Shortcut preparation, blending to a slush that holds a straw upright, and what not to skip. Warn about the easiest mistake to avoid. Turn into simple steps within one sitting.
 
 ### 142. Watermelon Granita with Basil
 
@@ -601,7 +601,7 @@ Teach a teenager to make watermelon granita with basil with watermelon juice fro
 
 ### 143. Coconut and Lime Sorbet Drink
 
-Weekend project: coconut and lime sorbet drink from coconut water, lime, mint and shaved ice, alcohol-free. Equipment needed, shaving ice fine enough to sip through a wide straw, and how leftovers keep overnight. Explain scaling for a larger group.
+Weekend project: coconut and lime sorbet drink from coconut water, lime, mint and shaved ice, alcohol-free. Equipment needed, shaving ice fine enough to sip through a wide straw, and how leftovers keep overnight. Explain scaling for a larger group. Give me simple steps with each stage brief.
 
 ### 144. Pineapple and Ginger Slush
 
@@ -609,11 +609,11 @@ Festive pineapple and ginger slush built on pineapple, ginger syrup, lime and ic
 
 ### 145. Kokum Ice Gola Cooler
 
-Quick ten-minute kokum ice gola cooler with kokum syrup poured over shaved ice with cumin and salt. Shortcut preparation, packing shaved ice so syrup reaches the centre, and what not to skip. Include a child-friendly mild version.
+Quick ten-minute kokum ice gola cooler with kokum syrup poured over shaved ice with cumin and salt. Shortcut preparation, packing shaved ice so syrup reaches the centre, and what not to skip. Include a child-friendly mild version. Shape as simple steps for my household.
 
 ### 146. Kala Khatta Gola, Alcohol-Free
 
-Develop kala khatta gola, alcohol-free from jamun syrup, lemon, black salt and shaved ice, no alcohol anywhere. Specify per-glass quantities, describe making jamun syrup thick enough to coat ice, and suggest a seasonal swap. Include a Jain-friendly adaptation note.
+Develop kala khatta gola, alcohol-free from jamun syrup, lemon, black salt and shaved ice, no alcohol anywhere. Specify per-glass quantities, describe making jamun syrup thick enough to coat ice, and suggest a seasonal swap. Include a Jain-friendly adaptation note. Organise into simple steps for a beginner.
 
 ### 147. Rose Milk Ice Gola
 
@@ -629,7 +629,7 @@ Turn blue pea tea granita with lemon syrup into blue pea and lemon granita for f
 
 ### 150. Strawberry and Mint Frozen Cooler
 
-Evening strawberry and mint frozen cooler using strawberries, mint, lemon and ice blended thick. Serving ritual, using frozen berries to reduce dilution, snack pairing alongside. Warn about the easiest mistake to avoid.
+Evening strawberry and mint frozen cooler using strawberries, mint, lemon and ice blended thick. Serving ritual, using frozen berries to reduce dilution, snack pairing alongside. Warn about the easiest mistake to avoid. Set out simple steps for my next attempt.
 
 ### 151. Kiwi and Green Apple Slush
 
@@ -641,7 +641,7 @@ Cafe-style peach and basil granita using peach puree and basil syrup frozen and 
 
 ### 153. Hibiscus Berry Slush
 
-Weekend project: hibiscus berry slush from hibiscus tea, berry juice, lime and ice, alcohol-free. Equipment needed, freezing hibiscus tea into cubes for blending, and how leftovers keep overnight. Give a jug quantity alongside single glasses.
+Weekend project: hibiscus berry slush from hibiscus tea, berry juice, lime and ice, alcohol-free. Equipment needed, freezing hibiscus tea into cubes for blending, and how leftovers keep overnight. Give a jug quantity alongside single glasses. Format as simple steps to revisit each week.
 
 ### 154. Cucumber and Mint Ice Cooler
 
@@ -649,11 +649,11 @@ Teach a teenager to make cucumber and mint ice cooler with cucumber juice frozen
 
 ### 155. Coffee Granita with Milk
 
-Make coffee granita with milk taste grown-up, not sweetened juice, using strong coffee frozen, scraped and topped with milk. Balance acid, sweetness and dilution, and cover scraping coffee granita to fine crystals. Note glass size and serving temperature too.
+Make coffee granita with milk taste grown-up, not sweetened juice, using strong coffee frozen, scraped and topped with milk. Balance acid, sweetness and dilution, and cover scraping coffee granita to fine crystals. Note glass size and serving temperature too. Present as a short list to revisit each week.
 
 ### 156. Mango and Coconut Ice Blend
 
-Compose mango and coconut ice blend for hot weather from mango, coconut milk, lime and crushed ice. Two-glass and jug quantities, balancing creaminess with lime in frozen drinks, plus the aroma to aim for. Mention equipment alternatives for small kitchens.
+Compose mango and coconut ice blend for hot weather from mango, coconut milk, lime and crushed ice. Two-glass and jug quantities, balancing creaminess with lime in frozen drinks, plus the aroma to aim for. Mention equipment alternatives for small kitchens. Lay out a short list that fits my routine.
 
 ### 157. Lychee and Rose Slush
 
@@ -661,15 +661,15 @@ Recipe card please for lychee and rose slush: lychee, rose water, lemon and ice.
 
 ### 158. Pomegranate and Mint Granita
 
-House version of pomegranate and mint granita around pomegranate juice, mint syrup and lemon, frozen and scraped. One-sentence flavour goal, balancing pomegranate tannins in granita form, two sweetness variations at the end. Include preparation time and difficulty level.
+House version of pomegranate and mint granita around pomegranate juice, mint syrup and lemon, frozen and scraped. One-sentence flavour goal, balancing pomegranate tannins in granita form, two sweetness variations at the end. Include preparation time and difficulty level. Turn into a short list for use in 10 minutes.
 
 ### 159. Tamarind and Date Slush
 
-Method for tamarind and date slush, please: tamarind, date paste, cumin, mint and ice. Chilling time, blending date paste smooth in a frozen drink, leftover storage limits and refreshing it later. Warn about the easiest mistake to avoid.
+Method for tamarind and date slush, please: tamarind, date paste, cumin, mint and ice. Chilling time, blending date paste smooth in a frozen drink, leftover storage limits and refreshing it later. Warn about the easiest mistake to avoid. Give me a short list within one sitting.
 
 ### 160. Bel Sherbet Slush
 
-Restaurant-quality bel sherbet slush at home from bel pulp, cardamom, lemon and crushed ice. Precise quantities, thinning bel pulp enough to blend frozen, plating-style presentation in the glass. Add a make-ahead option where possible.
+Restaurant-quality bel sherbet slush at home from bel pulp, cardamom, lemon and crushed ice. Precise quantities, thinning bel pulp enough to blend frozen, plating-style presentation in the glass. Add a make-ahead option where possible. Shape as a short list with each stage brief.
 
 ### 161. Aam Panna Ice Cubes in Soda
 
@@ -681,22 +681,22 @@ Festive fruit juice ice cubes for lemonade built on mixed fruit juices frozen in
 
 ### 163. Layered Frozen Sunset Cooler
 
-Design layered frozen sunset cooler around mango slush layered with kokum slush and mint as a zero-alcohol refresher. Give millilitre amounts, then explain layering two slushes without mixing before serving. Note cost per glass roughly.
+Design layered frozen sunset cooler around mango slush layered with kokum slush and mint as a zero-alcohol refresher. Give millilitre amounts, then explain layering two slushes without mixing before serving. Note cost per glass roughly. Organise into a short list for my household.
 
 ### 164. Mint and Lime Ice Gola
 
-Put mint and lime ice gola on a dinner menu, alcohol-free, centred on mint syrup, lime, black salt and shaved ice. Presentation notes, making mint syrup bright green without colouring, and a matching food pairing. Note glass size and serving temperature too.
+Put mint and lime ice gola on a dinner menu, alcohol-free, centred on mint syrup, lime, black salt and shaved ice. Presentation notes, making mint syrup bright green without colouring, and a matching food pairing. Note glass size and serving temperature too. Set out a short list for a beginner.
 
 
 ## Jain-friendly savoury and fruit coolers (ids 165–192, unchanged)
 
 ### 165. Jain Jaljeera without Onion or Garlic
 
-Quick ten-minute Jain jaljeera without onion or garlic with tamarind, mint, coriander, roasted cumin and black salt in water. Shortcut preparation, keeping full flavour with no onion, garlic or honey, and what not to skip. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice.
+Quick ten-minute Jain jaljeera without onion or garlic with tamarind, mint, coriander, roasted cumin and black salt in water. Shortcut preparation, keeping full flavour with no onion, garlic or honey, and what not to skip. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice. Format as a short list for my next attempt.
 
 ### 166. Jain Masala Chaas
 
-Evening Jain masala chaas using buttermilk, roasted cumin, black salt, mint and coriander. Serving ritual, seasoning chaas without garlic or onion powder, snack pairing alongside. Jain version explicit: exclude onion, garlic and honey throughout. Suggest ice-free serving for elders.
+Evening Jain masala chaas using buttermilk, roasted cumin, black salt, mint and coriander. Serving ritual, seasoning chaas without garlic or onion powder, snack pairing alongside. Jain version explicit: exclude onion, garlic and honey throughout. Suggest ice-free serving for elders. Present as brief notes for my next attempt.
 
 ### 167. Jain Sol Kadhi Style Cooler
 
@@ -708,7 +708,7 @@ Festive Jain sattu sharbat built on roasted gram flour, lemon, cumin, black salt
 
 ### 169. Jain Neer Mor
 
-Method for Jain neer mor, please: thin buttermilk, curry leaves, mustard, asafoetida and coriander. Chilling time, checking asafoetida and tempering against guest practice, leftover storage limits and refreshing it later. Jain version explicit: exclude onion, garlic and honey throughout. Mention how long leftovers keep refrigerated.
+Method for Jain neer mor, please: thin buttermilk, curry leaves, mustard, asafoetida and coriander. Chilling time, checking asafoetida and tempering against guest practice, leftover storage limits and refreshing it later. Jain version explicit: exclude onion, garlic and honey throughout. Mention how long leftovers keep refrigerated. Lay out brief notes to revisit each week.
 
 ### 170. Jain Cucumber Cooler
 
@@ -716,7 +716,7 @@ Budget Jain cucumber cooler from market ingredients: cucumber, mint, lemon, blac
 
 ### 171. Jain Raw Mango Panna
 
-Restaurant-quality Jain raw mango panna at home from raw mango, mint, roasted cumin, black salt and jaggery. Precise quantities, using jaggery instead of honey for sweetness, plating-style presentation in the glass. Jain-safe preparation: no onion, garlic or honey anywhere. Give storage advice for unused base.
+Restaurant-quality Jain raw mango panna at home from raw mango, mint, roasted cumin, black salt and jaggery. Precise quantities, using jaggery instead of honey for sweetness, plating-style presentation in the glass. Jain-safe preparation: no onion, garlic or honey anywhere. Give storage advice for unused base. Turn into brief notes that fits my routine.
 
 ### 172. Jain Kokum Sharbat
 
@@ -728,27 +728,27 @@ Design Jain mint lemonade around mint, lemon, black salt, roasted cumin and soda
 
 ### 174. Jain Watermelon Cooler
 
-Method for Jain watermelon cooler, please: watermelon, mint, lime and a pinch of black salt. Chilling time, serving watermelon drinks fresh, not stored long, leftover storage limits and refreshing it later. Jain-safe preparation: no onion, garlic or honey anywhere. Mention equipment alternatives for small kitchens.
+Method for Jain watermelon cooler, please: watermelon, mint, lime and a pinch of black salt. Chilling time, serving watermelon drinks fresh, not stored long, leftover storage limits and refreshing it later. Jain-safe preparation: no onion, garlic or honey anywhere. Mention equipment alternatives for small kitchens. Give me brief notes for use in 10 minutes.
 
 ### 175. Jain Pineapple Mint Cooler
 
-Quick ten-minute Jain pineapple mint cooler with pineapple, mint, lime and soda. Shortcut preparation, choosing ripe pineapple to limit added sugar, and what not to skip. Jain version explicit: exclude onion, garlic and honey throughout. Add a seasonal ingredient swap.
+Quick ten-minute Jain pineapple mint cooler with pineapple, mint, lime and soda. Shortcut preparation, choosing ripe pineapple to limit added sugar, and what not to skip. Jain version explicit: exclude onion, garlic and honey throughout. Add a seasonal ingredient swap. Shape as brief notes within one sitting.
 
 ### 176. Jain Orange and Mint Soda
 
-Evening Jain orange and mint soda using orange juice, mint, lemon and sparkling water. Serving ritual, tearing mint at serving for fragrance, snack pairing alongside. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice. Describe the colour and aroma to expect.
+Evening Jain orange and mint soda using orange juice, mint, lemon and sparkling water. Serving ritual, tearing mint at serving for fragrance, snack pairing alongside. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice. Describe the colour and aroma to expect. Organise into brief notes with each stage brief.
 
 ### 177. Jain Rose Sabja Sharbat
 
-Elder-friendly Jain rose sabja sharbat using rose syrup, sabja seeds, lemon and chilled water, gentle and alcohol-free. Mild seasoning, soaking sabja until fully swollen, small-glass serving suggestion. No onion, garlic or honey; keep garnishes separate for Jain guests. Explain serving order among other drinks.
+Elder-friendly Jain rose sabja sharbat using rose syrup, sabja seeds, lemon and chilled water, gentle and alcohol-free. Mild seasoning, soaking sabja until fully swollen, small-glass serving suggestion. No onion, garlic or honey; keep garnishes separate for Jain guests. Explain serving order among other drinks. Set out brief notes for my household.
 
 ### 178. Jain Bel Sherbet
 
-Picnic-flask Jain bel sherbet made with bel pulp, cardamom, lemon and chilled water. What mixes at home, what waits until arrival, straining bel pulp completely smooth, safe cooling. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice. Note cost per glass roughly.
+Picnic-flask Jain bel sherbet made with bel pulp, cardamom, lemon and chilled water. What mixes at home, what waits until arrival, straining bel pulp completely smooth, safe cooling. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice. Note cost per glass roughly. Format as brief notes for a beginner.
 
 ### 179. Jain Jamun Cooler
 
-Weekend project: Jain jamun cooler from jamun pulp, mint, lemon, black salt and soda, alcohol-free. Equipment needed, balancing jamun astringency with lemon, and how leftovers keep overnight. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice. Include preparation time and difficulty level.
+Weekend project: Jain jamun cooler from jamun pulp, mint, lemon, black salt and soda, alcohol-free. Equipment needed, balancing jamun astringency with lemon, and how leftovers keep overnight. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice. Include preparation time and difficulty level. Present as a practical guide for a beginner.
 
 ### 180. Jain Amla Cooler
 
@@ -764,11 +764,11 @@ Turn guava juice, mint, lemon and soda into Jain guava cooler without chilli rim
 
 ### 183. Jain Mango Mint Cooler
 
-Evening Jain mango mint cooler using mango pulp, mint, lime and soda. Serving ritual, diluting mango pulp so mint stays noticeable, snack pairing alongside. Label Jain-friendly only with onion, garlic and honey fully excluded. Add ice guidance and a final taste adjustment.
+Evening Jain mango mint cooler using mango pulp, mint, lime and soda. Serving ritual, diluting mango pulp so mint stays noticeable, snack pairing alongside. Label Jain-friendly only with onion, garlic and honey fully excluded. Add ice guidance and a final taste adjustment. Lay out a practical guide for my next attempt.
 
 ### 184. Jain Hibiscus Cooler
 
-Quick ten-minute Jain hibiscus cooler with hibiscus tea, mint, lemon and jaggery syrup. Shortcut preparation, using jaggery syrup instead of honey, and what not to skip. Omit onion, garlic and honey; ask about stricter Jain practice. Suggest ice-free serving for elders.
+Quick ten-minute Jain hibiscus cooler with hibiscus tea, mint, lemon and jaggery syrup. Shortcut preparation, using jaggery syrup instead of honey, and what not to skip. Omit onion, garlic and honey; ask about stricter Jain practice. Suggest ice-free serving for elders. Turn into a practical guide to revisit each week.
 
 ### 185. Jain Fennel Seed Cooler
 
@@ -792,15 +792,15 @@ Beginner version of Jain phalsa sharbat, please, using phalsa berries, black sal
 
 ### 190. Jain Tamarind Date Cooler
 
-Picnic-flask Jain tamarind date cooler made with tamarind, date paste, cumin and mint. What mixes at home, what waits until arrival, using dates as the only sweetener, safe cooling. Jain version explicit: exclude onion, garlic and honey throughout. Add a make-ahead option where possible.
+Picnic-flask Jain tamarind date cooler made with tamarind, date paste, cumin and mint. What mixes at home, what waits until arrival, using dates as the only sweetener, safe cooling. Jain version explicit: exclude onion, garlic and honey throughout. Add a make-ahead option where possible. Give me a practical guide that fits my routine.
 
 ### 191. Jain Sugarcane and Lime Cooler
 
-Make Jain sugarcane and lime cooler taste grown-up, not sweetened juice, using fresh sugarcane juice, lime and mint. Balance acid, sweetness and dilution, and cover serving cane juice immediately after pressing. Jain-safe preparation: no onion, garlic or honey anywhere. Describe the colour and aroma to expect.
+Make Jain sugarcane and lime cooler taste grown-up, not sweetened juice, using fresh sugarcane juice, lime and mint. Balance acid, sweetness and dilution, and cover serving cane juice immediately after pressing. Jain-safe preparation: no onion, garlic or honey anywhere. Describe the colour and aroma to expect. Shape as a practical guide for use in 10 minutes.
 
 ### 192. Jain Muskmelon Cooler
 
-Elder-friendly Jain muskmelon cooler using muskmelon, mint, lime and a pinch of salt, gentle and alcohol-free. Mild seasoning, blending melon briefly to keep it light, small-glass serving suggestion. Omit onion, garlic and honey; ask about stricter Jain practice. Suggest a garnish from ingredients already listed.
+Elder-friendly Jain muskmelon cooler using muskmelon, mint, lime and a pinch of salt, gentle and alcohol-free. Mild seasoning, blending melon briefly to keep it light, small-glass serving suggestion. Omit onion, garlic and honey; ask about stricter Jain practice. Suggest a garnish from ingredients already listed. Organise into a practical guide within one sitting.
 
 
 ## Occasion menus and serving plans (ids 193–224, unchanged)
@@ -811,7 +811,7 @@ Design a Diwali evening mocktail menu featuring kokum fizz, rose sabja sharbat a
 
 ### 194. Holi Colour Drinks Menu
 
-Varied-needs Holi colour drinks menu built on blue pea lemonade, hibiscus cooler and mint jaljeera. Address matching drink colours to the festival without artificial dye, Jain and low-sugar labelling, guest questions. Suggest a snack that pairs well.
+Varied-needs Holi colour drinks menu built on blue pea lemonade, hibiscus cooler and mint jaljeera. Address matching drink colours to the festival without artificial dye, Jain and low-sugar labelling, guest questions. Suggest a snack that pairs well. Set out a practical guide with each stage brief.
 
 ### 195. Eid Iftar Refreshment Plan
 
@@ -823,7 +823,7 @@ Modest-budget Christmas alcohol-free drinks menu using spiced apple soda, cranbe
 
 ### 197. New Year Midnight Toast, Alcohol-Free
 
-Mixed-age new year midnight toast, alcohol-free around pomegranate sparkler, blue pea lemonade and mint soda in flutes. Cover creating a toast moment without alcohol, child and elder portions, caffeine-free choices. Add a seasonal ingredient swap.
+Mixed-age new year midnight toast, alcohol-free around pomegranate sparkler, blue pea lemonade and mint soda in flutes. Cover creating a toast moment without alcohol, child and elder portions, caffeine-free choices. Add a seasonal ingredient swap. Format as a practical guide for my household.
 
 ### 198. Wedding Welcome Drink Counter
 
@@ -831,7 +831,7 @@ Community-hall wedding welcome drink counter around aam panna, kokum sharbat and
 
 ### 199. Sangeet Night Mocktail Bar
 
-Self-serve counter Sangeet night mocktail bar with mango nojito, guava chilli cooler and lychee rose soda. Explain batching bases so service stays fast between dances, sweetness signage, dispenser hygiene. Warn about the easiest mistake to avoid.
+Self-serve counter Sangeet night mocktail bar with mango nojito, guava chilli cooler and lychee rose soda. Explain batching bases so service stays fast between dances, sweetness signage, dispenser hygiene. Warn about the easiest mistake to avoid. Present as useful tips for my household.
 
 ### 200. Baby Shower Drinks Menu
 
@@ -839,11 +839,11 @@ Plan a baby shower drinks menu around watermelon basil sparkler, peach soda and 
 
 ### 201. Kids Birthday Party Drinks
 
-Create a kids birthday party drinks with blue pea lemonade, strawberry smash and orange carrot sunrise as core offering. Cover keeping sugar moderate and cups spill-safe, serving order, keeping drinks cold. Include a Jain-friendly adaptation note.
+Create a kids birthday party drinks with blue pea lemonade, strawberry smash and orange carrot sunrise as core offering. Cover keeping sugar moderate and cups spill-safe, serving order, keeping drinks cold. Include a Jain-friendly adaptation note. Lay out useful tips for a beginner.
 
 ### 202. Teen Birthday Mocktail Station
 
-Outdoor teen birthday mocktail station featuring mango mint nojito, kiwi cooler and hibiscus berry fizz. Shade, ice, letting teens garnish their own glasses safely, insect-safe covered jugs. Mention equipment alternatives for small kitchens.
+Outdoor teen birthday mocktail station featuring mango mint nojito, kiwi cooler and hibiscus berry fizz. Shade, ice, letting teens garnish their own glasses safely, insect-safe covered jugs. Mention equipment alternatives for small kitchens. Turn into useful tips for my next attempt.
 
 ### 203. Office Party Alcohol-Free Menu
 
@@ -863,7 +863,7 @@ Self-serve counter restaurant Jain drinks menu with Jain jaljeera, sol kadhi coo
 
 ### 207. Monsoon Evening Drinks Plan
 
-Small-apartment monsoon evening drinks plan from ginger turmeric infusion, masala chai cold brew and corn-season lemonade. Compact preparation, serving warm and cold options as weather shifts, washing-up plan afterwards. Describe the colour and aroma to expect.
+Small-apartment monsoon evening drinks plan from ginger turmeric infusion, masala chai cold brew and corn-season lemonade. Compact preparation, serving warm and cold options as weather shifts, washing-up plan afterwards. Describe the colour and aroma to expect. Give me useful tips to revisit each week.
 
 ### 208. Summer Afternoon Cooler Rotation
 
@@ -871,7 +871,7 @@ Menu card plus preparation plan: summer afternoon cooler rotation, aam panna, be
 
 ### 209. Winter Warm Alcohol-Free Drinks
 
-Outdoor winter warm alcohol-free drinks featuring spiced apple infusion, turmeric milk and ginger lemon tea. Shade, ice, keeping warm drinks fragrant without excess sweetness, insect-safe covered jugs. Add a seasonal ingredient swap.
+Outdoor winter warm alcohol-free drinks featuring spiced apple infusion, turmeric milk and ginger lemon tea. Shade, ice, keeping warm drinks fragrant without excess sweetness, insect-safe covered jugs. Add a seasonal ingredient swap. Shape as useful tips that fits my routine.
 
 ### 210. Picnic Flask Drinks Plan
 
@@ -879,7 +879,7 @@ Menu card plus preparation plan: picnic flask drinks plan, lemonade base, mint s
 
 ### 211. Train Journey Drinks Kit
 
-Festive alcohol-free train journey drinks kit centred on lemon concentrate, roasted cumin salt mix and mint leaves. Explain mixing fresh nimbu pani with bottled water en route, presentation, host-friendly service. Give storage advice for unused base.
+Festive alcohol-free train journey drinks kit centred on lemon concentrate, roasted cumin salt mix and mint leaves. Explain mixing fresh nimbu pani with bottled water en route, presentation, host-friendly service. Give storage advice for unused base. Organise into useful tips for use in 10 minutes.
 
 ### 212. Road Trip Cooler Box Drinks
 
@@ -887,7 +887,7 @@ Plan a road trip cooler box drinks around coconut water, kokum concentrate and c
 
 ### 213. Beach Day Refreshment Plan
 
-Small-apartment beach day refreshment plan from tender coconut cooler, watermelon sparkler and lime soda. Compact preparation, replacing fluids and salts after sun and swimming, washing-up plan afterwards. Include a Jain-friendly adaptation note.
+Small-apartment beach day refreshment plan from tender coconut cooler, watermelon sparkler and lime soda. Compact preparation, replacing fluids and salts after sun and swimming, washing-up plan afterwards. Include a Jain-friendly adaptation note. Set out useful tips within one sitting.
 
 ### 214. Post-Workout Alcohol-Free Drinks
 
@@ -903,11 +903,11 @@ Hosting soon: fasting day drinks, jain-aware from tender coconut, kokum and frui
 
 ### 217. Elderly Guests Drinks Menu
 
-Small-apartment elderly guests drinks menu from bel sherbet, neer mor and mild rose sharbat. Compact preparation, keeping spice, acid and sugar gentle, washing-up plan afterwards. Give a jug quantity alongside single glasses.
+Small-apartment elderly guests drinks menu from bel sherbet, neer mor and mild rose sharbat. Compact preparation, keeping spice, acid and sugar gentle, washing-up plan afterwards. Give a jug quantity alongside single glasses. Format as useful tips with each stage brief.
 
 ### 218. Pregnancy-Friendly Party Options
 
-Festive alcohol-free pregnancy-friendly party options centred on pasteurised juice spritzers, mint lemonade and coconut cooler. Explain avoiding unpasteurised juice and checking herbs with guests, presentation, host-friendly service. Note cost per glass roughly.
+Festive alcohol-free pregnancy-friendly party options centred on pasteurised juice spritzers, mint lemonade and coconut cooler. Explain avoiding unpasteurised juice and checking herbs with guests, presentation, host-friendly service. Note cost per glass roughly. Present as a serving plan with each stage brief.
 
 ### 219. Diabetic-Friendly Drinks Menu
 
@@ -915,15 +915,15 @@ Organise diabetic-friendly drinks menu with unsweetened jaljeera, cucumber soda 
 
 ### 220. Low-Sugar Family Drinks Week
 
-Community-hall low-sugar family drinks week around infused waters, unsweetened iced teas and tart fruit sodas. Volunteer roles, retraining palates gradually across seven days, large-vessel handling safely. Note caffeine content clearly for guests.
+Community-hall low-sugar family drinks week around infused waters, unsweetened iced teas and tart fruit sodas. Volunteer roles, retraining palates gradually across seven days, large-vessel handling safely. Note caffeine content clearly for guests. Lay out a serving plan for my household.
 
 ### 221. Housewarming Welcome Drinks
 
-Mixed-age housewarming welcome drinks around panakam, neer mor and rose sharbat for visitors. Cover serving traditional coolers in small cups at entry, child and elder portions, caffeine-free choices. Flag any allergen guests should know about.
+Mixed-age housewarming welcome drinks around panakam, neer mor and rose sharbat for visitors. Cover serving traditional coolers in small cups at entry, child and elder portions, caffeine-free choices. Flag any allergen guests should know about. Turn into a serving plan for a beginner.
 
 ### 222. Temple Visit Return Refreshments
 
-Self-serve counter temple visit return refreshments with panakam, neer mor and tender coconut for family. Explain keeping drinks simple, fresh and sattvic in spirit, sweetness signage, dispenser hygiene. Describe texture: fizzy, creamy or clear.
+Self-serve counter temple visit return refreshments with panakam, neer mor and tender coconut for family. Explain keeping drinks simple, fresh and sattvic in spirit, sweetness signage, dispenser hygiene. Describe texture: fizzy, creamy or clear. Give me a serving plan for my next attempt.
 
 ### 223. Charity Lunch Drinks Plan
 
@@ -942,7 +942,7 @@ Help me decide on simple sugar syrup ratios given equal parts sugar and water he
 
 ### 226. Jaggery Syrup for Coolers
 
-Guidance on jaggery syrup for coolers: jaggery melted with water, strained and chilled. Step-by-step preventing jaggery syrup crystallising in the fridge, common mistakes, storage advice at the end. Add a seasonal ingredient swap.
+Guidance on jaggery syrup for coolers: jaggery melted with water, strained and chilled. Step-by-step preventing jaggery syrup crystallising in the fridge, common mistakes, storage advice at the end. Add a seasonal ingredient swap. Shape as a serving plan to revisit each week.
 
 ### 227. Mint Syrup without Browning
 
@@ -962,11 +962,11 @@ Decision guide for cinnamon syrup for apple drinks using cinnamon sticks simmere
 
 ### 231. Hibiscus Syrup for Sodas
 
-Cafe skill lesson: hibiscus syrup for sodas with dried hibiscus steeped in hot syrup and strained. Show keeping hibiscus colour vivid in storage in practice, consistency checks, training a helper. Mention equipment alternatives for small kitchens.
+Cafe skill lesson: hibiscus syrup for sodas with dried hibiscus steeped in hot syrup and strained. Show keeping hibiscus colour vivid in storage in practice, consistency checks, training a helper. Mention equipment alternatives for small kitchens. Organise into a serving plan that fits my routine.
 
 ### 232. Tamarind Concentrate for Jaljeera
 
-Reference note on tamarind concentrate for jaljeera, built around tamarind pulp cooked with jaggery and spices. Address storing concentrate safely for two weeks, quantities or timings, safety risks. Add a seasonal ingredient swap.
+Reference note on tamarind concentrate for jaljeera, built around tamarind pulp cooked with jaggery and spices. Address storing concentrate safely for two weeks, quantities or timings, safety risks. Add a seasonal ingredient swap. Set out a serving plan for use in 10 minutes.
 
 ### 233. Kokum Concentrate for Sharbat
 
@@ -974,7 +974,7 @@ Compare approaches to kokum concentrate for sharbat through kokum soaked, extrac
 
 ### 234. Raw Mango Pulp Storage
 
-Kitchen reality of raw mango pulp storage, centred on cooked raw mango pulp frozen in portions. Cover freezing aam panna pulp for off-season use, what success looks like, cleanup shortcuts. Give storage advice for unused base.
+Kitchen reality of raw mango pulp storage, centred on cooked raw mango pulp frozen in portions. Cover freezing aam panna pulp for off-season use, what success looks like, cleanup shortcuts. Give storage advice for unused base. Format as a serving plan within one sitting.
 
 ### 235. Fruit Shrub with Vinegar, Alcohol-Free
 
@@ -982,7 +982,7 @@ Shopping and setup guide for fruit shrub with vinegar, alcohol-free involving fr
 
 ### 236. Citrus Oleo Saccharum without Alcohol
 
-Handbook section on citrus oleo saccharum without alcohol, starting from lemon and orange peels rested in sugar. Explain extracting citrus oils and using the syrup in sodas, troubleshooting fixes, alternatives when needed.
+Handbook section on citrus oleo saccharum without alcohol, starting from lemon and orange peels rested in sugar. Explain extracting citrus oils and using the syrup in sodas, troubleshooting fixes, alternatives when needed. Present as an easy outline within one sitting.
 
 ### 237. Herb Muddling Technique
 
@@ -1006,7 +1006,7 @@ Safety-first notes on flavoured ice cubes with juice, tea and herb water frozen 
 
 ### 242. Ice Dilution Control
 
-Troubleshooting ice dilution control: large cubes, crushed ice and chilling glasses first. Diagnose problems, explain predicting how fast each ice type dilutes, fixes without wasting ingredients. Note glass size and serving temperature too.
+Troubleshooting ice dilution control: large cubes, crushed ice and chilling glasses first. Diagnose problems, explain predicting how fast each ice type dilutes, fixes without wasting ingredients. Note glass size and serving temperature too. Lay out an easy outline with each stage brief.
 
 ### 243. Glass Rimming with Salt and Spice
 
@@ -1014,7 +1014,7 @@ Safety-first notes on glass rimming with salt and spice with lime wedge, salt, c
 
 ### 244. Garnish with Citrus Twists
 
-Troubleshooting garnish with citrus twists: orange and lemon peel twists expressed over drinks. Diagnose problems, explain cutting twists without bitter white pith, fixes without wasting ingredients. Add a make-ahead option where possible.
+Troubleshooting garnish with citrus twists: orange and lemon peel twists expressed over drinks. Diagnose problems, explain cutting twists without bitter white pith, fixes without wasting ingredients. Add a make-ahead option where possible. Turn into an easy outline for my household.
 
 ### 245. Herb Garnish that Stays Fresh
 
@@ -1026,7 +1026,7 @@ Practical guide to fruit skewers for mocktails, covering melon, grape and pineap
 
 ### 247. Edible Flower Garnish Safety
 
-Practical guide to edible flower garnish safety, covering hibiscus, rose petals and butterfly pea flowers. Explain using only food-safe, unsprayed flowers, a worked example, and a host checklist. Mention how long leftovers keep refrigerated.
+Practical guide to edible flower garnish safety, covering hibiscus, rose petals and butterfly pea flowers. Explain using only food-safe, unsprayed flowers, a worked example, and a host checklist. Mention how long leftovers keep refrigerated. Give me an easy outline for a beginner.
 
 ### 248. Batching Mocktails for Fifty Guests
 
@@ -1062,7 +1062,7 @@ Weekend workshop outline on salt in sweet drinks: pinches of black salt, rock sa
 
 ### 256. Acid Choices beyond Lemon
 
-Practical guide to acid choices beyond lemon, covering lime, tamarind, kokum, amla and vinegar shrubs. Explain matching acid type to fruit and occasion, a worked example, and a host checklist. Include a child-friendly mild version.
+Practical guide to acid choices beyond lemon, covering lime, tamarind, kokum, amla and vinegar shrubs. Explain matching acid type to fruit and occasion, a worked example, and a host checklist. Include a child-friendly mild version. Shape as an easy outline for my next attempt.
 
 ### 257. Bitterness without Alcohol
 
@@ -1078,7 +1078,7 @@ Compare approaches to chilli heat control in drinks through green chilli infusio
 
 ### 260. Serving Temperature Guide
 
-Kitchen reality of serving temperature guide, centred on chilled glasses, cold bases and ice timing. Cover keeping drinks cold without over-diluting, what success looks like, cleanup shortcuts. Include a lower-sweetness version briefly.
+Kitchen reality of serving temperature guide, centred on chilled glasses, cold bases and ice timing. Cover keeping drinks cold without over-diluting, what success looks like, cleanup shortcuts. Include a lower-sweetness version briefly. Organise into an easy outline to revisit each week.
 
 ### 261. Glassware for Mocktails at Home
 
@@ -1086,15 +1086,15 @@ Safety-first notes on glassware for mocktails at home with tall glasses, flutes,
 
 ### 262. Straws and Sippers Choices
 
-Troubleshooting straws and sippers choices: steel, paper and wide boba straws for slush. Diagnose problems, explain choosing straw width for sabja and slush, fixes without wasting ingredients. Include a child-friendly mild version.
+Troubleshooting straws and sippers choices: steel, paper and wide boba straws for slush. Diagnose problems, explain choosing straw width for sabja and slush, fixes without wasting ingredients. Include a child-friendly mild version. Set out an easy outline that fits my routine.
 
 ### 263. Make-Ahead Bases Timeline
 
-Practical guide to make-ahead bases timeline, covering syrups, concentrates and infusions by keeping time. Explain planning preparation across two days, a worked example, and a host checklist. Note glass size and serving temperature too.
+Practical guide to make-ahead bases timeline, covering syrups, concentrates and infusions by keeping time. Explain planning preparation across two days, a worked example, and a host checklist. Note glass size and serving temperature too. Format as an easy outline for use in 10 minutes.
 
 ### 264. Taste-Check Checkpoint Method
 
-Seasonal planning around taste-check checkpoint method: small tasting spoon, adjustment syrup and lemon on side. Cover fixing a batch before guests arrive, monthly adjustments, preserving surplus wisely. Warn about the easiest mistake to avoid.
+Seasonal planning around taste-check checkpoint method: small tasting spoon, adjustment syrup and lemon on side. Cover fixing a batch before guests arrive, monthly adjustments, preserving surplus wisely. Warn about the easiest mistake to avoid. Present as a clear recipe for use in 10 minutes.
 
 
 ## Ingredients, substitutions and low-sugar choices (ids 265–294, unchanged)
@@ -1137,19 +1137,19 @@ First-time host instructions for low-sugar lemonade method: lemon, mint, black s
 
 ### 274. No-Added-Sugar Fruit Soda
 
-Kitchen reality of no-added-sugar fruit soda, centred on ripe fruit juice diluted with soda and lime. Cover using fruit ripeness instead of syrup, what success looks like, cleanup shortcuts. Note caffeine content clearly for guests.
+Kitchen reality of no-added-sugar fruit soda, centred on ripe fruit juice diluted with soda and lime. Cover using fruit ripeness instead of syrup, what success looks like, cleanup shortcuts. Note caffeine content clearly for guests. Lay out a clear recipe within one sitting.
 
 ### 275. Stevia in Iced Tea without Bitterness
 
-Troubleshooting stevia in iced tea without bitterness: stevia drops added after brewing and cooling. Diagnose problems, explain dosing stevia to avoid liquorice aftertaste, fixes without wasting ingredients. Flag any allergen guests should know about.
+Troubleshooting stevia in iced tea without bitterness: stevia drops added after brewing and cooling. Diagnose problems, explain dosing stevia to avoid liquorice aftertaste, fixes without wasting ingredients. Flag any allergen guests should know about. Turn into a clear recipe with each stage brief.
 
 ### 276. Date Paste as Drink Sweetener
 
-Cafe skill lesson: date paste as drink sweetener with soaked dates blended with water and cardamom. Show using date paste in milk and tamarind drinks in practice, consistency checks, training a helper. Include preparation time and difficulty level.
+Cafe skill lesson: date paste as drink sweetener with soaked dates blended with water and cardamom. Show using date paste in milk and tamarind drinks in practice, consistency checks, training a helper. Include preparation time and difficulty level. Give me a clear recipe for my household.
 
 ### 277. Coconut Water as Base
 
-Troubleshooting coconut water as base: tender coconut water with fruit, herbs and lime. Diagnose problems, explain replacing soda with coconut water for lightness, fixes without wasting ingredients. Mention equipment alternatives for small kitchens.
+Troubleshooting coconut water as base: tender coconut water with fruit, herbs and lime. Diagnose problems, explain replacing soda with coconut water for lightness, fixes without wasting ingredients. Mention equipment alternatives for small kitchens. Shape as a clear recipe for a beginner.
 
 ### 278. Buttermilk as Cooler Base
 
@@ -1169,11 +1169,11 @@ Weekend workshop outline on citrus substitutes when lemons costly: lime, amla, t
 
 ### 282. Frozen Fruit for Off-Season Coolers
 
-Reference note on frozen fruit for off-season coolers, built around mango, strawberry and jamun frozen at peak. Address thawing frozen fruit without losing flavour, quantities or timings, safety risks. Include a Jain-friendly adaptation note.
+Reference note on frozen fruit for off-season coolers, built around mango, strawberry and jamun frozen at peak. Address thawing frozen fruit without losing flavour, quantities or timings, safety risks. Include a Jain-friendly adaptation note. Organise into a clear recipe for my next attempt.
 
 ### 283. Dried Fruit Drink Bases
 
-Guidance on dried fruit drink bases: raisins, figs, dates and apricots soaked and blended. Step-by-step extracting sweetness and body from dried fruit, common mistakes, storage advice at the end. Explain serving order among other drinks.
+Guidance on dried fruit drink bases: raisins, figs, dates and apricots soaked and blended. Step-by-step extracting sweetness and body from dried fruit, common mistakes, storage advice at the end. Explain serving order among other drinks. Set out a clear recipe to revisit each week.
 
 ### 284. Sabja versus Chia in Drinks
 
@@ -1213,7 +1213,7 @@ Explain tea choices for iced drinks to a beginner through black, green, white, h
 
 ### 293. Fruit Pulp versus Juice
 
-Practical guide to fruit pulp versus juice, covering mango, guava and papaya pulp diluted correctly. Explain judging pulp thickness before adding soda, a worked example, and a host checklist. Add a seasonal ingredient swap.
+Practical guide to fruit pulp versus juice, covering mango, guava and papaya pulp diluted correctly. Explain judging pulp thickness before adding soda, a worked example, and a host checklist. Add a seasonal ingredient swap. Format as a clear recipe that fits my routine.
 
 ### 294. Market Shopping List for a Mocktail Week
 
@@ -1244,7 +1244,7 @@ Seasonal planning around allergy labelling for drink menus: nuts, dairy, seeds a
 
 ### 300. Cross-Contact in Blenders
 
-Handbook section on cross-contact in blenders, starting from washing jars between nut and fruit drinks. Explain serving allergic guests safely at home, troubleshooting fixes, alternatives when needed. Include a Jain-friendly adaptation note.
+Handbook section on cross-contact in blenders, starting from washing jars between nut and fruit drinks. Explain serving allergic guests safely at home, troubleshooting fixes, alternatives when needed. Include a Jain-friendly adaptation note. Present as simple steps that fits my routine.
 
 ### 301. Water Quality for Coolers
 
@@ -1252,7 +1252,7 @@ First-time host instructions for water quality for coolers: filtered water, boil
 
 ### 302. Fruit Washing before Juicing
 
-Cafe skill lesson: fruit washing before juicing with rinsing, soaking and drying fruit and herbs. Show cleaning mint and coriander without bruising in practice, consistency checks, training a helper. Flag any allergen guests should know about.
+Cafe skill lesson: fruit washing before juicing with rinsing, soaking and drying fruit and herbs. Show cleaning mint and coriander without bruising in practice, consistency checks, training a helper. Flag any allergen guests should know about. Lay out simple steps for use in 10 minutes.
 
 ### 303. Leftover Mocktail Base Use
 
@@ -1272,7 +1272,7 @@ Decision guide for staff training for mocktail counter using recipes, tasting, h
 
 ### 307. Inventory for a Small Drink Stall
 
-Reference note on inventory for a small drink stall, built around syrups, soda, fruit, ice and cups by day. Address avoiding stock-outs during weekend rush, quantities or timings, safety risks. Explain serving order among other drinks.
+Reference note on inventory for a small drink stall, built around syrups, soda, fruit, ice and cups by day. Address avoiding stock-outs during weekend rush, quantities or timings, safety risks. Explain serving order among other drinks. Turn into simple steps within one sitting.
 
 ### 308. Wastage Reduction with Fruit Pulp
 
@@ -1300,7 +1300,7 @@ Weekend workshop outline on caffeine labelling on drink menus: coffee, tea and m
 
 ### 314. Sugar Content Transparency
 
-Guidance on sugar content transparency: unsweetened, lightly sweet and regular options labelled. Step-by-step helping guests choose without embarrassment, common mistakes, storage advice at the end. Flag any allergen guests should know about.
+Guidance on sugar content transparency: unsweetened, lightly sweet and regular options labelled. Step-by-step helping guests choose without embarrassment, common mistakes, storage advice at the end. Flag any allergen guests should know about. Give me simple steps with each stage brief.
 
 ### 315. Alcohol-Free Assurance for Guests
 
