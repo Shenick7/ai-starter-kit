@@ -1,4103 +1,4171 @@
-# Mocktails — fresh replacement draft (1,025 prompts, offline)
+# Mocktails — repair3 replacement (1,025 prompts)
 
-Status: OFFLINE DRAFT for review. No DB swap, unhide or publish. First 25 = free, remaining 1,000 = paid. Alcohol-free drinks only: no alcohol recipes; Jain-friendly no-onion/garlic/honey options where relevant, reduced-sugar variants included.
+Offline draft only. No push, post, swap, unhide or publish. Category stays hidden until founder review.
 
-### 1. Mint and Lime Cooler For Parents At Home
+Ids 1–318 are unchanged from repair2. Ids 319–1,025 are new: each is a unique main-ingredient + supporting-flavour pair in one technique section (sparkling, still, creamy, curd, iced tea, frozen, warm, jelly/seed). No occasion or audience permutation of the same drink; no main+support pair repeats in the new set, and pairs already named in repair2 titles were excluded. Alcohol-free throughout; Jain options are explicit where relevant; caffeine and allergen labelling prompts are included where relevant.
 
-A mint and lime cooler could lift a relaxed family lunch for my parents. Build a recipe card to balance cool mint against bright lime: bruise mint leaves gently without tearing them; add soda last to keep the fizz lively, for [number of guests]. Remember: torn mint can taste bitter.
+## Contents
 
-### 2. Elderly Neighbours: Watermelon and Basil Cooler Ideas
+- Ids 1–318: repair2 set, unchanged (10 sections)
+- Ids 319–468: Sparkling sodas and fizzes (150)
+- Ids 469–588: Still sharbats and coolers (120)
+- Ids 589–698: Creamy shakes and milk coolers (110)
+- Ids 699–768: Curd lassi and chaas drinks (70)
+- Ids 769–858: Iced teas and cold infusions (90)
+- Ids 859–938: Frozen slush, granita and gola (80)
+- Ids 939–978: Warm alcohol-free drinks (40)
+- Ids 979–1025: Jelly, seed and falooda-style drinks (47)
+- Total: 1,025
 
-Tomorrow, for elderly neighbours, a watermelon and basil cooler feels festive and alcohol-free. Create a checklist to turn ripe watermelon into a refreshing cooler, covering how to strain the juice for a clean texture and tear basil over the glass at serving, with a Jain-friendly option, no onion, garlic or honey. Note that watermelon sweetness varies a lot by fruit.
+## Indian sharbats and traditional coolers (ids 1–36, unchanged)
 
-### 3. Alcohol-Free Cucumber Mint Sparkler For Small Shop Owners
+### 1. Aam Panna with Roasted Cumin
 
-This weekend, when small shop owners gather for a staff refreshment break, a cucumber mint sparkler keeps everyone included. Shape a menu list to make cucumber taste crisp rather than watery: salt cucumber lightly and rest it briefly; top with chilled sparkling water slowly, for [number of guests]. Keep in mind: cucumber releases water as it sits.
+Create an alcohol-free recipe for aam panna with roasted cumin using raw mango pulp, mint leaves, black salt and chilled water. Explain handling sourness that changes between mango batches and when jaggery helps, with quantities for two tall glasses and a garnish idea.
 
-### 4. Aam Panna Cooler: First-Time Hosts Version
+### 2. Kokum Sharbat with Coconut Water
 
-Aam panna cooler is my pick for a housewarming dinner with first-time hosts. Compile a step guide to capture raw mango tang in a balanced cooler, showing ways to roast or boil raw mango until soft and season with roasted cumin and black salt, with a photo-ready presentation finish. One caution: raw mango sourness needs tasting each batch.
+Picnic-flask kokum sharbat with coconut water made with dried kokum soaked overnight, coconut water, cumin and a pinch of salt. What mixes at home, what waits until arrival, extracting deep ruby colour without harsh tartness, safe cooling. Flag any allergen guests should know about.
 
-### 5. Fresh Kokum Sharbat For College Students
+### 3. Jaljeera with Mint and Coriander
 
-Outdoors, I want a kokum sharbat that suits college students at a hostel celebration. Plan a notes page to build a deep pink kokum sharbat: first soak dried kokum until the water colours, next sweeten gradually against its natural tartness, with fruit from [your local market]. Worth knowing: kokum strength differs between packets.
+Budget jaljeera with mint and coriander from market ingredients: tamarind water, roasted cumin, black pepper, mint and coriander leaves. Cost-saving swaps, keeping spice lively for adults yet gentle for children, without losing character. Note glass size and serving temperature too.
 
-### 6. Jaljeera Cooler Guide For Remote Workers
+### 4. Bel Sherbet with Cardamom
 
-Serving a jaljeera cooler at a work-from-home afternoon would please remote workers. Lay out a comparison table to make jaljeera that wakes up the palate: blend mint and coriander with tamarind water; offer a Jain version with no onion or garlic, in [glass size you own] glasses. Final line: roasted cumin gives the signature earthy note.
+Method for bel sherbet with cardamom, please: ripe wood apple pulp strained with cold water and green cardamom. Chilling time, removing fibrous pulp and seeds for a silky texture, leftover storage limits and refreshing it later. Add ice guidance and a final taste adjustment.
 
-### 7. Family Sunday Special: Spiced Buttermilk Cooler
+### 5. Khus Cooler with Lemon
 
-Think spiced buttermilk cooler, made fresh for the whole family at a Sunday gathering. Develop a tips sheet to whisk curd into a light spiced buttermilk, covering how to keep it Jain-friendly with no garlic tempering and chill it well so flavours settle together, with garnish from [herbs you can buy]. Plainly: thin buttermilk drinks easier than thick lassi.
+Cafe-style khus cooler with lemon using vetiver syrup, fresh lemon juice, soda and crushed ice: one-line menu description, using khus sparingly so its earthy perfume stays pleasant, and consistency tips for every glass. Mention how long leftovers keep refrigerated.
 
-### 8. Easy Pineapple Coconut Cooler For Coaching Students
+### 6. Rose Sharbat with Basil Seeds
 
-Before dinner, a study break calls for a pineapple coconut cooler that coaching-centre students will love. Prepare a serving plan to pair pineapple brightness with soft coconut: use coconut water for a lighter body; shake with ice for a frothy top, for [number of guests]. Add that fresh pineapple can curdle dairy quickly.
+Turn rose syrup, soaked sabja seeds, chilled water and lemon into rose sharbat with basil seeds for family lunch. Add a shopping list, stopping sabja seeds clumping and judging syrup sweetness, and whether to serve now or chill ahead. Include a Jain-friendly adaptation note.
 
-### 9. Orange and Carrot Cooler For Train Travellers
+### 7. Phalsa Sharbat with Black Salt
 
-On Sunday, travellers deserve something special at a long train journey, starting with an orange and carrot cooler. Arrange a shopping list to blend orange juice with sweet carrot: strain for a smoother sip if preferred; add a pinch of salt to lift sweetness, for [number of guests]. Mention that carrot colour deepens the orange glow.
+Teach a teenager to make phalsa sharbat with black salt with crushed phalsa berries, black salt, roasted cumin and soda. Safe steps, straining tiny seeds while keeping the berry tang, and a cleanup-friendly method. Mention equipment alternatives for small kitchens.
 
-### 10. Teen Birthday: Blue Pea Flower Lemonade Ideas
+### 8. Tamarind Date Sharbat
 
-This time, picture a birthday at home: parents of teenagers, good food, and a blue pea flower lemonade. Offer a batch template to brew blue pea flowers into colour-changing lemonade: steep flowers in hot water until deep blue; add lemon at the table for the colour shift, for [number of guests]. Note: the blue fades if stored too long.
+Quick ten-minute tamarind date sharbat with tamarind extract sweetened with date paste, ginger and mint. Shortcut preparation, balancing sticky date sweetness against tamarind sharpness, and what not to skip. Suggest a snack that pairs well.
 
-### 11. Alcohol-Free Rose Falooda Drink For Freelancer Social
+### 9. Raw Mango and Mint Panna Slush
 
-A good rose falooda drink can anchor a co-working social for freelancers. Sketch a flavour outline to layer rose milk with soaked basil seeds: soak sabja seeds until fully bloomed; add vermicelli only if guests enjoy chewing, at a mild spice level for everyone. Remember: rose syrup is sweet, so reduce other sugar.
+Make raw mango and mint panna slush taste grown-up, not sweetened juice, using raw mango pulp blended with mint, cumin and ice. Balance acid, sweetness and dilution, and cover keeping the slush spoonable rather than watery. Include preparation time and difficulty level.
 
-### 12. Strawberry Basil Smash: Workshop Guests Version
+### 10. Sugarcane Juice with Ginger and Lime
 
-Plan a strawberry basil smash for job seekers at a confidence-building workshop. Put together a prep schedule to smash strawberries with basil for a vivid cooler, covering how to muddle berries until their juice runs and strain seeds out for a cleaner finish, within [budget per glass]. Note that ripe berries need very little added sugar.
+Design sugarcane juice with ginger and lime around fresh sugarcane juice, crushed ginger, lime and mint as a zero-alcohol refresher. Give millilitre amounts, then explain serving immediately before natural fermentation dulls flavour before serving. Warn about the easiest mistake to avoid.
 
-### 13. Fresh Layered Sunset Cooler For Society Volunteers
+### 11. Nimbu Pani with Three Salts
 
-Fresh layered sunset cooler, colourful and alcohol-free, suits housing society volunteers at a community meeting. Frame a costing budget to pour juices in layers that stay separate with steps to use denser sweet juice at the bottom, then pour the top layer over a spoon slowly, made ahead for [serving time]. Keep in mind: stirring destroys the sunset effect.
+House version of nimbu pani with three salts around lemon juice, black salt, rock salt, roasted cumin and soda. One-sentence flavour goal, choosing still water versus soda for different meals, two sweetness variations at the end. Add a make-ahead option where possible.
 
-### 14. Frozen Fruit Slush Guide For Seller Meetup
+### 12. Sol Kadhi with Kokum and Coconut Milk
 
-For once, with online sellers coming for a seller meetup, try a frozen fruit slush. Map out a presentation guide to blend frozen fruit into a spoonable slush: freeze fruit pieces flat for even blending; add liquid in splashes, never all at once, for [number of guests]. One caution: too much liquid turns slush into juice.
+Beginner version of sol kadhi with kokum and coconut milk, please, using kokum extract, coconut milk, cumin and coriander. Plain-language steps, preventing coconut milk splitting when kokum is added, and the mistake most people make here. Describe texture: fizzy, creamy or clear.
 
-### 15. Restaurant Staff Special: Soda and Sparkling Water Guide
+### 13. Panakam with Jaggery and Dry Ginger
 
-The soda and sparkling water guide I have in mind fits restaurant staff at a pre-service tasting. Draft a variation list to choose between soda, sparkling water and still water: first match fizz level to the fruit base, next chill every bottle before opening it, with quantities in both ml and cups. Worth knowing: warm soda loses fizz almost instantly.
+Evening panakam with jaggery and dry ginger using jaggery water, dry ginger, cardamom, lemon and tulsi. Serving ritual, dissolving jaggery fully and straining its sediment, snack pairing alongside. Give storage advice for unused base.
 
-### 16. Easy Sugar Syrup Ratio Guide For School Teachers
+### 14. Neer Mor with Curry Leaves
 
-On a warm day, guests like school teachers notice a thoughtful sugar syrup ratio guide at a staff-room celebration. Write a storage notes to make syrup that sweetens without grittiness: dissolve equal sugar and water gently; label the bottle with its making date, extra fizzy, poured at the table. Final line: syrup keeps better refrigerated in clean glass.
+Put neer mor with curry leaves on a dinner menu, alcohol-free, centred on thin buttermilk, curry leaves, mustard tempering and asafoetida. Presentation notes, keeping buttermilk thin and refreshing, not thick like lassi, and a matching food pairing. Add a seasonal ingredient swap.
 
-### 17. Ice and Dilution Guide For Clinic Staff
+### 15. Sattu Sharbat with Lemon
 
-After the meal, start a busy clinic day with an ice and dilution guide for clinic front-desk staff. Design a garnish ideas list to control dilution so flavour stays bold, covering how to use large cubes for slow melting and chill glasses so ice lasts longer, with a seasonal fruit swap included. Plainly: crushed ice dilutes far faster than cubes.
+Develop sattu sharbat with lemon from roasted gram flour whisked into water with lemon and cumin, no alcohol anywhere. Specify per-glass quantities, describe avoiding lumps and gritty sediment at the bottom, and suggest a seasonal swap. Describe the colour and aroma to expect.
 
-### 18. Content Creators: Edible Garnish Guide Ideas
+### 16. Bael and Jaggery Cooler
 
-A chilled edible garnish guide belongs at a photo shoot break with content creators. Assemble a tasting notes page to garnish with ingredients guests can actually eat: match garnish flavour to the drink itself; keep garnish pieces bite-sized and fresh, for [number of guests]. Add that a garnish should never fight the flavour.
+Restaurant-quality bael and jaggery cooler at home from wood apple pulp, jaggery syrup, black pepper and mint. Precise quantities, matching jaggery quantity to the fruit ripeness, plating-style presentation in the glass. Explain serving order among other drinks.
 
-### 19. Alcohol-Free Party Jug Scaling Guide For Charity Volunteers
+### 17. Jamun Sharbat with Mint
 
-In the garden, for a charity drive, donation volunteers would enjoy a party jug scaling guide. Work out a party menu to scale a single glass recipe into a party jug: multiply the base but hold back soda; taste and adjust before guests arrive, for [number of guests]. Mention that fizz and herbs fade in a standing jug.
+Recipe card please for jamun sharbat with mint: jamun pulp, lemon, black salt, mint and soda. Include mixing order, managing jamun astringency so the mouth does not pucker, and a less-sweet adjustment to taste first. Note cost per glass roughly.
 
-### 20. Low-sugar Swap Guide: Diwali Party Version
+### 18. Karonda Berry Cooler
 
-At the cafe, make a Diwali party memorable for festival guests with a low-sugar swap guide. Compose a quick guide to cut sugar while keeping drinks satisfying: first lean on ripe fruit and citrus brightness, next offer stevia drops at the table instead, using only [equipment you already own]. Close with this: some sweeteners leave a lingering aftertaste.
+Festive karonda berry cooler built on tart karonda berries crushed with sugar, mint and soda, zero alcohol. Colour and garnish ideas, softening karonda sharpness without hiding its character, batching for twelve guests. Include a lower-sweetness version briefly.
 
-### 21. Fresh Jain Savoury Cooler For Sangeet Evening
+### 19. Gooseberry Amla Cooler
 
-Jain savoury cooler says welcome to wedding guests at a sangeet evening. Build a prep checklist to build savoury coolers with no onion or garlic: use hing and cumin for savoury depth; skip honey and root ingredients where guests prefer, with an allergy-friendly swap included. Remember: ask guests about their own Jain practice.
+Weekend project: gooseberry amla cooler from amla juice, ginger, mint, black salt and honey-free jaggery syrup, alcohol-free. Equipment needed, taming amla bitterness while keeping its fresh bite, and how leftovers keep overnight. Suggest a garnish from ingredients already listed.
 
-### 22. Kids Party Drink Guide For Kids Birthday
+### 20. Wood Apple and Coconut Sherbet
 
-Tomorrow, at a kids birthday party, a kids party drink gives young children a real choice. Create a serving steps list to make party drinks children feel proud holding: keep flavours familiar and colours bright; serve in sturdy cups with wide straws, for [number of guests]. Note that very sour drinks rarely please young children.
+Compose wood apple and coconut sherbet for hot weather from bel pulp blended with coconut water and cardamom. Two-glass and jug quantities, thinning the dense pulp to a drinkable consistency, plus the aroma to aim for. Include a child-friendly mild version.
 
-### 23. Jain Family Dinner Special: Glassware Presentation Guide
+### 21. Kokum and Mint Fizz
 
-Serve a glassware presentation guide to a Jain family at a Jain family dinner. Shape a flavour comparison to match glass shape to the drink style with steps to rim only half the glass for choice, then wipe drips so glasses look clean, as a still version without soda. Keep in mind: tall glasses show layers and fizz best.
+I want kokum and mint fizz at home, completely alcohol-free, built on kokum concentrate, mint, lemon and sparkling water. Cover adding soda without losing the kokum colour, timings, glass size and chilling time. Explain scaling for a larger group.
 
-### 24. Easy Flavour Balance Guide For Office Lunch
+### 22. Raw Mango and Kokum Duo Cooler
 
-Seasonal flavour balance guide, simple and fresh, works for an office team at an office lunch. Compile a hosting plan to balance sweetness, sourness, salt and bitterness, showing ways to adjust one element at a time and taste after chilling, not only warm, with sweetness adjusted to [guest preference]. One caution: cold dulls sweetness noticeably.
+Guests avoid alcohol entirely, so I need raw mango and kokum duo cooler from equal parts aam panna and kokum sharbat layered in one glass. Explain layering two tart bases without muddying flavours and add a taste-check before serving. Mention equipment alternatives for small kitchens.
 
-### 25. Alcohol-free Celebration Drink For Cafe Weekend Menu
+### 23. Tamarind and Jaggery Soda
 
-Outdoors, I am hosting cafe customers for a weekend cafe menu and want an alcohol-free celebration drink. Plan a recipe notes to make alcohol-free drinks feel like a celebration: first give every drink a proper name, next serve in your best glasses, not plastic, for serving outdoors in [your city] heat. Worth knowing: inclusion matters more than imitation.
+Elder-friendly tamarind and jaggery soda using tamarind concentrate, jaggery, roasted cumin and soda, gentle and alcohol-free. Mild seasoning, diluting a make-ahead concentrate to consistent strength, small-glass serving suggestion. Suggest ice-free serving for elders.
 
-### 26. Parents At Home: Mango Mint Cooler Ideas
+### 24. Mint and Raw Mango Jaljeera
 
-For once, a relaxed family lunch calls for a mango mint cooler that my parents will love. Prepare a prep schedule to pair Alphonso-style mango with fresh mint, covering how to blend mango pulp until completely smooth and fold in mint at the end, not blended, with fruit from [your local market]. One caution: mango pulp thickness changes dilution needs.
+Small batch of mint and raw mango jaljeera for four, from raw mango, mint, coriander, cumin and black pepper water. Show scaling, explain straining herbs so the drink stays clear green, garnish from recipe ingredients only. Add presentation tips for photographs.
 
-### 27. Alcohol-Free Guava and Chilli Cooler For Elderly Neighbours
+### 25. Rose and Cardamom Sharbat
 
-This season, elderly neighbours deserve something special at an evening visit, starting with a guava and chilli cooler. Arrange a costing budget to add gentle chilli warmth to guava juice: rim glasses with chilli salt lightly; keep a plain rim option for mild palates, for [number of guests]. Worth knowing: chilli heat builds sip after sip.
+Teach a teenager to make rose and cardamom sharbat with rose water, cardamom syrup, lemon and chilled water. Safe steps, using rose water lightly to avoid a soapy taste, and a cleanup-friendly method. Give a jug quantity alongside single glasses.
 
-### 28. Lychee Rose Cooler: Small Shop Owners Version
+### 26. Khus and Coconut Cooler
 
-On a warm day, picture a staff refreshment break: small shop owners, good food, and a lychee rose cooler. Offer a presentation guide to match delicate lychee with a whisper of rose: use lychee syrup sparingly for sweetness; float one whole lychee as garnish, for [number of guests]. Final line: rose overpowers lychee very easily.
+Quick ten-minute khus and coconut cooler with khus syrup stirred into coconut water with lemon. Shortcut preparation, pairing vetiver earthiness with coconut sweetness, and what not to skip. Flag any allergen guests should know about.
 
-### 29. Fresh Pomegranate Mint Sparkler For First-Time Hosts
+### 27. Bel and Mint Summer Sherbet
 
-A good pomegranate mint sparkler can anchor a housewarming dinner for first-time hosts. Sketch a variation list to turn pomegranate juice into a jewel-red sparkler: first press seeds gently to avoid bitter pith, next add mint sprigs without crushing them, with a costing note for [number of servings]. Plainly: pomegranate stains clothes and counters.
+Quick ten-minute bel and mint summer sherbet with bel pulp, mint, lemon and a little black salt. Shortcut preparation, serving bel at the right thickness for hot afternoons, and what not to skip. Note glass size and serving temperature too.
 
-### 30. Kiwi Cucumber Cooler Guide For College Students
+### 28. Phalsa and Rose Cooler
 
-Plan a kiwi cucumber cooler for college students at a hostel celebration. Put together a storage notes to blend kiwi tartness with cool cucumber: peel kiwi fully to avoid fuzzy bits; strain tiny seeds if texture bothers guests, with a reduced-sugar version alongside. Add that kiwi enzymes can thin dairy drinks.
+Method for phalsa and rose cooler, please: phalsa juice, rose syrup, lemon and soda. Chilling time, keeping phalsa colour bright after chilling, leftover storage limits and refreshing it later. Explain serving order among other drinks.
 
-### 31. Remote Workers Special: Peach and Herb Cooler
+### 29. Jamun and Kokum Purple Cooler
 
-Fresh peach and herb cooler, colourful and alcohol-free, suits remote workers at a work-from-home afternoon. Frame a garnish ideas list to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, for [number of guests]. Mention that underripe peaches taste flat and sour.
+Evening jamun and kokum purple cooler using jamun and kokum extracts with mint and soda. Serving ritual, blending two purple fruits without excess acidity, snack pairing alongside. Mention how long leftovers keep refrigerated.
 
-### 32. Easy Hibiscus Berry Cooler For Family Sunday
+### 30. Amla and Curry Leaf Cooler
 
-At the cafe, with the whole family coming for a Sunday gathering, try a hibiscus berry cooler. Map out a tasting notes page to brew hibiscus into a tart ruby cooler: steep dried flowers off the boil; sweeten after straining, tasting as you go, for [number of guests]. Close with this: hibiscus tartness surprises first-time drinkers.
+Teach a teenager to make amla and curry leaf cooler with amla juice, curry leaf infusion, lemon and cumin. Safe steps, infusing curry leaves without bitterness, and a cleanup-friendly method. Include a lower-sweetness version briefly.
 
-### 33. Tamarind and Date Cooler For Coaching Students
+### 31. Sugarcane and Kokum Cooler
 
-The tamarind and date cooler I have in mind fits coaching-centre students at a study break. Draft a party menu to sweeten tamarind naturally with dates, showing ways to soak dates until they blend smoothly and strain fibres for a silky finish, within [budget per glass]. Remember: date sweetness deepens as it chills.
+Budget sugarcane and kokum cooler from market ingredients: sugarcane juice sharpened with kokum extract and mint. Cost-saving swaps, cutting cane sweetness with a tart edge, without losing character. Add ice guidance and a final taste adjustment.
 
-### 34. Train Travellers: Bel Sherbet Ideas
+### 32. Panakam with Lemon and Tulsi
 
-Tomorrow, guests like travellers notice a thoughtful bel sherbet at a long train journey. Write a quick guide to make bel sherbet with its earthy sweetness: first scoop pulp away from seeds carefully, next strain twice for a smooth sherbet, made ahead for [serving time]. Note that bel pulp thickens quickly in the fridge.
+Picnic-flask panakam with lemon and tulsi made with jaggery, lemon, tulsi leaves, cardamom and dry ginger. What mixes at home, what waits until arrival, adjusting panakam for festival serving in large vessels, safe cooling. Suggest a snack that pairs well.
 
-### 35. Alcohol-Free Khus Cooler For Teen Birthday
+### 33. Neer Mor with Ginger and Green Chilli
 
-This weekend, start a birthday at home with a khus cooler for parents of teenagers. Design a prep checklist to use khus syrup for a green summer cooler: dilute syrup well so perfume stays gentle; serve over plenty of crushed ice, without any caffeine at all. Keep in mind: khus syrup is intensely sweet.
+Quick ten-minute neer mor with ginger and green chilli with buttermilk, crushed ginger, green chilli and coriander. Shortcut preparation, infusing chilli heat without making it fiery, and what not to skip. Describe texture: fizzy, creamy or clear.
 
-### 36. Sattu Cooler: Freelancer Social Version
+### 34. Sattu and Buttermilk Cooler
 
-A chilled sattu cooler belongs at a co-working social with freelancers. Assemble a serving steps list to whisk roasted gram sattu into a filling cooler, covering how to add lemon and roasted cumin for brightness and offer a Jain version with no onion, with quantities in both ml and cups. One caution: sattu settles, so stir before serving.
+Evening sattu and buttermilk cooler using sattu whisked into spiced buttermilk with cumin. Serving ritual, combining protein-rich sattu with tangy buttermilk smoothly, snack pairing alongside. Suggest a garnish from ingredients already listed.
 
-### 37. Fresh Sol Kadhi Style Cooler For Workshop Guests
+### 35. Kokum Sol with Garlic-Free Tempering
 
-Outdoors, for a confidence-building workshop, job seekers would enjoy a sol kadhi style cooler. Work out a flavour comparison to blend coconut milk with kokum for sol kadhi style with steps to keep it Jain-friendly with no garlic, then serve chilled in small glasses, extra fizzy, poured at the table. Worth knowing: coconut milk splits if boiled hard.
+Weekend project: kokum sol with garlic-free tempering from kokum, coconut milk, cumin and curry leaf tempering, alcohol-free. Equipment needed, making a Jain-friendly sol kadhi style drink without garlic, and how leftovers keep overnight. Add a make-ahead option where possible.
 
-### 38. Tomato Basil Cooler Guide For Society Volunteers
+### 36. Aam Panna with Smoked Cumin
 
-In summer, make a community meeting memorable for housing society volunteers with a tomato basil cooler. Compose a hosting plan to make a savoury tomato cooler without onion, showing ways to use ripe tomatoes and a celery-salt pinch and add basil oil drops on top, with a seasonal fruit swap included. Final line: underripe tomatoes taste thin and sharp.
+Method for aam panna with smoked cumin, please: raw mango pulp, cumin smoked over charcoal, black salt and mint. Chilling time, adding smoke aroma without ash or bitterness, leftover storage limits and refreshing it later. Include a Jain-friendly adaptation note.
 
-### 39. Seller Meetup Special: Beetroot Apple Cooler
 
-Beetroot apple cooler says welcome to online sellers at a seller meetup. Build a recipe notes to balance earthy beetroot with sweet apple: first juice apple last to slow browning, next add lemon to keep the colour bright, with ice from [ice you have at home]. Plainly: beetroot colour stains hands and boards.
+## Fruit spritzers and sodas (ids 37–76, unchanged)
 
-### 40. Easy Green Herb Cooler For Restaurant Staff
+### 37. Watermelon Basil Sparkler
 
-Before dinner, at a pre-service tasting, a green herb cooler gives restaurant staff a real choice. Create a recipe card to blend coriander and mint into a green cooler: blanch herbs briefly to lock colour; strain for guests who dislike bits, in under 15 minutes. Add that herb drinks darken within hours.
+Quick ten-minute watermelon basil sparkler with watermelon juice, torn basil, lime and sparkling water. Shortcut preparation, straining pulp for clarity while keeping fresh flavour, and what not to skip. Give a jug quantity alongside single glasses.
 
-### 41. Banana Date Shake For School Teachers
+### 38. Cucumber Mint Soda
 
-Serve a banana date shake to school teachers at a staff-room celebration. Shape a checklist to sweeten a banana shake only with dates, covering how to freeze banana pieces for thickness and blend dates with warm milk first, using only [equipment you already own]. Mention that overripe banana dominates every other flavour.
+Beginner version of cucumber mint soda, please, using cucumber juice, mint, lime, salt and soda. Plain-language steps, salting cucumber briefly so it tastes crisp, not watery, and the mistake most people make here. Note cost per glass roughly.
 
-### 42. Clinic Staff: Chikoo Shake Ideas
+### 39. Pineapple Coconut Cooler
 
-Seasonal chikoo shake, simple and fresh, works for clinic front-desk staff at a busy clinic day. Compile a menu list to turn chikoo into a caramel-like shake with steps to remove every seed before blending, then chill the fruit for a thicker shake, with an allergy-friendly swap included. Close with this: chikoo sweetness needs no extra sugar.
+Put pineapple coconut cooler on a dinner menu, alcohol-free, centred on pineapple juice, coconut water, mint and lime. Presentation notes, choosing ripe pineapple to reduce added sweetener, and a matching food pairing. Include preparation time and difficulty level.
 
-### 43. Alcohol-Free Sitaphal Shake For Content Creators
+### 40. Orange Carrot Sunrise
 
-Next gathering, I am hosting content creators for a photo shoot break and want a sitaphal shake. Plan a step guide to deseed sitaphal for a creamy shake, showing ways to press pulp through a sieve patiently and keep added milk minimal for richness, using frozen fruit when fresh is unavailable. Remember: sitaphal seeds must never be blended.
+Teach a teenager to make orange carrot sunrise with orange juice layered over carrot juice with ginger. Safe steps, pouring layers slowly for a clean sunrise line, and a cleanup-friendly method. Warn about the easiest mistake to avoid.
 
-### 44. Tender Coconut Lime Cooler: Charity Volunteers Version
+### 41. Blue Pea Lemonade
 
-A tender coconut lime cooler could lift a charity drive for donation volunteers. Lay out a notes page to lift tender coconut water with lime: first scrape soft malai into ribbons, next serve in the shell when possible, as a still version without soda. Note that coconut water sours quickly once opened.
+Teach a teenager to make blue pea lemonade with butterfly pea flower tea, lemon, mint and soda. Safe steps, showing the blue-to-purple colour change at the table, and a cleanup-friendly method. Suggest ice-free serving for elders.
 
-### 45. Fresh Sugarcane Mint Cooler For Diwali Party
+### 42. Strawberry Basil Smash
 
-At the party, for festival guests, a sugarcane mint cooler feels festive and alcohol-free. Develop a comparison table to freshen sugarcane juice with mint and lime: strain juice immediately after extraction; drink it fresh rather than storing, with sweetness adjusted to [guest preference]. Keep in mind: sugarcane juice ferments within hours.
+Create an alcohol-free recipe for strawberry basil smash using muddled strawberries, basil, lemon and soda. Explain muddling berries without shredding basil bitter, with quantities for two tall glasses and a garnish idea. Describe the colour and aroma to expect.
 
-### 46. Grape Mint Cooler Guide For Sangeet Evening
+### 43. Mango Mint Nojito
 
-For once, when wedding guests gather for a sangeet evening, a grape mint cooler keeps everyone included. Prepare a tips sheet to press black grapes into a mint cooler: crush grapes without breaking bitter seeds; chill deeply for a deep ruby colour, for [number of guests]. One caution: grape skins add pleasant tannin-like grip.
+Turn mango pulp, mint, lime, soda and crushed ice into mango mint nojito for family lunch. Add a shopping list, keeping mango from overwhelming the mint-lime base, and whether to serve now or chill ahead. Explain serving order among other drinks.
 
-### 47. Kids Birthday Special: Plum Cooler
+### 44. Guava and Chilli Cooler
 
-Plum cooler is my pick for a kids birthday party with young children. Arrange a serving plan to cook plums into a tart-sweet cooler base with steps to simmer until skins release colour, then strain and chill the base overnight, for [number of guests]. Worth knowing: plum tartness varies by ripeness.
+Evening guava and chilli cooler using pink guava juice, lime, mint and a chilli-salt rim. Serving ritual, rimming spice evenly and warning guests about heat, snack pairing alongside. Add a seasonal ingredient swap.
 
-### 48. Easy Pear Vanilla Cooler For Jain Family Dinner
+### 45. Lychee Rose Cooler
 
-On a warm day, I want a pear vanilla cooler that suits a Jain family at a Jain family dinner. Offer a shopping list to pair soft pear with gentle vanilla: poach firm pears until just tender; use vanilla sparingly so pear leads, for [number of guests]. Final line: pear browns fast once cut.
+Weekend project: lychee rose cooler from lychee juice, rose water, lemon and soda, alcohol-free. Equipment needed, balancing floral rose against delicate lychee, and how leftovers keep overnight. Note glass size and serving temperature too.
 
-### 49. Apple Cinnamon Cooler For Office Lunch
+### 46. Pomegranate Mint Sparkler
 
-Serving an apple cinnamon cooler at an office lunch would please an office team. Sketch a batch template to spice apple juice with warm cinnamon: first simmer a cinnamon stick, then remove it, next serve chilled with an apple fan garnish, with leftover storage notes included. Plainly: ground cinnamon turns gritty in cold drinks.
+Teach a teenager to make pomegranate mint sparkler with pomegranate juice, mint, lime and sparkling water. Safe steps, preventing pomegranate tannins tasting dry, and a cleanup-friendly method. Give storage advice for unused base.
 
-### 50. Cafe Weekend Menu: Cranberry Orange Sparkler Ideas
+### 47. Kiwi Cucumber Cooler
 
-Think cranberry orange sparkler, made fresh for cafe customers at a weekend cafe menu. Put together a flavour outline to sharpen orange juice with cranberry tartness: layer cranberry over orange for colour; top with soda for a festive sparkle, with a photo-ready presentation finish. Add that cranberry juice blends are often pre-sweetened.
+Small batch of kiwi cucumber cooler for four, from kiwi pulp, cucumber, mint, lemon and soda. Show scaling, explain handling kiwi seeds and acidity for a smooth sip, garnish from recipe ingredients only. Flag any allergen guests should know about.
 
-### 51. Alcohol-Free Passion Fruit Mint Cooler For Parents At Home
+### 48. Peach and Thyme Soda
 
-In the garden, a relaxed family lunch calls for a passion fruit mint cooler that my parents will love. Frame a prep schedule to stretch pricey passion fruit with mint soda: strain half the seeds, keep some for looks; sweeten lightly to keep its perfume, for [number of guests]. Mention that passion fruit aroma fades after mixing.
+Evening peach and thyme soda using peach puree, thyme syrup, lemon and soda. Serving ritual, infusing thyme gently so it does not taste medicinal, snack pairing alongside. Explain scaling for a larger group.
 
-### 52. Dragon Fruit Lime Cooler: Elderly Neighbours Version
+### 49. Hibiscus Berry Cooler
 
-At the cafe, elderly neighbours deserve something special at an evening visit, starting with a dragon fruit lime cooler. Map out a costing budget to give mild dragon fruit a lime backbone: blend pink flesh for dramatic colour; add mint to wake up the flavour, for [number of guests]. Close with this: dragon fruit alone tastes very mild.
+Quick ten-minute hibiscus berry cooler with hibiscus tea, mixed berry juice, mint and lime. Shortcut preparation, using hibiscus tartness in place of extra citrus, and what not to skip. Note caffeine content clearly for guests.
 
-### 53. Fresh Muskmelon Cooler For Small Shop Owners
+### 50. Passion Fruit and Orange Fizz
 
-Tonight, picture a staff refreshment break: small shop owners, good food, and a muskmelon cooler. Draft a presentation guide to blend muskmelon into a fragrant summer cooler, showing ways to chill melon before blending for thickness and add a salt pinch to sharpen sweetness, with garnish from [herbs you can buy]. Remember: melon juice separates if left standing.
+Guests avoid alcohol entirely, so I need passion fruit and orange fizz from passion fruit pulp, orange juice, mint and soda. Explain straining or keeping passion fruit seeds by preference and add a taste-check before serving. Include a child-friendly mild version.
 
-### 54. Papaya Lime Cooler Guide For First-Time Hosts
+### 51. Green Apple and Celery Soda
 
-A good papaya lime cooler can anchor a housewarming dinner for first-time hosts. Write a variation list to brighten papaya with lime and mint: first use fully ripe papaya for sweetness, next strain if the texture feels heavy, with a costing note for [number of servings]. Note that lime rescues papaya from blandness.
+Evening green apple and celery soda using green apple juice, celery, lemon, mint and soda. Serving ritual, keeping celery flavour fresh rather than salty, snack pairing alongside. Include a lower-sweetness version briefly.
 
-### 55. College Students Special: Anjeer Milk Cooler
+### 52. Pear and Ginger Sparkler
 
-Plan an anjeer milk cooler for college students at a hostel celebration. Design a storage notes to soak dried figs into a rich milk cooler: blend soaked figs with chilled milk; top with chopped nuts if guests allow, with a reduced-sugar version alongside. Keep in mind: fig seeds add a pleasant crunch.
+Recipe card please for pear and ginger sparkler: pear juice, ginger syrup, lemon and sparkling water. Include mixing order, adding ginger warmth without hiding pear softness, and a less-sweet adjustment to taste first. Suggest a garnish from ingredients already listed.
 
-### 56. Easy Badam Milk Cooler For Remote Workers
+### 53. Fig and Cardamom Cooler
 
-Fresh badam milk cooler, colourful and alcohol-free, suits remote workers at a work-from-home afternoon. Assemble a garnish ideas list to make almond milk cooler with saffron, covering how to soak and peel almonds for smoothness and warm spices gently, then chill fully, as one large jug plus a single-glass version. One caution: saffron colour deepens while resting.
+Make fig and cardamom cooler taste grown-up, not sweetened juice, using fig puree, cardamom syrup, lemon and soda. Balance acid, sweetness and dilution, and cover thinning fig puree so it pours like a drink. Mention how long leftovers keep refrigerated.
 
-### 57. Thandai Style Cooler For Family Sunday
+### 54. Mulberry Mint Soda
 
-Outdoors, with the whole family coming for a Sunday gathering, try a thandai style cooler. Work out a tasting notes page to grind thandai spices into a festive milk cooler: soak nuts and seeds before grinding; strain for a smooth, elegant sip, for [number of guests]. Worth knowing: rose and pepper should stay in balance.
+Compose mulberry mint soda for hot weather from mulberry juice, mint, lime and soda. Two-glass and jug quantities, straining mulberry seeds and preserving deep colour, plus the aroma to aim for. Add presentation tips for photographs.
 
-### 58. Coaching Students: Kesar Pista Milk Cooler Ideas
+### 55. Dragon Fruit and Lime Cooler
 
-The kesar pista milk cooler I have in mind fits coaching-centre students at a study break. Compose a party menu to infuse milk with saffron and pistachio, showing ways to bloom saffron in warm milk first and garnish with slivered pista on top, within [budget per glass]. Final line: pista garnish softens if added early.
+Cafe-style dragon fruit and lime cooler using dragon fruit pulp, lime, mint and coconut water: one-line menu description, adding flavour to mild dragon fruit without masking it, and consistency tips for every glass. Give a jug quantity alongside single glasses.
 
-### 59. Alcohol-Free Masala Soda For Train Travellers
+### 56. Papaya and Orange Cooler
 
-After lunch, guests like travellers notice a thoughtful masala soda at a long train journey. Build a quick guide to build masala soda with a proper spice kick: first mix spice powder into lemon juice first, next pour soda fast for maximum fizz, made ahead for [serving time]. Plainly: spice powder clumps in plain soda.
+House version of papaya and orange cooler around ripe papaya blended with orange, lime and mint. One-sentence flavour goal, avoiding papaya heaviness with enough citrus lift, two sweetness variations at the end. Suggest a snack that pairs well.
 
-### 60. Nimbu Soda Variations: Teen Birthday Version
+### 57. Chikoo and Cardamom Shake Cooler
 
-Before dinner, start a birthday at home with a nimbu soda variations for parents of teenagers. Create a prep checklist to vary nimbu soda with herbs and spices: try mint, cumin or black salt twists; keep lemon juice fresh, never bottled, without any caffeine at all. Add that bottled lemon tastes noticeably flat.
+Evening chikoo and cardamom shake cooler using chikoo pulp, chilled milk, cardamom and ice. Serving ritual, using chikoo sweetness to skip added sugar, snack pairing alongside. Describe texture: fizzy, creamy or clear.
 
-### 61. Fresh Herb Infused Syrup For Freelancer Social
+### 58. Muskmelon and Mint Cooler
 
-A chilled herb infused syrup belongs at a co-working social with freelancers. Shape a serving steps list to infuse syrup with herbs for instant flavour, covering how to steep herbs off heat to avoid bitterness and strain and refrigerate in labelled bottles, with quantities in both ml and cups. Mention that infused syrups spoil faster than plain.
+Develop muskmelon and mint cooler from muskmelon juice, mint, lime and soda, no alcohol anywhere. Specify per-glass quantities, describe choosing fragrant melon and serving very cold, and suggest a seasonal swap. Add ice guidance and a final taste adjustment.
 
-### 62. Fruit Puree Ice Cube Guide For Workshop Guests
+### 59. Tender Coconut and Lime Cooler
 
-This time, for a confidence-building workshop, job seekers would enjoy a fruit puree ice cube. Compile a flavour comparison to freeze fruit puree into flavour cubes with steps to freeze puree in silicone trays overnight, then drop cubes into soda for gradual flavour, extra fizzy, poured at the table. Close with this: puree cubes melt slower than juice.
+Recipe card please for tender coconut and lime cooler: tender coconut water, lime, mint and coconut malai strips. Include mixing order, keeping malai tender and the drink light, and a less-sweet adjustment to taste first. Flag any allergen guests should know about.
 
-### 63. Society Volunteers Special: Gentle Herb Muddling Guide
+### 60. Sweet Lime and Mint Soda
 
-Next gathering, make a community meeting memorable for housing society volunteers with a gentle herb muddling guide. Plan a hosting plan to muddle herbs without shredding them bitter, showing ways to press and twist rather than pounding and add herbs before ice for better contact, with a seasonal fruit swap included. Remember: shredded mint turns drinks murky.
+Picnic-flask sweet lime and mint soda made with mosambi juice, mint, black salt and soda. What mixes at home, what waits until arrival, serving mosambi before it turns bitter, safe cooling. Include preparation time and difficulty level.
 
-### 64. Easy Shaking Versus Stirring Guide For Seller Meetup
+### 61. Grape and Rosemary Sparkler
 
-Shaking versus stirring guide says welcome to online sellers at a seller meetup. Lay out a recipe notes to choose shaking or stirring for each drink: first shake citrus drinks for aeration, next stir delicate layered drinks gently, with ice from [ice you have at home]. Note that shaking soda drinks kills their fizz.
+Quick ten-minute grape and rosemary sparkler with black grape juice, rosemary syrup, lemon and soda. Shortcut preparation, infusing rosemary briefly for a piney accent, and what not to skip. Mention equipment alternatives for small kitchens.
 
-### 65. Glass Rimming Guide For Restaurant Staff
+### 62. Plum and Basil Cooler
 
-At the party, at a pre-service tasting, a glass rimming guide gives restaurant staff a real choice. Develop a recipe card to rim glasses with salt, sugar or spice: moisten rims with a citrus wedge; dip and twist on a flat plate, in under 15 minutes. Keep in mind: wet rims drip and look messy.
+Beginner version of plum and basil cooler, please, using plum puree, basil, lemon and soda. Plain-language steps, balancing plum skin tartness with basil sweetness, and the mistake most people make here. Add a make-ahead option where possible.
 
-### 66. School Teachers: Dehydrated Citrus Garnish Ideas
+### 63. Apricot and Almond Cooler
 
-Serve a dehydrated citrus garnish to school teachers at a staff-room celebration. Prepare a checklist to dry citrus wheels for elegant garnish, covering how to slice thinly and dry on low heat and store wheels airtight away from moisture, using only [equipment you already own]. One caution: thick slices stay leathery, not crisp.
+Festive apricot and almond cooler built on apricot puree, almond milk, cardamom and lemon, zero alcohol. Colour and garnish ideas, thinning apricot puree and avoiding almond heaviness, batching for twelve guests. Note glass size and serving temperature too.
 
-### 67. Alcohol-Free Cafe Mocktail Costing Guide For Clinic Staff
+### 64. Cherry and Lime Soda
 
-Seasonal cafe mocktail costing guide, simple and fresh, works for clinic front-desk staff at a busy clinic day. Arrange a menu list to cost a mocktail menu for a small cafe: price garnish and ice, not only juice; track wastage from fresh fruit daily, for [number of guests]. Worth knowing: cheap-looking drinks still carry labour cost.
+Restaurant-quality cherry and lime soda at home from cherry juice, lime, mint and sparkling water. Precise quantities, pitting cherries and keeping colour vivid, plating-style presentation in the glass. Warn about the easiest mistake to avoid.
 
-### 68. Fresh Juice Storage Guide: Content Creators Version
+### 65. Blueberry Lemon Sparkler
 
-On a warm day, I am hosting content creators for a photo shoot break and want a fresh juice storage guide. Offer a step guide to store fresh juice safely for service: fill bottles to the brim to limit air; label every bottle with time made, for [number of guests]. Final line: fresh juice flavour drops within a day.
+Teach a teenager to make blueberry lemon sparkler with blueberry syrup, lemon, mint and soda. Safe steps, cooking blueberries just until they burst, and a cleanup-friendly method. Note cost per glass roughly.
 
-### 69. Fresh Ice Hygiene Guide For Charity Volunteers
+### 66. Raspberry and Rose Soda
 
-An ice hygiene guide could lift a charity drive for donation volunteers. Sketch a notes page to keep drink ice clean and safe: first use a scoop, never hands or glasses, next store ice away from raw food, as a still version without soda. Plainly: ice is food and needs the same care.
+Budget raspberry and rose soda from market ingredients: raspberry puree, rose water, lemon and soda. Cost-saving swaps, straining raspberry seeds for a clean finish, without losing character. Describe the colour and aroma to expect.
 
-### 70. Allergy Labelling Guide Guide For Diwali Party
+### 67. Blackcurrant and Mint Cooler
 
-Before guests arrive, for festival guests, an allergy labelling guide feels festive and alcohol-free. Put together a comparison table to label drinks for common allergies clearly: list nuts, dairy and seeds on menus; keep separate blenders where possible, with sweetness adjusted to [guest preference]. Add that hidden nut garnish is a real risk.
+Create an alcohol-free recipe for blackcurrant and mint cooler using blackcurrant juice, mint, lime and soda. Explain diluting intense blackcurrant to a refreshing strength, with quantities for two tall glasses and a garnish idea. Add ice guidance and a final taste adjustment.
 
-### 71. Sangeet Evening Special: Reduced Sugar Drink Menu
+### 68. Cranberry and Orange Spritz
 
-In the garden, when wedding guests gather for a sangeet evening, a reduced sugar drink menu keeps everyone included. Frame a tips sheet to build a reduced-sugar menu guests enjoy, covering how to offer half-sweet versions of bestsellers and use acidity and herbs for interest, for serving outdoors in [your city] heat. Mention that removing sugar exposes weak fruit flavour.
+Weekend project: cranberry and orange spritz from cranberry juice, orange, lime, mint and soda, alcohol-free. Equipment needed, softening cranberry sharpness for guests who dislike tart drinks, and how leftovers keep overnight. Include a child-friendly mild version.
 
-### 72. Easy Homemade Electrolyte Cooler For Kids Birthday
+### 69. Apple and Cinnamon Soda
 
-Homemade electrolyte cooler is my pick for a kids birthday party with young children. Map out a serving plan to mix salt, citrus and coconut water coolers with steps to keep salt modest and taste carefully, then serve after outdoor activity in heat, for [number of guests]. Close with this: very salty drinks discourage drinking enough.
+Festive apple and cinnamon soda built on apple juice, cinnamon syrup, lemon and soda, zero alcohol. Colour and garnish ideas, making cinnamon syrup without woody bitterness, batching for twelve guests. Explain scaling for a larger group.
 
-### 73. Fasting Day Drink For Jain Family Dinner
+### 70. Pineapple and Basil Fizz
 
-Tonight, I want a fasting day drink that suits a Jain family at a Jain family dinner. Draft a shopping list to plan drinks for guests observing a fast: ask each guest what their fast allows; keep options simple and clearly labelled, for [number of guests]. Remember: fasting rules differ between families.
+Recipe card please for pineapple and basil fizz: pineapple juice, basil, lime and soda. Include mixing order, pairing basil pepperiness with pineapple sweetness, and a less-sweet adjustment to taste first. Give storage advice for unused base.
 
-### 74. Office Lunch: Celebration Drink for Expectant Guests Ideas
+### 71. Watermelon and Rose Cooler
 
-Serving a celebration drink for expectant guests at an office lunch would please an office team. Write a batch template to make expectant guests feel fully included: first use pasteurised juices and washed fruit, next avoid raw sprouted garnishes entirely, with leftover storage notes included. Note that always ask about personal preferences first.
+Festive watermelon and rose cooler built on watermelon juice, rose water, lime and mint, zero alcohol. Colour and garnish ideas, adding rose in drops so watermelon stays first, batching for twelve guests. Add a seasonal ingredient swap.
 
-### 75. Alcohol-Free Gentle Low-acid Cooler For Cafe Weekend Menu
+### 72. Cucumber and Elderflower-Style Soda
 
-Think gentle low-acid cooler, made fresh for cafe customers at a weekend cafe menu. Design a flavour outline to soften acidity for elderly guests: choose melon, coconut and milk bases; serve smaller glasses, refilled often, with a photo-ready presentation finish. Keep in mind: very cold drinks can bother sensitive teeth.
+Quick ten-minute cucumber and elderflower-style soda with cucumber, elderflower cordial alternative, lemon and soda. Shortcut preparation, finding alcohol-free floral cordial and dosing it lightly, and what not to skip. Include a Jain-friendly adaptation note.
 
-### 76. Alcohol-Free Mango Mint Cooler For Elderly Neighbours
+### 73. Mango and Passion Fruit Cooler
 
-The mango mint cooler I have in mind fits elderly neighbours at an evening visit. Draft a flavour comparison to pair Alphonso-style mango with fresh mint with steps to blend mango pulp until completely smooth, then fold in mint at the end, not blended, with a reduced-sugar version alongside. Plainly: mango pulp thickness changes dilution needs.
+Teach a teenager to make mango and passion fruit cooler with mango pulp, passion fruit, lime, mint and soda. Safe steps, layering tropical flavours so neither dominates, and a cleanup-friendly method. Suggest a garnish from ingredients already listed.
 
-### 77. Guava and Chilli Cooler: Small Shop Owners Version
+### 74. Guava and Mint Lemonade
 
-Before dinner, guests like small shop owners notice a thoughtful guava and chilli cooler at a staff refreshment break. Write a hosting plan to add gentle chilli warmth to guava juice: rim glasses with chilli salt lightly; keep a plain rim option for mild palates, for [number of guests]. Add that chilli heat builds sip after sip.
+Put guava and mint lemonade on a dinner menu, alcohol-free, centred on guava juice, lemon, mint and soda. Presentation notes, keeping guava pulp from settling in the glass, and a matching food pairing. Flag any allergen guests should know about.
 
-### 78. Fresh Lychee Rose Cooler For First-Time Hosts
+### 75. Orange and Basil Sparkler
 
-On Sunday, start a housewarming dinner with a lychee rose cooler for first-time hosts. Design a recipe notes to match delicate lychee with a whisper of rose: first use lychee syrup sparingly for sweetness, next float one whole lychee as garnish, at a mild spice level for everyone. Mention that rose overpowers lychee very easily.
+Small batch of orange and basil sparkler for four, from orange juice, basil, lemon and sparkling water. Show scaling, explain tearing basil at serving for aroma, garnish from recipe ingredients only. Include a lower-sweetness version briefly.
 
-### 79. Pomegranate Mint Sparkler Guide For College Students
+### 76. Lime and Lemongrass Soda
 
-A chilled pomegranate mint sparkler belongs at a hostel celebration with college students. Assemble a recipe card to turn pomegranate juice into a jewel-red sparkler: press seeds gently to avoid bitter pith; add mint sprigs without crushing them, within [budget per glass]. Close with this: pomegranate stains clothes and counters.
+Method for lime and lemongrass soda, please: lemongrass syrup, lime, mint and soda. Chilling time, bruising lemongrass stalks to release citrus oils, leftover storage limits and refreshing it later. Give a jug quantity alongside single glasses.
 
-### 80. Remote Workers Special: Kiwi Cucumber Cooler
 
-Next gathering, for a work-from-home afternoon, remote workers would enjoy a kiwi cucumber cooler. Work out a checklist to blend kiwi tartness with cool cucumber, covering how to peel kiwi fully to avoid fuzzy bits and strain tiny seeds if texture bothers guests, made ahead for [serving time]. Remember: kiwi enzymes can thin dairy drinks.
+## Creamy, milk and curd drinks (ids 77–108, unchanged)
 
-### 81. Easy Peach and Herb Cooler For Family Sunday
+### 77. Rose Falooda Drink
 
-In the evening, make a Sunday gathering memorable for the whole family with a peach and herb cooler. Compose a menu list to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, for [number of guests]. Note that underripe peaches taste flat and sour.
+Quick ten-minute rose falooda drink with rose milk, soaked sabja, falooda sev, jelly cubes and ice cream. Shortcut preparation, layering sev and sabja so each spoonful mixes well, and what not to skip. Explain serving order among other drinks.
 
-### 82. Hibiscus Berry Cooler For Coaching Students
+### 78. Mango Lassi with Cardamom
 
-Hibiscus berry cooler says welcome to coaching-centre students at a study break. Build a step guide to brew hibiscus into a tart ruby cooler, showing ways to steep dried flowers off the boil and sweeten after straining, tasting as you go, with quantities in both ml and cups. Keep in mind: hibiscus tartness surprises first-time drinkers.
+Design mango lassi with cardamom around mango pulp, curd, cardamom and chilled water as a zero-alcohol refresher. Give millilitre amounts, then explain adjusting curd tang against mango sweetness before serving. Suggest ice-free serving for elders.
 
-### 83. Train Travellers: Tamarind and Date Cooler Ideas
+### 79. Sweet Lassi with Rose
 
-For once, at a long train journey, a tamarind and date cooler gives travellers a real choice. Create a notes page to sweeten tamarind naturally with dates: first soak dates until they blend smoothly, next strain fibres for a silky finish, extra fizzy, poured at the table. One caution: date sweetness deepens as it chills.
+Evening sweet lassi with rose using curd, sugar, rose water and a malai topping. Serving ritual, whisking lassi frothy without thinning it, snack pairing alongside. Note glass size and serving temperature too.
 
-### 84. Alcohol-Free Bel Sherbet For Teen Birthday
+### 80. Salted Lassi with Roasted Cumin
 
-Serve a bel sherbet to parents of teenagers at a birthday at home. Shape a comparison table to make bel sherbet with its earthy sweetness: scoop pulp away from seeds carefully; strain twice for a smooth sherbet, with a seasonal fruit swap included. Worth knowing: bel pulp thickens quickly in the fridge.
+Turn curd, water, roasted cumin, black salt and mint into salted lassi with roasted cumin for family lunch. Add a shopping list, getting the salt-cumin balance right for hot days, and whether to serve now or chill ahead. Warn about the easiest mistake to avoid.
 
-### 85. Khus Cooler: Freelancer Social Version
+### 81. Punjabi Lassi with Butter Dollop
 
-Seasonal khus cooler, simple and fresh, works for freelancers at a co-working social. Compile a tips sheet to use khus syrup for a green summer cooler, covering how to dilute syrup well so perfume stays gentle and serve over plenty of crushed ice, with ice from [ice you have at home]. Final line: khus syrup is intensely sweet.
+Teach a teenager to make Punjabi lassi with butter dollop with thick curd, milk, sugar and white butter. Safe steps, keeping lassi thick enough to hold the butter, and a cleanup-friendly method. Add a make-ahead option where possible.
 
-### 86. Fresh Sattu Cooler For Workshop Guests
+### 82. Badam Milk with Saffron
 
-After the meal, I am hosting job seekers for a confidence-building workshop and want a sattu cooler. Plan a serving plan to whisk roasted gram sattu into a filling cooler with steps to add lemon and roasted cumin for brightness, then offer a Jain version with no onion, in under 15 minutes. Plainly: sattu settles, so stir before serving.
+Quick ten-minute badam milk with saffron with almond paste, milk, saffron, cardamom and pistachio. Shortcut preparation, soaking and peeling almonds for a smooth paste, and what not to skip. Add presentation tips for photographs.
 
-### 87. Sol Kadhi Style Cooler Guide For Society Volunteers
+### 83. Kesar Pista Milk
 
-A sol kadhi style cooler could lift a community meeting for housing society volunteers. Lay out a shopping list to blend coconut milk with kokum for sol kadhi style, showing ways to keep it Jain-friendly with no garlic and serve chilled in small glasses, using only [equipment you already own]. Add that coconut milk splits if boiled hard.
+Turn milk simmered with saffron, pistachio and cardamom into kesar pista milk for family lunch. Add a shopping list, blooming saffron colour without overcooking milk, and whether to serve now or chill ahead. Mention equipment alternatives for small kitchens.
 
-### 88. Seller Meetup Special: Tomato Basil Cooler
+### 84. Cold Coffee with Cocoa
 
-In the garden, for online sellers, a tomato basil cooler feels festive and alcohol-free. Develop a batch template to make a savoury tomato cooler without onion: first use ripe tomatoes and a celery-salt pinch, next add basil oil drops on top, with an allergy-friendly swap included. Mention that underripe tomatoes taste thin and sharp.
+Weekend project: cold coffee with cocoa from cold milk, instant coffee, cocoa and ice, alcohol-free. Equipment needed, dissolving coffee fully so no grit remains, and how leftovers keep overnight. Suggest a snack that pairs well.
 
-### 89. Easy Beetroot Apple Cooler For Restaurant Staff
+### 85. Vietnamese-Style Iced Coffee, Alcohol-Free
 
-At the cafe, when restaurant staff gather for a pre-service tasting, a beetroot apple cooler keeps everyone included. Prepare a flavour outline to balance earthy beetroot with sweet apple: juice apple last to slow browning; add lemon to keep the colour bright, using frozen fruit when fresh is unavailable. Close with this: beetroot colour stains hands and boards.
+Method for Vietnamese-style iced coffee, alcohol-free, please: strong coffee, condensed milk and crushed ice. Chilling time, layering condensed milk and stirring at serving, leftover storage limits and refreshing it later. Describe texture: fizzy, creamy or clear.
 
-### 90. Green Herb Cooler For School Teachers
+### 86. Masala Chai Cold Brew
 
-Green herb cooler is my pick for a staff-room celebration with school teachers. Arrange a prep schedule to blend coriander and mint into a green cooler, covering how to blanch herbs briefly to lock colour and strain for guests who dislike bits, as a still version without soda. Remember: herb drinks darken within hours.
+Evening masala chai cold brew using black tea cold-steeped with ginger, cardamom and clove, plus milk. Serving ritual, cold-steeping spices without harsh tannins, snack pairing alongside. Note caffeine content clearly for guests.
 
-### 91. Clinic Staff: Banana Date Shake Ideas
+### 87. Iced Matcha Latte
 
-Tomorrow, I want a banana date shake that suits clinic front-desk staff at a busy clinic day. Offer a costing budget to sweeten a banana shake only with dates with steps to freeze banana pieces for thickness, then blend dates with warm milk first, with sweetness adjusted to [guest preference]. Note that overripe banana dominates every other flavour.
+Quick ten-minute iced matcha latte with matcha whisked with warm water, milk and ice. Shortcut preparation, whisking matcha lump-free and choosing milk that suits it, and what not to skip. Mention how long leftovers keep refrigerated.
 
-### 92. Alcohol-Free Chikoo Shake For Content Creators
+### 88. Turmeric Golden Milk Cooler
 
-Serving a chikoo shake at a photo shoot break would please content creators. Sketch a presentation guide to turn chikoo into a caramel-like shake, showing ways to remove every seed before blending and chill the fruit for a thicker shake, for serving outdoors in [your city] heat. Keep in mind: chikoo sweetness needs no extra sugar.
+Quick ten-minute turmeric golden milk cooler with turmeric, black pepper, ginger, milk and jaggery, served chilled. Shortcut preparation, keeping turmeric earthy but not chalky when cold, and what not to skip. Include preparation time and difficulty level.
 
-### 93. Sitaphal Shake: Charity Volunteers Version
+### 89. Coconut Milk and Jaggery Cooler
 
-Think sitaphal shake, made fresh for donation volunteers at a charity drive. Put together a variation list to deseed sitaphal for a creamy shake: first press pulp through a sieve patiently, next keep added milk minimal for richness, for [number of guests]. One caution: sitaphal seeds must never be blended.
+Teach a teenager to make coconut milk and jaggery cooler with coconut milk, jaggery syrup, cardamom and ice. Safe steps, preventing jaggery syrup curdling the coconut milk, and a cleanup-friendly method. Explain serving order among other drinks.
 
-### 94. Fresh Tender Coconut Lime Cooler For Diwali Party
+### 90. Avocado and Honey-Free Date Shake
 
-Outdoors, a Diwali party calls for a tender coconut lime cooler that festival guests will love. Frame a storage notes to lift tender coconut water with lime: scrape soft malai into ribbons; serve in the shell when possible, with a Jain-friendly option, no onion, garlic or honey. Worth knowing: coconut water sours quickly once opened.
+Cafe-style avocado and honey-free date shake using avocado, milk, date paste and cardamom: one-line menu description, using dates for sweetness and avocado for body, and consistency tips for every glass. Add a seasonal ingredient swap.
 
-### 95. Sugarcane Mint Cooler Guide For Sangeet Evening
+### 91. Banana and Peanut Shake
 
-In summer, wedding guests deserve something special at a sangeet evening, starting with a sugarcane mint cooler. Map out a garnish ideas list to freshen sugarcane juice with mint and lime, covering how to strain juice immediately after extraction and drink it fresh rather than storing, with leftover storage notes included. Final line: sugarcane juice ferments within hours.
+Restaurant-quality banana and peanut shake at home from banana, peanut butter, milk, cocoa and ice. Precise quantities, balancing peanut richness with banana sweetness, plating-style presentation in the glass. Include a Jain-friendly adaptation note.
 
-### 96. Kids Birthday Special: Grape Mint Cooler
+### 92. Chikoo Milkshake with Nutmeg
 
-After lunch, picture a kids birthday party: young children, good food, and a grape mint cooler. Draft a tasting notes page to press black grapes into a mint cooler with steps to crush grapes without breaking bitter seeds, then chill deeply for a deep ruby colour, with a photo-ready presentation finish. Plainly: grape skins add pleasant tannin-like grip.
+Put chikoo milkshake with nutmeg on a dinner menu, alcohol-free, centred on chikoo, milk, nutmeg and ice. Presentation notes, grating nutmeg lightly over the top, and a matching food pairing. Give storage advice for unused base.
 
-### 97. Easy Plum Cooler For Jain Family Dinner
+### 93. Sitaphal Milkshake
 
-A good plum cooler can anchor a Jain family dinner for a Jain family. Write a party menu to cook plums into a tart-sweet cooler base, showing ways to simmer until skins release colour and strain and chill the base overnight, with fruit from [your local market]. Add that plum tartness varies by ripeness.
+Create an alcohol-free recipe for sitaphal milkshake using custard apple pulp, milk and cardamom. Explain removing every seed from sitaphal pulp safely, with quantities for two tall glasses and a garnish idea. Include a child-friendly mild version.
 
-### 98. Pear Vanilla Cooler For Office Lunch
+### 94. Strawberry Milkshake with Basil
 
-Plan a pear vanilla cooler for an office team at an office lunch. Design a quick guide to pair soft pear with gentle vanilla: first poach firm pears until just tender, next use vanilla sparingly so pear leads, in [glass size you own] glasses. Mention that pear browns fast once cut.
+House version of strawberry milkshake with basil around strawberries, milk, basil and ice. One-sentence flavour goal, keeping strawberry colour pink after blending, two sweetness variations at the end. Explain scaling for a larger group.
 
-### 99. Cafe Weekend Menu: Apple Cinnamon Cooler Ideas
+### 95. Mango and Coconut Milk Cooler
 
-Fresh apple cinnamon cooler, colourful and alcohol-free, suits cafe customers at a weekend cafe menu. Assemble a prep checklist to spice apple juice with warm cinnamon: simmer a cinnamon stick, then remove it; serve chilled with an apple fan garnish, with garnish from [herbs you can buy]. Close with this: ground cinnamon turns gritty in cold drinks.
+Elder-friendly mango and coconut milk cooler using mango pulp, coconut milk, lime and mint, gentle and alcohol-free. Mild seasoning, lightening coconut milk so mango stays bright, small-glass serving suggestion. Give a jug quantity alongside single glasses.
 
-### 100. Alcohol-Free Cranberry Orange Sparkler For Parents At Home
+### 96. Pineapple and Coconut Cream Cooler
 
-Next gathering, with my parents coming for a relaxed family lunch, try a cranberry orange sparkler. Work out a serving steps list to sharpen orange juice with cranberry tartness: layer cranberry over orange for colour; top with soda for a festive sparkle, for [number of guests]. Remember: cranberry juice blends are often pre-sweetened.
+Method for pineapple and coconut cream cooler, please: pineapple, coconut cream, lime and crushed ice. Chilling time, emulsifying coconut cream with acidic pineapple, leftover storage limits and refreshing it later. Note cost per glass roughly.
 
-### 101. Passion Fruit Mint Cooler: Elderly Neighbours Version
+### 97. Coffee and Cardamom Frappe
 
-The passion fruit mint cooler I have in mind fits elderly neighbours at an evening visit. Compose a flavour comparison to stretch pricey passion fruit with mint soda with steps to strain half the seeds, keep some for looks, then sweeten lightly to keep its perfume, with a reduced-sugar version alongside. Note that passion fruit aroma fades after mixing.
+Budget coffee and cardamom frappe from market ingredients: coffee, milk, cardamom syrup and crushed ice. Cost-saving swaps, blending ice to a frappe texture that holds, without losing character. Include preparation time and difficulty level.
 
-### 102. Fresh Dragon Fruit Lime Cooler For Small Shop Owners
+### 98. Chocolate and Mint Milk Cooler
 
-At the party, guests like small shop owners notice a thoughtful dragon fruit lime cooler at a staff refreshment break. Build a hosting plan to give mild dragon fruit a lime backbone: blend pink flesh for dramatic colour; add mint to wake up the flavour, for [number of guests]. Keep in mind: dragon fruit alone tastes very mild.
+Compose chocolate and mint milk cooler for hot weather from cocoa, milk, mint syrup and ice. Two-glass and jug quantities, making mint syrup that tastes fresh, not toothpaste-like, plus the aroma to aim for. Note caffeine content clearly for guests.
 
-### 103. Muskmelon Cooler Guide For First-Time Hosts
+### 99. Thandai with Almonds and Rose
 
-For once, start a housewarming dinner with a muskmelon cooler for first-time hosts. Create a recipe notes to blend muskmelon into a fragrant summer cooler: first chill melon before blending for thickness, next add a salt pinch to sharpen sweetness, at a mild spice level for everyone. One caution: melon juice separates if left standing.
+Teach a teenager to make thandai with almonds and rose with almonds, poppy seeds, fennel, rose petals, milk and saffron. Safe steps, grinding thandai paste fine and straining it well, and a cleanup-friendly method.
 
-### 104. College Students Special: Papaya Lime Cooler
+### 100. Sardai with Melon Seeds
 
-A chilled papaya lime cooler belongs at a hostel celebration with college students. Shape a recipe card to brighten papaya with lime and mint: use fully ripe papaya for sweetness; strain if the texture feels heavy, within [budget per glass]. Worth knowing: lime rescues papaya from blandness.
+Recipe card please for sardai with melon seeds: melon seeds, almonds, black pepper, milk and rose. Include mixing order, balancing black pepper warmth in a cold drink, and a less-sweet adjustment to taste first. Describe the colour and aroma to expect.
 
-### 105. Easy Anjeer Milk Cooler For Remote Workers
+### 101. Jigarthanda with Almond Gum
 
-On a warm day, for a work-from-home afternoon, remote workers would enjoy an anjeer milk cooler. Compile a checklist to soak dried figs into a rich milk cooler, covering how to blend soaked figs with chilled milk and top with chopped nuts if guests allow, made ahead for [serving time]. Final line: fig seeds add a pleasant crunch.
+Beginner version of jigarthanda with almond gum, please, using milk, almond gum, sarsaparilla syrup and ice cream. Plain-language steps, soaking almond gum until fully jelly-like, and the mistake most people make here. Suggest a garnish from ingredients already listed.
 
-### 106. Badam Milk Cooler For Family Sunday
+### 102. Nannari Sarbath with Lemon
 
-After the meal, make a Sunday gathering memorable for the whole family with a badam milk cooler. Plan a menu list to make almond milk cooler with saffron with steps to soak and peel almonds for smoothness, then warm spices gently, then chill fully, without any caffeine at all. Plainly: saffron colour deepens while resting.
+Evening nannari sarbath with lemon using nannari root syrup, lemon, sabja and chilled water. Serving ritual, diluting nannari syrup to a cooling strength, snack pairing alongside. Add a make-ahead option where possible.
 
-### 107. Coaching Students: Thandai Style Cooler Ideas
+### 103. Buttermilk with Curry Leaf Tempering
 
-Thandai style cooler says welcome to coaching-centre students at a study break. Lay out a step guide to grind thandai spices into a festive milk cooler, showing ways to soak nuts and seeds before grinding and strain for a smooth, elegant sip, with quantities in both ml and cups. Add that rose and pepper should stay in balance.
+Evening buttermilk with curry leaf tempering using buttermilk, mustard, curry leaves, asafoetida and coriander. Serving ritual, tempering without making buttermilk taste oily, snack pairing alongside. Describe the colour and aroma to expect.
 
-### 108. Alcohol-Free Kesar Pista Milk Cooler For Train Travellers
+### 104. Masala Chaas with Ginger
 
-In the garden, at a long train journey, a kesar pista milk cooler gives travellers a real choice. Develop a notes page to infuse milk with saffron and pistachio: first bloom saffron in warm milk first, next garnish with slivered pista on top, extra fizzy, poured at the table. Mention that pista garnish softens if added early.
+Cafe-style masala chaas with ginger using buttermilk, ginger, cumin, black salt and mint: one-line menu description, whisking chaas thin and frothy, and consistency tips for every glass. Warn about the easiest mistake to avoid.
 
-### 109. Masala Soda: Teen Birthday Version
+### 105. Coconut and Cardamom Lassi
 
-Serve a masala soda to parents of teenagers at a birthday at home. Prepare a comparison table to build masala soda with a proper spice kick: mix spice powder into lemon juice first; pour soda fast for maximum fizz, with a seasonal fruit swap included. Close with this: spice powder clumps in plain soda.
+Develop coconut and cardamom lassi from coconut milk, curd, cardamom and jaggery, no alcohol anywhere. Specify per-glass quantities, describe combining curd tang with coconut sweetness, and suggest a seasonal swap. Flag any allergen guests should know about.
 
-### 110. Fresh Nimbu Soda Variations For Freelancer Social
+### 106. Date and Almond Milk Cooler
 
-Seasonal nimbu soda variations, simple and fresh, works for freelancers at a co-working social. Arrange a tips sheet to vary nimbu soda with herbs and spices, covering how to try mint, cumin or black salt twists and keep lemon juice fresh, never bottled, with ice from [ice you have at home]. Remember: bottled lemon tastes noticeably flat.
+Method for date and almond milk cooler, please: soaked dates and almonds blended with milk and cardamom. Chilling time, blending dates fully so no skins remain, leftover storage limits and refreshing it later. Add presentation tips for photographs.
 
-### 111. Herb Infused Syrup Guide For Workshop Guests
+### 107. Fig and Milk Shake with Saffron
 
-Tomorrow, I am hosting job seekers for a confidence-building workshop and want a herb infused syrup. Offer a serving plan to infuse syrup with herbs for instant flavour with steps to steep herbs off heat to avoid bitterness, then strain and refrigerate in labelled bottles, in under 15 minutes. Note that infused syrups spoil faster than plain.
+Small batch of fig and milk shake with saffron for four, from soaked figs, milk, saffron and cardamom. Show scaling, explain softening dried figs before blending, garnish from recipe ingredients only. Add ice guidance and a final taste adjustment.
 
-### 112. Society Volunteers Special: Fruit Puree Ice Cube
+### 108. Peanut and Jaggery Milk Cooler
 
-A fruit puree ice cube could lift a community meeting for housing society volunteers. Sketch a shopping list to freeze fruit puree into flavour cubes, showing ways to freeze puree in silicone trays overnight and drop cubes into soda for gradual flavour, using only [equipment you already own]. Keep in mind: puree cubes melt slower than juice.
+Guests avoid alcohol entirely, so I need peanut and jaggery milk cooler from roasted peanut paste, milk, jaggery and cardamom. Explain thinning peanut paste to a sippable drink and add a taste-check before serving. Suggest ice-free serving for elders.
 
-### 113. Easy Gentle Herb Muddling Guide For Seller Meetup
 
-At home, for online sellers, a gentle herb muddling guide feels festive and alcohol-free. Put together a batch template to muddle herbs without shredding them bitter: first press and twist rather than pounding, next add herbs before ice for better contact, with an allergy-friendly swap included. One caution: shredded mint turns drinks murky.
+## Tea, herbal and infusion coolers (ids 109–140, unchanged)
 
-### 114. Shaking Versus Stirring Guide For Restaurant Staff
+### 109. Hibiscus Iced Tea with Mint
 
-Outdoors, when restaurant staff gather for a pre-service tasting, a shaking versus stirring guide keeps everyone included. Frame a flavour outline to choose shaking or stirring for each drink: shake citrus drinks for aeration; stir delicate layered drinks gently, using frozen fruit when fresh is unavailable. Worth knowing: shaking soda drinks kills their fizz.
+Beginner version of hibiscus iced tea with mint, please, using hibiscus flowers steeped, mint, lemon and ice. Plain-language steps, steeping hibiscus for colour without excess sourness, and the mistake most people make here. Note caffeine content clearly for guests.
 
-### 115. School Teachers: Glass Rimming Guide Ideas
+### 110. Lemongrass Iced Tea
 
-Glass rimming guide is my pick for a staff-room celebration with school teachers. Map out a prep schedule to rim glasses with salt, sugar or spice, covering how to moisten rims with a citrus wedge and dip and twist on a flat plate, as a still version without soda. Final line: wet rims drip and look messy.
+Make lemongrass iced tea taste grown-up, not sweetened juice, using lemongrass, ginger, lemon, black tea and mint. Balance acid, sweetness and dilution, and cover bruising lemongrass and timing the tea steep. Suggest a snack that pairs well.
 
-### 116. Alcohol-Free Dehydrated Citrus Garnish For Clinic Staff
+### 111. Peach Iced Tea with Basil
 
-After lunch, I want a dehydrated citrus garnish that suits clinic front-desk staff at a busy clinic day. Draft a costing budget to dry citrus wheels for elegant garnish with steps to slice thinly and dry on low heat, then store wheels airtight away from moisture, with sweetness adjusted to [guest preference]. Plainly: thick slices stay leathery, not crisp.
+Restaurant-quality peach iced tea with basil at home from black tea, peach puree, basil and lemon. Precise quantities, adding peach after tea cools to keep flavour fresh, plating-style presentation in the glass. Describe texture: fizzy, creamy or clear.
 
-### 117. Cafe Mocktail Costing Guide: Content Creators Version
+### 112. Mango Green Tea Cooler
 
-Serving a cafe mocktail costing guide at a photo shoot break would please content creators. Write a presentation guide to cost a mocktail menu for a small cafe, showing ways to price garnish and ice, not only juice and track wastage from fresh fruit daily, for serving outdoors in [your city] heat. Add that cheap-looking drinks still carry labour cost.
+Budget mango green tea cooler from market ingredients: green tea, mango pulp, lime and mint. Cost-saving swaps, brewing green tea below boiling to avoid bitterness, without losing character. Note caffeine content clearly for guests.
 
-### 118. Fresh Fresh Juice Storage Guide For Charity Volunteers
+### 113. Jasmine Tea and Lychee Cooler
 
-Think fresh juice storage guide, made fresh for donation volunteers at a charity drive. Design a variation list to store fresh juice safely for service: first fill bottles to the brim to limit air, next label every bottle with time made, for [number of guests]. Mention that fresh juice flavour drops within a day.
+Design jasmine tea and lychee cooler around jasmine tea, lychee juice, lemon and soda as a zero-alcohol refresher. Give millilitre amounts, then explain keeping jasmine perfume delicate beside lychee before serving. Mention how long leftovers keep refrigerated.
 
-### 119. Ice Hygiene Guide Guide For Diwali Party
+### 114. Chamomile and Apple Cooler
 
-This time, a Diwali party calls for an ice hygiene guide that festival guests will love. Assemble a storage notes to keep drink ice clean and safe: use a scoop, never hands or glasses; store ice away from raw food, with a Jain-friendly option, no onion, garlic or honey. Close with this: ice is food and needs the same care.
+Cafe-style chamomile and apple cooler using chamomile infusion, apple juice, lemon and mint: one-line menu description, serving a caffeine-free evening drink that still feels special, and consistency tips for every glass. Include a Jain-friendly adaptation note.
 
-### 120. Sangeet Evening Special: Allergy Labelling Guide
+### 115. Butterfly Pea and Coconut Cooler
 
-Next gathering, wedding guests deserve something special at a sangeet evening, starting with an allergy labelling guide. Work out a garnish ideas list to label drinks for common allergies clearly, covering how to list nuts, dairy and seeds on menus and keep separate blenders where possible, with leftover storage notes included. Remember: hidden nut garnish is a real risk.
+Evening butterfly pea and coconut cooler using blue pea tea layered over coconut water with lime. Serving ritual, layering blue tea over coconut water cleanly, snack pairing alongside. Explain serving order among other drinks.
 
-### 121. Easy Reduced Sugar Drink Menu For Kids Birthday
+### 116. Tulsi and Ginger Infusion Cooler
 
-In the evening, picture a kids birthday party: young children, good food, and a reduced sugar drink menu. Compose a tasting notes page to build a reduced-sugar menu guests enjoy with steps to offer half-sweet versions of bestsellers, then use acidity and herbs for interest, with a photo-ready presentation finish. Note that removing sugar exposes weak fruit flavour.
+Compose tulsi and ginger infusion cooler for hot weather from tulsi leaves, ginger, lemon, jaggery and chilled water. Two-glass and jug quantities, infusing tulsi without boiling away its aroma, plus the aroma to aim for. Mention how long leftovers keep refrigerated.
 
-### 122. Homemade Electrolyte Cooler For Jain Family Dinner
+### 117. Mint Tea with Lime, Moroccan Style
 
-A good homemade electrolyte cooler can anchor a Jain family dinner for a Jain family. Build a party menu to mix salt, citrus and coconut water coolers, showing ways to keep salt modest and taste carefully and serve after outdoor activity in heat, with fruit from [your local market]. Keep in mind: very salty drinks discourage drinking enough.
+Quick ten-minute mint tea with lime, Moroccan style with green tea, fresh mint, sugar and lime. Shortcut preparation, pouring from height for foam without spills, and what not to skip. Include a lower-sweetness version briefly.
 
-### 123. Office Lunch: Fasting Day Drink Ideas
+### 118. Rose Tea with Cardamom
 
-Plan a fasting day drink for an office team at an office lunch. Create a quick guide to plan drinks for guests observing a fast: first ask each guest what their fast allows, next keep options simple and clearly labelled, in [glass size you own] glasses. One caution: fasting rules differ between families.
+Put rose tea with cardamom on a dinner menu, alcohol-free, centred on black tea, dried rose petals, cardamom and lemon. Presentation notes, using petals rather than essence for gentle rose, and a matching food pairing. Mention equipment alternatives for small kitchens.
 
-### 124. Alcohol-Free Celebration Drink for Expectant Guests For Cafe Weekend Menu
+### 119. Fennel Seed Cooler
 
-Fresh celebration drink for expectant guests, colourful and alcohol-free, suits cafe customers at a weekend cafe menu. Shape a prep checklist to make expectant guests feel fully included: use pasteurised juices and washed fruit; avoid raw sprouted garnishes entirely, with garnish from [herbs you can buy]. Worth knowing: always ask about personal preferences first.
+Method for fennel seed cooler, please: fennel seeds soaked overnight, lemon and mint. Chilling time, straining fennel water and judging its sweetness, leftover storage limits and refreshing it later. Include a child-friendly mild version.
 
-### 125. Gentle Low-acid Cooler: Parents At Home Version
+### 120. Coriander Seed Sharbat
 
-On a warm day, with my parents coming for a relaxed family lunch, try a gentle low-acid cooler. Compile a serving steps list to soften acidity for elderly guests: choose melon, coconut and milk bases; serve smaller glasses, refilled often, for [number of guests]. Final line: very cold drinks can bother sensitive teeth.
+Create an alcohol-free recipe for coriander seed sharbat using roasted coriander seeds infused with jaggery and lemon. Explain toasting seeds lightly for a citrusy note, with quantities for two tall glasses and a garnish idea. Add presentation tips for photographs.
 
-### 126. Mango Mint Cooler: Small Shop Owners Version
+### 121. Cumin Water Cooler, Jeera Pani
 
-At the cafe, at a staff refreshment break, a mango mint cooler gives small shop owners a real choice. Create a shopping list to pair Alphonso-style mango with fresh mint: blend mango pulp until completely smooth; fold in mint at the end, not blended, for [number of guests]. Close with this: mango pulp thickness changes dilution needs.
+Evening cumin water cooler, jeera pani using roasted cumin boiled in water, lemon and black salt. Serving ritual, boiling cumin long enough for flavour, not bitterness, snack pairing alongside. Give a jug quantity alongside single glasses.
 
-### 127. Fresh Guava and Chilli Cooler For First-Time Hosts
+### 122. Ajwain Water with Lemon
 
-Serve a guava and chilli cooler to first-time hosts at a housewarming dinner. Shape a batch template to add gentle chilli warmth to guava juice: first rim glasses with chilli salt lightly, next keep a plain rim option for mild palates, without any caffeine at all. Remember: chilli heat builds sip after sip.
+Teach a teenager to make ajwain water with lemon with ajwain seeds simmered, lemon and black salt. Safe steps, dosing ajwain so it aids the meal without dominating, and a cleanup-friendly method. Add a seasonal ingredient swap.
 
-### 128. Lychee Rose Cooler Guide For College Students
+### 123. Ginger and Turmeric Infusion
 
-Seasonal lychee rose cooler, simple and fresh, works for college students at a hostel celebration. Compile a flavour outline to match delicate lychee with a whisper of rose: use lychee syrup sparingly for sweetness; float one whole lychee as garnish, with quantities in both ml and cups. Note that rose overpowers lychee very easily.
+Beginner version of ginger and turmeric infusion, please, using fresh ginger, turmeric, black pepper, lemon and jaggery. Plain-language steps, serving warm or chilled and adjusting pepper heat, and the mistake most people make here. Explain scaling for a larger group.
 
-### 129. Remote Workers Special: Pomegranate Mint Sparkler
+### 124. Cinnamon and Apple Infusion
 
-This weekend, I am hosting remote workers for a work-from-home afternoon and want a pomegranate mint sparkler. Plan a prep schedule to turn pomegranate juice into a jewel-red sparkler, covering how to press seeds gently to avoid bitter pith and add mint sprigs without crushing them, extra fizzy, poured at the table. Keep in mind: pomegranate stains clothes and counters.
+Picnic-flask cinnamon and apple infusion made with cinnamon sticks simmered with apple juice and lemon. What mixes at home, what waits until arrival, simmering cinnamon without woody harshness, safe cooling. Add ice guidance and a final taste adjustment.
 
-### 130. Easy Kiwi Cucumber Cooler For Family Sunday
+### 125. Star Anise and Orange Cooler
 
-A kiwi cucumber cooler could lift a Sunday gathering for the whole family. Lay out a costing budget to blend kiwi tartness with cool cucumber with steps to peel kiwi fully to avoid fuzzy bits, then strain tiny seeds if texture bothers guests, with a seasonal fruit swap included. One caution: kiwi enzymes can thin dairy drinks.
+Evening star anise and orange cooler using star anise infusion, orange juice, lime and soda. Serving ritual, using one star anise so liquorice notes stay subtle, snack pairing alongside. Note cost per glass roughly.
 
-### 131. Peach and Herb Cooler For Coaching Students
+### 126. Clove and Pineapple Cooler
 
-Outdoors, for coaching-centre students, a peach and herb cooler feels festive and alcohol-free. Develop a presentation guide to use ripe peaches with a soft herb note, showing ways to macerate peach slices with a little sugar and choose thyme or basil, not both together, with ice from [ice you have at home]. Worth knowing: underripe peaches taste flat and sour.
+Weekend project: clove and pineapple cooler from clove-infused syrup, pineapple, lime and mint, alcohol-free. Equipment needed, infusing cloves briefly to avoid numbing spice, and how leftovers keep overnight. Describe texture: fizzy, creamy or clear.
 
-### 132. Train Travellers: Hibiscus Berry Cooler Ideas
+### 127. Black Tea and Tamarind Cooler
 
-In summer, when travellers gather for a long train journey, a hibiscus berry cooler keeps everyone included. Prepare a variation list to brew hibiscus into a tart ruby cooler: first steep dried flowers off the boil, next sweeten after straining, tasting as you go, in under 15 minutes. Final line: hibiscus tartness surprises first-time drinkers.
+Quick ten-minute black tea and tamarind cooler with strong black tea, tamarind, jaggery, mint and soda. Shortcut preparation, balancing tea tannins with tamarind tang, and what not to skip. Give storage advice for unused base.
 
-### 133. Alcohol-Free Tamarind and Date Cooler For Teen Birthday
+### 128. Green Tea and Cucumber Cooler
 
-Tamarind and date cooler is my pick for a birthday at home with parents of teenagers. Arrange a storage notes to sweeten tamarind naturally with dates: soak dates until they blend smoothly; strain fibres for a silky finish, using only [equipment you already own]. Plainly: date sweetness deepens as it chills.
+Recipe card please for green tea and cucumber cooler: green tea, cucumber, mint, lime and soda. Include mixing order, chilling green tea quickly to keep it bright, and a less-sweet adjustment to taste first. Suggest ice-free serving for elders.
 
-### 134. Bel Sherbet: Freelancer Social Version
+### 129. White Tea and Peach Sparkler
 
-Before dinner, I want a bel sherbet that suits freelancers at a co-working social. Offer a garnish ideas list to make bel sherbet with its earthy sweetness, covering how to scoop pulp away from seeds carefully and strain twice for a smooth sherbet, with an allergy-friendly swap included. Add that bel pulp thickens quickly in the fridge.
+House version of white tea and peach sparkler around white tea, peach, lemon and sparkling water. One-sentence flavour goal, brewing white tea gently for a delicate base, two sweetness variations at the end. Note glass size and serving temperature too.
 
-### 135. Fresh Khus Cooler For Workshop Guests
+### 130. Rooibos and Vanilla Bean Cooler
 
-Serving a khus cooler at a confidence-building workshop would please job seekers. Sketch a tasting notes page to use khus syrup for a green summer cooler with steps to dilute syrup well so perfume stays gentle, then serve over plenty of crushed ice, using frozen fruit when fresh is unavailable. Mention that khus syrup is intensely sweet.
+Turn rooibos tea, vanilla bean, orange and ice into rooibos and vanilla bean cooler for family lunch. Add a shopping list, using vanilla bean instead of alcohol-based extract, and whether to serve now or chill ahead. Note caffeine content clearly for guests.
 
-### 136. Sattu Cooler Guide For Society Volunteers
+### 131. Hibiscus and Ginger Fizz
 
-Think sattu cooler, made fresh for housing society volunteers at a community meeting. Put together a party menu to whisk roasted gram sattu into a filling cooler, showing ways to add lemon and roasted cumin for brightness and offer a Jain version with no onion, as a still version without soda. Close with this: sattu settles, so stir before serving.
+Small batch of hibiscus and ginger fizz for four, from hibiscus tea, ginger syrup, lime and soda. Show scaling, explain pairing hibiscus tartness with ginger heat, garnish from recipe ingredients only. Suggest a snack that pairs well.
 
-### 137. Seller Meetup Special: Sol Kadhi Style Cooler
+### 132. Lemongrass and Coconut Cooler
 
-Next gathering, a seller meetup calls for a sol kadhi style cooler that online sellers will love. Frame a quick guide to blend coconut milk with kokum for sol kadhi style: first keep it Jain-friendly with no garlic, next serve chilled in small glasses, with sweetness adjusted to [guest preference]. Remember: coconut milk splits if boiled hard.
+Small batch of lemongrass and coconut cooler for four, from lemongrass infusion, coconut water, lime and mint. Show scaling, explain infusing lemongrass into coconut water without boiling it, garnish from recipe ingredients only.
 
-### 138. Easy Tomato Basil Cooler For Restaurant Staff
+### 133. Tulsi and Rose Cooler
 
-In the evening, restaurant staff deserve something special at a pre-service tasting, starting with a tomato basil cooler. Map out a prep checklist to make a savoury tomato cooler without onion: use ripe tomatoes and a celery-salt pinch; add basil oil drops on top, for serving outdoors in [your city] heat. Note that underripe tomatoes taste thin and sharp.
+Restaurant-quality tulsi and rose cooler at home from tulsi infusion, rose water, lemon and sabja. Precise quantities, combining two floral-herbal notes in balance, plating-style presentation in the glass. Suggest a garnish from ingredients already listed.
 
-### 139. Beetroot Apple Cooler For School Teachers
+### 134. Mint and Fennel Digestive Cooler
 
-At the party, picture a staff-room celebration: school teachers, good food, and a beetroot apple cooler. Draft a serving steps list to balance earthy beetroot with sweet apple, covering how to juice apple last to slow browning and add lemon to keep the colour bright, for [number of guests]. Keep in mind: beetroot colour stains hands and boards.
+Compose mint and fennel digestive cooler for hot weather from mint, fennel water, lemon and black salt. Two-glass and jug quantities, serving after a heavy meal in small glasses, plus the aroma to aim for. Flag any allergen guests should know about.
 
-### 140. Clinic Staff: Green Herb Cooler Ideas
+### 135. Cardamom Coffee Cooler
 
-A good green herb cooler can anchor a busy clinic day for clinic front-desk staff. Write a flavour comparison to blend coriander and mint into a green cooler with steps to blanch herbs briefly to lock colour, then strain for guests who dislike bits, with a Jain-friendly option, no onion, garlic or honey. One caution: herb drinks darken within hours.
+I want cardamom coffee cooler at home, completely alcohol-free, built on cold coffee, cardamom syrup, milk and ice. Cover infusing cardamom into syrup rather than gritty powder, timings, glass size and chilling time. Include a lower-sweetness version briefly.
 
-### 141. Alcohol-Free Banana Date Shake For Content Creators
+### 136. Cinnamon Cold Brew Coffee
 
-Plan a banana date shake for content creators at a photo shoot break. Design a hosting plan to sweeten a banana shake only with dates, showing ways to freeze banana pieces for thickness and blend dates with warm milk first, with leftover storage notes included. Worth knowing: overripe banana dominates every other flavour.
+Beginner version of cinnamon cold brew coffee, please, using coffee cold-brewed with cinnamon, milk and jaggery. Plain-language steps, cold-brewing overnight and straining cleanly, and the mistake most people make here. Mention equipment alternatives for small kitchens.
 
-### 142. Chikoo Shake: Charity Volunteers Version
+### 137. Cocoa and Chilli Cold Drink
 
-Fresh chikoo shake, colourful and alcohol-free, suits donation volunteers at a charity drive. Assemble a recipe notes to turn chikoo into a caramel-like shake: first remove every seed before blending, next chill the fruit for a thicker shake, with a photo-ready presentation finish. Final line: chikoo sweetness needs no extra sugar.
+Evening cocoa and chilli cold drink using cocoa, milk, cinnamon, a pinch of chilli and jaggery. Serving ritual, adding chilli warmth that appears at the finish, snack pairing alongside. Suggest a snack that pairs well.
 
-### 143. Fresh Sitaphal Shake For Diwali Party
+### 138. Barley Water with Lemon
 
-After the meal, with festival guests coming for a Diwali party, try a sitaphal shake. Work out a recipe card to deseed sitaphal for a creamy shake: press pulp through a sieve patiently; keep added milk minimal for richness, with fruit from [your local market]. Plainly: sitaphal seeds must never be blended.
+Create an alcohol-free recipe for barley water with lemon using pearl barley simmered, lemon, mint and a little sugar. Explain straining barley water silky and serving cold, with quantities for two tall glasses and a garnish idea. Include preparation time and difficulty level.
 
-### 144. Tender Coconut Lime Cooler Guide For Sangeet Evening
+### 139. Rice Water Cooler with Cardamom
 
-The tender coconut lime cooler I have in mind fits wedding guests at a sangeet evening. Compose a checklist to lift tender coconut water with lime, covering how to scrape soft malai into ribbons and serve in the shell when possible, in [glass size you own] glasses. Add that coconut water sours quickly once opened.
+Quick ten-minute rice water cooler with cardamom with rice cooking water, cardamom, jaggery and lemon. Shortcut preparation, using fresh rice water safely and promptly, and what not to skip. Add ice guidance and a final taste adjustment.
 
-### 145. Kids Birthday Special: Sugarcane Mint Cooler
+### 140. Sabja and Mint Lemonade
 
-In the garden, guests like young children notice a thoughtful sugarcane mint cooler at a kids birthday party. Build a menu list to freshen sugarcane juice with mint and lime with steps to strain juice immediately after extraction, then drink it fresh rather than storing, with garnish from [herbs you can buy]. Mention that sugarcane juice ferments within hours.
+Cafe-style sabja and mint lemonade using soaked sabja, lemon, mint, jaggery and soda: one-line menu description, distributing sabja evenly through the glass, and consistency tips for every glass. Add a make-ahead option where possible.
 
-### 146. Easy Grape Mint Cooler For Jain Family Dinner
 
-At the cafe, start a Jain family dinner with a grape mint cooler for a Jain family. Create a step guide to press black grapes into a mint cooler: crush grapes without breaking bitter seeds; chill deeply for a deep ruby colour, for [number of guests]. Close with this: grape skins add pleasant tannin-like grip.
+## Frozen slush, granita and gola (ids 141–164, unchanged)
 
-### 147. Plum Cooler For Office Lunch
+### 141. Frozen Mango Slush with Mint
 
-A chilled plum cooler belongs at an office lunch with an office team. Shape a notes page to cook plums into a tart-sweet cooler base: first simmer until skins release colour, next strain and chill the base overnight, with a reduced-sugar version alongside. Remember: plum tartness varies by ripeness.
+Quick ten-minute frozen mango slush with mint with mango pulp, lime, mint and crushed ice blended thick. Shortcut preparation, blending to a slush that holds a straw upright, and what not to skip. Warn about the easiest mistake to avoid.
 
-### 148. Cafe Weekend Menu: Pear Vanilla Cooler Ideas
+### 142. Watermelon Granita with Basil
 
-Tomorrow, for a weekend cafe menu, cafe customers would enjoy a pear vanilla cooler. Compile a comparison table to pair soft pear with gentle vanilla: poach firm pears until just tender; use vanilla sparingly so pear leads, as one large jug plus a single-glass version. Note that pear browns fast once cut.
+Teach a teenager to make watermelon granita with basil with watermelon juice frozen and scraped with basil syrup. Safe steps, scraping granita crystals every half hour, and a cleanup-friendly method. Mention how long leftovers keep refrigerated.
 
-### 149. Alcohol-Free Apple Cinnamon Cooler For Parents At Home
+### 143. Coconut and Lime Sorbet Drink
 
-This weekend, make a relaxed family lunch memorable for my parents with an apple cinnamon cooler. Plan a tips sheet to spice apple juice with warm cinnamon: simmer a cinnamon stick, then remove it; serve chilled with an apple fan garnish, for [number of guests]. Keep in mind: ground cinnamon turns gritty in cold drinks.
+Weekend project: coconut and lime sorbet drink from coconut water, lime, mint and shaved ice, alcohol-free. Equipment needed, shaving ice fine enough to sip through a wide straw, and how leftovers keep overnight. Explain scaling for a larger group.
 
-### 150. Cranberry Orange Sparkler: Elderly Neighbours Version
+### 144. Pineapple and Ginger Slush
 
-Cranberry orange sparkler says welcome to elderly neighbours at an evening visit. Lay out a serving plan to sharpen orange juice with cranberry tartness with steps to layer cranberry over orange for colour, then top with soda for a festive sparkle, within [budget per glass]. One caution: cranberry juice blends are often pre-sweetened.
+Festive pineapple and ginger slush built on pineapple, ginger syrup, lime and ice, zero alcohol. Colour and garnish ideas, keeping ginger heat present in frozen form, batching for twelve guests. Give storage advice for unused base.
 
-### 151. Fresh Passion Fruit Mint Cooler For Small Shop Owners
+### 145. Kokum Ice Gola Cooler
 
-Outdoors, at a staff refreshment break, a passion fruit mint cooler gives small shop owners a real choice. Develop a shopping list to stretch pricey passion fruit with mint soda: strain half the seeds, keep some for looks; sweeten lightly to keep its perfume, for [number of guests]. Worth knowing: passion fruit aroma fades after mixing.
+Quick ten-minute kokum ice gola cooler with kokum syrup poured over shaved ice with cumin and salt. Shortcut preparation, packing shaved ice so syrup reaches the centre, and what not to skip. Include a child-friendly mild version.
 
-### 152. Dragon Fruit Lime Cooler Guide For First-Time Hosts
+### 146. Kala Khatta Gola, Alcohol-Free
 
-Serve a dragon fruit lime cooler to first-time hosts at a housewarming dinner. Prepare a batch template to give mild dragon fruit a lime backbone: first blend pink flesh for dramatic colour, next add mint to wake up the flavour, without any caffeine at all. Final line: dragon fruit alone tastes very mild.
+Develop kala khatta gola, alcohol-free from jamun syrup, lemon, black salt and shaved ice, no alcohol anywhere. Specify per-glass quantities, describe making jamun syrup thick enough to coat ice, and suggest a seasonal swap. Include a Jain-friendly adaptation note.
 
-### 153. College Students Special: Muskmelon Cooler
+### 147. Rose Milk Ice Gola
 
-Seasonal muskmelon cooler, simple and fresh, works for college students at a hostel celebration. Arrange a flavour outline to blend muskmelon into a fragrant summer cooler: chill melon before blending for thickness; add a salt pinch to sharpen sweetness, with quantities in both ml and cups. Plainly: melon juice separates if left standing.
+Method for rose milk ice gola, please: rose syrup, chilled milk and shaved ice. Chilling time, pouring milk slowly so layers stay distinct, leftover storage limits and refreshing it later. Suggest a garnish from ingredients already listed.
 
-### 154. Easy Papaya Lime Cooler For Remote Workers
+### 148. Orange and Carrot Ice Slush
 
-Before dinner, I am hosting remote workers for a work-from-home afternoon and want a papaya lime cooler. Offer a prep schedule to brighten papaya with lime and mint, covering how to use fully ripe papaya for sweetness and strain if the texture feels heavy, extra fizzy, poured at the table. Add that lime rescues papaya from blandness.
+Beginner version of orange and carrot ice slush, please, using orange and carrot juices frozen into slush with ginger. Plain-language steps, freezing juice in trays for faster blending, and the mistake most people make here.
 
-### 155. Anjeer Milk Cooler For Family Sunday
+### 149. Blue Pea and Lemon Granita
 
-An anjeer milk cooler could lift a Sunday gathering for the whole family. Sketch a costing budget to soak dried figs into a rich milk cooler with steps to blend soaked figs with chilled milk, then top with chopped nuts if guests allow, with a seasonal fruit swap included. Mention that fig seeds add a pleasant crunch.
+Turn blue pea tea granita with lemon syrup into blue pea and lemon granita for family lunch. Add a shopping list, adding lemon at serving for colour change, and whether to serve now or chill ahead. Describe texture: fizzy, creamy or clear.
 
-### 156. Coaching Students: Badam Milk Cooler Ideas
+### 150. Strawberry and Mint Frozen Cooler
 
-This time, for coaching-centre students, a badam milk cooler feels festive and alcohol-free. Put together a presentation guide to make almond milk cooler with saffron, showing ways to soak and peel almonds for smoothness and warm spices gently, then chill fully, with ice from [ice you have at home]. Close with this: saffron colour deepens while resting.
+Evening strawberry and mint frozen cooler using strawberries, mint, lemon and ice blended thick. Serving ritual, using frozen berries to reduce dilution, snack pairing alongside. Warn about the easiest mistake to avoid.
 
-### 157. Alcohol-Free Thandai Style Cooler For Train Travellers
+### 151. Kiwi and Green Apple Slush
 
-Next gathering, when travellers gather for a long train journey, a thandai style cooler keeps everyone included. Frame a variation list to grind thandai spices into a festive milk cooler: first soak nuts and seeds before grinding, next strain for a smooth, elegant sip, in under 15 minutes. Remember: rose and pepper should stay in balance.
+Teach a teenager to make kiwi and green apple slush with kiwi, green apple, mint, lime and ice. Safe steps, keeping green colour bright with lime, and a cleanup-friendly method. Flag any allergen guests should know about.
 
-### 158. Kesar Pista Milk Cooler: Teen Birthday Version
+### 152. Peach and Basil Granita
 
-Kesar pista milk cooler is my pick for a birthday at home with parents of teenagers. Map out a storage notes to infuse milk with saffron and pistachio: bloom saffron in warm milk first; garnish with slivered pista on top, using only [equipment you already own]. Note that pista garnish softens if added early.
+Cafe-style peach and basil granita using peach puree and basil syrup frozen and scraped: one-line menu description, infusing basil into syrup before freezing, and consistency tips for every glass. Describe the colour and aroma to expect.
 
-### 159. Fresh Masala Soda For Freelancer Social
+### 153. Hibiscus Berry Slush
 
-At the party, I want a masala soda that suits freelancers at a co-working social. Draft a garnish ideas list to build masala soda with a proper spice kick, covering how to mix spice powder into lemon juice first and pour soda fast for maximum fizz, with an allergy-friendly swap included. Keep in mind: spice powder clumps in plain soda.
+Weekend project: hibiscus berry slush from hibiscus tea, berry juice, lime and ice, alcohol-free. Equipment needed, freezing hibiscus tea into cubes for blending, and how leftovers keep overnight. Give a jug quantity alongside single glasses.
 
-### 160. Nimbu Soda Variations Guide For Workshop Guests
+### 154. Cucumber and Mint Ice Cooler
 
-Serving a nimbu soda variations at a confidence-building workshop would please job seekers. Write a tasting notes page to vary nimbu soda with herbs and spices with steps to try mint, cumin or black salt twists, then keep lemon juice fresh, never bottled, using frozen fruit when fresh is unavailable. One caution: bottled lemon tastes noticeably flat.
+Teach a teenager to make cucumber and mint ice cooler with cucumber juice frozen into cubes, mint and soda. Safe steps, using cucumber ice cubes instead of plain ice, and a cleanup-friendly method.
 
-### 161. Society Volunteers Special: Herb Infused Syrup
+### 155. Coffee Granita with Milk
 
-Think herb infused syrup, made fresh for housing society volunteers at a community meeting. Design a party menu to infuse syrup with herbs for instant flavour, showing ways to steep herbs off heat to avoid bitterness and strain and refrigerate in labelled bottles, as a still version without soda. Worth knowing: infused syrups spoil faster than plain.
+Make coffee granita with milk taste grown-up, not sweetened juice, using strong coffee frozen, scraped and topped with milk. Balance acid, sweetness and dilution, and cover scraping coffee granita to fine crystals. Note glass size and serving temperature too.
 
-### 162. Easy Fruit Puree Ice Cube For Seller Meetup
+### 156. Mango and Coconut Ice Blend
 
-On a warm day, a seller meetup calls for a fruit puree ice cube that online sellers will love. Assemble a quick guide to freeze fruit puree into flavour cubes: first freeze puree in silicone trays overnight, next drop cubes into soda for gradual flavour, with sweetness adjusted to [guest preference]. Final line: puree cubes melt slower than juice.
+Compose mango and coconut ice blend for hot weather from mango, coconut milk, lime and crushed ice. Two-glass and jug quantities, balancing creaminess with lime in frozen drinks, plus the aroma to aim for. Mention equipment alternatives for small kitchens.
 
-### 163. Gentle Herb Muddling Guide For Restaurant Staff
+### 157. Lychee and Rose Slush
 
-After the meal, restaurant staff deserve something special at a pre-service tasting, starting with a gentle herb muddling guide. Work out a prep checklist to muddle herbs without shredding them bitter: press and twist rather than pounding; add herbs before ice for better contact, for serving outdoors in [your city] heat. Plainly: shredded mint turns drinks murky.
+Recipe card please for lychee and rose slush: lychee, rose water, lemon and ice. Include mixing order, keeping lychee flavour clear when frozen, and a less-sweet adjustment to taste first. Add a seasonal ingredient swap.
 
-### 164. School Teachers: Shaking Versus Stirring Guide Ideas
+### 158. Pomegranate and Mint Granita
 
-Before guests arrive, picture a staff-room celebration: school teachers, good food, and a shaking versus stirring guide. Compose a serving steps list to choose shaking or stirring for each drink, covering how to shake citrus drinks for aeration and stir delicate layered drinks gently, for [number of guests]. Add that shaking soda drinks kills their fizz.
+House version of pomegranate and mint granita around pomegranate juice, mint syrup and lemon, frozen and scraped. One-sentence flavour goal, balancing pomegranate tannins in granita form, two sweetness variations at the end. Include preparation time and difficulty level.
 
-### 165. Alcohol-Free Glass Rimming Guide For Clinic Staff
+### 159. Tamarind and Date Slush
 
-A good glass rimming guide can anchor a busy clinic day for clinic front-desk staff. Build a flavour comparison to rim glasses with salt, sugar or spice: moisten rims with a citrus wedge; dip and twist on a flat plate, for [number of guests]. Mention that wet rims drip and look messy.
+Method for tamarind and date slush, please: tamarind, date paste, cumin, mint and ice. Chilling time, blending date paste smooth in a frozen drink, leftover storage limits and refreshing it later. Warn about the easiest mistake to avoid.
 
-### 166. Dehydrated Citrus Garnish: Content Creators Version
+### 160. Bel Sherbet Slush
 
-Plan a dehydrated citrus garnish for content creators at a photo shoot break. Create a hosting plan to dry citrus wheels for elegant garnish, showing ways to slice thinly and dry on low heat and store wheels airtight away from moisture, with leftover storage notes included. Close with this: thick slices stay leathery, not crisp.
+Restaurant-quality bel sherbet slush at home from bel pulp, cardamom, lemon and crushed ice. Precise quantities, thinning bel pulp enough to blend frozen, plating-style presentation in the glass. Add a make-ahead option where possible.
 
-### 167. Fresh Cafe Mocktail Costing Guide For Charity Volunteers
+### 161. Aam Panna Ice Cubes in Soda
 
-Fresh cafe mocktail costing guide, colourful and alcohol-free, suits donation volunteers at a charity drive. Shape a recipe notes to cost a mocktail menu for a small cafe: first price garnish and ice, not only juice, next track wastage from fresh fruit daily, with a photo-ready presentation finish. Remember: cheap-looking drinks still carry labour cost.
+Budget aam panna ice cubes in soda from market ingredients: aam panna frozen into cubes, soda and mint. Cost-saving swaps, freezing concentrate cubes for instant coolers, without losing character. Explain scaling for a larger group.
 
-### 168. Fresh Juice Storage Guide Guide For Diwali Party
+### 162. Fruit Juice Ice Cubes for Lemonade
 
-Tomorrow, with festival guests coming for a Diwali party, try a fresh juice storage guide. Compile a recipe card to store fresh juice safely for service: fill bottles to the brim to limit air; label every bottle with time made, with fruit from [your local market]. Note that fresh juice flavour drops within a day.
+Festive fruit juice ice cubes for lemonade built on mixed fruit juices frozen in trays, lemonade and mint, zero alcohol. Colour and garnish ideas, choosing juice colours that look good melting, batching for twelve guests. Explain serving order among other drinks.
 
-### 169. Sangeet Evening Special: Ice Hygiene Guide
+### 163. Layered Frozen Sunset Cooler
 
-The ice hygiene guide I have in mind fits wedding guests at a sangeet evening. Plan a checklist to keep drink ice clean and safe, covering how to use a scoop, never hands or glasses and store ice away from raw food, in [glass size you own] glasses. Keep in mind: ice is food and needs the same care.
+Design layered frozen sunset cooler around mango slush layered with kokum slush and mint as a zero-alcohol refresher. Give millilitre amounts, then explain layering two slushes without mixing before serving. Note cost per glass roughly.
 
-### 170. Easy Allergy Labelling Guide For Kids Birthday
+### 164. Mint and Lime Ice Gola
 
-At home, guests like young children notice a thoughtful allergy labelling guide at a kids birthday party. Lay out a menu list to label drinks for common allergies clearly: list nuts, dairy and seeds on menus; keep separate blenders where possible, for [number of guests]. One caution: hidden nut garnish is a real risk.
+Put mint and lime ice gola on a dinner menu, alcohol-free, centred on mint syrup, lime, black salt and shaved ice. Presentation notes, making mint syrup bright green without colouring, and a matching food pairing. Note glass size and serving temperature too.
 
-### 171. Reduced Sugar Drink Menu For Jain Family Dinner
 
-Outdoors, start a Jain family dinner with a reduced sugar drink menu for a Jain family. Develop a step guide to build a reduced-sugar menu guests enjoy, showing ways to offer half-sweet versions of bestsellers and use acidity and herbs for interest, with a costing note for [number of servings]. Worth knowing: removing sugar exposes weak fruit flavour.
+## Jain-friendly savoury and fruit coolers (ids 165–192, unchanged)
 
-### 172. Office Lunch: Homemade Electrolyte Cooler Ideas
+### 165. Jain Jaljeera without Onion or Garlic
 
-A chilled homemade electrolyte cooler belongs at an office lunch with an office team. Prepare a notes page to mix salt, citrus and coconut water coolers: first keep salt modest and taste carefully, next serve after outdoor activity in heat, with a reduced-sugar version alongside. Final line: very salty drinks discourage drinking enough.
+Quick ten-minute Jain jaljeera without onion or garlic with tamarind, mint, coriander, roasted cumin and black salt in water. Shortcut preparation, keeping full flavour with no onion, garlic or honey, and what not to skip. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice.
 
-### 173. Alcohol-Free Fasting Day Drink For Cafe Weekend Menu
+### 166. Jain Masala Chaas
 
-After lunch, for a weekend cafe menu, cafe customers would enjoy a fasting day drink. Arrange a comparison table to plan drinks for guests observing a fast: ask each guest what their fast allows; keep options simple and clearly labelled, as one large jug plus a single-glass version. Plainly: fasting rules differ between families.
+Evening Jain masala chaas using buttermilk, roasted cumin, black salt, mint and coriander. Serving ritual, seasoning chaas without garlic or onion powder, snack pairing alongside. Jain version explicit: exclude onion, garlic and honey throughout. Suggest ice-free serving for elders.
 
-### 174. Celebration Drink for Expectant Guests: Parents At Home Version
+### 167. Jain Sol Kadhi Style Cooler
 
-Before dinner, make a relaxed family lunch memorable for my parents with a celebration drink for expectant guests. Offer a tips sheet to make expectant guests feel fully included, covering how to use pasteurised juices and washed fruit and avoid raw sprouted garnishes entirely, at a mild spice level for everyone. Add that always ask about personal preferences first.
+Evening Jain sol kadhi style cooler using kokum, coconut milk, cumin and curry leaves. Serving ritual, tempering in a little oil or serving untempered for stricter practice, snack pairing alongside. Jain-safe preparation: no onion, garlic or honey anywhere. Add presentation tips for photographs.
 
-### 175. Fresh Gentle Low-acid Cooler For Elderly Neighbours
+### 168. Jain Sattu Sharbat
 
-Gentle low-acid cooler says welcome to elderly neighbours at an evening visit. Sketch a serving plan to soften acidity for elderly guests with steps to choose melon, coconut and milk bases, then serve smaller glasses, refilled often, within [budget per glass]. Mention that very cold drinks can bother sensitive teeth.
+Festive Jain sattu sharbat built on roasted gram flour, lemon, cumin, black salt and water, zero alcohol. Colour and garnish ideas, whisking sattu smooth with no onion garnish, batching for twelve guests. Label Jain-friendly only with onion, garlic and honey fully excluded.
 
-### 176. Fresh Mango Mint Cooler For First-Time Hosts
+### 169. Jain Neer Mor
 
-Mango mint cooler is my pick for a housewarming dinner with first-time hosts. Arrange a quick guide to pair Alphonso-style mango with fresh mint: first blend mango pulp until completely smooth, next fold in mint at the end, not blended, with a seasonal fruit swap included. Keep in mind: mango pulp thickness changes dilution needs.
+Method for Jain neer mor, please: thin buttermilk, curry leaves, mustard, asafoetida and coriander. Chilling time, checking asafoetida and tempering against guest practice, leftover storage limits and refreshing it later. Jain version explicit: exclude onion, garlic and honey throughout. Mention how long leftovers keep refrigerated.
 
-### 177. Guava and Chilli Cooler Guide For College Students
+### 170. Jain Cucumber Cooler
 
-For once, I want a guava and chilli cooler that suits college students at a hostel celebration. Offer a prep checklist to add gentle chilli warmth to guava juice: rim glasses with chilli salt lightly; keep a plain rim option for mild palates, with ice from [ice you have at home]. One caution: chilli heat builds sip after sip.
+Budget Jain cucumber cooler from market ingredients: cucumber, mint, lemon, black salt and soda. Cost-saving swaps, salting cucumber lightly and serving immediately, without losing character. Label Jain-friendly only with onion, garlic and honey fully excluded. Include a lower-sweetness version briefly.
 
-### 178. Remote Workers Special: Lychee Rose Cooler
+### 171. Jain Raw Mango Panna
 
-Serving a lychee rose cooler at a work-from-home afternoon would please remote workers. Sketch a serving steps list to match delicate lychee with a whisper of rose, covering how to use lychee syrup sparingly for sweetness and float one whole lychee as garnish, in under 15 minutes. Worth knowing: rose overpowers lychee very easily.
+Restaurant-quality Jain raw mango panna at home from raw mango, mint, roasted cumin, black salt and jaggery. Precise quantities, using jaggery instead of honey for sweetness, plating-style presentation in the glass. Jain-safe preparation: no onion, garlic or honey anywhere. Give storage advice for unused base.
 
-### 179. Easy Pomegranate Mint Sparkler For Family Sunday
+### 172. Jain Kokum Sharbat
 
-Think pomegranate mint sparkler, made fresh for the whole family at a Sunday gathering. Put together a flavour comparison to turn pomegranate juice into a jewel-red sparkler with steps to press seeds gently to avoid bitter pith, then add mint sprigs without crushing them, using only [equipment you already own]. Final line: pomegranate stains clothes and counters.
+Teach a teenager to make Jain kokum sharbat with kokum extract, cumin, black salt, mint and water. Safe steps, sweetening with sugar or jaggery, never honey, and a cleanup-friendly method. Jain version explicit: exclude onion, garlic and honey throughout. Include a child-friendly mild version.
 
-### 180. Kiwi Cucumber Cooler For Coaching Students
+### 173. Jain Mint Lemonade
 
-After the meal, a study break calls for a kiwi cucumber cooler that coaching-centre students will love. Frame a hosting plan to blend kiwi tartness with cool cucumber, showing ways to peel kiwi fully to avoid fuzzy bits and strain tiny seeds if texture bothers guests, with an allergy-friendly swap included. Plainly: kiwi enzymes can thin dairy drinks.
+Design Jain mint lemonade around mint, lemon, black salt, roasted cumin and soda as a zero-alcohol refresher. Give millilitre amounts, then explain bruising mint gently for aroma without bitterness before serving. Jain-safe preparation: no onion, garlic or honey anywhere. Add presentation tips for photographs.
 
-### 181. Train Travellers: Peach and Herb Cooler Ideas
+### 174. Jain Watermelon Cooler
 
-Before guests arrive, travellers deserve something special at a long train journey, starting with a peach and herb cooler. Map out a recipe notes to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, for [number of guests]. Add that underripe peaches taste flat and sour.
+Method for Jain watermelon cooler, please: watermelon, mint, lime and a pinch of black salt. Chilling time, serving watermelon drinks fresh, not stored long, leftover storage limits and refreshing it later. Jain-safe preparation: no onion, garlic or honey anywhere. Mention equipment alternatives for small kitchens.
 
-### 182. Alcohol-Free Hibiscus Berry Cooler For Teen Birthday
+### 175. Jain Pineapple Mint Cooler
 
-In the garden, picture a birthday at home: parents of teenagers, good food, and a hibiscus berry cooler. Draft a recipe card to brew hibiscus into a tart ruby cooler: steep dried flowers off the boil; sweeten after straining, tasting as you go, as a still version without soda. Mention that hibiscus tartness surprises first-time drinkers.
+Quick ten-minute Jain pineapple mint cooler with pineapple, mint, lime and soda. Shortcut preparation, choosing ripe pineapple to limit added sugar, and what not to skip. Jain version explicit: exclude onion, garlic and honey throughout. Add a seasonal ingredient swap.
 
-### 183. Tamarind and Date Cooler: Freelancer Social Version
+### 176. Jain Orange and Mint Soda
 
-A good tamarind and date cooler can anchor a co-working social for freelancers. Write a checklist to sweeten tamarind naturally with dates, covering how to soak dates until they blend smoothly and strain fibres for a silky finish, with sweetness adjusted to [guest preference]. Close with this: date sweetness deepens as it chills.
+Evening Jain orange and mint soda using orange juice, mint, lemon and sparkling water. Serving ritual, tearing mint at serving for fragrance, snack pairing alongside. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice. Describe the colour and aroma to expect.
 
-### 184. Fresh Bel Sherbet For Workshop Guests
+### 177. Jain Rose Sabja Sharbat
 
-Plan a bel sherbet for job seekers at a confidence-building workshop. Design a menu list to make bel sherbet with its earthy sweetness with steps to scoop pulp away from seeds carefully, then strain twice for a smooth sherbet, for serving outdoors in [your city] heat. Remember: bel pulp thickens quickly in the fridge.
+Elder-friendly Jain rose sabja sharbat using rose syrup, sabja seeds, lemon and chilled water, gentle and alcohol-free. Mild seasoning, soaking sabja until fully swollen, small-glass serving suggestion. No onion, garlic or honey; keep garnishes separate for Jain guests. Explain serving order among other drinks.
 
-### 185. Khus Cooler Guide For Society Volunteers
+### 178. Jain Bel Sherbet
 
-Fresh khus cooler, colourful and alcohol-free, suits housing society volunteers at a community meeting. Assemble a step guide to use khus syrup for a green summer cooler, showing ways to dilute syrup well so perfume stays gentle and serve over plenty of crushed ice, for [number of guests]. Note that khus syrup is intensely sweet.
+Picnic-flask Jain bel sherbet made with bel pulp, cardamom, lemon and chilled water. What mixes at home, what waits until arrival, straining bel pulp completely smooth, safe cooling. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice. Note cost per glass roughly.
 
-### 186. Seller Meetup Special: Sattu Cooler
+### 179. Jain Jamun Cooler
 
-This weekend, with online sellers coming for a seller meetup, try a sattu cooler. Work out a notes page to whisk roasted gram sattu into a filling cooler: add lemon and roasted cumin for brightness; offer a Jain version with no onion, for [number of guests]. Keep in mind: sattu settles, so stir before serving.
+Weekend project: Jain jamun cooler from jamun pulp, mint, lemon, black salt and soda, alcohol-free. Equipment needed, balancing jamun astringency with lemon, and how leftovers keep overnight. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice. Include preparation time and difficulty level.
 
-### 187. Easy Sol Kadhi Style Cooler For Restaurant Staff
+### 180. Jain Amla Cooler
 
-The sol kadhi style cooler I have in mind fits restaurant staff at a pre-service tasting. Compose a comparison table to blend coconut milk with kokum for sol kadhi style: keep it Jain-friendly with no garlic; serve chilled in small glasses, with leftover storage notes included. One caution: coconut milk splits if boiled hard.
+Recipe card please for Jain amla cooler: amla juice, mint, cumin, black salt and jaggery syrup. Include mixing order, softening amla sharpness without honey, and a less-sweet adjustment to taste first. Jain-safe preparation: no onion, garlic or honey anywhere. Give a jug quantity alongside single glasses.
 
-### 188. Tomato Basil Cooler For School Teachers
+### 181. Jain Tender Coconut Cooler
 
-Outdoors, guests like school teachers notice a thoughtful tomato basil cooler at a staff-room celebration. Build a tips sheet to make a savoury tomato cooler without onion, covering how to use ripe tomatoes and a celery-salt pinch and add basil oil drops on top, with a photo-ready presentation finish. Worth knowing: underripe tomatoes taste thin and sharp.
+Beginner version of Jain tender coconut cooler, please, using tender coconut water, lime, mint and malai. Plain-language steps, keeping the drink simple for fasting-day guests who accept it, and the mistake most people make here. Label Jain-friendly only with onion, garlic and honey fully excluded.
 
-### 189. Clinic Staff: Beetroot Apple Cooler Ideas
+### 182. Jain Guava Cooler without Chilli Rim
 
-In summer, start a busy clinic day with a beetroot apple cooler for clinic front-desk staff. Create a serving plan to balance earthy beetroot with sweet apple with steps to juice apple last to slow browning, then add lemon to keep the colour bright, with fruit from [your local market]. Final line: beetroot colour stains hands and boards.
+Turn guava juice, mint, lemon and soda into Jain guava cooler without chilli rim for family lunch. Add a shopping list, offering chilli salt separately for non-Jain guests, and whether to serve now or chill ahead. Jain version explicit: exclude onion, garlic and honey throughout.
 
-### 190. Alcohol-Free Green Herb Cooler For Content Creators
+### 183. Jain Mango Mint Cooler
 
-A chilled green herb cooler belongs at a photo shoot break with content creators. Shape a shopping list to blend coriander and mint into a green cooler, showing ways to blanch herbs briefly to lock colour and strain for guests who dislike bits, in [glass size you own] glasses. Plainly: herb drinks darken within hours.
+Evening Jain mango mint cooler using mango pulp, mint, lime and soda. Serving ritual, diluting mango pulp so mint stays noticeable, snack pairing alongside. Label Jain-friendly only with onion, garlic and honey fully excluded. Add ice guidance and a final taste adjustment.
 
-### 191. Banana Date Shake: Charity Volunteers Version
+### 184. Jain Hibiscus Cooler
 
-Before dinner, for a charity drive, donation volunteers would enjoy a banana date shake. Compile a batch template to sweeten a banana shake only with dates: first freeze banana pieces for thickness, next blend dates with warm milk first, with garnish from [herbs you can buy]. Add that overripe banana dominates every other flavour.
+Quick ten-minute Jain hibiscus cooler with hibiscus tea, mint, lemon and jaggery syrup. Shortcut preparation, using jaggery syrup instead of honey, and what not to skip. Omit onion, garlic and honey; ask about stricter Jain practice. Suggest ice-free serving for elders.
 
-### 192. Fresh Chikoo Shake For Diwali Party
+### 185. Jain Fennel Seed Cooler
 
-On Sunday, make a Diwali party memorable for festival guests with a chikoo shake. Plan a flavour outline to turn chikoo into a caramel-like shake: remove every seed before blending; chill the fruit for a thicker shake, with a costing note for [number of servings]. Mention that chikoo sweetness needs no extra sugar.
+Cafe-style Jain fennel seed cooler using fennel water, lemon, mint and a little sugar: one-line menu description, soaking fennel overnight and straining well, and consistency tips for every glass. Omit onion, garlic and honey; ask about stricter Jain practice. Describe texture: fizzy, creamy or clear.
 
-### 193. Sitaphal Shake Guide For Sangeet Evening
+### 186. Jain Coriander Seed Sharbat
 
-Sitaphal shake says welcome to wedding guests at a sangeet evening. Lay out a prep schedule to deseed sitaphal for a creamy shake, covering how to press pulp through a sieve patiently and keep added milk minimal for richness, with a reduced-sugar version alongside. Close with this: sitaphal seeds must never be blended.
+House version of Jain coriander seed sharbat around roasted coriander seed infusion, jaggery and lemon. One-sentence flavour goal, toasting seeds for a citrusy, cooling note, two sweetness variations at the end. Jain-safe preparation: no onion, garlic or honey anywhere. Suggest a garnish from ingredients already listed.
 
-### 194. Kids Birthday Special: Tender Coconut Lime Cooler
+### 187. Jain Buttermilk with Cumin
 
-Next gathering, at a kids birthday party, a tender coconut lime cooler gives young children a real choice. Develop a costing budget to lift tender coconut water with lime with steps to scrape soft malai into ribbons, then serve in the shell when possible, as one large jug plus a single-glass version. Remember: coconut water sours quickly once opened.
+Put Jain buttermilk with cumin on a dinner menu, alcohol-free, centred on buttermilk, roasted cumin, black salt and coriander. Presentation notes, whisking buttermilk frothy and thin, and a matching food pairing. Jain-safe preparation: no onion, garlic or honey anywhere. Include a child-friendly mild version.
 
-### 195. Easy Sugarcane Mint Cooler For Jain Family Dinner
+### 188. Jain Coconut Water and Lime Cooler
 
-Serve a sugarcane mint cooler to a Jain family at a Jain family dinner. Prepare a presentation guide to freshen sugarcane juice with mint and lime, showing ways to strain juice immediately after extraction and drink it fresh rather than storing, at a mild spice level for everyone. Note that sugarcane juice ferments within hours.
+Teach a teenager to make Jain coconut water and lime cooler with coconut water, lime, mint and sabja. Safe steps, adding sabja for texture without heaviness, and a cleanup-friendly method. Jain-safe preparation: no onion, garlic or honey anywhere. Note glass size and serving temperature too.
 
-### 196. Grape Mint Cooler For Office Lunch
+### 189. Jain Phalsa Sharbat
 
-Seasonal grape mint cooler, simple and fresh, works for an office team at an office lunch. Arrange a variation list to press black grapes into a mint cooler: first crush grapes without breaking bitter seeds, next chill deeply for a deep ruby colour, within [budget per glass]. Keep in mind: grape skins add pleasant tannin-like grip.
+Beginner version of Jain phalsa sharbat, please, using phalsa berries, black salt, mint, lemon and soda. Plain-language steps, crushing phalsa and straining seeds, and the mistake most people make here. Jain-safe preparation: no onion, garlic or honey anywhere. Add ice guidance and a final taste adjustment.
 
-### 197. Cafe Weekend Menu: Plum Cooler Ideas
+### 190. Jain Tamarind Date Cooler
 
-For once, I am hosting cafe customers for a weekend cafe menu and want a plum cooler. Offer a storage notes to cook plums into a tart-sweet cooler base: simmer until skins release colour; strain and chill the base overnight, made ahead for [serving time]. One caution: plum tartness varies by ripeness.
+Picnic-flask Jain tamarind date cooler made with tamarind, date paste, cumin and mint. What mixes at home, what waits until arrival, using dates as the only sweetener, safe cooling. Jain version explicit: exclude onion, garlic and honey throughout. Add a make-ahead option where possible.
 
-### 198. Alcohol-Free Pear Vanilla Cooler For Parents At Home
+### 191. Jain Sugarcane and Lime Cooler
 
-A pear vanilla cooler could lift a relaxed family lunch for my parents. Sketch a garnish ideas list to pair soft pear with gentle vanilla, covering how to poach firm pears until just tender and use vanilla sparingly so pear leads, without any caffeine at all. Worth knowing: pear browns fast once cut.
+Make Jain sugarcane and lime cooler taste grown-up, not sweetened juice, using fresh sugarcane juice, lime and mint. Balance acid, sweetness and dilution, and cover serving cane juice immediately after pressing. Jain-safe preparation: no onion, garlic or honey anywhere. Describe the colour and aroma to expect.
 
-### 199. Apple Cinnamon Cooler: Elderly Neighbours Version
+### 192. Jain Muskmelon Cooler
 
-On a warm day, for elderly neighbours, an apple cinnamon cooler feels festive and alcohol-free. Put together a tasting notes page to spice apple juice with warm cinnamon: simmer a cinnamon stick, then remove it; serve chilled with an apple fan garnish, for [number of guests]. Final line: ground cinnamon turns gritty in cold drinks.
+Elder-friendly Jain muskmelon cooler using muskmelon, mint, lime and a pinch of salt, gentle and alcohol-free. Mild seasoning, blending melon briefly to keep it light, small-glass serving suggestion. Omit onion, garlic and honey; ask about stricter Jain practice. Suggest a garnish from ingredients already listed.
 
-### 200. Fresh Cranberry Orange Sparkler For Small Shop Owners
 
-After the meal, when small shop owners gather for a staff refreshment break, a cranberry orange sparkler keeps everyone included. Frame a party menu to sharpen orange juice with cranberry tartness: layer cranberry over orange for colour; top with soda for a festive sparkle, for [number of guests]. Plainly: cranberry juice blends are often pre-sweetened.
+## Occasion menus and serving plans (ids 193–224, unchanged)
 
-### 201. Passion Fruit Mint Cooler Guide For First-Time Hosts
+### 193. Diwali Evening Mocktail Menu
 
-Passion fruit mint cooler is my pick for a housewarming dinner with first-time hosts. Map out a quick guide to stretch pricey passion fruit with mint soda: first strain half the seeds, keep some for looks, next sweeten lightly to keep its perfume, with a seasonal fruit swap included. Add that passion fruit aroma fades after mixing.
+Design a Diwali evening mocktail menu featuring kokum fizz, rose sabja sharbat and mango mint cooler for guests. Address sequencing sweet and tart drinks through the evening, one Jain-friendly option, bulk buying notes. Give storage advice for unused base.
 
-### 202. College Students Special: Dragon Fruit Lime Cooler
+### 194. Holi Colour Drinks Menu
 
-In the garden, I want a dragon fruit lime cooler that suits college students at a hostel celebration. Draft a prep checklist to give mild dragon fruit a lime backbone: blend pink flesh for dramatic colour; add mint to wake up the flavour, with ice from [ice you have at home]. Mention that dragon fruit alone tastes very mild.
+Varied-needs Holi colour drinks menu built on blue pea lemonade, hibiscus cooler and mint jaljeera. Address matching drink colours to the festival without artificial dye, Jain and low-sugar labelling, guest questions. Suggest a snack that pairs well.
 
-### 203. Easy Muskmelon Cooler For Remote Workers
+### 195. Eid Iftar Refreshment Plan
 
-Serving a muskmelon cooler at a work-from-home afternoon would please remote workers. Write a serving steps list to blend muskmelon into a fragrant summer cooler, covering how to chill melon before blending for thickness and add a salt pinch to sharpen sweetness, in under 15 minutes. Close with this: melon juice separates if left standing.
+Organise Eid Iftar refreshment plan with date tamarind cooler, rose milk and mint lemonade prepared ahead. Detail serving gentle drinks first after fasting, transport needs, serving sequence. Explain scaling for a larger group.
 
-### 204. Papaya Lime Cooler For Family Sunday
+### 196. Christmas Alcohol-Free Drinks Menu
 
-Think papaya lime cooler, made fresh for the whole family at a Sunday gathering. Design a flavour comparison to brighten papaya with lime and mint with steps to use fully ripe papaya for sweetness, then strain if the texture feels heavy, using only [equipment you already own]. Remember: lime rescues papaya from blandness.
+Modest-budget Christmas alcohol-free drinks menu using spiced apple soda, cranberry orange spritz and cinnamon coffee. Cover making festive drinks adults and children share, safe savings, one premium-fruit hero drink. Note caffeine content clearly for guests.
 
-### 205. Coaching Students: Anjeer Milk Cooler Ideas
+### 197. New Year Midnight Toast, Alcohol-Free
 
-Tomorrow, a study break calls for an anjeer milk cooler that coaching-centre students will love. Assemble a hosting plan to soak dried figs into a rich milk cooler, showing ways to blend soaked figs with chilled milk and top with chopped nuts if guests allow, with an allergy-friendly swap included. Note that fig seeds add a pleasant crunch.
+Mixed-age new year midnight toast, alcohol-free around pomegranate sparkler, blue pea lemonade and mint soda in flutes. Cover creating a toast moment without alcohol, child and elder portions, caffeine-free choices. Add a seasonal ingredient swap.
 
-### 206. Alcohol-Free Badam Milk Cooler For Train Travellers
+### 198. Wedding Welcome Drink Counter
 
-This weekend, travellers deserve something special at a long train journey, starting with a badam milk cooler. Work out a recipe notes to make almond milk cooler with saffron: first soak and peel almonds for smoothness, next warm spices gently, then chill fully, using frozen fruit when fresh is unavailable. Keep in mind: saffron colour deepens while resting.
+Community-hall wedding welcome drink counter around aam panna, kokum sharbat and cucumber mint soda in dispensers. Volunteer roles, keeping dispensers cold and refilled during arrivals, large-vessel handling safely. Add presentation tips for photographs.
 
-### 207. Thandai Style Cooler: Teen Birthday Version
+### 199. Sangeet Night Mocktail Bar
 
-At home, picture a birthday at home: parents of teenagers, good food, and a thandai style cooler. Compose a recipe card to grind thandai spices into a festive milk cooler: soak nuts and seeds before grinding; strain for a smooth, elegant sip, as a still version without soda. One caution: rose and pepper should stay in balance.
+Self-serve counter Sangeet night mocktail bar with mango nojito, guava chilli cooler and lychee rose soda. Explain batching bases so service stays fast between dances, sweetness signage, dispenser hygiene. Warn about the easiest mistake to avoid.
 
-### 208. Fresh Kesar Pista Milk Cooler For Freelancer Social
+### 200. Baby Shower Drinks Menu
 
-A good kesar pista milk cooler can anchor a co-working social for freelancers. Build a checklist to infuse milk with saffron and pistachio, covering how to bloom saffron in warm milk first and garnish with slivered pista on top, with sweetness adjusted to [guest preference]. Worth knowing: pista garnish softens if added early.
+Plan a baby shower drinks menu around watermelon basil sparkler, peach soda and rose lemonade. Explain checking ingredients with the guest of honour first, quantities for twenty guests, previous-day timeline. Suggest ice-free serving for elders.
 
-### 209. Masala Soda Guide For Workshop Guests
+### 201. Kids Birthday Party Drinks
 
-Plan a masala soda for job seekers at a confidence-building workshop. Create a menu list to build masala soda with a proper spice kick with steps to mix spice powder into lemon juice first, then pour soda fast for maximum fizz, for serving outdoors in [your city] heat. Final line: spice powder clumps in plain soda.
+Create a kids birthday party drinks with blue pea lemonade, strawberry smash and orange carrot sunrise as core offering. Cover keeping sugar moderate and cups spill-safe, serving order, keeping drinks cold. Include a Jain-friendly adaptation note.
 
-### 210. Society Volunteers Special: Nimbu Soda Variations
+### 202. Teen Birthday Mocktail Station
 
-Fresh nimbu soda variations, colourful and alcohol-free, suits housing society volunteers at a community meeting. Shape a step guide to vary nimbu soda with herbs and spices, showing ways to try mint, cumin or black salt twists and keep lemon juice fresh, never bottled, for [number of guests]. Plainly: bottled lemon tastes noticeably flat.
+Outdoor teen birthday mocktail station featuring mango mint nojito, kiwi cooler and hibiscus berry fizz. Shade, ice, letting teens garnish their own glasses safely, insect-safe covered jugs. Mention equipment alternatives for small kitchens.
 
-### 211. Easy Herb Infused Syrup For Seller Meetup
+### 203. Office Party Alcohol-Free Menu
 
-Before dinner, with online sellers coming for a seller meetup, try a herb infused syrup. Compile a notes page to infuse syrup with herbs for instant flavour: first steep herbs off heat to avoid bitterness, next strain and refrigerate in labelled bottles, with a Jain-friendly option, no onion, garlic or honey. Add that infused syrups spoil faster than plain.
+Hosting soon: office party alcohol-free menu from jaljeera, cucumber soda and cold coffee for colleagues. Help with offering caffeine-free choices beside coffee, batch sizes, ice planning, fallback drink. Note cost per glass roughly.
 
-### 212. Fruit Puree Ice Cube For Restaurant Staff
+### 204. College Fest Mocktail Stall Menu
 
-The fruit puree ice cube I have in mind fits restaurant staff at a pre-service tasting. Plan a comparison table to freeze fruit puree into flavour cubes: freeze puree in silicone trays overnight; drop cubes into soda for gradual flavour, with leftover storage notes included. Mention that puree cubes melt slower than juice.
+Office-hours college fest mocktail stall menu using kala khatta gola, mint soda and mango slush. Quick service, pricing student-friendly cups and managing queues, no-mess cups and labels. Explain scaling for a larger group.
 
-### 213. School Teachers: Gentle Herb Muddling Guide Ideas
+### 205. Cafe Weekend Specials Board
 
-This time, guests like school teachers notice a thoughtful gentle herb muddling guide at a staff-room celebration. Lay out a tips sheet to muddle herbs without shredding them bitter, covering how to press and twist rather than pounding and add herbs before ice for better contact, with a photo-ready presentation finish. Close with this: shredded mint turns drinks murky.
+Serving plan for cafe weekend specials board using seasonal fruit spritzer, cold brew tonic-style soda and thandai. Explain rotating specials by fruit availability, clear guest labels, refill arrangements. Give storage advice for unused base.
 
-### 214. Alcohol-Free Shaking Versus Stirring Guide For Clinic Staff
+### 206. Restaurant Jain Drinks Menu
 
-Next gathering, start a busy clinic day with a shaking versus stirring guide for clinic front-desk staff. Develop a serving plan to choose shaking or stirring for each drink with steps to shake citrus drinks for aeration, then stir delicate layered drinks gently, with fruit from [your local market]. Remember: shaking soda drinks kills their fizz.
+Self-serve counter restaurant Jain drinks menu with Jain jaljeera, sol kadhi cooler and sattu sharbat listed clearly. Explain labelling Jain options without onion, garlic or honey, sweetness signage, dispenser hygiene. Mention how long leftovers keep refrigerated.
 
-### 215. Glass Rimming Guide: Content Creators Version
+### 207. Monsoon Evening Drinks Plan
 
-A chilled glass rimming guide belongs at a photo shoot break with content creators. Prepare a shopping list to rim glasses with salt, sugar or spice, showing ways to moisten rims with a citrus wedge and dip and twist on a flat plate, in [glass size you own] glasses. Note that wet rims drip and look messy.
+Small-apartment monsoon evening drinks plan from ginger turmeric infusion, masala chai cold brew and corn-season lemonade. Compact preparation, serving warm and cold options as weather shifts, washing-up plan afterwards. Describe the colour and aroma to expect.
 
-### 216. Fresh Dehydrated Citrus Garnish For Charity Volunteers
+### 208. Summer Afternoon Cooler Rotation
 
-At the party, for a charity drive, donation volunteers would enjoy a dehydrated citrus garnish. Arrange a batch template to dry citrus wheels for elegant garnish: first slice thinly and dry on low heat, next store wheels airtight away from moisture, with garnish from [herbs you can buy]. Keep in mind: thick slices stay leathery, not crisp.
+Menu card plus preparation plan: summer afternoon cooler rotation, aam panna, bel sherbet, kokum and neer mor across a week. Include rotating coolers so family does not tire of one flavour, allergen notes, guest-friendly descriptions. Warn about the easiest mistake to avoid.
 
-### 217. Cafe Mocktail Costing Guide Guide For Diwali Party
+### 209. Winter Warm Alcohol-Free Drinks
 
-For once, make a Diwali party memorable for festival guests with a cafe mocktail costing guide. Offer a flavour outline to cost a mocktail menu for a small cafe: price garnish and ice, not only juice; track wastage from fresh fruit daily, with a costing note for [number of servings]. One caution: cheap-looking drinks still carry labour cost.
+Outdoor winter warm alcohol-free drinks featuring spiced apple infusion, turmeric milk and ginger lemon tea. Shade, ice, keeping warm drinks fragrant without excess sweetness, insect-safe covered jugs. Add a seasonal ingredient swap.
 
-### 218. Sangeet Evening Special: Fresh Juice Storage Guide
+### 210. Picnic Flask Drinks Plan
 
-Fresh juice storage guide says welcome to wedding guests at a sangeet evening. Sketch a prep schedule to store fresh juice safely for service, covering how to fill bottles to the brim to limit air and label every bottle with time made, with a reduced-sugar version alongside. Worth knowing: fresh juice flavour drops within a day.
+Menu card plus preparation plan: picnic flask drinks plan, lemonade base, mint soda and fruit juice ice cubes. Include packing bases and soda separately for freshness, allergen notes, guest-friendly descriptions. Include a lower-sweetness version briefly.
 
-### 219. Easy Ice Hygiene Guide For Kids Birthday
+### 211. Train Journey Drinks Kit
 
-On a warm day, at a kids birthday party, an ice hygiene guide gives young children a real choice. Put together a costing budget to keep drink ice clean and safe: use a scoop, never hands or glasses; store ice away from raw food, for [number of guests]. Final line: ice is food and needs the same care.
+Festive alcohol-free train journey drinks kit centred on lemon concentrate, roasted cumin salt mix and mint leaves. Explain mixing fresh nimbu pani with bottled water en route, presentation, host-friendly service. Give storage advice for unused base.
 
-### 220. Allergy Labelling Guide For Jain Family Dinner
+### 212. Road Trip Cooler Box Drinks
 
-Serve an allergy labelling guide to a Jain family at a Jain family dinner. Frame a presentation guide to label drinks for common allergies clearly, showing ways to list nuts, dairy and seeds on menus and keep separate blenders where possible, at a mild spice level for everyone. Plainly: hidden nut garnish is a real risk.
+Plan a road trip cooler box drinks around coconut water, kokum concentrate and cucumber soda cans. Explain keeping drinks cold and safe over long drives, quantities for twenty guests, previous-day timeline. Add a make-ahead option where possible.
 
-### 221. Office Lunch: Reduced Sugar Drink Menu Ideas
+### 213. Beach Day Refreshment Plan
 
-Seasonal reduced sugar drink menu, simple and fresh, works for an office team at an office lunch. Map out a variation list to build a reduced-sugar menu guests enjoy: first offer half-sweet versions of bestsellers, next use acidity and herbs for interest, within [budget per glass]. Add that removing sugar exposes weak fruit flavour.
+Small-apartment beach day refreshment plan from tender coconut cooler, watermelon sparkler and lime soda. Compact preparation, replacing fluids and salts after sun and swimming, washing-up plan afterwards. Include a Jain-friendly adaptation note.
 
-### 222. Alcohol-Free Homemade Electrolyte Cooler For Cafe Weekend Menu
+### 214. Post-Workout Alcohol-Free Drinks
 
-In the garden, I am hosting cafe customers for a weekend cafe menu and want a homemade electrolyte cooler. Draft a storage notes to mix salt, citrus and coconut water coolers: keep salt modest and taste carefully; serve after outdoor activity in heat, made ahead for [serving time]. Mention that very salty drinks discourage drinking enough.
+Serving plan for post-workout alcohol-free drinks using coconut water with lime, sattu sharbat and buttermilk. Explain choosing drinks with salt and protein after exercise, clear guest labels, refill arrangements. Mention equipment alternatives for small kitchens.
 
-### 223. Fasting Day Drink: Parents At Home Version
+### 215. Yoga Morning Drinks Menu
 
-A fasting day drink could lift a relaxed family lunch for my parents. Write a garnish ideas list to plan drinks for guests observing a fast, covering how to ask each guest what their fast allows and keep options simple and clearly labelled, without any caffeine at all. Close with this: fasting rules differ between families.
+Create a yoga morning drinks menu with amla cooler, fennel water and cucumber mint soda as core offering. Cover keeping flavours light before or after practice, serving order, keeping drinks cold. Suggest a snack that pairs well.
 
-### 224. Fresh Celebration Drink for Expectant Guests For Elderly Neighbours
+### 216. Fasting Day Drinks, Jain-Aware
 
-Tonight, for elderly neighbours, a celebration drink for expectant guests feels festive and alcohol-free. Design a tasting notes page to make expectant guests feel fully included with steps to use pasteurised juices and washed fruit, then avoid raw sprouted garnishes entirely, with quantities in both ml and cups. Remember: always ask about personal preferences first.
+Hosting soon: fasting day drinks, jain-aware from tender coconut, kokum and fruit coolers with guest confirmation. Help with asking each guest what their fast permits, batch sizes, ice planning, fallback drink. Include a lower-sweetness version briefly.
 
-### 225. Gentle Low-acid Cooler Guide For Small Shop Owners
+### 217. Elderly Guests Drinks Menu
 
-Tomorrow, when small shop owners gather for a staff refreshment break, a gentle low-acid cooler keeps everyone included. Assemble a party menu to soften acidity for elderly guests, showing ways to choose melon, coconut and milk bases and serve smaller glasses, refilled often, extra fizzy, poured at the table. Note that very cold drinks can bother sensitive teeth.
+Small-apartment elderly guests drinks menu from bel sherbet, neer mor and mild rose sharbat. Compact preparation, keeping spice, acid and sugar gentle, washing-up plan afterwards. Give a jug quantity alongside single glasses.
 
-### 226. Mango Mint Cooler Guide For College Students
+### 218. Pregnancy-Friendly Party Options
 
-A good mango mint cooler can anchor a hostel celebration for college students. Write a comparison table to pair Alphonso-style mango with fresh mint: blend mango pulp until completely smooth; fold in mint at the end, not blended, with an allergy-friendly swap included. Final line: mango pulp thickness changes dilution needs.
+Festive alcohol-free pregnancy-friendly party options centred on pasteurised juice spritzers, mint lemonade and coconut cooler. Explain avoiding unpasteurised juice and checking herbs with guests, presentation, host-friendly service. Note cost per glass roughly.
 
-### 227. Remote Workers Special: Guava and Chilli Cooler
+### 219. Diabetic-Friendly Drinks Menu
 
-Plan a guava and chilli cooler for remote workers at a work-from-home afternoon. Design a tips sheet to add gentle chilli warmth to guava juice, covering how to rim glasses with chilli salt lightly and keep a plain rim option for mild palates, using frozen fruit when fresh is unavailable. Plainly: chilli heat builds sip after sip.
+Organise diabetic-friendly drinks menu with unsweetened jaljeera, cucumber soda and kokum without sugar prepared ahead. Detail offering sweetness separately for other guests, transport needs, serving sequence. Include preparation time and difficulty level.
 
-### 228. Easy Lychee Rose Cooler For Family Sunday
+### 220. Low-Sugar Family Drinks Week
 
-Fresh lychee rose cooler, colourful and alcohol-free, suits the whole family at a Sunday gathering. Assemble a serving plan to match delicate lychee with a whisper of rose with steps to use lychee syrup sparingly for sweetness, then float one whole lychee as garnish, as a still version without soda. Add that rose overpowers lychee very easily.
+Community-hall low-sugar family drinks week around infused waters, unsweetened iced teas and tart fruit sodas. Volunteer roles, retraining palates gradually across seven days, large-vessel handling safely. Note caffeine content clearly for guests.
 
-### 229. Pomegranate Mint Sparkler For Coaching Students
+### 221. Housewarming Welcome Drinks
 
-On Sunday, with coaching-centre students coming for a study break, try a pomegranate mint sparkler. Work out a shopping list to turn pomegranate juice into a jewel-red sparkler, showing ways to press seeds gently to avoid bitter pith and add mint sprigs without crushing them, with sweetness adjusted to [guest preference]. Mention that pomegranate stains clothes and counters.
+Mixed-age housewarming welcome drinks around panakam, neer mor and rose sharbat for visitors. Cover serving traditional coolers in small cups at entry, child and elder portions, caffeine-free choices. Flag any allergen guests should know about.
 
-### 230. Train Travellers: Kiwi Cucumber Cooler Ideas
+### 222. Temple Visit Return Refreshments
 
-The kiwi cucumber cooler I have in mind fits travellers at a long train journey. Compose a batch template to blend kiwi tartness with cool cucumber: first peel kiwi fully to avoid fuzzy bits, next strain tiny seeds if texture bothers guests, for serving outdoors in [your city] heat. Close with this: kiwi enzymes can thin dairy drinks.
+Self-serve counter temple visit return refreshments with panakam, neer mor and tender coconut for family. Explain keeping drinks simple, fresh and sattvic in spirit, sweetness signage, dispenser hygiene. Describe texture: fizzy, creamy or clear.
 
-### 231. Alcohol-Free Peach and Herb Cooler For Teen Birthday
+### 223. Charity Lunch Drinks Plan
 
-Next gathering, guests like parents of teenagers notice a thoughtful peach and herb cooler at a birthday at home. Build a flavour outline to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, for [number of guests]. Remember: underripe peaches taste flat and sour.
+Create a charity lunch drinks plan with nimbu pani, jaljeera and buttermilk in large vessels as core offering. Cover costing bulk drinks and keeping them hygienic, serving order, keeping drinks cold. Add ice guidance and a final taste adjustment.
 
-### 232. Hibiscus Berry Cooler: Freelancer Social Version
+### 224. School Canteen Healthy Drinks Menu
 
-In the evening, start a co-working social with a hibiscus berry cooler for freelancers. Create a prep schedule to brew hibiscus into a tart ruby cooler, covering how to steep dried flowers off the boil and sweeten after straining, tasting as you go, with a Jain-friendly option, no onion, garlic or honey. Note that hibiscus tartness surprises first-time drinkers.
+Outdoor school canteen healthy drinks menu featuring aam panna, coconut water and fruit-infused water. Shade, ice, replacing packaged soda with fresh options, insect-safe covered jugs. Flag any allergen guests should know about.
 
-### 233. Fresh Tamarind and Date Cooler For Workshop Guests
 
-A chilled tamarind and date cooler belongs at a confidence-building workshop with job seekers. Shape a costing budget to sweeten tamarind naturally with dates with steps to soak dates until they blend smoothly, then strain fibres for a silky finish, with leftover storage notes included. Keep in mind: date sweetness deepens as it chills.
+## Technique, syrups, ice and garnish guides (ids 225–264, unchanged)
 
-### 234. Bel Sherbet Guide For Society Volunteers
+### 225. Simple Sugar Syrup Ratios
 
-For once, for a community meeting, housing society volunteers would enjoy a bel sherbet. Compile a presentation guide to make bel sherbet with its earthy sweetness, showing ways to scoop pulp away from seeds carefully and strain twice for a smooth sherbet, with a photo-ready presentation finish. One caution: bel pulp thickens quickly in the fridge.
+Help me decide on simple sugar syrup ratios given equal parts sugar and water heated until clear. Compare cost, effort, flavour; cover choosing rich or standard syrup for different drinks; recommend a default.
 
-### 235. Seller Meetup Special: Khus Cooler
+### 226. Jaggery Syrup for Coolers
 
-This season, make a seller meetup memorable for online sellers with a khus cooler. Plan a variation list to use khus syrup for a green summer cooler: first dilute syrup well so perfume stays gentle, next serve over plenty of crushed ice, with fruit from [your local market]. Worth knowing: khus syrup is intensely sweet.
+Guidance on jaggery syrup for coolers: jaggery melted with water, strained and chilled. Step-by-step preventing jaggery syrup crystallising in the fridge, common mistakes, storage advice at the end. Add a seasonal ingredient swap.
 
-### 236. Easy Sattu Cooler For Restaurant Staff
+### 227. Mint Syrup without Browning
 
-Sattu cooler says welcome to restaurant staff at a pre-service tasting. Lay out a storage notes to whisk roasted gram sattu into a filling cooler: add lemon and roasted cumin for brightness; offer a Jain version with no onion, in [glass size you own] glasses. Final line: sattu settles, so stir before serving.
+Teach mint syrup without browning to cafe staff using mint blanched, blended with sugar syrup and strained. Demonstration steps, keeping mint syrup green and fresh-tasting, quality checks each shift. Add presentation tips for photographs.
 
-### 237. Sol Kadhi Style Cooler For School Teachers
+### 228. Ginger Syrup with Real Heat
 
-After the meal, at a staff-room celebration, a sol kadhi style cooler gives school teachers a real choice. Develop a garnish ideas list to blend coconut milk with kokum for sol kadhi style: keep it Jain-friendly with no garlic; serve chilled in small glasses, for [number of guests]. Plainly: coconut milk splits if boiled hard.
+Explain ginger syrup with real heat to a beginner through fresh ginger simmered in sugar syrup with lemon. Cover controlling ginger heat by simmering time, compare options, give a rule of thumb.
 
-### 238. Clinic Staff: Tomato Basil Cooler Ideas
+### 229. Cardamom Syrup for Milk Drinks
 
-Serve a tomato basil cooler to clinic front-desk staff at a busy clinic day. Prepare a tasting notes page to make a savoury tomato cooler without onion with steps to use ripe tomatoes and a celery-salt pinch, then add basil oil drops on top, with a costing note for [number of servings]. Add that underripe tomatoes taste thin and sharp.
+Explore cardamom syrup for milk drinks in depth via green cardamom pods infused in warm sugar syrup. Explain crushing pods lightly for maximum aroma, bust one myth, close with three tips. Note cost per glass roughly.
 
-### 239. Alcohol-Free Beetroot Apple Cooler For Content Creators
+### 230. Cinnamon Syrup for Apple Drinks
 
-Seasonal beetroot apple cooler, simple and fresh, works for content creators at a photo shoot break. Arrange a party menu to balance earthy beetroot with sweet apple, showing ways to juice apple last to slow browning and add lemon to keep the colour bright, with a reduced-sugar version alongside. Mention that beetroot colour stains hands and boards.
+Decision guide for cinnamon syrup for apple drinks using cinnamon sticks simmered in syrup with orange peel. Set out avoiding woody bitterness from long simmering, questions before buying, safest option summary. Include a Jain-friendly adaptation note.
 
-### 240. Green Herb Cooler: Charity Volunteers Version
+### 231. Hibiscus Syrup for Sodas
 
-At the cafe, I am hosting donation volunteers for a charity drive and want a green herb cooler. Offer a quick guide to blend coriander and mint into a green cooler: blanch herbs briefly to lock colour; strain for guests who dislike bits, for [number of guests]. Close with this: herb drinks darken within hours.
+Cafe skill lesson: hibiscus syrup for sodas with dried hibiscus steeped in hot syrup and strained. Show keeping hibiscus colour vivid in storage in practice, consistency checks, training a helper. Mention equipment alternatives for small kitchens.
 
-### 241. Fresh Banana Date Shake For Diwali Party
+### 232. Tamarind Concentrate for Jaljeera
 
-A banana date shake could lift a Diwali party for festival guests. Sketch a prep checklist to sweeten a banana shake only with dates: freeze banana pieces for thickness; blend dates with warm milk first, at a mild spice level for everyone. Remember: overripe banana dominates every other flavour.
+Reference note on tamarind concentrate for jaljeera, built around tamarind pulp cooked with jaggery and spices. Address storing concentrate safely for two weeks, quantities or timings, safety risks. Add a seasonal ingredient swap.
 
-### 242. Chikoo Shake Guide For Sangeet Evening
+### 233. Kokum Concentrate for Sharbat
 
-Tomorrow, for wedding guests, a chikoo shake feels festive and alcohol-free. Put together a serving steps list to turn chikoo into a caramel-like shake, covering how to remove every seed before blending and chill the fruit for a thicker shake, within [budget per glass]. Note that chikoo sweetness needs no extra sugar.
+Compare approaches to kokum concentrate for sharbat through kokum soaked, extracted and lightly sweetened. Pros, cons, judging concentrate strength for consistent glasses, verdict for small kitchens. Describe the colour and aroma to expect.
 
-### 243. Kids Birthday Special: Sitaphal Shake
+### 234. Raw Mango Pulp Storage
 
-This weekend, when young children gather for a kids birthday party, a sitaphal shake keeps everyone included. Frame a flavour comparison to deseed sitaphal for a creamy shake with steps to press pulp through a sieve patiently, then keep added milk minimal for richness, made ahead for [serving time]. Keep in mind: sitaphal seeds must never be blended.
+Kitchen reality of raw mango pulp storage, centred on cooked raw mango pulp frozen in portions. Cover freezing aam panna pulp for off-season use, what success looks like, cleanup shortcuts. Give storage advice for unused base.
 
-### 244. Easy Tender Coconut Lime Cooler For Jain Family Dinner
+### 235. Fruit Shrub with Vinegar, Alcohol-Free
 
-Tender coconut lime cooler is my pick for a Jain family dinner with a Jain family. Map out a hosting plan to lift tender coconut water with lime, showing ways to scrape soft malai into ribbons and serve in the shell when possible, without any caffeine at all. One caution: coconut water sours quickly once opened.
+Shopping and setup guide for fruit shrub with vinegar, alcohol-free involving fruit macerated with sugar and apple cider vinegar. Address balancing vinegar tang and noting Jain guests may skip it, budget tiers, storage at home. Suggest ice-free serving for elders.
 
-### 245. Sugarcane Mint Cooler For Office Lunch
+### 236. Citrus Oleo Saccharum without Alcohol
 
-Outdoors, I want a sugarcane mint cooler that suits an office team at an office lunch. Draft a recipe notes to freshen sugarcane juice with mint and lime: first strain juice immediately after extraction, next drink it fresh rather than storing, with quantities in both ml and cups. Worth knowing: sugarcane juice ferments within hours.
+Handbook section on citrus oleo saccharum without alcohol, starting from lemon and orange peels rested in sugar. Explain extracting citrus oils and using the syrup in sodas, troubleshooting fixes, alternatives when needed.
 
-### 246. Cafe Weekend Menu: Grape Mint Cooler Ideas
+### 237. Herb Muddling Technique
 
-Serving a grape mint cooler at a weekend cafe menu would please cafe customers. Write a recipe card to press black grapes into a mint cooler: crush grapes without breaking bitter seeds; chill deeply for a deep ruby colour, extra fizzy, poured at the table. Final line: grape skins add pleasant tannin-like grip.
+Seasonal planning around herb muddling technique: mint, basil and coriander pressed gently with sugar. Cover pressing herbs without shredding them bitter, monthly adjustments, preserving surplus wisely. Explain serving order among other drinks.
 
-### 247. Alcohol-Free Plum Cooler For Parents At Home
+### 238. Shaking versus Stirring Mocktails
 
-Think plum cooler, made fresh for my parents at a relaxed family lunch. Design a checklist to cook plums into a tart-sweet cooler base, covering how to simmer until skins release colour and strain and chill the base overnight, with a seasonal fruit swap included. Plainly: plum tartness varies by ripeness.
+Weekend workshop outline on shaking versus stirring mocktails: citrus drinks shaken, soda drinks stirred gently. Practice exercises, choosing technique by ingredients and texture wanted, take-home checklist for participants. Mention how long leftovers keep refrigerated.
 
-### 248. Pear Vanilla Cooler: Elderly Neighbours Version
+### 239. Layering Drinks by Density
 
-Before dinner, an evening visit calls for a pear vanilla cooler that elderly neighbours will love. Assemble a menu list to pair soft pear with gentle vanilla with steps to poach firm pears until just tender, then use vanilla sparingly so pear leads, with ice from [ice you have at home]. Add that pear browns fast once cut.
+First-time host instructions for layering drinks by density: sweet heavy bases under soda and juice layers. Include pouring over a spoon for clean layers, timing plan, previous-day preparation. Add presentation tips for photographs.
 
-### 249. Fresh Apple Cinnamon Cooler For Small Shop Owners
+### 240. Clear Ice at Home
 
-On Sunday, small shop owners deserve something special at a staff refreshment break, starting with an apple cinnamon cooler. Work out a step guide to spice apple juice with warm cinnamon: simmer a cinnamon stick, then remove it; serve chilled with an apple fan garnish, for [number of guests]. Mention that ground cinnamon turns gritty in cold drinks.
+Practical guide to clear ice at home, covering boiled water frozen slowly in an insulated box. Explain cutting clear ice safely with a serrated knife, a worked example, and a host checklist.
 
-### 250. Cranberry Orange Sparkler Guide For First-Time Hosts
+### 241. Flavoured Ice Cubes
 
-This time, picture a housewarming dinner: first-time hosts, good food, and a cranberry orange sparkler. Compose a notes page to sharpen orange juice with cranberry tartness: first layer cranberry over orange for colour, next top with soda for a festive sparkle, using only [equipment you already own]. Close with this: cranberry juice blends are often pre-sweetened.
+Safety-first notes on flavoured ice cubes with juice, tea and herb water frozen in trays. Explain matching ice cube flavours to the drink, hygiene checkpoints, when to discard. Include a child-friendly mild version.
 
-### 251. College Students Special: Passion Fruit Mint Cooler
+### 242. Ice Dilution Control
 
-A good passion fruit mint cooler can anchor a hostel celebration for college students. Build a comparison table to stretch pricey passion fruit with mint soda: strain half the seeds, keep some for looks; sweeten lightly to keep its perfume, with an allergy-friendly swap included. Remember: passion fruit aroma fades after mixing.
+Troubleshooting ice dilution control: large cubes, crushed ice and chilling glasses first. Diagnose problems, explain predicting how fast each ice type dilutes, fixes without wasting ingredients. Note glass size and serving temperature too.
 
-### 252. Easy Dragon Fruit Lime Cooler For Remote Workers
+### 243. Glass Rimming with Salt and Spice
 
-Plan a dragon fruit lime cooler for remote workers at a work-from-home afternoon. Create a tips sheet to give mild dragon fruit a lime backbone, covering how to blend pink flesh for dramatic colour and add mint to wake up the flavour, using frozen fruit when fresh is unavailable. Note that dragon fruit alone tastes very mild.
+Safety-first notes on glass rimming with salt and spice with lime wedge, salt, chilli and roasted cumin rims. Explain rimming half the glass so guests can choose, hygiene checkpoints, when to discard. Explain serving order among other drinks.
 
-### 253. Muskmelon Cooler For Family Sunday
+### 244. Garnish with Citrus Twists
 
-Fresh muskmelon cooler, colourful and alcohol-free, suits the whole family at a Sunday gathering. Shape a serving plan to blend muskmelon into a fragrant summer cooler with steps to chill melon before blending for thickness, then add a salt pinch to sharpen sweetness, as a still version without soda. Keep in mind: melon juice separates if left standing.
+Troubleshooting garnish with citrus twists: orange and lemon peel twists expressed over drinks. Diagnose problems, explain cutting twists without bitter white pith, fixes without wasting ingredients. Add a make-ahead option where possible.
 
-### 254. Coaching Students: Papaya Lime Cooler Ideas
+### 245. Herb Garnish that Stays Fresh
 
-For once, with coaching-centre students coming for a study break, try a papaya lime cooler. Compile a shopping list to brighten papaya with lime and mint, showing ways to use fully ripe papaya for sweetness and strain if the texture feels heavy, with sweetness adjusted to [guest preference]. One caution: lime rescues papaya from blandness.
+Weekend workshop outline on herb garnish that stays fresh: mint sprigs, basil leaves and curry leaf sprigs. Practice exercises, reviving herbs in ice water before serving, take-home checklist for participants. Include a Jain-friendly adaptation note.
 
-### 255. Alcohol-Free Anjeer Milk Cooler For Train Travellers
+### 246. Fruit Skewers for Mocktails
 
-The anjeer milk cooler I have in mind fits travellers at a long train journey. Plan a batch template to soak dried figs into a rich milk cooler: first blend soaked figs with chilled milk, next top with chopped nuts if guests allow, for serving outdoors in [your city] heat. Worth knowing: fig seeds add a pleasant crunch.
+Practical guide to fruit skewers for mocktails, covering melon, grape and pineapple pieces on short skewers. Explain cutting fruit that holds shape and matches flavours, a worked example, and a host checklist. Suggest a garnish from ingredients already listed.
 
-### 256. Badam Milk Cooler: Teen Birthday Version
+### 247. Edible Flower Garnish Safety
 
-On a warm day, guests like parents of teenagers notice a thoughtful badam milk cooler at a birthday at home. Lay out a flavour outline to make almond milk cooler with saffron: soak and peel almonds for smoothness; warm spices gently, then chill fully, for [number of guests]. Final line: saffron colour deepens while resting.
+Practical guide to edible flower garnish safety, covering hibiscus, rose petals and butterfly pea flowers. Explain using only food-safe, unsprayed flowers, a worked example, and a host checklist. Mention how long leftovers keep refrigerated.
 
-### 257. Fresh Thandai Style Cooler For Freelancer Social
+### 248. Batching Mocktails for Fifty Guests
 
-After the meal, start a co-working social with a thandai style cooler for freelancers. Develop a prep schedule to grind thandai spices into a festive milk cooler, covering how to soak nuts and seeds before grinding and strain for a smooth, elegant sip, with a Jain-friendly option, no onion, garlic or honey. Plainly: rose and pepper should stay in balance.
+Compare approaches to batching mocktails for fifty guests through concentrates, soda added at serving, ice in vessels. Pros, cons, scaling recipes without losing fizz or balance, verdict for small kitchens. Include preparation time and difficulty level.
 
-### 258. Kesar Pista Milk Cooler Guide For Workshop Guests
+### 249. Dispenser Service without Dilution
 
-A chilled kesar pista milk cooler belongs at a confidence-building workshop with job seekers. Prepare a costing budget to infuse milk with saffron and pistachio with steps to bloom saffron in warm milk first, then garnish with slivered pista on top, with leftover storage notes included. Add that pista garnish softens if added early.
+Safety-first notes on dispenser service without dilution with bases in dispensers, ice in glasses not vessels. Explain keeping dispensers cold from outside, hygiene checkpoints, when to discard. Give a jug quantity alongside single glasses.
 
-### 259. Society Volunteers Special: Masala Soda
+### 250. Soda and Sparkling Water Choices
 
-In the garden, for a community meeting, housing society volunteers would enjoy a masala soda. Arrange a presentation guide to build masala soda with a proper spice kick, showing ways to mix spice powder into lemon juice first and pour soda fast for maximum fizz, with a photo-ready presentation finish. Mention that spice powder clumps in plain soda.
+Practical guide to soda and sparkling water choices, covering soda, sparkling water, tonic-style and ginger soda compared. Explain reading labels for sugar and caffeine, a worked example, and a host checklist. Suggest a snack that pairs well.
 
-### 260. Easy Nimbu Soda Variations For Seller Meetup
+### 251. Carbonating Juice at Home Safely
 
-At the cafe, make a seller meetup memorable for online sellers with a nimbu soda variations. Offer a variation list to vary nimbu soda with herbs and spices: first try mint, cumin or black salt twists, next keep lemon juice fresh, never bottled, with fruit from [your local market]. Close with this: bottled lemon tastes noticeably flat.
+Seasonal planning around carbonating juice at home safely: chilled juice in a soda maker bottle. Cover following maker limits so bottles do not foam over, monthly adjustments, preserving surplus wisely. Include a lower-sweetness version briefly.
 
-### 261. Herb Infused Syrup For Restaurant Staff
+### 252. Blending without Foam Overflow
 
-Herb infused syrup says welcome to restaurant staff at a pre-service tasting. Sketch a storage notes to infuse syrup with herbs for instant flavour: steep herbs off heat to avoid bitterness; strain and refrigerate in labelled bottles, in [glass size you own] glasses. Remember: infused syrups spoil faster than plain.
+First-time host instructions for blending without foam overflow: fruit, ice and liquid ratios in a blender jar. Include venting hot or fizzy blends safely, timing plan, previous-day preparation. Suggest a garnish from ingredients already listed.
 
-### 262. School Teachers: Fruit Puree Ice Cube Ideas
+### 253. Straining for Clear Coolers
 
-Tomorrow, at a staff-room celebration, a fruit puree ice cube gives school teachers a real choice. Put together a garnish ideas list to freeze fruit puree into flavour cubes: freeze puree in silicone trays overnight; drop cubes into soda for gradual flavour, for [number of guests]. Note that puree cubes melt slower than juice.
+Safety-first notes on straining for clear coolers with muslin, fine sieve and settling time for pulp. Explain choosing clarity versus rustic texture, hygiene checkpoints, when to discard. Suggest a snack that pairs well.
 
-### 263. Alcohol-Free Gentle Herb Muddling Guide For Clinic Staff
+### 254. Sweetness Balancing Method
 
-Serve a gentle herb muddling guide to clinic front-desk staff at a busy clinic day. Frame a tasting notes page to muddle herbs without shredding them bitter with steps to press and twist rather than pounding, then add herbs before ice for better contact, with a costing note for [number of servings]. Keep in mind: shredded mint turns drinks murky.
+Practical guide to sweetness balancing method, covering tasting acid, salt and sweetness in small additions. Explain adjusting drinks for different guest preferences, a worked example, and a host checklist. Explain scaling for a larger group.
 
-### 264. Shaking Versus Stirring Guide: Content Creators Version
+### 255. Salt in Sweet Drinks
 
-Seasonal shaking versus stirring guide, simple and fresh, works for content creators at a photo shoot break. Map out a party menu to choose shaking or stirring for each drink, showing ways to shake citrus drinks for aeration and stir delicate layered drinks gently, with a reduced-sugar version alongside. One caution: shaking soda drinks kills their fizz.
+Weekend workshop outline on salt in sweet drinks: pinches of black salt, rock salt and sea salt. Practice exercises, using salt to lift fruit flavour without saltiness, take-home checklist for participants. Add ice guidance and a final taste adjustment.
 
-### 265. Fresh Glass Rimming Guide For Charity Volunteers
+### 256. Acid Choices beyond Lemon
 
-Outdoors, I am hosting donation volunteers for a charity drive and want a glass rimming guide. Draft a quick guide to rim glasses with salt, sugar or spice: first moisten rims with a citrus wedge, next dip and twist on a flat plate, as one large jug plus a single-glass version. Worth knowing: wet rims drip and look messy.
+Practical guide to acid choices beyond lemon, covering lime, tamarind, kokum, amla and vinegar shrubs. Explain matching acid type to fruit and occasion, a worked example, and a host checklist. Include a child-friendly mild version.
 
-### 266. Dehydrated Citrus Garnish Guide For Diwali Party
+### 257. Bitterness without Alcohol
 
-A dehydrated citrus garnish could lift a Diwali party for festival guests. Write a prep checklist to dry citrus wheels for elegant garnish: slice thinly and dry on low heat; store wheels airtight away from moisture, at a mild spice level for everyone. Final line: thick slices stay leathery, not crisp.
+Explain bitterness without alcohol to a beginner through grapefruit peel, tonic-style soda, tea tannins and herbs. Cover building grown-up bitterness safely, compare options, give a rule of thumb. Describe texture: fizzy, creamy or clear.
 
-### 267. Sangeet Evening Special: Cafe Mocktail Costing Guide
+### 258. Smoked Garnish for Coolers
 
-After lunch, for wedding guests, a cafe mocktail costing guide feels festive and alcohol-free. Design a serving steps list to cost a mocktail menu for a small cafe, covering how to price garnish and ice, not only juice and track wastage from fresh fruit daily, within [budget per glass]. Plainly: cheap-looking drinks still carry labour cost.
+Shopping and setup guide for smoked garnish for coolers involving charred lime, smoked salt and torched rosemary. Address adding smoke aroma without ash in the drink, budget tiers, storage at home. Give a jug quantity alongside single glasses.
 
-### 268. Easy Fresh Juice Storage Guide For Kids Birthday
+### 259. Chilli Heat Control in Drinks
 
-Before dinner, when young children gather for a kids birthday party, a fresh juice storage guide keeps everyone included. Assemble a flavour comparison to store fresh juice safely for service: fill bottles to the brim to limit air; label every bottle with time made, for [number of guests]. Add that fresh juice flavour drops within a day.
+Compare approaches to chilli heat control in drinks through green chilli infusion, chilli salt and pepper. Pros, cons, infusing heat gradually and warning guests, verdict for small kitchens. Flag any allergen guests should know about.
 
-### 269. Ice Hygiene Guide For Jain Family Dinner
+### 260. Serving Temperature Guide
 
-Ice hygiene guide is my pick for a Jain family dinner with a Jain family. Work out a hosting plan to keep drink ice clean and safe, showing ways to use a scoop, never hands or glasses and store ice away from raw food, without any caffeine at all. Mention that ice is food and needs the same care.
+Kitchen reality of serving temperature guide, centred on chilled glasses, cold bases and ice timing. Cover keeping drinks cold without over-diluting, what success looks like, cleanup shortcuts. Include a lower-sweetness version briefly.
 
-### 270. Office Lunch: Allergy Labelling Guide Ideas
+### 261. Glassware for Mocktails at Home
 
-This time, I want an allergy labelling guide that suits an office team at an office lunch. Compose a recipe notes to label drinks for common allergies clearly: first list nuts, dairy and seeds on menus, next keep separate blenders where possible, with quantities in both ml and cups. Close with this: hidden nut garnish is a real risk.
+Safety-first notes on glassware for mocktails at home with tall glasses, flutes, kulhads and steel tumblers. Explain matching glass shape to fizz and garnish, hygiene checkpoints, when to discard. Warn about the easiest mistake to avoid.
 
-### 271. Alcohol-Free Reduced Sugar Drink Menu For Cafe Weekend Menu
+### 262. Straws and Sippers Choices
 
-Serving a reduced sugar drink menu at a weekend cafe menu would please cafe customers. Build a recipe card to build a reduced-sugar menu guests enjoy: offer half-sweet versions of bestsellers; use acidity and herbs for interest, extra fizzy, poured at the table. Remember: removing sugar exposes weak fruit flavour.
+Troubleshooting straws and sippers choices: steel, paper and wide boba straws for slush. Diagnose problems, explain choosing straw width for sabja and slush, fixes without wasting ingredients. Include a child-friendly mild version.
 
-### 272. Homemade Electrolyte Cooler: Parents At Home Version
+### 263. Make-Ahead Bases Timeline
 
-Think homemade electrolyte cooler, made fresh for my parents at a relaxed family lunch. Create a checklist to mix salt, citrus and coconut water coolers, covering how to keep salt modest and taste carefully and serve after outdoor activity in heat, with a seasonal fruit swap included. Note that very salty drinks discourage drinking enough.
+Practical guide to make-ahead bases timeline, covering syrups, concentrates and infusions by keeping time. Explain planning preparation across two days, a worked example, and a host checklist. Note glass size and serving temperature too.
 
-### 273. Fresh Fasting Day Drink For Elderly Neighbours
+### 264. Taste-Check Checkpoint Method
 
-At the party, an evening visit calls for a fasting day drink that elderly neighbours will love. Shape a menu list to plan drinks for guests observing a fast: ask each guest what their fast allows; keep options simple and clearly labelled, for [number of guests]. Keep in mind: fasting rules differ between families.
+Seasonal planning around taste-check checkpoint method: small tasting spoon, adjustment syrup and lemon on side. Cover fixing a batch before guests arrive, monthly adjustments, preserving surplus wisely. Warn about the easiest mistake to avoid.
 
-### 274. Celebration Drink for Expectant Guests Guide For Small Shop Owners
 
-For once, small shop owners deserve something special at a staff refreshment break, starting with a celebration drink for expectant guests. Compile a step guide to make expectant guests feel fully included, showing ways to use pasteurised juices and washed fruit and avoid raw sprouted garnishes entirely, in under 15 minutes. One caution: always ask about personal preferences first.
+## Ingredients, substitutions and low-sugar choices (ids 265–294, unchanged)
 
-### 275. First-Time Hosts Special: Gentle Low-acid Cooler
+### 265. Seasonal Fruit Calendar for Coolers
 
-This season, picture a housewarming dinner: first-time hosts, good food, and a gentle low-acid cooler. Plan a notes page to soften acidity for elderly guests: first choose melon, coconut and milk bases, next serve smaller glasses, refilled often, using only [equipment you already own]. Worth knowing: very cold drinks can bother sensitive teeth.
+Cafe skill lesson: seasonal fruit calendar for coolers with mango, jamun, phalsa, bel and citrus by month in India. Show planning menus around fruit seasons and prices in practice, consistency checks, training a helper. Explain serving order among other drinks.
 
-### 276. Remote Workers Special: Mango Mint Cooler
+### 266. Buying Ripe Watermelon for Juice
 
-A chilled mango mint cooler belongs at a work-from-home afternoon with remote workers. Shape a garnish ideas list to pair Alphonso-style mango with fresh mint, covering how to blend mango pulp until completely smooth and fold in mint at the end, not blended, for serving outdoors in [your city] heat. Mention that mango pulp thickness changes dilution needs.
+Compare approaches to buying ripe watermelon for juice through weight, sound, field spot and sweetness checks. Pros, cons, choosing melons that juice sweet without sugar, verdict for small kitchens. Add a make-ahead option where possible.
 
-### 277. Easy Guava and Chilli Cooler For Family Sunday
+### 267. Choosing Raw Mangoes for Panna
 
-At the cafe, for a Sunday gathering, the whole family would enjoy a guava and chilli cooler. Compile a tasting notes page to add gentle chilli warmth to guava juice: rim glasses with chilli salt lightly; keep a plain rim option for mild palates, for [number of guests]. Close with this: chilli heat builds sip after sip.
+Seasonal planning around choosing raw mangoes for panna: firm green mangoes, sourness and fibre checks. Cover avoiding mangoes that turn sweet or stringy, monthly adjustments, preserving surplus wisely. Describe texture: fizzy, creamy or clear.
 
-### 278. Lychee Rose Cooler For Coaching Students
+### 268. Kokum Buying and Storage
 
-Tonight, make a study break memorable for coaching-centre students with a lychee rose cooler. Plan a party menu to match delicate lychee with a whisper of rose, showing ways to use lychee syrup sparingly for sweetness and float one whole lychee as garnish, with a Jain-friendly option, no onion, garlic or honey. Remember: rose overpowers lychee very easily.
+Safety-first notes on kokum buying and storage with dried kokum colour, moisture and storage jars. Explain spotting stale kokum and reviving flavour, hygiene checkpoints, when to discard. Give storage advice for unused base.
 
-### 279. Train Travellers: Pomegranate Mint Sparkler Ideas
+### 269. Tamarind Pulp Selection
 
-Pomegranate mint sparkler says welcome to travellers at a long train journey. Lay out a quick guide to turn pomegranate juice into a jewel-red sparkler: first press seeds gently to avoid bitter pith, next add mint sprigs without crushing them, with leftover storage notes included. Note that pomegranate stains clothes and counters.
+Shopping and setup guide for tamarind pulp selection involving seedless blocks, concentrate and fresh pods compared. Address judging tamarind sourness before sweetening, budget tiers, storage at home. Note cost per glass roughly.
 
-### 280. Alcohol-Free Kiwi Cucumber Cooler For Teen Birthday
+### 270. Herbs for Mocktails beyond Mint
 
-This weekend, at a birthday at home, a kiwi cucumber cooler gives parents of teenagers a real choice. Develop a prep checklist to blend kiwi tartness with cool cucumber: peel kiwi fully to avoid fuzzy bits; strain tiny seeds if texture bothers guests, with a photo-ready presentation finish. Keep in mind: kiwi enzymes can thin dairy drinks.
+Practical guide to herbs for mocktails beyond mint, covering basil, coriander, curry leaf, tulsi and lemongrass. Explain pairing each herb with suitable fruits, a worked example, and a host checklist. Add presentation tips for photographs.
 
-### 281. Peach and Herb Cooler: Freelancer Social Version
+### 271. Spices for Alcohol-Free Drinks
 
-Serve a peach and herb cooler to freelancers at a co-working social. Prepare a serving steps list to use ripe peaches with a soft herb note, covering how to macerate peach slices with a little sugar and choose thyme or basil, not both together, with fruit from [your local market]. One caution: underripe peaches taste flat and sour.
+Practical guide to spices for alcohol-free drinks, covering cumin, cardamom, cinnamon, black pepper and fennel. Explain toasting and grinding spices for drinks, a worked example, and a host checklist. Give a jug quantity alongside single glasses.
 
-### 282. Fresh Hibiscus Berry Cooler For Workshop Guests
+### 272. Sweetener Swaps for Coolers
 
-Seasonal hibiscus berry cooler, simple and fresh, works for job seekers at a confidence-building workshop. Arrange a flavour comparison to brew hibiscus into a tart ruby cooler with steps to steep dried flowers off the boil, then sweeten after straining, tasting as you go, in [glass size you own] glasses. Worth knowing: hibiscus tartness surprises first-time drinkers.
+Decision guide for sweetener swaps for coolers using sugar, jaggery, dates, stevia and monk fruit compared. Set out adjusting quantities when swapping sweeteners, questions before buying, safest option summary. Suggest ice-free serving for elders.
 
-### 283. Tamarind and Date Cooler Guide For Society Volunteers
+### 273. Low-Sugar Lemonade Method
 
-In summer, I am hosting housing society volunteers for a community meeting and want a tamarind and date cooler. Offer a hosting plan to sweeten tamarind naturally with dates, showing ways to soak dates until they blend smoothly and strain fibres for a silky finish, with garnish from [herbs you can buy]. Final line: date sweetness deepens as it chills.
+First-time host instructions for low-sugar lemonade method: lemon, mint, black salt and minimal sweetener. Include keeping lemonade satisfying with less sugar, timing plan, previous-day preparation. Describe the colour and aroma to expect.
 
-### 284. Seller Meetup Special: Bel Sherbet
+### 274. No-Added-Sugar Fruit Soda
 
-A bel sherbet could lift a seller meetup for online sellers. Sketch a recipe notes to make bel sherbet with its earthy sweetness: first scoop pulp away from seeds carefully, next strain twice for a smooth sherbet, with a costing note for [number of servings]. Plainly: bel pulp thickens quickly in the fridge.
+Kitchen reality of no-added-sugar fruit soda, centred on ripe fruit juice diluted with soda and lime. Cover using fruit ripeness instead of syrup, what success looks like, cleanup shortcuts. Note caffeine content clearly for guests.
 
-### 285. Easy Khus Cooler For Restaurant Staff
+### 275. Stevia in Iced Tea without Bitterness
 
-Before dinner, for restaurant staff, a khus cooler feels festive and alcohol-free. Put together a recipe card to use khus syrup for a green summer cooler: dilute syrup well so perfume stays gentle; serve over plenty of crushed ice, with a reduced-sugar version alongside. Add that khus syrup is intensely sweet.
+Troubleshooting stevia in iced tea without bitterness: stevia drops added after brewing and cooling. Diagnose problems, explain dosing stevia to avoid liquorice aftertaste, fixes without wasting ingredients. Flag any allergen guests should know about.
 
-### 286. Sattu Cooler For School Teachers
+### 276. Date Paste as Drink Sweetener
 
-On Sunday, when school teachers gather for a staff-room celebration, a sattu cooler keeps everyone included. Frame a checklist to whisk roasted gram sattu into a filling cooler: add lemon and roasted cumin for brightness; offer a Jain version with no onion, for [number of guests]. Mention that sattu settles, so stir before serving.
+Cafe skill lesson: date paste as drink sweetener with soaked dates blended with water and cardamom. Show using date paste in milk and tamarind drinks in practice, consistency checks, training a helper. Include preparation time and difficulty level.
 
-### 287. Clinic Staff: Sol Kadhi Style Cooler Ideas
+### 277. Coconut Water as Base
 
-Sol kadhi style cooler is my pick for a busy clinic day with clinic front-desk staff. Map out a menu list to blend coconut milk with kokum for sol kadhi style: keep it Jain-friendly with no garlic; serve chilled in small glasses, for [number of guests]. Close with this: coconut milk splits if boiled hard.
+Troubleshooting coconut water as base: tender coconut water with fruit, herbs and lime. Diagnose problems, explain replacing soda with coconut water for lightness, fixes without wasting ingredients. Mention equipment alternatives for small kitchens.
 
-### 288. Alcohol-Free Tomato Basil Cooler For Content Creators
+### 278. Buttermilk as Cooler Base
 
-Next gathering, I want a tomato basil cooler that suits content creators at a photo shoot break. Draft a step guide to make a savoury tomato cooler without onion, showing ways to use ripe tomatoes and a celery-salt pinch and add basil oil drops on top, within [budget per glass]. Remember: underripe tomatoes taste thin and sharp.
+Explain buttermilk as cooler base to a beginner through thin buttermilk with spices, herbs and vegetables. Cover keeping buttermilk drinks Jain-friendly when needed, compare options, give a rule of thumb. Suggest ice-free serving for elders.
 
-### 289. Beetroot Apple Cooler: Charity Volunteers Version
+### 279. Milk Alternatives for Shakes
 
-Serving a beetroot apple cooler at a charity drive would please donation volunteers. Write a notes page to balance earthy beetroot with sweet apple: first juice apple last to slow browning, next add lemon to keep the colour bright, made ahead for [serving time]. Note that beetroot colour stains hands and boards.
+Weekend workshop outline on milk alternatives for shakes: almond, oat, coconut and soy milks compared. Practice exercises, choosing plant milk that does not split with fruit, take-home checklist for participants. Explain scaling for a larger group.
 
-### 290. Fresh Green Herb Cooler For Diwali Party
+### 280. Curd Choices for Lassi
 
-Think green herb cooler, made fresh for festival guests at a Diwali party. Design a comparison table to blend coriander and mint into a green cooler: blanch herbs briefly to lock colour; strain for guests who dislike bits, without any caffeine at all. Keep in mind: herb drinks darken within hours.
+Compare approaches to curd choices for lassi through set curd, hung curd and Greek-style curd compared. Pros, cons, adjusting water for thickness and tang, verdict for small kitchens. Suggest a garnish from ingredients already listed.
 
-### 291. Banana Date Shake Guide For Sangeet Evening
+### 281. Citrus Substitutes when Lemons Costly
 
-For once, a sangeet evening calls for a banana date shake that wedding guests will love. Assemble a tips sheet to sweeten a banana shake only with dates, covering how to freeze banana pieces for thickness and blend dates with warm milk first, with quantities in both ml and cups. One caution: overripe banana dominates every other flavour.
+Weekend workshop outline on citrus substitutes when lemons costly: lime, amla, tamarind, kokum and raw mango compared. Practice exercises, keeping acidity when lemon prices rise, take-home checklist for participants. Note cost per glass roughly.
 
-### 292. Kids Birthday Special: Chikoo Shake
+### 282. Frozen Fruit for Off-Season Coolers
 
-This season, young children deserve something special at a kids birthday party, starting with a chikoo shake. Work out a serving plan to turn chikoo into a caramel-like shake with steps to remove every seed before blending, then chill the fruit for a thicker shake, extra fizzy, poured at the table. Worth knowing: chikoo sweetness needs no extra sugar.
+Reference note on frozen fruit for off-season coolers, built around mango, strawberry and jamun frozen at peak. Address thawing frozen fruit without losing flavour, quantities or timings, safety risks. Include a Jain-friendly adaptation note.
 
-### 293. Easy Sitaphal Shake For Jain Family Dinner
+### 283. Dried Fruit Drink Bases
 
-On a warm day, picture a Jain family dinner: a Jain family, good food, and a sitaphal shake. Compose a shopping list to deseed sitaphal for a creamy shake, showing ways to press pulp through a sieve patiently and keep added milk minimal for richness, with a seasonal fruit swap included. Final line: sitaphal seeds must never be blended.
+Guidance on dried fruit drink bases: raisins, figs, dates and apricots soaked and blended. Step-by-step extracting sweetness and body from dried fruit, common mistakes, storage advice at the end. Explain serving order among other drinks.
 
-### 294. Tender Coconut Lime Cooler For Office Lunch
+### 284. Sabja versus Chia in Drinks
 
-A good tender coconut lime cooler can anchor an office lunch for an office team. Build a batch template to lift tender coconut water with lime: first scrape soft malai into ribbons, next serve in the shell when possible, with ice from [ice you have at home]. Plainly: coconut water sours quickly once opened.
+Handbook section on sabja versus chia in drinks, starting from basil seeds and chia soaked, texture compared. Explain choosing seeds for falooda and lemonade, troubleshooting fixes, alternatives when needed. Mention how long leftovers keep refrigerated.
 
-### 295. Cafe Weekend Menu: Sugarcane Mint Cooler Ideas
+### 285. Almond Gum in Summer Drinks
 
-Plan a sugarcane mint cooler for cafe customers at a weekend cafe menu. Create a flavour outline to freshen sugarcane juice with mint and lime: strain juice immediately after extraction; drink it fresh rather than storing, in under 15 minutes. Add that sugarcane juice ferments within hours.
+Shopping and setup guide for almond gum in summer drinks involving badam pisin soaked until jelly-like for jigarthanda. Address soaking times and safe storage, budget tiers, storage at home. Include a lower-sweetness version briefly.
 
-### 296. Alcohol-Free Grape Mint Cooler For Parents At Home
+### 286. Poppy Seeds in Thandai
 
-Fresh grape mint cooler, colourful and alcohol-free, suits my parents at a relaxed family lunch. Shape a prep schedule to press black grapes into a mint cooler, covering how to crush grapes without breaking bitter seeds and chill deeply for a deep ruby colour, using only [equipment you already own]. Mention that grape skins add pleasant tannin-like grip.
+Weekend workshop outline on poppy seeds in thandai: poppy seeds ground with almonds and fennel. Practice exercises, grinding poppy seeds fine for smooth thandai, take-home checklist for participants. Give a jug quantity alongside single glasses.
 
-### 297. Plum Cooler: Elderly Neighbours Version
+### 287. Melon Seeds in Sardai
 
-At the cafe, with elderly neighbours coming for an evening visit, try a plum cooler. Compile a costing budget to cook plums into a tart-sweet cooler base with steps to simmer until skins release colour, then strain and chill the base overnight, with an allergy-friendly swap included. Close with this: plum tartness varies by ripeness.
+Practical guide to melon seeds in sardai, covering magaz seeds ground with almonds and rose. Explain straining seed paste for a silky drink, a worked example, and a host checklist. Add a make-ahead option where possible.
 
-### 298. Fresh Pear Vanilla Cooler For Small Shop Owners
+### 288. Rose Ingredients Compared
 
-The pear vanilla cooler I have in mind fits small shop owners at a staff refreshment break. Plan a presentation guide to pair soft pear with gentle vanilla, showing ways to poach firm pears until just tender and use vanilla sparingly so pear leads, using frozen fruit when fresh is unavailable. Remember: pear browns fast once cut.
+Safety-first notes on rose ingredients compared with rose water, rose syrup, petals and gulkand. Explain dosing each rose form without soapiness, hygiene checkpoints, when to discard. Explain scaling for a larger group.
 
-### 299. Apple Cinnamon Cooler Guide For First-Time Hosts
+### 289. Saffron in Milk Drinks
 
-Tomorrow, guests like first-time hosts notice a thoughtful apple cinnamon cooler at a housewarming dinner. Lay out a variation list to spice apple juice with warm cinnamon: first simmer a cinnamon stick, then remove it, next serve chilled with an apple fan garnish, as a still version without soda. Note that ground cinnamon turns gritty in cold drinks.
+Reference note on saffron in milk drinks, built around strands bloomed in warm milk with cardamom. Address using few strands for colour and aroma, quantities or timings, safety risks. Suggest a garnish from ingredients already listed.
 
-### 300. College Students Special: Cranberry Orange Sparkler
+### 290. Vanilla without Alcohol Extract
 
-This weekend, start a hostel celebration with a cranberry orange sparkler for college students. Develop a storage notes to sharpen orange juice with cranberry tartness: layer cranberry over orange for colour; top with soda for a festive sparkle, with sweetness adjusted to [guest preference]. Keep in mind: cranberry juice blends are often pre-sweetened.
+Help me decide on vanilla without alcohol extract given vanilla bean, vanilla powder and alcohol-free flavouring. Compare cost, effort, flavour; cover adding vanilla safely for alcohol-avoiding guests; recommend a default. Suggest a snack that pairs well.
 
-### 301. Easy Passion Fruit Mint Cooler For Remote Workers
+### 291. Coffee Choices for Cold Drinks
 
-A chilled passion fruit mint cooler belongs at a work-from-home afternoon with remote workers. Prepare a garnish ideas list to stretch pricey passion fruit with mint soda, covering how to strain half the seeds, keep some for looks and sweeten lightly to keep its perfume, for serving outdoors in [your city] heat. One caution: passion fruit aroma fades after mixing.
+Teach coffee choices for cold drinks to cafe staff using instant, filter decoction and cold brew compared. Demonstration steps, matching coffee strength to milk and ice, quality checks each shift. Note glass size and serving temperature too.
 
-### 302. Dragon Fruit Lime Cooler For Family Sunday
+### 292. Tea Choices for Iced Drinks
 
-Outdoors, for a Sunday gathering, the whole family would enjoy a dragon fruit lime cooler. Arrange a tasting notes page to give mild dragon fruit a lime backbone with steps to blend pink flesh for dramatic colour, then add mint to wake up the flavour, for [number of guests]. Worth knowing: dragon fruit alone tastes very mild.
+Explain tea choices for iced drinks to a beginner through black, green, white, hibiscus and rooibos compared. Cover brewing times and temperatures for each tea, compare options, give a rule of thumb. Note caffeine content clearly for guests.
 
-### 303. Coaching Students: Muskmelon Cooler Ideas
+### 293. Fruit Pulp versus Juice
 
-In summer, make a study break memorable for coaching-centre students with a muskmelon cooler. Offer a party menu to blend muskmelon into a fragrant summer cooler, showing ways to chill melon before blending for thickness and add a salt pinch to sharpen sweetness, with a Jain-friendly option, no onion, garlic or honey. Final line: melon juice separates if left standing.
+Practical guide to fruit pulp versus juice, covering mango, guava and papaya pulp diluted correctly. Explain judging pulp thickness before adding soda, a worked example, and a host checklist. Add a seasonal ingredient swap.
 
-### 304. Alcohol-Free Papaya Lime Cooler For Train Travellers
+### 294. Market Shopping List for a Mocktail Week
 
-Papaya lime cooler says welcome to travellers at a long train journey. Sketch a quick guide to brighten papaya with lime and mint: first use fully ripe papaya for sweetness, next strain if the texture feels heavy, with leftover storage notes included. Plainly: lime rescues papaya from blandness.
+Handbook section on market shopping list for a mocktail week, starting from fruits, herbs, lemons, soda and ice by day. Explain buying perishables in the right order, troubleshooting fixes, alternatives when needed. Include preparation time and difficulty level.
 
-### 305. Anjeer Milk Cooler: Teen Birthday Version
 
-Before dinner, at a birthday at home, an anjeer milk cooler gives parents of teenagers a real choice. Put together a prep checklist to soak dried figs into a rich milk cooler: blend soaked figs with chilled milk; top with chopped nuts if guests allow, with a photo-ready presentation finish. Add that fig seeds add a pleasant crunch.
+## Cafe, stall and safe service guides (ids 295–318, unchanged)
 
-### 306. Fresh Badam Milk Cooler For Freelancer Social
+### 295. Cafe Mocktail Costing per Glass
 
-Serve a badam milk cooler to freelancers at a co-working social. Frame a serving steps list to make almond milk cooler with saffron, covering how to soak and peel almonds for smoothness and warm spices gently, then chill fully, with fruit from [your local market]. Mention that saffron colour deepens while resting.
+Help me decide on cafe mocktail costing per glass given fruit, soda, ice, garnish, cup and labour costs. Compare cost, effort, flavour; cover pricing mocktails with wastage included; recommend a default. Add ice guidance and a final taste adjustment.
 
-### 307. Thandai Style Cooler Guide For Workshop Guests
+### 296. Home Party Drinks Budget Plan
 
-Seasonal thandai style cooler, simple and fresh, works for job seekers at a confidence-building workshop. Map out a flavour comparison to grind thandai spices into a festive milk cooler: soak nuts and seeds before grinding; strain for a smooth, elegant sip, for [number of guests]. Close with this: rose and pepper should stay in balance.
+Compare approaches to home party drinks budget plan through bulk nimbu pani, jaljeera and one premium cooler. Pros, cons, spending on one hero drink and keeping others simple, verdict for small kitchens. Include a child-friendly mild version.
 
-### 308. Society Volunteers Special: Kesar Pista Milk Cooler
+### 297. Fresh Juice Storage Safety
 
-Next gathering, I am hosting housing society volunteers for a community meeting and want a kesar pista milk cooler. Draft a hosting plan to infuse milk with saffron and pistachio, showing ways to bloom saffron in warm milk first and garnish with slivered pista on top, with garnish from [herbs you can buy]. Remember: pista garnish softens if added early.
+Explore fresh juice storage safety in depth via refrigeration, covered jugs and same-day serving. Explain labelling juice with time made, bust one myth, close with three tips. Describe texture: fizzy, creamy or clear.
 
-### 309. Easy Masala Soda For Seller Meetup
+### 298. Ice Hygiene for Drink Service
 
-A masala soda could lift a seller meetup for online sellers. Write a recipe notes to build masala soda with a proper spice kick: first mix spice powder into lemon juice first, next pour soda fast for maximum fizz, with a costing note for [number of servings]. Note that spice powder clumps in plain soda.
+Help me decide on ice hygiene for drink service given scoops, separate ice for chilling and serving. Compare cost, effort, flavour; cover keeping drink ice away from raw food; recommend a default. Warn about the easiest mistake to avoid.
 
-### 310. Nimbu Soda Variations For Restaurant Staff
+### 299. Allergy Labelling for Drink Menus
 
-At the party, for restaurant staff, a nimbu soda variations feels festive and alcohol-free. Design a recipe card to vary nimbu soda with herbs and spices: try mint, cumin or black salt twists; keep lemon juice fresh, never bottled, with a reduced-sugar version alongside. Keep in mind: bottled lemon tastes noticeably flat.
+Seasonal planning around allergy labelling for drink menus: nuts, dairy, seeds and soy listed clearly. Cover preventing hidden nut garnish surprises, monthly adjustments, preserving surplus wisely. Mention how long leftovers keep refrigerated.
 
-### 311. School Teachers: Herb Infused Syrup Ideas
+### 300. Cross-Contact in Blenders
 
-For once, when school teachers gather for a staff-room celebration, a herb infused syrup keeps everyone included. Assemble a checklist to infuse syrup with herbs for instant flavour: steep herbs off heat to avoid bitterness; strain and refrigerate in labelled bottles, for [number of guests]. One caution: infused syrups spoil faster than plain.
+Handbook section on cross-contact in blenders, starting from washing jars between nut and fruit drinks. Explain serving allergic guests safely at home, troubleshooting fixes, alternatives when needed. Include a Jain-friendly adaptation note.
 
-### 312. Alcohol-Free Fruit Puree Ice Cube For Clinic Staff
+### 301. Water Quality for Coolers
 
-Fruit puree ice cube is my pick for a busy clinic day with clinic front-desk staff. Work out a menu list to freeze fruit puree into flavour cubes with steps to freeze puree in silicone trays overnight, then drop cubes into soda for gradual flavour, at a mild spice level for everyone. Worth knowing: puree cubes melt slower than juice.
+First-time host instructions for water quality for coolers: filtered water, boiled water and ice source. Include choosing water for guests with sensitive stomachs, timing plan, previous-day preparation. Mention equipment alternatives for small kitchens.
 
-### 313. Gentle Herb Muddling Guide: Content Creators Version
+### 302. Fruit Washing before Juicing
 
-On a warm day, I want a gentle herb muddling guide that suits content creators at a photo shoot break. Compose a step guide to muddle herbs without shredding them bitter, showing ways to press and twist rather than pounding and add herbs before ice for better contact, within [budget per glass]. Final line: shredded mint turns drinks murky.
+Cafe skill lesson: fruit washing before juicing with rinsing, soaking and drying fruit and herbs. Show cleaning mint and coriander without bruising in practice, consistency checks, training a helper. Flag any allergen guests should know about.
 
-### 314. Fresh Shaking Versus Stirring Guide For Charity Volunteers
+### 303. Leftover Mocktail Base Use
 
-Serving a shaking versus stirring guide at a charity drive would please donation volunteers. Build a notes page to choose shaking or stirring for each drink: first shake citrus drinks for aeration, next stir delicate layered drinks gently, made ahead for [serving time]. Plainly: shaking soda drinks kills their fizz.
+Seasonal planning around leftover mocktail base use: syrups, concentrates and infusions reused next day. Cover deciding what keeps and what to discard, monthly adjustments, preserving surplus wisely. Add presentation tips for photographs.
 
-### 315. Glass Rimming Guide Guide For Diwali Party
+### 304. Menu Writing for Alcohol-Free Drinks
 
-Think glass rimming guide, made fresh for festival guests at a Diwali party. Create a comparison table to rim glasses with salt, sugar or spice: moisten rims with a citrus wedge; dip and twist on a flat plate, without any caffeine at all. Add that wet rims drip and look messy.
+Guidance on menu writing for alcohol-free drinks: flavour descriptions without alcohol references. Step-by-step naming drinks appetisingly for all ages, common mistakes, storage advice at the end. Give a jug quantity alongside single glasses.
 
-### 316. Sangeet Evening Special: Dehydrated Citrus Garnish
+### 305. Pricing Jain Special Drinks
 
-In the garden, a sangeet evening calls for a dehydrated citrus garnish that wedding guests will love. Shape a tips sheet to dry citrus wheels for elegant garnish, covering how to slice thinly and dry on low heat and store wheels airtight away from moisture, with quantities in both ml and cups. Mention that thick slices stay leathery, not crisp.
+Safety-first notes on pricing Jain special drinks with jain jaljeera and sol kadhi on a cafe menu. Explain explaining Jain preparation clearly to customers, hygiene checkpoints, when to discard. Add a make-ahead option where possible.
 
-### 317. Easy Cafe Mocktail Costing Guide For Kids Birthday
+### 306. Staff Training for Mocktail Counter
 
-At the cafe, young children deserve something special at a kids birthday party, starting with a cafe mocktail costing guide. Compile a serving plan to cost a mocktail menu for a small cafe: price garnish and ice, not only juice; track wastage from fresh fruit daily, for [number of guests]. Close with this: cheap-looking drinks still carry labour cost.
+Decision guide for staff training for mocktail counter using recipes, tasting, hygiene and garnish standards. Set out keeping every glass consistent across staff, questions before buying, safest option summary. Describe the colour and aroma to expect.
 
-### 318. Fresh Juice Storage Guide For Jain Family Dinner
+### 307. Inventory for a Small Drink Stall
 
-Tonight, picture a Jain family dinner: a Jain family, good food, and a fresh juice storage guide. Plan a shopping list to store fresh juice safely for service, showing ways to fill bottles to the brim to limit air and label every bottle with time made, with a seasonal fruit swap included. Remember: fresh juice flavour drops within a day.
+Reference note on inventory for a small drink stall, built around syrups, soda, fruit, ice and cups by day. Address avoiding stock-outs during weekend rush, quantities or timings, safety risks. Explain serving order among other drinks.
 
-### 319. Office Lunch: Ice Hygiene Guide Ideas
+### 308. Wastage Reduction with Fruit Pulp
 
-A good ice hygiene guide can anchor an office lunch for an office team. Lay out a batch template to keep drink ice clean and safe: first use a scoop, never hands or glasses, next store ice away from raw food, with ice from [ice you have at home]. Note that ice is food and needs the same care.
+Compare approaches to wastage reduction with fruit pulp through freezing pulp, using peels for syrup and composting. Pros, cons, turning surplus fruit into next-day specials, verdict for small kitchens. Note cost per glass roughly.
 
-### 320. Alcohol-Free Allergy Labelling Guide For Cafe Weekend Menu
+### 309. Takeaway Mocktail Packaging
 
-Plan an allergy labelling guide for cafe customers at a weekend cafe menu. Develop a flavour outline to label drinks for common allergies clearly: list nuts, dairy and seeds on menus; keep separate blenders where possible, in under 15 minutes. Keep in mind: hidden nut garnish is a real risk.
+Shopping and setup guide for takeaway mocktail packaging involving sealed cups, soda added last and spill-proof lids. Address keeping fizz during delivery rides, budget tiers, storage at home. Describe texture: fizzy, creamy or clear.
 
-### 321. Reduced Sugar Drink Menu: Parents At Home Version
+### 310. Reusable Glass Service at Events
 
-Fresh reduced sugar drink menu, colourful and alcohol-free, suits my parents at a relaxed family lunch. Prepare a prep schedule to build a reduced-sugar menu guests enjoy, covering how to offer half-sweet versions of bestsellers and use acidity and herbs for interest, using only [equipment you already own]. One caution: removing sugar exposes weak fruit flavour.
+Explain reusable glass service at events to a beginner through steel tumblers, washing stations and deposits. Cover reducing plastic at large gatherings, compare options, give a rule of thumb. Add ice guidance and a final taste adjustment.
 
-### 322. Fresh Homemade Electrolyte Cooler For Elderly Neighbours
+### 311. Guest Preference Survey for Drinks
 
-Outdoors, with elderly neighbours coming for an evening visit, try a homemade electrolyte cooler. Arrange a costing budget to mix salt, citrus and coconut water coolers with steps to keep salt modest and taste carefully, then serve after outdoor activity in heat, with an allergy-friendly swap included. Worth knowing: very salty drinks discourage drinking enough.
+Explore guest preference survey for drinks in depth via sweetness, spice, caffeine and Jain needs asked ahead. Explain planning quantities from replies, bust one myth, close with three tips. Suggest ice-free serving for elders.
 
-### 323. Fasting Day Drink Guide For Small Shop Owners
+### 312. Children and Elderly Serving Sizes
 
-The fasting day drink I have in mind fits small shop owners at a staff refreshment break. Offer a presentation guide to plan drinks for guests observing a fast, showing ways to ask each guest what their fast allows and keep options simple and clearly labelled, using frozen fruit when fresh is unavailable. Final line: fasting rules differ between families.
+Weekend workshop outline on children and elderly serving sizes: small cups, mild flavours and low spice options. Practice exercises, offering refills instead of large first servings, take-home checklist for participants. Describe the colour and aroma to expect.
 
-### 324. First-Time Hosts Special: Celebration Drink for Expectant Guests
+### 313. Caffeine Labelling on Drink Menus
 
-After lunch, guests like first-time hosts notice a thoughtful celebration drink for expectant guests at a housewarming dinner. Sketch a variation list to make expectant guests feel fully included: first use pasteurised juices and washed fruit, next avoid raw sprouted garnishes entirely, as a still version without soda. Plainly: always ask about personal preferences first.
+Weekend workshop outline on caffeine labelling on drink menus: coffee, tea and matcha drinks marked clearly. Practice exercises, offering caffeine-free alternatives beside them, take-home checklist for participants. Note caffeine content clearly for guests.
 
-### 325. Easy Gentle Low-acid Cooler For College Students
+### 314. Sugar Content Transparency
 
-Before dinner, start a hostel celebration with a gentle low-acid cooler for college students. Put together a storage notes to soften acidity for elderly guests: choose melon, coconut and milk bases; serve smaller glasses, refilled often, with sweetness adjusted to [guest preference]. Add that very cold drinks can bother sensitive teeth.
+Guidance on sugar content transparency: unsweetened, lightly sweet and regular options labelled. Step-by-step helping guests choose without embarrassment, common mistakes, storage advice at the end. Flag any allergen guests should know about.
 
-### 326. Easy Mango Mint Cooler For Family Sunday
+### 315. Alcohol-Free Assurance for Guests
 
-In the evening, I am hosting the whole family for a Sunday gathering and want a mango mint cooler. Offer a menu list to pair Alphonso-style mango with fresh mint: blend mango pulp until completely smooth; fold in mint at the end, not blended, for [number of guests]. Note that mango pulp thickness changes dilution needs.
+Troubleshooting alcohol-free assurance for guests: separate preparation area and clear menu wording. Diagnose problems, explain reassuring guests no alcohol is used anywhere, fixes without wasting ingredients. Explain scaling for a larger group.
 
-### 327. Guava and Chilli Cooler For Coaching Students
+### 316. Seasonal Menu Rotation Planning
 
-A guava and chilli cooler could lift a study break for coaching-centre students. Sketch a step guide to add gentle chilli warmth to guava juice, showing ways to rim glasses with chilli salt lightly and keep a plain rim option for mild palates, with fruit from [your local market]. Keep in mind: chilli heat builds sip after sip.
+Safety-first notes on seasonal menu rotation planning with monthly fruit specials and retiring slow drinks. Explain keeping a small menu fresh year-round, hygiene checkpoints, when to discard. Suggest a garnish from ingredients already listed.
 
-### 328. Train Travellers: Lychee Rose Cooler Ideas
+### 317. Photographing Mocktails for Menus
 
-For once, for travellers, a lychee rose cooler feels festive and alcohol-free. Put together a notes page to match delicate lychee with a whisper of rose: first use lychee syrup sparingly for sweetness, next float one whole lychee as garnish, in [glass size you own] glasses. One caution: rose overpowers lychee very easily.
+Practical guide to photographing mocktails for menus, covering natural light, condensation, garnish and background. Explain shooting drinks before ice melts, a worked example, and a host checklist. Note cost per glass roughly.
 
-### 329. Alcohol-Free Pomegranate Mint Sparkler For Teen Birthday
+### 318. Feedback Loop for Drink Recipes
 
-This season, when parents of teenagers gather for a birthday at home, a pomegranate mint sparkler keeps everyone included. Frame a comparison table to turn pomegranate juice into a jewel-red sparkler: press seeds gently to avoid bitter pith; add mint sprigs without crushing them, with garnish from [herbs you can buy]. Worth knowing: pomegranate stains clothes and counters.
+Kitchen reality of feedback loop for drink recipes, centred on tasting notes, guest comments and recipe tweaks. Cover improving one drink at a time from feedback, what success looks like, cleanup shortcuts. Add presentation tips for photographs.
 
-### 330. Kiwi Cucumber Cooler: Freelancer Social Version
 
-Kiwi cucumber cooler is my pick for a co-working social with freelancers. Map out a tips sheet to blend kiwi tartness with cool cucumber, covering how to peel kiwi fully to avoid fuzzy bits and strain tiny seeds if texture bothers guests, with a costing note for [number of servings]. Final line: kiwi enzymes can thin dairy drinks.
+## Sparkling sodas and fizzes (new)
 
-### 331. Fresh Peach and Herb Cooler For Workshop Guests
+### 319. Acai with Hibiscus Soda
 
-After the meal, I want a peach and herb cooler that suits job seekers at a confidence-building workshop. Draft a serving plan to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, for [number of guests]. Plainly: underripe peaches taste flat and sour.
+Draft steps and quantities: 80 g unsweetened acai puree, 1 tbsp dried hibiscus calyces, 160 ml sparkling water. Method: thaw puree, never refreeze leftovers, then shake with ice, strain, top slowly; aim for deep-purple, earthy and berry-rich notes lifted by tartness and crimson colour. Give allergen labelling wording and a texture-safe substitute option.
 
-### 332. Hibiscus Berry Cooler Guide For Society Volunteers
+### 320. Cucumber Ribbons Acerola Sparkler
 
-Serving a hibiscus berry cooler at a community meeting would please housing society volunteers. Write a shopping list to brew hibiscus into a tart ruby cooler, showing ways to steep dried flowers off the boil and sweeten after straining, tasting as you go, as one large jug plus a single-glass version. Add that hibiscus tartness surprises first-time drinkers.
+Give clear steps for combining 80 g acerola cherry pulp with 4 cucumber ribbons, finished with 160 ml sparkling water. First remove seeds, use ripe red fruit; next stir over ice, rest, strain until scarlet, fiercely tart and vitamin-rich base balances with cool, green freshness. Use clean scoops for ice always.
 
-### 333. Seller Meetup Special: Tamarind and Date Cooler
+### 321. Jasmine Amla Soda
 
-Think tamarind and date cooler, made fresh for online sellers at a seller meetup. Design a batch template to sweeten tamarind naturally with dates: first soak dates until they blend smoothly, next strain fibres for a silky finish, at a mild spice level for everyone. Mention that date sweetness deepens as it chills.
+Give clear steps for combining 90 ml amla juice with 1 tsp dried jasmine flowers, finished with 140 ml soda water plus 1 tsp palm sugar. Grate, squeeze, dilute well; then stir over ice, rest, strain. Keep sour, bitter and astringent notes clear, heady floral perfume at finish. Garnish simply and serve at once.
 
-### 334. Easy Bel Sherbet For Restaurant Staff
+### 322. Amla with Lemon Peel Fizz
 
-At the cafe, a pre-service tasting calls for a bel sherbet that restaurant staff will love. Assemble a flavour outline to make bel sherbet with its earthy sweetness: scoop pulp away from seeds carefully; strain twice for a smooth sherbet, within [budget per glass]. Close with this: bel pulp thickens quickly in the fridge.
+Write preparation notes for 80 ml amla juice with 1 strip of lemon peel, combined with 140 ml soda water. First grate, squeeze, dilute well; next muddle, shake with ice, strain until sour, bitter and astringent base balances with sharp citrus oil. Include a takeaway version surviving thirty minutes without excess dilution.
 
-### 335. Khus Cooler For School Teachers
+### 323. Apple with Tarragon Soda
 
-Tonight, school teachers deserve something special at a staff-room celebration, starting with a khus cooler. Work out a prep schedule to use khus syrup for a green summer cooler, covering how to dilute syrup well so perfume stays gentle and serve over plenty of crushed ice, made ahead for [serving time]. Remember: khus syrup is intensely sweet.
+Write a batch recipe using 80 g crisp apple flesh, 1 tsp chopped tarragon and 160 ml sparkling water plus 1 tsp coconut sugar. Core, add citrus to slow browning; then stir over ice, rest, strain. Keep bright, tannic and orchard-fresh notes clear, a delicate anise finish at finish. Keep garnish edible and washed.
 
-### 336. Clinic Staff: Sattu Cooler Ideas
+### 324. Apricot with Pink Salt Soda
 
-Tomorrow, picture a busy clinic day: clinic front-desk staff, good food, and a sattu cooler. Compose a costing budget to whisk roasted gram sattu into a filling cooler with steps to add lemon and roasted cumin for brightness, then offer a Jain version with no onion, without any caffeine at all. Note that sattu settles, so stir before serving.
+Give a step-by-step recipe starting with 100 g ripe apricot flesh, 1/4 tsp pink salt and 160 ml sparkling water plus 2 tsp jaggery. Halve, remove stones, keep skins; then muddle, shake with ice, strain. Keep velvety, tart-sweet and orange notes clear, clean mineral saltiness at finish. Keep bases cold until pouring.
 
-### 337. Alcohol-Free Sol Kadhi Style Cooler For Content Creators
+### 325. Celery Salt Ash Gourd Sparkler
 
-A good sol kadhi style cooler can anchor a photo shoot break for content creators. Build a presentation guide to blend coconut milk with kokum for sol kadhi style, showing ways to keep it Jain-friendly with no garlic and serve chilled in small glasses, with quantities in both ml and cups. Keep in mind: coconut milk splits if boiled hard.
+Create a recipe card listing 90 ml ash gourd juice, 1/4 tsp celery salt, 160 ml sparkling water. In order: peel, remove spongy seed core, stir over ice, rest, strain, taste, adjust so savoury, vegetal saltiness never dominates. Explain safe handling of seeds, skins and stones before blending.
 
-### 338. Tomato Basil Cooler: Charity Volunteers Version
+### 326. Ash Gourd Makrut Lime Leaf Soda
 
-Plan a tomato basil cooler for donation volunteers at a charity drive. Create a variation list to make a savoury tomato cooler without onion: first use ripe tomatoes and a celery-salt pinch, next add basil oil drops on top, extra fizzy, poured at the table. One caution: underripe tomatoes taste thin and sharp.
+Prepare a recipe outline with 90 ml ash gourd juice, 2 torn makrut lime leaves, 150 ml chilled soda. Show how to peel, remove spongy seed core, then muddle, shake with ice, strain without dulling cooling, bland and translucent notes or an intense lime perfume. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 339. Fresh Beetroot Apple Cooler For Diwali Party
+### 327. Asian Pear Orange Peel Fizz
 
-Fresh beetroot apple cooler, colourful and alcohol-free, suits festival guests at a Diwali party. Shape a storage notes to balance earthy beetroot with sweet apple: juice apple last to slow browning; add lemon to keep the colour bright, with a seasonal fruit swap included. Worth knowing: beetroot colour stains hands and boards.
+Draft menu notes using 110 g asian pear flesh, 1 strip of orange peel and 160 ml sparkling water with no added sweetener. Guide makers to peel, core, serve very cold, then stir over ice, rest, strain, crisp, watery and delicately sweet notes first, bright citrus oil second. Pour over fresh ice, not crushed.
 
-### 340. Green Herb Cooler Guide For Sangeet Evening
+### 328. Raw Mango Powder Assam Tea Soda
 
-In summer, with wedding guests coming for a sangeet evening, try a green herb cooler. Compile a garnish ideas list to blend coriander and mint into a green cooler, covering how to blanch herbs briefly to lock colour and strain for guests who dislike bits, with ice from [ice you have at home]. Final line: herb drinks darken within hours.
+Present a recipe card: 90 ml assam tea infusion, 1/2 tsp raw mango powder, 150 ml chilled soda. Show how to steep briefly, avoid stewed bitterness, then stir over ice, rest, strain without dulling malty, amber and brisk notes or dry, fruity tartness. Include preparation time, difficulty and the easiest mistake to avoid.
 
-### 341. Kids Birthday Special: Banana Date Shake
+### 329. Lychee Pieces Bancha Sparkler
 
-The banana date shake I have in mind fits young children at a kids birthday party. Plan a tasting notes page to sweeten a banana shake only with dates with steps to freeze banana pieces for thickness, then blend dates with warm milk first, in under 15 minutes. Plainly: overripe banana dominates every other flavour.
+Present a recipe card: 90 ml bancha tea infusion, 40 g lychee pieces, 150 ml chilled soda. In order: steep, strain, chill quickly, shake with ice, strain, top slowly, taste, adjust so floral, juicy sweetness never dominates. Explain adjusting for ripeness, since sweetness varies between batches.
 
-### 342. Easy Chikoo Shake For Jain Family Dinner
+### 330. Basil Beetroot Fizz
 
-Before dinner, guests like a Jain family notice a thoughtful chikoo shake at a Jain family dinner. Lay out a party menu to turn chikoo into a caramel-like shake, showing ways to remove every seed before blending and chill the fruit for a thicker shake, using only [equipment you already own]. Add that chikoo sweetness needs no extra sugar.
+Give a guide to combining 100 ml cooked beetroot juice, 5 torn basil leaves and 140 ml soda water. In order: roast or boil, peel after cooking, shake with ice, strain, top slowly, taste, adjust so a sweet herbal edge never dominates. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 343. Sitaphal Shake For Office Lunch
+### 331. Rosemary Ber Jujube Soda
 
-On Sunday, start an office lunch with a sitaphal shake for an office team. Develop a quick guide to deseed sitaphal for a creamy shake: first press pulp through a sieve patiently, next keep added milk minimal for richness, with an allergy-friendly swap included. Mention that sitaphal seeds must never be blended.
+Give a recipe: 100 g ber jujube pulp, 1 short rosemary sprig, 140 ml soda water. Working method: simmer firm fruit, strain stones; shake with ice, strain, top slowly, preserving apple-crisp, tart and earthy freshness, a piney aromatic thread finishing. Explain safe handling of seeds, skins and stones before blending.
 
-### 344. Cafe Weekend Menu: Tender Coconut Lime Cooler Ideas
+### 332. Red Chilli Bergamot Soda
 
-A chilled tender coconut lime cooler belongs at a weekend cafe menu with cafe customers. Prepare a prep checklist to lift tender coconut water with lime: scrape soft malai into ribbons; serve in the shell when possible, using frozen fruit when fresh is unavailable. Close with this: coconut water sours quickly once opened.
+Write a small-batch recipe from 110 ml bergamot juice, a pinch of red chilli flakes and 140 ml soda water plus 2 tsp jaggery. Working method: strain, balance with sweeter fruit; stir over ice, rest, strain, preserving bitter-floral and tea-like freshness, a direct, dry heat finishing. Serve immediately after final stir.
 
-### 345. Alcohol-Free Sugarcane Mint Cooler For Parents At Home
+### 333. Betel Leaf Apple Slices Soda
 
-Next gathering, for a relaxed family lunch, my parents would enjoy a sugarcane mint cooler. Arrange a serving steps list to freshen sugarcane juice with mint and lime, covering how to strain juice immediately after extraction and drink it fresh rather than storing, as a still version without soda. Remember: sugarcane juice ferments within hours.
+Share a guide using 100 ml betel leaf infusion, 40 g apple slices and 140 ml soda water plus 3 soaked dates. Use one leaf, flavour is strong; then stir over ice, rest, strain. Keep peppery, green and intense notes clear, orchard freshness at finish. Chill fruit before blending it.
 
-### 346. Grape Mint Cooler: Elderly Neighbours Version
+### 334. Black Grape with Lime Juice Fizz
 
-In the evening, make an evening visit memorable for elderly neighbours with a grape mint cooler. Offer a flavour comparison to press black grapes into a mint cooler with steps to crush grapes without breaking bitter seeds, then chill deeply for a deep ruby colour, with sweetness adjusted to [guest preference]. Note that grape skins add pleasant tannin-like grip.
+Prepare notes and a recipe: 80 ml black grape juice, 15 ml lime juice, 150 ml chilled soda plus 1 tsp coconut sugar. Guide makers to crush, strain, chill for clarity, then stir over ice, rest, strain, dark, musky and tannic notes first, green, zesty acidity second. Chill glasses before pouring.
 
-### 347. Fresh Plum Cooler For Small Shop Owners
+### 335. Grapefruit Peel Blackberry Soda
 
-Plum cooler says welcome to small shop owners at a staff refreshment break. Sketch a hosting plan to cook plums into a tart-sweet cooler base, showing ways to simmer until skins release colour and strain and chill the base overnight, for serving outdoors in [your city] heat. Keep in mind: plum tartness varies by ripeness.
+Draft a recipe built on 100 g blackberries, 1 strip of grapefruit peel and 150 ml chilled soda. Sieve seeds for a smoother drink; then shake with ice, strain, top slowly. Keep dark, deep-dark and seedy notes clear, bitter citrus oil at finish. Explain ice and dilution control so flavour holds to the end.
 
-### 348. Pear Vanilla Cooler Guide For First-Time Hosts
+### 336. Blackcurrant Sorrel Fizz
 
-For once, at a housewarming dinner, a pear vanilla cooler gives first-time hosts a real choice. Put together a recipe notes to pair soft pear with gentle vanilla: first poach firm pears until just tender, next use vanilla sparingly so pear leads, for [number of guests]. One caution: pear browns fast once cut.
+Describe a recipe using 100 g blackcurrants, 4 shredded sorrel leaves and 140 ml soda water. In order: strip berries from stalks first, muddle, shake with ice, strain, taste, adjust so a lemony green tang never dominates. Explain safe handling of seeds, skins and stones before blending.
 
-### 349. College Students Special: Apple Cinnamon Cooler
+### 337. Blood Orange Green Chilli Soda
 
-Serve an apple cinnamon cooler to college students at a hostel celebration. Frame a recipe card to spice apple juice with warm cinnamon: simmer a cinnamon stick, then remove it; serve chilled with an apple fan garnish, with a Jain-friendly option, no onion, garlic or honey. Worth knowing: ground cinnamon turns gritty in cold drinks.
+Devise a drink recipe using 110 ml blood orange juice, 1 slit green chilli and 160 ml sparkling water. Working method: roll fruit, strain pips out; shake with ice, strain, top slowly, preserving crimson, berry-tart and bright freshness, a fresh green heat finishing. Describe layered presentation, pouring order and spoon guidance for guests.
 
-### 350. Easy Cranberry Orange Sparkler For Remote Workers
+### 338. Blueberry Rose Petals Soda
 
-Seasonal cranberry orange sparkler, simple and fresh, works for remote workers at a work-from-home afternoon. Map out a checklist to sharpen orange juice with cranberry tartness, covering how to layer cranberry over orange for colour and top with soda for a festive sparkle, with leftover storage notes included. Final line: cranberry juice blends are often pre-sweetened.
+Devise a drink recipe using 110 g blueberries, 1 tbsp dried rose petals and 150 ml chilled soda. Crush lightly for colour without bitterness; then muddle, shake with ice, strain. Keep dusky, mild and skin-tannic notes clear, floral perfume and pink tint at finish. Explain preventing curdling when acidic fruit meets milk or curd.
 
-### 351. Passion Fruit Mint Cooler For Family Sunday
+### 339. Chaat Masala Bottle Gourd Fizz
 
-After the meal, I am hosting the whole family for a Sunday gathering and want a passion fruit mint cooler. Draft a menu list to stretch pricey passion fruit with mint soda: strain half the seeds, keep some for looks; sweeten lightly to keep its perfume, for [number of guests]. Plainly: passion fruit aroma fades after mixing.
+Formulate a recipe with 110 ml bottle gourd juice, 1/2 tsp chaat masala, 160 ml sparkling water. Working method: taste first, discard bitter gourd; muddle, shake with ice, strain, preserving pale, mild and watery freshness, tangy, funky spice finishing. Note keeping herbs bright and fruit colour vivid before serving.
 
-### 352. Coaching Students: Dragon Fruit Lime Cooler Ideas
+### 340. Makrut Lime Leaf Bottle Gourd Sparkler
 
-A dragon fruit lime cooler could lift a study break for coaching-centre students. Write a step guide to give mild dragon fruit a lime backbone, showing ways to blend pink flesh for dramatic colour and add mint to wake up the flavour, with fruit from [your local market]. Add that dragon fruit alone tastes very mild.
+Create a serving recipe from 100 ml bottle gourd juice, 2 torn makrut lime leaves and 150 ml chilled soda. Taste first, discard bitter gourd; then stir over ice, rest, strain. Keep pale, mild and watery notes clear, an intense lime perfume at finish. Pour in two stages for layers.
 
-### 353. Alcohol-Free Muskmelon Cooler For Train Travellers
+### 341. Buchu Tea with Orange Segments Sparkler
 
-In the garden, for travellers, a muskmelon cooler feels festive and alcohol-free. Design a notes page to blend muskmelon into a fragrant summer cooler: first chill melon before blending for thickness, next add a salt pinch to sharpen sweetness, in [glass size you own] glasses. Mention that melon juice separates if left standing.
+Give a guide to combining 90 ml buchu leaf infusion, 40 g orange segments and 160 ml sparkling water plus a few stevia drops. Guide makers to steep leaves briefly, strain well, then stir over ice, rest, strain, minty, blackcurrant-scented and herbal notes first, bright citrus burst second. Use a wide glass for aroma.
 
-### 354. Papaya Lime Cooler: Teen Birthday Version
+### 342. Orange Segments Butterfly Pea Tea Fizz
 
-At the cafe, when parents of teenagers gather for a birthday at home, a papaya lime cooler keeps everyone included. Assemble a comparison table to brighten papaya with lime and mint: use fully ripe papaya for sweetness; strain if the texture feels heavy, with garnish from [herbs you can buy]. Close with this: lime rescues papaya from blandness.
+Prepare notes and a recipe: 110 ml butterfly pea infusion, 40 g orange segments, 150 ml chilled soda. Explain how to steep flowers, add citrus last, then shake with ice, strain, top slowly, keeping indigo, mild and colour-changing notes foremost, bright citrus burst behind. Use a spoon for textured drinks.
 
-### 355. Fresh Anjeer Milk Cooler For Freelancer Social
+### 343. Calamansi Celery Salt Sparkler
 
-Anjeer milk cooler is my pick for a co-working social with freelancers. Work out a tips sheet to soak dried figs into a rich milk cooler, covering how to blend soaked figs with chilled milk and top with chopped nuts if guests allow, with a costing note for [number of servings]. Remember: fig seeds add a pleasant crunch.
+Present a recipe card: 80 ml calamansi juice, 1/4 tsp celery salt, 140 ml soda water. Explain how to halve, squeeze, strain seeds, then muddle, shake with ice, strain, keeping tiny, sour and intensely aromatic notes foremost, savoury, vegetal saltiness behind. Give staff tasting notes: first flavour, texture, finish, ideal guest.
 
-### 356. Badam Milk Cooler Guide For Workshop Guests
+### 344. Calamansi with Shiso Sparkler
 
-Tomorrow, I want a badam milk cooler that suits job seekers at a confidence-building workshop. Compose a serving plan to make almond milk cooler with saffron with steps to soak and peel almonds for smoothness, then warm spices gently, then chill fully, with a reduced-sugar version alongside. Note that saffron colour deepens while resting.
+Prepare notes and a recipe: 90 ml calamansi juice, 3 shredded shiso leaves, 150 ml chilled soda plus a few stevia drops. Guide makers to halve, squeeze, strain seeds, then muddle, shake with ice, strain, tiny, sour and intensely aromatic notes first, a mint-clove herbal twist second. Use a spoon for textured drinks.
 
-### 357. Society Volunteers Special: Thandai Style Cooler
+### 345. Dill Cantaloupe Soda
 
-Serving a thandai style cooler at a community meeting would please housing society volunteers. Build a shopping list to grind thandai spices into a festive milk cooler: soak nuts and seeds before grinding; strain for a smooth, elegant sip, for [number of guests]. Keep in mind: rose and pepper should stay in balance.
+Draft a recipe built on 110 g cantaloupe flesh, 1 tsp chopped dill fronds and 160 ml sparkling water. Show how to scoop seed cavity clean first, then stir over ice, rest, strain without dulling salmon-orange, musky and sweet notes or a fresh feathery note. Serve smaller portions for rich flavours.
 
-### 358. Easy Kesar Pista Milk Cooler For Seller Meetup
+### 346. Cape Gooseberry Cucumber Ribbons Soda
 
-Think kesar pista milk cooler, made fresh for online sellers at a seller meetup. Create a batch template to infuse milk with saffron and pistachio: first bloom saffron in warm milk first, next garnish with slivered pista on top, at a mild spice level for everyone. One caution: pista garnish softens if added early.
+Draft menu notes using 80 g cape gooseberries, 4 cucumber ribbons and 140 ml soda water. Remove papery husks, wash sticky fruit; then stir over ice, rest, strain. Keep golden, tomato-tart and tangy notes clear, cool, green freshness at finish. Cover straining for clear versus pulpy texture, plus garnish ideas.
 
-### 359. Masala Soda For Restaurant Staff
+### 347. Carrot with Coriander Leaf Soda
 
-Outdoors, a pre-service tasting calls for a masala soda that restaurant staff will love. Shape a flavour outline to build masala soda with a proper spice kick: mix spice powder into lemon juice first; pour soda fast for maximum fizz, within [budget per glass]. Worth knowing: spice powder clumps in plain soda.
+Create a recipe card listing 80 ml carrot juice, 2 tbsp chopped coriander leaves, 140 ml soda water. Guide makers to scrub, trim tops, juice fresh, then stir over ice, rest, strain, orange, earthy-sweet and bright notes first, a bright green freshness second. Add a budget seasonal version that still tastes generous, not diluted.
 
-### 360. School Teachers: Nimbu Soda Variations Ideas
+### 348. Elderflower Cascara Soda
 
-In summer, school teachers deserve something special at a staff-room celebration, starting with a nimbu soda variations. Compile a prep schedule to vary nimbu soda with herbs and spices, covering how to try mint, cumin or black salt twists and keep lemon juice fresh, never bottled, made ahead for [serving time]. Final line: bottled lemon tastes noticeably flat.
+Plan a drink around 100 ml cascara coffee-cherry infusion, 1 tbsp dried elderflowers and 140 ml soda water plus 2 tsp sugar syrup, with ingredient list. Method: steep dried cherries, strain, then stir over ice, rest, strain; aim for raisin-sweet, tart and amber notes lifted by muscat-like floral sweetness. Keep a tasting spoon ready.
 
-### 361. Alcohol-Free Herb Infused Syrup For Clinic Staff
+### 349. Cascara with Lychee Pieces Soda
 
-After lunch, picture a busy clinic day: clinic front-desk staff, good food, and a herb infused syrup. Plan a costing budget to infuse syrup with herbs for instant flavour with steps to steep herbs off heat to avoid bitterness, then strain and refrigerate in labelled bottles, without any caffeine at all. Plainly: infused syrups spoil faster than plain.
+Write a recipe plan using 110 ml cascara coffee-cherry infusion, 40 g lychee pieces and 160 ml sparkling water. Steep dried cherries, strain; then stir over ice, rest, strain. Keep raisin-sweet, tart and amber notes clear, floral, juicy sweetness at finish. Describe layered presentation, pouring order and spoon guidance for guests.
 
-### 362. Fruit Puree Ice Cube: Content Creators Version
+### 350. Chaat Masala Celery Fizz
 
-A good fruit puree ice cube can anchor a photo shoot break for content creators. Lay out a presentation guide to freeze fruit puree into flavour cubes, showing ways to freeze puree in silicone trays overnight and drop cubes into soda for gradual flavour, with quantities in both ml and cups. Add that puree cubes melt slower than juice.
+Build a recipe from 110 ml celery juice, 1/2 tsp chaat masala and 140 ml soda water. Technique: wash stalks, strain stringy fibres, stir over ice, rest, strain, protect salty-green, fibrous and fresh notes while tangy, funky spice develops. Note a Jain serving option, checking each guest practice before preparation.
 
-### 363. Fresh Gentle Herb Muddling Guide For Charity Volunteers
+### 351. Raw Mango Powder Celery Fizz
 
-Plan a gentle herb muddling guide for donation volunteers at a charity drive. Develop a variation list to muddle herbs without shredding them bitter: first press and twist rather than pounding, next add herbs before ice for better contact, extra fizzy, poured at the table. Mention that shredded mint turns drinks murky.
+Write method notes for 110 ml celery juice, 1/2 tsp raw mango powder and 160 ml sparkling water. Method: wash stalks, strain stringy fibres, then muddle, shake with ice, strain; aim for salty-green, fibrous and fresh notes lifted by dry, fruity tartness. Describe layered presentation, pouring order and spoon guidance for guests.
 
-### 364. Shaking Versus Stirring Guide Guide For Diwali Party
+### 352. Chamomile Tea with Orange Segments Soda
 
-Fresh shaking versus stirring guide, colourful and alcohol-free, suits festival guests at a Diwali party. Prepare a storage notes to choose shaking or stirring for each drink: shake citrus drinks for aeration; stir delicate layered drinks gently, with a seasonal fruit swap included. Close with this: shaking soda drinks kills their fizz.
+Devise a drink recipe using 100 ml chamomile flower infusion, 40 g orange segments and 150 ml chilled soda plus 2 tsp sugar syrup. First steep covered, avoid over-steeping; next stir over ice, rest, strain until apple-scented, golden and soft base balances with bright citrus burst. Serve smaller portions for rich flavours.
 
-### 365. Sangeet Evening Special: Glass Rimming Guide
+### 353. Cherry with Pomegranate Arils Sparkler
 
-Next gathering, with wedding guests coming for a sangeet evening, try a glass rimming guide. Arrange a garnish ideas list to rim glasses with salt, sugar or spice, covering how to moisten rims with a citrus wedge and dip and twist on a flat plate, with ice from [ice you have at home]. Remember: wet rims drip and look messy.
+Build a recipe from 110 g pitted cherries, 2 tbsp pomegranate arils and 150 ml chilled soda. Technique: pit carefully, check for stray stones, shake with ice, strain, top slowly, protect glossy, sweet-tart and deep-red notes while ruby, tart burst develops. Explain safe handling of seeds, skins and stones before blending.
 
-### 366. Easy Dehydrated Citrus Garnish For Kids Birthday
+### 354. Cherry with Rose Petals Soda
 
-The dehydrated citrus garnish I have in mind fits young children at a kids birthday party. Offer a tasting notes page to dry citrus wheels for elegant garnish with steps to slice thinly and dry on low heat, then store wheels airtight away from moisture, in under 15 minutes. Note that thick slices stay leathery, not crisp.
+Build a recipe from 110 g pitted cherries, 1 tbsp dried rose petals and 140 ml soda water plus 2 tsp date syrup. In order: pit carefully, check for stray stones, muddle, shake with ice, strain, taste, adjust so floral perfume and pink tint never dominates. Pour over fresh ice, not crushed.
 
-### 367. Cafe Mocktail Costing Guide For Jain Family Dinner
+### 355. Black Salt Cranberry Fizz
 
-At the party, guests like a Jain family notice a thoughtful cafe mocktail costing guide at a Jain family dinner. Sketch a party menu to cost a mocktail menu for a small cafe: price garnish and ice, not only juice; track wastage from fresh fruit daily, for [number of guests]. Keep in mind: cheap-looking drinks still carry labour cost.
+Give a step-by-step recipe starting with 90 g cooked cranberries, 1/4 tsp black salt and 140 ml soda water. Simmer until berries pop, then strain; then stir over ice, rest, strain. Keep scarlet, bracingly tart and firm notes clear, a sulphurous, tangy savouriness at finish. Rest briefly so flavours marry.
 
-### 368. Office Lunch: Fresh Juice Storage Guide Ideas
+### 356. Cucumber Galangal Fizz
 
-For once, start an office lunch with a fresh juice storage guide for an office team. Put together a quick guide to store fresh juice safely for service: first fill bottles to the brim to limit air, next label every bottle with time made, with an allergy-friendly swap included. One caution: fresh juice flavour drops within a day.
+Devise a drink recipe using 110 ml cucumber juice, 1 tsp sliced galangal and 140 ml soda water. Guide makers to peel bitter skins, strain seeds, then stir over ice, rest, strain, cool, green and watery-crisp notes first, piney, citrusy heat second. Note a Jain serving option, checking each guest practice before preparation.
 
-### 369. Alcohol-Free Ice Hygiene Guide For Cafe Weekend Menu
+### 357. Cucumber Sorrel Sparkler
 
-A chilled ice hygiene guide belongs at a weekend cafe menu with cafe customers. Frame a prep checklist to keep drink ice clean and safe: use a scoop, never hands or glasses; store ice away from raw food, using frozen fruit when fresh is unavailable. Worth knowing: ice is food and needs the same care.
+Share a guide using 90 ml cucumber juice, 4 shredded sorrel leaves and 140 ml soda water. Key step: peel bitter skins, strain seeds. Then muddle, shake with ice, strain, checking cool, green and watery-crisp notes against a lemony green tang. Suggest a contrasting snack pairing and a seasonal ingredient swap.
 
-### 370. Allergy Labelling Guide: Parents At Home Version
+### 358. Curry Leaf with Blueberries Sparkler
 
-On a warm day, for a relaxed family lunch, my parents would enjoy an allergy labelling guide. Map out a serving steps list to label drinks for common allergies clearly: list nuts, dairy and seeds on menus; keep separate blenders where possible, for [number of guests]. Final line: hidden nut garnish is a real risk.
+Draft steps and quantities: 100 ml curry leaf infusion, 30 g blueberries, 160 ml sparkling water. Working method: bruise leaves, avoid boiling hard; stir over ice, rest, strain, preserving citrusy, nutty and aromatic freshness, dusky berry burst finishing. Describe chilling without dilution: frozen cubes, cold bases, frosted glasses.
 
-### 371. Fresh Reduced Sugar Drink Menu For Elderly Neighbours
+### 359. Strawberry Pieces Darjeeling Tea Soda
 
-After the meal, make an evening visit memorable for elderly neighbours with a reduced sugar drink menu. Draft a flavour comparison to build a reduced-sugar menu guests enjoy with steps to offer half-sweet versions of bestsellers, then use acidity and herbs for interest, with sweetness adjusted to [guest preference]. Plainly: removing sugar exposes weak fruit flavour.
+Give clear steps for combining 110 ml darjeeling tea infusion with 40 g strawberry pieces, finished with 150 ml chilled soda plus 2 tsp sugar syrup. In order: steep gently, strain leaves promptly, shake with ice, strain, top slowly, taste, adjust so berry fragrance never dominates. Pour gently over ice cubes.
 
-### 372. Homemade Electrolyte Cooler Guide For Small Shop Owners
+### 360. Lemon Peel Dragon Fruit Sparkler
 
-Homemade electrolyte cooler says welcome to small shop owners at a staff refreshment break. Write a hosting plan to mix salt, citrus and coconut water coolers, showing ways to keep salt modest and taste carefully and serve after outdoor activity in heat, for serving outdoors in [your city] heat. Add that very salty drinks discourage drinking enough.
+Draft a recipe built on 110 g magenta dragon fruit flesh, 1 strip of lemon peel and 160 ml sparkling water. In order: peel skin, keep tiny seeds in, shake with ice, strain, top slowly, taste, adjust so sharp citrus oil never dominates. Explain tasting checkpoints, correcting too sour, sweet or thin batches.
 
-### 373. First-Time Hosts Special: Fasting Day Drink
+### 361. Elderflower Tea Peach Slices Soda
 
-In the garden, at a housewarming dinner, a fasting day drink gives first-time hosts a real choice. Design a recipe notes to plan drinks for guests observing a fast: first ask each guest what their fast allows, next keep options simple and clearly labelled, for [number of guests]. Mention that fasting rules differ between families.
+Write a batch recipe using 110 ml elderflower infusion, 40 g peach slices and 160 ml sparkling water plus 2 tsp jaggery. First steep dried flowers, strain; next stir over ice, rest, strain until muscat-floral, pale and fragrant base balances with stone-fruit sweetness. Note fruit washing, ice hygiene and clean-blender steps for groups.
 
-### 374. Easy Celebration Drink for Expectant Guests For College Students
+### 362. Feijoa Red Chilli Soda
 
-Serve a celebration drink for expectant guests to college students at a hostel celebration. Assemble a recipe card to make expectant guests feel fully included: use pasteurised juices and washed fruit; avoid raw sprouted garnishes entirely, with a Jain-friendly option, no onion, garlic or honey. Close with this: always ask about personal preferences first.
+Write a recipe plan using 100 g scooped feijoa flesh, a pinch of red chilli flakes and 140 ml soda water. First scoop flesh, discard gritty skin; next stir over ice, rest, strain until guava-mint scented and grainy base balances with a direct, dry heat. Pour over fresh ice, not crushed.
 
-### 375. Gentle Low-acid Cooler For Remote Workers
+### 363. Fennel Bulb Smoked Salt Fizz
 
-Seasonal gentle low-acid cooler, simple and fresh, works for remote workers at a work-from-home afternoon. Work out a checklist to soften acidity for elderly guests, covering how to choose melon, coconut and milk bases and serve smaller glasses, refilled often, with leftover storage notes included. Remember: very cold drinks can bother sensitive teeth.
+Write a small-batch recipe from 90 ml fennel bulb juice, 1/4 tsp smoked salt and 140 ml soda water. Working method: trim fronds, juice bulb fresh; stir over ice, rest, strain, preserving anise-sweet, pale and crisp freshness, a gentle smoky edge finishing. Explain adjusting for ripeness, since sweetness varies between batches.
 
-### 376. Mango Mint Cooler For Coaching Students
+### 364. Apple Slices Fennel Seed Tea Fizz
 
-Think mango mint cooler, made fresh for coaching-centre students at a study break. Design a presentation guide to pair Alphonso-style mango with fresh mint, showing ways to blend mango pulp until completely smooth and fold in mint at the end, not blended, with a costing note for [number of servings]. Worth knowing: mango pulp thickness changes dilution needs.
+Describe a recipe using 110 ml fennel seed infusion, 40 g apple slices and 160 ml sparkling water. Explain how to crush seeds, steep covered, then stir over ice, rest, strain, keeping anise-sweet, pale and digestive notes foremost, orchard freshness behind. Give jug quantities for eight guests and a single-glass version.
 
-### 377. Train Travellers: Guava and Chilli Cooler Ideas
+### 365. Fennel Seed Tea Orange Segments Fizz
 
-In summer, a long train journey calls for a guava and chilli cooler that travellers will love. Assemble a variation list to add gentle chilli warmth to guava juice: first rim glasses with chilli salt lightly, next keep a plain rim option for mild palates, with a reduced-sugar version alongside. Final line: chilli heat builds sip after sip.
+Prepare a recipe outline with 100 ml fennel seed infusion, 40 g orange segments, 150 ml chilled soda plus 2 tsp date syrup. Method: crush seeds, steep covered, then muddle, shake with ice, strain; aim for anise-sweet, pale and digestive notes lifted by bright citrus burst. Keep a tasting spoon ready.
 
-### 378. Alcohol-Free Lychee Rose Cooler For Teen Birthday
+### 366. Genmaicha Dill Soda
 
-After lunch, parents of teenagers deserve something special at a birthday at home, starting with a lychee rose cooler. Work out a storage notes to match delicate lychee with a whisper of rose: use lychee syrup sparingly for sweetness; float one whole lychee as garnish, as one large jug plus a single-glass version. Plainly: rose overpowers lychee very easily.
+Give a guide to combining 110 ml genmaicha tea infusion, 1 tsp chopped dill fronds and 160 ml sparkling water plus 1 tsp palm sugar. Steep, strain rice grains out; then muddle, shake with ice, strain. Keep popcorn-toasty, green and savoury notes clear, a fresh feathery note at finish. Taste before adding more sweetener.
 
-### 379. Pomegranate Mint Sparkler: Freelancer Social Version
+### 367. Golden Kiwi with Pandan Soda
 
-Before dinner, picture a co-working social: freelancers, good food, and a pomegranate mint sparkler. Compose a garnish ideas list to turn pomegranate juice into a jewel-red sparkler, covering how to press seeds gently to avoid bitter pith and add mint sprigs without crushing them, at a mild spice level for everyone. Add that pomegranate stains clothes and counters.
+Build a recipe from 90 g golden kiwi flesh, 1 knotted pandan leaf and 140 ml soda water plus 1 tsp coconut sugar. Method: peel, chill, blend briefly, then stir over ice, rest, strain; aim for sunny, sweeter and less tart notes lifted by a vanilla-green fragrance. Serve smaller portions for rich flavours.
 
-### 380. Fresh Kiwi Cucumber Cooler For Workshop Guests
+### 368. Sorrel Golden Kiwi Fizz
 
-A good kiwi cucumber cooler can anchor a confidence-building workshop for job seekers. Build a tasting notes page to blend kiwi tartness with cool cucumber with steps to peel kiwi fully to avoid fuzzy bits, then strain tiny seeds if texture bothers guests, within [budget per glass]. Mention that kiwi enzymes can thin dairy drinks.
+Draft menu notes using 110 g golden kiwi flesh, 4 shredded sorrel leaves and 160 ml sparkling water plus 1 tsp palm sugar. In order: peel, chill, blend briefly, shake with ice, strain, top slowly, taste, adjust so a lemony green tang never dominates. Give jug quantities for eight guests and a single-glass version.
 
-### 381. Peach and Herb Cooler Guide For Society Volunteers
+### 369. Grapefruit with Jasmine Soda
 
-Plan a peach and herb cooler for housing society volunteers at a community meeting. Create a party menu to use ripe peaches with a soft herb note, showing ways to macerate peach slices with a little sugar and choose thyme or basil, not both together, made ahead for [serving time]. Close with this: underripe peaches taste flat and sour.
+Build a recipe from 110 ml grapefruit juice, 1 tsp dried jasmine flowers and 160 ml sparkling water. Show how to segment, remove bitter membranes, then shake with ice, strain, top slowly without dulling bitter-bright, pale and bracing notes or heady floral perfume. Include a Jain-friendly version using jaggery or dates, never honey.
 
-### 382. Seller Meetup Special: Hibiscus Berry Cooler
+### 370. Green Apple Smoked Salt Sparkler
 
-Fresh hibiscus berry cooler, colourful and alcohol-free, suits online sellers at a seller meetup. Shape a quick guide to brew hibiscus into a tart ruby cooler: first steep dried flowers off the boil, next sweeten after straining, tasting as you go, without any caffeine at all. Remember: hibiscus tartness surprises first-time drinkers.
+Give a step-by-step recipe starting with 110 g green apple flesh, 1/4 tsp smoked salt and 140 ml soda water. Method: core, keep skin for colour, then muddle, shake with ice, strain; aim for sharp, green and mouth-watering notes lifted by a gentle smoky edge. Stir once, then leave layers undisturbed.
 
-### 383. Easy Tamarind and Date Cooler For Restaurant Staff
+### 371. Green Grape Basil Sparkler
 
-In the evening, with restaurant staff coming for a pre-service tasting, try a tamarind and date cooler. Compile a prep checklist to sweeten tamarind naturally with dates: soak dates until they blend smoothly; strain fibres for a silky finish, with quantities in both ml and cups. Note that date sweetness deepens as it chills.
+Formulate a recipe with 80 ml green grape juice, 5 torn basil leaves, 150 ml chilled soda. Working method: crush, strain skins and seeds; stir over ice, rest, strain, preserving crisp, floral and pale-green freshness, a sweet herbal edge finishing. Give jug quantities for eight guests and a single-glass version.
 
-### 384. Bel Sherbet For School Teachers
+### 372. Fennel Seed Guava Soda
 
-The bel sherbet I have in mind fits school teachers at a staff-room celebration. Plan a serving steps list to make bel sherbet with its earthy sweetness, covering how to scoop pulp away from seeds carefully and strain twice for a smooth sherbet, extra fizzy, poured at the table. Keep in mind: bel pulp thickens quickly in the fridge.
+Describe a recipe using 110 g ripe guava pulp, 1/2 tsp crushed fennel seeds and 160 ml sparkling water. Blend then sieve out hard seeds; then muddle, shake with ice, strain. Keep pink, grainy and guava-perfumed notes clear, sweet anise freshness at finish. Give allergen labelling wording and a texture-safe substitute option.
 
-### 385. Clinic Staff: Khus Cooler Ideas
+### 373. Guayusa Mango Cubes Fizz
 
-For once, guests like clinic front-desk staff notice a thoughtful khus cooler at a busy clinic day. Lay out a flavour comparison to use khus syrup for a green summer cooler: dilute syrup well so perfume stays gentle; serve over plenty of crushed ice, for [number of guests]. One caution: khus syrup is intensely sweet.
+Give a guide to combining 80 ml guayusa infusion, 40 g mango cubes and 160 ml sparkling water. In order: steep, strain, label caffeine clearly, stir over ice, rest, strain, taste, adjust so tropical sweetness never dominates. Mark this caffeinated; offer a caffeine-free drink beside it.
 
-### 386. Alcohol-Free Sattu Cooler For Content Creators
+### 374. Hibiscus Tea with Mango Cubes Sparkler
 
-This season, start a photo shoot break with a sattu cooler for content creators. Develop a hosting plan to whisk roasted gram sattu into a filling cooler: add lemon and roasted cumin for brightness; offer a Jain version with no onion, for [number of guests]. Worth knowing: sattu settles, so stir before serving.
+Create a serving recipe from 80 ml hibiscus calyx infusion, 40 g mango cubes and 150 ml chilled soda. Method: steep calyces, strain seeds, then muddle, shake with ice, strain; aim for crimson, tart and cranberry-like notes lifted by tropical sweetness. Cover straining for clear versus pulpy texture, plus garnish ideas.
 
-### 387. Sol Kadhi Style Cooler: Charity Volunteers Version
+### 375. Hibiscus Tea Pear Slices Sparkler
 
-A chilled sol kadhi style cooler belongs at a charity drive with donation volunteers. Prepare a recipe notes to blend coconut milk with kokum for sol kadhi style: first keep it Jain-friendly with no garlic, next serve chilled in small glasses, in under 15 minutes. Final line: coconut milk splits if boiled hard.
+Write preparation notes for 90 ml hibiscus calyx infusion with 40 g pear slices, combined with 150 ml chilled soda. Explain how to steep calyces, strain seeds, then stir over ice, rest, strain, keeping crimson, tart and cranberry-like notes foremost, mellow orchard sweetness behind. Explain changing supporting dose for under-ripe or over-ripe mains.
 
-### 388. Fresh Tomato Basil Cooler For Diwali Party
+### 376. Apple Slices Hojicha Sparkler
 
-After the meal, for a Diwali party, festival guests would enjoy a tomato basil cooler. Arrange a recipe card to make a savoury tomato cooler without onion: use ripe tomatoes and a celery-salt pinch; add basil oil drops on top, using only [equipment you already own]. Plainly: underripe tomatoes taste thin and sharp.
+Build a recipe from 110 ml hojicha roasted tea infusion, 40 g apple slices and 140 ml soda water. Technique: steep hot, chill for serving, shake with ice, strain, top slowly, protect roasted, warm and low-bitterness notes while orchard freshness develops. Give allergen labelling wording and a texture-safe substitute option.
 
-### 389. Beetroot Apple Cooler Guide For Sangeet Evening
+### 377. Hojicha with Lime Peel Fizz
 
-Before guests arrive, make a sangeet evening memorable for wedding guests with a beetroot apple cooler. Offer a checklist to balance earthy beetroot with sweet apple, covering how to juice apple last to slow browning and add lemon to keep the colour bright, with an allergy-friendly swap included. Add that beetroot colour stains hands and boards.
+Create a recipe card listing 110 ml hojicha roasted tea infusion, 1 strip of lime peel, 140 ml soda water plus 1 tsp palm sugar. Technique: steep hot, chill for serving, stir over ice, rest, strain, protect roasted, warm and low-bitterness notes while green citrus oil develops. Chill the jug, not just glasses.
 
-### 390. Kids Birthday Special: Green Herb Cooler
+### 378. Jaboticaba Butterfly Pea Fizz
 
-Green herb cooler says welcome to young children at a kids birthday party. Sketch a menu list to blend coriander and mint into a green cooler with steps to blanch herbs briefly to lock colour, then strain for guests who dislike bits, using frozen fruit when fresh is unavailable. Mention that herb drinks darken within hours.
+Outline a recipe: 100 g jaboticaba pulp, 6 butterfly pea flowers, 150 ml chilled soda plus 2 tsp sugar syrup. Key step: squeeze pulp from skins, strain seeds. Then muddle, shake with ice, strain, checking grape-like, dark and tannic-sweet notes against indigo colour that shifts with acid. Keep portions even across glasses.
 
-### 391. Easy Banana Date Shake For Jain Family Dinner
+### 379. Jackfruit with Long Pepper Soda
 
-At the cafe, at a Jain family dinner, a banana date shake gives a Jain family a real choice. Put together a step guide to sweeten a banana shake only with dates: freeze banana pieces for thickness; blend dates with warm milk first, for [number of guests]. Close with this: overripe banana dominates every other flavour.
+Build a recipe from 80 g ripe jackfruit pulp, 1/4 tsp ground long pepper and 160 ml sparkling water plus 1 tsp coconut sugar. In order: separate bulbs and remove every seed, muddle, shake with ice, strain, taste, adjust so a resinous, lingering heat never dominates. Pour gently over ice cubes.
 
-### 392. Chikoo Shake For Office Lunch
+### 380. Jamun with Jaggery Fizz
 
-Serve a chikoo shake to an office team at an office lunch. Frame a notes page to turn chikoo into a caramel-like shake: first remove every seed before blending, next chill the fruit for a thicker shake, with sweetness adjusted to [guest preference]. Remember: chikoo sweetness needs no extra sugar.
+Write method notes for 110 g jamun pulp, 2 tsp grated jaggery and 140 ml soda water. Technique: deseed, salt lightly to tame pucker, muddle, shake with ice, strain, protect purple, astringent and tart notes while caramel-like sweetness develops. Explain safe handling of seeds, skins and stones before blending.
 
-### 393. Cafe Weekend Menu: Sitaphal Shake Ideas
+### 381. Kale with Dill Fizz
 
-Seasonal sitaphal shake, simple and fresh, works for cafe customers at a weekend cafe menu. Map out a comparison table to deseed sitaphal for a creamy shake: press pulp through a sieve patiently; keep added milk minimal for richness, for serving outdoors in [your city] heat. Note that sitaphal seeds must never be blended.
+Draft a recipe built on 100 ml kale leaf juice, 1 tsp chopped dill fronds and 140 ml soda water. Show how to strip tough stems, massage leaves, then shake with ice, strain, top slowly without dulling bitter-green, sturdy and mineral notes or a fresh feathery note. Keep bases cold until pouring.
 
-### 394. Alcohol-Free Tender Coconut Lime Cooler For Parents At Home
+### 382. Kangra Tea Black Pepper Soda
 
-This weekend, I am hosting my parents for a relaxed family lunch and want a tender coconut lime cooler. Draft a tips sheet to lift tender coconut water with lime, covering how to scrape soft malai into ribbons and serve in the shell when possible, for [number of guests]. Keep in mind: coconut water sours quickly once opened.
+Give tips and a recipe using 100 ml kangra tea infusion, 1/4 tsp cracked black pepper and 150 ml chilled soda. Technique: steep short, taste before sweetening, muddle, shake with ice, strain, protect delicate, fruity and light notes while a slow, dry heat develops. Note caffeine content on the menu for guests avoiding stimulants.
 
-### 395. Sugarcane Mint Cooler: Elderly Neighbours Version
+### 383. Kangra Tea Shiso Soda
 
-A sugarcane mint cooler could lift an evening visit for elderly neighbours. Write a serving plan to freshen sugarcane juice with mint and lime with steps to strain juice immediately after extraction, then drink it fresh rather than storing, with a Jain-friendly option, no onion, garlic or honey. One caution: sugarcane juice ferments within hours.
+Write a recipe plan using 110 ml kangra tea infusion, 3 shredded shiso leaves and 150 ml chilled soda. Key step: steep short, taste before sweetening. Then muddle, shake with ice, strain, checking delicate, fruity and light notes against a mint-clove herbal twist. Chill the jug, not just glasses.
 
-### 396. Fresh Grape Mint Cooler For Small Shop Owners
+### 384. Sorrel Karonda Fizz
 
-Outdoors, for small shop owners, a grape mint cooler feels festive and alcohol-free. Design a shopping list to press black grapes into a mint cooler, showing ways to crush grapes without breaking bitter seeds and chill deeply for a deep ruby colour, with leftover storage notes included. Worth knowing: grape skins add pleasant tannin-like grip.
+Present a recipe card: 100 g karonda berry pulp, 4 shredded sorrel leaves, 160 ml sparkling water plus 1 tsp palm sugar. Technique: halve, remove seeds, sweeten carefully, stir over ice, rest, strain, protect sharp, pink and cranberry-like notes while a lemony green tang develops. Serve smaller portions for rich flavours.
 
-### 397. Plum Cooler Guide For First-Time Hosts
+### 385. Roasted Cumin Kiwano Soda
 
-In summer, when first-time hosts gather for a housewarming dinner, a plum cooler keeps everyone included. Assemble a batch template to cook plums into a tart-sweet cooler base: first simmer until skins release colour, next strain and chill the base overnight, with a photo-ready presentation finish. Final line: plum tartness varies by ripeness.
+Give a guide to combining 80 g kiwano jelly pulp, 1/2 tsp roasted cumin powder and 140 ml soda water. Show how to squeeze jelly sacs, strain seeds, then muddle, shake with ice, strain without dulling cucumber-lime, emerald and seedy notes or smoky, earthy savouriness. Add ice only at the table.
 
-### 398. College Students Special: Pear Vanilla Cooler
+### 386. Kiwano Thai Basil Sparkler
 
-Pear vanilla cooler is my pick for a hostel celebration with college students. Work out a flavour outline to pair soft pear with gentle vanilla: poach firm pears until just tender; use vanilla sparingly so pear leads, with fruit from [your local market]. Plainly: pear browns fast once cut.
+Create a recipe card listing 90 g kiwano jelly pulp, 5 thai basil leaves, 140 ml soda water plus 1 tsp palm sugar. Guide makers to squeeze jelly sacs, strain seeds, then muddle, shake with ice, strain, cucumber-lime, emerald and seedy notes first, an anise-herbal note second. Keep a tasting spoon ready.
 
-### 399. Easy Apple Cinnamon Cooler For Remote Workers
+### 387. Lime Juice Kiwi Sparkler
 
-Before dinner, I want an apple cinnamon cooler that suits remote workers at a work-from-home afternoon. Compose a prep schedule to spice apple juice with warm cinnamon, covering how to simmer a cinnamon stick, then remove it and serve chilled with an apple fan garnish, in [glass size you own] glasses. Add that ground cinnamon turns gritty in cold drinks.
+Devise a drink recipe using 90 g peeled kiwi flesh, 15 ml lime juice and 160 ml sparkling water with no added sweetener. Show how to peel thinly, serve curd versions immediately, then muddle, shake with ice, strain without dulling emerald, tangy and seedy-crisp notes or green, zesty acidity. Keep portions even across glasses.
 
-### 400. Cranberry Orange Sparkler For Family Sunday
+### 388. Kokum with Butterfly Pea Sparkler
 
-Serving a cranberry orange sparkler at a Sunday gathering would please the whole family. Build a costing budget to sharpen orange juice with cranberry tartness with steps to layer cranberry over orange for colour, then top with soda for a festive sparkle, with garnish from [herbs you can buy]. Mention that cranberry juice blends are often pre-sweetened.
+Compose a recipe around 90 ml kokum extract, 6 butterfly pea flowers and 150 ml chilled soda plus 1 tsp coconut sugar. Working method: soak dried rinds, strain well; shake with ice, strain, top slowly, preserving deep-ruby, sour and cooling freshness, indigo colour that shifts with acid finishing. Add ice only at the table.
 
-### 401. Coaching Students: Passion Fruit Mint Cooler Ideas
+### 389. Kukicha Long Pepper Soda
 
-Think passion fruit mint cooler, made fresh for coaching-centre students at a study break. Create a presentation guide to stretch pricey passion fruit with mint soda: strain half the seeds, keep some for looks; sweeten lightly to keep its perfume, for [number of guests]. Close with this: passion fruit aroma fades after mixing.
+Draft menu notes using 80 ml kukicha twig tea infusion, 1/4 tsp ground long pepper and 140 ml soda water. Show how to simmer twigs briefly, strain, then shake with ice, strain, top slowly without dulling woody, mild and pale notes or a resinous, lingering heat. Keep soda unopened until serving.
 
-### 402. Alcohol-Free Dragon Fruit Lime Cooler For Train Travellers
+### 390. Orange Peel Kukicha Sparkler
 
-Next gathering, a long train journey calls for a dragon fruit lime cooler that travellers will love. Shape a variation list to give mild dragon fruit a lime backbone: first blend pink flesh for dramatic colour, next add mint to wake up the flavour, with a reduced-sugar version alongside. Remember: dragon fruit alone tastes very mild.
+Write a recipe using 100 ml kukicha twig tea infusion, 1 strip of orange peel and 160 ml sparkling water plus 2 tsp date syrup. Explain how to simmer twigs briefly, strain, then stir over ice, rest, strain, keeping woody, mild and pale notes foremost, bright citrus oil behind. Pour gently over ice cubes.
 
-### 403. Muskmelon Cooler: Teen Birthday Version
+### 391. Lavender Tea with Strawberry Pieces Sparkler
 
-In the evening, parents of teenagers deserve something special at a birthday at home, starting with a muskmelon cooler. Compile a storage notes to blend muskmelon into a fragrant summer cooler: chill melon before blending for thickness; add a salt pinch to sharpen sweetness, as one large jug plus a single-glass version. Note that melon juice separates if left standing.
+Give tips and a recipe using 80 ml lavender bud infusion, 40 g strawberry pieces and 150 ml chilled soda. Use few buds, strain promptly; then shake with ice, strain, top slowly. Keep perfumed, purple and potent notes clear, berry fragrance at finish. Explain preventing curdling when acidic fruit meets milk or curd.
 
-### 404. Fresh Papaya Lime Cooler For Freelancer Social
+### 392. Lemon with Galangal Fizz
 
-At the party, picture a co-working social: freelancers, good food, and a papaya lime cooler. Plan a garnish ideas list to brighten papaya with lime and mint, covering how to use fully ripe papaya for sweetness and strain if the texture feels heavy, at a mild spice level for everyone. Keep in mind: lime rescues papaya from blandness.
+Give a step-by-step recipe starting with 110 ml lemon juice, 1 tsp sliced galangal and 160 ml sparkling water plus 2 tsp jaggery. Key step: roll, squeeze, strain seeds. Then muddle, shake with ice, strain, checking sharp, clean and mouth-puckering notes against piney, citrusy heat. Include small-kitchen equipment alternatives: whisk, sieve or basic blender.
 
-### 405. Anjeer Milk Cooler Guide For Workshop Guests
+### 393. Makrut Lime Leaf Lemon Sparkler
 
-A good anjeer milk cooler can anchor a confidence-building workshop for job seekers. Lay out a tasting notes page to soak dried figs into a rich milk cooler with steps to blend soaked figs with chilled milk, then top with chopped nuts if guests allow, within [budget per glass]. One caution: fig seeds add a pleasant crunch.
+Write a recipe plan using 110 ml lemon juice, 2 torn makrut lime leaves and 150 ml chilled soda. Explain how to roll, squeeze, strain seeds, then stir over ice, rest, strain, keeping sharp, clean and mouth-puckering notes foremost, an intense lime perfume behind. Give jug quantities for eight guests and a single-glass version.
 
-### 406. Society Volunteers Special: Badam Milk Cooler
+### 394. Black Pepper Lemon Balm Tea Fizz
 
-Plan a badam milk cooler for housing society volunteers at a community meeting. Develop a party menu to make almond milk cooler with saffron, showing ways to soak and peel almonds for smoothness and warm spices gently, then chill fully, made ahead for [serving time]. Worth knowing: saffron colour deepens while resting.
+Write a batch recipe using 100 ml lemon balm infusion, 1/4 tsp cracked black pepper and 150 ml chilled soda. Bruise leaves, steep covered; then shake with ice, strain, top slowly. Keep lemony, soft and calming-scented notes clear, a slow, dry heat at finish. Explain tasting checkpoints, correcting too sour, sweet or thin batches.
 
-### 407. Easy Thandai Style Cooler For Seller Meetup
+### 395. Lemon Balm Tea Mango Cubes Soda
 
-Fresh thandai style cooler, colourful and alcohol-free, suits online sellers at a seller meetup. Prepare a quick guide to grind thandai spices into a festive milk cooler: first soak nuts and seeds before grinding, next strain for a smooth, elegant sip, without any caffeine at all. Final line: rose and pepper should stay in balance.
+Give tips and a recipe using 100 ml lemon balm infusion, 40 g mango cubes and 150 ml chilled soda with no added sweetener. Method: bruise leaves, steep covered, then muddle, shake with ice, strain; aim for lemony, soft and calming-scented notes lifted by tropical sweetness. Keep ice separate for dilution control.
 
-### 408. Kesar Pista Milk Cooler For Restaurant Staff
+### 396. Lemon Verbena Tea Mango Cubes Sparkler
 
-After the meal, with restaurant staff coming for a pre-service tasting, try a kesar pista milk cooler. Arrange a prep checklist to infuse milk with saffron and pistachio: bloom saffron in warm milk first; garnish with slivered pista on top, with quantities in both ml and cups. Plainly: pista garnish softens if added early.
+Write a small-batch recipe from 80 ml lemon verbena infusion, 40 g mango cubes and 150 ml chilled soda. First steep leaves covered, strain; next muddle, shake with ice, strain until bright-lemon, floral and clean base balances with tropical sweetness. Include a Jain-friendly version using jaggery or dates, never honey.
 
-### 409. School Teachers: Masala Soda Ideas
+### 397. Lemongrass Tea with Lychee Pieces Soda
 
-The masala soda I have in mind fits school teachers at a staff-room celebration. Offer a serving steps list to build masala soda with a proper spice kick, covering how to mix spice powder into lemon juice first and pour soda fast for maximum fizz, extra fizzy, poured at the table. Add that spice powder clumps in plain soda.
+Give clear steps for combining 90 ml lemongrass infusion with 40 g lychee pieces, finished with 150 ml chilled soda. In order: bruise stalks, simmer briefly, stir over ice, rest, strain, taste, adjust so floral, juicy sweetness never dominates. Add a budget seasonal version that still tastes generous, not diluted.
 
-### 410. Alcohol-Free Nimbu Soda Variations For Clinic Staff
+### 398. Lime with Pandan Sparkler
 
-In the garden, guests like clinic front-desk staff notice a thoughtful nimbu soda variations at a busy clinic day. Sketch a flavour comparison to vary nimbu soda with herbs and spices: try mint, cumin or black salt twists; keep lemon juice fresh, never bottled, for [number of guests]. Mention that bottled lemon tastes noticeably flat.
+Build a recipe from 110 ml lime juice, 1 knotted pandan leaf and 160 ml sparkling water. In order: zest before juicing for garnish, stir over ice, rest, strain, taste, adjust so a vanilla-green fragrance never dominates. Describe chilling without dilution: frozen cubes, cold bases, frosted glasses.
 
-### 411. Herb Infused Syrup: Content Creators Version
+### 399. Celery Salt Longan Soda
 
-At the cafe, start a photo shoot break with a herb infused syrup for content creators. Put together a hosting plan to infuse syrup with herbs for instant flavour: steep herbs off heat to avoid bitterness; strain and refrigerate in labelled bottles, for [number of guests]. Close with this: infused syrups spoil faster than plain.
+Write method notes for 90 g peeled longan flesh, 1/4 tsp celery salt and 140 ml soda water. Explain how to pop out glossy black seeds first, then stir over ice, rest, strain, keeping amber, musky-sweet and juicy notes foremost, savoury, vegetal saltiness behind. Rest two minutes before serving.
 
-### 412. Fresh Fruit Puree Ice Cube For Charity Volunteers
+### 400. Loquat with Lemon Juice Soda
 
-A chilled fruit puree ice cube belongs at a charity drive with donation volunteers. Frame a recipe notes to freeze fruit puree into flavour cubes: first freeze puree in silicone trays overnight, next drop cubes into soda for gradual flavour, in under 15 minutes. Remember: puree cubes melt slower than juice.
+Create a serving recipe from 80 g peeled loquat flesh, 15 ml lemon juice and 140 ml soda water plus 2 tsp sugar syrup. Key step: peel, remove large brown seeds. Then stir over ice, rest, strain, checking apricot-like, juicy and mild notes against clean, bright acidity. Serve with a long spoon.
 
-### 413. Gentle Herb Muddling Guide Guide For Diwali Party
+### 401. Kokum Extract Lychee Fizz
 
-Tomorrow, for a Diwali party, festival guests would enjoy a gentle herb muddling guide. Map out a recipe card to muddle herbs without shredding them bitter: press and twist rather than pounding; add herbs before ice for better contact, using only [equipment you already own]. Note that shredded mint turns drinks murky.
+Write a recipe plan using 90 g peeled lychee flesh, 20 ml kokum extract and 150 ml chilled soda plus 2 tsp date syrup. Technique: remove stones, chill flesh well, muddle, shake with ice, strain, protect rose-scented, juicy and translucent notes while ruby sourness develops. Keep garnish edible and washed.
 
-### 414. Sangeet Evening Special: Shaking Versus Stirring Guide
+### 402. Mandarin with Chamomile Soda
 
-This weekend, make a sangeet evening memorable for wedding guests with a shaking versus stirring guide. Draft a checklist to choose shaking or stirring for each drink, covering how to shake citrus drinks for aeration and stir delicate layered drinks gently, with an allergy-friendly swap included. Keep in mind: shaking soda drinks kills their fizz.
+Prepare a recipe outline with 80 ml mandarin juice, 1 tbsp chamomile flowers, 160 ml sparkling water plus 2 tsp sugar syrup. Explain how to remove pith to avoid bitterness, then stir over ice, rest, strain, keeping easy-sweet, fragrant and mild notes foremost, apple-like, soft floral note behind. Keep soda unopened until serving.
 
-### 415. Easy Glass Rimming Guide For Kids Birthday
+### 403. Rose Petals Mango Sparkler
 
-Glass rimming guide says welcome to young children at a kids birthday party. Write a menu list to rim glasses with salt, sugar or spice with steps to moisten rims with a citrus wedge, then dip and twist on a flat plate, using frozen fruit when fresh is unavailable. One caution: wet rims drip and look messy.
+Draft a recipe built on 110 g ripe mango pulp, 1 tbsp dried rose petals and 150 ml chilled soda. Method: choose fragrant fruit, strain stringy fibres, then muddle, shake with ice, strain; aim for lush, saffron-coloured and nectar-sweet notes lifted by floral perfume and pink tint. Rest briefly so flavours marry.
 
-### 416. Dehydrated Citrus Garnish For Jain Family Dinner
+### 404. Mangosteen with Rosemary Soda
 
-Outdoors, at a Jain family dinner, a dehydrated citrus garnish gives a Jain family a real choice. Design a step guide to dry citrus wheels for elegant garnish, showing ways to slice thinly and dry on low heat and store wheels airtight away from moisture, as a still version without soda. Worth knowing: thick slices stay leathery, not crisp.
+Draft a recipe built on 110 g mangosteen segments, 1 short rosemary sprig and 140 ml soda water. Key step: discard rind and any large seeds. Then stir over ice, rest, strain, checking snow-white, tangy-sweet and perfumed notes against a piney aromatic thread. Add an elderly-friendly version: softer texture, gentler spice, smaller serving.
 
-### 417. Office Lunch: Cafe Mocktail Costing Guide Ideas
+### 405. Strawberry Pieces Matcha Sparkler
 
-Serve a cafe mocktail costing guide to an office team at an office lunch. Assemble a notes page to cost a mocktail menu for a small cafe: first price garnish and ice, not only juice, next track wastage from fresh fruit daily, with sweetness adjusted to [guest preference]. Final line: cheap-looking drinks still carry labour cost.
+Write a recipe using 90 ml whisked matcha, 40 g strawberry pieces and 140 ml soda water. Sift powder, whisk without lumps; then muddle, shake with ice, strain. Keep vivid-green, umami and frothy notes clear, berry fragrance at finish. Note keeping herbs bright and fruit colour vivid before serving.
 
-### 418. Alcohol-Free Fresh Juice Storage Guide For Cafe Weekend Menu
+### 406. Matcha Thyme Fizz
 
-Seasonal fresh juice storage guide, simple and fresh, works for cafe customers at a weekend cafe menu. Work out a comparison table to store fresh juice safely for service: fill bottles to the brim to limit air; label every bottle with time made, for serving outdoors in [your city] heat. Plainly: fresh juice flavour drops within a day.
+Create a recipe card listing 70 ml whisked matcha, 4 thyme sprigs, 160 ml sparkling water plus 2 tsp sugar syrup. Key step: sift powder, whisk without lumps. Then shake with ice, strain, top slowly, checking vivid-green, umami and frothy notes against a gentle earthy perfume. Pour gently over ice cubes.
 
-### 419. Ice Hygiene Guide: Parents At Home Version
+### 407. Moringa Leaf Peach Slices Fizz
 
-Before dinner, I am hosting my parents for a relaxed family lunch and want an ice hygiene guide. Compose a tips sheet to keep drink ice clean and safe, covering how to use a scoop, never hands or glasses and store ice away from raw food, for [number of guests]. Add that ice is food and needs the same care.
+Give a recipe: 90 ml moringa leaf infusion, 40 g peach slices, 150 ml chilled soda. Steep leaves briefly, strain well; then shake with ice, strain, top slowly. Keep green, peppery and earthy notes clear, stone-fruit sweetness at finish. Add a budget seasonal version that still tastes generous, not diluted.
 
-### 420. Fresh Allergy Labelling Guide For Elderly Neighbours
+### 408. Moringa Leaf Strawberry Pieces Soda
 
-An allergy labelling guide could lift an evening visit for elderly neighbours. Build a serving plan to label drinks for common allergies clearly with steps to list nuts, dairy and seeds on menus, then keep separate blenders where possible, with a Jain-friendly option, no onion, garlic or honey. Mention that hidden nut garnish is a real risk.
+Formulate a recipe with 80 ml moringa leaf infusion, 40 g strawberry pieces, 150 ml chilled soda. Method: steep leaves briefly, strain well, then muddle, shake with ice, strain; aim for green, peppery and earthy notes lifted by berry fragrance. Add an elderly-friendly version: softer texture, gentler spice, smaller serving.
 
-### 421. Reduced Sugar Drink Menu Guide For Small Shop Owners
+### 409. Hibiscus Mugicha Barley Tea Soda
 
-This time, for small shop owners, a reduced sugar drink menu feels festive and alcohol-free. Create a shopping list to build a reduced-sugar menu guests enjoy, showing ways to offer half-sweet versions of bestsellers and use acidity and herbs for interest, with leftover storage notes included. Close with this: removing sugar exposes weak fruit flavour.
+Formulate a recipe with 90 ml mugicha barley tea, 1 tbsp dried hibiscus calyces, 150 ml chilled soda. Explain how to simmer barley, strain, chill, then stir over ice, rest, strain, keeping toasty, dark and refreshing notes foremost, tartness and crimson colour behind. Give jug quantities for eight guests and a single-glass version.
 
-### 422. First-Time Hosts Special: Homemade Electrolyte Cooler
+### 410. Mugicha Barley Tea Peach Slices Fizz
 
-Next gathering, when first-time hosts gather for a housewarming dinner, a homemade electrolyte cooler keeps everyone included. Shape a batch template to mix salt, citrus and coconut water coolers: first keep salt modest and taste carefully, next serve after outdoor activity in heat, with a photo-ready presentation finish. Remember: very salty drinks discourage drinking enough.
+Compose a recipe around 100 ml mugicha barley tea, 40 g peach slices and 160 ml sparkling water. Guide makers to simmer barley, strain, chill, then shake with ice, strain, top slowly, toasty, dark and refreshing notes first, stone-fruit sweetness second. Note serving temperature, glass size and how long texture holds.
 
-### 423. Easy Fasting Day Drink For College Students
+### 411. Mulberry with Pink Salt Sparkler
 
-Fasting day drink is my pick for a hostel celebration with college students. Compile a flavour outline to plan drinks for guests observing a fast: ask each guest what their fast allows; keep options simple and clearly labelled, with fruit from [your local market]. Note that fasting rules differ between families.
+Give a recipe: 90 g ripe mulberries, 1/4 tsp pink salt, 140 ml soda water. Guide makers to handle gently, juice stains quickly, then stir over ice, rest, strain, inky, soft and nectar-sweet notes first, clean mineral saltiness second. Cover straining for clear versus pulpy texture, plus garnish ideas.
 
-### 424. Celebration Drink for Expectant Guests For Remote Workers
+### 412. Tamarind Paste Muskmelon Fizz
 
-At the party, I want a celebration drink for expectant guests that suits remote workers at a work-from-home afternoon. Plan a prep schedule to make expectant guests feel fully included, covering how to use pasteurised juices and washed fruit and avoid raw sprouted garnishes entirely, in [glass size you own] glasses. Keep in mind: always ask about personal preferences first.
+Set out steps for 100 g muskmelon flesh with 1 tsp tamarind paste, plus 140 ml soda water. Working method: scoop seeds, use netted ripe melon; muddle, shake with ice, strain, preserving fragrant, orange and nectar-sweet freshness, dark, sour depth finishing. Give allergen labelling wording and a texture-safe substitute option.
 
-### 425. Family Sunday: Gentle Low-acid Cooler Ideas
+### 413. Nectarine with Lemon Juice Fizz
 
-Serving a gentle low-acid cooler at a Sunday gathering would please the whole family. Lay out a costing budget to soften acidity for elderly guests with steps to choose melon, coconut and milk bases, then serve smaller glasses, refilled often, with garnish from [herbs you can buy]. One caution: very cold drinks can bother sensitive teeth.
+Build a recipe from 90 g nectarine flesh, 15 ml lemon juice and 160 ml sparkling water. Method: slice around stone, keep skin, then shake with ice, strain, top slowly; aim for smooth-skinned, bright and juicy notes lifted by clean, bright acidity. Cover straining for clear versus pulpy texture, plus garnish ideas.
 
-### 426. Train Travellers: Mango Mint Cooler Ideas
+### 414. Nectarine with Mint Soda
 
-Before guests arrive, with travellers coming for a long train journey, try a mango mint cooler. Compile a recipe notes to pair Alphonso-style mango with fresh mint: first blend mango pulp until completely smooth, next fold in mint at the end, not blended, within [budget per glass]. Add that mango pulp thickness changes dilution needs.
+Create a recipe card listing 90 g nectarine flesh, 6 torn mint leaves, 160 ml sparkling water plus 2 tsp sugar syrup. Slice around stone, keep skin; then muddle, shake with ice, strain. Keep smooth-skinned, bright and juicy notes clear, a cooling green lift at finish. Chill the jug, not just glasses.
 
-### 427. Alcohol-Free Guava and Chilli Cooler For Teen Birthday
+### 415. Nilgiri Tea Green Chilli Sparkler
 
-The guava and chilli cooler I have in mind fits parents of teenagers at a birthday at home. Plan a recipe card to add gentle chilli warmth to guava juice: rim glasses with chilli salt lightly; keep a plain rim option for mild palates, made ahead for [serving time]. Mention that chilli heat builds sip after sip.
+Write method notes for 80 ml nilgiri tea infusion, 1 slit green chilli and 160 ml sparkling water. Key step: steep, chill without squeezing leaves. Then stir over ice, rest, strain, checking fragrant, brisk and golden notes against a fresh green heat. Describe chilling without dilution: frozen cubes, cold bases, frosted glasses.
 
-### 428. Lychee Rose Cooler: Freelancer Social Version
+### 416. Oolong Tea with Green Chilli Soda
 
-At the cafe, guests like freelancers notice a thoughtful lychee rose cooler at a co-working social. Lay out a checklist to match delicate lychee with a whisper of rose, covering how to use lychee syrup sparingly for sweetness and float one whole lychee as garnish, without any caffeine at all. Close with this: rose overpowers lychee very easily.
+Prepare notes and a recipe: 90 ml oolong tea infusion, 1 slit green chilli, 140 ml soda water plus 2 tsp sugar syrup. Method: rinse leaves, steep in rounds, then shake with ice, strain, top slowly; aim for orchid-like, toasty and layered notes lifted by a fresh green heat. Keep portions even across glasses.
 
-### 429. Fresh Pomegranate Mint Sparkler For Workshop Guests
+### 417. Orange Parsley Sparkler
 
-Tonight, start a confidence-building workshop with a pomegranate mint sparkler for job seekers. Develop a menu list to turn pomegranate juice into a jewel-red sparkler with steps to press seeds gently to avoid bitter pith, then add mint sprigs without crushing them, with quantities in both ml and cups. Remember: pomegranate stains clothes and counters.
+Set out steps for 90 ml orange juice with 2 tbsp chopped parsley, plus 160 ml sparkling water. Technique: strain pips, keep light pulp, muddle, shake with ice, strain, protect sunny, sweet and familiar notes while a clean grassy note develops. Note keeping herbs bright and fruit colour vivid before serving.
 
-### 430. Kiwi Cucumber Cooler Guide For Society Volunteers
+### 418. Pandan Tea Blueberries Sparkler
 
-A chilled kiwi cucumber cooler belongs at a community meeting with housing society volunteers. Prepare a step guide to blend kiwi tartness with cool cucumber, showing ways to peel kiwi fully to avoid fuzzy bits and strain tiny seeds if texture bothers guests, extra fizzy, poured at the table. Note that kiwi enzymes can thin dairy drinks.
+Write method notes for 80 ml pandan leaf infusion, 30 g blueberries and 160 ml sparkling water. Knot leaves, simmer gently; then shake with ice, strain, top slowly. Keep vanilla-green, fragrant and smooth notes clear, dusky berry burst at finish. Give a picnic-flask method with safe cooling and arrival steps.
 
-### 431. Seller Meetup Special: Peach and Herb Cooler
+### 419. Pandan Tea Pear Slices Sparkler
 
-This weekend, for a seller meetup, online sellers would enjoy a peach and herb cooler. Arrange a notes page to use ripe peaches with a soft herb note: first macerate peach slices with a little sugar, next choose thyme or basil, not both together, with a seasonal fruit swap included. Keep in mind: underripe peaches taste flat and sour.
+Describe a recipe using 90 ml pandan leaf infusion, 40 g pear slices and 140 ml soda water plus 1 tsp coconut sugar. Working method: knot leaves, simmer gently; stir over ice, rest, strain, preserving vanilla-green, fragrant and smooth freshness, mellow orchard sweetness finishing. Add a low-sugar version sweetened mainly by ripe fruit itself.
 
-### 432. Easy Hibiscus Berry Cooler For Restaurant Staff
+### 420. Papaya with Thai Basil Fizz
 
-At home, make a pre-service tasting memorable for restaurant staff with a hibiscus berry cooler. Offer a comparison table to brew hibiscus into a tart ruby cooler: steep dried flowers off the boil; sweeten after straining, tasting as you go, with ice from [ice you have at home]. One caution: hibiscus tartness surprises first-time drinkers.
+Devise a drink recipe using 90 g ripe papaya flesh, 5 thai basil leaves and 150 ml chilled soda. Key step: remove seeds and pale inner membrane. Then muddle, shake with ice, strain, checking soft, musky and sunset-orange notes against an anise-herbal note. Explain safe handling of seeds, skins and stones before blending.
 
-### 433. Tamarind and Date Cooler For School Teachers
+### 421. Passion Fruit Black Salt Soda
 
-Tamarind and date cooler says welcome to school teachers at a staff-room celebration. Sketch a tips sheet to sweeten tamarind naturally with dates, covering how to soak dates until they blend smoothly and strain fibres for a silky finish, in under 15 minutes. Worth knowing: date sweetness deepens as it chills.
+Present a recipe card: 90 g passion fruit pulp, 1/4 tsp black salt, 150 ml chilled soda with no added sweetener. Guide makers to scoop pulp, strain half the seeds, then muddle, shake with ice, strain, intensely tart, fragrant and seedy notes first, a sulphurous, tangy savouriness second. Keep portions even across glasses.
 
-### 434. Clinic Staff: Bel Sherbet Ideas
+### 422. Peach Star Anise Fizz
 
-In summer, at a busy clinic day, a bel sherbet gives clinic front-desk staff a real choice. Put together a serving plan to make bel sherbet with its earthy sweetness: scoop pulp away from seeds carefully; strain twice for a smooth sherbet, for [number of guests]. Final line: bel pulp thickens quickly in the fridge.
+Plan a drink around 90 g ripe peach flesh, 1 whole star anise and 150 ml chilled soda, with ingredient list. Technique: blanch to slip skins if fuzzy, stir over ice, rest, strain, protect blushing, juicy and floral notes while sweet liquorice-like perfume develops. Explain safe handling of seeds, skins and stones before blending.
 
-### 435. Alcohol-Free Khus Cooler For Content Creators
+### 423. Pear with Pomegranate Arils Fizz
 
-Serve a khus cooler to content creators at a photo shoot break. Frame a shopping list to use khus syrup for a green summer cooler, showing ways to dilute syrup well so perfume stays gentle and serve over plenty of crushed ice, with an allergy-friendly swap included. Plainly: khus syrup is intensely sweet.
+Create a recipe card listing 80 g ripe pear flesh, 2 tbsp pomegranate arils, 150 ml chilled soda. Working method: core fruit, blend before browning; shake with ice, strain, top slowly, preserving granular, mellow and fragrant freshness, ruby, tart burst finishing. Explain preventing curdling when acidic fruit meets milk or curd.
 
-### 436. Sattu Cooler: Charity Volunteers Version
+### 424. Phalsa Grapefruit Peel Sparkler
 
-Seasonal sattu cooler, simple and fresh, works for donation volunteers at a charity drive. Map out a batch template to whisk roasted gram sattu into a filling cooler: first add lemon and roasted cumin for brightness, next offer a Jain version with no onion, using frozen fruit when fresh is unavailable. Add that sattu settles, so stir before serving.
+Formulate a recipe with 80 g phalsa berry pulp, 1 strip of grapefruit peel, 160 ml sparkling water plus 1 tsp palm sugar. First crush, sieve tiny seeds out; next muddle, shake with ice, strain until tiny, tart and dusky-purple base balances with bitter citrus oil. Serve immediately after final stir.
 
-### 437. Fresh Sol Kadhi Style Cooler For Diwali Party
+### 425. Pineapple Coriander Leaf Fizz
 
-On Sunday, I am hosting festival guests for a Diwali party and want a sol kadhi style cooler. Draft a flavour outline to blend coconut milk with kokum for sol kadhi style: keep it Jain-friendly with no garlic; serve chilled in small glasses, as a still version without soda. Mention that coconut milk splits if boiled hard.
+Write a recipe plan using 110 g ripe pineapple chunks, 2 tbsp chopped coriander leaves and 150 ml chilled soda plus 2 tsp jaggery. In order: cut away eyes and woody core, muddle, shake with ice, strain, taste, adjust so a bright green freshness never dominates. Garnish simply and serve at once.
 
-### 438. Tomato Basil Cooler Guide For Sangeet Evening
+### 426. Pitanga with Lemon Peel Fizz
 
-A tomato basil cooler could lift a sangeet evening for wedding guests. Write a prep schedule to make a savoury tomato cooler without onion, covering how to use ripe tomatoes and a celery-salt pinch and add basil oil drops on top, with sweetness adjusted to [guest preference]. Close with this: underripe tomatoes taste thin and sharp.
+Write a recipe plan using 110 g pitanga cherries, 1 strip of lemon peel and 150 ml chilled soda with no added sweetener. Remove seeds, taste before sweetening; then muddle, shake with ice, strain. Keep resinous, tart and orange-red notes clear, sharp citrus oil at finish. Serve immediately after final stir.
 
-### 439. Kids Birthday Special: Beetroot Apple Cooler
+### 427. Plum Elderflower Fizz
 
-Next gathering, for young children, a beetroot apple cooler feels festive and alcohol-free. Design a costing budget to balance earthy beetroot with sweet apple with steps to juice apple last to slow browning, then add lemon to keep the colour bright, for serving outdoors in [your city] heat. Remember: beetroot colour stains hands and boards.
+Prepare notes and a recipe: 110 g ripe plum flesh, 1 tbsp dried elderflowers, 160 ml sparkling water. Guide makers to remove stones, cook firm plums briefly, then muddle, shake with ice, strain, tart-skinned, juicy and purple notes first, muscat-like floral sweetness second. Add a one-line menu description, honest about sweetness and spice.
 
-### 440. Easy Green Herb Cooler For Jain Family Dinner
+### 428. Pomegranate Grapefruit Peel Sparkler
 
-In the evening, when a Jain family gather for a Jain family dinner, a green herb cooler keeps everyone included. Assemble a presentation guide to blend coriander and mint into a green cooler, showing ways to blanch herbs briefly to lock colour and strain for guests who dislike bits, for [number of guests]. Note that herb drinks darken within hours.
+Give clear steps for combining 90 ml pomegranate juice with 1 strip of grapefruit peel, finished with 160 ml sparkling water. Guide makers to press arils gently, avoid bitter pith, then shake with ice, strain, top slowly, ruby, tannic and jewel-bright notes first, bitter citrus oil second. Chill glasses before pouring.
 
-### 441. Banana Date Shake For Office Lunch
+### 429. Pomelo with Curry Leaf Fizz
 
-Banana date shake is my pick for an office lunch with an office team. Work out a variation list to sweeten a banana shake only with dates: first freeze banana pieces for thickness, next blend dates with warm milk first, with a Jain-friendly option, no onion, garlic or honey. Keep in mind: overripe banana dominates every other flavour.
+Write method notes for 90 g pomelo sacs, 8 curry leaves and 150 ml chilled soda plus 2 tsp jaggery. First peel membranes from juice sacs; next muddle, shake with ice, strain until dry, crisp and gently bitter base balances with a nutty citrus aroma. Serve in a chilled tall glass.
 
-### 442. Cafe Weekend Menu: Chikoo Shake Ideas
+### 430. Rambutan Curry Leaf Fizz
 
-For once, I want a chikoo shake that suits cafe customers at a weekend cafe menu. Compose a storage notes to turn chikoo into a caramel-like shake: remove every seed before blending; chill the fruit for a thicker shake, with leftover storage notes included. One caution: chikoo sweetness needs no extra sugar.
+Give a guide to combining 100 g peeled rambutan flesh, 8 curry leaves and 140 ml soda water plus 2 tsp sugar syrup. Technique: slit skins, remove the bitter seed coat, stir over ice, rest, strain, protect translucent, grape-sweet and delicately floral notes while a nutty citrus aroma develops. Chill glasses before pouring.
 
-### 443. Alcohol-Free Sitaphal Shake For Parents At Home
+### 431. Shiso Raspberry Sparkler
 
-Serving a sitaphal shake at a relaxed family lunch would please my parents. Build a garnish ideas list to deseed sitaphal for a creamy shake, covering how to press pulp through a sieve patiently and keep added milk minimal for richness, with a photo-ready presentation finish. Worth knowing: sitaphal seeds must never be blended.
+Plan a drink around 90 g raspberries, 3 shredded shiso leaves and 160 ml sparkling water, with ingredient list. Rinse briefly, drain on cloth; then muddle, shake with ice, strain. Keep fragile, tart and intensely aromatic notes clear, a mint-clove herbal twist at finish. Suggest a contrasting snack pairing and a seasonal ingredient swap.
 
-### 444. Tender Coconut Lime Cooler: Elderly Neighbours Version
+### 432. Raw Mango Lime Peel Fizz
 
-Think tender coconut lime cooler, made fresh for elderly neighbours at an evening visit. Create a tasting notes page to lift tender coconut water with lime with steps to scrape soft malai into ribbons, then serve in the shell when possible, with fruit from [your local market]. Final line: coconut water sours quickly once opened.
+Write method notes for 90 g raw mango pulp, 1 strip of lime peel and 140 ml soda water. In order: pressure-cook, strain fibrous pulp, shake with ice, strain, top slowly, taste, adjust so green citrus oil never dominates. Describe chilling without dilution: frozen cubes, cold bases, frosted glasses.
 
-### 445. Fresh Sugarcane Mint Cooler For Small Shop Owners
+### 433. Red Bell Pepper with Parsley Fizz
 
-After the meal, a staff refreshment break calls for a sugarcane mint cooler that small shop owners will love. Shape a party menu to freshen sugarcane juice with mint and lime, showing ways to strain juice immediately after extraction and drink it fresh rather than storing, in [glass size you own] glasses. Plainly: sugarcane juice ferments within hours.
+Write method notes for 110 ml red pepper juice, 2 tbsp chopped parsley and 140 ml soda water. Explain how to remove seeds and white ribs, then stir over ice, rest, strain, keeping sweet, smoky-red and juicy notes foremost, a clean grassy note behind. Note keeping herbs bright and fruit colour vivid before serving.
 
-### 446. Grape Mint Cooler Guide For First-Time Hosts
+### 434. Red Grape with Lemon Peel Sparkler
 
-Before guests arrive, first-time hosts deserve something special at a housewarming dinner, starting with a grape mint cooler. Compile a quick guide to press black grapes into a mint cooler: first crush grapes without breaking bitter seeds, next chill deeply for a deep ruby colour, with garnish from [herbs you can buy]. Add that grape skins add pleasant tannin-like grip.
+Write a small-batch recipe from 90 ml red grape juice, 1 strip of lemon peel and 150 ml chilled soda. First crush gently, strain seeds out; next shake with ice, strain, top slowly until rosy, sweet and lightly tannic base balances with sharp citrus oil. Explain changing supporting dose for under-ripe or over-ripe mains.
 
-### 447. College Students Special: Plum Cooler
+### 435. Redcurrant with Tarragon Sparkler
 
-In the garden, picture a hostel celebration: college students, good food, and a plum cooler. Plan a prep checklist to cook plums into a tart-sweet cooler base: simmer until skins release colour; strain and chill the base overnight, with a costing note for [number of servings]. Mention that plum tartness varies by ripeness.
+Give tips and a recipe using 90 g redcurrants, 1 tsp chopped tarragon and 150 ml chilled soda. Technique: strip with a fork, keep chilled, shake with ice, strain, top slowly, protect glassy, tart and jewel-red notes while a delicate anise finish develops. Note serving temperature, glass size and how long texture holds.
 
-### 448. Easy Pear Vanilla Cooler For Remote Workers
+### 436. Roasted Cumin Rhubarb Soda
 
-A good pear vanilla cooler can anchor a work-from-home afternoon for remote workers. Lay out a serving steps list to pair soft pear with gentle vanilla, covering how to poach firm pears until just tender and use vanilla sparingly so pear leads, with a reduced-sugar version alongside. Close with this: pear browns fast once cut.
+Create a recipe card listing 100 g cooked rhubarb pulp, 1/2 tsp roasted cumin powder, 160 ml sparkling water. Key step: cook stalks only, discard leaves. Then stir over ice, rest, strain, checking pink, tart and fibrous notes against smoky, earthy savouriness. Suggest a contrasting snack pairing and a seasonal ingredient swap.
 
-### 449. Apple Cinnamon Cooler For Family Sunday
+### 437. Thyme Rooibos Tea Soda
 
-Plan an apple cinnamon cooler for the whole family at a Sunday gathering. Develop a flavour comparison to spice apple juice with warm cinnamon with steps to simmer a cinnamon stick, then remove it, then serve chilled with an apple fan garnish, as one large jug plus a single-glass version. Remember: ground cinnamon turns gritty in cold drinks.
+Build a recipe from 100 ml rooibos infusion, 4 thyme sprigs and 140 ml soda water plus 2 tsp jaggery. In order: simmer, strain fine needles, muddle, shake with ice, strain, taste, adjust so a gentle earthy perfume never dominates. Give jug quantities for eight guests and a single-glass version.
 
-### 450. Coaching Students: Cranberry Orange Sparkler Ideas
+### 438. Rose Petal Tea with Lavender Soda
 
-Fresh cranberry orange sparkler, colourful and alcohol-free, suits coaching-centre students at a study break. Prepare a hosting plan to sharpen orange juice with cranberry tartness, showing ways to layer cranberry over orange for colour and top with soda for a festive sparkle, at a mild spice level for everyone. Note that cranberry juice blends are often pre-sweetened.
+Outline a recipe: 100 ml rose petal infusion, 1/2 tsp lavender buds, 140 ml soda water plus 3 soaked dates. Key step: use unsprayed petals, steep covered. Then shake with ice, strain, top slowly, checking pink, fragrant and delicate notes against perfumed, slightly bitter floral note. Use clean scoops for ice always.
 
-### 451. Alcohol-Free Passion Fruit Mint Cooler For Train Travellers
+### 439. Pear Slices Rose Petal Tea Soda
 
-This weekend, with travellers coming for a long train journey, try a passion fruit mint cooler. Arrange a recipe notes to stretch pricey passion fruit with mint soda: first strain half the seeds, keep some for looks, next sweeten lightly to keep its perfume, within [budget per glass]. Keep in mind: passion fruit aroma fades after mixing.
+Present a recipe card: 110 ml rose petal infusion, 40 g pear slices, 140 ml soda water. Guide makers to use unsprayed petals, steep covered, then muddle, shake with ice, strain, pink, fragrant and delicate notes first, mellow orchard sweetness second. Include a festive garnish from listed ingredients, safe for children.
 
-### 452. Dragon Fruit Lime Cooler: Teen Birthday Version
+### 440. Salak with Kokum Extract Sparkler
 
-The dragon fruit lime cooler I have in mind fits parents of teenagers at a birthday at home. Offer a recipe card to give mild dragon fruit a lime backbone: blend pink flesh for dramatic colour; add mint to wake up the flavour, made ahead for [serving time]. One caution: dragon fruit alone tastes very mild.
+Write a recipe using 110 g peeled salak flesh, 20 ml kokum extract and 150 ml chilled soda plus a few stevia drops. Explain how to remove papery skin and hard seed, then muddle, shake with ice, strain, keeping crisp, apple-tart and faintly astringent notes foremost, ruby sourness behind. Serve with plain water alongside.
 
-### 453. Fresh Muskmelon Cooler For Freelancer Social
+### 441. Salak Lemongrass Fizz
 
-Outdoors, guests like freelancers notice a thoughtful muskmelon cooler at a co-working social. Sketch a checklist to blend muskmelon into a fragrant summer cooler, covering how to chill melon before blending for thickness and add a salt pinch to sharpen sweetness, without any caffeine at all. Worth knowing: melon juice separates if left standing.
+Prepare notes and a recipe: 100 g peeled salak flesh, 1 bruised lemongrass stalk, 150 ml chilled soda. In order: remove papery skin and hard seed, muddle, shake with ice, strain, taste, adjust so a citrus-grass aroma never dominates. Explain safe handling of seeds, skins and stones before blending.
 
-### 454. Papaya Lime Cooler Guide For Workshop Guests
+### 442. Sencha Peach Slices Fizz
 
-In summer, start a confidence-building workshop with a papaya lime cooler for job seekers. Put together a menu list to brighten papaya with lime and mint with steps to use fully ripe papaya for sweetness, then strain if the texture feels heavy, with quantities in both ml and cups. Final line: lime rescues papaya from blandness.
+Compose a recipe around 100 ml sencha green tea infusion, 40 g peach slices and 150 ml chilled soda. Working method: use cooler water, steep briefly; muddle, shake with ice, strain, preserving grassy, umami and vivid-green freshness, stone-fruit sweetness finishing. State caffeine clearly and keep serving size modest for sensitive guests.
 
-### 455. Society Volunteers Special: Anjeer Milk Cooler
+### 443. Sencha Raw Mango Powder Sparkler
 
-A chilled anjeer milk cooler belongs at a community meeting with housing society volunteers. Frame a step guide to soak dried figs into a rich milk cooler, showing ways to blend soaked figs with chilled milk and top with chopped nuts if guests allow, extra fizzy, poured at the table. Plainly: fig seeds add a pleasant crunch.
+Describe a recipe using 110 ml sencha green tea infusion, 1/2 tsp raw mango powder and 140 ml soda water. Method: use cooler water, steep briefly, then shake with ice, strain, top slowly; aim for grassy, umami and vivid-green notes lifted by dry, fruity tartness. Label jugs when serving several flavours.
 
-### 456. Easy Badam Milk Cooler For Seller Meetup
+### 444. Lavender Shiso Tea Fizz
 
-Before dinner, for a seller meetup, online sellers would enjoy a badam milk cooler. Map out a notes page to make almond milk cooler with saffron: first soak and peel almonds for smoothness, next warm spices gently, then chill fully, with a seasonal fruit swap included. Add that saffron colour deepens while resting.
+Write a small-batch recipe from 100 ml shiso leaf infusion, 1/2 tsp lavender buds and 150 ml chilled soda plus 2 tsp jaggery. Working method: steep leaves, watch colour shift; shake with ice, strain, top slowly, preserving minty, clove-like and purple-green freshness, perfumed, slightly bitter floral note finishing. Serve in a chilled tall glass.
 
-### 457. Thandai Style Cooler For Restaurant Staff
+### 445. Silver Needle Tea with Coriander Leaf Sparkler
 
-On Sunday, make a pre-service tasting memorable for restaurant staff with a thandai style cooler. Draft a comparison table to grind thandai spices into a festive milk cooler: soak nuts and seeds before grinding; strain for a smooth, elegant sip, with ice from [ice you have at home]. Mention that rose and pepper should stay in balance.
+Give tips and a recipe using 110 ml silver needle tea infusion, 2 tbsp chopped coriander leaves and 150 ml chilled soda. In order: steep buds gently, strain, stir over ice, rest, strain, taste, adjust so a bright green freshness never dominates. State caffeine clearly and keep serving size modest for sensitive guests.
 
-### 458. School Teachers: Kesar Pista Milk Cooler Ideas
+### 446. Sour Cherry with Elderflower Soda
 
-Kesar pista milk cooler says welcome to school teachers at a staff-room celebration. Write a tips sheet to infuse milk with saffron and pistachio, covering how to bloom saffron in warm milk first and garnish with slivered pista on top, in under 15 minutes. Close with this: pista garnish softens if added early.
+Present a recipe card: 110 g pitted sour cherries, 1 tbsp dried elderflowers, 160 ml sparkling water. Explain how to pit, sweeten only after tasting, then shake with ice, strain, top slowly, keeping bright-red, sharp and refreshing notes foremost, muscat-like floral sweetness behind. Explain safe handling of seeds, skins and stones before blending.
 
-### 459. Alcohol-Free Masala Soda For Clinic Staff
+### 447. Mint Sour Cherry Sparkler
 
-Next gathering, at a busy clinic day, a masala soda gives clinic front-desk staff a real choice. Design a serving plan to build masala soda with a proper spice kick with steps to mix spice powder into lemon juice first, then pour soda fast for maximum fizz, using only [equipment you already own]. Remember: spice powder clumps in plain soda.
+Give a guide to combining 100 g pitted sour cherries, 6 torn mint leaves and 160 ml sparkling water. Explain how to pit, sweeten only after tasting, then stir over ice, rest, strain, keeping bright-red, sharp and refreshing notes foremost, a cooling green lift behind. Serve immediately for brightest colour.
 
-### 460. Nimbu Soda Variations: Content Creators Version
+### 448. Ginger Soursop Fizz
 
-Serve a nimbu soda variations to content creators at a photo shoot break. Assemble a shopping list to vary nimbu soda with herbs and spices, showing ways to try mint, cumin or black salt twists and keep lemon juice fresh, never bottled, with an allergy-friendly swap included. Note that bottled lemon tastes noticeably flat.
+Give tips and a recipe using 100 g soursop pulp, 1 tsp grated fresh ginger and 150 ml chilled soda. Key step: strain out black seeds and fibres. Then muddle, shake with ice, strain, checking creamy, pineapple-tart and custardy notes against bright, warming heat. Use clean scoops for ice always.
 
-### 461. Fresh Herb Infused Syrup For Charity Volunteers
+### 449. Spinach Tamarind Paste Soda
 
-Seasonal herb infused syrup, simple and fresh, works for donation volunteers at a charity drive. Work out a batch template to infuse syrup with herbs for instant flavour: first steep herbs off heat to avoid bitterness, next strain and refrigerate in labelled bottles, using frozen fruit when fresh is unavailable. Keep in mind: infused syrups spoil faster than plain.
+Set out steps for 110 ml blanched spinach juice with 1 tsp tamarind paste, plus 140 ml soda water. Technique: blanch briefly, chill in iced water, stir over ice, rest, strain, protect deep-green, mineral and mild notes while dark, sour depth develops. Include small-kitchen equipment alternatives: whisk, sieve or basic blender.
 
-### 462. Fruit Puree Ice Cube Guide For Diwali Party
+### 450. Strawberry with Cucumber Ribbons Sparkler
 
-For once, I am hosting festival guests for a Diwali party and want a fruit puree ice cube. Compose a flavour outline to freeze fruit puree into flavour cubes: freeze puree in silicone trays overnight; drop cubes into soda for gradual flavour, as a still version without soda. One caution: puree cubes melt slower than juice.
+Devise a drink recipe using 110 g hulled strawberries, 4 cucumber ribbons and 140 ml soda water. Technique: hull after washing to limit waterlogging, muddle, shake with ice, strain, protect ruby, fragrant and jammy-sweet notes while cool, green freshness develops. Suggest a contrasting snack pairing and a seasonal ingredient swap.
 
-### 463. Sangeet Evening Special: Gentle Herb Muddling Guide
+### 451. Strawberry with Hibiscus Fizz
 
-A gentle herb muddling guide could lift a sangeet evening for wedding guests. Build a prep schedule to muddle herbs without shredding them bitter, covering how to press and twist rather than pounding and add herbs before ice for better contact, with sweetness adjusted to [guest preference]. Worth knowing: shredded mint turns drinks murky.
+Write a batch recipe using 80 g hulled strawberries, 1 tbsp dried hibiscus calyces and 140 ml soda water. Working method: hull after washing to limit waterlogging; shake with ice, strain, top slowly, preserving ruby, fragrant and jammy-sweet freshness, tartness and crimson colour finishing. Give a picnic-flask method with safe cooling and arrival steps.
 
-### 464. Easy Shaking Versus Stirring Guide For Kids Birthday
+### 452. Sugarcane Tamarind Paste Soda
 
-On a warm day, for young children, a shaking versus stirring guide feels festive and alcohol-free. Create a costing budget to choose shaking or stirring for each drink with steps to shake citrus drinks for aeration, then stir delicate layered drinks gently, for serving outdoors in [your city] heat. Final line: shaking soda drinks kills their fizz.
+Prepare a recipe outline with 90 ml fresh sugarcane juice, 1 tsp tamarind paste, 160 ml sparkling water. In order: serve immediately, juice ferments quickly, muddle, shake with ice, strain, taste, adjust so dark, sour depth never dominates. Include a festive garnish from listed ingredients, safe for children.
 
-### 465. Glass Rimming Guide For Jain Family Dinner
+### 453. Sweet Lime with Fennel Seed Soda
 
-After the meal, when a Jain family gather for a Jain family dinner, a glass rimming guide keeps everyone included. Shape a presentation guide to rim glasses with salt, sugar or spice, showing ways to moisten rims with a citrus wedge and dip and twist on a flat plate, for [number of guests]. Plainly: wet rims drip and look messy.
+Give a step-by-step recipe starting with 110 ml sweet lime juice, 1/2 tsp crushed fennel seeds and 150 ml chilled soda. Show how to serve at once, flavour fades fast, then stir over ice, rest, strain without dulling mild, musky and low-acid notes or sweet anise freshness. Keep ice separate for dilution control.
 
-### 466. Office Lunch: Dehydrated Citrus Garnish Ideas
+### 454. Smoked Salt Tamarillo Soda
 
-Dehydrated citrus garnish is my pick for an office lunch with an office team. Compile a variation list to dry citrus wheels for elegant garnish: first slice thinly and dry on low heat, next store wheels airtight away from moisture, with a Jain-friendly option, no onion, garlic or honey. Add that thick slices stay leathery, not crisp.
+Write a recipe plan using 80 g blanched tamarillo pulp, 1/4 tsp smoked salt and 140 ml soda water plus 2 tsp sugar syrup. Technique: blanch, peel bitter skin away, muddle, shake with ice, strain, protect tomato-tart, ruby and savoury-sweet notes while a gentle smoky edge develops. Serve in a chilled tall glass.
 
-### 467. Alcohol-Free Cafe Mocktail Costing Guide For Cafe Weekend Menu
+### 455. Tamarind Basil Fizz
 
-In the garden, I want a cafe mocktail costing guide that suits cafe customers at a weekend cafe menu. Plan a storage notes to cost a mocktail menu for a small cafe: price garnish and ice, not only juice; track wastage from fresh fruit daily, with leftover storage notes included. Mention that cheap-looking drinks still carry labour cost.
+Outline a recipe: 80 ml tamarind extract, 5 torn basil leaves, 160 ml sparkling water. Guide makers to soak, squeeze, strain fibres, then stir over ice, rest, strain, brown, sour and sticky-sweet notes first, a sweet herbal edge second. Give a picnic-flask method with safe cooling and arrival steps.
 
-### 468. Fresh Juice Storage Guide: Parents At Home Version
+### 456. Makrut Lime Leaf Tamarind Soda
 
-Serving a fresh juice storage guide at a relaxed family lunch would please my parents. Lay out a garnish ideas list to store fresh juice safely for service: fill bottles to the brim to limit air; label every bottle with time made, for [number of guests]. Close with this: fresh juice flavour drops within a day.
+Draft menu notes using 100 ml tamarind extract, 2 torn makrut lime leaves and 140 ml soda water. Key step: soak, squeeze, strain fibres. Then muddle, shake with ice, strain, checking brown, sour and sticky-sweet notes against an intense lime perfume. Explain tasting checkpoints, correcting too sour, sweet or thin batches.
 
-### 469. Fresh Ice Hygiene Guide For Elderly Neighbours
+### 457. Celery Salt Tangerine Sparkler
 
-Think ice hygiene guide, made fresh for elderly neighbours at an evening visit. Develop a tasting notes page to keep drink ice clean and safe with steps to use a scoop, never hands or glasses, then store ice away from raw food, with fruit from [your local market]. Remember: ice is food and needs the same care.
+Compose a recipe around 110 ml tangerine juice, 1/4 tsp celery salt and 140 ml soda water. Key step: strain seeds, keep some pulp. Then stir over ice, rest, strain, checking nectar-sweet, tangy and aromatic notes against savoury, vegetal saltiness. Give two-glass and twelve-guest batches with ingredient order explained.
 
-### 470. Allergy Labelling Guide Guide For Small Shop Owners
+### 458. Tender Coconut Thai Basil Fizz
 
-Tomorrow, a staff refreshment break calls for an allergy labelling guide that small shop owners will love. Prepare a party menu to label drinks for common allergies clearly, showing ways to list nuts, dairy and seeds on menus and keep separate blenders where possible, in [glass size you own] glasses. Note that hidden nut garnish is a real risk.
+Share a guide using 100 ml tender coconut water, 5 thai basil leaves and 150 ml chilled soda plus 2 tsp jaggery. Working method: open fresh, strain shell bits; muddle, shake with ice, strain, preserving clear, mild and faintly sweet freshness, an anise-herbal note finishing. Use fresh ice for every glass.
 
-### 471. First-Time Hosts Special: Reduced Sugar Drink Menu
+### 459. Tomato with Star Anise Sparkler
 
-This weekend, first-time hosts deserve something special at a housewarming dinner, starting with a reduced sugar drink menu. Arrange a quick guide to build a reduced-sugar menu guests enjoy: first offer half-sweet versions of bestsellers, next use acidity and herbs for interest, with garnish from [herbs you can buy]. Keep in mind: removing sugar exposes weak fruit flavour.
+Present a recipe card: 110 ml ripe tomato juice, 1 whole star anise, 160 ml sparkling water. Working method: strain seeds, chill thoroughly; stir over ice, rest, strain, preserving savoury, red and umami-rich freshness, sweet liquorice-like perfume finishing. Explain a Jain option without root vegetables or honey, balanced for everyone.
 
-### 472. Easy Homemade Electrolyte Cooler For College Students
+### 460. Tulsi Tea with Apple Slices Sparkler
 
-At home, picture a hostel celebration: college students, good food, and a homemade electrolyte cooler. Offer a prep checklist to mix salt, citrus and coconut water coolers: keep salt modest and taste carefully; serve after outdoor activity in heat, with a costing note for [number of servings]. One caution: very salty drinks discourage drinking enough.
+Draft steps and quantities: 80 ml tulsi leaf infusion, 40 g apple slices, 150 ml chilled soda plus 3 soaked dates. Technique: steep leaves, strain stems, muddle, shake with ice, strain, protect clove-basil scented and warming notes while orchard freshness develops. Explain adjusting for ripeness, since sweetness varies between batches.
 
-### 473. Fasting Day Drink For Remote Workers
+### 461. Tulsi Tea Peach Slices Soda
 
-A good fasting day drink can anchor a work-from-home afternoon for remote workers. Sketch a serving steps list to plan drinks for guests observing a fast, covering how to ask each guest what their fast allows and keep options simple and clearly labelled, with a reduced-sugar version alongside. Worth knowing: fasting rules differ between families.
+Outline a recipe: 80 ml tulsi leaf infusion, 40 g peach slices, 160 ml sparkling water. In order: steep leaves, strain stems, stir over ice, rest, strain, taste, adjust so stone-fruit sweetness never dominates. Add make-ahead timing: what keeps overnight, what waits until serving.
 
-### 474. Family Sunday: Celebration Drink for Expectant Guests Ideas
+### 462. Watermelon Black Salt Sparkler
 
-Plan a celebration drink for expectant guests for the whole family at a Sunday gathering. Put together a flavour comparison to make expectant guests feel fully included with steps to use pasteurised juices and washed fruit, then avoid raw sprouted garnishes entirely, as one large jug plus a single-glass version. Final line: always ask about personal preferences first.
+Prepare a recipe outline with 90 ml seedless watermelon juice, 1/4 tsp black salt, 150 ml chilled soda with no added sweetener. Technique: strain seeds, chill before blending, shake with ice, strain, top slowly, protect scarlet, watery and summer-sweet notes while a sulphurous, tangy savouriness develops. Serve immediately for brightest colour.
 
-### 475. Alcohol-Free Gentle Low-acid Cooler For Coaching Students
+### 463. Watermelon with Kokum Extract Fizz
 
-Fresh gentle low-acid cooler, colourful and alcohol-free, suits coaching-centre students at a study break. Frame a hosting plan to soften acidity for elderly guests, showing ways to choose melon, coconut and milk bases and serve smaller glasses, refilled often, at a mild spice level for everyone. Plainly: very cold drinks can bother sensitive teeth.
+Create a serving recipe from 80 ml seedless watermelon juice, 20 ml kokum extract and 140 ml soda water. Working method: strain seeds, chill before blending; stir over ice, rest, strain, preserving scarlet, watery and summer-sweet freshness, ruby sourness finishing. Note serving temperature, glass size and how long texture holds.
 
-### 476. Alcohol-Free Mango Mint Cooler For Teen Birthday
+### 464. White Peony Tea Blueberries Sparkler
 
-Mango mint cooler says welcome to parents of teenagers at a birthday at home. Sketch a flavour outline to pair Alphonso-style mango with fresh mint: blend mango pulp until completely smooth; fold in mint at the end, not blended, extra fizzy, poured at the table. Remember: mango pulp thickness changes dilution needs.
+Write a recipe using 90 ml white peony tea infusion, 30 g blueberries and 140 ml soda water. Technique: steep gently, never boil leaves, shake with ice, strain, top slowly, protect soft, hay-sweet and delicate notes while dusky berry burst develops. Label caffeine clearly, with a caffeine-free alternative for children.
 
-### 477. Guava and Chilli Cooler: Freelancer Social Version
+### 465. Roasted Cumin Yellow Bell Pepper Soda
 
-In the evening, at a co-working social, a guava and chilli cooler gives freelancers a real choice. Put together a prep schedule to add gentle chilli warmth to guava juice: rim glasses with chilli salt lightly; keep a plain rim option for mild palates, for [number of guests]. Note that chilli heat builds sip after sip.
+Compose a recipe around 110 ml yellow pepper juice, 1/2 tsp roasted cumin powder and 150 ml chilled soda. Remove seeds, chill before juicing; then shake with ice, strain, top slowly. Keep sunny, mild and sweet notes clear, smoky, earthy savouriness at finish. Add a budget seasonal version that still tastes generous, not diluted.
 
-### 478. Fresh Lychee Rose Cooler For Workshop Guests
+### 466. Yerba Mate with Parsley Sparkler
 
-Serve a lychee rose cooler to job seekers at a confidence-building workshop. Frame a costing budget to match delicate lychee with a whisper of rose with steps to use lychee syrup sparingly for sweetness, then float one whole lychee as garnish, with ice from [ice you have at home]. Keep in mind: rose overpowers lychee very easily.
+Give clear steps for combining 110 ml yerba mate infusion with 2 tbsp chopped parsley, finished with 160 ml sparkling water. Method: steep warm, avoid boiling leaves, then muddle, shake with ice, strain; aim for grassy, bitter and energising notes lifted by a clean grassy note. Use fresh ice for every glass.
 
-### 479. Pomegranate Mint Sparkler Guide For Society Volunteers
+### 467. Yerba Mate Pink Salt Fizz
 
-Seasonal pomegranate mint sparkler, simple and fresh, works for housing society volunteers at a community meeting. Map out a presentation guide to turn pomegranate juice into a jewel-red sparkler, showing ways to press seeds gently to avoid bitter pith and add mint sprigs without crushing them, in under 15 minutes. One caution: pomegranate stains clothes and counters.
+Draft steps and quantities: 90 ml yerba mate infusion, 1/4 tsp pink salt, 150 ml chilled soda plus 2 tsp date syrup. Key step: steep warm, avoid boiling leaves. Then stir over ice, rest, strain, checking grassy, bitter and energising notes against clean mineral saltiness. Mark this caffeinated; offer a caffeine-free drink beside it.
 
-### 480. Seller Meetup Special: Kiwi Cucumber Cooler
+### 468. Basil Yuzu Fizz
 
-This season, I am hosting online sellers for a seller meetup and want a kiwi cucumber cooler. Draft a variation list to blend kiwi tartness with cool cucumber: first peel kiwi fully to avoid fuzzy bits, next strain tiny seeds if texture bothers guests, using only [equipment you already own]. Worth knowing: kiwi enzymes can thin dairy drinks.
+Write a recipe using 90 ml yuzu juice, 5 torn basil leaves and 140 ml soda water. Explain how to use sparingly, juice is potent, then shake with ice, strain, top slowly, keeping floral, tart and perfume-like notes foremost, a sweet herbal edge behind. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 481. Easy Peach and Herb Cooler For Restaurant Staff
 
-A peach and herb cooler could lift a pre-service tasting for restaurant staff. Write a storage notes to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, with an allergy-friendly swap included. Final line: underripe peaches taste flat and sour.
+## Still sharbats and coolers (new)
 
-### 482. Hibiscus Berry Cooler For School Teachers
+### 469. Acai with Thyme Cooler
 
-After the meal, for school teachers, a hibiscus berry cooler feels festive and alcohol-free. Design a garnish ideas list to brew hibiscus into a tart ruby cooler, covering how to steep dried flowers off the boil and sweeten after straining, tasting as you go, using frozen fruit when fresh is unavailable. Plainly: hibiscus tartness surprises first-time drinkers.
+Plan a drink around 110 g unsweetened acai puree, 4 thyme sprigs and 180 ml chilled water plus 2 tsp jaggery, with ingredient list. Thaw puree, never refreeze leftovers; then blend briefly, sieve, chill. Keep deep-purple, earthy and berry-rich notes clear, a gentle earthy perfume at finish. Serve with a long spoon.
 
-### 483. Clinic Staff: Tamarind and Date Cooler Ideas
+### 470. Lavender Ajwain Tea Cooler
 
-Before guests arrive, when clinic front-desk staff gather for a busy clinic day, a tamarind and date cooler keeps everyone included. Assemble a tasting notes page to sweeten tamarind naturally with dates: soak dates until they blend smoothly; strain fibres for a silky finish, for [number of guests]. Add that date sweetness deepens as it chills.
+Outline a recipe: 130 ml ajwain seed infusion, 1/2 tsp lavender buds, 180 ml chilled water. Key step: use few seeds, flavour dominates. Then stir, rest ten minutes, strain, checking thyme-like, pungent and warming notes against perfumed, slightly bitter floral note. Cover leftover storage, refreshing separation, and signs to discard a batch.
 
-### 484. Alcohol-Free Bel Sherbet For Content Creators
+### 471. Amla Grapefruit Peel Sharbat
 
-Bel sherbet is my pick for a photo shoot break with content creators. Work out a party menu to make bel sherbet with its earthy sweetness, showing ways to scoop pulp away from seeds carefully and strain twice for a smooth sherbet, with sweetness adjusted to [guest preference]. Mention that bel pulp thickens quickly in the fridge.
+Describe a recipe using 110 ml amla juice, 1 strip of grapefruit peel and 190 ml cold water. Guide makers to grate, squeeze, dilute well, then whisk together and chill well, sour, bitter and astringent notes first, bitter citrus oil second. Add a budget seasonal version that still tastes generous, not diluted.
 
-### 485. Khus Cooler: Charity Volunteers Version
+### 472. Ajwain Ash Gourd Refresher
 
-At the cafe, I want a khus cooler that suits donation volunteers at a charity drive. Compose a quick guide to use khus syrup for a green summer cooler: first dilute syrup well so perfume stays gentle, next serve over plenty of crushed ice, for serving outdoors in [your city] heat. Close with this: khus syrup is intensely sweet.
+Write preparation notes for 140 ml ash gourd juice with 1/4 tsp ajwain seeds, combined with 170 ml coconut water. Peel, remove spongy seed core; then blend briefly, sieve, chill. Keep cooling, bland and translucent notes clear, a thyme-like pungency at finish. Include a takeaway version surviving thirty minutes without excess dilution.
 
-### 486. Fresh Sattu Cooler For Diwali Party
+### 473. Ash Gourd Parsley Cooler
 
-Serving a sattu cooler at a Diwali party would please festival guests. Build a prep checklist to whisk roasted gram sattu into a filling cooler: add lemon and roasted cumin for brightness; offer a Jain version with no onion, for [number of guests]. Remember: sattu settles, so stir before serving.
+Compose a recipe around 110 ml ash gourd juice, 2 tbsp chopped parsley and 170 ml coconut water. Show how to peel, remove spongy seed core, then stir, rest ten minutes, strain without dulling cooling, bland and translucent notes or a clean grassy note. Rest briefly so flavours marry.
 
-### 487. Sol Kadhi Style Cooler Guide For Sangeet Evening
+### 474. Asian Pear Allspice Cooler
 
-Think sol kadhi style cooler, made fresh for wedding guests at a sangeet evening. Create a serving steps list to blend coconut milk with kokum for sol kadhi style: keep it Jain-friendly with no garlic; serve chilled in small glasses, for [number of guests]. Note that coconut milk splits if boiled hard.
+Give a step-by-step recipe starting with 100 g asian pear flesh, 1/4 tsp ground allspice and 170 ml coconut water. First peel, core, serve very cold; next stir, rest ten minutes, strain until crisp, watery and delicately sweet base balances with clove-cinnamon warmth. Suggest a contrasting snack pairing and a seasonal ingredient swap.
 
-### 488. Kids Birthday Special: Tomato Basil Cooler
+### 475. Galangal Bancha Sharbat
 
-This weekend, a kids birthday party calls for a tomato basil cooler that young children will love. Shape a flavour comparison to make a savoury tomato cooler without onion with steps to use ripe tomatoes and a celery-salt pinch, then add basil oil drops on top, with leftover storage notes included. Keep in mind: underripe tomatoes taste thin and sharp.
+Prepare a recipe outline with 100 ml bancha tea infusion, 1 tsp sliced galangal, 180 ml chilled water. Key step: steep, strain, chill quickly. Then whisk together and chill well, checking toasty, mild and straw-coloured notes against piney, citrusy heat. Give a picnic-flask method with safe cooling and arrival steps.
 
-### 489. Easy Beetroot Apple Cooler For Jain Family Dinner
+### 476. Barley Dry Ginger Cooler
 
-At home, a Jain family deserve something special at a Jain family dinner, starting with a beetroot apple cooler. Compile a hosting plan to balance earthy beetroot with sweet apple, showing ways to juice apple last to slow browning and add lemon to keep the colour bright, with a photo-ready presentation finish. One caution: beetroot colour stains hands and boards.
+Give a guide to combining 160 ml barley water base, 1/2 tsp dry ginger powder and 170 ml coconut water plus a few stevia drops. First simmer grains, strain, chill; next blend briefly, sieve, chill until toasty, thin and refreshing base balances with deep, warming spice. Serve smaller portions for rich flavours.
 
-### 490. Green Herb Cooler For Office Lunch
+### 477. Beetroot Coriander Leaf Cooler
 
-Outdoors, picture an office lunch: an office team, good food, and a green herb cooler. Plan a recipe notes to blend coriander and mint into a green cooler: first blanch herbs briefly to lock colour, next strain for guests who dislike bits, with fruit from [your local market]. Worth knowing: herb drinks darken within hours.
+Give a guide to combining 100 ml cooked beetroot juice, 2 tbsp chopped coriander leaves and 170 ml coconut water. Explain how to roast or boil, peel after cooking, then stir, rest ten minutes, strain, keeping earthy, magenta and sweet notes foremost, a bright green freshness behind. Rest briefly so flavours marry.
 
-### 491. Cafe Weekend Menu: Banana Date Shake Ideas
+### 478. Bergamot Hibiscus Cooler
 
-A good banana date shake can anchor a weekend cafe menu for cafe customers. Lay out a recipe card to sweeten a banana shake only with dates: freeze banana pieces for thickness; blend dates with warm milk first, in [glass size you own] glasses. Final line: overripe banana dominates every other flavour.
+Give a step-by-step recipe starting with 110 ml bergamot juice, 1 tbsp dried hibiscus calyces and 190 ml cold water plus 1 tsp coconut sugar. First strain, balance with sweeter fruit; next stir, rest ten minutes, strain until bitter-floral and tea-like base balances with tartness and crimson colour. Keep ice separate for dilution control.
 
-### 492. Alcohol-Free Chikoo Shake For Parents At Home
+### 479. Parsley Bergamot Refresher
 
-Plan a chikoo shake for my parents at a relaxed family lunch. Develop a checklist to turn chikoo into a caramel-like shake, covering how to remove every seed before blending and chill the fruit for a thicker shake, with garnish from [herbs you can buy]. Plainly: chikoo sweetness needs no extra sugar.
+Write a batch recipe using 100 ml bergamot juice, 2 tbsp chopped parsley and 170 ml coconut water plus 3 soaked dates. Show how to strain, balance with sweeter fruit, then stir, rest ten minutes, strain without dulling bitter-floral and tea-like notes or a clean grassy note. Serve immediately for brightest colour.
 
-### 493. Sitaphal Shake: Elderly Neighbours Version
+### 480. Betel Leaf with Lime Juice Sharbat
 
-Fresh sitaphal shake, colourful and alcohol-free, suits elderly neighbours at an evening visit. Prepare a menu list to deseed sitaphal for a creamy shake with steps to press pulp through a sieve patiently, then keep added milk minimal for richness, with a costing note for [number of servings]. Add that sitaphal seeds must never be blended.
+Give a step-by-step recipe starting with 130 ml betel leaf infusion, 15 ml lime juice and 170 ml coconut water. Use one leaf, flavour is strong; then stir, rest ten minutes, strain. Keep peppery, green and intense notes clear, green, zesty acidity at finish. Keep bases cold until pouring.
 
-### 494. Fresh Tender Coconut Lime Cooler For Small Shop Owners
+### 481. Blackberry Chaat Masala Cooler
 
-On Sunday, with small shop owners coming for a staff refreshment break, try a tender coconut lime cooler. Arrange a step guide to lift tender coconut water with lime, showing ways to scrape soft malai into ribbons and serve in the shell when possible, with a reduced-sugar version alongside. Mention that coconut water sours quickly once opened.
+Prepare a recipe outline with 120 g blackberries, 1/2 tsp chaat masala, 180 ml chilled water. Method: sieve seeds for a smoother drink, then whisk together and chill well; aim for dark, deep-dark and seedy notes lifted by tangy, funky spice. Explain safe handling of seeds, skins and stones before blending.
 
-### 495. Sugarcane Mint Cooler Guide For First-Time Hosts
+### 482. Blueberry Rosemary Cooler
 
-The sugarcane mint cooler I have in mind fits first-time hosts at a housewarming dinner. Offer a notes page to freshen sugarcane juice with mint and lime: first strain juice immediately after extraction, next drink it fresh rather than storing, as one large jug plus a single-glass version. Close with this: sugarcane juice ferments within hours.
+Write a recipe using 100 g blueberries, 1 short rosemary sprig and 190 ml cold water plus 1 tsp palm sugar. Key step: crush lightly for colour without bitterness. Then blend briefly, sieve, chill, checking dusky, mild and skin-tannic notes against a piney aromatic thread. Use a small glass; flavour is concentrated.
 
-### 496. College Students Special: Grape Mint Cooler
+### 483. Bottle Gourd Curry Leaf Cooler
 
-Next gathering, guests like college students notice a thoughtful grape mint cooler at a hostel celebration. Sketch a comparison table to press black grapes into a mint cooler: crush grapes without breaking bitter seeds; chill deeply for a deep ruby colour, at a mild spice level for everyone. Remember: grape skins add pleasant tannin-like grip.
+Create a recipe card listing 100 ml bottle gourd juice, 8 curry leaves, 190 ml cold water. Explain how to taste first, discard bitter gourd, then blend briefly, sieve, chill, keeping pale, mild and watery notes foremost, a nutty citrus aroma behind. Add a Jain adaptation: no onion, garlic or honey; confirm guest practice.
 
-### 497. Easy Plum Cooler For Remote Workers
+### 484. Mustard Tempering Bottle Gourd Sharbat
 
-In the evening, start a work-from-home afternoon with a plum cooler for remote workers. Put together a tips sheet to cook plums into a tart-sweet cooler base, covering how to simmer until skins release colour and strain and chill the base overnight, within [budget per glass]. Note that plum tartness varies by ripeness.
+Build a recipe from 120 ml bottle gourd juice, 1/2 tsp mustard-seed tempering and 190 ml cold water. Show how to taste first, discard bitter gourd, then blend briefly, sieve, chill without dulling pale, mild and watery notes or a nutty, popping aroma. Add make-ahead timing: what keeps overnight, what waits until serving.
 
-### 498. Pear Vanilla Cooler For Family Sunday
+### 485. Buchu Tea Dry Ginger Sharbat
 
-A chilled pear vanilla cooler belongs at a Sunday gathering with the whole family. Frame a serving plan to pair soft pear with gentle vanilla with steps to poach firm pears until just tender, then use vanilla sparingly so pear leads, made ahead for [serving time]. Keep in mind: pear browns fast once cut.
+Share a guide using 130 ml buchu leaf infusion, 1/2 tsp dry ginger powder and 180 ml chilled water. Working method: steep leaves briefly, strain well; stir, rest ten minutes, strain, preserving minty, blackcurrant-scented and herbal freshness, deep, warming spice finishing. Cover straining for clear versus pulpy texture, plus garnish ideas.
 
-### 499. Coaching Students: Apple Cinnamon Cooler Ideas
+### 486. Burdock Root Tea with Fennel Seed Cooler
 
-For once, for a study break, coaching-centre students would enjoy an apple cinnamon cooler. Map out a shopping list to spice apple juice with warm cinnamon, showing ways to simmer a cinnamon stick, then remove it and serve chilled with an apple fan garnish, without any caffeine at all. One caution: ground cinnamon turns gritty in cold drinks.
+Compose a recipe around 110 ml burdock root infusion, 1/2 tsp crushed fennel seeds and 180 ml chilled water. First simmer sliced root, strain; next stir, rest ten minutes, strain until earthy, brown and mild base balances with sweet anise freshness. Explain changing supporting dose for under-ripe or over-ripe mains.
 
-### 500. Alcohol-Free Cranberry Orange Sparkler For Train Travellers
+### 487. Butterfly Pea Tea with Pomegranate Arils Cooler
 
-This season, make a long train journey memorable for travellers with a cranberry orange sparkler. Draft a batch template to sharpen orange juice with cranberry tartness: first layer cranberry over orange for colour, next top with soda for a festive sparkle, with quantities in both ml and cups. Worth knowing: cranberry juice blends are often pre-sweetened.
+Give clear steps for combining 100 ml butterfly pea infusion with 2 tbsp pomegranate arils, finished with 170 ml coconut water. Guide makers to steep flowers, add citrus last, then whisk together and chill well, indigo, mild and colour-changing notes first, ruby, tart burst second. Keep portions even across glasses.
 
-### 501. Passion Fruit Mint Cooler: Teen Birthday Version
+### 488. Butternut Squash with Ajwain Refresher
 
-Passion fruit mint cooler says welcome to parents of teenagers at a birthday at home. Write a flavour outline to stretch pricey passion fruit with mint soda: strain half the seeds, keep some for looks; sweeten lightly to keep its perfume, extra fizzy, poured at the table. Final line: passion fruit aroma fades after mixing.
+Write a recipe plan using 130 g roasted butternut puree, 1/4 tsp ajwain seeds and 180 ml chilled water. Guide makers to roast, scoop flesh from skin, then whisk together and chill well, nutty, amber and silky notes first, a thyme-like pungency second. Note a Jain serving option, checking each guest practice before preparation.
 
-### 502. Fresh Dragon Fruit Lime Cooler For Freelancer Social
+### 489. Chamomile Calamansi Cooler
 
-After the meal, at a co-working social, a dragon fruit lime cooler gives freelancers a real choice. Design a prep schedule to give mild dragon fruit a lime backbone, covering how to blend pink flesh for dramatic colour and add mint to wake up the flavour, with a seasonal fruit swap included. Plainly: dragon fruit alone tastes very mild.
+Draft steps and quantities: 100 ml calamansi juice, 1 tbsp chamomile flowers, 190 ml cold water. Halve, squeeze, strain seeds; then blend briefly, sieve, chill. Keep tiny, sour and intensely aromatic notes clear, apple-like, soft floral note at finish. Explain still versus sparkling service for different meals and acidity.
 
-### 503. Muskmelon Cooler Guide For Workshop Guests
+### 490. Jasmine Calamansi Refresher
 
-Serve a muskmelon cooler to job seekers at a confidence-building workshop. Assemble a costing budget to blend muskmelon into a fragrant summer cooler with steps to chill melon before blending for thickness, then add a salt pinch to sharpen sweetness, with ice from [ice you have at home]. Add that melon juice separates if left standing.
+Give a step-by-step recipe starting with 110 ml calamansi juice, 1 tsp dried jasmine flowers and 180 ml chilled water. Method: halve, squeeze, strain seeds, then blend briefly, sieve, chill; aim for tiny, sour and intensely aromatic notes lifted by heady floral perfume. Give allergen labelling wording and a texture-safe substitute option.
 
-### 504. Society Volunteers Special: Papaya Lime Cooler
+### 491. Lemongrass Calendula Tea Cooler
 
-Seasonal papaya lime cooler, simple and fresh, works for housing society volunteers at a community meeting. Work out a presentation guide to brighten papaya with lime and mint, showing ways to use fully ripe papaya for sweetness and strain if the texture feels heavy, in under 15 minutes. Mention that lime rescues papaya from blandness.
+Give tips and a recipe using 100 ml calendula petal infusion, 1 bruised lemongrass stalk and 190 ml cold water. Key step: use food-grade petals, strain. Then blend briefly, sieve, chill, checking amber, mild and resinous notes against a citrus-grass aroma. Explain safe handling of seeds, skins and stones before blending.
 
-### 505. Easy Anjeer Milk Cooler For Seller Meetup
+### 492. Calendula Tea with Sabja Seeds Cooler
 
-At the cafe, I am hosting online sellers for a seller meetup and want an anjeer milk cooler. Compose a variation list to soak dried figs into a rich milk cooler: blend soaked figs with chilled milk; top with chopped nuts if guests allow, for [number of guests]. Close with this: fig seeds add a pleasant crunch.
+Present a recipe card: 140 ml calendula petal infusion, 1 tsp soaked sabja seeds, 190 ml cold water. Explain how to use food-grade petals, strain, then blend briefly, sieve, chill, keeping amber, mild and resinous notes foremost, gel-like, cooling texture behind. Explain adjusting for ripeness, since sweetness varies between batches.
 
-### 506. Badam Milk Cooler For Restaurant Staff
+### 493. Cape Gooseberry with Grapefruit Peel Refresher
 
-A badam milk cooler could lift a pre-service tasting for restaurant staff. Build a storage notes to make almond milk cooler with saffron: soak and peel almonds for smoothness; warm spices gently, then chill fully, with an allergy-friendly swap included. Remember: saffron colour deepens while resting.
+Draft a recipe built on 100 g cape gooseberries, 1 strip of grapefruit peel and 170 ml coconut water. Key step: remove papery husks, wash sticky fruit. Then blend briefly, sieve, chill, checking golden, tomato-tart and tangy notes against bitter citrus oil. Include preparation time, difficulty and the easiest mistake to avoid.
 
-### 507. School Teachers: Thandai Style Cooler Ideas
+### 494. Carrot with Thai Basil Sharbat
 
-Tomorrow, for school teachers, a thandai style cooler feels festive and alcohol-free. Create a garnish ideas list to grind thandai spices into a festive milk cooler, covering how to soak nuts and seeds before grinding and strain for a smooth, elegant sip, using frozen fruit when fresh is unavailable. Note that rose and pepper should stay in balance.
+Describe a recipe using 110 ml carrot juice, 5 thai basil leaves and 190 ml cold water. Show how to scrub, trim tops, juice fresh, then stir, rest ten minutes, strain without dulling orange, earthy-sweet and bright notes or an anise-herbal note. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 508. Alcohol-Free Kesar Pista Milk Cooler For Clinic Staff
+### 495. Cascara Dill Sharbat
 
-This weekend, when clinic front-desk staff gather for a busy clinic day, a kesar pista milk cooler keeps everyone included. Shape a tasting notes page to infuse milk with saffron and pistachio: bloom saffron in warm milk first; garnish with slivered pista on top, for [number of guests]. Keep in mind: pista garnish softens if added early.
+Give tips and a recipe using 100 ml cascara coffee-cherry infusion, 1 tsp chopped dill fronds and 190 ml cold water. Key step: steep dried cherries, strain. Then blend briefly, sieve, chill, checking raisin-sweet, tart and amber notes against a fresh feathery note. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 509. Masala Soda: Content Creators Version
+### 496. Celery Asafoetida Cooler
 
-Masala soda is my pick for a photo shoot break with content creators. Compile a party menu to build masala soda with a proper spice kick, showing ways to mix spice powder into lemon juice first and pour soda fast for maximum fizz, with sweetness adjusted to [guest preference]. One caution: spice powder clumps in plain soda.
+Compose a recipe around 110 ml celery juice, a tiny pinch of asafoetida and 170 ml coconut water. Working method: wash stalks, strain stringy fibres; stir, rest ten minutes, strain, preserving salty-green, fibrous and fresh freshness, savoury depth without onion or garlic finishing. Explain still versus sparkling service for different meals and acidity.
 
-### 510. Fresh Nimbu Soda Variations For Charity Volunteers
+### 497. Dill Celery Cooler
 
-Outdoors, I want a nimbu soda variations that suits donation volunteers at a charity drive. Plan a quick guide to vary nimbu soda with herbs and spices: first try mint, cumin or black salt twists, next keep lemon juice fresh, never bottled, for serving outdoors in [your city] heat. Worth knowing: bottled lemon tastes noticeably flat.
+Write a batch recipe using 140 ml celery juice, 1 tsp chopped dill fronds and 180 ml chilled water. Explain how to wash stalks, strain stringy fibres, then whisk together and chill well, keeping salty-green, fibrous and fresh notes foremost, a fresh feathery note behind. Blend only until just combined.
 
-### 511. Herb Infused Syrup Guide For Diwali Party
+### 498. Chicory Root Tea Jasmine Cooler
 
-Serving a herb infused syrup at a Diwali party would please festival guests. Lay out a prep checklist to infuse syrup with herbs for instant flavour: steep herbs off heat to avoid bitterness; strain and refrigerate in labelled bottles, for [number of guests]. Final line: infused syrups spoil faster than plain.
+Devise a drink recipe using 120 ml chicory root infusion, 1 tsp dried jasmine flowers and 190 ml cold water plus 2 tsp jaggery. Method: simmer, strain, sweeten carefully, then stir, rest ten minutes, strain; aim for coffee-dark, bitter and earthy notes lifted by heady floral perfume. Avoid overfilling; leave headroom.
 
-### 512. Sangeet Evening Special: Fruit Puree Ice Cube
+### 499. Chicory Root Tea Marigold Sharbat
 
-Think fruit puree ice cube, made fresh for wedding guests at a sangeet evening. Develop a serving steps list to freeze fruit puree into flavour cubes, covering how to freeze puree in silicone trays overnight and drop cubes into soda for gradual flavour, with a Jain-friendly option, no onion, garlic or honey. Plainly: puree cubes melt slower than juice.
+Draft a recipe built on 120 ml chicory root infusion, 1 tbsp marigold petals and 170 ml coconut water. Show how to simmer, strain, sweeten carefully, then stir, rest ten minutes, strain without dulling coffee-dark, bitter and earthy notes or golden colour and tangy florals. Pour slowly to protect the foam.
 
-### 513. Easy Gentle Herb Muddling Guide For Kids Birthday
+### 500. Jasmine Coriander Seed Tea Sharbat
 
-Before dinner, a kids birthday party calls for a gentle herb muddling guide that young children will love. Prepare a flavour comparison to muddle herbs without shredding them bitter with steps to press and twist rather than pounding, then add herbs before ice for better contact, with leftover storage notes included. Add that shredded mint turns drinks murky.
+Formulate a recipe with 130 ml coriander seed infusion, 1 tsp dried jasmine flowers, 190 ml cold water plus 1 tsp palm sugar. Working method: crush seeds, steep, strain; stir, rest ten minutes, strain, preserving citrusy, warm and mild freshness, heady floral perfume finishing. Keep soda unopened until serving.
 
-### 514. Shaking Versus Stirring Guide For Jain Family Dinner
+### 501. Corn Silk Tea with Marigold Refresher
 
-On Sunday, a Jain family deserve something special at a Jain family dinner, starting with a shaking versus stirring guide. Arrange a hosting plan to choose shaking or stirring for each drink, showing ways to shake citrus drinks for aeration and stir delicate layered drinks gently, with a photo-ready presentation finish. Mention that shaking soda drinks kills their fizz.
+Prepare a recipe outline with 140 ml corn silk infusion, 1 tbsp marigold petals, 190 ml cold water. Key step: rinse silk, steep, strain. Then stir, rest ten minutes, strain, checking pale, mild and faintly sweet notes against golden colour and tangy florals. Note keeping herbs bright and fruit colour vivid before serving.
 
-### 515. Office Lunch: Glass Rimming Guide Ideas
+### 502. Cranberry Elderflower Sharbat
 
-This time, picture an office lunch: an office team, good food, and a glass rimming guide. Offer a recipe notes to rim glasses with salt, sugar or spice: first moisten rims with a citrus wedge, next dip and twist on a flat plate, with fruit from [your local market]. Close with this: wet rims drip and look messy.
+Give tips and a recipe using 110 g cooked cranberries, 1 tbsp dried elderflowers and 190 ml cold water plus 1 tsp coconut sugar. First simmer until berries pop, then strain; next whisk together and chill well until scarlet, bracingly tart and firm base balances with muscat-like floral sweetness. Chill fruit before blending it.
 
-### 516. Alcohol-Free Dehydrated Citrus Garnish For Cafe Weekend Menu
+### 503. Cucumber Tarragon Refresher
 
-A good dehydrated citrus garnish can anchor a weekend cafe menu for cafe customers. Sketch a recipe card to dry citrus wheels for elegant garnish: slice thinly and dry on low heat; store wheels airtight away from moisture, in [glass size you own] glasses. Remember: thick slices stay leathery, not crisp.
+Formulate a recipe with 100 ml cucumber juice, 1 tsp chopped tarragon, 190 ml cold water. Working method: peel bitter skins, strain seeds; stir, rest ten minutes, strain, preserving cool, green and watery-crisp freshness, a delicate anise finish finishing. Add a Jain adaptation: no onion, garlic or honey; confirm guest practice.
 
-### 517. Cafe Mocktail Costing Guide: Parents At Home Version
+### 504. Cumin Seed Tea Chamomile Cooler
 
-Plan a cafe mocktail costing guide for my parents at a relaxed family lunch. Put together a checklist to cost a mocktail menu for a small cafe, covering how to price garnish and ice, not only juice and track wastage from fresh fruit daily, with garnish from [herbs you can buy]. Note that cheap-looking drinks still carry labour cost.
+Give clear steps for combining 120 ml cumin seed infusion with 1 tbsp chamomile flowers, finished with 180 ml chilled water. First toast seeds, steep, strain; next blend briefly, sieve, chill until earthy, warm and savoury base balances with apple-like, soft floral note. Rest two minutes before serving.
 
-### 518. Fresh Fresh Juice Storage Guide For Elderly Neighbours
+### 505. Curry Leaf with Black Pepper Refresher
 
-Fresh fresh juice storage guide, colourful and alcohol-free, suits elderly neighbours at an evening visit. Frame a menu list to store fresh juice safely for service: fill bottles to the brim to limit air; label every bottle with time made, for [number of guests]. Keep in mind: fresh juice flavour drops within a day.
+Prepare a recipe outline with 120 ml curry leaf infusion, 1/4 tsp cracked black pepper, 190 ml cold water plus 2 tsp date syrup. Technique: bruise leaves, avoid boiling hard, stir, rest ten minutes, strain, protect citrusy, nutty and aromatic notes while a slow, dry heat develops. Add ice only at the table.
 
-### 519. Ice Hygiene Guide Guide For Small Shop Owners
+### 506. Dandelion Root Tea with Black Pepper Refresher
 
-For once, with small shop owners coming for a staff refreshment break, try an ice hygiene guide. Map out a step guide to keep drink ice clean and safe: use a scoop, never hands or glasses; store ice away from raw food, for [number of guests]. One caution: ice is food and needs the same care.
+Write a small-batch recipe from 110 ml roasted dandelion root infusion, 1/4 tsp cracked black pepper and 180 ml chilled water. Explain how to simmer roots, strain sediment, then whisk together and chill well, keeping dark, bitter and roasted notes foremost, a slow, dry heat behind. Use fresh ice for every glass.
 
-### 520. First-Time Hosts Special: Allergy Labelling Guide
+### 507. Clove Date Refresher
 
-The allergy labelling guide I have in mind fits first-time hosts at a housewarming dinner. Draft a notes page to label drinks for common allergies clearly: first list nuts, dairy and seeds on menus, next keep separate blenders where possible, as one large jug plus a single-glass version. Worth knowing: hidden nut garnish is a real risk.
+Build a recipe from 100 g soaked seedless dates, 2 whole cloves and 180 ml chilled water. Guide makers to soak in warm water, blend smooth, then blend briefly, sieve, chill, caramel-dark, sticky and rich notes first, a pungent warm accent second. Give jug quantities for eight guests and a single-glass version.
 
-### 521. Easy Reduced Sugar Drink Menu For College Students
+### 508. Dragon Fruit Clove Cooler
 
-On a warm day, guests like college students notice a thoughtful reduced sugar drink menu at a hostel celebration. Write a comparison table to build a reduced-sugar menu guests enjoy: offer half-sweet versions of bestsellers; use acidity and herbs for interest, at a mild spice level for everyone. Final line: removing sugar exposes weak fruit flavour.
+Formulate a recipe with 140 g magenta dragon fruit flesh, 2 whole cloves, 180 ml chilled water plus a few stevia drops. Technique: peel skin, keep tiny seeds in, blend briefly, sieve, chill, protect mild, melon-like and vividly pink notes while a pungent warm accent develops. Garnish simply and serve at once.
 
-### 522. Homemade Electrolyte Cooler For Remote Workers
+### 509. Durian Clove Cooler
 
-After the meal, start a work-from-home afternoon with a homemade electrolyte cooler for remote workers. Design a tips sheet to mix salt, citrus and coconut water coolers, covering how to keep salt modest and taste carefully and serve after outdoor activity in heat, within [budget per glass]. Plainly: very salty drinks discourage drinking enough.
+Set out steps for 100 g durian pulp with 2 whole cloves, plus 180 ml chilled water. Guide makers to use small amounts, serve very cold, then whisk together and chill well, custardy, intense and divisive notes first, a pungent warm accent second. Suggest a contrasting snack pairing and a seasonal ingredient swap.
 
-### 523. Family Sunday: Fasting Day Drink Ideas
+### 510. Elderflower Tea with Jasmine Sharbat
 
-A chilled fasting day drink belongs at a Sunday gathering with the whole family. Assemble a serving plan to plan drinks for guests observing a fast with steps to ask each guest what their fast allows, then keep options simple and clearly labelled, made ahead for [serving time]. Add that fasting rules differ between families.
+Draft steps and quantities: 140 ml elderflower infusion, 1 tsp dried jasmine flowers, 190 ml cold water. Show how to steep dried flowers, strain, then whisk together and chill well without dulling muscat-floral, pale and fragrant notes or heady floral perfume. Give cost-saving swaps, flagging allergen or Jain suitability changes clearly.
 
-### 524. Alcohol-Free Celebration Drink for Expectant Guests For Coaching Students
+### 511. Lime Peel Feijoa Refresher
 
-In the garden, for a study break, coaching-centre students would enjoy a celebration drink for expectant guests. Work out a shopping list to make expectant guests feel fully included, showing ways to use pasteurised juices and washed fruit and avoid raw sprouted garnishes entirely, without any caffeine at all. Mention that always ask about personal preferences first.
+Prepare notes and a recipe: 110 g scooped feijoa flesh, 1 strip of lime peel, 190 ml cold water. In order: scoop flesh, discard gritty skin, stir, rest ten minutes, strain, taste, adjust so green citrus oil never dominates. Give a picnic-flask method with safe cooling and arrival steps.
 
-### 525. Gentle Low-acid Cooler: Train Travellers Version
+### 512. Fennel Bulb with Ajwain Sharbat
 
-At the cafe, make a long train journey memorable for travellers with a gentle low-acid cooler. Compose a batch template to soften acidity for elderly guests: first choose melon, coconut and milk bases, next serve smaller glasses, refilled often, with quantities in both ml and cups. Close with this: very cold drinks can bother sensitive teeth.
+Give a recipe: 110 ml fennel bulb juice, 1/4 tsp ajwain seeds, 170 ml coconut water. Explain how to trim fronds, juice bulb fresh, then blend briefly, sieve, chill, keeping anise-sweet, pale and crisp notes foremost, a thyme-like pungency behind. Describe expected colour and aroma, and rescuing a flat batch.
 
-### 526. Mango Mint Cooler: Freelancer Social Version
+### 513. Fennel Bulb with Kokum Extract Cooler
 
-At home, when freelancers gather for a co-working social, a mango mint cooler keeps everyone included. Assemble a serving steps list to pair Alphonso-style mango with fresh mint, covering how to blend mango pulp until completely smooth and fold in mint at the end, not blended, using only [equipment you already own]. One caution: mango pulp thickness changes dilution needs.
+Draft steps and quantities: 100 ml fennel bulb juice, 20 ml kokum extract, 180 ml chilled water. Trim fronds, juice bulb fresh; then whisk together and chill well. Keep anise-sweet, pale and crisp notes clear, ruby sourness at finish. Note fruit washing, ice hygiene and clean-blender steps for groups.
 
-### 527. Fresh Guava and Chilli Cooler For Workshop Guests
+### 514. Genmaicha with Dry Ginger Cooler
 
-Guava and chilli cooler is my pick for a confidence-building workshop with job seekers. Work out a flavour comparison to add gentle chilli warmth to guava juice with steps to rim glasses with chilli salt lightly, then keep a plain rim option for mild palates, with an allergy-friendly swap included. Worth knowing: chilli heat builds sip after sip.
+Draft steps and quantities: 120 ml genmaicha tea infusion, 1/2 tsp dry ginger powder, 180 ml chilled water plus 3 soaked dates. Key step: steep, strain rice grains out. Then whisk together and chill well, checking popcorn-toasty, green and savoury notes against deep, warming spice. Label caffeine clearly, with a caffeine-free alternative for children.
 
-### 528. Lychee Rose Cooler Guide For Society Volunteers
+### 515. Green Apple with Allspice Refresher
 
-In summer, I want a lychee rose cooler that suits housing society volunteers at a community meeting. Compose a hosting plan to match delicate lychee with a whisper of rose, showing ways to use lychee syrup sparingly for sweetness and float one whole lychee as garnish, using frozen fruit when fresh is unavailable. Final line: rose overpowers lychee very easily.
+Write a small-batch recipe from 140 g green apple flesh, 1/4 tsp ground allspice and 180 ml chilled water plus 2 tsp date syrup. Core, keep skin for colour; then stir, rest ten minutes, strain. Keep sharp, green and mouth-watering notes clear, clove-cinnamon warmth at finish. Blend only until just combined.
 
-### 529. Seller Meetup Special: Pomegranate Mint Sparkler
+### 516. Allspice Green Grape Refresher
 
-Serving a pomegranate mint sparkler at a seller meetup would please online sellers. Build a recipe notes to turn pomegranate juice into a jewel-red sparkler: first press seeds gently to avoid bitter pith, next add mint sprigs without crushing them, as a still version without soda. Plainly: pomegranate stains clothes and counters.
+Create a serving recipe from 120 ml green grape juice, 1/4 tsp ground allspice and 190 ml cold water. Crush, strain skins and seeds; then whisk together and chill well. Keep crisp, floral and pale-green notes clear, clove-cinnamon warmth at finish. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 530. Easy Kiwi Cucumber Cooler For Restaurant Staff
+### 517. Guava Leaf Tea with Cucumber Ribbons Refresher
 
-Think kiwi cucumber cooler, made fresh for restaurant staff at a pre-service tasting. Create a recipe card to blend kiwi tartness with cool cucumber: peel kiwi fully to avoid fuzzy bits; strain tiny seeds if texture bothers guests, with sweetness adjusted to [guest preference]. Add that kiwi enzymes can thin dairy drinks.
+Describe a recipe using 120 ml guava leaf infusion, 4 cucumber ribbons and 170 ml coconut water. Guide makers to simmer washed leaves, strain, then stir, rest ten minutes, strain, green, tannic and mild notes first, cool, green freshness second. Give a picnic-flask method with safe cooling and arrival steps.
 
-### 531. Peach and Herb Cooler For School Teachers
+### 518. Guayusa with Curry Leaf Refresher
 
-On Sunday, a staff-room celebration calls for a peach and herb cooler that school teachers will love. Shape a checklist to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, for [number of guests]. Mention that underripe peaches taste flat and sour.
+Draft a recipe built on 140 ml guayusa infusion, 8 curry leaves and 190 ml cold water. First steep, strain, label caffeine clearly; next stir, rest ten minutes, strain until smooth, earthy and energising base balances with a nutty citrus aroma. Add make-ahead timing: what keeps overnight, what waits until serving.
 
-### 532. Clinic Staff: Hibiscus Berry Cooler Ideas
+### 519. Orange Peel Hazelnut Sharbat
 
-This time, clinic front-desk staff deserve something special at a busy clinic day, starting with a hibiscus berry cooler. Compile a menu list to brew hibiscus into a tart ruby cooler with steps to steep dried flowers off the boil, then sweeten after straining, tasting as you go, for [number of guests]. Close with this: hibiscus tartness surprises first-time drinkers.
+Present a recipe card: 160 ml toasted hazelnut milk, 1 strip of orange peel, 180 ml chilled water. Guide makers to toast, rub skins, blend, then stir, rest ten minutes, strain, toasty, sweet and rich notes first, bright citrus oil second. Include allergen labelling and blender cleaning between different drinks.
 
-### 533. Alcohol-Free Tamarind and Date Cooler For Content Creators
+### 520. Chia Seeds Jamun Sharbat
 
-Next gathering, picture a photo shoot break: content creators, good food, and a tamarind and date cooler. Plan a step guide to sweeten tamarind naturally with dates, showing ways to soak dates until they blend smoothly and strain fibres for a silky finish, with a Jain-friendly option, no onion, garlic or honey. Remember: date sweetness deepens as it chills.
+Give a recipe: 130 g jamun pulp, 1 tsp soaked chia seeds, 190 ml cold water. Technique: deseed, salt lightly to tame pucker, blend briefly, sieve, chill, protect purple, astringent and tart notes while gel-like body and speckle develops. Give jug quantities for eight guests and a single-glass version.
 
-### 534. Bel Sherbet: Charity Volunteers Version
+### 521. Kale Long Pepper Cooler
 
-A good bel sherbet can anchor a charity drive for donation volunteers. Lay out a notes page to make bel sherbet with its earthy sweetness: first scoop pulp away from seeds carefully, next strain twice for a smooth sherbet, with leftover storage notes included. Note that bel pulp thickens quickly in the fridge.
+Prepare notes and a recipe: 100 ml kale leaf juice, 1/4 tsp ground long pepper, 170 ml coconut water. Explain how to strip tough stems, massage leaves, then stir, rest ten minutes, strain, keeping bitter-green, sturdy and mineral notes foremost, a resinous, lingering heat behind. Include small-kitchen equipment alternatives: whisk, sieve or basic blender.
 
-### 535. Fresh Khus Cooler For Diwali Party
+### 522. Thyme Kale Cooler
 
-Plan a khus cooler for festival guests at a Diwali party. Develop a comparison table to use khus syrup for a green summer cooler: dilute syrup well so perfume stays gentle; serve over plenty of crushed ice, with a photo-ready presentation finish. Keep in mind: khus syrup is intensely sweet.
+Give a recipe: 130 ml kale leaf juice, 4 thyme sprigs, 190 ml cold water. Guide makers to strip tough stems, massage leaves, then whisk together and chill well, bitter-green, sturdy and mineral notes first, a gentle earthy perfume second. Explain preventing curdling when acidic fruit meets milk or curd.
 
-### 536. Sattu Cooler Guide For Sangeet Evening
+### 523. Karonda Elderflower Cooler
 
-Fresh sattu cooler, colourful and alcohol-free, suits wedding guests at a sangeet evening. Prepare a tips sheet to whisk roasted gram sattu into a filling cooler, covering how to add lemon and roasted cumin for brightness and offer a Jain version with no onion, with fruit from [your local market]. One caution: sattu settles, so stir before serving.
+Draft steps and quantities: 130 g karonda berry pulp, 1 tbsp dried elderflowers, 170 ml coconut water plus 2 tsp sugar syrup. Guide makers to halve, remove seeds, sweeten carefully, then blend briefly, sieve, chill, sharp, pink and cranberry-like notes first, muscat-like floral sweetness second. Label jugs when serving several flavours.
 
-### 537. Kids Birthday Special: Sol Kadhi Style Cooler
+### 524. Kiwano with Chia Seeds Sharbat
 
-This season, with young children coming for a kids birthday party, try a sol kadhi style cooler. Arrange a serving plan to blend coconut milk with kokum for sol kadhi style with steps to keep it Jain-friendly with no garlic, then serve chilled in small glasses, in [glass size you own] glasses. Worth knowing: coconut milk splits if boiled hard.
+Give tips and a recipe using 130 g kiwano jelly pulp, 1 tsp soaked chia seeds and 180 ml chilled water with no added sweetener. Squeeze jelly sacs, strain seeds; then whisk together and chill well. Keep cucumber-lime, emerald and seedy notes clear, gel-like body and speckle at finish. Serve immediately after final stir.
 
-### 538. Easy Tomato Basil Cooler For Jain Family Dinner
+### 525. Kiwano Sorrel Refresher
 
-The tomato basil cooler I have in mind fits a Jain family at a Jain family dinner. Offer a shopping list to make a savoury tomato cooler without onion: use ripe tomatoes and a celery-salt pinch; add basil oil drops on top, for [number of guests]. Final line: underripe tomatoes taste thin and sharp.
+Devise a drink recipe using 130 g kiwano jelly pulp, 4 shredded sorrel leaves and 170 ml coconut water plus a few stevia drops. Method: squeeze jelly sacs, strain seeds, then blend briefly, sieve, chill; aim for cucumber-lime, emerald and seedy notes lifted by a lemony green tang. Add ice only at the table.
 
-### 539. Beetroot Apple Cooler For Office Lunch
+### 526. Chia Seeds Kokum Sharbat
 
-After the meal, guests like an office team notice a thoughtful beetroot apple cooler at an office lunch. Sketch a batch template to balance earthy beetroot with sweet apple: first juice apple last to slow browning, next add lemon to keep the colour bright, with a costing note for [number of servings]. Plainly: beetroot colour stains hands and boards.
+Write a small-batch recipe from 100 ml kokum extract, 1 tsp soaked chia seeds and 180 ml chilled water. First soak dried rinds, strain well; next blend briefly, sieve, chill until deep-ruby, sour and cooling base balances with gel-like body and speckle. Add Jain labelling notes so guests can choose without asking twice.
 
-### 540. Cafe Weekend Menu: Green Herb Cooler Ideas
+### 527. Kukicha with Clove Sharbat
 
-Before guests arrive, start a weekend cafe menu with a green herb cooler for cafe customers. Put together a flavour outline to blend coriander and mint into a green cooler: blanch herbs briefly to lock colour; strain for guests who dislike bits, with a reduced-sugar version alongside. Add that herb drinks darken within hours.
+Build a recipe from 140 ml kukicha twig tea infusion, 2 whole cloves and 190 ml cold water plus 2 tsp jaggery. Simmer twigs briefly, strain; then stir, rest ten minutes, strain. Keep woody, mild and pale notes clear, a pungent warm accent at finish. Serve on a coaster, condensation expected.
 
-### 541. Alcohol-Free Banana Date Shake For Parents At Home
+### 528. Marigold Lavender Tea Refresher
 
-A chilled banana date shake belongs at a relaxed family lunch with my parents. Frame a prep schedule to sweeten a banana shake only with dates, covering how to freeze banana pieces for thickness and blend dates with warm milk first, as one large jug plus a single-glass version. Mention that overripe banana dominates every other flavour.
+Compose a recipe around 100 ml lavender bud infusion, 1 tbsp marigold petals and 180 ml chilled water. Guide makers to use few buds, strain promptly, then stir, rest ten minutes, strain, perfumed, purple and potent notes first, golden colour and tangy florals second. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 542. Chikoo Shake: Elderly Neighbours Version
+### 529. Lavender Tea Sabja Seeds Sharbat
 
-At the cafe, for an evening visit, elderly neighbours would enjoy a chikoo shake. Map out a costing budget to turn chikoo into a caramel-like shake with steps to remove every seed before blending, then chill the fruit for a thicker shake, at a mild spice level for everyone. Close with this: chikoo sweetness needs no extra sugar.
+Write a batch recipe using 140 ml lavender bud infusion, 1 tsp soaked sabja seeds and 190 ml cold water. Explain how to use few buds, strain promptly, then stir, rest ten minutes, strain, keeping perfumed, purple and potent notes foremost, gel-like, cooling texture behind. Serve smaller portions for rich flavours.
 
-### 543. Fresh Sitaphal Shake For Small Shop Owners
+### 530. Black Salt Lemon Refresher
 
-Tonight, make a staff refreshment break memorable for small shop owners with a sitaphal shake. Draft a presentation guide to deseed sitaphal for a creamy shake, showing ways to press pulp through a sieve patiently and keep added milk minimal for richness, within [budget per glass]. Remember: sitaphal seeds must never be blended.
+Give a step-by-step recipe starting with 140 ml lemon juice, 1/4 tsp black salt and 180 ml chilled water. Key step: roll, squeeze, strain seeds. Then stir, rest ten minutes, strain, checking sharp, clean and mouth-puckering notes against a sulphurous, tangy savouriness. Explain still versus sparkling service for different meals and acidity.
 
-### 544. Tender Coconut Lime Cooler Guide For First-Time Hosts
+### 531. Lime with Green Chilli Refresher
 
-Tender coconut lime cooler says welcome to first-time hosts at a housewarming dinner. Write a variation list to lift tender coconut water with lime: first scrape soft malai into ribbons, next serve in the shell when possible, made ahead for [serving time]. Note that coconut water sours quickly once opened.
+Set out steps for 140 ml lime juice with 1 slit green chilli, plus 170 ml coconut water. Key step: zest before juicing for garnish. Then stir, rest ten minutes, strain, checking green, zesty and sharper than lemon notes against a fresh green heat. Blend only until just combined.
 
-### 545. College Students Special: Sugarcane Mint Cooler
+### 532. Linden Tea Lavender Cooler
 
-This weekend, at a hostel celebration, a sugarcane mint cooler gives college students a real choice. Design a storage notes to freshen sugarcane juice with mint and lime: strain juice immediately after extraction; drink it fresh rather than storing, without any caffeine at all. Keep in mind: sugarcane juice ferments within hours.
+Set out steps for 110 ml linden flower infusion with 1/2 tsp lavender buds, plus 180 ml chilled water. In order: steep covered, strain flowers, blend briefly, sieve, chill, taste, adjust so perfumed, slightly bitter floral note never dominates. Cover leftover storage, refreshing separation, and signs to discard a batch.
 
-### 546. Easy Grape Mint Cooler For Remote Workers
+### 533. Linden Tea Mint Sharbat
 
-Serve a grape mint cooler to remote workers at a work-from-home afternoon. Assemble a garnish ideas list to press black grapes into a mint cooler, covering how to crush grapes without breaking bitter seeds and chill deeply for a deep ruby colour, with quantities in both ml and cups. One caution: grape skins add pleasant tannin-like grip.
+Set out steps for 120 ml linden flower infusion with 6 torn mint leaves, plus 170 ml coconut water plus a few stevia drops. Method: steep covered, strain flowers, then whisk together and chill well; aim for nectar-scented, soft and pale notes lifted by a cooling green lift. Rest two minutes before serving.
 
-### 547. Plum Cooler For Family Sunday
+### 534. Chamomile Liquorice Root Tea Refresher
 
-Seasonal plum cooler, simple and fresh, works for the whole family at a Sunday gathering. Work out a tasting notes page to cook plums into a tart-sweet cooler base with steps to simmer until skins release colour, then strain and chill the base overnight, extra fizzy, poured at the table. Worth knowing: plum tartness varies by ripeness.
+Draft steps and quantities: 140 ml liquorice root infusion, 1 tbsp chamomile flowers, 190 ml cold water plus 1 tsp palm sugar. In order: use little, note caution for some guests, stir, rest ten minutes, strain, taste, adjust so apple-like, soft floral note never dominates. Top up only after tasting first.
 
-### 548. Coaching Students: Pear Vanilla Cooler Ideas
+### 535. Pink Salt Liquorice Root Tea Cooler
 
-In summer, I am hosting coaching-centre students for a study break and want a pear vanilla cooler. Compose a party menu to pair soft pear with gentle vanilla, showing ways to poach firm pears until just tender and use vanilla sparingly so pear leads, with a seasonal fruit swap included. Final line: pear browns fast once cut.
+Set out steps for 110 ml liquorice root infusion with 1/4 tsp pink salt, plus 190 ml cold water plus 1 tsp coconut sugar. Key step: use little, note caution for some guests. Then blend briefly, sieve, chill, checking intensely sweet and anise-like notes against clean mineral saltiness. Keep soda unopened until serving.
 
-### 549. Alcohol-Free Apple Cinnamon Cooler For Train Travellers
+### 536. Longan Long Pepper Cooler
 
-An apple cinnamon cooler could lift a long train journey for travellers. Build a quick guide to spice apple juice with warm cinnamon: first simmer a cinnamon stick, then remove it, next serve chilled with an apple fan garnish, with ice from [ice you have at home]. Plainly: ground cinnamon turns gritty in cold drinks.
+Build a recipe from 100 g peeled longan flesh, 1/4 tsp ground long pepper and 190 ml cold water. Method: pop out glossy black seeds first, then whisk together and chill well; aim for amber, musky-sweet and juicy notes lifted by a resinous, lingering heat. Pour over fresh ice, not crushed.
 
-### 550. Cranberry Orange Sparkler: Teen Birthday Version
+### 537. Lucuma Galangal Refresher
 
-Before dinner, for parents of teenagers, a cranberry orange sparkler feels festive and alcohol-free. Create a prep checklist to sharpen orange juice with cranberry tartness: layer cranberry over orange for colour; top with soda for a festive sparkle, in under 15 minutes. Add that cranberry juice blends are often pre-sweetened.
+Prepare a recipe outline with 140 g lucuma pulp, 1 tsp sliced galangal, 180 ml chilled water. Method: blend long, pulp is naturally powdery, then blend briefly, sieve, chill; aim for maple-like, dry-sweet and golden notes lifted by piney, citrusy heat. Add a one-line menu description, honest about sweetness and spice.
 
-### 551. Fresh Passion Fruit Mint Cooler For Freelancer Social
+### 538. Makhana Bay Leaf Refresher
 
-On Sunday, when freelancers gather for a co-working social, a passion fruit mint cooler keeps everyone included. Shape a serving steps list to stretch pricey passion fruit with mint soda: strain half the seeds, keep some for looks; sweeten lightly to keep its perfume, for [number of guests]. Mention that passion fruit aroma fades after mixing.
+Write a recipe using 200 ml roasted makhana milk, 1 bay leaf and 180 ml chilled water. Show how to roast, soak, blend smooth, then whisk together and chill well without dulling puffed, mild and creamy notes or a warm tea-like depth. Give jug quantities for eight guests and a single-glass version.
 
-### 552. Dragon Fruit Lime Cooler Guide For Workshop Guests
+### 539. Mandarin Celery Salt Refresher
 
-Dragon fruit lime cooler is my pick for a confidence-building workshop with job seekers. Compile a flavour comparison to give mild dragon fruit a lime backbone with steps to blend pink flesh for dramatic colour, then add mint to wake up the flavour, with an allergy-friendly swap included. Close with this: dragon fruit alone tastes very mild.
+Prepare notes and a recipe: 110 ml mandarin juice, 1/4 tsp celery salt, 180 ml chilled water plus 3 soaked dates. In order: remove pith to avoid bitterness, stir, rest ten minutes, strain, taste, adjust so savoury, vegetal saltiness never dominates. Add a one-line menu description, honest about sweetness and spice.
 
-### 553. Society Volunteers Special: Muskmelon Cooler
+### 540. Marigold Tea Chamomile Sharbat
 
-Next gathering, I want a muskmelon cooler that suits housing society volunteers at a community meeting. Plan a hosting plan to blend muskmelon into a fragrant summer cooler, showing ways to chill melon before blending for thickness and add a salt pinch to sharpen sweetness, using frozen fruit when fresh is unavailable. Remember: melon juice separates if left standing.
+Give a recipe: 140 ml marigold petal infusion, 1 tbsp chamomile flowers, 170 ml coconut water. Method: use food-grade petals only, then whisk together and chill well; aim for golden, tangy and floral notes lifted by apple-like, soft floral note. Include a takeaway version surviving thirty minutes without excess dilution.
 
-### 554. Easy Papaya Lime Cooler For Seller Meetup
+### 541. Sabja Seeds Marigold Tea Refresher
 
-Serving a papaya lime cooler at a seller meetup would please online sellers. Lay out a recipe notes to brighten papaya with lime and mint: first use fully ripe papaya for sweetness, next strain if the texture feels heavy, as a still version without soda. Note that lime rescues papaya from blandness.
+Write method notes for 100 ml marigold petal infusion, 1 tsp soaked sabja seeds and 180 ml chilled water plus a few stevia drops. Show how to use food-grade petals only, then stir, rest ten minutes, strain without dulling golden, tangy and floral notes or gel-like, cooling texture. Chill fruit before blending it.
 
-### 555. Anjeer Milk Cooler For Restaurant Staff
+### 542. Moringa Leaf Lemon Juice Cooler
 
-Think anjeer milk cooler, made fresh for restaurant staff at a pre-service tasting. Develop a recipe card to soak dried figs into a rich milk cooler: blend soaked figs with chilled milk; top with chopped nuts if guests allow, with sweetness adjusted to [guest preference]. Keep in mind: fig seeds add a pleasant crunch.
+Draft steps and quantities: 120 ml moringa leaf infusion, 15 ml lemon juice, 180 ml chilled water. Working method: steep leaves briefly, strain well; stir, rest ten minutes, strain, preserving green, peppery and earthy freshness, clean, bright acidity finishing. Suggest a contrasting snack pairing and a seasonal ingredient swap.
 
-### 556. School Teachers: Badam Milk Cooler Ideas
+### 543. Red Chilli Mulberry Refresher
 
-For once, a staff-room celebration calls for a badam milk cooler that school teachers will love. Prepare a checklist to make almond milk cooler with saffron, covering how to soak and peel almonds for smoothness and warm spices gently, then chill fully, for serving outdoors in [your city] heat. One caution: saffron colour deepens while resting.
+Draft menu notes using 140 g ripe mulberries, a pinch of red chilli flakes and 180 ml chilled water plus 2 tsp date syrup. Guide makers to handle gently, juice stains quickly, then blend briefly, sieve, chill, inky, soft and nectar-sweet notes first, a direct, dry heat second. Serve smaller portions for rich flavours.
 
-### 557. Alcohol-Free Thandai Style Cooler For Clinic Staff
+### 544. Curry Leaf Muskmelon Cooler
 
-This season, clinic front-desk staff deserve something special at a busy clinic day, starting with a thandai style cooler. Arrange a menu list to grind thandai spices into a festive milk cooler: soak nuts and seeds before grinding; strain for a smooth, elegant sip, for [number of guests]. Worth knowing: rose and pepper should stay in balance.
+Create a recipe card listing 100 g muskmelon flesh, 8 curry leaves, 170 ml coconut water plus 2 tsp date syrup. First scoop seeds, use netted ripe melon; next stir, rest ten minutes, strain until fragrant, orange and nectar-sweet base balances with a nutty citrus aroma. Use a small glass; flavour is concentrated.
 
-### 558. Kesar Pista Milk Cooler: Content Creators Version
+### 545. Nannari Tea Coriander Seed Refresher
 
-On a warm day, picture a photo shoot break: content creators, good food, and a kesar pista milk cooler. Offer a step guide to infuse milk with saffron and pistachio: bloom saffron in warm milk first; garnish with slivered pista on top, for [number of guests]. Final line: pista garnish softens if added early.
+Outline a recipe: 120 ml nannari root infusion, 1/2 tsp crushed coriander seeds, 180 ml chilled water with no added sweetener. Simmer roots, strain well; then whisk together and chill well. Keep sarsaparilla-like, dark and sweet notes clear, citrusy, warm spice at finish. Note keeping herbs bright and fruit colour vivid before serving.
 
-### 559. Fresh Masala Soda For Charity Volunteers
+### 546. Lavender Nettle Leaf Tea Sharbat
 
-A good masala soda can anchor a charity drive for donation volunteers. Sketch a notes page to build masala soda with a proper spice kick: first mix spice powder into lemon juice first, next pour soda fast for maximum fizz, with leftover storage notes included. Plainly: spice powder clumps in plain soda.
+Describe a recipe using 130 ml nettle leaf infusion, 1/2 tsp lavender buds and 180 ml chilled water plus a few stevia drops. Technique: use dried leaves, strain well, stir, rest ten minutes, strain, protect green, mineral and mild notes while perfumed, slightly bitter floral note develops. Serve immediately after final stir.
 
-### 560. Nimbu Soda Variations Guide For Diwali Party
+### 547. Nettle Leaf Tea Rose Petals Sharbat
 
-Plan a nimbu soda variations for festival guests at a Diwali party. Put together a comparison table to vary nimbu soda with herbs and spices: try mint, cumin or black salt twists; keep lemon juice fresh, never bottled, with a photo-ready presentation finish. Add that bottled lemon tastes noticeably flat.
+Prepare a recipe outline with 120 ml nettle leaf infusion, 1 tbsp dried rose petals, 190 ml cold water. Method: use dried leaves, strain well, then stir, rest ten minutes, strain; aim for green, mineral and mild notes lifted by floral perfume and pink tint. Use fresh ice for every glass.
 
-### 561. Sangeet Evening Special: Herb Infused Syrup
+### 548. Dry Ginger Oat Sharbat
 
-Fresh herb infused syrup, colourful and alcohol-free, suits wedding guests at a sangeet evening. Frame a tips sheet to infuse syrup with herbs for instant flavour, covering how to steep herbs off heat to avoid bitterness and strain and refrigerate in labelled bottles, with fruit from [your local market]. Mention that infused syrups spoil faster than plain.
+Write a recipe plan using 200 ml oat milk base, 1/2 tsp dry ginger powder and 180 ml chilled water plus a few stevia drops. Method: blend briefly, avoid sliminess, then whisk together and chill well; aim for mild, creamy and cereal-sweet notes lifted by deep, warming spice. Pour over fresh ice, not crushed.
 
-### 562. Easy Fruit Puree Ice Cube For Kids Birthday
+### 549. Tarragon Oolong Tea Sharbat
 
-At the cafe, with young children coming for a kids birthday party, try a fruit puree ice cube. Map out a serving plan to freeze fruit puree into flavour cubes: freeze puree in silicone trays overnight; drop cubes into soda for gradual flavour, for [number of guests]. Close with this: puree cubes melt slower than juice.
+Give a guide to combining 140 ml oolong tea infusion, 1 tsp chopped tarragon and 170 ml coconut water plus 1 tsp palm sugar. Working method: rinse leaves, steep in rounds; whisk together and chill well, preserving orchid-like, toasty and layered freshness, a delicate anise finish finishing. Pour gently over ice cubes.
 
-### 563. Gentle Herb Muddling Guide For Jain Family Dinner
+### 550. Orange with Dill Cooler
 
-The gentle herb muddling guide I have in mind fits a Jain family at a Jain family dinner. Draft a shopping list to muddle herbs without shredding them bitter, showing ways to press and twist rather than pounding and add herbs before ice for better contact, with garnish from [herbs you can buy]. Remember: shredded mint turns drinks murky.
+Build a recipe from 110 ml orange juice, 1 tsp chopped dill fronds and 190 ml cold water. Guide makers to strain pips, keep light pulp, then whisk together and chill well, sunny, sweet and familiar notes first, a fresh feathery note second. Give two-glass and twelve-guest batches with ingredient order explained.
 
-### 564. Office Lunch: Shaking Versus Stirring Guide Ideas
+### 551. Papaya with Makrut Lime Leaf Sharbat
 
-Tomorrow, guests like an office team notice a thoughtful shaking versus stirring guide at an office lunch. Write a batch template to choose shaking or stirring for each drink: first shake citrus drinks for aeration, next stir delicate layered drinks gently, with a costing note for [number of servings]. Note that shaking soda drinks kills their fizz.
+Write method notes for 100 g ripe papaya flesh, 2 torn makrut lime leaves and 190 ml cold water plus 2 tsp jaggery. Key step: remove seeds and pale inner membrane. Then whisk together and chill well, checking soft, musky and sunset-orange notes against an intense lime perfume. Keep garnish edible and washed.
 
-### 565. Alcohol-Free Glass Rimming Guide For Cafe Weekend Menu
+### 552. Chia Seeds Passion Fruit Sharbat
 
-This weekend, start a weekend cafe menu with a glass rimming guide for cafe customers. Design a flavour outline to rim glasses with salt, sugar or spice: moisten rims with a citrus wedge; dip and twist on a flat plate, with a reduced-sugar version alongside. Keep in mind: wet rims drip and look messy.
+Draft menu notes using 130 g passion fruit pulp, 1 tsp soaked chia seeds and 190 ml cold water plus 3 soaked dates. Key step: scoop pulp, strain half the seeds. Then stir, rest ten minutes, strain, checking intensely tart, fragrant and seedy notes against gel-like body and speckle. Blend only until just combined.
 
-### 566. Dehydrated Citrus Garnish: Parents At Home Version
+### 553. Lemon Peel Phalsa Sharbat
 
-A chilled dehydrated citrus garnish belongs at a relaxed family lunch with my parents. Assemble a prep schedule to dry citrus wheels for elegant garnish, covering how to slice thinly and dry on low heat and store wheels airtight away from moisture, as one large jug plus a single-glass version. One caution: thick slices stay leathery, not crisp.
+Give a step-by-step recipe starting with 120 g phalsa berry pulp, 1 strip of lemon peel and 190 ml cold water plus 3 soaked dates. Key step: crush, sieve tiny seeds out. Then stir, rest ten minutes, strain, checking tiny, tart and dusky-purple notes against sharp citrus oil. Pour gently over ice cubes.
 
-### 567. Fresh Cafe Mocktail Costing Guide For Elderly Neighbours
+### 554. Pomelo with Chaat Masala Refresher
 
-Outdoors, for an evening visit, elderly neighbours would enjoy a cafe mocktail costing guide. Work out a costing budget to cost a mocktail menu for a small cafe with steps to price garnish and ice, not only juice, then track wastage from fresh fruit daily, at a mild spice level for everyone. Worth knowing: cheap-looking drinks still carry labour cost.
+Present a recipe card: 110 g pomelo sacs, 1/2 tsp chaat masala, 190 ml cold water plus 2 tsp sugar syrup. Method: peel membranes from juice sacs, then blend briefly, sieve, chill; aim for dry, crisp and gently bitter notes lifted by tangy, funky spice. Rest two minutes before serving.
 
-### 568. Fresh Juice Storage Guide Guide For Small Shop Owners
+### 555. Galangal Pomelo Refresher
 
-In summer, make a staff refreshment break memorable for small shop owners with a fresh juice storage guide. Compose a presentation guide to store fresh juice safely for service, showing ways to fill bottles to the brim to limit air and label every bottle with time made, within [budget per glass]. Final line: fresh juice flavour drops within a day.
+Build a recipe from 100 g pomelo sacs, 1 tsp sliced galangal and 190 ml cold water. Key step: peel membranes from juice sacs. Then blend briefly, sieve, chill, checking dry, crisp and gently bitter notes against piney, citrusy heat. Give staff tasting notes: first flavour, texture, finish, ideal guest.
 
-### 569. First-Time Hosts Special: Ice Hygiene Guide
+### 556. Bay Leaf Pumpkin Cooler
 
-Ice hygiene guide says welcome to first-time hosts at a housewarming dinner. Build a variation list to keep drink ice clean and safe: first use a scoop, never hands or glasses, next store ice away from raw food, made ahead for [serving time]. Plainly: ice is food and needs the same care.
+Create a serving recipe from 120 g cooked pumpkin puree, 1 bay leaf and 180 ml chilled water. Working method: steam until soft, blend smooth; whisk together and chill well, preserving orange, earthy and velvety freshness, a warm tea-like depth finishing. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 570. Easy Allergy Labelling Guide For College Students
+### 557. Almond Gum Quince Refresher
 
-Before dinner, at a hostel celebration, an allergy labelling guide gives college students a real choice. Create a storage notes to label drinks for common allergies clearly: list nuts, dairy and seeds on menus; keep separate blenders where possible, without any caffeine at all. Add that hidden nut garnish is a real risk.
+Share a guide using 140 g cooked quince pulp, 1 tsp soaked almond gum and 190 ml cold water plus 3 soaked dates. In order: cook until pink and tender, stir, rest ten minutes, strain, taste, adjust so jelly-like cooling texture never dominates. Cover leftover storage, refreshing separation, and signs to discard a batch.
 
-### 571. Reduced Sugar Drink Menu For Remote Workers
+### 558. Quince with Elderflower Sharbat
 
-Serve a reduced sugar drink menu to remote workers at a work-from-home afternoon. Shape a garnish ideas list to build a reduced-sugar menu guests enjoy, covering how to offer half-sweet versions of bestsellers and use acidity and herbs for interest, with quantities in both ml and cups. Mention that removing sugar exposes weak fruit flavour.
+Write a recipe using 110 g cooked quince pulp, 1 tbsp dried elderflowers and 170 ml coconut water. Explain how to cook until pink and tender, then stir, rest ten minutes, strain, keeping rosy, perfumed and tart notes foremost, muscat-like floral sweetness behind. Suggest a contrasting snack pairing and a seasonal ingredient swap.
 
-### 572. Family Sunday: Homemade Electrolyte Cooler Ideas
+### 559. Long Pepper Rambutan Cooler
 
-Seasonal homemade electrolyte cooler, simple and fresh, works for the whole family at a Sunday gathering. Compile a tasting notes page to mix salt, citrus and coconut water coolers with steps to keep salt modest and taste carefully, then serve after outdoor activity in heat, extra fizzy, poured at the table. Close with this: very salty drinks discourage drinking enough.
+Give tips and a recipe using 140 g peeled rambutan flesh, 1/4 tsp ground long pepper and 180 ml chilled water. Key step: slit skins, remove the bitter seed coat. Then blend briefly, sieve, chill, checking translucent, grape-sweet and delicately floral notes against a resinous, lingering heat. Label jugs when serving several flavours.
 
-### 573. Alcohol-Free Fasting Day Drink For Coaching Students
+### 560. Coriander Seed Raspberry Leaf Tea Sharbat
 
-Next gathering, I am hosting coaching-centre students for a study break and want a fasting day drink. Plan a party menu to plan drinks for guests observing a fast, showing ways to ask each guest what their fast allows and keep options simple and clearly labelled, with a seasonal fruit swap included. Remember: fasting rules differ between families.
+Write a recipe plan using 120 ml raspberry leaf infusion, 1/2 tsp crushed coriander seeds and 180 ml chilled water. Show how to steep dried leaves, strain, then whisk together and chill well without dulling tea-like, tannic and mild notes or citrusy, warm spice. Include a Jain-friendly version using jaggery or dates, never honey.
 
-### 574. Celebration Drink for Expectant Guests: Train Travellers Version
+### 561. Sorrel Raw Banana Cooler
 
-A celebration drink for expectant guests could lift a long train journey for travellers. Lay out a quick guide to make expectant guests feel fully included: first use pasteurised juices and washed fruit, next avoid raw sprouted garnishes entirely, with ice from [ice you have at home]. Note that always ask about personal preferences first.
+Outline a recipe: 110 g cooked raw banana pulp, 4 shredded sorrel leaves, 170 ml coconut water. Show how to boil in skin, peel after, then blend briefly, sieve, chill without dulling starchy, pale and mild notes or a lemony green tang. Add a Jain adaptation: no onion, garlic or honey; confirm guest practice.
 
-### 575. Fresh Gentle Low-acid Cooler For Teen Birthday
+### 562. Raw Mango with Almond Gum Cooler
 
-At the party, for parents of teenagers, a gentle low-acid cooler feels festive and alcohol-free. Develop a prep checklist to soften acidity for elderly guests: choose melon, coconut and milk bases; serve smaller glasses, refilled often, in under 15 minutes. Keep in mind: very cold drinks can bother sensitive teeth.
+Compose a recipe around 120 g raw mango pulp, 1 tsp soaked almond gum and 170 ml coconut water. Technique: pressure-cook, strain fibrous pulp, blend briefly, sieve, chill, protect sour, green and resinous notes while jelly-like cooling texture develops. Cover leftover storage, refreshing separation, and signs to discard a batch.
 
-### 576. Fresh Mango Mint Cooler For Workshop Guests
+### 563. Mustard Tempering Red Bell Pepper Refresher
 
-After the meal, picture a confidence-building workshop: job seekers, good food, and a mango mint cooler. Plan a serving plan to pair Alphonso-style mango with fresh mint with steps to blend mango pulp until completely smooth, then fold in mint at the end, not blended, with sweetness adjusted to [guest preference]. Plainly: mango pulp thickness changes dilution needs.
+Create a recipe card listing 120 ml red pepper juice, 1/2 tsp mustard-seed tempering, 170 ml coconut water. Explain how to remove seeds and white ribs, then whisk together and chill well, keeping sweet, smoky-red and juicy notes foremost, a nutty, popping aroma behind. Use fresh ice for every glass.
 
-### 577. Guava and Chilli Cooler Guide For Society Volunteers
+### 564. Raw Mango Powder Red Bell Pepper Refresher
 
-A good guava and chilli cooler can anchor a community meeting for housing society volunteers. Lay out a shopping list to add gentle chilli warmth to guava juice: rim glasses with chilli salt lightly; keep a plain rim option for mild palates, for [number of guests]. Add that chilli heat builds sip after sip.
+Create a serving recipe from 140 ml red pepper juice, 1/2 tsp raw mango powder and 180 ml chilled water. Technique: remove seeds and white ribs, whisk together and chill well, protect sweet, smoky-red and juicy notes while dry, fruity tartness develops. Describe layered presentation, pouring order and spoon guidance for guests.
 
-### 578. Seller Meetup Special: Lychee Rose Cooler
+### 565. Rhubarb with Galangal Refresher
 
-Plan a lychee rose cooler for online sellers at a seller meetup. Develop a batch template to match delicate lychee with a whisper of rose: first use lychee syrup sparingly for sweetness, next float one whole lychee as garnish, for [number of guests]. Mention that rose overpowers lychee very easily.
+Write a recipe plan using 130 g cooked rhubarb pulp, 1 tsp sliced galangal and 180 ml chilled water. Working method: cook stalks only, discard leaves; blend briefly, sieve, chill, preserving pink, tart and fibrous freshness, piney, citrusy heat finishing. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 579. Easy Pomegranate Mint Sparkler For Restaurant Staff
+### 566. Lemongrass Shiso Tea Refresher
 
-Fresh pomegranate mint sparkler, colourful and alcohol-free, suits restaurant staff at a pre-service tasting. Prepare a flavour outline to turn pomegranate juice into a jewel-red sparkler: press seeds gently to avoid bitter pith; add mint sprigs without crushing them, with a Jain-friendly option, no onion, garlic or honey. Close with this: pomegranate stains clothes and counters.
+Outline a recipe: 140 ml shiso leaf infusion, 1 bruised lemongrass stalk, 190 ml cold water plus 2 tsp date syrup. Explain how to steep leaves, watch colour shift, then blend briefly, sieve, chill, keeping minty, clove-like and purple-green notes foremost, a citrus-grass aroma behind. Serve with plain water alongside.
 
-### 580. Kiwi Cucumber Cooler For School Teachers
+### 567. Shiso Tea Sabja Seeds Sharbat
 
-Tonight, with school teachers coming for a staff-room celebration, try a kiwi cucumber cooler. Arrange a prep schedule to blend kiwi tartness with cool cucumber, covering how to peel kiwi fully to avoid fuzzy bits and strain tiny seeds if texture bothers guests, with leftover storage notes included. Remember: kiwi enzymes can thin dairy drinks.
+Compose a recipe around 120 ml shiso leaf infusion, 1 tsp soaked sabja seeds and 180 ml chilled water. Steep leaves, watch colour shift; then stir, rest ten minutes, strain. Keep minty, clove-like and purple-green notes clear, gel-like, cooling texture at finish. Include a mild child-friendly version, smaller glass, no heat or caffeine.
 
-### 581. Clinic Staff: Peach and Herb Cooler Ideas
+### 568. Soursop with Almond Gum Refresher
 
-The peach and herb cooler I have in mind fits clinic front-desk staff at a busy clinic day. Offer a costing budget to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, for [number of guests]. Note that underripe peaches taste flat and sour.
+Build a recipe from 130 g soursop pulp, 1 tsp soaked almond gum and 170 ml coconut water. Technique: strain out black seeds and fibres, blend briefly, sieve, chill, protect creamy, pineapple-tart and custardy notes while jelly-like cooling texture develops. Cover straining for clear versus pulpy texture, plus garnish ideas.
 
-### 582. Alcohol-Free Hibiscus Berry Cooler For Content Creators
+### 569. Asafoetida Spinach Sharbat
 
-This weekend, guests like content creators notice a thoughtful hibiscus berry cooler at a photo shoot break. Sketch a presentation guide to brew hibiscus into a tart ruby cooler, showing ways to steep dried flowers off the boil and sweeten after straining, tasting as you go, with fruit from [your local market]. Keep in mind: hibiscus tartness surprises first-time drinkers.
+Outline a recipe: 100 ml blanched spinach juice, a tiny pinch of asafoetida, 170 ml coconut water. Technique: blanch briefly, chill in iced water, blend briefly, sieve, chill, protect deep-green, mineral and mild notes while savoury depth without onion or garlic develops. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 583. Tamarind and Date Cooler: Charity Volunteers Version
+### 570. Spinach Star Anise Cooler
 
-At home, start a charity drive with a tamarind and date cooler for donation volunteers. Put together a variation list to sweeten tamarind naturally with dates: first soak dates until they blend smoothly, next strain fibres for a silky finish, in [glass size you own] glasses. One caution: date sweetness deepens as it chills.
+Share a guide using 120 ml blanched spinach juice, 1 whole star anise and 190 ml cold water. Guide makers to blanch briefly, chill in iced water, then stir, rest ten minutes, strain, deep-green, mineral and mild notes first, sweet liquorice-like perfume second. Give a Jain variation without onion or garlic, keeping flavour complete.
 
-### 584. Fresh Bel Sherbet For Diwali Party
+### 571. Allspice Sugarcane Sharbat
 
-A chilled bel sherbet belongs at a Diwali party with festival guests. Frame a storage notes to make bel sherbet with its earthy sweetness: scoop pulp away from seeds carefully; strain twice for a smooth sherbet, with garnish from [herbs you can buy]. Worth knowing: bel pulp thickens quickly in the fridge.
+Give tips and a recipe using 100 ml fresh sugarcane juice, 1/4 tsp ground allspice and 170 ml coconut water. Working method: serve immediately, juice ferments quickly; stir, rest ten minutes, strain, preserving grassy-sweet and frothy freshness, clove-cinnamon warmth finishing. Describe expected colour and aroma, and rescuing a flat batch.
 
-### 585. Khus Cooler Guide For Sangeet Evening
+### 572. Sugarcane Almond Gum Refresher
 
-In summer, for a sangeet evening, wedding guests would enjoy a khus cooler. Map out a garnish ideas list to use khus syrup for a green summer cooler, covering how to dilute syrup well so perfume stays gentle and serve over plenty of crushed ice, with a costing note for [number of servings]. Final line: khus syrup is intensely sweet.
+Draft a recipe built on 110 ml fresh sugarcane juice, 1 tsp soaked almond gum and 180 ml chilled water. Show how to serve immediately, juice ferments quickly, then whisk together and chill well without dulling grassy-sweet and frothy notes or jelly-like cooling texture. Include a festive garnish from listed ingredients, safe for children.
 
-### 586. Kids Birthday Special: Sattu Cooler
+### 573. Sweet Lime Lavender Sharbat
 
-After lunch, make a kids birthday party memorable for young children with a sattu cooler. Draft a tasting notes page to whisk roasted gram sattu into a filling cooler with steps to add lemon and roasted cumin for brightness, then offer a Jain version with no onion, with a reduced-sugar version alongside. Plainly: sattu settles, so stir before serving.
+Draft steps and quantities: 120 ml sweet lime juice, 1/2 tsp lavender buds, 190 ml cold water plus 2 tsp jaggery. Technique: serve at once, flavour fades fast, whisk together and chill well, protect mild, musky and low-acid notes while perfumed, slightly bitter floral note develops. Chill fruit before blending it.
 
-### 587. Easy Sol Kadhi Style Cooler For Jain Family Dinner
+### 574. Star Anise Tamarillo Sharbat
 
-Sol kadhi style cooler says welcome to a Jain family at a Jain family dinner. Write a party menu to blend coconut milk with kokum for sol kadhi style, showing ways to keep it Jain-friendly with no garlic and serve chilled in small glasses, as one large jug plus a single-glass version. Add that coconut milk splits if boiled hard.
+Draft a recipe built on 100 g blanched tamarillo pulp, 1 whole star anise and 180 ml chilled water plus 1 tsp coconut sugar. Blanch, peel bitter skin away; then whisk together and chill well. Keep tomato-tart, ruby and savoury-sweet notes clear, sweet liquorice-like perfume at finish. Pour slowly to protect the foam.
 
-### 588. Tomato Basil Cooler For Office Lunch
+### 575. Tamarind with Dry Ginger Cooler
 
-On Sunday, at an office lunch, a tomato basil cooler gives an office team a real choice. Design a quick guide to make a savoury tomato cooler without onion: first use ripe tomatoes and a celery-salt pinch, next add basil oil drops on top, at a mild spice level for everyone. Mention that underripe tomatoes taste thin and sharp.
+Write preparation notes for 120 ml tamarind extract with 1/2 tsp dry ginger powder, combined with 190 ml cold water. First soak, squeeze, strain fibres; next stir, rest ten minutes, strain until brown, sour and sticky-sweet base balances with deep, warming spice. Add a Jain adaptation: no onion, garlic or honey; confirm guest practice.
 
-### 589. Cafe Weekend Menu: Beetroot Apple Cooler Ideas
+### 576. Tender Coconut Coriander Leaf Sharbat
 
-Serve a beetroot apple cooler to cafe customers at a weekend cafe menu. Assemble a prep checklist to balance earthy beetroot with sweet apple: juice apple last to slow browning; add lemon to keep the colour bright, within [budget per glass]. Close with this: beetroot colour stains hands and boards.
+Give a step-by-step recipe starting with 100 ml tender coconut water, 2 tbsp chopped coriander leaves and 180 ml chilled water. Guide makers to open fresh, strain shell bits, then stir, rest ten minutes, strain, clear, mild and faintly sweet notes first, a bright green freshness second. Pour in two stages for layers.
 
-### 590. Alcohol-Free Green Herb Cooler For Parents At Home
+### 577. Tomato Coriander Seed Sharbat
 
-Seasonal green herb cooler, simple and fresh, works for my parents at a relaxed family lunch. Work out a serving steps list to blend coriander and mint into a green cooler, covering how to blanch herbs briefly to lock colour and strain for guests who dislike bits, made ahead for [serving time]. Remember: herb drinks darken within hours.
+Write a recipe using 100 ml ripe tomato juice, 1/2 tsp crushed coriander seeds and 180 ml chilled water. First strain seeds, chill thoroughly; next blend briefly, sieve, chill until savoury, red and umami-rich base balances with citrusy, warm spice. Explain tasting checkpoints, correcting too sour, sweet or thin batches.
 
-### 591. Banana Date Shake: Elderly Neighbours Version
+### 578. Chamomile Tulsi Tea Refresher
 
-In the evening, I am hosting elderly neighbours for an evening visit and want a banana date shake. Compose a flavour comparison to sweeten a banana shake only with dates with steps to freeze banana pieces for thickness, then blend dates with warm milk first, without any caffeine at all. Note that overripe banana dominates every other flavour.
+Present a recipe card: 140 ml tulsi leaf infusion, 1 tbsp chamomile flowers, 180 ml chilled water. In order: steep leaves, strain stems, stir, rest ten minutes, strain, taste, adjust so apple-like, soft floral note never dominates. Give allergen labelling wording and a texture-safe substitute option.
 
-### 592. Fresh Chikoo Shake For Small Shop Owners
+### 579. Vetiver Tea with Butterfly Pea Cooler
 
-A chikoo shake could lift a staff refreshment break for small shop owners. Build a hosting plan to turn chikoo into a caramel-like shake, showing ways to remove every seed before blending and chill the fruit for a thicker shake, with quantities in both ml and cups. Keep in mind: chikoo sweetness needs no extra sugar.
+Set out steps for 130 ml vetiver root infusion with 6 butterfly pea flowers, plus 180 ml chilled water. Key step: soak roots, strain grit. Then whisk together and chill well, checking earthy, smoky and cooling-scented notes against indigo colour that shifts with acid. Give staff tasting notes: first flavour, texture, finish, ideal guest.
 
-### 593. Sitaphal Shake Guide For First-Time Hosts
+### 580. Water Chestnut Bay Leaf Cooler
 
-For once, for first-time hosts, a sitaphal shake feels festive and alcohol-free. Create a recipe notes to deseed sitaphal for a creamy shake: first press pulp through a sieve patiently, next keep added milk minimal for richness, extra fizzy, poured at the table. One caution: sitaphal seeds must never be blended.
+Give a step-by-step recipe starting with 140 g water chestnut pulp, 1 bay leaf and 190 ml cold water. Show how to peel dark skins, rinse well, then blend briefly, sieve, chill without dulling crisp, milky and faintly sweet notes or a warm tea-like depth. Stir once, then leave layers undisturbed.
 
-### 594. College Students Special: Tender Coconut Lime Cooler
+### 581. Tamarind Paste Watermelon Refresher
 
-This season, when college students gather for a hostel celebration, a tender coconut lime cooler keeps everyone included. Shape a recipe card to lift tender coconut water with lime: scrape soft malai into ribbons; serve in the shell when possible, with a seasonal fruit swap included. Worth knowing: coconut water sours quickly once opened.
+Write method notes for 130 ml seedless watermelon juice, 1 tsp tamarind paste and 180 ml chilled water. Technique: strain seeds, chill before blending, stir, rest ten minutes, strain, protect scarlet, watery and summer-sweet notes while dark, sour depth develops. Describe expected colour and aroma, and rescuing a flat batch.
 
-### 595. Easy Sugarcane Mint Cooler For Remote Workers
+### 582. Basil Winter Melon Refresher
 
-Sugarcane mint cooler is my pick for a work-from-home afternoon with remote workers. Compile a checklist to freshen sugarcane juice with mint and lime, covering how to strain juice immediately after extraction and drink it fresh rather than storing, with ice from [ice you have at home]. Final line: sugarcane juice ferments within hours.
+Formulate a recipe with 130 g cooked winter melon pulp, 5 torn basil leaves, 170 ml coconut water plus 1 tsp coconut sugar. Guide makers to simmer cubes until translucent, chill, then stir, rest ten minutes, strain, pale, mild and cooling notes first, a sweet herbal edge second. Keep garnish dry until serving.
 
-### 596. Grape Mint Cooler For Family Sunday
+### 583. Winter Melon Parsley Cooler
 
-After the meal, I want a grape mint cooler that suits the whole family at a Sunday gathering. Plan a menu list to press black grapes into a mint cooler with steps to crush grapes without breaking bitter seeds, then chill deeply for a deep ruby colour, in under 15 minutes. Plainly: grape skins add pleasant tannin-like grip.
+Compose a recipe around 130 g cooked winter melon pulp, 2 tbsp chopped parsley and 190 ml cold water. Method: simmer cubes until translucent, chill, then blend briefly, sieve, chill; aim for pale, mild and cooling notes lifted by a clean grassy note. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 597. Coaching Students: Plum Cooler Ideas
+### 584. Bay Leaf Yellow Bell Pepper Cooler
 
-Serving a plum cooler at a study break would please coaching-centre students. Lay out a step guide to cook plums into a tart-sweet cooler base, showing ways to simmer until skins release colour and strain and chill the base overnight, using only [equipment you already own]. Add that plum tartness varies by ripeness.
+Prepare notes and a recipe: 130 ml yellow pepper juice, 1 bay leaf, 190 ml cold water. Technique: remove seeds, chill before juicing, stir, rest ten minutes, strain, protect sunny, mild and sweet notes while a warm tea-like depth develops. Include a mild child-friendly version, smaller glass, no heat or caffeine.
 
-### 598. Alcohol-Free Pear Vanilla Cooler For Train Travellers
+### 585. Yellow Bell Pepper Mustard Tempering Refresher
 
-Think pear vanilla cooler, made fresh for travellers at a long train journey. Develop a notes page to pair soft pear with gentle vanilla: first poach firm pears until just tender, next use vanilla sparingly so pear leads, with an allergy-friendly swap included. Mention that pear browns fast once cut.
+Draft steps and quantities: 110 ml yellow pepper juice, 1/2 tsp mustard-seed tempering, 170 ml coconut water. In order: remove seeds, chill before juicing, stir, rest ten minutes, strain, taste, adjust so a nutty, popping aroma never dominates. Give two-glass and twelve-guest batches with ingredient order explained.
 
-### 599. Apple Cinnamon Cooler: Teen Birthday Version
+### 586. Yerba Mate Grapefruit Peel Refresher
 
-At the cafe, a birthday at home calls for an apple cinnamon cooler that parents of teenagers will love. Prepare a comparison table to spice apple juice with warm cinnamon: simmer a cinnamon stick, then remove it; serve chilled with an apple fan garnish, for [number of guests]. Close with this: ground cinnamon turns gritty in cold drinks.
+Give a step-by-step recipe starting with 100 ml yerba mate infusion, 1 strip of grapefruit peel and 180 ml chilled water. Technique: steep warm, avoid boiling leaves, whisk together and chill well, protect grassy, bitter and energising notes while bitter citrus oil develops. Give staff tasting notes: first flavour, texture, finish, ideal guest.
 
-### 600. Fresh Cranberry Orange Sparkler For Freelancer Social
+### 587. Yuzu with Marigold Refresher
 
-Tonight, freelancers deserve something special at a co-working social, starting with a cranberry orange sparkler. Arrange a tips sheet to sharpen orange juice with cranberry tartness, covering how to layer cranberry over orange for colour and top with soda for a festive sparkle, as a still version without soda. Remember: cranberry juice blends are often pre-sweetened.
+Present a recipe card: 120 ml yuzu juice, 1 tbsp marigold petals, 170 ml coconut water. Show how to use sparingly, juice is potent, then whisk together and chill well without dulling floral, tart and perfume-like notes or golden colour and tangy florals. Note keeping herbs bright and fruit colour vivid before serving.
 
-### 601. Passion Fruit Mint Cooler Guide For Workshop Guests
+### 588. Roasted Cumin Yuzu Cooler
 
-Tomorrow, picture a confidence-building workshop: job seekers, good food, and a passion fruit mint cooler. Offer a serving plan to stretch pricey passion fruit with mint soda with steps to strain half the seeds, keep some for looks, then sweeten lightly to keep its perfume, with sweetness adjusted to [guest preference]. Note that passion fruit aroma fades after mixing.
+Describe a recipe using 120 ml yuzu juice, 1/2 tsp roasted cumin powder and 180 ml chilled water plus 2 tsp date syrup. First use sparingly, juice is potent; next stir, rest ten minutes, strain until floral, tart and perfume-like base balances with smoky, earthy savouriness. Add ice only at the table.
 
-### 602. Society Volunteers Special: Dragon Fruit Lime Cooler
 
-A good dragon fruit lime cooler can anchor a community meeting for housing society volunteers. Sketch a shopping list to give mild dragon fruit a lime backbone, showing ways to blend pink flesh for dramatic colour and add mint to wake up the flavour, for serving outdoors in [your city] heat. Keep in mind: dragon fruit alone tastes very mild.
+## Creamy shakes and milk coolers (new)
 
-### 603. Easy Muskmelon Cooler For Seller Meetup
+### 589. Acai Pistachio Dust Shake
 
-Plan a muskmelon cooler for online sellers at a seller meetup. Put together a batch template to blend muskmelon into a fragrant summer cooler: first chill melon before blending for thickness, next add a salt pinch to sharpen sweetness, for [number of guests]. One caution: melon juice separates if left standing.
+Give a step-by-step recipe starting with 160 g unsweetened acai puree, 1 tsp ground pistachio and 180 ml coconut milk. Method: thaw puree, never refreeze leftovers, then blend in bursts, avoid foam overflow; aim for deep-purple, earthy and berry-rich notes lifted by green, rich nuttiness. Pour in two stages for layers.
 
-### 604. Papaya Lime Cooler For Restaurant Staff
+### 590. Acerola with Cocoa Shake
 
-Fresh papaya lime cooler, colourful and alcohol-free, suits restaurant staff at a pre-service tasting. Frame a flavour outline to brighten papaya with lime and mint: use fully ripe papaya for sweetness; strain if the texture feels heavy, with a Jain-friendly option, no onion, garlic or honey. Worth knowing: lime rescues papaya from blandness.
+Write a small-batch recipe from 150 g acerola cherry pulp, 1 tsp cocoa powder and 170 ml oat milk. In order: remove seeds, use ripe red fruit, blend smooth, sieve if gritty, chill, taste, adjust so dry, chocolatey bitterness never dominates. Explain safe handling of seeds, skins and stones before blending.
 
-### 605. School Teachers: Anjeer Milk Cooler Ideas
+### 591. Almond Poppy Seeds Milk Cooler
 
-In summer, with school teachers coming for a staff-room celebration, try an anjeer milk cooler. Map out a prep schedule to soak dried figs into a rich milk cooler, covering how to blend soaked figs with chilled milk and top with chopped nuts if guests allow, with leftover storage notes included. Final line: fig seeds add a pleasant crunch.
+Give tips and a recipe using 180 ml soaked almond milk, 1 tsp soaked poppy seeds and 90 ml chilled water. Explain how to soak, peel, blend, strain, then blend in bursts, avoid foam overflow, keeping creamy, mild and nutty notes foremost, nutty thickening behind. Top up only after tasting first.
 
-### 606. Alcohol-Free Badam Milk Cooler For Clinic Staff
+### 592. Almond with Rose Water Milk Cooler
 
-The badam milk cooler I have in mind fits clinic front-desk staff at a busy clinic day. Draft a costing budget to make almond milk cooler with saffron with steps to soak and peel almonds for smoothness, then warm spices gently, then chill fully, with a photo-ready presentation finish. Plainly: saffron colour deepens while resting.
+Set out steps for 200 ml soaked almond milk with 1/2 tsp rose water, plus 100 ml cold water, 4 ice cubes. Technique: soak, peel, blend, strain, blend silky, rest one minute, protect creamy, mild and nutty notes while delicate rose perfume develops. Include allergen labelling and blender cleaning between different drinks.
 
-### 607. Thandai Style Cooler: Content Creators Version
+### 593. Apple Melon Seeds Shake
 
-Before dinner, guests like content creators notice a thoughtful thandai style cooler at a photo shoot break. Write a presentation guide to grind thandai spices into a festive milk cooler: soak nuts and seeds before grinding; strain for a smooth, elegant sip, for [number of guests]. Add that rose and pepper should stay in balance.
+Compose a recipe around 160 g crisp apple flesh, 1 tbsp soaked melon seeds and 170 ml soy milk. Explain how to core, add citrus to slow browning, then blend smooth, sieve if gritty, chill, keeping bright, tannic and orchard-fresh notes foremost, cooling, mild body behind. Serve with plain water alongside.
 
-### 608. Fresh Kesar Pista Milk Cooler For Charity Volunteers
+### 594. Nutmeg Asian Pear Milk Cooler
 
-On Sunday, start a charity drive with a kesar pista milk cooler for donation volunteers. Design a variation list to infuse milk with saffron and pistachio: first bloom saffron in warm milk first, next garnish with slivered pista on top, in [glass size you own] glasses. Mention that pista garnish softens if added early.
+Write a recipe using 150 g asian pear flesh, a grating of nutmeg and 170 ml oat milk. Show how to peel, core, serve very cold, then blend in bursts, avoid foam overflow without dulling crisp, watery and delicately sweet notes or warm, sweet spice. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 609. Masala Soda Guide For Diwali Party
+### 595. Avocado with Coconut Sugar Cream Blend
 
-A chilled masala soda belongs at a Diwali party with festival guests. Assemble a storage notes to build masala soda with a proper spice kick: mix spice powder into lemon juice first; pour soda fast for maximum fizz, with garnish from [herbs you can buy]. Close with this: spice powder clumps in plain soda.
+Give a guide to combining 120 g ripe avocado flesh, 2 tsp coconut sugar and 180 ml coconut milk. Technique: use just-ripe fruit, avoid brown strings, blend smooth, sieve if gritty, chill, protect buttery, pale-green and mild notes while toasty caramel sweetness develops. Describe its place in a weekly rotation beside neighbouring flavours.
 
-### 610. Sangeet Evening Special: Nimbu Soda Variations
+### 596. Orange Blossom Water Avocado Shake
 
-Next gathering, for a sangeet evening, wedding guests would enjoy a nimbu soda variations. Work out a garnish ideas list to vary nimbu soda with herbs and spices, covering how to try mint, cumin or black salt twists and keep lemon juice fresh, never bottled, with a costing note for [number of servings]. Remember: bottled lemon tastes noticeably flat.
+Prepare a recipe outline with 120 g ripe avocado flesh, 1/2 tsp orange blossom water, 180 ml pasteurised milk. First use just-ripe fruit, avoid brown strings; next blend silky, rest one minute until buttery, pale-green and mild base balances with citrus-floral perfume. Include allergen labelling and blender cleaning between different drinks.
 
-### 611. Easy Herb Infused Syrup For Kids Birthday
+### 597. Bael Kewda Water Milk Cooler
 
-In the evening, make a kids birthday party memorable for young children with a herb infused syrup. Compose a tasting notes page to infuse syrup with herbs for instant flavour with steps to steep herbs off heat to avoid bitterness, then strain and refrigerate in labelled bottles, with a reduced-sugar version alongside. Note that infused syrups spoil faster than plain.
+Formulate a recipe with 140 g bael pulp, 1/2 tsp kewda water, 180 ml coconut milk. Strain seeds and fibrous strands; then blend smooth, sieve if gritty, chill. Keep aromatic, dense and marmalade-like notes clear, screwpine floral perfume at finish. Explain safe handling of seeds, skins and stones before blending.
 
-### 612. Fruit Puree Ice Cube For Jain Family Dinner
+### 598. Bajra Jaggery Milk Cooler
 
-Fruit puree ice cube says welcome to a Jain family at a Jain family dinner. Build a party menu to freeze fruit puree into flavour cubes, showing ways to freeze puree in silicone trays overnight and drop cubes into soda for gradual flavour, as one large jug plus a single-glass version. Keep in mind: puree cubes melt slower than juice.
+Plan a drink around 180 ml cooked bajra porridge base, 2 tsp grated jaggery and 90 ml chilled water, with ingredient list. Cook thoroughly, whisk smooth; then blend in bursts, avoid foam overflow. Keep robust, grey and earthy notes clear, caramel-like sweetness at finish. Add make-ahead timing: what keeps overnight, what waits until serving.
 
-### 613. Office Lunch: Gentle Herb Muddling Guide Ideas
+### 599. Cashew Cream Ber Jujube Shake
 
-For once, at an office lunch, a gentle herb muddling guide gives an office team a real choice. Create a quick guide to muddle herbs without shredding them bitter: first press and twist rather than pounding, next add herbs before ice for better contact, at a mild spice level for everyone. One caution: shredded mint turns drinks murky.
+Give tips and a recipe using 150 g ber jujube pulp, 2 tbsp cashew cream and 170 ml almond milk. Technique: simmer firm fruit, strain stones, blend smooth, sieve if gritty, chill, protect apple-crisp, tart and earthy notes while buttery body and smoothness develops. Serve on a coaster, condensation expected.
 
-### 614. Alcohol-Free Shaking Versus Stirring Guide For Cafe Weekend Menu
+### 600. Vanilla Bean Ber Jujube Shake
 
-Serve a shaking versus stirring guide to cafe customers at a weekend cafe menu. Shape a prep checklist to choose shaking or stirring for each drink: shake citrus drinks for aeration; stir delicate layered drinks gently, within [budget per glass]. Worth knowing: shaking soda drinks kills their fizz.
+Set out steps for 120 g ber jujube pulp with seeds from 1/2 vanilla bean, plus 170 ml almond milk. Method: simmer firm fruit, strain stones, then blend smooth, sieve if gritty, chill; aim for apple-crisp, tart and earthy notes lifted by soft, creamy perfume. Give allergen labelling wording and a texture-safe substitute option.
 
-### 615. Glass Rimming Guide: Parents At Home Version
+### 601. Pistachio Dust Blackberry Cream Blend
 
-Seasonal glass rimming guide, simple and fresh, works for my parents at a relaxed family lunch. Compile a serving steps list to rim glasses with salt, sugar or spice, covering how to moisten rims with a citrus wedge and dip and twist on a flat plate, made ahead for [serving time]. Final line: wet rims drip and look messy.
+Write a recipe plan using 120 g blackberries, 1 tsp ground pistachio and 170 ml oat milk. In order: sieve seeds for a smoother drink, blend smooth, sieve if gritty, chill, taste, adjust so green, rich nuttiness never dominates. Explain a Jain option without root vegetables or honey, balanced for everyone.
 
-### 616. Fresh Dehydrated Citrus Garnish For Elderly Neighbours
+### 602. Blackcurrant Pandan Cream Blend
 
-After the meal, I am hosting elderly neighbours for an evening visit and want a dehydrated citrus garnish. Plan a flavour comparison to dry citrus wheels for elegant garnish with steps to slice thinly and dry on low heat, then store wheels airtight away from moisture, without any caffeine at all. Plainly: thick slices stay leathery, not crisp.
+Give a guide to combining 160 g blackcurrants, 1 knotted pandan leaf and 170 ml oat milk. Technique: strip berries from stalks first, blend smooth, sieve if gritty, chill, protect musky, deep-purple and sharp notes while a vanilla-green fragrance develops. Add an elderly-friendly version: softer texture, gentler spice, smaller serving.
 
-### 617. Cafe Mocktail Costing Guide Guide For Small Shop Owners
+### 603. Blood Orange with Matcha Smoothie
 
-A cafe mocktail costing guide could lift a staff refreshment break for small shop owners. Lay out a hosting plan to cost a mocktail menu for a small cafe: price garnish and ice, not only juice; track wastage from fresh fruit daily, for [number of guests]. Add that cheap-looking drinks still carry labour cost.
+Outline a recipe: 160 ml blood orange juice, 1 tsp sifted matcha, 180 ml coconut milk. Method: roll fruit, strain pips out, then blend smooth, sieve if gritty, chill; aim for crimson, berry-tart and bright notes lifted by grassy umami and green colour. Add a low-sugar version sweetened mainly by ripe fruit itself.
 
-### 618. First-Time Hosts Special: Fresh Juice Storage Guide
+### 604. Blueberry Palm Sugar Milk Cooler
 
-In the garden, for first-time hosts, a fresh juice storage guide feels festive and alcohol-free. Develop a recipe notes to store fresh juice safely for service: first fill bottles to the brim to limit air, next label every bottle with time made, extra fizzy, poured at the table. Mention that fresh juice flavour drops within a day.
+Write a recipe using 120 g blueberries, 2 tsp palm sugar and 170 ml oat milk. First crush lightly for colour without bitterness; next blend smooth, sieve if gritty, chill until dusky, mild and skin-tannic base balances with smoky caramel sweetness. Include preparation time, difficulty and the easiest mistake to avoid.
 
-### 619. Easy Ice Hygiene Guide For College Students
+### 605. Mace Breadfruit Shake
 
-At the cafe, when college students gather for a hostel celebration, an ice hygiene guide keeps everyone included. Prepare a recipe card to keep drink ice clean and safe: use a scoop, never hands or glasses; store ice away from raw food, with a seasonal fruit swap included. Close with this: ice is food and needs the same care.
+Write preparation notes for 130 g cooked ripe breadfruit pulp with a pinch of ground mace, combined with 170 ml soy milk. Technique: cook until soft before blending, blend silky, rest one minute, protect starchy, mild and faintly sweet notes while delicate nutmeg-like warmth develops. Include allergen labelling and blender cleaning between different drinks.
 
-### 620. Allergy Labelling Guide For Remote Workers
+### 606. Breadfruit with Pandan Shake
 
-Allergy labelling guide is my pick for a work-from-home afternoon with remote workers. Arrange a checklist to label drinks for common allergies clearly, covering how to list nuts, dairy and seeds on menus and keep separate blenders where possible, with ice from [ice you have at home]. Remember: hidden nut garnish is a real risk.
+Describe a recipe using 140 g cooked ripe breadfruit pulp, 1 knotted pandan leaf and 170 ml soy milk. Explain how to cook until soft before blending, then blend in bursts, avoid foam overflow, keeping starchy, mild and faintly sweet notes foremost, a vanilla-green fragrance behind. Serve immediately for brightest colour.
 
-### 621. Family Sunday: Reduced Sugar Drink Menu Ideas
+### 607. Ginger Butternut Squash Milk Cooler
 
-Tomorrow, I want a reduced sugar drink menu that suits the whole family at a Sunday gathering. Offer a menu list to build a reduced-sugar menu guests enjoy with steps to offer half-sweet versions of bestsellers, then use acidity and herbs for interest, in under 15 minutes. Note that removing sugar exposes weak fruit flavour.
+Prepare a recipe outline with 130 g roasted butternut puree, 1 tsp grated fresh ginger, 180 ml pasteurised milk. Explain how to roast, scoop flesh from skin, then blend silky, rest one minute, keeping nutty, amber and silky notes foremost, bright, warming heat behind. Keep soda unopened until serving.
 
-### 622. Alcohol-Free Homemade Electrolyte Cooler For Coaching Students
+### 608. Cape Gooseberry with Coconut Sugar Milk Cooler
 
-Serving a homemade electrolyte cooler at a study break would please coaching-centre students. Sketch a step guide to mix salt, citrus and coconut water coolers, showing ways to keep salt modest and taste carefully and serve after outdoor activity in heat, using only [equipment you already own]. Keep in mind: very salty drinks discourage drinking enough.
+Set out steps for 160 g cape gooseberries with 2 tsp coconut sugar, plus 180 ml coconut milk. Remove papery husks, wash sticky fruit; then blend silky, rest one minute. Keep golden, tomato-tart and tangy notes clear, toasty caramel sweetness at finish. Explain changing supporting dose for under-ripe or over-ripe mains.
 
-### 623. Fasting Day Drink: Train Travellers Version
+### 609. Cashew with Cocoa Milk Cooler
 
-Think fasting day drink, made fresh for travellers at a long train journey. Put together a notes page to plan drinks for guests observing a fast: first ask each guest what their fast allows, next keep options simple and clearly labelled, with an allergy-friendly swap included. One caution: fasting rules differ between families.
+Draft menu notes using 180 ml soaked cashew milk, 1 tsp cocoa powder and 90 ml chilled water. Key step: soak, blend without straining. Then blend silky, rest one minute, checking rich, buttery and smooth notes against dry, chocolatey bitterness. Add menu allergen notes and a safe swap keeping texture similar.
 
-### 624. Fresh Celebration Drink for Expectant Guests For Teen Birthday
+### 610. Melon Seeds Cashew Cream Blend
 
-Outdoors, a birthday at home calls for a celebration drink for expectant guests that parents of teenagers will love. Frame a comparison table to make expectant guests feel fully included: use pasteurised juices and washed fruit; avoid raw sprouted garnishes entirely, using frozen fruit when fresh is unavailable. Worth knowing: always ask about personal preferences first.
+Formulate a recipe with 200 ml soaked cashew milk, 1 tbsp soaked melon seeds, 90 ml chilled water. Key step: soak, blend without straining. Then blend smooth, sieve if gritty, chill, checking rich, buttery and smooth notes against cooling, mild body. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 625. Gentle Low-acid Cooler Guide For Freelancer Social
+### 611. Orange Blossom Water Cherimoya Cream Blend
 
-In summer, freelancers deserve something special at a co-working social, starting with a gentle low-acid cooler. Map out a tips sheet to soften acidity for elderly guests, covering how to choose melon, coconut and milk bases and serve smaller glasses, refilled often, as a still version without soda. Final line: very cold drinks can bother sensitive teeth.
+Set out steps for 120 g cherimoya flesh with 1/2 tsp orange blossom water, plus 170 ml almond milk. First scoop flesh, discard every dark seed; next blend smooth, sieve if gritty, chill until velvety, pear-sweet and tropical base balances with citrus-floral perfume. Include a Jain-friendly version using jaggery or dates, never honey.
 
-### 626. Mango Mint Cooler Guide For Society Volunteers
+### 612. Cherry with Saffron Milk Cooler
 
-This time, start a community meeting with a mango mint cooler for housing society volunteers. Put together a party menu to pair Alphonso-style mango with fresh mint, showing ways to blend mango pulp until completely smooth and fold in mint at the end, not blended, with leftover storage notes included. Close with this: mango pulp thickness changes dilution needs.
+Plan a drink around 120 g pitted cherries, 8 saffron strands and 170 ml almond milk, with ingredient list. Pit carefully, check for stray stones; then blend smooth, sieve if gritty, chill. Keep glossy, sweet-tart and deep-red notes clear, golden colour and hay-like aroma at finish. Use a spoon for textured drinks.
 
-### 627. Seller Meetup Special: Guava and Chilli Cooler
+### 613. Chironji with Melon Seeds Smoothie
 
-A chilled guava and chilli cooler belongs at a seller meetup with online sellers. Frame a quick guide to add gentle chilli warmth to guava juice: first rim glasses with chilli salt lightly, next keep a plain rim option for mild palates, with a photo-ready presentation finish. Remember: chilli heat builds sip after sip.
+Write a recipe plan using 180 ml chironji seed milk, 1 tbsp soaked melon seeds and 100 ml cold water, 4 ice cubes. Show how to soak, grind fine, strain, then blend in bursts, avoid foam overflow without dulling almond-like, rich and delicate notes or cooling, mild body. Serve with a long spoon.
 
-### 628. Easy Lychee Rose Cooler For Restaurant Staff
+### 614. Pandan Chironji Cream Blend
 
-In the evening, for a pre-service tasting, restaurant staff would enjoy a lychee rose cooler. Map out a prep checklist to match delicate lychee with a whisper of rose: use lychee syrup sparingly for sweetness; float one whole lychee as garnish, with fruit from [your local market]. Note that rose overpowers lychee very easily.
+Give clear steps for combining 180 ml chironji seed milk with 1 knotted pandan leaf, finished with 90 ml chilled water. Technique: soak, grind fine, strain, blend silky, rest one minute, protect almond-like, rich and delicate notes while a vanilla-green fragrance develops. Give staff tasting notes: first flavour, texture, finish, ideal guest.
 
-### 629. Pomegranate Mint Sparkler For School Teachers
+### 615. Coconut Flesh Orange Blossom Water Shake
 
-At the party, make a staff-room celebration memorable for school teachers with a pomegranate mint sparkler. Draft a serving steps list to turn pomegranate juice into a jewel-red sparkler, covering how to press seeds gently to avoid bitter pith and add mint sprigs without crushing them, in [glass size you own] glasses. Keep in mind: pomegranate stains clothes and counters.
+Formulate a recipe with 130 g tender coconut flesh, 1/2 tsp orange blossom water, 170 ml oat milk. Guide makers to scoop soft malai, blend smooth, then blend silky, rest one minute, silky, white and mildly sweet notes first, citrus-floral perfume second. Explain ice and dilution control so flavour holds to the end.
 
-### 630. Clinic Staff: Kiwi Cucumber Cooler Ideas
+### 616. Coconut Flesh Turmeric Milk Cooler
 
-Kiwi cucumber cooler says welcome to clinic front-desk staff at a busy clinic day. Write a flavour comparison to blend kiwi tartness with cool cucumber with steps to peel kiwi fully to avoid fuzzy bits, then strain tiny seeds if texture bothers guests, with garnish from [herbs you can buy]. One caution: kiwi enzymes can thin dairy drinks.
+Prepare a recipe outline with 120 g tender coconut flesh, 1/4 tsp turmeric powder, 180 ml pasteurised milk. Scoop soft malai, blend smooth; then blend in bursts, avoid foam overflow. Keep silky, white and mildly sweet notes clear, earthy colour and warmth at finish. Add ice only at the table.
 
-### 631. Alcohol-Free Peach and Herb Cooler For Content Creators
+### 617. Custard Apple with Sesame Seeds Smoothie
 
-This season, at a photo shoot break, a peach and herb cooler gives content creators a real choice. Design a hosting plan to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, for [number of guests]. Worth knowing: underripe peaches taste flat and sour.
+Give a step-by-step recipe starting with 150 g custard apple pulp, 1 tsp toasted sesame seeds and 180 ml coconut milk. Key step: press pulp through sieve, discard seeds. Then blend silky, rest one minute, checking creamy, granular and delicately sweet notes against toasty, bitter-edged nuttiness. Keep bases cold until pouring.
 
-### 632. Hibiscus Berry Cooler: Charity Volunteers Version
+### 618. Date Cardamom Shake
 
-Serve a hibiscus berry cooler to donation volunteers at a charity drive. Assemble a recipe notes to brew hibiscus into a tart ruby cooler: first steep dried flowers off the boil, next sweeten after straining, tasting as you go, with a reduced-sugar version alongside. Final line: hibiscus tartness surprises first-time drinkers.
+Build a recipe from 130 g soaked seedless dates, 1/4 tsp ground cardamom and 180 ml coconut milk. Show how to soak in warm water, blend smooth, then blend silky, rest one minute without dulling caramel-dark, sticky and rich notes or warm floral depth. Give allergen labelling wording and a texture-safe substitute option.
 
-### 633. Fresh Tamarind and Date Cooler For Diwali Party
+### 619. Date with Rose Water Cream Blend
 
-Seasonal tamarind and date cooler, simple and fresh, works for festival guests at a Diwali party. Work out a recipe card to sweeten tamarind naturally with dates: soak dates until they blend smoothly; strain fibres for a silky finish, as one large jug plus a single-glass version. Plainly: date sweetness deepens as it chills.
+Prepare a recipe outline with 150 g soaked seedless dates, 1/2 tsp rose water, 180 ml pasteurised milk. Guide makers to soak in warm water, blend smooth, then blend in bursts, avoid foam overflow, caramel-dark, sticky and rich notes first, delicate rose perfume second. Include allergen labelling and blender cleaning between different drinks.
 
-### 634. Bel Sherbet Guide For Sangeet Evening
+### 620. Rose Water Dragon Fruit Cream Blend
 
-Before guests arrive, I am hosting wedding guests for a sangeet evening and want a bel sherbet. Compose a checklist to make bel sherbet with its earthy sweetness, covering how to scoop pulp away from seeds carefully and strain twice for a smooth sherbet, at a mild spice level for everyone. Add that bel pulp thickens quickly in the fridge.
+Plan a drink around 160 g magenta dragon fruit flesh, 1/2 tsp rose water and 180 ml coconut milk, with ingredient list. In order: peel skin, keep tiny seeds in, blend in bursts, avoid foam overflow, taste, adjust so delicate rose perfume never dominates. Include a takeaway version surviving thirty minutes without excess dilution.
 
-### 635. Kids Birthday Special: Khus Cooler
+### 621. Durian Melon Seeds Cream Blend
 
-A khus cooler could lift a kids birthday party for young children. Build a menu list to use khus syrup for a green summer cooler with steps to dilute syrup well so perfume stays gentle, then serve over plenty of crushed ice, within [budget per glass]. Mention that khus syrup is intensely sweet.
+Describe a recipe using 130 g durian pulp, 1 tbsp soaked melon seeds and 180 ml coconut milk. Working method: use small amounts, serve very cold; blend silky, rest one minute, preserving custardy, intense and divisive freshness, cooling, mild body finishing. Add a one-line menu description, honest about sweetness and spice.
 
-### 636. Easy Sattu Cooler For Jain Family Dinner
+### 622. Durian Palm Sugar Cream Blend
 
-At the cafe, for a Jain family, a sattu cooler feels festive and alcohol-free. Create a step guide to whisk roasted gram sattu into a filling cooler, showing ways to add lemon and roasted cumin for brightness and offer a Jain version with no onion, made ahead for [serving time]. Close with this: sattu settles, so stir before serving.
+Set out steps for 120 g durian pulp with 2 tsp palm sugar, plus 170 ml oat milk. Use small amounts, serve very cold; then blend in bursts, avoid foam overflow. Keep custardy, intense and divisive notes clear, smoky caramel sweetness at finish. Give a picnic-flask method with safe cooling and arrival steps.
 
-### 637. Sol Kadhi Style Cooler For Office Lunch
+### 623. Pandan Feijoa Cream Blend
 
-Tonight, when an office team gather for an office lunch, a sol kadhi style cooler keeps everyone included. Shape a notes page to blend coconut milk with kokum for sol kadhi style: first keep it Jain-friendly with no garlic, next serve chilled in small glasses, without any caffeine at all. Remember: coconut milk splits if boiled hard.
+Give a recipe: 150 g scooped feijoa flesh, 1 knotted pandan leaf, 170 ml almond milk. Method: scoop flesh, discard gritty skin, then blend in bursts, avoid foam overflow; aim for guava-mint scented and grainy notes lifted by a vanilla-green fragrance. Include a Jain-friendly version using jaggery or dates, never honey.
 
-### 638. Cafe Weekend Menu: Tomato Basil Cooler Ideas
+### 624. Fig with Sage Milk Cooler
 
-Tomato basil cooler is my pick for a weekend cafe menu with cafe customers. Compile a comparison table to make a savoury tomato cooler without onion: use ripe tomatoes and a celery-salt pinch; add basil oil drops on top, with quantities in both ml and cups. Note that underripe tomatoes taste thin and sharp.
+Draft a recipe built on 150 g ripe fig pulp, 3 sage leaves and 180 ml pasteurised milk. Working method: trim stems, use soft ripe fruit; blend smooth, sieve if gritty, chill, preserving jammy, seedy and nectar-sweet freshness, a savoury, soft bitterness finishing. Include allergen labelling and blender cleaning between different drinks.
 
-### 639. Alcohol-Free Beetroot Apple Cooler For Parents At Home
+### 625. Green Grape with Orange Blossom Water Milk Cooler
 
-This weekend, I want a beetroot apple cooler that suits my parents at a relaxed family lunch. Plan a tips sheet to balance earthy beetroot with sweet apple, covering how to juice apple last to slow browning and add lemon to keep the colour bright, extra fizzy, poured at the table. Keep in mind: beetroot colour stains hands and boards.
+Give a recipe: 160 ml green grape juice, 1/2 tsp orange blossom water, 180 ml coconut milk. Working method: crush, strain skins and seeds; blend in bursts, avoid foam overflow, preserving crisp, floral and pale-green freshness, citrus-floral perfume finishing. Give allergen labelling wording and a texture-safe substitute option.
 
-### 640. Green Herb Cooler: Elderly Neighbours Version
+### 626. Guava with Coconut Sugar Smoothie
 
-Serving a green herb cooler at an evening visit would please elderly neighbours. Lay out a serving plan to blend coriander and mint into a green cooler with steps to blanch herbs briefly to lock colour, then strain for guests who dislike bits, with a seasonal fruit swap included. One caution: herb drinks darken within hours.
+Outline a recipe: 160 g ripe guava pulp, 2 tsp coconut sugar, 180 ml pasteurised milk. Technique: blend then sieve out hard seeds, blend silky, rest one minute, protect pink, grainy and guava-perfumed notes while toasty caramel sweetness develops. Include allergen labelling and blender cleaning between different drinks.
 
-### 641. Fresh Banana Date Shake For Small Shop Owners
+### 627. Hazelnut Kewda Water Shake
 
-Think banana date shake, made fresh for small shop owners at a staff refreshment break. Develop a shopping list to sweeten a banana shake only with dates, showing ways to freeze banana pieces for thickness and blend dates with warm milk first, with ice from [ice you have at home]. Worth knowing: overripe banana dominates every other flavour.
+Share a guide using 180 ml toasted hazelnut milk, 1/2 tsp kewda water and 100 ml cold water, 4 ice cubes. Guide makers to toast, rub skins, blend, then blend smooth, sieve if gritty, chill, toasty, sweet and rich notes first, screwpine floral perfume second. Keep a tasting spoon ready.
 
-### 642. Chikoo Shake Guide For First-Time Hosts
+### 628. Hazelnut Palm Sugar Cream Blend
 
-In summer, a housewarming dinner calls for a chikoo shake that first-time hosts will love. Prepare a batch template to turn chikoo into a caramel-like shake: first remove every seed before blending, next chill the fruit for a thicker shake, in under 15 minutes. Final line: chikoo sweetness needs no extra sugar.
+Describe a recipe using 160 ml toasted hazelnut milk, 2 tsp palm sugar and 100 ml cold water, 4 ice cubes. Method: toast, rub skins, blend, then blend silky, rest one minute; aim for toasty, sweet and rich notes lifted by smoky caramel sweetness. Give cost-saving swaps, flagging allergen or Jain suitability changes clearly.
 
-### 643. College Students Special: Sitaphal Shake
+### 629. Jaboticaba with Cashew Cream Shake
 
-After lunch, college students deserve something special at a hostel celebration, starting with a sitaphal shake. Arrange a flavour outline to deseed sitaphal for a creamy shake: press pulp through a sieve patiently; keep added milk minimal for richness, using only [equipment you already own]. Plainly: sitaphal seeds must never be blended.
+Create a recipe card listing 130 g jaboticaba pulp, 2 tbsp cashew cream, 180 ml coconut milk. Method: squeeze pulp from skins, strain seeds, then blend in bursts, avoid foam overflow; aim for grape-like, dark and tannic-sweet notes lifted by buttery body and smoothness. Serve smaller portions for rich flavours.
 
-### 644. Easy Tender Coconut Lime Cooler For Remote Workers
+### 630. Jackfruit Almond Slivers Shake
 
-Before dinner, picture a work-from-home afternoon: remote workers, good food, and a tender coconut lime cooler. Offer a prep schedule to lift tender coconut water with lime, covering how to scrape soft malai into ribbons and serve in the shell when possible, with an allergy-friendly swap included. Add that coconut water sours quickly once opened.
+Draft menu notes using 140 g ripe jackfruit pulp, 1 tbsp almond slivers and 170 ml oat milk. Technique: separate bulbs and remove every seed, blend in bursts, avoid foam overflow, protect golden, nectar-sweet and faintly banana-like notes while nutty crunch and richness develops. Give allergen labelling wording and a texture-safe substitute option.
 
-### 645. Sugarcane Mint Cooler For Family Sunday
+### 631. Jowar Jaggery Smoothie
 
-A good sugarcane mint cooler can anchor a Sunday gathering for the whole family. Sketch a costing budget to freshen sugarcane juice with mint and lime with steps to strain juice immediately after extraction, then drink it fresh rather than storing, using frozen fruit when fresh is unavailable. Mention that sugarcane juice ferments within hours.
+Draft menu notes using 160 ml cooked jowar porridge base, 2 tsp grated jaggery and 100 ml cold water, 4 ice cubes. Guide makers to cook slurry, whisk out lumps, then blend in bursts, avoid foam overflow, mild, pale and hearty notes first, caramel-like sweetness second. Keep a tasting spoon ready.
 
-### 646. Coaching Students: Grape Mint Cooler Ideas
+### 632. Kiwi with Coconut Flakes Milk Cooler
 
-Plan a grape mint cooler for coaching-centre students at a study break. Put together a presentation guide to press black grapes into a mint cooler, showing ways to crush grapes without breaking bitter seeds and chill deeply for a deep ruby colour, as a still version without soda. Close with this: grape skins add pleasant tannin-like grip.
+Draft a recipe built on 160 g peeled kiwi flesh, 1 tbsp toasted coconut flakes and 180 ml coconut milk. Key step: peel thinly, serve curd versions immediately. Then blend smooth, sieve if gritty, chill, checking emerald, tangy and seedy-crisp notes against toasty coconut richness. Pour gently over ice cubes.
 
-### 647. Alcohol-Free Plum Cooler For Train Travellers
+### 633. Longan Vanilla Bean Smoothie
 
-Fresh plum cooler, colourful and alcohol-free, suits travellers at a long train journey. Frame a variation list to cook plums into a tart-sweet cooler base: first simmer until skins release colour, next strain and chill the base overnight, with sweetness adjusted to [guest preference]. Remember: plum tartness varies by ripeness.
+Present a recipe card: 140 g peeled longan flesh, seeds from 1/2 vanilla bean, 180 ml coconut milk. Guide makers to pop out glossy black seeds first, then blend silky, rest one minute, amber, musky-sweet and juicy notes first, soft, creamy perfume second. Give a picnic-flask method with safe cooling and arrival steps.
 
-### 648. Pear Vanilla Cooler: Teen Birthday Version
+### 634. Loquat with Poppy Seeds Shake
 
-In the evening, with parents of teenagers coming for a birthday at home, try a pear vanilla cooler. Map out a storage notes to pair soft pear with gentle vanilla: poach firm pears until just tender; use vanilla sparingly so pear leads, for serving outdoors in [your city] heat. Note that pear browns fast once cut.
+Write a recipe using 120 g peeled loquat flesh, 1 tsp soaked poppy seeds and 170 ml oat milk. Explain how to peel, remove large brown seeds, then blend silky, rest one minute, keeping apricot-like, juicy and mild notes foremost, nutty thickening behind. Explain safe handling of seeds, skins and stones before blending.
 
-### 649. Fresh Apple Cinnamon Cooler For Freelancer Social
+### 635. Lucuma with Coffee Smoothie
 
-The apple cinnamon cooler I have in mind fits freelancers at a co-working social. Draft a garnish ideas list to spice apple juice with warm cinnamon, covering how to simmer a cinnamon stick, then remove it and serve chilled with an apple fan garnish, for [number of guests]. Keep in mind: ground cinnamon turns gritty in cold drinks.
+Write method notes for 130 g lucuma pulp, 30 ml strong cold coffee and 180 ml coconut milk. Technique: blend long, pulp is naturally powdery, blend in bursts, avoid foam overflow, protect maple-like, dry-sweet and golden notes while roasted bitterness and depth develops. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 650. Cranberry Orange Sparkler Guide For Workshop Guests
+### 636. Lucuma with Rose Water Milk Cooler
 
-For once, guests like job seekers notice a thoughtful cranberry orange sparkler at a confidence-building workshop. Write a tasting notes page to sharpen orange juice with cranberry tartness: layer cranberry over orange for colour; top with soda for a festive sparkle, for [number of guests]. One caution: cranberry juice blends are often pre-sweetened.
+Give clear steps for combining 150 g lucuma pulp with 1/2 tsp rose water, finished with 170 ml soy milk. Guide makers to blend long, pulp is naturally powdery, then blend silky, rest one minute, maple-like, dry-sweet and golden notes first, delicate rose perfume second. Label jugs when serving several flavours.
 
-### 651. Society Volunteers Special: Passion Fruit Mint Cooler
+### 637. Lychee Turmeric Milk Cooler
 
-This season, start a community meeting with a passion fruit mint cooler for housing society volunteers. Design a party menu to stretch pricey passion fruit with mint soda, showing ways to strain half the seeds, keep some for looks and sweeten lightly to keep its perfume, with leftover storage notes included. Worth knowing: passion fruit aroma fades after mixing.
+Write a recipe using 130 g peeled lychee flesh, 1/4 tsp turmeric powder and 180 ml coconut milk. Show how to remove stones, chill flesh well, then blend in bursts, avoid foam overflow without dulling rose-scented, juicy and translucent notes or earthy colour and warmth. Use fresh ice for every glass.
 
-### 652. Easy Dragon Fruit Lime Cooler For Seller Meetup
+### 638. Makhana with Mace Cream Blend
 
-A chilled dragon fruit lime cooler belongs at a seller meetup with online sellers. Assemble a quick guide to give mild dragon fruit a lime backbone: first blend pink flesh for dramatic colour, next add mint to wake up the flavour, with a photo-ready presentation finish. Final line: dragon fruit alone tastes very mild.
+Write preparation notes for 200 ml roasted makhana milk with a pinch of ground mace, combined with 100 ml cold water, 4 ice cubes. Guide makers to roast, soak, blend smooth, then blend in bursts, avoid foam overflow, puffed, mild and creamy notes first, delicate nutmeg-like warmth second. Wipe glass rims before serving.
 
-### 653. Muskmelon Cooler For Restaurant Staff
+### 639. Makhana Matcha Shake
 
-After the meal, for a pre-service tasting, restaurant staff would enjoy a muskmelon cooler. Work out a prep checklist to blend muskmelon into a fragrant summer cooler: chill melon before blending for thickness; add a salt pinch to sharpen sweetness, with fruit from [your local market]. Plainly: melon juice separates if left standing.
+Give a recipe: 160 ml roasted makhana milk, 1 tsp sifted matcha, 100 ml cold water, 4 ice cubes. Show how to roast, soak, blend smooth, then blend silky, rest one minute without dulling puffed, mild and creamy notes or grassy umami and green colour. Strain into a cold, dry glass.
 
-### 654. School Teachers: Papaya Lime Cooler Ideas
+### 640. Mandarin with Matcha Milk Cooler
 
-Before guests arrive, make a staff-room celebration memorable for school teachers with a papaya lime cooler. Compose a serving steps list to brighten papaya with lime and mint, covering how to use fully ripe papaya for sweetness and strain if the texture feels heavy, in [glass size you own] glasses. Add that lime rescues papaya from blandness.
+Write preparation notes for 160 ml mandarin juice with 1 tsp sifted matcha, combined with 180 ml coconut milk. Technique: remove pith to avoid bitterness, blend in bursts, avoid foam overflow, protect easy-sweet, fragrant and mild notes while grassy umami and green colour develops. Rest two minutes before serving.
 
-### 655. Alcohol-Free Anjeer Milk Cooler For Clinic Staff
+### 641. Mango Rose Water Shake
 
-Anjeer milk cooler says welcome to clinic front-desk staff at a busy clinic day. Build a flavour comparison to soak dried figs into a rich milk cooler with steps to blend soaked figs with chilled milk, then top with chopped nuts if guests allow, with garnish from [herbs you can buy]. Mention that fig seeds add a pleasant crunch.
+Build a recipe from 150 g ripe mango pulp, 1/2 tsp rose water and 170 ml almond milk. Working method: choose fragrant fruit, strain stringy fibres; blend silky, rest one minute, preserving lush, saffron-coloured and nectar-sweet freshness, delicate rose perfume finishing. Give allergen labelling wording and a texture-safe substitute option.
 
-### 656. Badam Milk Cooler: Content Creators Version
+### 642. Mangosteen Coconut Flakes Cream Blend
 
-At the cafe, at a photo shoot break, a badam milk cooler gives content creators a real choice. Create a hosting plan to make almond milk cooler with saffron: soak and peel almonds for smoothness; warm spices gently, then chill fully, for [number of guests]. Close with this: saffron colour deepens while resting.
+Draft a recipe built on 160 g mangosteen segments, 1 tbsp toasted coconut flakes and 170 ml oat milk. Technique: discard rind and any large seeds, blend smooth, sieve if gritty, chill, protect snow-white, tangy-sweet and perfumed notes while toasty coconut richness develops. Describe layered presentation, pouring order and spoon guidance for guests.
 
-### 657. Fresh Thandai Style Cooler For Charity Volunteers
+### 643. Cinnamon Matcha Shake
 
-Serve a thandai style cooler to donation volunteers at a charity drive. Shape a recipe notes to grind thandai spices into a festive milk cooler: first soak nuts and seeds before grinding, next strain for a smooth, elegant sip, with a reduced-sugar version alongside. Remember: rose and pepper should stay in balance.
+Give tips and a recipe using 90 ml whisked matcha, 1/2 tsp ground cinnamon and 170 ml soy milk. Key step: sift powder, whisk without lumps. Then blend in bursts, avoid foam overflow, checking vivid-green, umami and frothy notes against sweet woody warmth. Label caffeine clearly, with a caffeine-free alternative for children.
 
-### 658. Kesar Pista Milk Cooler Guide For Diwali Party
+### 644. Melon Seed Pistachio Dust Shake
 
-Seasonal kesar pista milk cooler, simple and fresh, works for festival guests at a Diwali party. Compile a recipe card to infuse milk with saffron and pistachio: bloom saffron in warm milk first; garnish with slivered pista on top, as one large jug plus a single-glass version. Note that pista garnish softens if added early.
+Write method notes for 160 ml melon seed milk, 1 tsp ground pistachio and 90 ml chilled water. Show how to soak, grind, strain skins, then blend in bursts, avoid foam overflow without dulling pale, mild and cooling notes or green, rich nuttiness. Label nut, milk or soy allergens clearly for guests choosing safely.
 
-### 659. Sangeet Evening Special: Masala Soda
+### 645. Melon Seed Saffron Shake
 
-This weekend, I am hosting wedding guests for a sangeet evening and want a masala soda. Plan a checklist to build masala soda with a proper spice kick: mix spice powder into lemon juice first; pour soda fast for maximum fizz, for [number of guests]. Keep in mind: spice powder clumps in plain soda.
+Present a recipe card: 160 ml melon seed milk, 8 saffron strands, 100 ml cold water, 4 ice cubes. Explain how to soak, grind, strain skins, then blend smooth, sieve if gritty, chill, keeping pale, mild and cooling notes foremost, golden colour and hay-like aroma behind. Add ice only at the table.
 
-### 660. Easy Nimbu Soda Variations For Kids Birthday
+### 646. Mulberry with Pandan Shake
 
-A nimbu soda variations could lift a kids birthday party for young children. Lay out a menu list to vary nimbu soda with herbs and spices with steps to try mint, cumin or black salt twists, then keep lemon juice fresh, never bottled, within [budget per glass]. One caution: bottled lemon tastes noticeably flat.
+Present a recipe card: 150 g ripe mulberries, 1 knotted pandan leaf, 180 ml coconut milk. Technique: handle gently, juice stains quickly, blend smooth, sieve if gritty, chill, protect inky, soft and nectar-sweet notes while a vanilla-green fragrance develops. Include a takeaway version surviving thirty minutes without excess dilution.
 
-### 661. Herb Infused Syrup For Jain Family Dinner
+### 647. Muskmelon with Ginger Smoothie
 
-Outdoors, for a Jain family, a herb infused syrup feels festive and alcohol-free. Develop a step guide to infuse syrup with herbs for instant flavour, showing ways to steep herbs off heat to avoid bitterness and strain and refrigerate in labelled bottles, made ahead for [serving time]. Worth knowing: infused syrups spoil faster than plain.
+Draft steps and quantities: 140 g muskmelon flesh, 1 tsp grated fresh ginger, 170 ml soy milk. Guide makers to scoop seeds, use netted ripe melon, then blend in bursts, avoid foam overflow, fragrant, orange and nectar-sweet notes first, bright, warming heat second. Include allergen labelling and blender cleaning between different drinks.
 
-### 662. Office Lunch: Fruit Puree Ice Cube Ideas
+### 648. Nutmeg Nectarine Milk Cooler
 
-In summer, when an office team gather for an office lunch, a fruit puree ice cube keeps everyone included. Prepare a notes page to freeze fruit puree into flavour cubes: first freeze puree in silicone trays overnight, next drop cubes into soda for gradual flavour, without any caffeine at all. Final line: puree cubes melt slower than juice.
+Describe a recipe using 120 g nectarine flesh, a grating of nutmeg and 170 ml oat milk. Method: slice around stone, keep skin, then blend in bursts, avoid foam overflow; aim for smooth-skinned, bright and juicy notes lifted by warm, sweet spice. Give jug quantities for eight guests and a single-glass version.
 
-### 663. Alcohol-Free Gentle Herb Muddling Guide For Cafe Weekend Menu
+### 649. Oat with Nutmeg Shake
 
-Gentle herb muddling guide is my pick for a weekend cafe menu with cafe customers. Arrange a comparison table to muddle herbs without shredding them bitter: press and twist rather than pounding; add herbs before ice for better contact, with quantities in both ml and cups. Plainly: shredded mint turns drinks murky.
+Give tips and a recipe using 160 ml oat milk base, a grating of nutmeg and 100 ml cold water, 4 ice cubes. Key step: blend briefly, avoid sliminess. Then blend smooth, sieve if gritty, chill, checking mild, creamy and cereal-sweet notes against warm, sweet spice. Taste before adding more sweetener.
 
-### 664. Shaking Versus Stirring Guide: Parents At Home Version
+### 650. Saffron Oat Smoothie
 
-Before dinner, I want a shaking versus stirring guide that suits my parents at a relaxed family lunch. Offer a tips sheet to choose shaking or stirring for each drink, covering how to shake citrus drinks for aeration and stir delicate layered drinks gently, extra fizzy, poured at the table. Add that shaking soda drinks kills their fizz.
+Give clear steps for combining 160 ml oat milk base with 8 saffron strands, finished with 90 ml chilled water. Technique: blend briefly, avoid sliminess, blend silky, rest one minute, protect mild, creamy and cereal-sweet notes while golden colour and hay-like aroma develops. Explain preventing curdling when acidic fruit meets milk or curd.
 
-### 665. Fresh Glass Rimming Guide For Elderly Neighbours
+### 651. Orange with Cardamom Smoothie
 
-Serving a glass rimming guide at an evening visit would please elderly neighbours. Sketch a serving plan to rim glasses with salt, sugar or spice with steps to moisten rims with a citrus wedge, then dip and twist on a flat plate, with a seasonal fruit swap included. Mention that wet rims drip and look messy.
+Write preparation notes for 160 ml orange juice with 1/4 tsp ground cardamom, combined with 170 ml oat milk. Key step: strain pips, keep light pulp. Then blend silky, rest one minute, checking sunny, sweet and familiar notes against warm floral depth. Include a Jain-friendly version using jaggery or dates, never honey.
 
-### 666. Dehydrated Citrus Garnish Guide For Small Shop Owners
+### 652. Pandan Tea Jaggery Cream Blend
 
-Think dehydrated citrus garnish, made fresh for small shop owners at a staff refreshment break. Put together a shopping list to dry citrus wheels for elegant garnish: slice thinly and dry on low heat; store wheels airtight away from moisture, for [number of guests]. Close with this: thick slices stay leathery, not crisp.
+Draft menu notes using 140 ml pandan leaf infusion, 2 tsp grated jaggery and 170 ml oat milk. In order: knot leaves, simmer gently, blend smooth, sieve if gritty, chill, taste, adjust so caramel-like sweetness never dominates. Note serving temperature, glass size and how long texture holds.
 
-### 667. First-Time Hosts Special: Cafe Mocktail Costing Guide
+### 653. Papaya Mace Cream Blend
 
-Next gathering, a housewarming dinner calls for a cafe mocktail costing guide that first-time hosts will love. Frame a batch template to cost a mocktail menu for a small cafe: first price garnish and ice, not only juice, next track wastage from fresh fruit daily, in under 15 minutes. Remember: cheap-looking drinks still carry labour cost.
+Set out steps for 160 g ripe papaya flesh with a pinch of ground mace, plus 180 ml pasteurised milk. Method: remove seeds and pale inner membrane, then blend smooth, sieve if gritty, chill; aim for soft, musky and sunset-orange notes lifted by delicate nutmeg-like warmth. Pour over fresh ice, not crushed.
 
-### 668. Easy Fresh Juice Storage Guide For College Students
+### 654. Passion Fruit with Mace Cream Blend
 
-In the evening, college students deserve something special at a hostel celebration, starting with a fresh juice storage guide. Map out a flavour outline to store fresh juice safely for service: fill bottles to the brim to limit air; label every bottle with time made, using only [equipment you already own]. Note that fresh juice flavour drops within a day.
+Write method notes for 160 g passion fruit pulp, a pinch of ground mace and 170 ml oat milk. Key step: scoop pulp, strain half the seeds. Then blend smooth, sieve if gritty, chill, checking intensely tart, fragrant and seedy notes against delicate nutmeg-like warmth. Explain adjusting for ripeness, since sweetness varies between batches.
 
-### 669. Ice Hygiene Guide For Remote Workers
+### 655. Peanut with Garam Masala Cream Blend
 
-At the party, picture a work-from-home afternoon: remote workers, good food, and an ice hygiene guide. Draft a prep schedule to keep drink ice clean and safe, covering how to use a scoop, never hands or glasses and store ice away from raw food, with an allergy-friendly swap included. Keep in mind: ice is food and needs the same care.
+Write a recipe plan using 200 ml roasted peanut milk, 1/4 tsp garam masala and 100 ml cold water, 4 ice cubes. Guide makers to roast, remove skins, blend, then blend silky, rest one minute, savoury-sweet, rich and filling notes first, warm, layered spice second. Give two-glass and twelve-guest batches with ingredient order explained.
 
-### 670. Family Sunday: Allergy Labelling Guide Ideas
+### 656. Pistachio Dust Peanut Cream Blend
 
-A good allergy labelling guide can anchor a Sunday gathering for the whole family. Write a costing budget to label drinks for common allergies clearly with steps to list nuts, dairy and seeds on menus, then keep separate blenders where possible, using frozen fruit when fresh is unavailable. One caution: hidden nut garnish is a real risk.
+Prepare a recipe outline with 160 ml roasted peanut milk, 1 tsp ground pistachio, 90 ml chilled water. Guide makers to roast, remove skins, blend, then blend silky, rest one minute, savoury-sweet, rich and filling notes first, green, rich nuttiness second. Add menu allergen notes and a safe swap keeping texture similar.
 
-### 671. Alcohol-Free Reduced Sugar Drink Menu For Coaching Students
+### 657. Pear with Date Syrup Smoothie
 
-Plan a reduced sugar drink menu for coaching-centre students at a study break. Design a presentation guide to build a reduced-sugar menu guests enjoy, showing ways to offer half-sweet versions of bestsellers and use acidity and herbs for interest, as a still version without soda. Worth knowing: removing sugar exposes weak fruit flavour.
+Share a guide using 140 g ripe pear flesh, 2 tsp date syrup and 170 ml almond milk. First core fruit, blend before browning; next blend silky, rest one minute until granular, mellow and fragrant base balances with dark, fruity sweetness. Include allergen labelling and blender cleaning between different drinks.
 
-### 672. Homemade Electrolyte Cooler: Train Travellers Version
+### 658. Melon Seeds Persimmon Shake
 
-Fresh homemade electrolyte cooler, colourful and alcohol-free, suits travellers at a long train journey. Assemble a variation list to mix salt, citrus and coconut water coolers: first keep salt modest and taste carefully, next serve after outdoor activity in heat, with sweetness adjusted to [guest preference]. Final line: very salty drinks discourage drinking enough.
+Share a guide using 160 g ripe persimmon pulp, 1 tbsp soaked melon seeds and 180 ml coconut milk. Method: use fully ripe, unripe fruit puckers, then blend in bursts, avoid foam overflow; aim for jelly-soft, amber and mellow notes lifted by cooling, mild body. Use clean scoops for ice always.
 
-### 673. Fresh Fasting Day Drink For Teen Birthday
+### 659. Date Syrup Pistachio Shake
 
-After the meal, with parents of teenagers coming for a birthday at home, try a fasting day drink. Work out a storage notes to plan drinks for guests observing a fast: ask each guest what their fast allows; keep options simple and clearly labelled, for serving outdoors in [your city] heat. Plainly: fasting rules differ between families.
+Write a batch recipe using 200 ml pistachio milk, 2 tsp date syrup and 100 ml cold water, 4 ice cubes. Method: soak, rub skins off, then blend silky, rest one minute; aim for green, rich and distinctive notes lifted by dark, fruity sweetness. Serve smaller portions for rich flavours.
 
-### 674. Celebration Drink for Expectant Guests Guide For Freelancer Social
+### 660. Kewda Water Pistachio Shake
 
-The celebration drink for expectant guests I have in mind fits freelancers at a co-working social. Compose a garnish ideas list to make expectant guests feel fully included, covering how to use pasteurised juices and washed fruit and avoid raw sprouted garnishes entirely, for [number of guests]. Add that always ask about personal preferences first.
+Write method notes for 180 ml pistachio milk, 1/2 tsp kewda water and 100 ml cold water, 4 ice cubes. Explain how to soak, rub skins off, then blend smooth, sieve if gritty, chill, keeping green, rich and distinctive notes foremost, screwpine floral perfume behind. Rest two minutes before serving.
 
-### 675. Workshop Guests Special: Gentle Low-acid Cooler
+### 661. Pitanga with Coconut Sugar Smoothie
 
-In the garden, guests like job seekers notice a thoughtful gentle low-acid cooler at a confidence-building workshop. Build a tasting notes page to soften acidity for elderly guests: choose melon, coconut and milk bases; serve smaller glasses, refilled often, for [number of guests]. Mention that very cold drinks can bother sensitive teeth.
+Write preparation notes for 130 g pitanga cherries with 2 tsp coconut sugar, combined with 170 ml oat milk. First remove seeds, taste before sweetening; next blend in bursts, avoid foam overflow until resinous, tart and orange-red base balances with toasty caramel sweetness. Add a budget seasonal version that still tastes generous, not diluted.
 
-### 676. Seller Meetup Special: Mango Mint Cooler
+### 662. Poppy Seeds Plum Shake
 
-Seasonal mango mint cooler, simple and fresh, works for online sellers at a seller meetup. Work out a notes page to pair Alphonso-style mango with fresh mint: first blend mango pulp until completely smooth, next fold in mint at the end, not blended, with garnish from [herbs you can buy]. Keep in mind: mango pulp thickness changes dilution needs.
+Describe a recipe using 130 g ripe plum flesh, 1 tsp soaked poppy seeds and 170 ml soy milk. Working method: remove stones, cook firm plums briefly; blend smooth, sieve if gritty, chill, preserving tart-skinned, juicy and purple freshness, nutty thickening finishing. Describe its place in a weekly rotation beside neighbouring flavours.
 
-### 677. Easy Guava and Chilli Cooler For Restaurant Staff
+### 663. Pomegranate Almond Slivers Smoothie
 
-At home, I am hosting restaurant staff for a pre-service tasting and want a guava and chilli cooler. Compose a comparison table to add gentle chilli warmth to guava juice: rim glasses with chilli salt lightly; keep a plain rim option for mild palates, with a costing note for [number of servings]. One caution: chilli heat builds sip after sip.
+Create a recipe card listing 150 ml pomegranate juice, 1 tbsp almond slivers, 180 ml coconut milk. Show how to press arils gently, avoid bitter pith, then blend smooth, sieve if gritty, chill without dulling ruby, tannic and jewel-bright notes or nutty crunch and richness. Serve immediately after final stir.
 
-### 678. Lychee Rose Cooler For School Teachers
+### 664. Cashew Cream Poppy Seed Milk Cooler
 
-A lychee rose cooler could lift a staff-room celebration for school teachers. Build a tips sheet to match delicate lychee with a whisper of rose, covering how to use lychee syrup sparingly for sweetness and float one whole lychee as garnish, with a reduced-sugar version alongside. Worth knowing: rose overpowers lychee very easily.
+Draft menu notes using 200 ml poppy seed milk, 2 tbsp cashew cream and 90 ml chilled water. First soak warm, grind thoroughly; next blend in bursts, avoid foam overflow until grey, nutty and thickening base balances with buttery body and smoothness. Explain a Jain option without root vegetables or honey, balanced for everyone.
 
-### 679. Clinic Staff: Pomegranate Mint Sparkler Ideas
+### 665. Coconut Sugar Poppy Seed Cream Blend
 
-In summer, for clinic front-desk staff, a pomegranate mint sparkler feels festive and alcohol-free. Create a serving plan to turn pomegranate juice into a jewel-red sparkler with steps to press seeds gently to avoid bitter pith, then add mint sprigs without crushing them, as one large jug plus a single-glass version. Final line: pomegranate stains clothes and counters.
+Prepare notes and a recipe: 200 ml poppy seed milk, 2 tsp coconut sugar, 90 ml chilled water. Guide makers to soak warm, grind thoroughly, then blend in bursts, avoid foam overflow, grey, nutty and thickening notes first, toasty caramel sweetness second. Cover straining for clear versus pulpy texture, plus garnish ideas.
 
-### 680. Alcohol-Free Kiwi Cucumber Cooler For Content Creators
+### 666. Pumpkin Garam Masala Smoothie
 
-After lunch, when content creators gather for a photo shoot break, a kiwi cucumber cooler keeps everyone included. Shape a shopping list to blend kiwi tartness with cool cucumber: peel kiwi fully to avoid fuzzy bits; strain tiny seeds if texture bothers guests, for [number of guests]. Plainly: kiwi enzymes can thin dairy drinks.
+Write a batch recipe using 120 g cooked pumpkin puree, 1/4 tsp garam masala and 180 ml coconut milk. Method: steam until soft, blend smooth, then blend smooth, sieve if gritty, chill; aim for orange, earthy and velvety notes lifted by warm, layered spice. Include a Jain-friendly version using jaggery or dates, never honey.
 
-### 681. Peach and Herb Cooler: Charity Volunteers Version
+### 667. Pumpkin Seed Pistachio Dust Smoothie
 
-Peach and herb cooler is my pick for a charity drive with donation volunteers. Compile a batch template to use ripe peaches with a soft herb note: first macerate peach slices with a little sugar, next choose thyme or basil, not both together, within [budget per glass]. Add that underripe peaches taste flat and sour.
+Write a batch recipe using 200 ml pumpkin seed milk, 1 tsp ground pistachio and 100 ml cold water, 4 ice cubes. Soak pepitas, blend smooth; then blend smooth, sieve if gritty, chill. Keep green, earthy and creamy notes clear, green, rich nuttiness at finish. Top up only after tasting first.
 
-### 682. Fresh Hibiscus Berry Cooler For Diwali Party
+### 668. Sage Pumpkin Seed Cream Blend
 
-On Sunday, I want a hibiscus berry cooler that suits festival guests at a Diwali party. Plan a flavour outline to brew hibiscus into a tart ruby cooler: steep dried flowers off the boil; sweeten after straining, tasting as you go, made ahead for [serving time]. Mention that hibiscus tartness surprises first-time drinkers.
+Outline a recipe: 160 ml pumpkin seed milk, 3 sage leaves, 90 ml chilled water. Working method: soak pepitas, blend smooth; blend smooth, sieve if gritty, chill, preserving green, earthy and creamy freshness, a savoury, soft bitterness finishing. Explain ice and dilution control so flavour holds to the end.
 
-### 683. Tamarind and Date Cooler Guide For Sangeet Evening
+### 669. Turmeric Ragi Shake
 
-Serving a tamarind and date cooler at a sangeet evening would please wedding guests. Lay out a prep schedule to sweeten tamarind naturally with dates, covering how to soak dates until they blend smoothly and strain fibres for a silky finish, without any caffeine at all. Close with this: date sweetness deepens as it chills.
+Create a serving recipe from 200 ml cooked ragi porridge base, 1/4 tsp turmeric powder and 100 ml cold water, 4 ice cubes. First cook flour slurry until glossy; next blend in bursts, avoid foam overflow until earthy, brown and filling base balances with earthy colour and warmth. Garnish simply and serve at once.
 
-### 684. Kids Birthday Special: Bel Sherbet
+### 670. Saffron Rambutan Smoothie
 
-Think bel sherbet, made fresh for young children at a kids birthday party. Develop a costing budget to make bel sherbet with its earthy sweetness with steps to scoop pulp away from seeds carefully, then strain twice for a smooth sherbet, with quantities in both ml and cups. Remember: bel pulp thickens quickly in the fridge.
+Write a batch recipe using 120 g peeled rambutan flesh, 8 saffron strands and 180 ml pasteurised milk. In order: slit skins, remove the bitter seed coat, blend smooth, sieve if gritty, chill, taste, adjust so golden colour and hay-like aroma never dominates. Give a Jain variation without onion or garlic, keeping flavour complete.
 
-### 685. Easy Khus Cooler For Jain Family Dinner
+### 671. Raspberry Date Syrup Cream Blend
 
-In the evening, a Jain family dinner calls for a khus cooler that a Jain family will love. Prepare a presentation guide to use khus syrup for a green summer cooler: dilute syrup well so perfume stays gentle; serve over plenty of crushed ice, for [number of guests]. Note that khus syrup is intensely sweet.
+Prepare notes and a recipe: 130 g raspberries, 2 tsp date syrup, 180 ml coconut milk. Working method: rinse briefly, drain on cloth; blend silky, rest one minute, preserving fragile, tart and intensely aromatic freshness, dark, fruity sweetness finishing. Add Jain labelling notes so guests can choose without asking twice.
 
-### 686. Sattu Cooler For Office Lunch
+### 672. Garam Masala Raw Banana Cream Blend
 
-At the party, an office team deserve something special at an office lunch, starting with a sattu cooler. Arrange a variation list to whisk roasted gram sattu into a filling cooler: add lemon and roasted cumin for brightness; offer a Jain version with no onion, for [number of guests]. Keep in mind: sattu settles, so stir before serving.
+Give clear steps for combining 160 g cooked raw banana pulp with 1/4 tsp garam masala, finished with 170 ml soy milk. Explain how to boil in skin, peel after, then blend in bursts, avoid foam overflow, keeping starchy, pale and mild notes foremost, warm, layered spice behind. Serve with a long spoon.
 
-### 687. Cafe Weekend Menu: Sol Kadhi Style Cooler Ideas
+### 673. Sesame Seeds Raw Banana Smoothie
 
-For once, picture a weekend cafe menu: cafe customers, good food, and a sol kadhi style cooler. Offer a storage notes to blend coconut milk with kokum for sol kadhi style: keep it Jain-friendly with no garlic; serve chilled in small glasses, with ice from [ice you have at home]. One caution: coconut milk splits if boiled hard.
+Devise a drink recipe using 150 g cooked raw banana pulp, 1 tsp toasted sesame seeds and 170 ml oat milk. Guide makers to boil in skin, peel after, then blend silky, rest one minute, starchy, pale and mild notes first, toasty, bitter-edged nuttiness second. Serve with a long spoon.
 
-### 688. Alcohol-Free Tomato Basil Cooler For Parents At Home
+### 674. Red Grape with Cashew Cream Smoothie
 
-A good tomato basil cooler can anchor a relaxed family lunch for my parents. Sketch a garnish ideas list to make a savoury tomato cooler without onion, covering how to use ripe tomatoes and a celery-salt pinch and add basil oil drops on top, in under 15 minutes. Worth knowing: underripe tomatoes taste thin and sharp.
+Build a recipe from 150 ml red grape juice, 2 tbsp cashew cream and 180 ml coconut milk. First crush gently, strain seeds out; next blend silky, rest one minute until rosy, sweet and lightly tannic base balances with buttery body and smoothness. Give allergen labelling wording and a texture-safe substitute option.
 
-### 689. Beetroot Apple Cooler: Elderly Neighbours Version
+### 675. Redcurrant Palm Sugar Shake
 
-Plan a beetroot apple cooler for elderly neighbours at an evening visit. Put together a tasting notes page to balance earthy beetroot with sweet apple with steps to juice apple last to slow browning, then add lemon to keep the colour bright, using only [equipment you already own]. Final line: beetroot colour stains hands and boards.
+Compose a recipe around 150 g redcurrants, 2 tsp palm sugar and 180 ml coconut milk. Working method: strip with a fork, keep chilled; blend silky, rest one minute, preserving glassy, tart and jewel-red freshness, smoky caramel sweetness finishing. Explain changing supporting dose for under-ripe or over-ripe mains.
 
-### 690. Fresh Green Herb Cooler For Small Shop Owners
+### 676. Almond Slivers Rice Smoothie
 
-Fresh green herb cooler, colourful and alcohol-free, suits small shop owners at a staff refreshment break. Frame a party menu to blend coriander and mint into a green cooler, showing ways to blanch herbs briefly to lock colour and strain for guests who dislike bits, with an allergy-friendly swap included. Plainly: herb drinks darken within hours.
+Devise a drink recipe using 200 ml cooked rice milk, 1 tbsp almond slivers and 100 ml cold water, 4 ice cubes. Key step: blend cooked rice, strain. Then blend in bursts, avoid foam overflow, checking thin, starchy and neutral notes against nutty crunch and richness. Use a wide glass for aroma.
 
-### 691. Banana Date Shake Guide For First-Time Hosts
+### 677. Rice Sesame Seeds Shake
 
-Before guests arrive, with first-time hosts coming for a housewarming dinner, try a banana date shake. Map out a quick guide to sweeten a banana shake only with dates: first freeze banana pieces for thickness, next blend dates with warm milk first, using frozen fruit when fresh is unavailable. Add that overripe banana dominates every other flavour.
+Draft a recipe built on 160 ml cooked rice milk, 1 tsp toasted sesame seeds and 100 ml cold water, 4 ice cubes. First blend cooked rice, strain; next blend smooth, sieve if gritty, chill until thin, starchy and neutral base balances with toasty, bitter-edged nuttiness. Pour over fresh ice, not crushed.
 
-### 692. College Students Special: Chikoo Shake
+### 678. Sago with Almond Slivers Smoothie
 
-The chikoo shake I have in mind fits college students at a hostel celebration. Draft a prep checklist to turn chikoo into a caramel-like shake: remove every seed before blending; chill the fruit for a thicker shake, as a still version without soda. Mention that chikoo sweetness needs no extra sugar.
+Build a recipe from 160 ml cooked sago pearl base, 1 tbsp almond slivers and 90 ml chilled water. Method: boil pearls until clear, rinse, then blend silky, rest one minute; aim for translucent, chewy and neutral notes lifted by nutty crunch and richness. Rest briefly so flavours marry.
 
-### 693. Easy Sitaphal Shake For Remote Workers
+### 679. Cashew Cream Sago Shake
 
-At the cafe, guests like remote workers notice a thoughtful sitaphal shake at a work-from-home afternoon. Write a serving steps list to deseed sitaphal for a creamy shake, covering how to press pulp through a sieve patiently and keep added milk minimal for richness, with sweetness adjusted to [guest preference]. Close with this: sitaphal seeds must never be blended.
+Give a step-by-step recipe starting with 200 ml cooked sago pearl base, 2 tbsp cashew cream and 100 ml cold water, 4 ice cubes. Technique: boil pearls until clear, rinse, blend in bursts, avoid foam overflow, protect translucent, chewy and neutral notes while buttery body and smoothness develops. Taste before adding more sweetener.
 
-### 694. Tender Coconut Lime Cooler For Family Sunday
+### 680. Poppy Seeds Salak Shake
 
-Tonight, start a Sunday gathering with a tender coconut lime cooler for the whole family. Design a flavour comparison to lift tender coconut water with lime with steps to scrape soft malai into ribbons, then serve in the shell when possible, for serving outdoors in [your city] heat. Remember: coconut water sours quickly once opened.
+Write method notes for 130 g peeled salak flesh, 1 tsp soaked poppy seeds and 170 ml oat milk. Method: remove papery skin and hard seed, then blend silky, rest one minute; aim for crisp, apple-tart and faintly astringent notes lifted by nutty thickening. Keep garnish dry until serving.
 
-### 695. Coaching Students: Sugarcane Mint Cooler Ideas
+### 681. Turmeric Salak Shake
 
-A chilled sugarcane mint cooler belongs at a study break with coaching-centre students. Assemble a hosting plan to freshen sugarcane juice with mint and lime, showing ways to strain juice immediately after extraction and drink it fresh rather than storing, for [number of guests]. Note that sugarcane juice ferments within hours.
+Share a guide using 160 g peeled salak flesh, 1/4 tsp turmeric powder and 170 ml almond milk. In order: remove papery skin and hard seed, blend smooth, sieve if gritty, chill, taste, adjust so earthy colour and warmth never dominates. Include a Jain-friendly version using jaggery or dates, never honey.
 
-### 696. Alcohol-Free Grape Mint Cooler For Train Travellers
+### 682. Sapota with Kewda Water Smoothie
 
-This weekend, for a long train journey, travellers would enjoy a grape mint cooler. Work out a recipe notes to press black grapes into a mint cooler: first crush grapes without breaking bitter seeds, next chill deeply for a deep ruby colour, with a Jain-friendly option, no onion, garlic or honey. Keep in mind: grape skins add pleasant tannin-like grip.
+Share a guide using 120 g ripe sapota pulp, 1/2 tsp kewda water and 170 ml oat milk. Key step: remove shiny black seeds completely. Then blend in bursts, avoid foam overflow, checking brown-sugar sweet and grainy-soft notes against screwpine floral perfume. Add a one-line menu description, honest about sweetness and spice.
 
-### 697. Plum Cooler: Teen Birthday Version
+### 683. Mace Sesame Smoothie
 
-At home, make a birthday at home memorable for parents of teenagers with a plum cooler. Compose a recipe card to cook plums into a tart-sweet cooler base: simmer until skins release colour; strain and chill the base overnight, with leftover storage notes included. One caution: plum tartness varies by ripeness.
+Draft steps and quantities: 200 ml toasted sesame milk, a pinch of ground mace, 100 ml cold water, 4 ice cubes. Key step: toast lightly, strain grit. Then blend smooth, sieve if gritty, chill, checking toasty, bitter-edged and creamy notes against delicate nutmeg-like warmth. Give jug quantities for eight guests and a single-glass version.
 
-### 698. Fresh Pear Vanilla Cooler For Freelancer Social
+### 684. Sesame with Poppy Seeds Milk Cooler
 
-Pear vanilla cooler says welcome to freelancers at a co-working social. Build a checklist to pair soft pear with gentle vanilla, covering how to poach firm pears until just tender and use vanilla sparingly so pear leads, with a photo-ready presentation finish. Worth knowing: pear browns fast once cut.
+Write a batch recipe using 200 ml toasted sesame milk, 1 tsp soaked poppy seeds and 100 ml cold water, 4 ice cubes. Toast lightly, strain grit; then blend smooth, sieve if gritty, chill. Keep toasty, bitter-edged and creamy notes clear, nutty thickening at finish. Use fresh ice for every glass.
 
-### 699. Apple Cinnamon Cooler Guide For Workshop Guests
+### 685. Sour Cherry with Cinnamon Milk Cooler
 
-In summer, at a confidence-building workshop, an apple cinnamon cooler gives job seekers a real choice. Create a menu list to spice apple juice with warm cinnamon with steps to simmer a cinnamon stick, then remove it, then serve chilled with an apple fan garnish, with fruit from [your local market]. Final line: ground cinnamon turns gritty in cold drinks.
+Give a step-by-step recipe starting with 150 g pitted sour cherries, 1/2 tsp ground cinnamon and 170 ml almond milk. Technique: pit, sweeten only after tasting, blend smooth, sieve if gritty, chill, protect bright-red, sharp and refreshing notes while sweet woody warmth develops. Note a Jain serving option, checking each guest practice before preparation.
 
-### 700. Society Volunteers Special: Cranberry Orange Sparkler
+### 686. Soursop with Coconut Flakes Smoothie
 
-Serve a cranberry orange sparkler to housing society volunteers at a community meeting. Shape a step guide to sharpen orange juice with cranberry tartness, showing ways to layer cranberry over orange for colour and top with soda for a festive sparkle, in [glass size you own] glasses. Plainly: cranberry juice blends are often pre-sweetened.
+Write a recipe using 130 g soursop pulp, 1 tbsp toasted coconut flakes and 180 ml pasteurised milk. Explain how to strain out black seeds and fibres, then blend smooth, sieve if gritty, chill, keeping creamy, pineapple-tart and custardy notes foremost, toasty coconut richness behind. Use a spoon for textured drinks.
 
-### 701. Easy Passion Fruit Mint Cooler For Seller Meetup
+### 687. Coffee Strawberry Shake
 
-Seasonal passion fruit mint cooler, simple and fresh, works for online sellers at a seller meetup. Compile a notes page to stretch pricey passion fruit with mint soda: first strain half the seeds, keep some for looks, next sweeten lightly to keep its perfume, with garnish from [herbs you can buy]. Add that passion fruit aroma fades after mixing.
+Create a recipe card listing 150 g hulled strawberries, 30 ml strong cold coffee, 170 ml oat milk. Guide makers to hull after washing to limit waterlogging, then blend in bursts, avoid foam overflow, ruby, fragrant and jammy-sweet notes first, roasted bitterness and depth second. Rest briefly so flavours marry.
 
-### 702. Dragon Fruit Lime Cooler For Restaurant Staff
+### 688. Almond Slivers Sunflower Seed Shake
 
-On Sunday, I am hosting restaurant staff for a pre-service tasting and want a dragon fruit lime cooler. Plan a comparison table to give mild dragon fruit a lime backbone: blend pink flesh for dramatic colour; add mint to wake up the flavour, with a costing note for [number of servings]. Mention that dragon fruit alone tastes very mild.
+Give tips and a recipe using 160 ml sunflower seed milk, 1 tbsp almond slivers and 100 ml cold water, 4 ice cubes. Technique: soak, blend, strain hulls, blend in bursts, avoid foam overflow, protect mild, grey-cream and nutty notes while nutty crunch and richness develops. Keep a tasting spoon ready.
 
-### 703. School Teachers: Muskmelon Cooler Ideas
+### 689. Sunflower Seed Garam Masala Cream Blend
 
-A muskmelon cooler could lift a staff-room celebration for school teachers. Lay out a tips sheet to blend muskmelon into a fragrant summer cooler, covering how to chill melon before blending for thickness and add a salt pinch to sharpen sweetness, with a reduced-sugar version alongside. Close with this: melon juice separates if left standing.
+Plan a drink around 180 ml sunflower seed milk, 1/4 tsp garam masala and 100 ml cold water, 4 ice cubes, with ingredient list. Key step: soak, blend, strain hulls. Then blend silky, rest one minute, checking mild, grey-cream and nutty notes against warm, layered spice. Serve on a coaster, condensation expected.
 
-### 704. Alcohol-Free Papaya Lime Cooler For Clinic Staff
+### 690. Cardamom Sweet Corn Smoothie
 
-Next gathering, for clinic front-desk staff, a papaya lime cooler feels festive and alcohol-free. Develop a serving plan to brighten papaya with lime and mint with steps to use fully ripe papaya for sweetness, then strain if the texture feels heavy, as one large jug plus a single-glass version. Remember: lime rescues papaya from blandness.
+Present a recipe card: 120 ml cooked sweet corn milk, 1/4 tsp ground cardamom, 180 ml coconut milk. Method: blend cooked kernels, strain skins, then blend smooth, sieve if gritty, chill; aim for milky, golden and buttery-sweet notes lifted by warm floral depth. Pour over fresh ice, not crushed.
 
-### 705. Anjeer Milk Cooler: Content Creators Version
+### 691. Sweet Potato Sesame Seeds Smoothie
 
-In the evening, when content creators gather for a photo shoot break, an anjeer milk cooler keeps everyone included. Prepare a shopping list to soak dried figs into a rich milk cooler: blend soaked figs with chilled milk; top with chopped nuts if guests allow, for [number of guests]. Note that fig seeds add a pleasant crunch.
+Write a batch recipe using 120 g cooked sweet potato puree, 1 tsp toasted sesame seeds and 170 ml soy milk. Guide makers to bake whole, scoop soft flesh, then blend smooth, sieve if gritty, chill, starchy, caramel-sweet and orange notes first, toasty, bitter-edged nuttiness second. Blend only until just combined.
 
-### 706. Fresh Badam Milk Cooler For Charity Volunteers
+### 692. Tamarillo Kewda Water Milk Cooler
 
-Badam milk cooler is my pick for a charity drive with donation volunteers. Arrange a batch template to make almond milk cooler with saffron: first soak and peel almonds for smoothness, next warm spices gently, then chill fully, within [budget per glass]. Keep in mind: saffron colour deepens while resting.
+Build a recipe from 120 g blanched tamarillo pulp, 1/2 tsp kewda water and 170 ml oat milk. Method: blanch, peel bitter skin away, then blend smooth, sieve if gritty, chill; aim for tomato-tart, ruby and savoury-sweet notes lifted by screwpine floral perfume. Give jug quantities for eight guests and a single-glass version.
 
-### 707. Thandai Style Cooler Guide For Diwali Party
+### 693. Tamarillo with Palm Sugar Cream Blend
 
-For once, I want a thandai style cooler that suits festival guests at a Diwali party. Offer a flavour outline to grind thandai spices into a festive milk cooler: soak nuts and seeds before grinding; strain for a smooth, elegant sip, made ahead for [serving time]. One caution: rose and pepper should stay in balance.
+Write method notes for 140 g blanched tamarillo pulp, 2 tsp palm sugar and 170 ml oat milk. In order: blanch, peel bitter skin away, blend silky, rest one minute, taste, adjust so smoky caramel sweetness never dominates. Describe chilling without dilution: frozen cubes, cold bases, frosted glasses.
 
-### 708. Sangeet Evening Special: Kesar Pista Milk Cooler
+### 694. Tangerine with Saffron Smoothie
 
-Serving a kesar pista milk cooler at a sangeet evening would please wedding guests. Sketch a prep schedule to infuse milk with saffron and pistachio, covering how to bloom saffron in warm milk first and garnish with slivered pista on top, without any caffeine at all. Worth knowing: pista garnish softens if added early.
+Plan a drink around 130 ml tangerine juice, 8 saffron strands and 180 ml coconut milk, with ingredient list. Explain how to strain seeds, keep some pulp, then blend in bursts, avoid foam overflow, keeping nectar-sweet, tangy and aromatic notes foremost, golden colour and hay-like aroma behind. Chill fruit before blending it.
 
-### 709. Easy Masala Soda For Kids Birthday
+### 695. Walnut Date Syrup Cream Blend
 
-Think masala soda, made fresh for young children at a kids birthday party. Put together a costing budget to build masala soda with a proper spice kick with steps to mix spice powder into lemon juice first, then pour soda fast for maximum fizz, with quantities in both ml and cups. Final line: spice powder clumps in plain soda.
+Give clear steps for combining 200 ml soaked walnut milk with 2 tsp date syrup, finished with 90 ml chilled water. Method: soak, rinse to reduce bitterness, then blend in bursts, avoid foam overflow; aim for earthy, tannic and creamy notes lifted by dark, fruity sweetness. Use a wide glass for aroma.
 
-### 710. Nimbu Soda Variations For Jain Family Dinner
+### 696. Nutmeg Walnut Cream Blend
 
-After the meal, a Jain family dinner calls for a nimbu soda variations that a Jain family will love. Frame a presentation guide to vary nimbu soda with herbs and spices, showing ways to try mint, cumin or black salt twists and keep lemon juice fresh, never bottled, extra fizzy, poured at the table. Plainly: bottled lemon tastes noticeably flat.
+Write a small-batch recipe from 160 ml soaked walnut milk, a grating of nutmeg and 90 ml chilled water. Method: soak, rinse to reduce bitterness, then blend smooth, sieve if gritty, chill; aim for earthy, tannic and creamy notes lifted by warm, sweet spice. Include allergen labelling and blender cleaning between different drinks.
 
-### 711. Office Lunch: Herb Infused Syrup Ideas
+### 697. Sage Water Chestnut Shake
 
-Before guests arrive, an office team deserve something special at an office lunch, starting with a herb infused syrup. Map out a variation list to infuse syrup with herbs for instant flavour: steep herbs off heat to avoid bitterness; strain and refrigerate in labelled bottles, for [number of guests]. Add that infused syrups spoil faster than plain.
+Prepare a recipe outline with 120 g water chestnut pulp, 3 sage leaves, 170 ml oat milk. Guide makers to peel dark skins, rinse well, then blend smooth, sieve if gritty, chill, crisp, milky and faintly sweet notes first, a savoury, soft bitterness second. Avoid overfilling; leave headroom.
 
-### 712. Alcohol-Free Fruit Puree Ice Cube For Cafe Weekend Menu
+### 698. Water Chestnut with Sesame Seeds Milk Cooler
 
-In the garden, picture a weekend cafe menu: cafe customers, good food, and a fruit puree ice cube. Draft a storage notes to freeze fruit puree into flavour cubes: freeze puree in silicone trays overnight; drop cubes into soda for gradual flavour, with ice from [ice you have at home]. Mention that puree cubes melt slower than juice.
+Give clear steps for combining 140 g water chestnut pulp with 1 tsp toasted sesame seeds, finished with 170 ml oat milk. Technique: peel dark skins, rinse well, blend silky, rest one minute, protect crisp, milky and faintly sweet notes while toasty, bitter-edged nuttiness develops. Strain into a cold, dry glass.
 
-### 713. Gentle Herb Muddling Guide: Parents At Home Version
 
-A good gentle herb muddling guide can anchor a relaxed family lunch for my parents. Write a garnish ideas list to muddle herbs without shredding them bitter, covering how to press and twist rather than pounding and add herbs before ice for better contact, in under 15 minutes. Close with this: shredded mint turns drinks murky.
+## Curd lassi and chaas drinks (new)
 
-### 714. Fresh Shaking Versus Stirring Guide For Elderly Neighbours
+### 699. Amla Black Salt Curd Cooler
 
-Plan a shaking versus stirring guide for elderly neighbours at an evening visit. Design a tasting notes page to choose shaking or stirring for each drink with steps to shake citrus drinks for aeration, then stir delicate layered drinks gently, using only [equipment you already own]. Remember: shaking soda drinks kills their fizz.
+Give tips and a recipe using 100 ml amla juice, 1/4 tsp black salt and 180 g curd, 70 ml chilled water. Show how to grate, squeeze, dilute well, then churn, add acidic fruit last, serve without dulling sour, bitter and astringent notes or a sulphurous, tangy savouriness. Serve immediately for brightest colour.
 
-### 715. Glass Rimming Guide Guide For Small Shop Owners
+### 700. Apple Lemon Peel Lassi
 
-Fresh glass rimming guide, colourful and alcohol-free, suits small shop owners at a staff refreshment break. Assemble a party menu to rim glasses with salt, sugar or spice, showing ways to moisten rims with a citrus wedge and dip and twist on a flat plate, with an allergy-friendly swap included. Note that wet rims drip and look messy.
+Write preparation notes for 130 g crisp apple flesh with 1 strip of lemon peel, combined with 180 g curd, 70 ml chilled water. Working method: core, add citrus to slow browning; whisk frothy, serve at once, preserving bright, tannic and orchard-fresh freshness, sharp citrus oil finishing. Wipe glass rims before serving.
 
-### 716. First-Time Hosts Special: Dehydrated Citrus Garnish
+### 701. Hibiscus Apricot Lassi
 
-This weekend, with first-time hosts coming for a housewarming dinner, try a dehydrated citrus garnish. Work out a quick guide to dry citrus wheels for elegant garnish: first slice thinly and dry on low heat, next store wheels airtight away from moisture, using frozen fruit when fresh is unavailable. Keep in mind: thick slices stay leathery, not crisp.
+Write a batch recipe using 90 g ripe apricot flesh, 1 tbsp dried hibiscus calyces and 170 g curd, 80 ml cold water. In order: halve, remove stones, keep skins, churn, add acidic fruit last, serve, taste, adjust so tartness and crimson colour never dominates. Use clean scoops for ice always.
 
-### 717. Easy Cafe Mocktail Costing Guide For College Students
+### 702. Ash Gourd Sorrel Curd Cooler
 
-The cafe mocktail costing guide I have in mind fits college students at a hostel celebration. Compose a prep checklist to cost a mocktail menu for a small cafe: price garnish and ice, not only juice; track wastage from fresh fruit daily, as a still version without soda. One caution: cheap-looking drinks still carry labour cost.
+Write method notes for 90 ml ash gourd juice, 4 shredded sorrel leaves and 180 g curd, 70 ml chilled water. In order: peel, remove spongy seed core, whisk smooth, chill, whisk again, taste, adjust so a lemony green tang never dominates. Explain a Jain option without root vegetables or honey, balanced for everyone.
 
-### 718. Fresh Juice Storage Guide For Remote Workers
+### 703. Avocado Coriander Leaf Lassi
 
-Outdoors, guests like remote workers notice a thoughtful fresh juice storage guide at a work-from-home afternoon. Build a serving steps list to store fresh juice safely for service: fill bottles to the brim to limit air; label every bottle with time made, for [number of guests]. Worth knowing: fresh juice flavour drops within a day.
+Formulate a recipe with 130 g ripe avocado flesh, 2 tbsp chopped coriander leaves, 180 g curd, 70 ml chilled water. Method: use just-ripe fruit, avoid brown strings, then churn, add acidic fruit last, serve; aim for buttery, pale-green and mild notes lifted by a bright green freshness. Strain into a cold, dry glass.
 
-### 719. Family Sunday: Ice Hygiene Guide Ideas
+### 704. Bajra with Orange Peel Curd Cooler
 
-In summer, start a Sunday gathering with an ice hygiene guide for the whole family. Create a flavour comparison to keep drink ice clean and safe with steps to use a scoop, never hands or glasses, then store ice away from raw food, for serving outdoors in [your city] heat. Final line: ice is food and needs the same care.
+Write a recipe using 120 ml cooked bajra porridge base, 1 strip of orange peel and 180 g curd, 70 ml chilled water. Technique: cook thoroughly, whisk smooth, whisk frothy, serve at once, protect robust, grey and earthy notes while bright citrus oil develops. Pour in two stages for layers.
 
-### 720. Alcohol-Free Allergy Labelling Guide For Coaching Students
+### 705. Banana Chaat Masala Lassi
 
-A chilled allergy labelling guide belongs at a study break with coaching-centre students. Shape a hosting plan to label drinks for common allergies clearly, showing ways to list nuts, dairy and seeds on menus and keep separate blenders where possible, for [number of guests]. Plainly: hidden nut garnish is a real risk.
+Compose a recipe around 100 g ripe banana flesh, 1/2 tsp chaat masala and 170 g curd, 80 ml cold water. Guide makers to use speckled fruit for full flavour, then churn, add acidic fruit last, serve, creamy, mellow and naturally sweet notes first, tangy, funky spice second. Top up only after tasting first.
 
-### 721. Reduced Sugar Drink Menu: Train Travellers Version
+### 706. Beetroot with Asafoetida Chaas
 
-Before dinner, for a long train journey, travellers would enjoy a reduced sugar drink menu. Compile a recipe notes to build a reduced-sugar menu guests enjoy: first offer half-sweet versions of bestsellers, next use acidity and herbs for interest, with a Jain-friendly option, no onion, garlic or honey. Add that removing sugar exposes weak fruit flavour.
+Draft a recipe built on 90 ml cooked beetroot juice, a tiny pinch of asafoetida and 170 g curd, 80 ml cold water. First roast or boil, peel after cooking; next whisk frothy, serve at once until earthy, magenta and sweet base balances with savoury depth without onion or garlic. Avoid overfilling; leave headroom.
 
-### 722. Fresh Homemade Electrolyte Cooler For Teen Birthday
+### 707. Sorrel Black Grape Lassi
 
-On Sunday, make a birthday at home memorable for parents of teenagers with a homemade electrolyte cooler. Plan a recipe card to mix salt, citrus and coconut water coolers: keep salt modest and taste carefully; serve after outdoor activity in heat, with leftover storage notes included. Mention that very salty drinks discourage drinking enough.
+Give tips and a recipe using 120 ml black grape juice, 4 shredded sorrel leaves and 170 g curd, 80 ml cold water. Key step: crush, strain, chill for clarity. Then whisk frothy, serve at once, checking dark, musky and tannic notes against a lemony green tang. Keep soda unopened until serving.
 
-### 723. Fasting Day Drink Guide For Freelancer Social
+### 708. Blackberry with Tarragon Lassi
 
-Fasting day drink says welcome to freelancers at a co-working social. Lay out a checklist to plan drinks for guests observing a fast, covering how to ask each guest what their fast allows and keep options simple and clearly labelled, with a photo-ready presentation finish. Close with this: fasting rules differ between families.
+Devise a drink recipe using 120 g blackberries, 1 tsp chopped tarragon and 170 g curd, 80 ml cold water. Key step: sieve seeds for a smoother drink. Then churn, add acidic fruit last, serve, checking dark, deep-dark and seedy notes against a delicate anise finish. Use a wide glass for aroma.
 
-### 724. Workshop Guests Special: Celebration Drink for Expectant Guests
+### 709. Red Chilli Blood Orange Curd Cooler
 
-Next gathering, at a confidence-building workshop, a celebration drink for expectant guests gives job seekers a real choice. Develop a menu list to make expectant guests feel fully included with steps to use pasteurised juices and washed fruit, then avoid raw sprouted garnishes entirely, with fruit from [your local market]. Remember: always ask about personal preferences first.
+Set out steps for 110 ml blood orange juice with a pinch of red chilli flakes, plus 180 g curd, 70 ml chilled water. Roll fruit, strain pips out; then whisk frothy, serve at once. Keep crimson, berry-tart and bright notes clear, a direct, dry heat at finish. Use a wide glass for aroma.
 
-### 725. Easy Gentle Low-acid Cooler For Society Volunteers
+### 710. Blueberry with Black Pepper Curd Cooler
 
-Serve a gentle low-acid cooler to housing society volunteers at a community meeting. Prepare a step guide to soften acidity for elderly guests, showing ways to choose melon, coconut and milk bases and serve smaller glasses, refilled often, in [glass size you own] glasses. Note that very cold drinks can bother sensitive teeth.
+Describe a recipe using 120 g blueberries, 1/4 tsp cracked black pepper and 170 g curd, 80 ml cold water. Show how to crush lightly for colour without bitterness, then whisk frothy, serve at once without dulling dusky, mild and skin-tannic notes or a slow, dry heat. Add ice only at the table.
 
-### 726. Easy Mango Mint Cooler For Restaurant Staff
+### 711. Bottle Gourd with Raw Mango Powder Curd Cooler
 
-Serving a mango mint cooler at a pre-service tasting would please restaurant staff. Lay out a storage notes to pair Alphonso-style mango with fresh mint: blend mango pulp until completely smooth; fold in mint at the end, not blended, at a mild spice level for everyone. Final line: mango pulp thickness changes dilution needs.
+Present a recipe card: 90 ml bottle gourd juice, 1/2 tsp raw mango powder, 180 g curd, 70 ml chilled water. Explain how to taste first, discard bitter gourd, then whisk smooth, chill, whisk again, keeping pale, mild and watery notes foremost, dry, fruity tartness behind. Wipe glass rims before serving.
 
-### 727. Guava and Chilli Cooler For School Teachers
+### 712. Butterfly Pea Tea Cinnamon Chaas
 
-Think guava and chilli cooler, made fresh for school teachers at a staff-room celebration. Develop a garnish ideas list to add gentle chilli warmth to guava juice, covering how to rim glasses with chilli salt lightly and keep a plain rim option for mild palates, within [budget per glass]. Plainly: chilli heat builds sip after sip.
+Share a guide using 90 ml butterfly pea infusion, 1/2 tsp ground cinnamon and 180 g curd, 70 ml chilled water. Explain how to steep flowers, add citrus last, then churn, add acidic fruit last, serve, keeping indigo, mild and colour-changing notes foremost, sweet woody warmth behind. Present on a small tray with napkin.
 
-### 728. Clinic Staff: Lychee Rose Cooler Ideas
+### 713. Asafoetida Butternut Squash Curd Cooler
 
-Before guests arrive, a busy clinic day calls for a lychee rose cooler that clinic front-desk staff will love. Prepare a tasting notes page to match delicate lychee with a whisper of rose: use lychee syrup sparingly for sweetness; float one whole lychee as garnish, for [number of guests]. Add that rose overpowers lychee very easily.
+Prepare a recipe outline with 130 g roasted butternut puree, a tiny pinch of asafoetida, 180 g curd, 70 ml chilled water. Method: roast, scoop flesh from skin, then whisk smooth, chill, whisk again; aim for nutty, amber and silky notes lifted by savoury depth without onion or garlic. Keep a tasting spoon ready.
 
-### 729. Alcohol-Free Pomegranate Mint Sparkler For Content Creators
+### 714. Cantaloupe Roasted Cumin Lassi
 
-In the garden, content creators deserve something special at a photo shoot break, starting with a pomegranate mint sparkler. Arrange a party menu to turn pomegranate juice into a jewel-red sparkler, showing ways to press seeds gently to avoid bitter pith and add mint sprigs without crushing them, without any caffeine at all. Mention that pomegranate stains clothes and counters.
+Write method notes for 120 g cantaloupe flesh, 1/2 tsp roasted cumin powder and 170 g curd, 80 ml cold water. Method: scoop seed cavity clean first, then churn, add acidic fruit last, serve; aim for salmon-orange, musky and sweet notes lifted by smoky, earthy savouriness. Use clean scoops for ice always.
 
-### 730. Kiwi Cucumber Cooler: Charity Volunteers Version
+### 715. Red Chilli Cape Gooseberry Curd Cooler
 
-At the cafe, picture a charity drive: donation volunteers, good food, and a kiwi cucumber cooler. Offer a quick guide to blend kiwi tartness with cool cucumber: first peel kiwi fully to avoid fuzzy bits, next strain tiny seeds if texture bothers guests, with quantities in both ml and cups. Close with this: kiwi enzymes can thin dairy drinks.
+Formulate a recipe with 110 g cape gooseberries, a pinch of red chilli flakes, 170 g curd, 80 ml cold water. Key step: remove papery husks, wash sticky fruit. Then whisk frothy, serve at once, checking golden, tomato-tart and tangy notes against a direct, dry heat. Rest two minutes before serving.
 
-### 731. Fresh Peach and Herb Cooler For Diwali Party
+### 716. Carrot with Roasted Cumin Curd Cooler
 
-A good peach and herb cooler can anchor a Diwali party for festival guests. Sketch a prep checklist to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, extra fizzy, poured at the table. Remember: underripe peaches taste flat and sour.
+Present a recipe card: 100 ml carrot juice, 1/2 tsp roasted cumin powder, 170 g curd, 80 ml cold water. Guide makers to scrub, trim tops, juice fresh, then churn, add acidic fruit last, serve, orange, earthy-sweet and bright notes first, smoky, earthy savouriness second. Serve with a long spoon.
 
-### 732. Hibiscus Berry Cooler Guide For Sangeet Evening
+### 717. Red Chilli Celery Chaas
 
-Plan a hibiscus berry cooler for wedding guests at a sangeet evening. Put together a serving steps list to brew hibiscus into a tart ruby cooler, covering how to steep dried flowers off the boil and sweeten after straining, tasting as you go, with a seasonal fruit swap included. Note that hibiscus tartness surprises first-time drinkers.
+Describe a recipe using 120 ml celery juice, a pinch of red chilli flakes and 180 g curd, 70 ml chilled water. Key step: wash stalks, strain stringy fibres. Then churn, add acidic fruit last, serve, checking salty-green, fibrous and fresh notes against a direct, dry heat. Rest briefly so flavours marry.
 
-### 733. Kids Birthday Special: Tamarind and Date Cooler
+### 718. Lemon Juice Chamomile Tea Curd Cooler
 
-Fresh tamarind and date cooler, colourful and alcohol-free, suits young children at a kids birthday party. Frame a flavour comparison to sweeten tamarind naturally with dates with steps to soak dates until they blend smoothly, then strain fibres for a silky finish, with ice from [ice you have at home]. Keep in mind: date sweetness deepens as it chills.
+Prepare notes and a recipe: 130 ml chamomile flower infusion, 15 ml lemon juice, 170 g curd, 80 ml cold water. Explain how to steep covered, avoid over-steeping, then whisk smooth, chill, whisk again, keeping apple-scented, golden and soft notes foremost, clean, bright acidity behind. Rest briefly so flavours marry.
 
-### 734. Easy Bel Sherbet For Jain Family Dinner
+### 719. Cherry with Smoked Salt Lassi
 
-At home, with a Jain family coming for a Jain family dinner, try a bel sherbet. Map out a hosting plan to make bel sherbet with its earthy sweetness, showing ways to scoop pulp away from seeds carefully and strain twice for a smooth sherbet, in under 15 minutes. One caution: bel pulp thickens quickly in the fridge.
+Give clear steps for combining 90 g pitted cherries with 1/4 tsp smoked salt, finished with 180 g curd, 70 ml chilled water. Technique: pit carefully, check for stray stones, whisk smooth, chill, whisk again, protect glossy, sweet-tart and deep-red notes while a gentle smoky edge develops. Use a small glass; flavour is concentrated.
 
-### 735. Khus Cooler For Office Lunch
+### 720. Coconut Flesh Celery Salt Curd Cooler
 
-The khus cooler I have in mind fits an office team at an office lunch. Draft a recipe notes to use khus syrup for a green summer cooler: first dilute syrup well so perfume stays gentle, next serve over plenty of crushed ice, using only [equipment you already own]. Worth knowing: khus syrup is intensely sweet.
+Build a recipe from 100 g tender coconut flesh, 1/4 tsp celery salt and 180 g curd, 70 ml chilled water. Key step: scoop soft malai, blend smooth. Then churn, add acidic fruit last, serve, checking silky, white and mildly sweet notes against savoury, vegetal saltiness. Pour in two stages for layers.
 
-### 736. Cafe Weekend Menu: Sattu Cooler Ideas
+### 721. Cucumber Red Chilli Chaas
 
-In summer, guests like cafe customers notice a thoughtful sattu cooler at a weekend cafe menu. Write a recipe card to whisk roasted gram sattu into a filling cooler: add lemon and roasted cumin for brightness; offer a Jain version with no onion, with an allergy-friendly swap included. Final line: sattu settles, so stir before serving.
+Give a step-by-step recipe starting with 90 ml cucumber juice, a pinch of red chilli flakes and 180 g curd, 70 ml chilled water. Technique: peel bitter skins, strain seeds, churn, add acidic fruit last, serve, protect cool, green and watery-crisp notes while a direct, dry heat develops. Rest two minutes before serving.
 
-### 737. Alcohol-Free Sol Kadhi Style Cooler For Parents At Home
+### 722. Curry Leaf Lime Juice Curd Cooler
 
-After lunch, start a relaxed family lunch with a sol kadhi style cooler for my parents. Design a checklist to blend coconut milk with kokum for sol kadhi style, covering how to keep it Jain-friendly with no garlic and serve chilled in small glasses, using frozen fruit when fresh is unavailable. Plainly: coconut milk splits if boiled hard.
+Write method notes for 130 ml curry leaf infusion, 15 ml lime juice and 180 g curd, 70 ml chilled water. Guide makers to bruise leaves, avoid boiling hard, then whisk smooth, chill, whisk again, citrusy, nutty and aromatic notes first, green, zesty acidity second. Give allergen labelling wording and a texture-safe substitute option.
 
-### 738. Tomato Basil Cooler: Elderly Neighbours Version
+### 723. Fennel Bulb Dill Curd Cooler
 
-A chilled tomato basil cooler belongs at an evening visit with elderly neighbours. Assemble a menu list to make a savoury tomato cooler without onion with steps to use ripe tomatoes and a celery-salt pinch, then add basil oil drops on top, as a still version without soda. Add that underripe tomatoes taste thin and sharp.
+Draft menu notes using 100 ml fennel bulb juice, 1 tsp chopped dill fronds and 170 g curd, 80 ml cold water. Trim fronds, juice bulb fresh; then whisk smooth, chill, whisk again. Keep anise-sweet, pale and crisp notes clear, a fresh feathery note at finish. Wipe glass rims before serving.
 
-### 739. Fresh Beetroot Apple Cooler For Small Shop Owners
+### 724. Fig with Pink Salt Curd Cooler
 
-On Sunday, for a staff refreshment break, small shop owners would enjoy a beetroot apple cooler. Work out a step guide to balance earthy beetroot with sweet apple, showing ways to juice apple last to slow browning and add lemon to keep the colour bright, with sweetness adjusted to [guest preference]. Mention that beetroot colour stains hands and boards.
+Set out steps for 110 g ripe fig pulp with 1/4 tsp pink salt, plus 180 g curd, 70 ml chilled water. Trim stems, use soft ripe fruit; then churn, add acidic fruit last, serve. Keep jammy, seedy and nectar-sweet notes clear, clean mineral saltiness at finish. Stir once, then leave layers undisturbed.
 
-### 740. Green Herb Cooler Guide For First-Time Hosts
+### 725. Golden Kiwi with Lemongrass Curd Cooler
 
-This time, make a housewarming dinner memorable for first-time hosts with a green herb cooler. Compose a notes page to blend coriander and mint into a green cooler: first blanch herbs briefly to lock colour, next strain for guests who dislike bits, for serving outdoors in [your city] heat. Close with this: herb drinks darken within hours.
+Outline a recipe: 120 g golden kiwi flesh, 1 bruised lemongrass stalk, 170 g curd, 80 ml cold water. Show how to peel, chill, blend briefly, then churn, add acidic fruit last, serve without dulling sunny, sweeter and less tart notes or a citrus-grass aroma. Serve in a chilled tall glass.
 
-### 741. College Students Special: Banana Date Shake
+### 726. Makrut Lime Leaf Grapefruit Lassi
 
-Banana date shake says welcome to college students at a hostel celebration. Build a comparison table to sweeten a banana shake only with dates: freeze banana pieces for thickness; blend dates with warm milk first, for [number of guests]. Remember: overripe banana dominates every other flavour.
+Prepare a recipe outline with 120 ml grapefruit juice, 2 torn makrut lime leaves, 170 g curd, 80 ml cold water. First segment, remove bitter membranes; next churn, add acidic fruit last, serve until bitter-bright, pale and bracing base balances with an intense lime perfume. Include allergen labelling and blender cleaning between different drinks.
 
-### 742. Easy Chikoo Shake For Remote Workers
+### 727. Green Apple with Star Anise Lassi
 
-In the evening, at a work-from-home afternoon, a chikoo shake gives remote workers a real choice. Create a tips sheet to turn chikoo into a caramel-like shake, covering how to remove every seed before blending and chill the fruit for a thicker shake, with a Jain-friendly option, no onion, garlic or honey. Note that chikoo sweetness needs no extra sugar.
+Describe a recipe using 130 g green apple flesh, 1 whole star anise and 180 g curd, 70 ml chilled water. Method: core, keep skin for colour, then whisk frothy, serve at once; aim for sharp, green and mouth-watering notes lifted by sweet liquorice-like perfume. Explain changing supporting dose for under-ripe or over-ripe mains.
 
-### 743. Sitaphal Shake For Family Sunday
+### 728. Green Grape with Tarragon Lassi
 
-Serve a sitaphal shake to the whole family at a Sunday gathering. Shape a serving plan to deseed sitaphal for a creamy shake with steps to press pulp through a sieve patiently, then keep added milk minimal for richness, with leftover storage notes included. Keep in mind: sitaphal seeds must never be blended.
+Create a serving recipe from 130 ml green grape juice, 1 tsp chopped tarragon and 180 g curd, 70 ml chilled water. In order: crush, strain skins and seeds, whisk frothy, serve at once, taste, adjust so a delicate anise finish never dominates. Serve on a coaster, condensation expected.
 
-### 744. Coaching Students: Tender Coconut Lime Cooler Ideas
+### 729. Kokum Extract Guava Lassi
 
-Seasonal tender coconut lime cooler, simple and fresh, works for coaching-centre students at a study break. Compile a shopping list to lift tender coconut water with lime, showing ways to scrape soft malai into ribbons and serve in the shell when possible, with a photo-ready presentation finish. One caution: coconut water sours quickly once opened.
+Write a recipe plan using 120 g ripe guava pulp, 20 ml kokum extract and 170 g curd, 80 ml cold water. Key step: blend then sieve out hard seeds. Then whisk smooth, chill, whisk again, checking pink, grainy and guava-perfumed notes against ruby sourness. Stir once, then leave layers undisturbed.
 
-### 745. Alcohol-Free Sugarcane Mint Cooler For Train Travellers
+### 730. Jackfruit Sesame Seeds Lassi
 
-This season, I am hosting travellers for a long train journey and want a sugarcane mint cooler. Plan a batch template to freshen sugarcane juice with mint and lime: first strain juice immediately after extraction, next drink it fresh rather than storing, with fruit from [your local market]. Worth knowing: sugarcane juice ferments within hours.
+Draft menu notes using 110 g ripe jackfruit pulp, 1 tsp toasted sesame seeds and 180 g curd, 70 ml chilled water. Method: separate bulbs and remove every seed, then whisk frothy, serve at once; aim for golden, nectar-sweet and faintly banana-like notes lifted by toasty, bitter-edged nuttiness. Stir once, then leave layers undisturbed.
 
-### 746. Grape Mint Cooler: Teen Birthday Version
+### 731. Jamun with Rosemary Lassi
 
-A grape mint cooler could lift a birthday at home for parents of teenagers. Lay out a flavour outline to press black grapes into a mint cooler: crush grapes without breaking bitter seeds; chill deeply for a deep ruby colour, in [glass size you own] glasses. Final line: grape skins add pleasant tannin-like grip.
+Create a recipe card listing 130 g jamun pulp, 1 short rosemary sprig, 170 g curd, 80 ml cold water. Explain how to deseed, salt lightly to tame pucker, then churn, add acidic fruit last, serve, keeping purple, astringent and tart notes foremost, a piney aromatic thread behind. Keep a tasting spoon ready.
 
-### 747. Fresh Plum Cooler For Freelancer Social
+### 732. Jowar Garam Masala Curd Cooler
 
-After the meal, for freelancers, a plum cooler feels festive and alcohol-free. Develop a prep schedule to cook plums into a tart-sweet cooler base, covering how to simmer until skins release colour and strain and chill the base overnight, with garnish from [herbs you can buy]. Plainly: plum tartness varies by ripeness.
+Write method notes for 120 ml cooked jowar porridge base, 1/4 tsp garam masala and 170 g curd, 80 ml cold water. Guide makers to cook slurry, whisk out lumps, then churn, add acidic fruit last, serve, mild, pale and hearty notes first, warm, layered spice second. Chill glasses before pouring.
 
-### 748. Pear Vanilla Cooler Guide For Workshop Guests
+### 733. Kale with Smoked Salt Curd Cooler
 
-Before guests arrive, when job seekers gather for a confidence-building workshop, a pear vanilla cooler keeps everyone included. Prepare a costing budget to pair soft pear with gentle vanilla with steps to poach firm pears until just tender, then use vanilla sparingly so pear leads, with a costing note for [number of servings]. Add that pear browns fast once cut.
+Prepare notes and a recipe: 130 ml kale leaf juice, 1/4 tsp smoked salt, 180 g curd, 70 ml chilled water. Guide makers to strip tough stems, massage leaves, then whisk frothy, serve at once, bitter-green, sturdy and mineral notes first, a gentle smoky edge second. Use clean scoops for ice always.
 
-### 749. Society Volunteers Special: Apple Cinnamon Cooler
+### 734. Lime Peel Kiwi Curd Cooler
 
-Apple cinnamon cooler is my pick for a community meeting with housing society volunteers. Arrange a presentation guide to spice apple juice with warm cinnamon, showing ways to simmer a cinnamon stick, then remove it and serve chilled with an apple fan garnish, with a reduced-sugar version alongside. Mention that ground cinnamon turns gritty in cold drinks.
+Give a guide to combining 90 g peeled kiwi flesh, 1 strip of lime peel and 180 g curd, 70 ml chilled water. Working method: peel thinly, serve curd versions immediately; churn, add acidic fruit last, serve, preserving emerald, tangy and seedy-crisp freshness, green citrus oil finishing. Add ice only at the table.
 
-### 750. Easy Cranberry Orange Sparkler For Seller Meetup
+### 735. Kokum Ginger Lassi
 
-At the cafe, I want a cranberry orange sparkler that suits online sellers at a seller meetup. Offer a variation list to sharpen orange juice with cranberry tartness: first layer cranberry over orange for colour, next top with soda for a festive sparkle, as one large jug plus a single-glass version. Close with this: cranberry juice blends are often pre-sweetened.
+Share a guide using 110 ml kokum extract, 1 tsp grated fresh ginger and 180 g curd, 70 ml chilled water. In order: soak dried rinds, strain well, whisk frothy, serve at once, taste, adjust so bright, warming heat never dominates. Include small-kitchen equipment alternatives: whisk, sieve or basic blender.
 
-### 751. Passion Fruit Mint Cooler For Restaurant Staff
+### 736. Lemon with Coriander Leaf Lassi
 
-Serving a passion fruit mint cooler at a pre-service tasting would please restaurant staff. Sketch a storage notes to stretch pricey passion fruit with mint soda: strain half the seeds, keep some for looks; sweeten lightly to keep its perfume, at a mild spice level for everyone. Remember: passion fruit aroma fades after mixing.
+Share a guide using 110 ml lemon juice, 2 tbsp chopped coriander leaves and 180 g curd, 70 ml chilled water. First roll, squeeze, strain seeds; next whisk frothy, serve at once until sharp, clean and mouth-puckering base balances with a bright green freshness. Stir once, then leave layers undisturbed.
 
-### 752. School Teachers: Dragon Fruit Lime Cooler Ideas
+### 737. Lime Parsley Lassi
 
-Think dragon fruit lime cooler, made fresh for school teachers at a staff-room celebration. Put together a garnish ideas list to give mild dragon fruit a lime backbone, covering how to blend pink flesh for dramatic colour and add mint to wake up the flavour, within [budget per glass]. Note that dragon fruit alone tastes very mild.
+Write a batch recipe using 110 ml lime juice, 2 tbsp chopped parsley and 180 g curd, 70 ml chilled water. Zest before juicing for garnish; then churn, add acidic fruit last, serve. Keep green, zesty and sharper than lemon notes clear, a clean grassy note at finish. Garnish simply and serve at once.
 
-### 753. Alcohol-Free Muskmelon Cooler For Clinic Staff
+### 738. Mandarin Coriander Seed Lassi
 
-This weekend, a busy clinic day calls for a muskmelon cooler that clinic front-desk staff will love. Frame a tasting notes page to blend muskmelon into a fragrant summer cooler: chill melon before blending for thickness; add a salt pinch to sharpen sweetness, for [number of guests]. Keep in mind: melon juice separates if left standing.
+Prepare notes and a recipe: 90 ml mandarin juice, 1/2 tsp crushed coriander seeds, 180 g curd, 70 ml chilled water. Working method: remove pith to avoid bitterness; whisk smooth, chill, whisk again, preserving easy-sweet, fragrant and mild freshness, citrusy, warm spice finishing. Give a Jain variation without onion or garlic, keeping flavour complete.
 
-### 754. Papaya Lime Cooler: Content Creators Version
+### 739. Mango with Tamarind Paste Curd Cooler
 
-At home, content creators deserve something special at a photo shoot break, starting with a papaya lime cooler. Map out a party menu to brighten papaya with lime and mint, showing ways to use fully ripe papaya for sweetness and strain if the texture feels heavy, without any caffeine at all. One caution: lime rescues papaya from blandness.
+Write a recipe plan using 120 g ripe mango pulp, 1 tsp tamarind paste and 170 g curd, 80 ml cold water. Explain how to choose fragrant fruit, strain stringy fibres, then whisk smooth, chill, whisk again, keeping lush, saffron-coloured and nectar-sweet notes foremost, dark, sour depth behind. Use a wide glass for aroma.
 
-### 755. Fresh Anjeer Milk Cooler For Charity Volunteers
+### 740. Mango Turmeric Lassi
 
-Outdoors, picture a charity drive: donation volunteers, good food, and an anjeer milk cooler. Draft a quick guide to soak dried figs into a rich milk cooler: first blend soaked figs with chilled milk, next top with chopped nuts if guests allow, with quantities in both ml and cups. Worth knowing: fig seeds add a pleasant crunch.
+Formulate a recipe with 100 g ripe mango pulp, 1/4 tsp turmeric powder, 180 g curd, 70 ml chilled water. Method: choose fragrant fruit, strain stringy fibres, then churn, add acidic fruit last, serve; aim for lush, saffron-coloured and nectar-sweet notes lifted by earthy colour and warmth. Keep a tasting spoon ready.
 
-### 756. Badam Milk Cooler Guide For Diwali Party
+### 741. Mulberry Chaat Masala Lassi
 
-A good badam milk cooler can anchor a Diwali party for festival guests. Write a prep checklist to make almond milk cooler with saffron: soak and peel almonds for smoothness; warm spices gently, then chill fully, extra fizzy, poured at the table. Final line: saffron colour deepens while resting.
+Create a serving recipe from 110 g ripe mulberries, 1/2 tsp chaat masala and 170 g curd, 80 ml cold water. Explain how to handle gently, juice stains quickly, then whisk frothy, serve at once, keeping inky, soft and nectar-sweet notes foremost, tangy, funky spice behind. Avoid overfilling; leave headroom.
 
-### 757. Sangeet Evening Special: Thandai Style Cooler
+### 742. Sorrel Muskmelon Curd Cooler
 
-Plan a thandai style cooler for wedding guests at a sangeet evening. Design a serving steps list to grind thandai spices into a festive milk cooler, covering how to soak nuts and seeds before grinding and strain for a smooth, elegant sip, with a seasonal fruit swap included. Plainly: rose and pepper should stay in balance.
+Give a step-by-step recipe starting with 130 g muskmelon flesh, 4 shredded sorrel leaves and 170 g curd, 80 ml cold water. Key step: scoop seeds, use netted ripe melon. Then whisk frothy, serve at once, checking fragrant, orange and nectar-sweet notes against a lemony green tang. Chill fruit before blending it.
 
-### 758. Easy Kesar Pista Milk Cooler For Kids Birthday
+### 743. Smoked Salt Nectarine Curd Cooler
 
-Fresh kesar pista milk cooler, colourful and alcohol-free, suits young children at a kids birthday party. Assemble a flavour comparison to infuse milk with saffron and pistachio with steps to bloom saffron in warm milk first, then garnish with slivered pista on top, with ice from [ice you have at home]. Add that pista garnish softens if added early.
+Share a guide using 130 g nectarine flesh, 1/4 tsp smoked salt and 180 g curd, 70 ml chilled water. Key step: slice around stone, keep skin. Then whisk frothy, serve at once, checking smooth-skinned, bright and juicy notes against a gentle smoky edge. Include a Jain-friendly version using jaggery or dates, never honey.
 
-### 759. Masala Soda For Jain Family Dinner
+### 744. Orange Pink Salt Curd Cooler
 
-On Sunday, with a Jain family coming for a Jain family dinner, try a masala soda. Work out a hosting plan to build masala soda with a proper spice kick, showing ways to mix spice powder into lemon juice first and pour soda fast for maximum fizz, in under 15 minutes. Mention that spice powder clumps in plain soda.
+Give tips and a recipe using 90 ml orange juice, 1/4 tsp pink salt and 170 g curd, 80 ml cold water. Technique: strain pips, keep light pulp, churn, add acidic fruit last, serve, protect sunny, sweet and familiar notes while clean mineral saltiness develops. Add ice only at the table.
 
-### 760. Office Lunch: Nimbu Soda Variations Ideas
+### 745. Papaya with Green Chilli Curd Cooler
 
-The nimbu soda variations I have in mind fits an office team at an office lunch. Compose a recipe notes to vary nimbu soda with herbs and spices: first try mint, cumin or black salt twists, next keep lemon juice fresh, never bottled, using only [equipment you already own]. Close with this: bottled lemon tastes noticeably flat.
+Describe a recipe using 90 g ripe papaya flesh, 1 slit green chilli and 170 g curd, 80 ml cold water. Technique: remove seeds and pale inner membrane, whisk smooth, chill, whisk again, protect soft, musky and sunset-orange notes while a fresh green heat develops. Add ice only at the table.
 
-### 761. Alcohol-Free Herb Infused Syrup For Cafe Weekend Menu
+### 746. Thai Basil Passion Fruit Curd Cooler
 
-Next gathering, guests like cafe customers notice a thoughtful herb infused syrup at a weekend cafe menu. Build a recipe card to infuse syrup with herbs for instant flavour: steep herbs off heat to avoid bitterness; strain and refrigerate in labelled bottles, with an allergy-friendly swap included. Remember: infused syrups spoil faster than plain.
+Build a recipe from 90 g passion fruit pulp, 5 thai basil leaves and 170 g curd, 80 ml cold water. In order: scoop pulp, strain half the seeds, whisk frothy, serve at once, taste, adjust so an anise-herbal note never dominates. Include allergen labelling and blender cleaning between different drinks.
 
-### 762. Fruit Puree Ice Cube: Parents At Home Version
+### 747. Peach with Pink Salt Curd Cooler
 
-In the evening, start a relaxed family lunch with a fruit puree ice cube for my parents. Create a checklist to freeze fruit puree into flavour cubes, covering how to freeze puree in silicone trays overnight and drop cubes into soda for gradual flavour, using frozen fruit when fresh is unavailable. Note that puree cubes melt slower than juice.
+Draft menu notes using 100 g ripe peach flesh, 1/4 tsp pink salt and 180 g curd, 70 ml chilled water. First blanch to slip skins if fuzzy; next whisk frothy, serve at once until blushing, juicy and floral base balances with clean mineral saltiness. Serve with plain water alongside.
 
-### 763. Fresh Gentle Herb Muddling Guide For Elderly Neighbours
+### 748. Rosemary Pear Lassi
 
-A chilled gentle herb muddling guide belongs at an evening visit with elderly neighbours. Shape a menu list to muddle herbs without shredding them bitter with steps to press and twist rather than pounding, then add herbs before ice for better contact, as a still version without soda. Keep in mind: shredded mint turns drinks murky.
+Plan a drink around 110 g ripe pear flesh, 1 short rosemary sprig and 180 g curd, 70 ml chilled water, with ingredient list. Core fruit, blend before browning; then whisk smooth, chill, whisk again. Keep granular, mellow and fragrant notes clear, a piney aromatic thread at finish. Blend only until just combined.
 
-### 764. Shaking Versus Stirring Guide Guide For Small Shop Owners
+### 749. Pineapple with Thyme Curd Cooler
 
-For once, for a staff refreshment break, small shop owners would enjoy a shaking versus stirring guide. Compile a step guide to choose shaking or stirring for each drink, showing ways to shake citrus drinks for aeration and stir delicate layered drinks gently, with sweetness adjusted to [guest preference]. One caution: shaking soda drinks kills their fizz.
+Write a batch recipe using 120 g ripe pineapple chunks, 4 thyme sprigs and 170 g curd, 80 ml cold water. Explain how to cut away eyes and woody core, then whisk frothy, serve at once, keeping bright, fibrous and sharply sweet notes foremost, a gentle earthy perfume behind. Keep bases cold until pouring.
 
-### 765. First-Time Hosts Special: Glass Rimming Guide
+### 750. Plum Jaggery Lassi
 
-This season, make a housewarming dinner memorable for first-time hosts with a glass rimming guide. Plan a notes page to rim glasses with salt, sugar or spice: first moisten rims with a citrus wedge, next dip and twist on a flat plate, for serving outdoors in [your city] heat. Worth knowing: wet rims drip and look messy.
+Share a guide using 120 g ripe plum flesh, 2 tsp grated jaggery and 170 g curd, 80 ml cold water. Key step: remove stones, cook firm plums briefly. Then whisk frothy, serve at once, checking tart-skinned, juicy and purple notes against caramel-like sweetness. Rest briefly so flavours marry.
 
-### 766. Easy Dehydrated Citrus Garnish For College Students
+### 751. Pomegranate Black Salt Lassi
 
-Dehydrated citrus garnish says welcome to college students at a hostel celebration. Lay out a comparison table to dry citrus wheels for elegant garnish: slice thinly and dry on low heat; store wheels airtight away from moisture, for [number of guests]. Final line: thick slices stay leathery, not crisp.
+Outline a recipe: 120 ml pomegranate juice, 1/4 tsp black salt, 170 g curd, 80 ml cold water. First press arils gently, avoid bitter pith; next churn, add acidic fruit last, serve until ruby, tannic and jewel-bright base balances with a sulphurous, tangy savouriness. Keep soda unopened until serving.
 
-### 767. Cafe Mocktail Costing Guide For Remote Workers
+### 752. Pumpkin with Curry Leaf Curd Cooler
 
-After the meal, at a work-from-home afternoon, a cafe mocktail costing guide gives remote workers a real choice. Develop a tips sheet to cost a mocktail menu for a small cafe: price garnish and ice, not only juice; track wastage from fresh fruit daily, for [number of guests]. Plainly: cheap-looking drinks still carry labour cost.
+Write preparation notes for 100 g cooked pumpkin puree with 8 curry leaves, combined with 180 g curd, 70 ml chilled water. Key step: steam until soft, blend smooth. Then whisk smooth, chill, whisk again, checking orange, earthy and velvety notes against a nutty citrus aroma. Serve smaller portions for rich flavours.
 
-### 768. Family Sunday: Fresh Juice Storage Guide Ideas
+### 753. Ragi Garam Masala Lassi
 
-Serve a fresh juice storage guide to the whole family at a Sunday gathering. Prepare a serving plan to store fresh juice safely for service with steps to fill bottles to the brim to limit air, then label every bottle with time made, with leftover storage notes included. Add that fresh juice flavour drops within a day.
+Build a recipe from 110 ml cooked ragi porridge base, 1/4 tsp garam masala and 180 g curd, 70 ml chilled water. Guide makers to cook flour slurry until glossy, then whisk frothy, serve at once, earthy, brown and filling notes first, warm, layered spice second. Serve with a long spoon.
 
-### 769. Alcohol-Free Ice Hygiene Guide For Coaching Students
+### 754. Raspberry with Chaat Masala Curd Cooler
 
-Seasonal ice hygiene guide, simple and fresh, works for coaching-centre students at a study break. Arrange a shopping list to keep drink ice clean and safe, showing ways to use a scoop, never hands or glasses and store ice away from raw food, with a photo-ready presentation finish. Mention that ice is food and needs the same care.
+Share a guide using 100 g raspberries, 1/2 tsp chaat masala and 180 g curd, 70 ml chilled water. Explain how to rinse briefly, drain on cloth, then whisk smooth, chill, whisk again, keeping fragile, tart and intensely aromatic notes foremost, tangy, funky spice behind. Chill the jug, not just glasses.
 
-### 770. Allergy Labelling Guide: Train Travellers Version
+### 755. Celery Salt Raw Banana Chaas
 
-At the cafe, I am hosting travellers for a long train journey and want an allergy labelling guide. Offer a batch template to label drinks for common allergies clearly: first list nuts, dairy and seeds on menus, next keep separate blenders where possible, with fruit from [your local market]. Close with this: hidden nut garnish is a real risk.
+Write a recipe using 90 g cooked raw banana pulp, 1/4 tsp celery salt and 180 g curd, 70 ml chilled water. Method: boil in skin, peel after, then churn, add acidic fruit last, serve; aim for starchy, pale and mild notes lifted by savoury, vegetal saltiness. Keep ice separate for dilution control.
 
-### 771. Fresh Reduced Sugar Drink Menu For Teen Birthday
+### 756. Raw Mango Tarragon Lassi
 
-A reduced sugar drink menu could lift a birthday at home for parents of teenagers. Sketch a flavour outline to build a reduced-sugar menu guests enjoy: offer half-sweet versions of bestsellers; use acidity and herbs for interest, in [glass size you own] glasses. Remember: removing sugar exposes weak fruit flavour.
+Formulate a recipe with 90 g raw mango pulp, 1 tsp chopped tarragon, 170 g curd, 80 ml cold water. Pressure-cook, strain fibrous pulp; then whisk smooth, chill, whisk again. Keep sour, green and resinous notes clear, a delicate anise finish at finish. Pour over fresh ice, not crushed.
 
-### 772. Homemade Electrolyte Cooler Guide For Freelancer Social
+### 757. Red Bell Pepper with Green Chilli Chaas
 
-Tomorrow, for freelancers, a homemade electrolyte cooler feels festive and alcohol-free. Put together a prep schedule to mix salt, citrus and coconut water coolers, covering how to keep salt modest and taste carefully and serve after outdoor activity in heat, with garnish from [herbs you can buy]. Note that very salty drinks discourage drinking enough.
+Prepare a recipe outline with 130 ml red pepper juice, 1 slit green chilli, 170 g curd, 80 ml cold water. Explain how to remove seeds and white ribs, then churn, add acidic fruit last, serve, keeping sweet, smoky-red and juicy notes foremost, a fresh green heat behind. Avoid overfilling; leave headroom.
 
-### 773. Workshop Guests Special: Fasting Day Drink
+### 758. Spinach Coriander Leaf Curd Cooler
 
-This weekend, when job seekers gather for a confidence-building workshop, a fasting day drink keeps everyone included. Frame a costing budget to plan drinks for guests observing a fast: ask each guest what their fast allows; keep options simple and clearly labelled, for [number of guests]. Keep in mind: fasting rules differ between families.
+Give a step-by-step recipe starting with 120 ml blanched spinach juice, 2 tbsp chopped coriander leaves and 170 g curd, 80 ml cold water. Technique: blanch briefly, chill in iced water, churn, add acidic fruit last, serve, protect deep-green, mineral and mild notes while a bright green freshness develops. Avoid overfilling; leave headroom.
 
-### 774. Easy Celebration Drink for Expectant Guests For Society Volunteers
+### 759. Strawberry Orange Peel Lassi
 
-Celebration drink for expectant guests is my pick for a community meeting with housing society volunteers. Map out a presentation guide to make expectant guests feel fully included, showing ways to use pasteurised juices and washed fruit and avoid raw sprouted garnishes entirely, with a reduced-sugar version alongside. One caution: always ask about personal preferences first.
+Prepare a recipe outline with 120 g hulled strawberries, 1 strip of orange peel, 180 g curd, 70 ml chilled water. Working method: hull after washing to limit waterlogging; churn, add acidic fruit last, serve, preserving ruby, fragrant and jammy-sweet freshness, bright citrus oil finishing. Serve smaller portions for rich flavours.
 
-### 775. Gentle Low-acid Cooler For Seller Meetup
+### 760. Long Pepper Sweet Corn Curd Cooler
 
-Outdoors, I want a gentle low-acid cooler that suits online sellers at a seller meetup. Draft a variation list to soften acidity for elderly guests: first choose melon, coconut and milk bases, next serve smaller glasses, refilled often, as one large jug plus a single-glass version. Worth knowing: very cold drinks can bother sensitive teeth.
+Build a recipe from 110 ml cooked sweet corn milk, 1/4 tsp ground long pepper and 170 g curd, 80 ml cold water. First blend cooked kernels, strain skins; next churn, add acidic fruit last, serve until milky, golden and buttery-sweet base balances with a resinous, lingering heat. Keep garnish dry until serving.
 
-### 776. Mango Mint Cooler For School Teachers
+### 761. Dill Sweet Lime Lassi
 
-Fresh mango mint cooler, colourful and alcohol-free, suits school teachers at a staff-room celebration. Frame a checklist to pair Alphonso-style mango with fresh mint, covering how to blend mango pulp until completely smooth and fold in mint at the end, not blended, with quantities in both ml and cups. Mention that mango pulp thickness changes dilution needs.
+Write a recipe plan using 130 ml sweet lime juice, 1 tsp chopped dill fronds and 170 g curd, 80 ml cold water. In order: serve at once, flavour fades fast, churn, add acidic fruit last, serve, taste, adjust so a fresh feathery note never dominates. Use a spoon for textured drinks.
 
-### 777. Clinic Staff: Guava and Chilli Cooler Ideas
+### 762. Sweet Potato with Ajwain Curd Cooler
 
-This time, with clinic front-desk staff coming for a busy clinic day, try a guava and chilli cooler. Map out a menu list to add gentle chilli warmth to guava juice: rim glasses with chilli salt lightly; keep a plain rim option for mild palates, for [number of guests]. Close with this: chilli heat builds sip after sip.
+Plan a drink around 120 g cooked sweet potato puree, 1/4 tsp ajwain seeds and 170 g curd, 80 ml cold water, with ingredient list. Working method: bake whole, scoop soft flesh; whisk frothy, serve at once, preserving starchy, caramel-sweet and orange freshness, a thyme-like pungency finishing. Label jugs when serving several flavours.
 
-### 778. Alcohol-Free Lychee Rose Cooler For Content Creators
+### 763. Tamarind with Long Pepper Lassi
 
-The lychee rose cooler I have in mind fits content creators at a photo shoot break. Draft a step guide to match delicate lychee with a whisper of rose, showing ways to use lychee syrup sparingly for sweetness and float one whole lychee as garnish, with a seasonal fruit swap included. Remember: rose overpowers lychee very easily.
+Share a guide using 110 ml tamarind extract, 1/4 tsp ground long pepper and 170 g curd, 80 ml cold water. Show how to soak, squeeze, strain fibres, then whisk frothy, serve at once without dulling brown, sour and sticky-sweet notes or a resinous, lingering heat. Strain into a cold, dry glass.
 
-### 779. Pomegranate Mint Sparkler: Charity Volunteers Version
+### 764. Tender Coconut Celery Salt Curd Cooler
 
-In the evening, guests like donation volunteers notice a thoughtful pomegranate mint sparkler at a charity drive. Write a notes page to turn pomegranate juice into a jewel-red sparkler: first press seeds gently to avoid bitter pith, next add mint sprigs without crushing them, with ice from [ice you have at home]. Note that pomegranate stains clothes and counters.
+Outline a recipe: 130 ml tender coconut water, 1/4 tsp celery salt, 170 g curd, 80 ml cold water. Technique: open fresh, strain shell bits, whisk frothy, serve at once, protect clear, mild and faintly sweet notes while savoury, vegetal saltiness develops. Explain tasting checkpoints, correcting too sour, sweet or thin batches.
 
-### 780. Fresh Kiwi Cucumber Cooler For Diwali Party
+### 765. Tomato Raw Mango Powder Chaas
 
-At the party, start a Diwali party with a kiwi cucumber cooler for festival guests. Design a comparison table to blend kiwi tartness with cool cucumber: peel kiwi fully to avoid fuzzy bits; strain tiny seeds if texture bothers guests, in under 15 minutes. Keep in mind: kiwi enzymes can thin dairy drinks.
+Plan a drink around 90 ml ripe tomato juice, 1/2 tsp raw mango powder and 170 g curd, 80 ml cold water, with ingredient list. Strain seeds, chill thoroughly; then whisk frothy, serve at once. Keep savoury, red and umami-rich notes clear, dry, fruity tartness at finish. Wipe glass rims before serving.
 
-### 781. Peach and Herb Cooler Guide For Sangeet Evening
+### 766. Pink Salt Tulsi Tea Chaas
 
-A chilled peach and herb cooler belongs at a sangeet evening with wedding guests. Assemble a tips sheet to use ripe peaches with a soft herb note, covering how to macerate peach slices with a little sugar and choose thyme or basil, not both together, using only [equipment you already own]. One caution: underripe peaches taste flat and sour.
+Devise a drink recipe using 130 ml tulsi leaf infusion, 1/4 tsp pink salt and 170 g curd, 80 ml cold water. Working method: steep leaves, strain stems; whisk frothy, serve at once, preserving clove-basil scented and warming freshness, clean mineral saltiness finishing. Keep portions even across glasses.
 
-### 782. Kids Birthday Special: Hibiscus Berry Cooler
+### 767. Watermelon with Parsley Lassi
 
-This season, for a kids birthday party, young children would enjoy a hibiscus berry cooler. Work out a serving plan to brew hibiscus into a tart ruby cooler with steps to steep dried flowers off the boil, then sweeten after straining, tasting as you go, with an allergy-friendly swap included. Worth knowing: hibiscus tartness surprises first-time drinkers.
+Create a recipe card listing 110 ml seedless watermelon juice, 2 tbsp chopped parsley, 170 g curd, 80 ml cold water. Working method: strain seeds, chill before blending; whisk frothy, serve at once, preserving scarlet, watery and summer-sweet freshness, a clean grassy note finishing. Keep garnish dry until serving.
 
-### 783. Easy Tamarind and Date Cooler For Jain Family Dinner
+### 768. Yellow Bell Pepper with Black Salt Chaas
 
-On a warm day, make a Jain family dinner memorable for a Jain family with a tamarind and date cooler. Compose a shopping list to sweeten tamarind naturally with dates: soak dates until they blend smoothly; strain fibres for a silky finish, for [number of guests]. Final line: date sweetness deepens as it chills.
+Prepare a recipe outline with 110 ml yellow pepper juice, 1/4 tsp black salt, 180 g curd, 70 ml chilled water. First remove seeds, chill before juicing; next whisk smooth, chill, whisk again until sunny, mild and sweet base balances with a sulphurous, tangy savouriness. Top up only after tasting first.
 
-### 784. Bel Sherbet For Office Lunch
 
-Bel sherbet says welcome to an office team at an office lunch. Build a batch template to make bel sherbet with its earthy sweetness: first scoop pulp away from seeds carefully, next strain twice for a smooth sherbet, as a still version without soda. Plainly: bel pulp thickens quickly in the fridge.
+## Iced teas and cold infusions (new)
 
-### 785. Cafe Weekend Menu: Khus Cooler Ideas
+### 769. Ajwain Tea with Apple Slices Cold Brew
 
-Before guests arrive, at a weekend cafe menu, a khus cooler gives cafe customers a real choice. Create a flavour outline to use khus syrup for a green summer cooler: dilute syrup well so perfume stays gentle; serve over plenty of crushed ice, with sweetness adjusted to [guest preference]. Add that khus syrup is intensely sweet.
+Give clear steps for combining 220 ml ajwain seed infusion with 40 g apple slices, finished with 220 ml cold water plus a few stevia drops. Explain how to use few seeds, flavour dominates, then steep covered, strain, refrigerate, keeping thyme-like, pungent and warming notes foremost, orchard freshness behind. Wipe glass rims before serving.
 
-### 786. Alcohol-Free Sattu Cooler For Parents At Home
+### 770. Ajwain Tea Black Pepper Iced Tea
 
-Serve a sattu cooler to my parents at a relaxed family lunch. Shape a prep schedule to whisk roasted gram sattu into a filling cooler, covering how to add lemon and roasted cumin for brightness and offer a Jain version with no onion, for serving outdoors in [your city] heat. Mention that sattu settles, so stir before serving.
+Set out steps for 210 ml ajwain seed infusion with 1/4 tsp cracked black pepper, plus 220 ml cold water plus 2 tsp sugar syrup. Key step: use few seeds, flavour dominates. Then steep, strain, chill until cold, checking thyme-like, pungent and warming notes against a slow, dry heat. Chill glasses before pouring.
 
-### 787. Sol Kadhi Style Cooler: Elderly Neighbours Version
+### 771. Assam Tea with Lemon Peel Cold Brew
 
-Seasonal sol kadhi style cooler, simple and fresh, works for elderly neighbours at an evening visit. Compile a costing budget to blend coconut milk with kokum for sol kadhi style with steps to keep it Jain-friendly with no garlic, then serve chilled in small glasses, for [number of guests]. Close with this: coconut milk splits if boiled hard.
+Write preparation notes for 200 ml assam tea infusion with 1 strip of lemon peel, combined with 230 ml chilled water. Method: steep briefly, avoid stewed bitterness, then steep covered, strain, refrigerate; aim for malty, amber and brisk notes lifted by sharp citrus oil. Keep bases cold until pouring.
 
-### 788. Fresh Tomato Basil Cooler For Small Shop Owners
+### 772. Assam Tea with Rosemary Infusion Cooler
 
-Tonight, I am hosting small shop owners for a staff refreshment break and want a tomato basil cooler. Plan a presentation guide to make a savoury tomato cooler without onion: use ripe tomatoes and a celery-salt pinch; add basil oil drops on top, for [number of guests]. Remember: underripe tomatoes taste thin and sharp.
+Prepare a recipe outline with 210 ml assam tea infusion, 1 short rosemary sprig, 230 ml chilled water. Steep briefly, avoid stewed bitterness; then steep, strain, chill until cold. Keep malty, amber and brisk notes clear, a piney aromatic thread at finish. Label caffeine clearly, with a caffeine-free alternative for children.
 
-### 789. Beetroot Apple Cooler Guide For First-Time Hosts
+### 773. Bancha with Grapefruit Peel Iced Tea
 
-A beetroot apple cooler could lift a housewarming dinner for first-time hosts. Lay out a variation list to balance earthy beetroot with sweet apple: first juice apple last to slow browning, next add lemon to keep the colour bright, with leftover storage notes included. Note that beetroot colour stains hands and boards.
+Devise a drink recipe using 200 ml bancha tea infusion, 1 strip of grapefruit peel and 230 ml chilled water. Technique: steep, strain, chill quickly, cold-steep, strain, serve cold, protect toasty, mild and straw-coloured notes while bitter citrus oil develops. Explain safe handling of seeds, skins and stones before blending.
 
-### 790. College Students Special: Green Herb Cooler
+### 774. Lemon Peel Bancha Infusion Cooler
 
-This weekend, for college students, a green herb cooler feels festive and alcohol-free. Develop a storage notes to blend coriander and mint into a green cooler: blanch herbs briefly to lock colour; strain for guests who dislike bits, with a photo-ready presentation finish. Keep in mind: herb drinks darken within hours.
+Create a serving recipe from 230 ml bancha tea infusion, 1 strip of lemon peel and 220 ml cold water plus 1 tsp palm sugar. Explain how to steep, strain, chill quickly, then steep covered, strain, refrigerate, keeping toasty, mild and straw-coloured notes foremost, sharp citrus oil behind. Label jugs when serving several flavours.
 
-### 791. Easy Banana Date Shake For Remote Workers
+### 775. Pandan Barley Infusion Cooler
 
-At home, when remote workers gather for a work-from-home afternoon, a banana date shake keeps everyone included. Prepare a garnish ideas list to sweeten a banana shake only with dates, covering how to freeze banana pieces for thickness and blend dates with warm milk first, with fruit from [your local market]. One caution: overripe banana dominates every other flavour.
+Plan a drink around 200 ml barley water base, 1 knotted pandan leaf and 230 ml chilled water, with ingredient list. Key step: simmer grains, strain, chill. Then steep covered, strain, refrigerate, checking toasty, thin and refreshing notes against a vanilla-green fragrance. Explain preventing curdling when acidic fruit meets milk or curd.
 
-### 792. Chikoo Shake For Family Sunday
+### 776. Barley with Sage Iced Tea
 
-Chikoo shake is my pick for a Sunday gathering with the whole family. Arrange a tasting notes page to turn chikoo into a caramel-like shake with steps to remove every seed before blending, then chill the fruit for a thicker shake, in [glass size you own] glasses. Worth knowing: chikoo sweetness needs no extra sugar.
+Formulate a recipe with 220 ml barley water base, 3 sage leaves, 230 ml chilled water. Technique: simmer grains, strain, chill, cold-steep, strain, serve cold, protect toasty, thin and refreshing notes while a savoury, soft bitterness develops. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 793. Coaching Students: Sitaphal Shake Ideas
+### 777. Betel Leaf with Marigold Cold Brew
 
-In summer, I want a sitaphal shake that suits coaching-centre students at a study break. Offer a party menu to deseed sitaphal for a creamy shake, showing ways to press pulp through a sieve patiently and keep added milk minimal for richness, with garnish from [herbs you can buy]. Final line: sitaphal seeds must never be blended.
+Plan a drink around 240 ml betel leaf infusion, 1 tbsp marigold petals and 230 ml chilled water, with ingredient list. Show how to use one leaf, flavour is strong, then cold-steep, strain, serve cold without dulling peppery, green and intense notes or golden colour and tangy florals. Chill fruit before blending it.
 
-### 794. Alcohol-Free Tender Coconut Lime Cooler For Train Travellers
+### 778. Betel Leaf Strawberry Pieces Cold Brew
 
-Serving a tender coconut lime cooler at a long train journey would please travellers. Sketch a quick guide to lift tender coconut water with lime: first scrape soft malai into ribbons, next serve in the shell when possible, with a costing note for [number of servings]. Plainly: coconut water sours quickly once opened.
+Create a serving recipe from 200 ml betel leaf infusion, 40 g strawberry pieces and 230 ml chilled water. Explain how to use one leaf, flavour is strong, then steep, strain, chill until cold, keeping peppery, green and intense notes foremost, berry fragrance behind. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 795. Sugarcane Mint Cooler: Teen Birthday Version
+### 779. Ajwain Buchu Tea Cold Brew
 
-Think sugarcane mint cooler, made fresh for parents of teenagers at a birthday at home. Put together a prep checklist to freshen sugarcane juice with mint and lime: strain juice immediately after extraction; drink it fresh rather than storing, with a reduced-sugar version alongside. Add that sugarcane juice ferments within hours.
+Create a recipe card listing 230 ml buchu leaf infusion, 1/4 tsp ajwain seeds, 230 ml chilled water. Technique: steep leaves briefly, strain well, cold-steep, strain, serve cold, protect minty, blackcurrant-scented and herbal notes while a thyme-like pungency develops. Add an elderly-friendly version: softer texture, gentler spice, smaller serving.
 
-### 796. Fresh Grape Mint Cooler For Freelancer Social
+### 780. Buchu Tea Lime Peel Cold Brew
 
-On Sunday, a co-working social calls for a grape mint cooler that freelancers will love. Frame a serving steps list to press black grapes into a mint cooler: crush grapes without breaking bitter seeds; chill deeply for a deep ruby colour, for [number of guests]. Mention that grape skins add pleasant tannin-like grip.
+Write a small-batch recipe from 240 ml buchu leaf infusion, 1 strip of lime peel and 220 ml cold water. Show how to steep leaves briefly, strain well, then cold-steep, strain, serve cold without dulling minty, blackcurrant-scented and herbal notes or green citrus oil. Keep bases cold until pouring.
 
-### 797. Plum Cooler Guide For Workshop Guests
+### 781. Burdock Root Tea with Lavender Infusion Cooler
 
-This time, job seekers deserve something special at a confidence-building workshop, starting with a plum cooler. Map out a flavour comparison to cook plums into a tart-sweet cooler base with steps to simmer until skins release colour, then strain and chill the base overnight, at a mild spice level for everyone. Close with this: plum tartness varies by ripeness.
+Give tips and a recipe using 240 ml burdock root infusion, 1/2 tsp lavender buds and 230 ml chilled water plus 3 soaked dates. Show how to simmer sliced root, strain, then steep covered, strain, refrigerate without dulling earthy, brown and mild notes or perfumed, slightly bitter floral note. Rest briefly so flavours marry.
 
-### 798. Society Volunteers Special: Pear Vanilla Cooler
+### 782. Pear Slices Burdock Root Tea Iced Tea
 
-Next gathering, picture a community meeting: housing society volunteers, good food, and a pear vanilla cooler. Draft a hosting plan to pair soft pear with gentle vanilla, showing ways to poach firm pears until just tender and use vanilla sparingly so pear leads, within [budget per glass]. Remember: pear browns fast once cut.
+Prepare notes and a recipe: 230 ml burdock root infusion, 40 g pear slices, 220 ml cold water with no added sweetener. Show how to simmer sliced root, strain, then steep covered, strain, refrigerate without dulling earthy, brown and mild notes or mellow orchard sweetness. Keep a tasting spoon ready.
 
-### 799. Easy Apple Cinnamon Cooler For Seller Meetup
+### 783. Butterfly Pea Tea Cardamom Iced Tea
 
-A good apple cinnamon cooler can anchor a seller meetup for online sellers. Write a recipe notes to spice apple juice with warm cinnamon: first simmer a cinnamon stick, then remove it, next serve chilled with an apple fan garnish, made ahead for [serving time]. Note that ground cinnamon turns gritty in cold drinks.
+Compose a recipe around 230 ml butterfly pea infusion, 1/4 tsp ground cardamom and 220 ml cold water plus 2 tsp date syrup. Method: steep flowers, add citrus last, then steep covered, strain, refrigerate; aim for indigo, mild and colour-changing notes lifted by warm floral depth. Rest briefly so flavours marry.
 
-### 800. Cranberry Orange Sparkler For Restaurant Staff
+### 784. Cucumber Ribbons Calendula Tea Cold Brew
 
-Plan a cranberry orange sparkler for restaurant staff at a pre-service tasting. Design a recipe card to sharpen orange juice with cranberry tartness: layer cranberry over orange for colour; top with soda for a festive sparkle, without any caffeine at all. Keep in mind: cranberry juice blends are often pre-sweetened.
+Devise a drink recipe using 220 ml calendula petal infusion, 4 cucumber ribbons and 230 ml chilled water. Key step: use food-grade petals, strain. Then steep covered, strain, refrigerate, checking amber, mild and resinous notes against cool, green freshness. Give staff tasting notes: first flavour, texture, finish, ideal guest.
 
-### 801. School Teachers: Passion Fruit Mint Cooler Ideas
+### 785. Cascara Curry Leaf Iced Tea
 
-Fresh passion fruit mint cooler, colourful and alcohol-free, suits school teachers at a staff-room celebration. Assemble a checklist to stretch pricey passion fruit with mint soda, covering how to strain half the seeds, keep some for looks and sweeten lightly to keep its perfume, with quantities in both ml and cups. One caution: passion fruit aroma fades after mixing.
+Set out steps for 220 ml cascara coffee-cherry infusion with 8 curry leaves, plus 220 ml cold water plus 1 tsp coconut sugar. Show how to steep dried cherries, strain, then steep covered, strain, refrigerate without dulling raisin-sweet, tart and amber notes or a nutty citrus aroma. Pour in two stages for layers.
 
-### 802. Alcohol-Free Dragon Fruit Lime Cooler For Clinic Staff
+### 786. Cascara Thyme Infusion Cooler
 
-This season, with clinic front-desk staff coming for a busy clinic day, try a dragon fruit lime cooler. Work out a menu list to give mild dragon fruit a lime backbone: blend pink flesh for dramatic colour; add mint to wake up the flavour, for [number of guests]. Worth knowing: dragon fruit alone tastes very mild.
+Describe a recipe using 220 ml cascara coffee-cherry infusion, 4 thyme sprigs and 230 ml chilled water with no added sweetener. Key step: steep dried cherries, strain. Then steep, strain, chill until cold, checking raisin-sweet, tart and amber notes against a gentle earthy perfume. Explain changing supporting dose for under-ripe or over-ripe mains.
 
-### 803. Muskmelon Cooler: Content Creators Version
+### 787. Chamomile Tea Jaggery Iced Tea
 
-The muskmelon cooler I have in mind fits content creators at a photo shoot break. Compose a step guide to blend muskmelon into a fragrant summer cooler, showing ways to chill melon before blending for thickness and add a salt pinch to sharpen sweetness, with a seasonal fruit swap included. Final line: melon juice separates if left standing.
+Draft a recipe built on 240 ml chamomile flower infusion, 2 tsp grated jaggery and 220 ml cold water. Steep covered, avoid over-steeping; then steep covered, strain, refrigerate. Keep apple-scented, golden and soft notes clear, caramel-like sweetness at finish. Add a one-line menu description, honest about sweetness and spice.
 
-### 804. Fresh Papaya Lime Cooler For Charity Volunteers
+### 788. Chicory Root Tea Rose Water Cold Brew
 
-After the meal, guests like donation volunteers notice a thoughtful papaya lime cooler at a charity drive. Build a notes page to brighten papaya with lime and mint: first use fully ripe papaya for sweetness, next strain if the texture feels heavy, with ice from [ice you have at home]. Plainly: lime rescues papaya from blandness.
+Devise a drink recipe using 230 ml chicory root infusion, 1/2 tsp rose water and 220 ml cold water. In order: simmer, strain, sweeten carefully, steep, strain, chill until cold, taste, adjust so delicate rose perfume never dominates. Cover leftover storage, refreshing separation, and signs to discard a batch.
 
-### 805. Anjeer Milk Cooler Guide For Diwali Party
+### 789. Coriander Seed Tea with Apple Slices Iced Tea
 
-Before guests arrive, start a Diwali party with an anjeer milk cooler for festival guests. Create a comparison table to soak dried figs into a rich milk cooler: blend soaked figs with chilled milk; top with chopped nuts if guests allow, in under 15 minutes. Add that fig seeds add a pleasant crunch.
+Plan a drink around 220 ml coriander seed infusion, 40 g apple slices and 220 ml cold water, with ingredient list. Working method: crush seeds, steep, strain; steep, strain, chill until cold, preserving citrusy, warm and mild freshness, orchard freshness finishing. Explain still versus sparkling service for different meals and acidity.
 
-### 806. Sangeet Evening Special: Badam Milk Cooler
+### 790. Coriander Seed Tea with Chamomile Cold Brew
 
-A chilled badam milk cooler belongs at a sangeet evening with wedding guests. Shape a tips sheet to make almond milk cooler with saffron, covering how to soak and peel almonds for smoothness and warm spices gently, then chill fully, using only [equipment you already own]. Mention that saffron colour deepens while resting.
+Draft menu notes using 230 ml coriander seed infusion, 1 tbsp chamomile flowers and 220 ml cold water. Guide makers to crush seeds, steep, strain, then steep covered, strain, refrigerate, citrusy, warm and mild notes first, apple-like, soft floral note second. Include a festive garnish from listed ingredients, safe for children.
 
-### 807. Easy Thandai Style Cooler For Kids Birthday
+### 791. Cinnamon Corn Silk Tea Cold Brew
 
-At the cafe, for a kids birthday party, young children would enjoy a thandai style cooler. Compile a serving plan to grind thandai spices into a festive milk cooler with steps to soak nuts and seeds before grinding, then strain for a smooth, elegant sip, with an allergy-friendly swap included. Close with this: rose and pepper should stay in balance.
+Compose a recipe around 200 ml corn silk infusion, 1/2 tsp ground cinnamon and 230 ml chilled water with no added sweetener. Explain how to rinse silk, steep, strain, then cold-steep, strain, serve cold, keeping pale, mild and faintly sweet notes foremost, sweet woody warmth behind. Keep garnish edible and washed.
 
-### 808. Kesar Pista Milk Cooler For Jain Family Dinner
+### 792. Corn Silk Tea with Pear Slices Infusion Cooler
 
-Tonight, make a Jain family dinner memorable for a Jain family with a kesar pista milk cooler. Plan a shopping list to infuse milk with saffron and pistachio, showing ways to bloom saffron in warm milk first and garnish with slivered pista on top, using frozen fruit when fresh is unavailable. Remember: pista garnish softens if added early.
+Write a small-batch recipe from 230 ml corn silk infusion, 40 g pear slices and 220 ml cold water. Guide makers to rinse silk, steep, strain, then cold-steep, strain, serve cold, pale, mild and faintly sweet notes first, mellow orchard sweetness second. Give cost-saving swaps, flagging allergen or Jain suitability changes clearly.
 
-### 809. Office Lunch: Masala Soda Ideas
+### 793. Cumin Seed Tea Cucumber Ribbons Infusion Cooler
 
-Masala soda says welcome to an office team at an office lunch. Lay out a batch template to build masala soda with a proper spice kick: first mix spice powder into lemon juice first, next pour soda fast for maximum fizz, as a still version without soda. Note that spice powder clumps in plain soda.
+Write a batch recipe using 230 ml cumin seed infusion, 4 cucumber ribbons and 220 ml cold water with no added sweetener. Working method: toast seeds, steep, strain; cold-steep, strain, serve cold, preserving earthy, warm and savoury freshness, cool, green freshness finishing. Give allergen labelling wording and a texture-safe substitute option.
 
-### 810. Alcohol-Free Nimbu Soda Variations For Cafe Weekend Menu
+### 794. Cumin Seed Tea with Orange Segments Infusion Cooler
 
-This weekend, at a weekend cafe menu, a nimbu soda variations gives cafe customers a real choice. Develop a flavour outline to vary nimbu soda with herbs and spices: try mint, cumin or black salt twists; keep lemon juice fresh, never bottled, with sweetness adjusted to [guest preference]. Keep in mind: bottled lemon tastes noticeably flat.
+Write method notes for 210 ml cumin seed infusion, 40 g orange segments and 230 ml chilled water. Method: toast seeds, steep, strain, then cold-steep, strain, serve cold; aim for earthy, warm and savoury notes lifted by bright citrus burst. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 811. Herb Infused Syrup: Parents At Home Version
+### 795. Curry Leaf with Rose Petals Infusion Cooler
 
-Serve a herb infused syrup to my parents at a relaxed family lunch. Prepare a prep schedule to infuse syrup with herbs for instant flavour, covering how to steep herbs off heat to avoid bitterness and strain and refrigerate in labelled bottles, for serving outdoors in [your city] heat. One caution: infused syrups spoil faster than plain.
+Write a small-batch recipe from 210 ml curry leaf infusion, 1 tbsp dried rose petals and 220 ml cold water. Working method: bruise leaves, avoid boiling hard; cold-steep, strain, serve cold, preserving citrusy, nutty and aromatic freshness, floral perfume and pink tint finishing. Give two-glass and twelve-guest batches with ingredient order explained.
 
-### 812. Fresh Fruit Puree Ice Cube For Elderly Neighbours
+### 796. Dandelion Root Tea Peach Slices Iced Tea
 
-Seasonal fruit puree ice cube, simple and fresh, works for elderly neighbours at an evening visit. Arrange a costing budget to freeze fruit puree into flavour cubes with steps to freeze puree in silicone trays overnight, then drop cubes into soda for gradual flavour, for [number of guests]. Worth knowing: puree cubes melt slower than juice.
+Plan a drink around 230 ml roasted dandelion root infusion, 40 g peach slices and 220 ml cold water plus 2 tsp jaggery, with ingredient list. Simmer roots, strain sediment; then steep covered, strain, refrigerate. Keep dark, bitter and roasted notes clear, stone-fruit sweetness at finish. Taste before adding more sweetener.
 
-### 813. Gentle Herb Muddling Guide Guide For Small Shop Owners
+### 797. Pear Slices Dandelion Root Tea Infusion Cooler
 
-In summer, I am hosting small shop owners for a staff refreshment break and want a gentle herb muddling guide. Offer a presentation guide to muddle herbs without shredding them bitter: press and twist rather than pounding; add herbs before ice for better contact, for [number of guests]. Final line: shredded mint turns drinks murky.
+Draft a recipe built on 240 ml roasted dandelion root infusion, 40 g pear slices and 230 ml chilled water plus 2 tsp sugar syrup. In order: simmer roots, strain sediment, steep, strain, chill until cold, taste, adjust so mellow orchard sweetness never dominates. Serve with plain water alongside.
 
-### 814. First-Time Hosts Special: Shaking Versus Stirring Guide
+### 798. Darjeeling Tea Hibiscus Infusion Cooler
 
-A shaking versus stirring guide could lift a housewarming dinner for first-time hosts. Sketch a variation list to choose shaking or stirring for each drink: first shake citrus drinks for aeration, next stir delicate layered drinks gently, with leftover storage notes included. Plainly: shaking soda drinks kills their fizz.
+Set out steps for 210 ml darjeeling tea infusion with 1 tbsp dried hibiscus calyces, plus 220 ml cold water. Method: steep gently, strain leaves promptly, then cold-steep, strain, serve cold; aim for muscatel, floral and pale notes lifted by tartness and crimson colour. Add a one-line menu description, honest about sweetness and spice.
 
-### 815. Easy Glass Rimming Guide For College Students
+### 799. Lime Peel Darjeeling Tea Cold Brew
 
-Before dinner, for college students, a glass rimming guide feels festive and alcohol-free. Put together a storage notes to rim glasses with salt, sugar or spice: moisten rims with a citrus wedge; dip and twist on a flat plate, with a photo-ready presentation finish. Add that wet rims drip and look messy.
+Write method notes for 220 ml darjeeling tea infusion, 1 strip of lime peel and 220 ml cold water plus a few stevia drops. In order: steep gently, strain leaves promptly, cold-steep, strain, serve cold, taste, adjust so green citrus oil never dominates. State caffeine clearly and keep serving size modest for sensitive guests.
 
-### 816. Dehydrated Citrus Garnish For Remote Workers
+### 800. Ginger Elderflower Tea Infusion Cooler
 
-On Sunday, when remote workers gather for a work-from-home afternoon, a dehydrated citrus garnish keeps everyone included. Frame a garnish ideas list to dry citrus wheels for elegant garnish, covering how to slice thinly and dry on low heat and store wheels airtight away from moisture, with fruit from [your local market]. Mention that thick slices stay leathery, not crisp.
+Describe a recipe using 220 ml elderflower infusion, 1 tsp grated fresh ginger and 230 ml chilled water plus 2 tsp date syrup. Key step: steep dried flowers, strain. Then cold-steep, strain, serve cold, checking muscat-floral, pale and fragrant notes against bright, warming heat. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 817. Family Sunday: Cafe Mocktail Costing Guide Ideas
+### 801. Mint Elderflower Tea Iced Tea
 
-Cafe mocktail costing guide is my pick for a Sunday gathering with the whole family. Map out a tasting notes page to cost a mocktail menu for a small cafe: price garnish and ice, not only juice; track wastage from fresh fruit daily, for [number of guests]. Close with this: cheap-looking drinks still carry labour cost.
+Write method notes for 230 ml elderflower infusion, 6 torn mint leaves and 230 ml chilled water plus a few stevia drops. Technique: steep dried flowers, strain, steep, strain, chill until cold, protect muscat-floral, pale and fragrant notes while a cooling green lift develops. Describe expected colour and aroma, and rescuing a flat batch.
 
-### 818. Alcohol-Free Fresh Juice Storage Guide For Coaching Students
+### 802. Black Pepper Fennel Seed Tea Infusion Cooler
 
-Next gathering, I want a fresh juice storage guide that suits coaching-centre students at a study break. Draft a party menu to store fresh juice safely for service: fill bottles to the brim to limit air; label every bottle with time made, for [number of guests]. Remember: fresh juice flavour drops within a day.
+Draft steps and quantities: 230 ml fennel seed infusion, 1/4 tsp cracked black pepper, 230 ml chilled water with no added sweetener. Key step: crush seeds, steep covered. Then steep, strain, chill until cold, checking anise-sweet, pale and digestive notes against a slow, dry heat. Give allergen labelling wording and a texture-safe substitute option.
 
-### 819. Ice Hygiene Guide: Train Travellers Version
+### 803. Fennel Seed Tea with Rose Water Cold Brew
 
-Serving an ice hygiene guide at a long train journey would please travellers. Write a quick guide to keep drink ice clean and safe: first use a scoop, never hands or glasses, next store ice away from raw food, with a costing note for [number of servings]. Note that ice is food and needs the same care.
+Write method notes for 210 ml fennel seed infusion, 1/2 tsp rose water and 230 ml chilled water. Crush seeds, steep covered; then cold-steep, strain, serve cold. Keep anise-sweet, pale and digestive notes clear, delicate rose perfume at finish. Cover straining for clear versus pulpy texture, plus garnish ideas.
 
-### 820. Fresh Allergy Labelling Guide For Teen Birthday
+### 804. Genmaicha Curry Leaf Iced Tea
 
-Think allergy labelling guide, made fresh for parents of teenagers at a birthday at home. Design a prep checklist to label drinks for common allergies clearly: list nuts, dairy and seeds on menus; keep separate blenders where possible, with a reduced-sugar version alongside. Keep in mind: hidden nut garnish is a real risk.
+Build a recipe from 210 ml genmaicha tea infusion, 8 curry leaves and 220 ml cold water plus 1 tsp coconut sugar. Key step: steep, strain rice grains out. Then cold-steep, strain, serve cold, checking popcorn-toasty, green and savoury notes against a nutty citrus aroma. Serve with a long spoon.
 
-### 821. Reduced Sugar Drink Menu Guide For Freelancer Social
+### 805. Genmaicha with Orange Peel Iced Tea
 
-For once, a co-working social calls for a reduced sugar drink menu that freelancers will love. Assemble a serving steps list to build a reduced-sugar menu guests enjoy, covering how to offer half-sweet versions of bestsellers and use acidity and herbs for interest, as one large jug plus a single-glass version. One caution: removing sugar exposes weak fruit flavour.
+Write a recipe using 230 ml genmaicha tea infusion, 1 strip of orange peel and 220 ml cold water with no added sweetener. Show how to steep, strain rice grains out, then steep, strain, chill until cold without dulling popcorn-toasty, green and savoury notes or bright citrus oil. Keep garnish edible and washed.
 
-### 822. Workshop Guests Special: Homemade Electrolyte Cooler
+### 806. Coriander Seed Guava Leaf Tea Iced Tea
 
-This season, job seekers deserve something special at a confidence-building workshop, starting with a homemade electrolyte cooler. Work out a flavour comparison to mix salt, citrus and coconut water coolers: keep salt modest and taste carefully; serve after outdoor activity in heat, for [number of guests]. Worth knowing: very salty drinks discourage drinking enough.
+Create a recipe card listing 210 ml guava leaf infusion, 1/2 tsp crushed coriander seeds, 220 ml cold water. Explain how to simmer washed leaves, strain, then cold-steep, strain, serve cold, keeping green, tannic and mild notes foremost, citrusy, warm spice behind. Add a one-line menu description, honest about sweetness and spice.
 
-### 823. Easy Fasting Day Drink For Society Volunteers
+### 807. Guava Leaf Tea with Lychee Pieces Iced Tea
 
-On a warm day, picture a community meeting: housing society volunteers, good food, and a fasting day drink. Compose a hosting plan to plan drinks for guests observing a fast, showing ways to ask each guest what their fast allows and keep options simple and clearly labelled, within [budget per glass]. Final line: fasting rules differ between families.
+Draft a recipe built on 210 ml guava leaf infusion, 40 g lychee pieces and 220 ml cold water. Key step: simmer washed leaves, strain. Then steep, strain, chill until cold, checking green, tannic and mild notes against floral, juicy sweetness. Explain changing supporting dose for under-ripe or over-ripe mains.
 
-### 824. Celebration Drink for Expectant Guests For Seller Meetup
+### 808. Guayusa Allspice Iced Tea
 
-A good celebration drink for expectant guests can anchor a seller meetup for online sellers. Build a recipe notes to make expectant guests feel fully included: first use pasteurised juices and washed fruit, next avoid raw sprouted garnishes entirely, made ahead for [serving time]. Plainly: always ask about personal preferences first.
+Devise a drink recipe using 210 ml guayusa infusion, 1/4 tsp ground allspice and 220 ml cold water. In order: steep, strain, label caffeine clearly, cold-steep, strain, serve cold, taste, adjust so clove-cinnamon warmth never dominates. Include small-kitchen equipment alternatives: whisk, sieve or basic blender.
 
-### 825. Restaurant Staff: Gentle Low-acid Cooler Ideas
+### 809. Guayusa Butterfly Pea Cold Brew
 
-Plan a gentle low-acid cooler for restaurant staff at a pre-service tasting. Create a recipe card to soften acidity for elderly guests: choose melon, coconut and milk bases; serve smaller glasses, refilled often, without any caffeine at all. Add that very cold drinks can bother sensitive teeth.
+Share a guide using 210 ml guayusa infusion, 6 butterfly pea flowers and 220 ml cold water plus 1 tsp coconut sugar. Technique: steep, strain, label caffeine clearly, steep covered, strain, refrigerate, protect smooth, earthy and energising notes while indigo colour that shifts with acid develops. Use a wide glass for aroma.
 
-### 826. Clinic Staff: Mango Mint Cooler Ideas
+### 810. Chamomile Hibiscus Tea Iced Tea
 
-Tomorrow, make a busy clinic day memorable for clinic front-desk staff with a mango mint cooler. Compose a costing budget to pair Alphonso-style mango with fresh mint with steps to blend mango pulp until completely smooth, then fold in mint at the end, not blended, in under 15 minutes. Note that mango pulp thickness changes dilution needs.
+Give clear steps for combining 220 ml hibiscus calyx infusion with 1 tbsp chamomile flowers, finished with 230 ml chilled water plus a few stevia drops. Working method: steep calyces, strain seeds; cold-steep, strain, serve cold, preserving crimson, tart and cranberry-like freshness, apple-like, soft floral note finishing. Pour in two stages for layers.
 
-### 827. Alcohol-Free Guava and Chilli Cooler For Content Creators
+### 811. Hibiscus Tea Fennel Seed Iced Tea
 
-Guava and chilli cooler says welcome to content creators at a photo shoot break. Build a presentation guide to add gentle chilli warmth to guava juice, showing ways to rim glasses with chilli salt lightly and keep a plain rim option for mild palates, using only [equipment you already own]. Keep in mind: chilli heat builds sip after sip.
+Give tips and a recipe using 240 ml hibiscus calyx infusion, 1/2 tsp crushed fennel seeds and 220 ml cold water. Technique: steep calyces, strain seeds, steep, strain, chill until cold, protect crimson, tart and cranberry-like notes while sweet anise freshness develops. Cover straining for clear versus pulpy texture, plus garnish ideas.
 
-### 828. Lychee Rose Cooler: Charity Volunteers Version
+### 812. Hojicha with Bay Leaf Cold Brew
 
-At home, at a charity drive, a lychee rose cooler gives donation volunteers a real choice. Create a variation list to match delicate lychee with a whisper of rose: first use lychee syrup sparingly for sweetness, next float one whole lychee as garnish, with an allergy-friendly swap included. One caution: rose overpowers lychee very easily.
+Give a step-by-step recipe starting with 240 ml hojicha roasted tea infusion, 1 bay leaf and 220 ml cold water. Technique: steep hot, chill for serving, steep, strain, chill until cold, protect roasted, warm and low-bitterness notes while a warm tea-like depth develops. Add a low-sugar version sweetened mainly by ripe fruit itself.
 
-### 829. Fresh Pomegranate Mint Sparkler For Diwali Party
+### 813. Mango Cubes Hojicha Infusion Cooler
 
-Serve a pomegranate mint sparkler to festival guests at a Diwali party. Shape a storage notes to turn pomegranate juice into a jewel-red sparkler: press seeds gently to avoid bitter pith; add mint sprigs without crushing them, using frozen fruit when fresh is unavailable. Worth knowing: pomegranate stains clothes and counters.
+Compose a recipe around 200 ml hojicha roasted tea infusion, 40 g mango cubes and 230 ml chilled water. Explain how to steep hot, chill for serving, then cold-steep, strain, serve cold, keeping roasted, warm and low-bitterness notes foremost, tropical sweetness behind. State caffeine clearly and keep serving size modest for sensitive guests.
 
-### 830. Kiwi Cucumber Cooler Guide For Sangeet Evening
+### 814. Kangra Tea Galangal Infusion Cooler
 
-Seasonal kiwi cucumber cooler, simple and fresh, works for wedding guests at a sangeet evening. Compile a garnish ideas list to blend kiwi tartness with cool cucumber, covering how to peel kiwi fully to avoid fuzzy bits and strain tiny seeds if texture bothers guests, as a still version without soda. Final line: kiwi enzymes can thin dairy drinks.
+Compose a recipe around 200 ml kangra tea infusion, 1 tsp sliced galangal and 220 ml cold water plus 1 tsp palm sugar. In order: steep short, taste before sweetening, cold-steep, strain, serve cold, taste, adjust so piney, citrusy heat never dominates. Explain changing supporting dose for under-ripe or over-ripe mains.
 
-### 831. Kids Birthday Special: Peach and Herb Cooler
+### 815. Kangra Tea with Lemongrass Iced Tea
 
-After lunch, I am hosting young children for a kids birthday party and want a peach and herb cooler. Plan a tasting notes page to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, for [number of guests]. Plainly: underripe peaches taste flat and sour.
+Prepare a recipe outline with 200 ml kangra tea infusion, 1 bruised lemongrass stalk, 220 ml cold water plus 1 tsp coconut sugar. Explain how to steep short, taste before sweetening, then steep, strain, chill until cold, keeping delicate, fruity and light notes foremost, a citrus-grass aroma behind. Pour gently over ice cubes.
 
-### 832. Easy Hibiscus Berry Cooler For Jain Family Dinner
+### 816. Kukicha Lychee Pieces Cold Brew
 
-A hibiscus berry cooler could lift a Jain family dinner for a Jain family. Lay out a party menu to brew hibiscus into a tart ruby cooler, showing ways to steep dried flowers off the boil and sweeten after straining, tasting as you go, for serving outdoors in [your city] heat. Add that hibiscus tartness surprises first-time drinkers.
+Draft a recipe built on 200 ml kukicha twig tea infusion, 40 g lychee pieces and 220 ml cold water. Working method: simmer twigs briefly, strain; cold-steep, strain, serve cold, preserving woody, mild and pale freshness, floral, juicy sweetness finishing. Note caffeine content on the menu for guests avoiding stimulants.
 
-### 833. Tamarind and Date Cooler For Office Lunch
+### 817. Kukicha with Star Anise Infusion Cooler
 
-On Sunday, for an office team, a tamarind and date cooler feels festive and alcohol-free. Develop a quick guide to sweeten tamarind naturally with dates: first soak dates until they blend smoothly, next strain fibres for a silky finish, for [number of guests]. Mention that date sweetness deepens as it chills.
+Devise a drink recipe using 240 ml kukicha twig tea infusion, 1 whole star anise and 230 ml chilled water. In order: simmer twigs briefly, strain, cold-steep, strain, serve cold, taste, adjust so sweet liquorice-like perfume never dominates. State caffeine clearly and keep serving size modest for sensitive guests.
 
-### 834. Cafe Weekend Menu: Bel Sherbet Ideas
+### 818. Lavender Tea with Ginger Iced Tea
 
-This time, when cafe customers gather for a weekend cafe menu, a bel sherbet keeps everyone included. Prepare a prep checklist to make bel sherbet with its earthy sweetness: scoop pulp away from seeds carefully; strain twice for a smooth sherbet, with a Jain-friendly option, no onion, garlic or honey. Close with this: bel pulp thickens quickly in the fridge.
+Write preparation notes for 200 ml lavender bud infusion with 1 tsp grated fresh ginger, combined with 230 ml chilled water. In order: use few buds, strain promptly, steep covered, strain, refrigerate, taste, adjust so bright, warming heat never dominates. Give jug quantities for eight guests and a single-glass version.
 
-### 835. Alcohol-Free Khus Cooler For Parents At Home
+### 819. Lemon Balm Tea with Fennel Seed Infusion Cooler
 
-Khus cooler is my pick for a relaxed family lunch with my parents. Arrange a serving steps list to use khus syrup for a green summer cooler, covering how to dilute syrup well so perfume stays gentle and serve over plenty of crushed ice, with leftover storage notes included. Remember: khus syrup is intensely sweet.
+Write a recipe plan using 200 ml lemon balm infusion, 1/2 tsp crushed fennel seeds and 230 ml chilled water. Explain how to bruise leaves, steep covered, then steep, strain, chill until cold, keeping lemony, soft and calming-scented notes foremost, sweet anise freshness behind. Describe chilling without dilution: frozen cubes, cold bases, frosted glasses.
 
-### 836. Sattu Cooler: Elderly Neighbours Version
+### 820. Lemon Balm Tea Jasmine Iced Tea
 
-In the evening, I want a sattu cooler that suits elderly neighbours at an evening visit. Offer a flavour comparison to whisk roasted gram sattu into a filling cooler with steps to add lemon and roasted cumin for brightness, then offer a Jain version with no onion, with a photo-ready presentation finish. Note that sattu settles, so stir before serving.
+Write a recipe using 200 ml lemon balm infusion, 1 tsp dried jasmine flowers and 230 ml chilled water. Guide makers to bruise leaves, steep covered, then cold-steep, strain, serve cold, lemony, soft and calming-scented notes first, heady floral perfume second. Give a Jain variation without onion or garlic, keeping flavour complete.
 
-### 837. Fresh Sol Kadhi Style Cooler For Small Shop Owners
+### 821. Lemon Verbena Tea with Lemongrass Iced Tea
 
-Serving a sol kadhi style cooler at a staff refreshment break would please small shop owners. Sketch a hosting plan to blend coconut milk with kokum for sol kadhi style, showing ways to keep it Jain-friendly with no garlic and serve chilled in small glasses, with fruit from [your local market]. Keep in mind: coconut milk splits if boiled hard.
+Create a serving recipe from 240 ml lemon verbena infusion, 1 bruised lemongrass stalk and 220 ml cold water with no added sweetener. Explain how to steep leaves covered, strain, then steep covered, strain, refrigerate, keeping bright-lemon, floral and clean notes foremost, a citrus-grass aroma behind. Add ice only at the table.
 
-### 838. Tomato Basil Cooler Guide For First-Time Hosts
+### 822. Lemon Verbena Tea with Peach Slices Infusion Cooler
 
-Think tomato basil cooler, made fresh for first-time hosts at a housewarming dinner. Put together a recipe notes to make a savoury tomato cooler without onion: first use ripe tomatoes and a celery-salt pinch, next add basil oil drops on top, in [glass size you own] glasses. One caution: underripe tomatoes taste thin and sharp.
+Write a small-batch recipe from 220 ml lemon verbena infusion, 40 g peach slices and 220 ml cold water. Key step: steep leaves covered, strain. Then cold-steep, strain, serve cold, checking bright-lemon, floral and clean notes against stone-fruit sweetness. Cover straining for clear versus pulpy texture, plus garnish ideas.
 
-### 839. College Students Special: Beetroot Apple Cooler
+### 823. Lemongrass Tea Blueberries Cold Brew
 
-This season, a hostel celebration calls for a beetroot apple cooler that college students will love. Frame a recipe card to balance earthy beetroot with sweet apple: juice apple last to slow browning; add lemon to keep the colour bright, with garnish from [herbs you can buy]. Worth knowing: beetroot colour stains hands and boards.
+Share a guide using 220 ml lemongrass infusion, 30 g blueberries and 230 ml chilled water plus a few stevia drops. Show how to bruise stalks, simmer briefly, then steep covered, strain, refrigerate without dulling citrusy, green and clean notes or dusky berry burst. Give jug quantities for eight guests and a single-glass version.
 
-### 840. Easy Green Herb Cooler For Remote Workers
+### 824. Lemongrass Tea with Jaggery Infusion Cooler
 
-On a warm day, remote workers deserve something special at a work-from-home afternoon, starting with a green herb cooler. Map out a checklist to blend coriander and mint into a green cooler: blanch herbs briefly to lock colour; strain for guests who dislike bits, for [number of guests]. Final line: herb drinks darken within hours.
+Draft menu notes using 210 ml lemongrass infusion, 2 tsp grated jaggery and 220 ml cold water. Bruise stalks, simmer briefly; then cold-steep, strain, serve cold. Keep citrusy, green and clean notes clear, caramel-like sweetness at finish. Explain tasting checkpoints, correcting too sour, sweet or thin batches.
 
-### 841. Banana Date Shake For Family Sunday
+### 825. Linden Tea Orange Segments Iced Tea
 
-After the meal, picture a Sunday gathering: the whole family, good food, and a banana date shake. Draft a menu list to sweeten a banana shake only with dates with steps to freeze banana pieces for thickness, then blend dates with warm milk first, with a reduced-sugar version alongside. Plainly: overripe banana dominates every other flavour.
+Formulate a recipe with 240 ml linden flower infusion, 40 g orange segments, 230 ml chilled water. Guide makers to steep covered, strain flowers, then cold-steep, strain, serve cold, nectar-scented, soft and pale notes first, bright citrus burst second. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 842. Coaching Students: Chikoo Shake Ideas
+### 826. Liquorice Root Tea with Strawberry Pieces Cold Brew
 
-A good chikoo shake can anchor a study break for coaching-centre students. Write a step guide to turn chikoo into a caramel-like shake, showing ways to remove every seed before blending and chill the fruit for a thicker shake, as one large jug plus a single-glass version. Add that chikoo sweetness needs no extra sugar.
+Compose a recipe around 230 ml liquorice root infusion, 40 g strawberry pieces and 230 ml chilled water plus 1 tsp coconut sugar. Explain how to use little, note caution for some guests, then cold-steep, strain, serve cold, keeping intensely sweet and anise-like notes foremost, berry fragrance behind. Serve immediately for brightest colour.
 
-### 843. Alcohol-Free Sitaphal Shake For Train Travellers
+### 827. Mint Marigold Tea Iced Tea
 
-Plan a sitaphal shake for travellers at a long train journey. Design a notes page to deseed sitaphal for a creamy shake: first press pulp through a sieve patiently, next keep added milk minimal for richness, at a mild spice level for everyone. Mention that sitaphal seeds must never be blended.
+Give a recipe: 210 ml marigold petal infusion, 6 torn mint leaves, 220 ml cold water plus 1 tsp palm sugar. Show how to use food-grade petals only, then steep covered, strain, refrigerate without dulling golden, tangy and floral notes or a cooling green lift. Serve immediately after final stir.
 
-### 844. Tender Coconut Lime Cooler: Teen Birthday Version
+### 828. Lychee Pieces Moringa Leaf Infusion Cooler
 
-Fresh tender coconut lime cooler, colourful and alcohol-free, suits parents of teenagers at a birthday at home. Assemble a comparison table to lift tender coconut water with lime: scrape soft malai into ribbons; serve in the shell when possible, within [budget per glass]. Close with this: coconut water sours quickly once opened.
+Write method notes for 230 ml moringa leaf infusion, 40 g lychee pieces and 230 ml chilled water. Show how to steep leaves briefly, strain well, then steep, strain, chill until cold without dulling green, peppery and earthy notes or floral, juicy sweetness. Explain safe handling of seeds, skins and stones before blending.
 
-### 845. Fresh Sugarcane Mint Cooler For Freelancer Social
+### 829. Moringa Leaf with Orange Blossom Water Iced Tea
 
-Tonight, with freelancers coming for a co-working social, try a sugarcane mint cooler. Work out a tips sheet to freshen sugarcane juice with mint and lime, covering how to strain juice immediately after extraction and drink it fresh rather than storing, made ahead for [serving time]. Remember: sugarcane juice ferments within hours.
+Plan a drink around 220 ml moringa leaf infusion, 1/2 tsp orange blossom water and 220 ml cold water, with ingredient list. Working method: steep leaves briefly, strain well; steep covered, strain, refrigerate, preserving green, peppery and earthy freshness, citrus-floral perfume finishing. Explain a Jain option without root vegetables or honey, balanced for everyone.
 
-### 846. Grape Mint Cooler Guide For Workshop Guests
+### 830. Allspice Mugicha Barley Tea Infusion Cooler
 
-The grape mint cooler I have in mind fits job seekers at a confidence-building workshop. Compose a serving plan to press black grapes into a mint cooler with steps to crush grapes without breaking bitter seeds, then chill deeply for a deep ruby colour, without any caffeine at all. Note that grape skins add pleasant tannin-like grip.
+Set out steps for 230 ml mugicha barley tea with 1/4 tsp ground allspice, plus 230 ml chilled water with no added sweetener. Show how to simmer barley, strain, chill, then steep, strain, chill until cold without dulling toasty, dark and refreshing notes or clove-cinnamon warmth. Top up only after tasting first.
 
-### 847. Society Volunteers Special: Plum Cooler
+### 831. Mugicha Barley Tea Galangal Iced Tea
 
-This weekend, guests like housing society volunteers notice a thoughtful plum cooler at a community meeting. Build a shopping list to cook plums into a tart-sweet cooler base, showing ways to simmer until skins release colour and strain and chill the base overnight, with quantities in both ml and cups. Keep in mind: plum tartness varies by ripeness.
+Write a recipe using 200 ml mugicha barley tea, 1 tsp sliced galangal and 220 ml cold water. Guide makers to simmer barley, strain, chill, then steep, strain, chill until cold, toasty, dark and refreshing notes first, piney, citrusy heat second. Give allergen labelling wording and a texture-safe substitute option.
 
-### 848. Easy Pear Vanilla Cooler For Seller Meetup
+### 832. Lavender Nannari Tea Iced Tea
 
-At home, start a seller meetup with a pear vanilla cooler for online sellers. Create a batch template to pair soft pear with gentle vanilla: first poach firm pears until just tender, next use vanilla sparingly so pear leads, extra fizzy, poured at the table. One caution: pear browns fast once cut.
+Give a step-by-step recipe starting with 200 ml nannari root infusion, 1/2 tsp lavender buds and 230 ml chilled water. Working method: simmer roots, strain well; steep covered, strain, refrigerate, preserving sarsaparilla-like, dark and sweet freshness, perfumed, slightly bitter floral note finishing. Note fruit washing, ice hygiene and clean-blender steps for groups.
 
-### 849. Apple Cinnamon Cooler For Restaurant Staff
+### 833. Nannari Tea with Lemongrass Iced Tea
 
-A chilled apple cinnamon cooler belongs at a pre-service tasting with restaurant staff. Shape a flavour outline to spice apple juice with warm cinnamon: simmer a cinnamon stick, then remove it; serve chilled with an apple fan garnish, with a seasonal fruit swap included. Worth knowing: ground cinnamon turns gritty in cold drinks.
+Give a recipe: 220 ml nannari root infusion, 1 bruised lemongrass stalk, 230 ml chilled water with no added sweetener. Key step: simmer roots, strain well. Then steep, strain, chill until cold, checking sarsaparilla-like, dark and sweet notes against a citrus-grass aroma. Describe expected colour and aroma, and rescuing a flat batch.
 
-### 850. School Teachers: Cranberry Orange Sparkler Ideas
+### 834. Nettle Leaf Tea with Cardamom Iced Tea
 
-In summer, for a staff-room celebration, school teachers would enjoy a cranberry orange sparkler. Compile a prep schedule to sharpen orange juice with cranberry tartness, covering how to layer cranberry over orange for colour and top with soda for a festive sparkle, with ice from [ice you have at home]. Final line: cranberry juice blends are often pre-sweetened.
+Prepare a recipe outline with 240 ml nettle leaf infusion, 1/4 tsp ground cardamom, 220 ml cold water plus a few stevia drops. In order: use dried leaves, strain well, steep, strain, chill until cold, taste, adjust so warm floral depth never dominates. Give jug quantities for eight guests and a single-glass version.
 
-### 851. Alcohol-Free Passion Fruit Mint Cooler For Clinic Staff
+### 835. Bay Leaf Nilgiri Tea Iced Tea
 
-After lunch, make a busy clinic day memorable for clinic front-desk staff with a passion fruit mint cooler. Plan a costing budget to stretch pricey passion fruit with mint soda with steps to strain half the seeds, keep some for looks, then sweeten lightly to keep its perfume, in under 15 minutes. Plainly: passion fruit aroma fades after mixing.
+Give a recipe: 240 ml nilgiri tea infusion, 1 bay leaf, 220 ml cold water. Technique: steep, chill without squeezing leaves, steep, strain, chill until cold, protect fragrant, brisk and golden notes while a warm tea-like depth develops. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 852. Dragon Fruit Lime Cooler: Content Creators Version
+### 836. Nilgiri Tea with Rosemary Iced Tea
 
-Dragon fruit lime cooler says welcome to content creators at a photo shoot break. Lay out a presentation guide to give mild dragon fruit a lime backbone, showing ways to blend pink flesh for dramatic colour and add mint to wake up the flavour, using only [equipment you already own]. Add that dragon fruit alone tastes very mild.
+Devise a drink recipe using 200 ml nilgiri tea infusion, 1 short rosemary sprig and 230 ml chilled water. Show how to steep, chill without squeezing leaves, then steep, strain, chill until cold without dulling fragrant, brisk and golden notes or a piney aromatic thread. Keep ice separate for dilution control.
 
-### 853. Fresh Muskmelon Cooler For Charity Volunteers
+### 837. Clove Oolong Tea Infusion Cooler
 
-On Sunday, at a charity drive, a muskmelon cooler gives donation volunteers a real choice. Develop a variation list to blend muskmelon into a fragrant summer cooler: first chill melon before blending for thickness, next add a salt pinch to sharpen sweetness, with an allergy-friendly swap included. Mention that melon juice separates if left standing.
+Set out steps for 230 ml oolong tea infusion with 2 whole cloves, plus 230 ml chilled water. Method: rinse leaves, steep in rounds, then steep covered, strain, refrigerate; aim for orchid-like, toasty and layered notes lifted by a pungent warm accent. Note caffeine content on the menu for guests avoiding stimulants.
 
-### 854. Papaya Lime Cooler Guide For Diwali Party
+### 838. Coriander Seed Oolong Tea Cold Brew
 
-Serve a papaya lime cooler to festival guests at a Diwali party. Prepare a storage notes to brighten papaya with lime and mint: use fully ripe papaya for sweetness; strain if the texture feels heavy, using frozen fruit when fresh is unavailable. Close with this: lime rescues papaya from blandness.
+Compose a recipe around 210 ml oolong tea infusion, 1/2 tsp crushed coriander seeds and 220 ml cold water plus 1 tsp coconut sugar. Technique: rinse leaves, steep in rounds, steep covered, strain, refrigerate, protect orchid-like, toasty and layered notes while citrusy, warm spice develops. Stir once, then leave layers undisturbed.
 
-### 855. Sangeet Evening Special: Anjeer Milk Cooler
+### 839. Pandan Tea Peach Slices Iced Tea
 
-Seasonal anjeer milk cooler, simple and fresh, works for wedding guests at a sangeet evening. Arrange a garnish ideas list to soak dried figs into a rich milk cooler, covering how to blend soaked figs with chilled milk and top with chopped nuts if guests allow, as a still version without soda. Remember: fig seeds add a pleasant crunch.
+Draft a recipe built on 220 ml pandan leaf infusion, 40 g peach slices and 220 ml cold water. Knot leaves, simmer gently; then steep covered, strain, refrigerate. Keep vanilla-green, fragrant and smooth notes clear, stone-fruit sweetness at finish. Describe its place in a weekly rotation beside neighbouring flavours.
 
-### 856. Easy Badam Milk Cooler For Kids Birthday
+### 840. Pandan Tea Rose Petals Infusion Cooler
 
-In the evening, I am hosting young children for a kids birthday party and want a badam milk cooler. Offer a tasting notes page to make almond milk cooler with saffron with steps to soak and peel almonds for smoothness, then warm spices gently, then chill fully, with sweetness adjusted to [guest preference]. Note that saffron colour deepens while resting.
+Prepare a recipe outline with 240 ml pandan leaf infusion, 1 tbsp dried rose petals, 230 ml chilled water. Knot leaves, simmer gently; then cold-steep, strain, serve cold. Keep vanilla-green, fragrant and smooth notes clear, floral perfume and pink tint at finish. Give a Jain variation without onion or garlic, keeping flavour complete.
 
-### 857. Thandai Style Cooler For Jain Family Dinner
+### 841. Raspberry Leaf Tea Apple Slices Infusion Cooler
 
-A thandai style cooler could lift a Jain family dinner for a Jain family. Sketch a party menu to grind thandai spices into a festive milk cooler, showing ways to soak nuts and seeds before grinding and strain for a smooth, elegant sip, for serving outdoors in [your city] heat. Keep in mind: rose and pepper should stay in balance.
+Draft menu notes using 230 ml raspberry leaf infusion, 40 g apple slices and 220 ml cold water plus a few stevia drops. Explain how to steep dried leaves, strain, then cold-steep, strain, serve cold, keeping tea-like, tannic and mild notes foremost, orchard freshness behind. Chill the jug, not just glasses.
 
-### 858. Office Lunch: Kesar Pista Milk Cooler Ideas
+### 842. Raspberry Leaf Tea with Orange Blossom Water Cold Brew
 
-For once, for an office team, a kesar pista milk cooler feels festive and alcohol-free. Put together a quick guide to infuse milk with saffron and pistachio: first bloom saffron in warm milk first, next garnish with slivered pista on top, for [number of guests]. One caution: pista garnish softens if added early.
+Give clear steps for combining 220 ml raspberry leaf infusion with 1/2 tsp orange blossom water, finished with 220 ml cold water plus 1 tsp coconut sugar. Show how to steep dried leaves, strain, then cold-steep, strain, serve cold without dulling tea-like, tannic and mild notes or citrus-floral perfume. Chill glasses before pouring.
 
-### 859. Alcohol-Free Masala Soda For Cafe Weekend Menu
+### 843. Rooibos Tea with Butterfly Pea Iced Tea
 
-This season, when cafe customers gather for a weekend cafe menu, a masala soda keeps everyone included. Frame a prep checklist to build masala soda with a proper spice kick: mix spice powder into lemon juice first; pour soda fast for maximum fizz, with a Jain-friendly option, no onion, garlic or honey. Worth knowing: spice powder clumps in plain soda.
+Plan a drink around 220 ml rooibos infusion, 6 butterfly pea flowers and 220 ml cold water, with ingredient list. Method: simmer, strain fine needles, then steep covered, strain, refrigerate; aim for red, woody and naturally sweet notes lifted by indigo colour that shifts with acid. Chill the jug, not just glasses.
 
-### 860. Nimbu Soda Variations: Parents At Home Version
+### 844. Rooibos Tea Hibiscus Iced Tea
 
-Nimbu soda variations is my pick for a relaxed family lunch with my parents. Map out a serving steps list to vary nimbu soda with herbs and spices, covering how to try mint, cumin or black salt twists and keep lemon juice fresh, never bottled, with leftover storage notes included. Final line: bottled lemon tastes noticeably flat.
+Give a recipe: 240 ml rooibos infusion, 1 tbsp dried hibiscus calyces, 230 ml chilled water plus a few stevia drops. Show how to simmer, strain fine needles, then cold-steep, strain, serve cold without dulling red, woody and naturally sweet notes or tartness and crimson colour. Serve immediately after final stir.
 
-### 861. Fresh Herb Infused Syrup For Elderly Neighbours
+### 845. Rose Petal Tea Cucumber Ribbons Infusion Cooler
 
-After the meal, I want a herb infused syrup that suits elderly neighbours at an evening visit. Draft a flavour comparison to infuse syrup with herbs for instant flavour with steps to steep herbs off heat to avoid bitterness, then strain and refrigerate in labelled bottles, with a photo-ready presentation finish. Plainly: infused syrups spoil faster than plain.
+Outline a recipe: 210 ml rose petal infusion, 4 cucumber ribbons, 220 ml cold water. Show how to use unsprayed petals, steep covered, then cold-steep, strain, serve cold without dulling pink, fragrant and delicate notes or cool, green freshness. Give a picnic-flask method with safe cooling and arrival steps.
 
-### 862. Fruit Puree Ice Cube Guide For Small Shop Owners
+### 846. Rose Petal Tea with Strawberry Pieces Infusion Cooler
 
-Serving a fruit puree ice cube at a staff refreshment break would please small shop owners. Write a hosting plan to freeze fruit puree into flavour cubes, showing ways to freeze puree in silicone trays overnight and drop cubes into soda for gradual flavour, with fruit from [your local market]. Add that puree cubes melt slower than juice.
+Plan a drink around 200 ml rose petal infusion, 40 g strawberry pieces and 220 ml cold water plus a few stevia drops, with ingredient list. First use unsprayed petals, steep covered; next steep covered, strain, refrigerate until pink, fragrant and delicate base balances with berry fragrance. Pour over fresh ice, not crushed.
 
-### 863. First-Time Hosts Special: Gentle Herb Muddling Guide
+### 847. Sencha with Cinnamon Cold Brew
 
-Think gentle herb muddling guide, made fresh for first-time hosts at a housewarming dinner. Design a recipe notes to muddle herbs without shredding them bitter: first press and twist rather than pounding, next add herbs before ice for better contact, in [glass size you own] glasses. Mention that shredded mint turns drinks murky.
+Give a step-by-step recipe starting with 220 ml sencha green tea infusion, 1/2 tsp ground cinnamon and 230 ml chilled water plus a few stevia drops. Use cooler water, steep briefly; then steep, strain, chill until cold. Keep grassy, umami and vivid-green notes clear, sweet woody warmth at finish. Keep portions even across glasses.
 
-### 864. Easy Shaking Versus Stirring Guide For College Students
+### 848. Sencha with Makrut Lime Leaf Cold Brew
 
-At the cafe, a hostel celebration calls for a shaking versus stirring guide that college students will love. Assemble a recipe card to choose shaking or stirring for each drink: shake citrus drinks for aeration; stir delicate layered drinks gently, with garnish from [herbs you can buy]. Close with this: shaking soda drinks kills their fizz.
+Present a recipe card: 210 ml sencha green tea infusion, 2 torn makrut lime leaves, 220 ml cold water plus 2 tsp sugar syrup. Explain how to use cooler water, steep briefly, then cold-steep, strain, serve cold, keeping grassy, umami and vivid-green notes foremost, an intense lime perfume behind. Keep portions even across glasses.
 
-### 865. Glass Rimming Guide For Remote Workers
+### 849. Jasmine Shiso Tea Infusion Cooler
 
-Tonight, remote workers deserve something special at a work-from-home afternoon, starting with a glass rimming guide. Work out a checklist to rim glasses with salt, sugar or spice, covering how to moisten rims with a citrus wedge and dip and twist on a flat plate, with a costing note for [number of servings]. Remember: wet rims drip and look messy.
+Compose a recipe around 240 ml shiso leaf infusion, 1 tsp dried jasmine flowers and 220 ml cold water. Steep leaves, watch colour shift; then cold-steep, strain, serve cold. Keep minty, clove-like and purple-green notes clear, heady floral perfume at finish. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 866. Family Sunday: Dehydrated Citrus Garnish Ideas
+### 850. Clove Silver Needle Tea Infusion Cooler
 
-Tomorrow, picture a Sunday gathering: the whole family, good food, and a dehydrated citrus garnish. Compose a menu list to dry citrus wheels for elegant garnish with steps to slice thinly and dry on low heat, then store wheels airtight away from moisture, with a reduced-sugar version alongside. Note that thick slices stay leathery, not crisp.
+Outline a recipe: 200 ml silver needle tea infusion, 2 whole cloves, 230 ml chilled water. Key step: steep buds gently, strain. Then steep covered, strain, refrigerate, checking silky, melon-sweet and pale notes against a pungent warm accent. Note serving temperature, glass size and how long texture holds.
 
-### 867. Alcohol-Free Cafe Mocktail Costing Guide For Coaching Students
+### 851. Silver Needle Tea Elderflower Cold Brew
 
-A good cafe mocktail costing guide can anchor a study break for coaching-centre students. Build a step guide to cost a mocktail menu for a small cafe: price garnish and ice, not only juice; track wastage from fresh fruit daily, for [number of guests]. Keep in mind: cheap-looking drinks still carry labour cost.
+Devise a drink recipe using 230 ml silver needle tea infusion, 1 tbsp dried elderflowers and 230 ml chilled water plus a few stevia drops. Show how to steep buds gently, strain, then cold-steep, strain, serve cold without dulling silky, melon-sweet and pale notes or muscat-like floral sweetness. Serve on a coaster, condensation expected.
 
-### 868. Fresh Juice Storage Guide: Train Travellers Version
+### 852. Blueberries Tulsi Tea Cold Brew
 
-Plan a fresh juice storage guide for travellers at a long train journey. Create a notes page to store fresh juice safely for service: first fill bottles to the brim to limit air, next label every bottle with time made, at a mild spice level for everyone. One caution: fresh juice flavour drops within a day.
+Write preparation notes for 240 ml tulsi leaf infusion with 30 g blueberries, combined with 230 ml chilled water. Key step: steep leaves, strain stems. Then steep covered, strain, refrigerate, checking clove-basil scented and warming notes against dusky berry burst. Suggest a contrasting snack pairing and a seasonal ingredient swap.
 
-### 869. Fresh Ice Hygiene Guide For Teen Birthday
+### 853. Vetiver Tea Marigold Iced Tea
 
-Fresh ice hygiene guide, colourful and alcohol-free, suits parents of teenagers at a birthday at home. Shape a comparison table to keep drink ice clean and safe: use a scoop, never hands or glasses; store ice away from raw food, within [budget per glass]. Worth knowing: ice is food and needs the same care.
+Describe a recipe using 240 ml vetiver root infusion, 1 tbsp marigold petals and 230 ml chilled water plus 3 soaked dates. Explain how to soak roots, strain grit, then steep, strain, chill until cold, keeping earthy, smoky and cooling-scented notes foremost, golden colour and tangy florals behind. Serve immediately for brightest colour.
 
-### 870. Allergy Labelling Guide Guide For Freelancer Social
+### 854. Rose Petals Vetiver Tea Cold Brew
 
-In summer, with freelancers coming for a co-working social, try an allergy labelling guide. Compile a tips sheet to label drinks for common allergies clearly, covering how to list nuts, dairy and seeds on menus and keep separate blenders where possible, made ahead for [serving time]. Final line: hidden nut garnish is a real risk.
+Describe a recipe using 240 ml vetiver root infusion, 1 tbsp dried rose petals and 220 ml cold water plus 1 tsp coconut sugar. First soak roots, strain grit; next steep, strain, chill until cold until earthy, smoky and cooling-scented base balances with floral perfume and pink tint. Keep garnish dry until serving.
 
-### 871. Workshop Guests Special: Reduced Sugar Drink Menu
+### 855. White Peony Tea with Mango Cubes Infusion Cooler
 
-The reduced sugar drink menu I have in mind fits job seekers at a confidence-building workshop. Plan a serving plan to build a reduced-sugar menu guests enjoy with steps to offer half-sweet versions of bestsellers, then use acidity and herbs for interest, without any caffeine at all. Plainly: removing sugar exposes weak fruit flavour.
+Compose a recipe around 210 ml white peony tea infusion, 40 g mango cubes and 230 ml chilled water plus a few stevia drops. Key step: steep gently, never boil leaves. Then steep, strain, chill until cold, checking soft, hay-sweet and delicate notes against tropical sweetness. Taste before adding more sweetener.
 
-### 872. Easy Homemade Electrolyte Cooler For Society Volunteers
+### 856. White Peony Tea Star Anise Cold Brew
 
-Before dinner, guests like housing society volunteers notice a thoughtful homemade electrolyte cooler at a community meeting. Lay out a shopping list to mix salt, citrus and coconut water coolers: keep salt modest and taste carefully; serve after outdoor activity in heat, for [number of guests]. Add that very salty drinks discourage drinking enough.
+Set out steps for 240 ml white peony tea infusion with 1 whole star anise, plus 230 ml chilled water. Show how to steep gently, never boil leaves, then cold-steep, strain, serve cold without dulling soft, hay-sweet and delicate notes or sweet liquorice-like perfume. Label caffeine clearly, with a caffeine-free alternative for children.
 
-### 873. Fasting Day Drink For Seller Meetup
+### 857. Yerba Mate Black Pepper Iced Tea
 
-On Sunday, start a seller meetup with a fasting day drink for online sellers. Develop a batch template to plan drinks for guests observing a fast: first ask each guest what their fast allows, next keep options simple and clearly labelled, extra fizzy, poured at the table. Mention that fasting rules differ between families.
+Draft steps and quantities: 240 ml yerba mate infusion, 1/4 tsp cracked black pepper, 220 ml cold water. Method: steep warm, avoid boiling leaves, then cold-steep, strain, serve cold; aim for grassy, bitter and energising notes lifted by a slow, dry heat. State caffeine clearly and keep serving size modest for sensitive guests.
 
-### 874. Restaurant Staff: Celebration Drink for Expectant Guests Ideas
+### 858. Fennel Seed Yerba Mate Infusion Cooler
 
-A chilled celebration drink for expectant guests belongs at a pre-service tasting with restaurant staff. Prepare a flavour outline to make expectant guests feel fully included: use pasteurised juices and washed fruit; avoid raw sprouted garnishes entirely, with a seasonal fruit swap included. Close with this: always ask about personal preferences first.
+Formulate a recipe with 210 ml yerba mate infusion, 1/2 tsp crushed fennel seeds, 230 ml chilled water. Working method: steep warm, avoid boiling leaves; steep, strain, chill until cold, preserving grassy, bitter and energising freshness, sweet anise freshness finishing. Describe layered presentation, pouring order and spoon guidance for guests.
 
-### 875. Alcohol-Free Gentle Low-acid Cooler For School Teachers
 
-Next gathering, for a staff-room celebration, school teachers would enjoy a gentle low-acid cooler. Arrange a prep schedule to soften acidity for elderly guests, covering how to choose melon, coconut and milk bases and serve smaller glasses, refilled often, with ice from [ice you have at home]. Remember: very cold drinks can bother sensitive teeth.
+## Frozen slush, granita and gola (new)
 
-### 876. Alcohol-Free Mango Mint Cooler For Content Creators
+### 859. Acai Coconut Flakes Sorbet Drink
 
-This season, for content creators, a mango mint cooler feels festive and alcohol-free. Develop a hosting plan to pair Alphonso-style mango with fresh mint, showing ways to blend mango pulp until completely smooth and fold in mint at the end, not blended, as a still version without soda. Worth knowing: mango pulp thickness changes dilution needs.
+Formulate a recipe with 150 g unsweetened acai puree, 1 tbsp toasted coconut flakes, 150 g ice cubes. Guide makers to thaw puree, never refreeze leftovers, then blend frozen portions spoonable, loosen slightly, deep-purple, earthy and berry-rich notes first, toasty coconut richness second. Add a low-sugar version sweetened mainly by ripe fruit itself.
 
-### 877. Guava and Chilli Cooler: Charity Volunteers Version
+### 860. Rosemary Acai Ice Gola
 
-On a warm day, when donation volunteers gather for a charity drive, a guava and chilli cooler keeps everyone included. Prepare a recipe notes to add gentle chilli warmth to guava juice: rim glasses with chilli salt lightly; keep a plain rim option for mild palates, for [number of guests]. Final line: chilli heat builds sip after sip.
+Draft a recipe built on 160 g unsweetened acai puree, 1 short rosemary sprig and 150 g ice cubes. Key step: thaw puree, never refreeze leftovers. Then pack shaved ice, pour over, serve spooned, checking deep-purple, earthy and berry-rich notes against a piney aromatic thread. Keep a tasting spoon ready.
 
-### 878. Fresh Lychee Rose Cooler For Diwali Party
+### 861. Acerola with Black Salt Slush
 
-Lychee rose cooler is my pick for a Diwali party with festival guests. Arrange a recipe card to match delicate lychee with a whisper of rose: use lychee syrup sparingly for sweetness; float one whole lychee as garnish, for serving outdoors in [your city] heat. Plainly: rose overpowers lychee very easily.
+Write a recipe using 190 g acerola cherry pulp, 1/4 tsp black salt and 170 g shaved ice. Explain how to remove seeds, use ripe red fruit, then blend with ice to spoonable slush, keeping scarlet, fiercely tart and vitamin-rich notes foremost, a sulphurous, tangy savouriness behind. Use a wide glass for aroma.
 
-### 879. Pomegranate Mint Sparkler Guide For Sangeet Evening
+### 862. Apricot Lemon Juice Slush
 
-Before guests arrive, I want a pomegranate mint sparkler that suits wedding guests at a sangeet evening. Offer a checklist to turn pomegranate juice into a jewel-red sparkler, covering how to press seeds gently to avoid bitter pith and add mint sprigs without crushing them, for [number of guests]. Add that pomegranate stains clothes and counters.
+Formulate a recipe with 160 g ripe apricot flesh, 15 ml lemon juice, 150 g ice cubes. Show how to halve, remove stones, keep skins, then blend with ice to spoonable slush without dulling velvety, tart-sweet and orange notes or clean, bright acidity. Cover leftover storage, refreshing separation, and signs to discard a batch.
 
-### 880. Kids Birthday Special: Kiwi Cucumber Cooler
+### 863. Asian Pear with Sage Slush
 
-Serving a kiwi cucumber cooler at a kids birthday party would please young children. Sketch a menu list to blend kiwi tartness with cool cucumber with steps to peel kiwi fully to avoid fuzzy bits, then strain tiny seeds if texture bothers guests, with a Jain-friendly option, no onion, garlic or honey. Mention that kiwi enzymes can thin dairy drinks.
+Draft steps and quantities: 150 g asian pear flesh, 3 sage leaves, 170 g shaved ice. Peel, core, serve very cold; then blend with ice to spoonable slush. Keep crisp, watery and delicately sweet notes clear, a savoury, soft bitterness at finish. Add Jain labelling notes so guests can choose without asking twice.
 
-### 881. Easy Peach and Herb Cooler For Jain Family Dinner
+### 864. Assam Tea with Butterfly Pea Slush
 
-Think peach and herb cooler, made fresh for a Jain family at a Jain family dinner. Put together a step guide to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, for [number of guests]. Close with this: underripe peaches taste flat and sour.
+Write a batch recipe using 150 ml assam tea infusion, 6 butterfly pea flowers and 160 g crushed ice. Explain how to steep briefly, avoid stewed bitterness, then blend with ice to spoonable slush, keeping malty, amber and brisk notes foremost, indigo colour that shifts with acid behind. Rest briefly so flavours marry.
 
-### 882. Hibiscus Berry Cooler For Office Lunch
+### 865. Lemon Juice Bael Sorbet Drink
 
-Tonight, an office lunch calls for a hibiscus berry cooler that an office team will love. Frame a notes page to brew hibiscus into a tart ruby cooler: first steep dried flowers off the boil, next sweeten after straining, tasting as you go, with a photo-ready presentation finish. Remember: hibiscus tartness surprises first-time drinkers.
+Plan a drink around 170 g bael pulp, 15 ml lemon juice and 150 g ice cubes plus 3 soaked dates, with ingredient list. Key step: strain seeds and fibrous strands. Then blend frozen portions spoonable, loosen slightly, checking aromatic, dense and marmalade-like notes against clean, bright acidity. Use fresh ice for every glass.
 
-### 883. Cafe Weekend Menu: Tamarind and Date Cooler Ideas
+### 866. Banana Kokum Extract Granita
 
-Tomorrow, cafe customers deserve something special at a weekend cafe menu, starting with a tamarind and date cooler. Map out a comparison table to sweeten tamarind naturally with dates: soak dates until they blend smoothly; strain fibres for a silky finish, with fruit from [your local market]. Note that date sweetness deepens as it chills.
+Create a recipe card listing 150 g ripe banana flesh, 20 ml kokum extract, 150 g ice cubes. Method: use speckled fruit for full flavour, then freeze shallow, scrape every thirty minutes; aim for creamy, mellow and naturally sweet notes lifted by ruby sourness. Explain changing supporting dose for under-ripe or over-ripe mains.
 
-### 884. Alcohol-Free Bel Sherbet For Parents At Home
+### 867. Mint Black Grape Slush
 
-This weekend, picture a relaxed family lunch: my parents, good food, and a bel sherbet. Draft a tips sheet to make bel sherbet with its earthy sweetness, covering how to scoop pulp away from seeds carefully and strain twice for a smooth sherbet, in [glass size you own] glasses. Keep in mind: bel pulp thickens quickly in the fridge.
+Write a batch recipe using 180 ml black grape juice, 6 torn mint leaves and 160 g crushed ice. Crush, strain, chill for clarity; then blend with ice to spoonable slush. Keep dark, musky and tannic notes clear, a cooling green lift at finish. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 885. Khus Cooler: Elderly Neighbours Version
+### 868. Blackcurrant Butterfly Pea Ice Gola
 
-A good khus cooler can anchor an evening visit for elderly neighbours. Write a serving plan to use khus syrup for a green summer cooler with steps to dilute syrup well so perfume stays gentle, then serve over plenty of crushed ice, with garnish from [herbs you can buy]. One caution: khus syrup is intensely sweet.
+Give a step-by-step recipe starting with 170 g blackcurrants, 6 butterfly pea flowers and 170 g shaved ice. Working method: strip berries from stalks first; pack shaved ice, pour over, serve spooned, preserving musky, deep-purple and sharp freshness, indigo colour that shifts with acid finishing. Pour gently over ice cubes.
 
-### 886. Fresh Sattu Cooler For Small Shop Owners
+### 869. Blackcurrant Vanilla Bean Sorbet Drink
 
-Plan a sattu cooler for small shop owners at a staff refreshment break. Design a shopping list to whisk roasted gram sattu into a filling cooler, showing ways to add lemon and roasted cumin for brightness and offer a Jain version with no onion, with a costing note for [number of servings]. Worth knowing: sattu settles, so stir before serving.
+Write method notes for 180 g blackcurrants, seeds from 1/2 vanilla bean and 150 g ice cubes plus a few stevia drops. Show how to strip berries from stalks first, then blend frozen portions spoonable, loosen slightly without dulling musky, deep-purple and sharp notes or soft, creamy perfume. Pour slowly to protect the foam.
 
-### 887. Sol Kadhi Style Cooler Guide For First-Time Hosts
+### 870. Cantaloupe Cinnamon Granita
 
-Fresh sol kadhi style cooler, colourful and alcohol-free, suits first-time hosts at a housewarming dinner. Assemble a batch template to blend coconut milk with kokum for sol kadhi style: first keep it Jain-friendly with no garlic, next serve chilled in small glasses, with a reduced-sugar version alongside. Final line: coconut milk splits if boiled hard.
+Build a recipe from 170 g cantaloupe flesh, 1/2 tsp ground cinnamon and 160 g crushed ice with no added sweetener. Guide makers to scoop seed cavity clean first, then freeze shallow, scrape every thirty minutes, salmon-orange, musky and sweet notes first, sweet woody warmth second. Keep portions even across glasses.
 
-### 888. College Students Special: Tomato Basil Cooler
+### 871. Carrot Raw Mango Powder Ice Gola
 
-After lunch, with college students coming for a hostel celebration, try a tomato basil cooler. Work out a flavour outline to make a savoury tomato cooler without onion: use ripe tomatoes and a celery-salt pinch; add basil oil drops on top, as one large jug plus a single-glass version. Plainly: underripe tomatoes taste thin and sharp.
+Write a recipe using 180 ml carrot juice, 1/2 tsp raw mango powder and 160 g crushed ice. Show how to scrub, trim tops, juice fresh, then pack shaved ice, pour over, serve spooned without dulling orange, earthy-sweet and bright notes or dry, fruity tartness. Pour gently over ice cubes.
 
-### 889. Easy Beetroot Apple Cooler For Remote Workers
+### 872. Lychee Pieces Chamomile Tea Sorbet Drink
 
-The beetroot apple cooler I have in mind fits remote workers at a work-from-home afternoon. Compose a prep schedule to balance earthy beetroot with sweet apple, covering how to juice apple last to slow browning and add lemon to keep the colour bright, at a mild spice level for everyone. Add that beetroot colour stains hands and boards.
+Formulate a recipe with 190 ml chamomile flower infusion, 40 g lychee pieces, 160 g crushed ice. First steep covered, avoid over-steeping; next blend frozen portions spoonable, loosen slightly until apple-scented, golden and soft base balances with floral, juicy sweetness. Describe expected colour and aroma, and rescuing a flat batch.
 
-### 890. Green Herb Cooler For Family Sunday
+### 873. Cherimoya Lime Peel Sorbet Drink
 
-On Sunday, guests like the whole family notice a thoughtful green herb cooler at a Sunday gathering. Build a costing budget to blend coriander and mint into a green cooler with steps to blanch herbs briefly to lock colour, then strain for guests who dislike bits, within [budget per glass]. Mention that herb drinks darken within hours.
+Give a recipe: 180 g cherimoya flesh, 1 strip of lime peel, 160 g crushed ice. Method: scoop flesh, discard every dark seed, then blend frozen portions spoonable, loosen slightly; aim for velvety, pear-sweet and tropical notes lifted by green citrus oil. Explain safe handling of seeds, skins and stones before blending.
 
-### 891. Coaching Students: Banana Date Shake Ideas
+### 874. Cherry with Star Anise Granita
 
-This time, start a study break with a banana date shake for coaching-centre students. Create a presentation guide to sweeten a banana shake only with dates, showing ways to freeze banana pieces for thickness and blend dates with warm milk first, made ahead for [serving time]. Close with this: overripe banana dominates every other flavour.
+Set out steps for 160 g pitted cherries with 1 whole star anise, plus 160 g crushed ice. Technique: pit carefully, check for stray stones, freeze shallow, scrape every thirty minutes, protect glossy, sweet-tart and deep-red notes while sweet liquorice-like perfume develops. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 892. Alcohol-Free Chikoo Shake For Train Travellers
+### 875. Butterfly Pea Cranberry Sorbet Drink
 
-A chilled chikoo shake belongs at a long train journey with travellers. Shape a variation list to turn chikoo into a caramel-like shake: first remove every seed before blending, next chill the fruit for a thicker shake, without any caffeine at all. Remember: chikoo sweetness needs no extra sugar.
+Write a recipe plan using 170 g cooked cranberries, 6 butterfly pea flowers and 170 g shaved ice. In order: simmer until berries pop, then strain, blend frozen portions spoonable, loosen slightly, taste, adjust so indigo colour that shifts with acid never dominates. Give jug quantities for eight guests and a single-glass version.
 
-### 893. Sitaphal Shake: Teen Birthday Version
+### 876. Custard Apple with Matcha Ice Gola
 
-In the evening, for a birthday at home, parents of teenagers would enjoy a sitaphal shake. Compile a storage notes to deseed sitaphal for a creamy shake: press pulp through a sieve patiently; keep added milk minimal for richness, with quantities in both ml and cups. Note that sitaphal seeds must never be blended.
+Write a recipe plan using 170 g custard apple pulp, 1 tsp sifted matcha and 150 g ice cubes. In order: press pulp through sieve, discard seeds, pack shaved ice, pour over, serve spooned, taste, adjust so grassy umami and green colour never dominates. Garnish simply and serve at once.
 
-### 894. Fresh Tender Coconut Lime Cooler For Freelancer Social
+### 877. Darjeeling Tea Orange Segments Sorbet Drink
 
-At the party, make a co-working social memorable for freelancers with a tender coconut lime cooler. Plan a garnish ideas list to lift tender coconut water with lime, covering how to scrape soft malai into ribbons and serve in the shell when possible, extra fizzy, poured at the table. Keep in mind: coconut water sours quickly once opened.
+Outline a recipe: 190 ml darjeeling tea infusion, 40 g orange segments, 170 g shaved ice. First steep gently, strain leaves promptly; next blend frozen portions spoonable, loosen slightly until muscatel, floral and pale base balances with bright citrus burst. Add an elderly-friendly version: softer texture, gentler spice, smaller serving.
 
-### 895. Sugarcane Mint Cooler Guide For Workshop Guests
+### 878. Dragon Fruit Chaat Masala Sorbet Drink
 
-Sugarcane mint cooler says welcome to job seekers at a confidence-building workshop. Lay out a tasting notes page to freshen sugarcane juice with mint and lime with steps to strain juice immediately after extraction, then drink it fresh rather than storing, with a seasonal fruit swap included. One caution: sugarcane juice ferments within hours.
+Plan a drink around 170 g magenta dragon fruit flesh, 1/2 tsp chaat masala and 160 g crushed ice, with ingredient list. Technique: peel skin, keep tiny seeds in, blend frozen portions spoonable, loosen slightly, protect mild, melon-like and vividly pink notes while tangy, funky spice develops. Serve smaller portions for rich flavours.
 
-### 896. Society Volunteers Special: Grape Mint Cooler
+### 879. Feijoa with Matcha Ice Gola
 
-This season, at a community meeting, a grape mint cooler gives housing society volunteers a real choice. Develop a party menu to press black grapes into a mint cooler: crush grapes without breaking bitter seeds; chill deeply for a deep ruby colour, for [number of guests]. Worth knowing: grape skins add pleasant tannin-like grip.
+Describe a recipe using 180 g scooped feijoa flesh, 1 tsp sifted matcha and 170 g shaved ice. Guide makers to scoop flesh, discard gritty skin, then pack shaved ice, pour over, serve spooned, guava-mint scented and grainy notes first, grassy umami and green colour second. Keep portions even across glasses.
 
-### 897. Easy Plum Cooler For Seller Meetup
+### 880. Fennel Seed Tea Pear Slices Granita
 
-Serve a plum cooler to online sellers at a seller meetup. Prepare a quick guide to cook plums into a tart-sweet cooler base: first simmer until skins release colour, next strain and chill the base overnight, in under 15 minutes. Final line: plum tartness varies by ripeness.
+Compose a recipe around 180 ml fennel seed infusion, 40 g pear slices and 150 g ice cubes plus 2 tsp sugar syrup. Method: crush seeds, steep covered, then freeze shallow, scrape every thirty minutes; aim for anise-sweet, pale and digestive notes lifted by mellow orchard sweetness. Use a small glass; flavour is concentrated.
 
-### 898. Pear Vanilla Cooler For Restaurant Staff
+### 881. Genmaicha Mango Cubes Sorbet Drink
 
-Seasonal pear vanilla cooler, simple and fresh, works for restaurant staff at a pre-service tasting. Arrange a prep checklist to pair soft pear with gentle vanilla: poach firm pears until just tender; use vanilla sparingly so pear leads, using only [equipment you already own]. Plainly: pear browns fast once cut.
+Formulate a recipe with 170 ml genmaicha tea infusion, 40 g mango cubes, 150 g ice cubes. Steep, strain rice grains out; then blend frozen portions spoonable, loosen slightly. Keep popcorn-toasty, green and savoury notes clear, tropical sweetness at finish. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 899. School Teachers: Apple Cinnamon Cooler Ideas
+### 882. Golden Kiwi Lime Peel Ice Gola
 
-Before guests arrive, I am hosting school teachers for a staff-room celebration and want an apple cinnamon cooler. Offer a serving steps list to spice apple juice with warm cinnamon: simmer a cinnamon stick, then remove it; serve chilled with an apple fan garnish, for [number of guests]. Add that ground cinnamon turns gritty in cold drinks.
+Give a recipe: 170 g golden kiwi flesh, 1 strip of lime peel, 170 g shaved ice plus 2 tsp date syrup. First peel, chill, blend briefly; next pack shaved ice, pour over, serve spooned until sunny, sweeter and less tart base balances with green citrus oil. Serve in a chilled tall glass.
 
-### 900. Alcohol-Free Cranberry Orange Sparkler For Clinic Staff
+### 883. Grapefruit Cocoa Sorbet Drink
 
-A cranberry orange sparkler could lift a busy clinic day for clinic front-desk staff. Sketch a flavour comparison to sharpen orange juice with cranberry tartness with steps to layer cranberry over orange for colour, then top with soda for a festive sparkle, using frozen fruit when fresh is unavailable. Mention that cranberry juice blends are often pre-sweetened.
+Create a recipe card listing 160 ml grapefruit juice, 1 tsp cocoa powder, 160 g crushed ice. Show how to segment, remove bitter membranes, then blend with ice to spoonable slush without dulling bitter-bright, pale and bracing notes or dry, chocolatey bitterness. Describe expected colour and aroma, and rescuing a flat batch.
 
-### 901. Passion Fruit Mint Cooler: Content Creators Version
+### 884. Green Grape Rose Petals Ice Gola
 
-At the cafe, for content creators, a passion fruit mint cooler feels festive and alcohol-free. Put together a hosting plan to stretch pricey passion fruit with mint soda: strain half the seeds, keep some for looks; sweeten lightly to keep its perfume, for [number of guests]. Close with this: passion fruit aroma fades after mixing.
+Present a recipe card: 160 ml green grape juice, 1 tbsp dried rose petals, 150 g ice cubes plus 2 tsp date syrup. Working method: crush, strain skins and seeds; pack shaved ice, pour over, serve spooned, preserving crisp, floral and pale-green freshness, floral perfume and pink tint finishing. Serve with plain water alongside.
 
-### 902. Fresh Dragon Fruit Lime Cooler For Charity Volunteers
+### 885. Guava with Pink Salt Granita
 
-Tonight, when donation volunteers gather for a charity drive, a dragon fruit lime cooler keeps everyone included. Frame a recipe notes to give mild dragon fruit a lime backbone: first blend pink flesh for dramatic colour, next add mint to wake up the flavour, with sweetness adjusted to [guest preference]. Remember: dragon fruit alone tastes very mild.
+Draft steps and quantities: 160 g ripe guava pulp, 1/4 tsp pink salt, 170 g shaved ice. Explain how to blend then sieve out hard seeds, then freeze shallow, scrape every thirty minutes, keeping pink, grainy and guava-perfumed notes foremost, clean mineral saltiness behind. Note fruit washing, ice hygiene and clean-blender steps for groups.
 
-### 903. Muskmelon Cooler Guide For Diwali Party
+### 886. Hibiscus Tea with Lychee Pieces Sorbet Drink
 
-Muskmelon cooler is my pick for a Diwali party with festival guests. Map out a recipe card to blend muskmelon into a fragrant summer cooler: chill melon before blending for thickness; add a salt pinch to sharpen sweetness, for serving outdoors in [your city] heat. Note that melon juice separates if left standing.
+Formulate a recipe with 160 ml hibiscus calyx infusion, 40 g lychee pieces, 170 g shaved ice plus 3 soaked dates. Working method: steep calyces, strain seeds; blend frozen portions spoonable, loosen slightly, preserving crimson, tart and cranberry-like freshness, floral, juicy sweetness finishing. Give a Jain variation without onion or garlic, keeping flavour complete.
 
-### 904. Sangeet Evening Special: Papaya Lime Cooler
+### 887. Hojicha with Blueberries Ice Gola
 
-This weekend, I want a papaya lime cooler that suits wedding guests at a sangeet evening. Draft a checklist to brighten papaya with lime and mint, covering how to use fully ripe papaya for sweetness and strain if the texture feels heavy, for [number of guests]. Keep in mind: lime rescues papaya from blandness.
+Write a recipe plan using 190 ml hojicha roasted tea infusion, 30 g blueberries and 160 g crushed ice. Method: steep hot, chill for serving, then pack shaved ice, pour over, serve spooned; aim for roasted, warm and low-bitterness notes lifted by dusky berry burst. Garnish simply and serve at once.
 
-### 905. Easy Anjeer Milk Cooler For Kids Birthday
+### 888. Jaboticaba with Jaggery Ice Gola
 
-Serving an anjeer milk cooler at a kids birthday party would please young children. Write a menu list to soak dried figs into a rich milk cooler: blend soaked figs with chilled milk; top with chopped nuts if guests allow, for [number of guests]. One caution: fig seeds add a pleasant crunch.
+Set out steps for 170 g jaboticaba pulp with 2 tsp grated jaggery, plus 160 g crushed ice. In order: squeeze pulp from skins, strain seeds, pack shaved ice, pour over, serve spooned, taste, adjust so caramel-like sweetness never dominates. Include a festive garnish from listed ingredients, safe for children.
 
-### 906. Badam Milk Cooler For Jain Family Dinner
+### 889. Mango Cubes Kangra Tea Sorbet Drink
 
-Think badam milk cooler, made fresh for a Jain family at a Jain family dinner. Design a step guide to make almond milk cooler with saffron, showing ways to soak and peel almonds for smoothness and warm spices gently, then chill fully, with leftover storage notes included. Worth knowing: saffron colour deepens while resting.
+Draft steps and quantities: 150 ml kangra tea infusion, 40 g mango cubes, 170 g shaved ice with no added sweetener. In order: steep short, taste before sweetening, blend frozen portions spoonable, loosen slightly, taste, adjust so tropical sweetness never dominates. Label caffeine clearly, with a caffeine-free alternative for children.
 
-### 907. Office Lunch: Thandai Style Cooler Ideas
+### 890. Karonda Cucumber Ribbons Sorbet Drink
 
-In summer, an office lunch calls for a thandai style cooler that an office team will love. Assemble a notes page to grind thandai spices into a festive milk cooler: first soak nuts and seeds before grinding, next strain for a smooth, elegant sip, with a photo-ready presentation finish. Final line: rose and pepper should stay in balance.
+Describe a recipe using 170 g karonda berry pulp, 4 cucumber ribbons and 170 g shaved ice. Key step: halve, remove seeds, sweeten carefully. Then blend frozen portions spoonable, loosen slightly, checking sharp, pink and cranberry-like notes against cool, green freshness. Explain safe handling of seeds, skins and stones before blending.
 
-### 908. Alcohol-Free Kesar Pista Milk Cooler For Cafe Weekend Menu
+### 891. Kokum Lime Juice Slush
 
-After lunch, cafe customers deserve something special at a weekend cafe menu, starting with a kesar pista milk cooler. Work out a comparison table to infuse milk with saffron and pistachio: bloom saffron in warm milk first; garnish with slivered pista on top, with fruit from [your local market]. Plainly: pista garnish softens if added early.
+Give a recipe: 190 ml kokum extract, 15 ml lime juice, 160 g crushed ice. Method: soak dried rinds, strain well, then blend with ice to spoonable slush; aim for deep-ruby, sour and cooling notes lifted by green, zesty acidity. Give a picnic-flask method with safe cooling and arrival steps.
 
-### 909. Masala Soda: Parents At Home Version
+### 892. Apple Slices Lemon Balm Tea Slush
 
-Before dinner, picture a relaxed family lunch: my parents, good food, and a masala soda. Compose a tips sheet to build masala soda with a proper spice kick, covering how to mix spice powder into lemon juice first and pour soda fast for maximum fizz, in [glass size you own] glasses. Add that spice powder clumps in plain soda.
+Draft menu notes using 170 ml lemon balm infusion, 40 g apple slices and 170 g shaved ice. First bruise leaves, steep covered; next blend with ice to spoonable slush until lemony, soft and calming-scented base balances with orchard freshness. Add Jain labelling notes so guests can choose without asking twice.
 
-### 910. Fresh Nimbu Soda Variations For Elderly Neighbours
+### 893. Lemon Verbena Tea Cucumber Ribbons Sorbet Drink
 
-A good nimbu soda variations can anchor an evening visit for elderly neighbours. Build a serving plan to vary nimbu soda with herbs and spices with steps to try mint, cumin or black salt twists, then keep lemon juice fresh, never bottled, with garnish from [herbs you can buy]. Mention that bottled lemon tastes noticeably flat.
+Write a batch recipe using 190 ml lemon verbena infusion, 4 cucumber ribbons and 170 g shaved ice plus 1 tsp coconut sugar. Key step: steep leaves covered, strain. Then blend frozen portions spoonable, loosen slightly, checking bright-lemon, floral and clean notes against cool, green freshness. Use a wide glass for aroma.
 
-### 911. Herb Infused Syrup Guide For Small Shop Owners
+### 894. Pomegranate Arils Lemongrass Tea Ice Gola
 
-Plan a herb infused syrup for small shop owners at a staff refreshment break. Create a shopping list to infuse syrup with herbs for instant flavour, showing ways to steep herbs off heat to avoid bitterness and strain and refrigerate in labelled bottles, with a costing note for [number of servings]. Close with this: infused syrups spoil faster than plain.
+Devise a drink recipe using 150 ml lemongrass infusion, 2 tbsp pomegranate arils and 150 g ice cubes. Method: bruise stalks, simmer briefly, then pack shaved ice, pour over, serve spooned; aim for citrusy, green and clean notes lifted by ruby, tart burst. Note serving temperature, glass size and how long texture holds.
 
-### 912. First-Time Hosts Special: Fruit Puree Ice Cube
+### 895. Shiso Lime Slush
 
-Fresh fruit puree ice cube, colourful and alcohol-free, suits first-time hosts at a housewarming dinner. Shape a batch template to freeze fruit puree into flavour cubes: first freeze puree in silicone trays overnight, next drop cubes into soda for gradual flavour, with a reduced-sugar version alongside. Remember: puree cubes melt slower than juice.
+Outline a recipe: 180 ml lime juice, 3 shredded shiso leaves, 170 g shaved ice plus 1 tsp palm sugar. Guide makers to zest before juicing for garnish, then blend with ice to spoonable slush, green, zesty and sharper than lemon notes first, a mint-clove herbal twist second. Keep soda unopened until serving.
 
-### 913. Easy Gentle Herb Muddling Guide For College Students
+### 896. Longan with Raw Mango Powder Sorbet Drink
 
-In the evening, with college students coming for a hostel celebration, try a gentle herb muddling guide. Compile a flavour outline to muddle herbs without shredding them bitter: press and twist rather than pounding; add herbs before ice for better contact, as one large jug plus a single-glass version. Note that shredded mint turns drinks murky.
+Write a small-batch recipe from 180 g peeled longan flesh, 1/2 tsp raw mango powder and 170 g shaved ice. Pop out glossy black seeds first; then blend frozen portions spoonable, loosen slightly. Keep amber, musky-sweet and juicy notes clear, dry, fruity tartness at finish. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 914. Shaking Versus Stirring Guide For Remote Workers
+### 897. Loquat with Pomegranate Arils Granita
 
-The shaking versus stirring guide I have in mind fits remote workers at a work-from-home afternoon. Plan a prep schedule to choose shaking or stirring for each drink, covering how to shake citrus drinks for aeration and stir delicate layered drinks gently, at a mild spice level for everyone. Keep in mind: shaking soda drinks kills their fizz.
+Draft steps and quantities: 170 g peeled loquat flesh, 2 tbsp pomegranate arils, 150 g ice cubes. Technique: peel, remove large brown seeds, freeze shallow, scrape every thirty minutes, protect apricot-like, juicy and mild notes while ruby, tart burst develops. Add a Jain adaptation: no onion, garlic or honey; confirm guest practice.
 
-### 915. Family Sunday: Glass Rimming Guide Ideas
+### 898. Loquat with Vanilla Bean Granita
 
-For once, guests like the whole family notice a thoughtful glass rimming guide at a Sunday gathering. Lay out a costing budget to rim glasses with salt, sugar or spice with steps to moisten rims with a citrus wedge, then dip and twist on a flat plate, within [budget per glass]. One caution: wet rims drip and look messy.
+Create a serving recipe from 170 g peeled loquat flesh, seeds from 1/2 vanilla bean and 170 g shaved ice. Guide makers to peel, remove large brown seeds, then freeze shallow, scrape every thirty minutes, apricot-like, juicy and mild notes first, soft, creamy perfume second. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 916. Alcohol-Free Dehydrated Citrus Garnish For Coaching Students
+### 899. Lychee Cocoa Sorbet Drink
 
-This season, start a study break with a dehydrated citrus garnish for coaching-centre students. Develop a presentation guide to dry citrus wheels for elegant garnish, showing ways to slice thinly and dry on low heat and store wheels airtight away from moisture, made ahead for [serving time]. Worth knowing: thick slices stay leathery, not crisp.
+Present a recipe card: 170 g peeled lychee flesh, 1 tsp cocoa powder, 170 g shaved ice. Working method: remove stones, chill flesh well; blend frozen portions spoonable, loosen slightly, preserving rose-scented, juicy and translucent freshness, dry, chocolatey bitterness finishing. Include preparation time, difficulty and the easiest mistake to avoid.
 
-### 917. Cafe Mocktail Costing Guide: Train Travellers Version
+### 900. Roasted Cumin Lychee Ice Gola
 
-A chilled cafe mocktail costing guide belongs at a long train journey with travellers. Prepare a variation list to cost a mocktail menu for a small cafe: first price garnish and ice, not only juice, next track wastage from fresh fruit daily, without any caffeine at all. Final line: cheap-looking drinks still carry labour cost.
+Draft menu notes using 180 g peeled lychee flesh, 1/2 tsp roasted cumin powder and 170 g shaved ice plus 2 tsp jaggery. Working method: remove stones, chill flesh well; pack shaved ice, pour over, serve spooned, preserving rose-scented, juicy and translucent freshness, smoky, earthy savouriness finishing. Serve immediately after final stir.
 
-### 918. Fresh Fresh Juice Storage Guide For Teen Birthday
+### 901. Mangosteen Makrut Lime Leaf Sorbet Drink
 
-After the meal, for a birthday at home, parents of teenagers would enjoy a fresh juice storage guide. Arrange a storage notes to store fresh juice safely for service: fill bottles to the brim to limit air; label every bottle with time made, with quantities in both ml and cups. Plainly: fresh juice flavour drops within a day.
+Write a recipe using 170 g mangosteen segments, 2 torn makrut lime leaves and 160 g crushed ice. In order: discard rind and any large seeds, blend frozen portions spoonable, loosen slightly, taste, adjust so an intense lime perfume never dominates. Explain safe handling of seeds, skins and stones before blending.
 
-### 919. Ice Hygiene Guide Guide For Freelancer Social
+### 902. Blueberries Matcha Granita
 
-Before guests arrive, make a co-working social memorable for freelancers with an ice hygiene guide. Offer a garnish ideas list to keep drink ice clean and safe, covering how to use a scoop, never hands or glasses and store ice away from raw food, extra fizzy, poured at the table. Add that ice is food and needs the same care.
+Describe a recipe using 80 ml whisked matcha, 30 g blueberries and 160 g crushed ice. Method: sift powder, whisk without lumps, then freeze shallow, scrape every thirty minutes; aim for vivid-green, umami and frothy notes lifted by dusky berry burst. Include small-kitchen equipment alternatives: whisk, sieve or basic blender.
 
-### 920. Workshop Guests Special: Allergy Labelling Guide
+### 903. Mugicha Barley Tea with Strawberry Pieces Slush
 
-Allergy labelling guide says welcome to job seekers at a confidence-building workshop. Sketch a tasting notes page to label drinks for common allergies clearly with steps to list nuts, dairy and seeds on menus, then keep separate blenders where possible, with a seasonal fruit swap included. Mention that hidden nut garnish is a real risk.
+Formulate a recipe with 150 ml mugicha barley tea, 40 g strawberry pieces, 150 g ice cubes. Simmer barley, strain, chill; then blend with ice to spoonable slush. Keep toasty, dark and refreshing notes clear, berry fragrance at finish. Describe chilling without dilution: frozen cubes, cold bases, frosted glasses.
 
-### 921. Easy Reduced Sugar Drink Menu For Society Volunteers
+### 904. Mulberry with Basil Sorbet Drink
 
-At the cafe, at a community meeting, a reduced sugar drink menu gives housing society volunteers a real choice. Put together a party menu to build a reduced-sugar menu guests enjoy: offer half-sweet versions of bestsellers; use acidity and herbs for interest, for [number of guests]. Close with this: removing sugar exposes weak fruit flavour.
+Devise a drink recipe using 170 g ripe mulberries, 5 torn basil leaves and 170 g shaved ice plus a few stevia drops. First handle gently, juice stains quickly; next blend frozen portions spoonable, loosen slightly until inky, soft and nectar-sweet base balances with a sweet herbal edge. Rest briefly so flavours marry.
 
-### 922. Homemade Electrolyte Cooler For Seller Meetup
+### 905. Muskmelon Celery Salt Sorbet Drink
 
-Serve a homemade electrolyte cooler to online sellers at a seller meetup. Frame a quick guide to mix salt, citrus and coconut water coolers: first keep salt modest and taste carefully, next serve after outdoor activity in heat, in under 15 minutes. Remember: very salty drinks discourage drinking enough.
+Create a recipe card listing 150 g muskmelon flesh, 1/4 tsp celery salt, 150 g ice cubes. Scoop seeds, use netted ripe melon; then blend frozen portions spoonable, loosen slightly. Keep fragrant, orange and nectar-sweet notes clear, savoury, vegetal saltiness at finish. Add a Jain adaptation: no onion, garlic or honey; confirm guest practice.
 
-### 923. Restaurant Staff: Fasting Day Drink Ideas
+### 906. Blueberries Nilgiri Tea Slush
 
-Seasonal fasting day drink, simple and fresh, works for restaurant staff at a pre-service tasting. Map out a prep checklist to plan drinks for guests observing a fast: ask each guest what their fast allows; keep options simple and clearly labelled, using only [equipment you already own]. Note that fasting rules differ between families.
+Outline a recipe: 150 ml nilgiri tea infusion, 30 g blueberries, 160 g crushed ice. Guide makers to steep, chill without squeezing leaves, then blend with ice to spoonable slush, fragrant, brisk and golden notes first, dusky berry burst second. Add make-ahead timing: what keeps overnight, what waits until serving.
 
-### 924. Alcohol-Free Celebration Drink for Expectant Guests For School Teachers
+### 907. Oolong Tea Orange Segments Ice Gola
 
-This weekend, I am hosting school teachers for a staff-room celebration and want a celebration drink for expectant guests. Draft a serving steps list to make expectant guests feel fully included, covering how to use pasteurised juices and washed fruit and avoid raw sprouted garnishes entirely, with an allergy-friendly swap included. Keep in mind: always ask about personal preferences first.
+Build a recipe from 150 ml oolong tea infusion, 40 g orange segments and 160 g crushed ice. Rinse leaves, steep in rounds; then pack shaved ice, pour over, serve spooned. Keep orchid-like, toasty and layered notes clear, bright citrus burst at finish. Note fruit washing, ice hygiene and clean-blender steps for groups.
 
-### 925. Gentle Low-acid Cooler: Clinic Staff Version
+### 908. Orange Tarragon Granita
 
-A gentle low-acid cooler could lift a busy clinic day for clinic front-desk staff. Write a flavour comparison to soften acidity for elderly guests with steps to choose melon, coconut and milk bases, then serve smaller glasses, refilled often, using frozen fruit when fresh is unavailable. One caution: very cold drinks can bother sensitive teeth.
+Draft steps and quantities: 160 ml orange juice, 1 tsp chopped tarragon, 150 g ice cubes plus 3 soaked dates. In order: strain pips, keep light pulp, freeze shallow, scrape every thirty minutes, taste, adjust so a delicate anise finish never dominates. Give a shopping list with ripe-fruit selection cues for market buying.
 
-### 926. Mango Mint Cooler: Charity Volunteers Version
+### 909. Fennel Seed Papaya Granita
 
-Before dinner, donation volunteers deserve something special at a charity drive, starting with a mango mint cooler. Map out a batch template to pair Alphonso-style mango with fresh mint: blend mango pulp until completely smooth; fold in mint at the end, not blended, for [number of guests]. Add that mango pulp thickness changes dilution needs.
+Share a guide using 180 g ripe papaya flesh, 1/2 tsp crushed fennel seeds and 160 g crushed ice plus 1 tsp palm sugar. First remove seeds and pale inner membrane; next freeze shallow, scrape every thirty minutes until soft, musky and sunset-orange base balances with sweet anise freshness. Keep garnish dry until serving.
 
-### 927. Fresh Guava and Chilli Cooler For Diwali Party
+### 910. Smoked Salt Peach Slush
 
-On Sunday, picture a Diwali party: festival guests, good food, and a guava and chilli cooler. Draft a flavour outline to add gentle chilli warmth to guava juice: rim glasses with chilli salt lightly; keep a plain rim option for mild palates, with leftover storage notes included. Mention that chilli heat builds sip after sip.
+Give clear steps for combining 160 g ripe peach flesh with 1/4 tsp smoked salt, finished with 150 g ice cubes with no added sweetener. In order: blanch to slip skins if fuzzy, blend with ice to spoonable slush, taste, adjust so a gentle smoky edge never dominates. Serve immediately for brightest colour.
 
-### 928. Lychee Rose Cooler Guide For Sangeet Evening
+### 911. Persimmon with Cocoa Granita
 
-A good lychee rose cooler can anchor a sangeet evening for wedding guests. Write a prep schedule to match delicate lychee with a whisper of rose, covering how to use lychee syrup sparingly for sweetness and float one whole lychee as garnish, with a photo-ready presentation finish. Close with this: rose overpowers lychee very easily.
+Formulate a recipe with 150 g ripe persimmon pulp, 1 tsp cocoa powder, 170 g shaved ice plus 2 tsp date syrup. Key step: use fully ripe, unripe fruit puckers. Then freeze shallow, scrape every thirty minutes, checking jelly-soft, amber and mellow notes against dry, chocolatey bitterness. Top up only after tasting first.
 
-### 929. Kids Birthday Special: Pomegranate Mint Sparkler
+### 912. Coffee Phalsa Sorbet Drink
 
-Plan a pomegranate mint sparkler for young children at a kids birthday party. Design a costing budget to turn pomegranate juice into a jewel-red sparkler with steps to press seeds gently to avoid bitter pith, then add mint sprigs without crushing them, with fruit from [your local market]. Remember: pomegranate stains clothes and counters.
+Draft a recipe built on 150 g phalsa berry pulp, 30 ml strong cold coffee and 170 g shaved ice. Key step: crush, sieve tiny seeds out. Then blend frozen portions spoonable, loosen slightly, checking tiny, tart and dusky-purple notes against roasted bitterness and depth. Top up only after tasting first.
 
-### 930. Easy Kiwi Cucumber Cooler For Jain Family Dinner
+### 913. Shiso Phalsa Slush
 
-Fresh kiwi cucumber cooler, colourful and alcohol-free, suits a Jain family at a Jain family dinner. Assemble a presentation guide to blend kiwi tartness with cool cucumber, showing ways to peel kiwi fully to avoid fuzzy bits and strain tiny seeds if texture bothers guests, in [glass size you own] glasses. Note that kiwi enzymes can thin dairy drinks.
+Write method notes for 170 g phalsa berry pulp, 3 shredded shiso leaves and 150 g ice cubes. Method: crush, sieve tiny seeds out, then blend with ice to spoonable slush; aim for tiny, tart and dusky-purple notes lifted by a mint-clove herbal twist. Add make-ahead timing: what keeps overnight, what waits until serving.
 
-### 931. Peach and Herb Cooler For Office Lunch
+### 914. Pineapple Rose Petals Slush
 
-At the party, with an office team coming for an office lunch, try a peach and herb cooler. Work out a variation list to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, for [number of guests]. Keep in mind: underripe peaches taste flat and sour.
+Give a recipe: 170 g ripe pineapple chunks, 1 tbsp dried rose petals, 170 g shaved ice plus 2 tsp sugar syrup. Working method: cut away eyes and woody core; blend with ice to spoonable slush, preserving bright, fibrous and sharply sweet freshness, floral perfume and pink tint finishing. Rest two minutes before serving.
 
-### 932. Cafe Weekend Menu: Hibiscus Berry Cooler Ideas
+### 915. Pitanga with Coffee Ice Gola
 
-The hibiscus berry cooler I have in mind fits cafe customers at a weekend cafe menu. Compose a storage notes to brew hibiscus into a tart ruby cooler: steep dried flowers off the boil; sweeten after straining, tasting as you go, with a costing note for [number of servings]. One caution: hibiscus tartness surprises first-time drinkers.
+Compose a recipe around 160 g pitanga cherries, 30 ml strong cold coffee and 170 g shaved ice plus 2 tsp jaggery. Method: remove seeds, taste before sweetening, then pack shaved ice, pour over, serve spooned; aim for resinous, tart and orange-red notes lifted by roasted bitterness and depth. Serve with a long spoon.
 
-### 933. Alcohol-Free Tamarind and Date Cooler For Parents At Home
+### 916. Red Chilli Pomegranate Ice Gola
 
-This season, guests like my parents notice a thoughtful tamarind and date cooler at a relaxed family lunch. Build a garnish ideas list to sweeten tamarind naturally with dates, covering how to soak dates until they blend smoothly and strain fibres for a silky finish, with a reduced-sugar version alongside. Worth knowing: date sweetness deepens as it chills.
+Formulate a recipe with 160 ml pomegranate juice, a pinch of red chilli flakes, 160 g crushed ice plus 1 tsp coconut sugar. In order: press arils gently, avoid bitter pith, pack shaved ice, pour over, serve spooned, taste, adjust so a direct, dry heat never dominates. Add ice only at the table.
 
-### 934. Bel Sherbet: Elderly Neighbours Version
+### 917. Rambutan with Lime Juice Granita
 
-On a warm day, start an evening visit with a bel sherbet for elderly neighbours. Create a tasting notes page to make bel sherbet with its earthy sweetness: scoop pulp away from seeds carefully; strain twice for a smooth sherbet, for [number of guests]. Final line: bel pulp thickens quickly in the fridge.
+Write a batch recipe using 170 g peeled rambutan flesh, 15 ml lime juice and 160 g crushed ice. Show how to slit skins, remove the bitter seed coat, then freeze shallow, scrape every thirty minutes without dulling translucent, grape-sweet and delicately floral notes or green, zesty acidity. Pour gently over ice cubes.
 
-### 935. Fresh Khus Cooler For Small Shop Owners
+### 918. Rambutan Tamarind Paste Ice Gola
 
-A chilled khus cooler belongs at a staff refreshment break with small shop owners. Shape a party menu to use khus syrup for a green summer cooler, showing ways to dilute syrup well so perfume stays gentle and serve over plenty of crushed ice, at a mild spice level for everyone. Plainly: khus syrup is intensely sweet.
+Create a serving recipe from 150 g peeled rambutan flesh, 1 tsp tamarind paste and 170 g shaved ice plus 1 tsp coconut sugar. In order: slit skins, remove the bitter seed coat, pack shaved ice, pour over, serve spooned, taste, adjust so dark, sour depth never dominates. Pour in two stages for layers.
 
-### 936. Sattu Cooler Guide For First-Time Hosts
+### 919. Raspberry with Coconut Flakes Ice Gola
 
-Before guests arrive, for a housewarming dinner, first-time hosts would enjoy a sattu cooler. Compile a quick guide to whisk roasted gram sattu into a filling cooler: first add lemon and roasted cumin for brightness, next offer a Jain version with no onion, within [budget per glass]. Add that sattu settles, so stir before serving.
+Write a recipe plan using 170 g raspberries, 1 tbsp toasted coconut flakes and 170 g shaved ice. First rinse briefly, drain on cloth; next pack shaved ice, pour over, serve spooned until fragile, tart and intensely aromatic base balances with toasty coconut richness. Give jug quantities for eight guests and a single-glass version.
 
-### 937. College Students Special: Sol Kadhi Style Cooler
+### 920. Raw Mango with Tamarind Paste Ice Gola
 
-In the garden, make a hostel celebration memorable for college students with a sol kadhi style cooler. Plan a prep checklist to blend coconut milk with kokum for sol kadhi style: keep it Jain-friendly with no garlic; serve chilled in small glasses, made ahead for [serving time]. Mention that coconut milk splits if boiled hard.
+Give tips and a recipe using 190 g raw mango pulp, 1 tsp tamarind paste and 150 g ice cubes plus 1 tsp palm sugar. Pressure-cook, strain fibrous pulp; then pack shaved ice, pour over, serve spooned. Keep sour, green and resinous notes clear, dark, sour depth at finish. Wipe glass rims before serving.
 
-### 938. Easy Tomato Basil Cooler For Remote Workers
+### 921. Red Grape with Orange Peel Ice Gola
 
-Tomato basil cooler says welcome to remote workers at a work-from-home afternoon. Lay out a serving steps list to make a savoury tomato cooler without onion, covering how to use ripe tomatoes and a celery-salt pinch and add basil oil drops on top, without any caffeine at all. Close with this: underripe tomatoes taste thin and sharp.
+Give a guide to combining 180 ml red grape juice, 1 strip of orange peel and 160 g crushed ice plus 2 tsp date syrup. Working method: crush gently, strain seeds out; pack shaved ice, pour over, serve spooned, preserving rosy, sweet and lightly tannic freshness, bright citrus oil finishing. Avoid overfilling; leave headroom.
 
-### 939. Beetroot Apple Cooler For Family Sunday
+### 922. Red Grape with Sage Sorbet Drink
 
-Tonight, at a Sunday gathering, a beetroot apple cooler gives the whole family a real choice. Develop a flavour comparison to balance earthy beetroot with sweet apple with steps to juice apple last to slow browning, then add lemon to keep the colour bright, with quantities in both ml and cups. Remember: beetroot colour stains hands and boards.
+Write a recipe using 150 ml red grape juice, 3 sage leaves and 170 g shaved ice. Explain how to crush gently, strain seeds out, then blend frozen portions spoonable, loosen slightly, keeping rosy, sweet and lightly tannic notes foremost, a savoury, soft bitterness behind. Avoid overfilling; leave headroom.
 
-### 940. Coaching Students: Green Herb Cooler Ideas
+### 923. Redcurrant with Mint Ice Gola
 
-Serve a green herb cooler to coaching-centre students at a study break. Prepare a hosting plan to blend coriander and mint into a green cooler, showing ways to blanch herbs briefly to lock colour and strain for guests who dislike bits, extra fizzy, poured at the table. Note that herb drinks darken within hours.
+Devise a drink recipe using 190 g redcurrants, 6 torn mint leaves and 150 g ice cubes. Explain how to strip with a fork, keep chilled, then pack shaved ice, pour over, serve spooned, keeping glassy, tart and jewel-red notes foremost, a cooling green lift behind. Serve immediately for brightest colour.
 
-### 941. Alcohol-Free Banana Date Shake For Train Travellers
+### 924. Rhubarb Thyme Granita
 
-Seasonal banana date shake, simple and fresh, works for travellers at a long train journey. Arrange a recipe notes to sweeten a banana shake only with dates: first freeze banana pieces for thickness, next blend dates with warm milk first, with a seasonal fruit swap included. Keep in mind: overripe banana dominates every other flavour.
+Give a guide to combining 180 g cooked rhubarb pulp, 4 thyme sprigs and 160 g crushed ice. Key step: cook stalks only, discard leaves. Then freeze shallow, scrape every thirty minutes, checking pink, tart and fibrous notes against a gentle earthy perfume. Keep ice separate for dilution control.
 
-### 942. Chikoo Shake: Teen Birthday Version
+### 925. Rooibos Tea Pear Slices Sorbet Drink
 
-At home, I am hosting parents of teenagers for a birthday at home and want a chikoo shake. Offer a recipe card to turn chikoo into a caramel-like shake: remove every seed before blending; chill the fruit for a thicker shake, with ice from [ice you have at home]. One caution: chikoo sweetness needs no extra sugar.
+Give a recipe: 150 ml rooibos infusion, 40 g pear slices, 160 g crushed ice plus 2 tsp jaggery. Working method: simmer, strain fine needles; blend frozen portions spoonable, loosen slightly, preserving red, woody and naturally sweet freshness, mellow orchard sweetness finishing. Describe chilling without dilution: frozen cubes, cold bases, frosted glasses.
 
-### 943. Fresh Sitaphal Shake For Freelancer Social
+### 926. Rose Petal Tea Peach Slices Ice Gola
 
-A sitaphal shake could lift a co-working social for freelancers. Sketch a checklist to deseed sitaphal for a creamy shake, covering how to press pulp through a sieve patiently and keep added milk minimal for richness, in under 15 minutes. Worth knowing: sitaphal seeds must never be blended.
+Draft steps and quantities: 160 ml rose petal infusion, 40 g peach slices, 170 g shaved ice. In order: use unsprayed petals, steep covered, pack shaved ice, pour over, serve spooned, taste, adjust so stone-fruit sweetness never dominates. Explain pulp versus juice for fibre, clarity and fullness.
 
-### 944. Tender Coconut Lime Cooler Guide For Workshop Guests
+### 927. Sapota Lemon Peel Slush
 
-In summer, for job seekers, a tender coconut lime cooler feels festive and alcohol-free. Put together a menu list to lift tender coconut water with lime with steps to scrape soft malai into ribbons, then serve in the shell when possible, using only [equipment you already own]. Final line: coconut water sours quickly once opened.
+Write method notes for 160 g ripe sapota pulp, 1 strip of lemon peel and 150 g ice cubes plus 3 soaked dates. Remove shiny black seeds completely; then blend with ice to spoonable slush. Keep brown-sugar sweet and grainy-soft notes clear, sharp citrus oil at finish. Use a small glass; flavour is concentrated.
 
-### 945. Society Volunteers Special: Sugarcane Mint Cooler
+### 928. Sapota Vanilla Bean Ice Gola
 
-After lunch, when housing society volunteers gather for a community meeting, a sugarcane mint cooler keeps everyone included. Frame a step guide to freshen sugarcane juice with mint and lime, showing ways to strain juice immediately after extraction and drink it fresh rather than storing, with an allergy-friendly swap included. Plainly: sugarcane juice ferments within hours.
+Draft menu notes using 190 g ripe sapota pulp, seeds from 1/2 vanilla bean and 170 g shaved ice plus 2 tsp sugar syrup. First remove shiny black seeds completely; next pack shaved ice, pour over, serve spooned until brown-sugar sweet and grainy-soft base balances with soft, creamy perfume. Taste before adding more sweetener.
 
-### 946. Easy Grape Mint Cooler For Seller Meetup
+### 929. Lemongrass Sencha Granita
 
-Grape mint cooler is my pick for a seller meetup with online sellers. Map out a notes page to press black grapes into a mint cooler: first crush grapes without breaking bitter seeds, next chill deeply for a deep ruby colour, using frozen fruit when fresh is unavailable. Add that grape skins add pleasant tannin-like grip.
+Build a recipe from 190 ml sencha green tea infusion, 1 bruised lemongrass stalk and 170 g shaved ice. Guide makers to use cooler water, steep briefly, then freeze shallow, scrape every thirty minutes, grassy, umami and vivid-green notes first, a citrus-grass aroma second. Rest two minutes before serving.
 
-### 947. Plum Cooler For Restaurant Staff
+### 930. Silver Needle Tea with Green Chilli Granita
 
-On Sunday, I want a plum cooler that suits restaurant staff at a pre-service tasting. Draft a comparison table to cook plums into a tart-sweet cooler base: simmer until skins release colour; strain and chill the base overnight, as a still version without soda. Mention that plum tartness varies by ripeness.
+Present a recipe card: 160 ml silver needle tea infusion, 1 slit green chilli, 150 g ice cubes. Key step: steep buds gently, strain. Then freeze shallow, scrape every thirty minutes, checking silky, melon-sweet and pale notes against a fresh green heat. Include a takeaway version surviving thirty minutes without excess dilution.
 
-### 948. School Teachers: Pear Vanilla Cooler Ideas
+### 931. Sour Cherry Cardamom Ice Gola
 
-Serving a pear vanilla cooler at a staff-room celebration would please school teachers. Write a tips sheet to pair soft pear with gentle vanilla, covering how to poach firm pears until just tender and use vanilla sparingly so pear leads, with sweetness adjusted to [guest preference]. Close with this: pear browns fast once cut.
+Set out steps for 170 g pitted sour cherries with 1/4 tsp ground cardamom, plus 150 g ice cubes. First pit, sweeten only after tasting; next pack shaved ice, pour over, serve spooned until bright-red, sharp and refreshing base balances with warm floral depth. Give a picnic-flask method with safe cooling and arrival steps.
 
-### 949. Alcohol-Free Apple Cinnamon Cooler For Clinic Staff
+### 932. Fennel Seed Sour Cherry Granita
 
-Think apple cinnamon cooler, made fresh for clinic front-desk staff at a busy clinic day. Design a serving plan to spice apple juice with warm cinnamon with steps to simmer a cinnamon stick, then remove it, then serve chilled with an apple fan garnish, for serving outdoors in [your city] heat. Remember: ground cinnamon turns gritty in cold drinks.
+Create a serving recipe from 160 g pitted sour cherries, 1/2 tsp crushed fennel seeds and 160 g crushed ice. In order: pit, sweeten only after tasting, freeze shallow, scrape every thirty minutes, taste, adjust so sweet anise freshness never dominates. Suggest a contrasting snack pairing and a seasonal ingredient swap.
 
-### 950. Cranberry Orange Sparkler: Content Creators Version
+### 933. Thai Basil Soursop Ice Gola
 
-In the evening, a photo shoot break calls for a cranberry orange sparkler that content creators will love. Assemble a shopping list to sharpen orange juice with cranberry tartness, showing ways to layer cranberry over orange for colour and top with soda for a festive sparkle, for [number of guests]. Note that cranberry juice blends are often pre-sweetened.
+Give a recipe: 170 g soursop pulp, 5 thai basil leaves, 170 g shaved ice. Show how to strain out black seeds and fibres, then pack shaved ice, pour over, serve spooned without dulling creamy, pineapple-tart and custardy notes or an anise-herbal note. Explain balancing sweetness and tartness, with a reduced-sugar option.
 
-### 951. Fresh Passion Fruit Mint Cooler For Charity Volunteers
+### 934. Sweet Lime with Hibiscus Ice Gola
 
-At the party, donation volunteers deserve something special at a charity drive, starting with a passion fruit mint cooler. Work out a batch template to stretch pricey passion fruit with mint soda: strain half the seeds, keep some for looks; sweeten lightly to keep its perfume, for [number of guests]. Keep in mind: passion fruit aroma fades after mixing.
+Plan a drink around 180 ml sweet lime juice, 1 tbsp dried hibiscus calyces and 150 g ice cubes, with ingredient list. In order: serve at once, flavour fades fast, pack shaved ice, pour over, serve spooned, taste, adjust so tartness and crimson colour never dominates. Top up only after tasting first.
 
-### 952. Dragon Fruit Lime Cooler Guide For Diwali Party
+### 935. Tangerine with Coffee Ice Gola
 
-For once, picture a Diwali party: festival guests, good food, and a dragon fruit lime cooler. Compose a flavour outline to give mild dragon fruit a lime backbone: blend pink flesh for dramatic colour; add mint to wake up the flavour, with leftover storage notes included. One caution: dragon fruit alone tastes very mild.
+Create a recipe card listing 180 ml tangerine juice, 30 ml strong cold coffee, 160 g crushed ice plus 2 tsp sugar syrup. Key step: strain seeds, keep some pulp. Then pack shaved ice, pour over, serve spooned, checking nectar-sweet, tangy and aromatic notes against roasted bitterness and depth. Pour gently over ice cubes.
 
-### 953. Sangeet Evening Special: Muskmelon Cooler
+### 936. Tangerine with Green Chilli Granita
 
-A good muskmelon cooler can anchor a sangeet evening for wedding guests. Build a prep schedule to blend muskmelon into a fragrant summer cooler, covering how to chill melon before blending for thickness and add a salt pinch to sharpen sweetness, with a photo-ready presentation finish. Worth knowing: melon juice separates if left standing.
+Compose a recipe around 150 ml tangerine juice, 1 slit green chilli and 150 g ice cubes plus a few stevia drops. Strain seeds, keep some pulp; then freeze shallow, scrape every thirty minutes. Keep nectar-sweet, tangy and aromatic notes clear, a fresh green heat at finish. Stir once, then leave layers undisturbed.
 
-### 954. Easy Papaya Lime Cooler For Kids Birthday
+### 937. Watermelon with Smoked Salt Sorbet Drink
 
-Plan a papaya lime cooler for young children at a kids birthday party. Create a costing budget to brighten papaya with lime and mint with steps to use fully ripe papaya for sweetness, then strain if the texture feels heavy, with fruit from [your local market]. Final line: lime rescues papaya from blandness.
+Draft menu notes using 190 ml seedless watermelon juice, 1/4 tsp smoked salt and 170 g shaved ice plus 1 tsp coconut sugar. First strain seeds, chill before blending; next blend frozen portions spoonable, loosen slightly until scarlet, watery and summer-sweet base balances with a gentle smoky edge. Chill fruit before blending it.
 
-### 955. Anjeer Milk Cooler For Jain Family Dinner
+### 938. Ginger White Peony Tea Slush
 
-Fresh anjeer milk cooler, colourful and alcohol-free, suits a Jain family at a Jain family dinner. Shape a presentation guide to soak dried figs into a rich milk cooler, showing ways to blend soaked figs with chilled milk and top with chopped nuts if guests allow, in [glass size you own] glasses. Plainly: fig seeds add a pleasant crunch.
+Prepare notes and a recipe: 170 ml white peony tea infusion, 1 tsp grated fresh ginger, 160 g crushed ice with no added sweetener. Technique: steep gently, never boil leaves, blend with ice to spoonable slush, protect soft, hay-sweet and delicate notes while bright, warming heat develops. Garnish simply and serve at once.
 
-### 956. Office Lunch: Badam Milk Cooler Ideas
 
-Before guests arrive, with an office team coming for an office lunch, try a badam milk cooler. Compile a variation list to make almond milk cooler with saffron: first soak and peel almonds for smoothness, next warm spices gently, then chill fully, with garnish from [herbs you can buy]. Add that saffron colour deepens while resting.
+## Warm alcohol-free drinks (new)
 
-### 957. Alcohol-Free Thandai Style Cooler For Cafe Weekend Menu
+### 939. Turmeric Almond Spiced Warmer
 
-The thandai style cooler I have in mind fits cafe customers at a weekend cafe menu. Plan a storage notes to grind thandai spices into a festive milk cooler: soak nuts and seeds before grinding; strain for a smooth, elegant sip, with a costing note for [number of servings]. Mention that rose and pepper should stay in balance.
+Draft a recipe built on 200 ml soaked almond milk, 1/4 tsp turmeric powder and 180 ml warm oat milk plus 2 tsp sugar syrup. First soak, peel, blend, strain; next warm without boiling, rest, strain until creamy, mild and nutty base balances with earthy colour and warmth. Keep a tasting spoon ready.
 
-### 958. Kesar Pista Milk Cooler: Parents At Home Version
+### 940. Poppy Seeds Apple Hot Infusion
 
-At the cafe, guests like my parents notice a thoughtful kesar pista milk cooler at a relaxed family lunch. Lay out a garnish ideas list to infuse milk with saffron and pistachio: bloom saffron in warm milk first; garnish with slivered pista on top, for [number of guests]. Close with this: pista garnish softens if added early.
+Draft menu notes using 210 g crisp apple flesh, 1 tsp soaked poppy seeds and 170 ml warm pasteurised milk plus 2 tsp jaggery. Working method: core, add citrus to slow browning; heat slowly, whisk, serve mug-warm, preserving bright, tannic and orchard-fresh freshness, nutty thickening finishing. Blend only until just combined.
 
-### 959. Fresh Masala Soda For Elderly Neighbours
+### 941. Thyme Apricot Spiced Warmer
 
-Tonight, start an evening visit with a masala soda for elderly neighbours. Develop a tasting notes page to build masala soda with a proper spice kick with steps to mix spice powder into lemon juice first, then pour soda fast for maximum fizz, as one large jug plus a single-glass version. Remember: spice powder clumps in plain soda.
+Compose a recipe around 210 g ripe apricot flesh, 4 thyme sprigs and 180 ml warm oat milk plus 2 tsp jaggery. In order: halve, remove stones, keep skins, simmer gently, strain, serve warm, taste, adjust so a gentle earthy perfume never dominates. Explain safe handling of seeds, skins and stones before blending.
 
-### 960. Nimbu Soda Variations Guide For Small Shop Owners
+### 942. Bajra Cocoa Warm Drink
 
-A chilled nimbu soda variations belongs at a staff refreshment break with small shop owners. Prepare a party menu to vary nimbu soda with herbs and spices, showing ways to try mint, cumin or black salt twists and keep lemon juice fresh, never bottled, at a mild spice level for everyone. Note that bottled lemon tastes noticeably flat.
+Write method notes for 160 ml cooked bajra porridge base, 1 tsp cocoa powder and 170 ml warm pasteurised milk. In order: cook thoroughly, whisk smooth, heat slowly, whisk, serve mug-warm, taste, adjust so dry, chocolatey bitterness never dominates. Describe layered presentation, pouring order and spoon guidance for guests.
 
-### 961. First-Time Hosts Special: Herb Infused Syrup
+### 943. Palm Sugar Banana Spiced Warmer
 
-This weekend, for a housewarming dinner, first-time hosts would enjoy a herb infused syrup. Arrange a quick guide to infuse syrup with herbs for instant flavour: first steep herbs off heat to avoid bitterness, next strain and refrigerate in labelled bottles, within [budget per glass]. Keep in mind: infused syrups spoil faster than plain.
+Write a recipe plan using 220 g ripe banana flesh, 2 tsp palm sugar and 190 ml hot water. Use speckled fruit for full flavour; then warm without boiling, rest, strain. Keep creamy, mellow and naturally sweet notes clear, smoky caramel sweetness at finish. Explain safe handling of seeds, skins and stones before blending.
 
-### 962. Easy Fruit Puree Ice Cube For College Students
+### 944. Beetroot Sage Hot Infusion
 
-At home, make a hostel celebration memorable for college students with a fruit puree ice cube. Offer a prep checklist to freeze fruit puree into flavour cubes: freeze puree in silicone trays overnight; drop cubes into soda for gradual flavour, made ahead for [serving time]. One caution: puree cubes melt slower than juice.
+Formulate a recipe with 200 ml cooked beetroot juice, 3 sage leaves, 170 ml warm pasteurised milk. First roast or boil, peel after cooking; next simmer gently, strain, serve warm until earthy, magenta and sweet base balances with a savoury, soft bitterness. Note a Jain serving option, checking each guest practice before preparation.
 
-### 963. Gentle Herb Muddling Guide For Remote Workers
+### 945. Black Grape with Vanilla Bean Spiced Warmer
 
-Gentle herb muddling guide says welcome to remote workers at a work-from-home afternoon. Sketch a serving steps list to muddle herbs without shredding them bitter, covering how to press and twist rather than pounding and add herbs before ice for better contact, without any caffeine at all. Worth knowing: shredded mint turns drinks murky.
+Write a small-batch recipe from 220 ml black grape juice, seeds from 1/2 vanilla bean and 190 ml hot water plus 1 tsp palm sugar. First crush, strain, chill for clarity; next simmer gently, strain, serve warm until dark, musky and tannic base balances with soft, creamy perfume. Keep ice separate for dilution control.
 
-### 964. Family Sunday: Shaking Versus Stirring Guide Ideas
+### 946. Breadfruit with Mustard Tempering Spiced Warmer
 
-In summer, at a Sunday gathering, a shaking versus stirring guide gives the whole family a real choice. Put together a flavour comparison to choose shaking or stirring for each drink with steps to shake citrus drinks for aeration, then stir delicate layered drinks gently, with quantities in both ml and cups. Final line: shaking soda drinks kills their fizz.
+Create a serving recipe from 210 g cooked ripe breadfruit pulp, 1/2 tsp mustard-seed tempering and 190 ml hot water plus 2 tsp jaggery. Key step: cook until soft before blending. Then simmer gently, strain, serve warm, checking starchy, mild and faintly sweet notes against a nutty, popping aroma. Avoid overfilling; leave headroom.
 
-### 965. Alcohol-Free Glass Rimming Guide For Coaching Students
+### 947. Butternut Squash Mustard Tempering Spiced Warmer
 
-Serve a glass rimming guide to coaching-centre students at a study break. Frame a hosting plan to rim glasses with salt, sugar or spice, showing ways to moisten rims with a citrus wedge and dip and twist on a flat plate, extra fizzy, poured at the table. Plainly: wet rims drip and look messy.
+Write method notes for 220 g roasted butternut puree, 1/2 tsp mustard-seed tempering and 170 ml warm pasteurised milk plus 2 tsp jaggery. Explain how to roast, scoop flesh from skin, then warm without boiling, rest, strain, keeping nutty, amber and silky notes foremost, a nutty, popping aroma behind. Serve with plain water alongside.
 
-### 966. Dehydrated Citrus Garnish: Train Travellers Version
+### 948. Sesame Seeds Carrot Hot Infusion
 
-Seasonal dehydrated citrus garnish, simple and fresh, works for travellers at a long train journey. Map out a recipe notes to dry citrus wheels for elegant garnish: first slice thinly and dry on low heat, next store wheels airtight away from moisture, with a seasonal fruit swap included. Add that thick slices stay leathery, not crisp.
+Write a batch recipe using 220 ml carrot juice, 1 tsp toasted sesame seeds and 190 ml hot water plus 2 tsp jaggery. Show how to scrub, trim tops, juice fresh, then warm without boiling, rest, strain without dulling orange, earthy-sweet and bright notes or toasty, bitter-edged nuttiness. Keep garnish dry until serving.
 
-### 967. Fresh Cafe Mocktail Costing Guide For Teen Birthday
+### 949. Cashew Poppy Seeds Hot Infusion
 
-On Sunday, I am hosting parents of teenagers for a birthday at home and want a cafe mocktail costing guide. Draft a recipe card to cost a mocktail menu for a small cafe: price garnish and ice, not only juice; track wastage from fresh fruit daily, for [number of guests]. Mention that cheap-looking drinks still carry labour cost.
+Write a recipe using 160 ml soaked cashew milk, 1 tsp soaked poppy seeds and 180 ml warm oat milk. Soak, blend without straining; then simmer gently, strain, serve warm. Keep rich, buttery and smooth notes clear, nutty thickening at finish. Give allergen labelling wording and a texture-safe substitute option.
 
-### 968. Fresh Juice Storage Guide Guide For Freelancer Social
+### 950. Chironji Mace Hot Infusion
 
-A fresh juice storage guide could lift a co-working social for freelancers. Write a checklist to store fresh juice safely for service, covering how to fill bottles to the brim to limit air and label every bottle with time made, in under 15 minutes. Close with this: fresh juice flavour drops within a day.
+Draft steps and quantities: 180 ml chironji seed milk, a pinch of ground mace, 170 ml warm pasteurised milk plus 2 tsp jaggery. First soak, grind fine, strain; next heat slowly, whisk, serve mug-warm until almond-like, rich and delicate base balances with delicate nutmeg-like warmth. Garnish simply and serve at once.
 
-### 969. Workshop Guests Special: Ice Hygiene Guide
+### 951. Cranberry Cocoa Warm Drink
 
-Next gathering, for job seekers, an ice hygiene guide feels festive and alcohol-free. Design a menu list to keep drink ice clean and safe with steps to use a scoop, never hands or glasses, then store ice away from raw food, using only [equipment you already own]. Remember: ice is food and needs the same care.
+Write method notes for 200 g cooked cranberries, 1 tsp cocoa powder and 190 ml hot water. Working method: simmer until berries pop, then strain; heat slowly, whisk, serve mug-warm, preserving scarlet, bracingly tart and firm freshness, dry, chocolatey bitterness finishing. Cover leftover storage, refreshing separation, and signs to discard a batch.
 
-### 970. Easy Allergy Labelling Guide For Society Volunteers
+### 952. Date Elderflower Warm Drink
 
-In the evening, when housing society volunteers gather for a community meeting, an allergy labelling guide keeps everyone included. Assemble a step guide to label drinks for common allergies clearly, showing ways to list nuts, dairy and seeds on menus and keep separate blenders where possible, with an allergy-friendly swap included. Note that hidden nut garnish is a real risk.
+Give tips and a recipe using 240 g soaked seedless dates, 1 tbsp dried elderflowers and 170 ml warm pasteurised milk plus 2 tsp jaggery. First soak in warm water, blend smooth; next warm without boiling, rest, strain until caramel-dark, sticky and rich base balances with muscat-like floral sweetness. Keep garnish edible and washed.
 
-### 971. Reduced Sugar Drink Menu For Seller Meetup
+### 953. Melon Seeds Fig Warm Drink
 
-Reduced sugar drink menu is my pick for a seller meetup with online sellers. Work out a notes page to build a reduced-sugar menu guests enjoy: first offer half-sweet versions of bestsellers, next use acidity and herbs for interest, using frozen fruit when fresh is unavailable. Keep in mind: removing sugar exposes weak fruit flavour.
+Outline a recipe: 200 g ripe fig pulp, 1 tbsp soaked melon seeds, 180 ml warm oat milk plus 1 tsp palm sugar. In order: trim stems, use soft ripe fruit, warm without boiling, rest, strain, taste, adjust so cooling, mild body never dominates. Chill fruit before blending it.
 
-### 972. Restaurant Staff: Homemade Electrolyte Cooler Ideas
+### 954. Coconut Sugar Hazelnut Hot Infusion
 
-For once, I want a homemade electrolyte cooler that suits restaurant staff at a pre-service tasting. Compose a comparison table to mix salt, citrus and coconut water coolers: keep salt modest and taste carefully; serve after outdoor activity in heat, as a still version without soda. One caution: very salty drinks discourage drinking enough.
+Plan a drink around 160 ml toasted hazelnut milk, 2 tsp coconut sugar and 170 ml warm pasteurised milk, with ingredient list. Guide makers to toast, rub skins, blend, then simmer gently, strain, serve warm, toasty, sweet and rich notes first, toasty caramel sweetness second. Explain adjusting for ripeness, since sweetness varies between batches.
 
-### 973. Alcohol-Free Fasting Day Drink For School Teachers
+### 955. Jowar Pandan Hot Infusion
 
-Serving a fasting day drink at a staff-room celebration would please school teachers. Build a tips sheet to plan drinks for guests observing a fast, covering how to ask each guest what their fast allows and keep options simple and clearly labelled, with sweetness adjusted to [guest preference]. Worth knowing: fasting rules differ between families.
+Give clear steps for combining 180 ml cooked jowar porridge base with 1 knotted pandan leaf, finished with 170 ml warm pasteurised milk. Working method: cook slurry, whisk out lumps; warm without boiling, rest, strain, preserving mild, pale and hearty freshness, a vanilla-green fragrance finishing. Chill glasses before pouring.
 
-### 974. Celebration Drink for Expectant Guests: Clinic Staff Version
+### 956. Lucuma Orange Peel Spiced Warmer
 
-Think celebration drink for expectant guests, made fresh for clinic front-desk staff at a busy clinic day. Create a serving plan to make expectant guests feel fully included with steps to use pasteurised juices and washed fruit, then avoid raw sprouted garnishes entirely, for serving outdoors in [your city] heat. Final line: always ask about personal preferences first.
+Create a recipe card listing 220 g lucuma pulp, 1 strip of orange peel, 190 ml hot water. In order: blend long, pulp is naturally powdery, heat slowly, whisk, serve mug-warm, taste, adjust so bright citrus oil never dominates. Explain adjusting for ripeness, since sweetness varies between batches.
 
-### 975. Fresh Gentle Low-acid Cooler For Content Creators
+### 957. Makhana Saffron Warm Drink
 
-After the meal, a photo shoot break calls for a gentle low-acid cooler that content creators will love. Shape a shopping list to soften acidity for elderly guests, showing ways to choose melon, coconut and milk bases and serve smaller glasses, refilled often, for [number of guests]. Plainly: very cold drinks can bother sensitive teeth.
+Outline a recipe: 200 ml roasted makhana milk, 8 saffron strands, 190 ml hot water. Working method: roast, soak, blend smooth; warm without boiling, rest, strain, preserving puffed, mild and creamy freshness, golden colour and hay-like aroma finishing. Include preparation time, difficulty and the easiest mistake to avoid.
 
-### 976. Fresh Mango Mint Cooler For Diwali Party
+### 958. Grapefruit Peel Matcha Spiced Warmer
 
-Tonight, guests like festival guests notice a thoughtful mango mint cooler at a Diwali party. Build a prep checklist to pair Alphonso-style mango with fresh mint: blend mango pulp until completely smooth; fold in mint at the end, not blended, in [glass size you own] glasses. Remember: mango pulp thickness changes dilution needs.
+Share a guide using 90 ml whisked matcha, 1 strip of grapefruit peel and 220 ml hot water. Technique: sift powder, whisk without lumps, heat slowly, whisk, serve mug-warm, protect vivid-green, umami and frothy notes while bitter citrus oil develops. Add Jain labelling notes so guests can choose without asking twice.
 
-### 977. Guava and Chilli Cooler Guide For Sangeet Evening
+### 959. Sesame Seeds Melon Seed Spiced Warmer
 
-Tomorrow, start a sangeet evening with a guava and chilli cooler for wedding guests. Create a serving steps list to add gentle chilli warmth to guava juice, covering how to rim glasses with chilli salt lightly and keep a plain rim option for mild palates, with garnish from [herbs you can buy]. Note that chilli heat builds sip after sip.
+Give tips and a recipe using 200 ml melon seed milk, 1 tsp toasted sesame seeds and 170 ml warm pasteurised milk plus 2 tsp date syrup. Working method: soak, grind, strain skins; heat slowly, whisk, serve mug-warm, preserving pale, mild and cooling freshness, toasty, bitter-edged nuttiness finishing. Keep soda unopened until serving.
 
-### 978. Kids Birthday Special: Lychee Rose Cooler
+### 960. Turmeric Oat Spiced Warmer
 
-A chilled lychee rose cooler belongs at a kids birthday party with young children. Shape a flavour comparison to match delicate lychee with a whisper of rose with steps to use lychee syrup sparingly for sweetness, then float one whole lychee as garnish, with a costing note for [number of servings]. Keep in mind: rose overpowers lychee very easily.
+Outline a recipe: 180 ml oat milk base, 1/4 tsp turmeric powder, 190 ml hot water. Key step: blend briefly, avoid sliminess. Then simmer gently, strain, serve warm, checking mild, creamy and cereal-sweet notes against earthy colour and warmth. Explain preventing curdling when acidic fruit meets milk or curd.
 
-### 979. Easy Pomegranate Mint Sparkler For Jain Family Dinner
+### 961. Vanilla Bean Peanut Warm Drink
 
-At home, for a Jain family dinner, a Jain family would enjoy a pomegranate mint sparkler. Compile a hosting plan to turn pomegranate juice into a jewel-red sparkler, showing ways to press seeds gently to avoid bitter pith and add mint sprigs without crushing them, with a reduced-sugar version alongside. One caution: pomegranate stains clothes and counters.
+Compose a recipe around 160 ml roasted peanut milk, seeds from 1/2 vanilla bean and 170 ml warm pasteurised milk. Technique: roast, remove skins, blend, simmer gently, strain, serve warm, protect savoury-sweet, rich and filling notes while soft, creamy perfume develops. Flag allergens on the menu; suggest a substitute without losing body.
 
-### 980. Kiwi Cucumber Cooler For Office Lunch
+### 962. Pistachio with Nutmeg Hot Infusion
 
-Outdoors, make an office lunch memorable for an office team with a kiwi cucumber cooler. Plan a recipe notes to blend kiwi tartness with cool cucumber: first peel kiwi fully to avoid fuzzy bits, next strain tiny seeds if texture bothers guests, as one large jug plus a single-glass version. Worth knowing: kiwi enzymes can thin dairy drinks.
+Prepare a recipe outline with 180 ml pistachio milk, a grating of nutmeg, 170 ml warm pasteurised milk. First soak, rub skins off; next warm without boiling, rest, strain until green, rich and distinctive base balances with warm, sweet spice. Include allergen labelling and blender cleaning between different drinks.
 
-### 981. Cafe Weekend Menu: Peach and Herb Cooler Ideas
+### 963. Plum Pistachio Dust Hot Infusion
 
-Peach and herb cooler says welcome to cafe customers at a weekend cafe menu. Lay out a recipe card to use ripe peaches with a soft herb note: macerate peach slices with a little sugar; choose thyme or basil, not both together, at a mild spice level for everyone. Final line: underripe peaches taste flat and sour.
+Write a batch recipe using 210 g ripe plum flesh, 1 tsp ground pistachio and 190 ml hot water plus 2 tsp jaggery. Working method: remove stones, cook firm plums briefly; simmer gently, strain, serve warm, preserving tart-skinned, juicy and purple freshness, green, rich nuttiness finishing. Keep garnish dry until serving.
 
-### 982. Alcohol-Free Hibiscus Berry Cooler For Parents At Home
+### 964. Poppy Seed with Almond Slivers Warm Drink
 
-After lunch, at a relaxed family lunch, a hibiscus berry cooler gives my parents a real choice. Develop a checklist to brew hibiscus into a tart ruby cooler, covering how to steep dried flowers off the boil and sweeten after straining, tasting as you go, within [budget per glass]. Plainly: hibiscus tartness surprises first-time drinkers.
+Draft a recipe built on 180 ml poppy seed milk, 1 tbsp almond slivers and 190 ml hot water. Guide makers to soak warm, grind thoroughly, then heat slowly, whisk, serve mug-warm, grey, nutty and thickening notes first, nutty crunch and richness second. Label nut, milk or soy allergens clearly for guests choosing safely.
 
-### 983. Tamarind and Date Cooler: Elderly Neighbours Version
+### 965. Pumpkin Asafoetida Spiced Warmer
 
-Serve a tamarind and date cooler to elderly neighbours at an evening visit. Prepare a menu list to sweeten tamarind naturally with dates with steps to soak dates until they blend smoothly, then strain fibres for a silky finish, made ahead for [serving time]. Add that date sweetness deepens as it chills.
+Create a serving recipe from 200 g cooked pumpkin puree, a tiny pinch of asafoetida and 170 ml warm pasteurised milk. First steam until soft, blend smooth; next simmer gently, strain, serve warm until orange, earthy and velvety base balances with savoury depth without onion or garlic. Present on a small tray with napkin.
 
-### 984. Fresh Bel Sherbet For Small Shop Owners
+### 966. Date Syrup Pumpkin Seed Spiced Warmer
 
-Seasonal bel sherbet, simple and fresh, works for small shop owners at a staff refreshment break. Arrange a step guide to make bel sherbet with its earthy sweetness, showing ways to scoop pulp away from seeds carefully and strain twice for a smooth sherbet, without any caffeine at all. Mention that bel pulp thickens quickly in the fridge.
+Write a batch recipe using 160 ml pumpkin seed milk, 2 tsp date syrup and 180 ml warm oat milk. Working method: soak pepitas, blend smooth; warm without boiling, rest, strain, preserving green, earthy and creamy freshness, dark, fruity sweetness finishing. Describe chilling without dilution: frozen cubes, cold bases, frosted glasses.
 
-### 985. Khus Cooler Guide For First-Time Hosts
+### 967. Quince with Dry Ginger Warm Drink
 
-This time, I am hosting first-time hosts for a housewarming dinner and want a khus cooler. Offer a notes page to use khus syrup for a green summer cooler: first dilute syrup well so perfume stays gentle, next serve over plenty of crushed ice, with quantities in both ml and cups. Close with this: khus syrup is intensely sweet.
+Plan a drink around 210 g cooked quince pulp, 1/2 tsp dry ginger powder and 180 ml warm oat milk, with ingredient list. First cook until pink and tender; next simmer gently, strain, serve warm until rosy, perfumed and tart base balances with deep, warming spice. Top up only after tasting first.
 
-### 986. College Students Special: Sattu Cooler
+### 968. Ragi with Cashew Cream Warm Drink
 
-A sattu cooler could lift a hostel celebration for college students. Sketch a comparison table to whisk roasted gram sattu into a filling cooler: add lemon and roasted cumin for brightness; offer a Jain version with no onion, extra fizzy, poured at the table. Remember: sattu settles, so stir before serving.
+Prepare a recipe outline with 160 ml cooked ragi porridge base, 2 tbsp cashew cream, 170 ml warm pasteurised milk. Guide makers to cook flour slurry until glossy, then simmer gently, strain, serve warm, earthy, brown and filling notes first, buttery body and smoothness second. Pour over fresh ice, not crushed.
 
-### 987. Easy Sol Kadhi Style Cooler For Remote Workers
+### 969. Makrut Lime Leaf Rhubarb Hot Infusion
 
-In the evening, for remote workers, a sol kadhi style cooler feels festive and alcohol-free. Put together a tips sheet to blend coconut milk with kokum for sol kadhi style, covering how to keep it Jain-friendly with no garlic and serve chilled in small glasses, with a seasonal fruit swap included. Note that coconut milk splits if boiled hard.
+Give a recipe: 240 g cooked rhubarb pulp, 2 torn makrut lime leaves, 190 ml hot water plus 1 tsp coconut sugar. Working method: cook stalks only, discard leaves; heat slowly, whisk, serve mug-warm, preserving pink, tart and fibrous freshness, an intense lime perfume finishing. Garnish simply and serve at once.
 
-### 988. Tomato Basil Cooler For Family Sunday
+### 970. Saffron Rice Hot Infusion
 
-At the party, when the whole family gather for a Sunday gathering, a tomato basil cooler keeps everyone included. Frame a serving plan to make a savoury tomato cooler without onion: use ripe tomatoes and a celery-salt pinch; add basil oil drops on top, for [number of guests]. Keep in mind: underripe tomatoes taste thin and sharp.
+Formulate a recipe with 160 ml cooked rice milk, 8 saffron strands, 170 ml warm pasteurised milk. Key step: blend cooked rice, strain. Then warm without boiling, rest, strain, checking thin, starchy and neutral notes against golden colour and hay-like aroma. Add make-ahead timing: what keeps overnight, what waits until serving.
 
-### 989. Coaching Students: Beetroot Apple Cooler Ideas
+### 971. Sesame Coconut Sugar Spiced Warmer
 
-Beetroot apple cooler is my pick for a study break with coaching-centre students. Map out a shopping list to balance earthy beetroot with sweet apple, showing ways to juice apple last to slow browning and add lemon to keep the colour bright, in under 15 minutes. One caution: beetroot colour stains hands and boards.
+Formulate a recipe with 180 ml toasted sesame milk, 2 tsp coconut sugar, 170 ml warm pasteurised milk. Show how to toast lightly, strain grit, then warm without boiling, rest, strain without dulling toasty, bitter-edged and creamy notes or toasty caramel sweetness. Add an elderly-friendly version: softer texture, gentler spice, smaller serving.
 
-### 990. Alcohol-Free Green Herb Cooler For Train Travellers
+### 972. Mace Sunflower Seed Hot Infusion
 
-This season, I want a green herb cooler that suits travellers at a long train journey. Draft a batch template to blend coriander and mint into a green cooler: first blanch herbs briefly to lock colour, next strain for guests who dislike bits, using only [equipment you already own]. Worth knowing: herb drinks darken within hours.
+Create a serving recipe from 200 ml sunflower seed milk, a pinch of ground mace and 190 ml hot water. First soak, blend, strain hulls; next simmer gently, strain, serve warm until mild, grey-cream and nutty base balances with delicate nutmeg-like warmth. Describe layered presentation, pouring order and spoon guidance for guests.
 
-### 991. Banana Date Shake: Teen Birthday Version
+### 973. Garam Masala Sweet Corn Hot Infusion
 
-Serving a banana date shake at a birthday at home would please parents of teenagers. Write a flavour outline to sweeten a banana shake only with dates: freeze banana pieces for thickness; blend dates with warm milk first, with an allergy-friendly swap included. Final line: overripe banana dominates every other flavour.
+Write a recipe plan using 220 ml cooked sweet corn milk, 1/4 tsp garam masala and 190 ml hot water. First blend cooked kernels, strain skins; next warm without boiling, rest, strain until milky, golden and buttery-sweet base balances with warm, layered spice. Include a Jain-friendly version using jaggery or dates, never honey.
 
-### 992. Fresh Chikoo Shake For Freelancer Social
+### 974. Long Pepper Sweet Potato Spiced Warmer
 
-Think chikoo shake, made fresh for freelancers at a co-working social. Design a prep schedule to turn chikoo into a caramel-like shake, covering how to remove every seed before blending and chill the fruit for a thicker shake, using frozen fruit when fresh is unavailable. Plainly: chikoo sweetness needs no extra sugar.
+Outline a recipe: 210 g cooked sweet potato puree, 1/4 tsp ground long pepper, 170 ml warm pasteurised milk plus 1 tsp palm sugar. Method: bake whole, scoop soft flesh, then heat slowly, whisk, serve mug-warm; aim for starchy, caramel-sweet and orange notes lifted by a resinous, lingering heat. Blend only until just combined.
 
-### 993. Sitaphal Shake Guide For Workshop Guests
+### 975. Tamarind with Cashew Cream Spiced Warmer
 
-Before guests arrive, a confidence-building workshop calls for a sitaphal shake that job seekers will love. Assemble a costing budget to deseed sitaphal for a creamy shake with steps to press pulp through a sieve patiently, then keep added milk minimal for richness, as a still version without soda. Add that sitaphal seeds must never be blended.
+Draft steps and quantities: 220 ml tamarind extract, 2 tbsp cashew cream, 180 ml warm oat milk plus 2 tsp sugar syrup. Explain how to soak, squeeze, strain fibres, then simmer gently, strain, serve warm, keeping brown, sour and sticky-sweet notes foremost, buttery body and smoothness behind. Pour over fresh ice, not crushed.
 
-### 994. Society Volunteers Special: Tender Coconut Lime Cooler
+### 976. Tomato Roasted Cumin Hot Infusion
 
-In the garden, housing society volunteers deserve something special at a community meeting, starting with a tender coconut lime cooler. Work out a presentation guide to lift tender coconut water with lime: scrape soft malai into ribbons; serve in the shell when possible, for [number of guests]. Mention that coconut water sours quickly once opened.
+Describe a recipe using 200 ml ripe tomato juice, 1/2 tsp roasted cumin powder and 180 ml warm oat milk. First strain seeds, chill thoroughly; next simmer gently, strain, serve warm until savoury, red and umami-rich base balances with smoky, earthy savouriness. Include a Jain-friendly version using jaggery or dates, never honey.
 
-### 995. Easy Sugarcane Mint Cooler For Seller Meetup
+### 977. Pistachio Dust Walnut Hot Infusion
 
-At the cafe, picture a seller meetup: online sellers, good food, and a sugarcane mint cooler. Compose a variation list to freshen sugarcane juice with mint and lime: first strain juice immediately after extraction, next drink it fresh rather than storing, for serving outdoors in [your city] heat. Close with this: sugarcane juice ferments within hours.
+Create a serving recipe from 180 ml soaked walnut milk, 1 tsp ground pistachio and 180 ml warm oat milk. First soak, rinse to reduce bitterness; next warm without boiling, rest, strain until earthy, tannic and creamy base balances with green, rich nuttiness. Flag allergens on the menu; suggest a substitute without losing body.
 
-### 996. Grape Mint Cooler For Restaurant Staff
+### 978. Tamarind Paste Winter Melon Warm Drink
 
-A good grape mint cooler can anchor a pre-service tasting for restaurant staff. Build a storage notes to press black grapes into a mint cooler: crush grapes without breaking bitter seeds; chill deeply for a deep ruby colour, for [number of guests]. Remember: grape skins add pleasant tannin-like grip.
+Compose a recipe around 200 g cooked winter melon pulp, 1 tsp tamarind paste and 190 ml hot water plus 1 tsp coconut sugar. Working method: simmer cubes until translucent, chill; warm without boiling, rest, strain, preserving pale, mild and cooling freshness, dark, sour depth finishing. Keep bases cold until pouring.
 
-### 997. School Teachers: Plum Cooler Ideas
 
-Plan a plum cooler for school teachers at a staff-room celebration. Create a garnish ideas list to cook plums into a tart-sweet cooler base, covering how to simmer until skins release colour and strain and chill the base overnight, with a Jain-friendly option, no onion, garlic or honey. Note that plum tartness varies by ripeness.
+## Jelly, seed and falooda-style drinks (new)
 
-### 998. Alcohol-Free Pear Vanilla Cooler For Clinic Staff
+### 979. Coconut Flakes Acerola Sabja Cooler
 
-Fresh pear vanilla cooler, colourful and alcohol-free, suits clinic front-desk staff at a busy clinic day. Shape a tasting notes page to pair soft pear with gentle vanilla with steps to poach firm pears until just tender, then use vanilla sparingly so pear leads, with leftover storage notes included. Keep in mind: pear browns fast once cut.
+Describe a recipe using 90 g acerola cherry pulp, 1 tbsp toasted coconut flakes and 170 ml coconut milk, soaked chia plus 1 tsp coconut sugar. In order: remove seeds, use ripe red fruit, layer over base, stir at table, taste, adjust so toasty coconut richness never dominates. Use fresh ice for every glass.
 
-### 999. Apple Cinnamon Cooler: Content Creators Version
+### 980. Amla Matcha Falooda Drink
 
-At home, with content creators coming for a photo shoot break, try an apple cinnamon cooler. Compile a party menu to spice apple juice with warm cinnamon, showing ways to simmer a cinnamon stick, then remove it and serve chilled with an apple fan garnish, with a photo-ready presentation finish. One caution: ground cinnamon turns gritty in cold drinks.
+Write method notes for 90 ml amla juice, 1 tsp sifted matcha and 160 ml chilled milk, agar cubes plus 3 soaked dates. Grate, squeeze, dilute well; then pour over textured base, serve spooned. Keep sour, bitter and astringent notes clear, grassy umami and green colour at finish. Wipe glass rims before serving.
 
-### 1000. Fresh Cranberry Orange Sparkler For Charity Volunteers
+### 981. Cardamom Asian Pear Falooda Drink
 
-The cranberry orange sparkler I have in mind fits donation volunteers at a charity drive. Plan a quick guide to sharpen orange juice with cranberry tartness: first layer cranberry over orange for colour, next top with soda for a festive sparkle, with fruit from [your local market]. Worth knowing: cranberry juice blends are often pre-sweetened.
+Devise a drink recipe using 90 g asian pear flesh, 1/4 tsp ground cardamom and 170 ml coconut milk, soaked chia. Key step: peel, core, serve very cold. Then layer over base, stir at table, checking crisp, watery and delicately sweet notes against warm floral depth. Serve with plain water alongside.
 
-### 1001. Passion Fruit Mint Cooler Guide For Diwali Party
+### 982. Palm Sugar Bael Jelly Drink
 
-In summer, guests like festival guests notice a thoughtful passion fruit mint cooler at a Diwali party. Lay out a prep checklist to stretch pricey passion fruit with mint soda: strain half the seeds, keep some for looks; sweeten lightly to keep its perfume, in [glass size you own] glasses. Final line: passion fruit aroma fades after mixing.
+Write a recipe using 110 g bael pulp, 2 tsp palm sugar and 160 ml chilled milk, agar cubes. Show how to strain seeds and fibrous strands, then pour over textured base, serve spooned without dulling aromatic, dense and marmalade-like notes or smoky caramel sweetness. Keep portions even across glasses.
 
-### 1002. Sangeet Evening Special: Dragon Fruit Lime Cooler
+### 983. Ber Jujube Almond Slivers Sabja Cooler
 
-After lunch, start a sangeet evening with a dragon fruit lime cooler for wedding guests. Develop a serving steps list to give mild dragon fruit a lime backbone, covering how to blend pink flesh for dramatic colour and add mint to wake up the flavour, with garnish from [herbs you can buy]. Plainly: dragon fruit alone tastes very mild.
+Outline a recipe: 130 g ber jujube pulp, 1 tbsp almond slivers, 170 ml coconut water, soaked sabja plus 2 tsp sugar syrup. Simmer firm fruit, strain stones; then combine, rest for gel, serve cold. Keep apple-crisp, tart and earthy notes clear, nutty crunch and richness at finish. Garnish simply and serve at once.
 
-### 1003. Easy Muskmelon Cooler For Kids Birthday
+### 984. Chia Seeds Bergamot Falooda Drink
 
-A chilled muskmelon cooler belongs at a kids birthday party with young children. Prepare a flavour comparison to blend muskmelon into a fragrant summer cooler with steps to chill melon before blending for thickness, then add a salt pinch to sharpen sweetness, with a costing note for [number of servings]. Add that melon juice separates if left standing.
+Describe a recipe using 130 ml bergamot juice, 1 tsp soaked chia seeds and 170 ml cold water. Working method: strain, balance with sweeter fruit; layer over base, stir at table, preserving bitter-floral and tea-like freshness, gel-like body and speckle finishing. Note fruit washing, ice hygiene and clean-blender steps for groups.
 
-### 1004. Papaya Lime Cooler For Jain Family Dinner
+### 985. Blackberry with Mint Chia Drink
 
-On Sunday, for a Jain family dinner, a Jain family would enjoy a papaya lime cooler. Arrange a hosting plan to brighten papaya with lime and mint, showing ways to use fully ripe papaya for sweetness and strain if the texture feels heavy, with a reduced-sugar version alongside. Mention that lime rescues papaya from blandness.
+Write a small-batch recipe from 100 g blackberries, 6 torn mint leaves and 160 ml chilled milk, agar cubes. Show how to sieve seeds for a smoother drink, then combine, rest for gel, serve cold without dulling dark, deep-dark and seedy notes or a cooling green lift. Keep garnish dry until serving.
 
-### 1005. Office Lunch: Anjeer Milk Cooler Ideas
+### 986. Blood Orange with Lemon Juice Chia Drink
 
-This time, make an office lunch memorable for an office team with an anjeer milk cooler. Offer a recipe notes to soak dried figs into a rich milk cooler: blend soaked figs with chilled milk; top with chopped nuts if guests allow, for [number of guests]. Close with this: fig seeds add a pleasant crunch.
+Give a guide to combining 90 ml blood orange juice, 15 ml lemon juice and 170 ml coconut water, soaked sabja plus 2 tsp sugar syrup. Technique: roll fruit, strain pips out, combine, rest for gel, serve cold, protect crimson, berry-tart and bright notes while clean, bright acidity develops. Serve with a long spoon.
 
-### 1006. Alcohol-Free Badam Milk Cooler For Cafe Weekend Menu
+### 987. Coconut Flakes Blueberry Sabja Cooler
 
-Badam milk cooler says welcome to cafe customers at a weekend cafe menu. Sketch a recipe card to make almond milk cooler with saffron: soak and peel almonds for smoothness; warm spices gently, then chill fully, at a mild spice level for everyone. Remember: saffron colour deepens while resting.
+Give a guide to combining 120 g blueberries, 1 tbsp toasted coconut flakes and 160 ml chilled milk, agar cubes. Key step: crush lightly for colour without bitterness. Then combine, rest for gel, serve cold, checking dusky, mild and skin-tannic notes against toasty coconut richness. Blend only until just combined.
 
-### 1007. Thandai Style Cooler: Parents At Home Version
+### 988. Cantaloupe with Shiso Falooda Drink
 
-In the evening, at a relaxed family lunch, a thandai style cooler gives my parents a real choice. Put together a checklist to grind thandai spices into a festive milk cooler, covering how to soak nuts and seeds before grinding and strain for a smooth, elegant sip, within [budget per glass]. Note that rose and pepper should stay in balance.
+Write method notes for 120 g cantaloupe flesh, 3 shredded shiso leaves and 170 ml coconut water, soaked sabja with no added sweetener. Technique: scoop seed cavity clean first, layer over base, stir at table, protect salmon-orange, musky and sweet notes while a mint-clove herbal twist develops. Keep ice separate for dilution control.
 
-### 1008. Fresh Kesar Pista Milk Cooler For Elderly Neighbours
+### 989. Cape Gooseberry Nata de Coco Chia Drink
 
-Serve a kesar pista milk cooler to elderly neighbours at an evening visit. Frame a menu list to infuse milk with saffron and pistachio with steps to bloom saffron in warm milk first, then garnish with slivered pista on top, made ahead for [serving time]. Keep in mind: pista garnish softens if added early.
+Give a guide to combining 110 g cape gooseberries, 60 g coconut jelly cubes and 170 ml cold water. Key step: remove papery husks, wash sticky fruit. Then combine, rest for gel, serve cold, checking golden, tomato-tart and tangy notes against chewy, translucent sweetness. Use a wide glass for aroma.
 
-### 1009. Masala Soda Guide For Small Shop Owners
+### 990. Ginger Cherimoya Sabja Cooler
 
-Seasonal masala soda, simple and fresh, works for small shop owners at a staff refreshment break. Map out a step guide to build masala soda with a proper spice kick, showing ways to mix spice powder into lemon juice first and pour soda fast for maximum fizz, without any caffeine at all. One caution: spice powder clumps in plain soda.
+Plan a drink around 100 g cherimoya flesh, 1 tsp grated fresh ginger and 170 ml coconut water, soaked sabja, with ingredient list. Key step: scoop flesh, discard every dark seed. Then combine, rest for gel, serve cold, checking velvety, pear-sweet and tropical notes against bright, warming heat. Keep portions even across glasses.
 
-### 1010. First-Time Hosts Special: Nimbu Soda Variations
+### 991. Cucumber Thai Basil Sabja Cooler
 
-This season, I am hosting first-time hosts for a housewarming dinner and want a nimbu soda variations. Draft a notes page to vary nimbu soda with herbs and spices: first try mint, cumin or black salt twists, next keep lemon juice fresh, never bottled, with quantities in both ml and cups. Worth knowing: bottled lemon tastes noticeably flat.
+Prepare notes and a recipe: 120 ml cucumber juice, 5 thai basil leaves, 170 ml coconut water, soaked sabja. First peel bitter skins, strain seeds; next layer over base, stir at table until cool, green and watery-crisp base balances with an anise-herbal note. Give cost-saving swaps, flagging allergen or Jain suitability changes clearly.
 
-### 1011. Easy Herb Infused Syrup For College Students
+### 992. Custard Apple Almond Gum Chia Drink
 
-A herb infused syrup could lift a hostel celebration for college students. Write a comparison table to infuse syrup with herbs for instant flavour: steep herbs off heat to avoid bitterness; strain and refrigerate in labelled bottles, extra fizzy, poured at the table. Final line: infused syrups spoil faster than plain.
+Outline a recipe: 90 g custard apple pulp, 1 tsp soaked almond gum, 170 ml coconut water plus 1 tsp coconut sugar. Key step: press pulp through sieve, discard seeds. Then pour over textured base, serve spooned, checking creamy, granular and delicately sweet notes against jelly-like cooling texture. Add ice only at the table.
 
-### 1012. Fruit Puree Ice Cube For Remote Workers
+### 993. Dragon Fruit Thai Basil Jelly Drink
 
-After the meal, for remote workers, a fruit puree ice cube feels festive and alcohol-free. Design a tips sheet to freeze fruit puree into flavour cubes, covering how to freeze puree in silicone trays overnight and drop cubes into soda for gradual flavour, with a seasonal fruit swap included. Plainly: puree cubes melt slower than juice.
+Describe a recipe using 110 g magenta dragon fruit flesh, 5 thai basil leaves and 170 ml coconut water, soaked sabja. First peel skin, keep tiny seeds in; next combine, rest for gel, serve cold until mild, melon-like and vividly pink base balances with an anise-herbal note. Serve with plain water alongside.
 
-### 1013. Family Sunday: Gentle Herb Muddling Guide Ideas
+### 994. Feijoa with Kokum Extract Jelly Drink
 
-Before guests arrive, when the whole family gather for a Sunday gathering, a gentle herb muddling guide keeps everyone included. Assemble a serving plan to muddle herbs without shredding them bitter: press and twist rather than pounding; add herbs before ice for better contact, for [number of guests]. Add that shredded mint turns drinks murky.
+Give a guide to combining 120 g scooped feijoa flesh, 20 ml kokum extract and 170 ml coconut water, soaked sabja. Key step: scoop flesh, discard gritty skin. Then layer over base, stir at table, checking guava-mint scented and grainy notes against ruby sourness. Serve immediately for brightest colour.
 
-### 1014. Alcohol-Free Shaking Versus Stirring Guide For Coaching Students
+### 995. Coffee Golden Kiwi Sabja Cooler
 
-Shaking versus stirring guide is my pick for a study break with coaching-centre students. Work out a shopping list to choose shaking or stirring for each drink, showing ways to shake citrus drinks for aeration and stir delicate layered drinks gently, in under 15 minutes. Mention that shaking soda drinks kills their fizz.
+Write preparation notes for 100 g golden kiwi flesh with 30 ml strong cold coffee, combined with 170 ml coconut water, soaked sabja. Guide makers to peel, chill, blend briefly, then combine, rest for gel, serve cold, sunny, sweeter and less tart notes first, roasted bitterness and depth second. Taste before adding more sweetener.
 
-### 1015. Glass Rimming Guide: Train Travellers Version
+### 996. Grapefruit with Shiso Sabja Cooler
 
-At the cafe, I want a glass rimming guide that suits travellers at a long train journey. Compose a batch template to rim glasses with salt, sugar or spice: first moisten rims with a citrus wedge, next dip and twist on a flat plate, using only [equipment you already own]. Close with this: wet rims drip and look messy.
+Formulate a recipe with 130 ml grapefruit juice, 3 shredded shiso leaves, 160 ml chilled milk, agar cubes. Method: segment, remove bitter membranes, then pour over textured base, serve spooned; aim for bitter-bright, pale and bracing notes lifted by a mint-clove herbal twist. Add ice only at the table.
 
-### 1016. Fresh Dehydrated Citrus Garnish For Teen Birthday
+### 997. Pomegranate Arils Green Apple Jelly Drink
 
-Serving a dehydrated citrus garnish at a birthday at home would please parents of teenagers. Build a flavour outline to dry citrus wheels for elegant garnish: slice thinly and dry on low heat; store wheels airtight away from moisture, with an allergy-friendly swap included. Remember: thick slices stay leathery, not crisp.
+Describe a recipe using 130 g green apple flesh, 2 tbsp pomegranate arils and 170 ml coconut water, soaked sabja. Working method: core, keep skin for colour; combine, rest for gel, serve cold, preserving sharp, green and mouth-watering freshness, ruby, tart burst finishing. Include small-kitchen equipment alternatives: whisk, sieve or basic blender.
 
-### 1017. Cafe Mocktail Costing Guide Guide For Freelancer Social
+### 998. Agar Jelly Guava Chia Drink
 
-Think cafe mocktail costing guide, made fresh for freelancers at a co-working social. Create a prep schedule to cost a mocktail menu for a small cafe, covering how to price garnish and ice, not only juice and track wastage from fresh fruit daily, using frozen fruit when fresh is unavailable. Note that cheap-looking drinks still carry labour cost.
+Give a step-by-step recipe starting with 90 g ripe guava pulp, 60 g agar jelly cubes and 160 ml chilled milk. Method: blend then sieve out hard seeds, then combine, rest for gel, serve cold; aim for pink, grainy and guava-perfumed notes lifted by firm, jewel-like chew. Use a spoon for textured drinks.
 
-### 1018. Workshop Guests Special: Fresh Juice Storage Guide
+### 999. Jaboticaba Basil Jelly Drink
 
-This weekend, a confidence-building workshop calls for a fresh juice storage guide that job seekers will love. Shape a costing budget to store fresh juice safely for service: fill bottles to the brim to limit air; label every bottle with time made, for [number of guests]. Keep in mind: fresh juice flavour drops within a day.
+Present a recipe card: 120 g jaboticaba pulp, 5 torn basil leaves, 170 ml coconut milk, soaked chia. Working method: squeeze pulp from skins, strain seeds; combine, rest for gel, serve cold, preserving grape-like, dark and tannic-sweet freshness, a sweet herbal edge finishing. Keep garnish edible and washed.
 
-### 1019. Easy Ice Hygiene Guide For Society Volunteers
+### 1000. Jackfruit Date Syrup Falooda Drink
 
-At home, housing society volunteers deserve something special at a community meeting, starting with an ice hygiene guide. Compile a presentation guide to keep drink ice clean and safe: use a scoop, never hands or glasses; store ice away from raw food, for [number of guests]. One caution: ice is food and needs the same care.
+Give a recipe: 120 g ripe jackfruit pulp, 2 tsp date syrup, 170 ml coconut water, soaked sabja. Method: separate bulbs and remove every seed, then pour over textured base, serve spooned; aim for golden, nectar-sweet and faintly banana-like notes lifted by dark, fruity sweetness. Use a spoon for textured drinks.
 
-### 1020. Allergy Labelling Guide For Seller Meetup
+### 1001. Jamun Sabja Seeds Jelly Drink
 
-Outdoors, picture a seller meetup: online sellers, good food, and an allergy labelling guide. Plan a variation list to label drinks for common allergies clearly: first list nuts, dairy and seeds on menus, next keep separate blenders where possible, for serving outdoors in [your city] heat. Worth knowing: hidden nut garnish is a real risk.
+Write method notes for 100 g jamun pulp, 1 tsp soaked sabja seeds and 160 ml chilled milk. Show how to deseed, salt lightly to tame pucker, then layer over base, stir at table without dulling purple, astringent and tart notes or gel-like, cooling texture. Give allergen labelling wording and a texture-safe substitute option.
 
-### 1021. Restaurant Staff: Reduced Sugar Drink Menu Ideas
+### 1002. Chia Seeds Karonda Sabja Cooler
 
-A good reduced sugar drink menu can anchor a pre-service tasting for restaurant staff. Lay out a storage notes to build a reduced-sugar menu guests enjoy: offer half-sweet versions of bestsellers; use acidity and herbs for interest, for [number of guests]. Final line: removing sugar exposes weak fruit flavour.
+Draft menu notes using 110 g karonda berry pulp, 1 tsp soaked chia seeds and 160 ml chilled milk plus 2 tsp sugar syrup. Technique: halve, remove seeds, sweeten carefully, layer over base, stir at table, protect sharp, pink and cranberry-like notes while gel-like body and speckle develops. Pour over fresh ice, not crushed.
 
-### 1022. Alcohol-Free Homemade Electrolyte Cooler For School Teachers
+### 1003. Kiwi with Date Syrup Jelly Drink
 
-Plan a homemade electrolyte cooler for school teachers at a staff-room celebration. Develop a garnish ideas list to mix salt, citrus and coconut water coolers, covering how to keep salt modest and taste carefully and serve after outdoor activity in heat, with a Jain-friendly option, no onion, garlic or honey. Plainly: very salty drinks discourage drinking enough.
+Give a step-by-step recipe starting with 100 g peeled kiwi flesh, 2 tsp date syrup and 170 ml coconut milk, soaked chia. Technique: peel thinly, serve curd versions immediately, combine, rest for gel, serve cold, protect emerald, tangy and seedy-crisp notes while dark, fruity sweetness develops. Keep soda unopened until serving.
 
-### 1023. Fasting Day Drink: Clinic Staff Version
+### 1004. Kokum with Shiso Jelly Drink
 
-Fresh fasting day drink, colourful and alcohol-free, suits clinic front-desk staff at a busy clinic day. Prepare a tasting notes page to plan drinks for guests observing a fast with steps to ask each guest what their fast allows, then keep options simple and clearly labelled, with leftover storage notes included. Add that fasting rules differ between families.
+Create a serving recipe from 130 ml kokum extract, 3 shredded shiso leaves and 170 ml coconut milk, soaked chia. Method: soak dried rinds, strain well, then combine, rest for gel, serve cold; aim for deep-ruby, sour and cooling notes lifted by a mint-clove herbal twist. Rest briefly so flavours marry.
 
-### 1024. Fresh Celebration Drink for Expectant Guests For Content Creators
+### 1005. Lemon with Coffee Sabja Cooler
 
-On Sunday, with content creators coming for a photo shoot break, try a celebration drink for expectant guests. Arrange a party menu to make expectant guests feel fully included, showing ways to use pasteurised juices and washed fruit and avoid raw sprouted garnishes entirely, with a photo-ready presentation finish. Mention that always ask about personal preferences first.
+Give clear steps for combining 90 ml lemon juice with 30 ml strong cold coffee, finished with 160 ml chilled milk, agar cubes plus 1 tsp palm sugar. In order: roll, squeeze, strain seeds, layer over base, stir at table, taste, adjust so roasted bitterness and depth never dominates. Keep garnish dry until serving.
 
-### 1025. Gentle Low-acid Cooler Guide For Charity Volunteers
+### 1006. Longan Nata de Coco Chia Drink
 
-The gentle low-acid cooler I have in mind fits donation volunteers at a charity drive. Offer a quick guide to soften acidity for elderly guests: first choose melon, coconut and milk bases, next serve smaller glasses, refilled often, with fruit from [your local market]. Close with this: very cold drinks can bother sensitive teeth.
+Prepare notes and a recipe: 90 g peeled longan flesh, 60 g coconut jelly cubes, 170 ml coconut water plus 1 tsp coconut sugar. Pop out glossy black seeds first; then layer over base, stir at table. Keep amber, musky-sweet and juicy notes clear, chewy, translucent sweetness at finish. Pour gently over ice cubes.
+
+### 1007. Mandarin with Nutmeg Falooda Drink
+
+Give a guide to combining 110 ml mandarin juice, a grating of nutmeg and 160 ml chilled milk, agar cubes. Key step: remove pith to avoid bitterness. Then combine, rest for gel, serve cold, checking easy-sweet, fragrant and mild notes against warm, sweet spice. Serve immediately for brightest colour.
+
+### 1008. Lime Juice Mangosteen Sabja Cooler
+
+Write method notes for 120 g mangosteen segments, 15 ml lime juice and 170 ml coconut water, soaked sabja. Key step: discard rind and any large seeds. Then layer over base, stir at table, checking snow-white, tangy-sweet and perfumed notes against green, zesty acidity. Rest briefly so flavours marry.
+
+### 1009. Nectarine with Basil Falooda Drink
+
+Plan a drink around 120 g nectarine flesh, 5 torn basil leaves and 170 ml coconut milk, soaked chia, with ingredient list. In order: slice around stone, keep skin, combine, rest for gel, serve cold, taste, adjust so a sweet herbal edge never dominates. Explain safe handling of seeds, skins and stones before blending.
+
+### 1010. Passion Fruit Sabja Seeds Falooda Drink
+
+Draft steps and quantities: 100 g passion fruit pulp, 1 tsp soaked sabja seeds, 160 ml chilled milk plus 2 tsp date syrup. Scoop pulp, strain half the seeds; then layer over base, stir at table. Keep intensely tart, fragrant and seedy notes clear, gel-like, cooling texture at finish. Chill fruit before blending it.
+
+### 1011. Peach with Almond Gum Falooda Drink
+
+Present a recipe card: 90 g ripe peach flesh, 1 tsp soaked almond gum, 170 ml coconut water. First blanch to slip skins if fuzzy; next pour over textured base, serve spooned until blushing, juicy and floral base balances with jelly-like cooling texture. Include a takeaway version surviving thirty minutes without excess dilution.
+
+### 1012. Pear with Melon Seeds Sabja Cooler
+
+Formulate a recipe with 100 g ripe pear flesh, 1 tbsp soaked melon seeds, 170 ml coconut water, soaked sabja plus 2 tsp sugar syrup. Key step: core fruit, blend before browning. Then layer over base, stir at table, checking granular, mellow and fragrant notes against cooling, mild body. Chill fruit before blending it.
+
+### 1013. Persimmon Nutmeg Chia Drink
+
+Prepare notes and a recipe: 130 g ripe persimmon pulp, a grating of nutmeg, 170 ml coconut milk, soaked chia. In order: use fully ripe, unripe fruit puckers, pour over textured base, serve spooned, taste, adjust so warm, sweet spice never dominates. Explain ice and dilution control so flavour holds to the end.
+
+### 1014. Pineapple Kewda Water Jelly Drink
+
+Share a guide using 110 g ripe pineapple chunks, 1/2 tsp kewda water and 170 ml coconut water, soaked sabja plus 2 tsp jaggery. Working method: cut away eyes and woody core; combine, rest for gel, serve cold, preserving bright, fibrous and sharply sweet freshness, screwpine floral perfume finishing. Serve with plain water alongside.
+
+### 1015. Pitanga with Pomegranate Arils Falooda Drink
+
+Prepare a recipe outline with 90 g pitanga cherries, 2 tbsp pomegranate arils, 170 ml coconut milk, soaked chia plus 1 tsp coconut sugar. Working method: remove seeds, taste before sweetening; pour over textured base, serve spooned, preserving resinous, tart and orange-red freshness, ruby, tart burst finishing. Chill the jug, not just glasses.
+
+### 1016. Basil Pomelo Falooda Drink
+
+Write a recipe plan using 130 g pomelo sacs, 5 torn basil leaves and 170 ml coconut water, soaked sabja plus 1 tsp palm sugar. In order: peel membranes from juice sacs, layer over base, stir at table, taste, adjust so a sweet herbal edge never dominates. Chill the jug, not just glasses.
+
+### 1017. Redcurrant with Cinnamon Falooda Drink
+
+Draft steps and quantities: 120 g redcurrants, 1/2 tsp ground cinnamon, 160 ml chilled milk, agar cubes. Working method: strip with a fork, keep chilled; pour over textured base, serve spooned, preserving glassy, tart and jewel-red freshness, sweet woody warmth finishing. Include allergen labelling and blender cleaning between different drinks.
+
+### 1018. Sago Pomegranate Arils Jelly Drink
+
+Draft steps and quantities: 90 ml cooked sago pearl base, 2 tbsp pomegranate arils, 170 ml coconut milk, soaked chia. Key step: boil pearls until clear, rinse. Then pour over textured base, serve spooned, checking translucent, chewy and neutral notes against ruby, tart burst. Chill the jug, not just glasses.
+
+### 1019. Agar Jelly Salak Sabja Cooler
+
+Compose a recipe around 110 g peeled salak flesh, 60 g agar jelly cubes and 160 ml chilled milk plus 1 tsp palm sugar. In order: remove papery skin and hard seed, layer over base, stir at table, taste, adjust so firm, jewel-like chew never dominates. Use a spoon for textured drinks.
+
+### 1020. Soursop with Kokum Extract Chia Drink
+
+Share a guide using 90 g soursop pulp, 20 ml kokum extract and 170 ml coconut milk, soaked chia plus 2 tsp jaggery. Guide makers to strain out black seeds and fibres, then layer over base, stir at table, creamy, pineapple-tart and custardy notes first, ruby sourness second. Garnish simply and serve at once.
+
+### 1021. Strawberry Orange Blossom Water Chia Drink
+
+Write method notes for 100 g hulled strawberries, 1/2 tsp orange blossom water and 170 ml coconut milk, soaked chia plus 3 soaked dates. Technique: hull after washing to limit waterlogging, pour over textured base, serve spooned, protect ruby, fragrant and jammy-sweet notes while citrus-floral perfume develops. Pour slowly to protect the foam.
+
+### 1022. Lemon Juice Sugarcane Falooda Drink
+
+Write a recipe using 130 ml fresh sugarcane juice, 15 ml lemon juice and 170 ml coconut milk, soaked chia. Guide makers to serve immediately, juice ferments quickly, then layer over base, stir at table, grassy-sweet and frothy notes first, clean, bright acidity second. Give allergen labelling wording and a texture-safe substitute option.
+
+### 1023. Tamarillo with Lime Juice Falooda Drink
+
+Write a recipe plan using 90 g blanched tamarillo pulp, 15 ml lime juice and 170 ml coconut water, soaked sabja. Blanch, peel bitter skin away; then combine, rest for gel, serve cold. Keep tomato-tart, ruby and savoury-sweet notes clear, green, zesty acidity at finish. Strain into a cold, dry glass.
+
+### 1024. Kewda Water Tender Coconut Chia Drink
+
+Compose a recipe around 110 ml tender coconut water, 1/2 tsp kewda water and 170 ml coconut milk, soaked chia plus 1 tsp coconut sugar. In order: open fresh, strain shell bits, pour over textured base, serve spooned, taste, adjust so screwpine floral perfume never dominates. Rest two minutes before serving.
+
+### 1025. Yuzu Matcha Falooda Drink
+
+Write method notes for 110 ml yuzu juice, 1 tsp sifted matcha and 170 ml coconut milk, soaked chia plus 2 tsp date syrup. Technique: use sparingly, juice is potent, pour over textured base, serve spooned, protect floral, tart and perfume-like notes while grassy umami and green colour develops. Keep garnish edible and washed.

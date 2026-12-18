@@ -1,4103 +1,4104 @@
-# Cybersecurity — fresh replacement draft (1,025 prompts, offline)
+# Cybersecurity prompts — repair3 (1,025)
 
-Status: OFFLINE DRAFT for review. No DB swap, unhide or publish. First 25 = free, remaining 1,000 = paid. Defensive security only: no hacking, exploit or malware instructions and no credential collection; dummy examples only, never share real passwords, PINs or OTPs.
+Rows 1–25 are the free set; rows 26–1,025 are the paid pack. Rows 1–306 carried unchanged from repair2; rows 307–1,025 added in repair3 as distinct defensive scenarios.
 
-### 1. Phishing Messages Safety For Parents At Home
+## 1. Spot a Phishing Message Before Tapping (free)
 
-Phishing Messages safety matters for my parents at home. Build a pocket checklist to spot fake messages before tapping links: check sender details letter by letter; open official apps directly instead, in simple English. Remember: urgency and threats are pressure tricks.
+Build a pocket checklist for spotting phishing texts and emails before tapping any link. Cover sender address spelling, urgent threats, unexpected attachments and mismatched web addresses, then end with the safer habit of opening the official app directly instead.
 
-### 2. Help Elderly Neighbours Handle Fake Bank Calls
+## 2. End a Fake Bank Call Safely (free)
 
-Protecting elderly neighbours living alone against fake bank calls starts with calm habits. Create a practice script to end suspicious bank calls safely: hang up and dial the number on the card; refuse requests for codes or PINs, for a shared device. Note that real banks never ask for secret codes.
+Write a calm script for ending a suspicious bank call without arguing. Include hanging up, dialling the number printed on the debit card, refusing requests for PINs or codes, and telling a family member what happened afterwards.
 
-### 3. UPI Collect Requests: Calm Steps For Small Shop Owners
+## 3. UPI Collect Request or Money Received (free)
 
-When worries about UPI collect requests grow at billing counters, small shop owners need trusted steps. Draft a fill-in template to tell payment requests from money received: first read whether money leaves the account, then decline unknown collect requests calmly, with private details invented. End here: entering a PIN sends money out.
+Explain how to tell a UPI collect request from money actually received at a shop counter. Show what the screen wording means, why entering a PIN sends money out, and how to decline unknown requests politely.
 
-### 4. Practical One-Time Passwords Guidance For New Smartphone Users
+## 4. Keep One-Time Passwords Private (free)
 
-Questions about one-time passwords keep coming from new smartphone users in month one online. Answer with a short report to keep verification codes completely private, by urgency: read code messages fully before acting; delete old code messages regularly, with only a phone. Warn that a request for your code is a red flag.
+Create a short family talk explaining why one-time passwords must never be shared, even with someone claiming to be from a bank. Include reading the full message first, checking which action it authorises, and deleting old codes.
 
-### 5. College Students And Password Managers Safety
+## 5. Start With a Password Manager (free)
 
-College students face risks from password managers in a hostel. Prepare a tips sheet to store unique passwords without memorising them all, with time to start with email and banking accounts and practice to protect the vault with a strong passphrase, with poor internet access. Mention that one reused password can unlock many accounts.
+Guide a first-time user through choosing a password manager and moving email and banking logins into it first. Cover a strong master passphrase, recovery options, device unlock settings, and what never to store in plain notes.
 
-### 6. Everyday Two-Factor Authentication Confidence For Remote Workers
+## 6. Turn On Two-Step Verification (free)
 
-Handling two-factor authentication calmly is learnable for remote workers on home Wi-Fi. Shape a meeting agenda to add a second lock to important accounts: prefer authenticator apps over text codes, then save backup codes away from the phone, for [their device]. Close with this: a password alone is only one lock.
+List the accounts to protect first with two-step verification and the order to set them up. Compare authenticator apps, passkeys and text codes, and explain saving backup codes offline where only the account owner can reach them.
 
-### 7. Phone Software Updates Habits For Family Sharing A Tablet
+## 7. Update Phone and Apps on Schedule (free)
 
-Blunting phone software updates fits routines for family members around one shared tablet. Design a simple action-steps card to keep phones patched against known flaws around chances to turn on automatic system updates and restart after major updates finish, at zero cost. Note that delayed updates leave known doors open.
+Make a monthly update routine for an Android phone, its apps and its browser. Explain automatic updates, restarting after major upgrades, checking storage before installing, and recognising fake update pop-ups that appear inside web pages.
 
-### 8. Protecting Coaching-Centre Students: App Permissions Basics
+## 8. Review App Permissions Ruthlessly (free)
 
-Nobody taught coaching-centre students about app permissions, yet risks arrive sharing notes online. Teach them to limit what each app can access through a step-by-step plan: review camera, microphone and location access; remove permissions unused apps still hold, in large print. Final line: free apps can still ask for too much.
+Walk through reviewing phone app permissions for location, microphone, camera, contacts and files. Explain which apps genuinely need each access, how to revoke the rest, and how to spot a torch or wallpaper app asking for too much.
 
-### 9. Public Wi-Fi Safety For Frequent Travellers
+## 9. Use Public Wi-Fi Without Regret (free)
 
-Small habits against public Wi-Fi help frequent travellers on trips. Turn them into a comparison table to use cafe and station Wi-Fi more safely: they avoid banking on open networks, then they forget networks after travelling home, with a paper backup option. Remember: lookalike network names can fool anyone.
+Prepare travel rules for hotel, airport and cafe Wi-Fi. Cover confirming the exact network name with staff, avoiding banking on open networks, using mobile data for payments, and forgetting the network after leaving the place.
 
-### 10. Help Parents Of Teenagers Handle Home Routers
+## 10. Back Up Photos and Documents (free)
 
-After a home routers scare, parents of teenagers at home evenings want steadier habits. Make a weekly routine to lock down the home Wi-Fi router: immediately change the default router admin password, later update router firmware from maker settings, with dummy examples only. Reassure them: the Wi-Fi password is not the admin password.
+Design a simple backup plan for family photos, identity scans and important documents across phone, computer and cloud storage. Include testing that files actually restore, keeping one offline copy, and protecting the cloud account itself.
 
-### 11. Ransomware Backups: Calm Steps For Freelancers
+## 11. Report Cyber Fraud on 1930 (free)
 
-Ransomware Backups confusion leaves freelancers unsure in a spare room. Clear it with a risk analysis to keep copies safe from ransomware damage: how to keep one backup disconnected from devices, when to test restoring a few files monthly, for [group size] people. Plainly: a synced folder alone is not enough.
+Write step-by-step guidance for the first hour after money leaves an account through fraud: call the bank to freeze transfers, dial 1930, file on cybercrime.gov.in, and preserve screenshots, transaction references, phone numbers and message headers.
 
-### 12. Practical Suspicious Links Guidance For Job Seekers
+## 12. Recognise a Digital Arrest Scam (free)
 
-For job seekers applying by phone, suspicious links can feel urgent. Slow it down with a session outline to judge links before opening them: preview the full address where possible; reach services through saved official apps, at a calm pace. Note that shortened links hide their real destination.
+Explain the digital arrest scam where callers pose as police or courier officials and demand money over video calls. List the pressure tactics used, why real agencies do not work this way, and how to disconnect and verify.
 
-### 13. Housing-Society Volunteers And Fake Customer-Care Numbers Safety
+## 13. Check an Investment Tip Before Paying (free)
 
-Safer choices around fake customer-care numbers begin in the society office for housing-society volunteers. Compare options in a habit review to find genuine support without search traps: chances to use numbers printed on cards or statements versus distrust numbers in random comments, in under 20 minutes. Flag this: search results can include paid impostors.
+Create questions to ask before trusting a stock, crypto or trading tip received on social media. Cover guaranteed-return claims, unregistered advisers, pressure to borrow, fake profit screenshots, and checking registration through official regulator websites.
 
-### 14. Everyday Social Media Privacy Confidence For Video Creators
+## 14. Scan QR Codes With Eyes Open (free)
 
-Lessons on social media privacy for video creators posting daily should feel friendly. Write a calm summary to share online without exposing daily routines with room to limit posts to known friends where possible and time to delay holiday posts until returning home, for festival travel. Warning: public details help impostors sound convincing.
+Teach safe QR code habits for payments, menus, parking and event entry. Explain checking the payee name shown after scanning, refusing codes sent by strangers promising refunds, and never entering a PIN to receive money.
 
-### 15. Account Takeovers Habits For Online Sellers
+## 15. Fake Delivery and Refund Messages (free)
 
-Online sellers deserve confidence with account takeovers handling daily orders. Coach them to recover a hijacked account in order using a plain-English guide: first secure email before other accounts, next revoke unknown sessions and devices, for first-time users. Remind them: friends may receive fake messages from hijacked accounts.
+Draft a guide to delivery-delay and refund messages that ask for small fees or card details. Show how to track parcels only through the seller account, spot lookalike courier sites, and refuse screen-sharing requests from supposed support staff.
 
-### 16. Protecting Restaurant Billing Staff: Scam Money Transfers Basics
+## 16. Recover a Hijacked WhatsApp Account (free)
 
-Monthly checks on scam money transfers suit restaurant billing staff in the lunch rush. Plan a question list to act fast after sending money to a scammer with triggers to contact the bank through official channels immediately and preserve transaction details and screenshots, in one weekend sitting. Note that quick reporting gives banks more to work with.
+Write recovery steps for a WhatsApp account taken over after sharing a registration code. Cover re-registering the number, enabling two-step verification with a PIN, warning contacts about money requests, and checking linked devices afterwards.
 
-### 17. Lost Phones Safety For School Teachers
+## 17. Spot SIM Swap Warning Signs (free)
 
-Lost Phones myths leave school teachers exposed between classes. Bust the biggest in a monthly schedule to protect accounts after a phone disappears: lock the device through official find services; ask the carrier about SIM blocking, in 15-minute daily steps. Finish here: a locked screen still needs account protection.
+Explain SIM swap fraud signs such as sudden loss of mobile signal, unexpected deactivation messages and bank alerts for actions never taken. Give the order for contacting the telecom provider, banks and email providers to limit damage.
 
-### 18. Help Small Shop Owners Handle QR Code Scams
+## 18. Secure the Home Wi-Fi Router (free)
 
-Busy days make QR code scams harder for small shop owners at billing counters. Give them a safety strategy to scan payment codes without paying strangers for real life: verify the receiver name before confirming, then refuse codes sent for receiving money, in one focused sitting. Stress that approving payment is the risky step.
+Provide a router hardening checklist: change the default admin password, use a long Wi-Fi passphrase, enable WPA3 or WPA2, disable remote management, update firmware, and create a separate guest network for visitors and smart devices.
 
-### 19. Screen-Sharing Scams: Calm Steps For Clinic Front-Desk Staff
+## 19. Lock Down Social Media Privacy (free)
 
-Clinic front-desk staff asked for help with screen-sharing scams during patient hours. Respond with a message draft to refuse remote-access tricks from callers: they never install sharing apps for strangers before they end calls demanding screen access, with no new tools to buy. Add that seeing a screen can expose codes and balances.
+Build a privacy review for a social media profile covering who sees posts, friend lists, phone number, location tags and old photos. Include login alerts, active session review, and removing apps connected years ago and forgotten.
 
-### 20. Practical Fake Shopping Sites Guidance For Parents At Home
+## 20. Talk to Children About Strangers Online (free)
 
-Confidence around fake shopping sites grows when my parents practise at home. Set a decision notes sheet to spot copycat stores before paying with drills to compare prices that seem unrealistically low and reach known stores through saved bookmarks, with Indian examples. Remember: copied logos do not prove a store is real.
+Write age-appropriate talking points for parents about strangers in games and chat apps. Cover gifts, secrecy requests, moving conversations to private apps, blocking and reporting, and making sure the child can tell an adult without fear.
 
-### 21. Donation Volunteers And WhatsApp Hijacking Safety
+## 21. Protect Senior Citizens From Scam Calls (free)
 
-WhatsApp Hijacking choices affect money and peace of mind for donation volunteers collecting locally. Guide them to keep WhatsApp accounts from being stolen in a pocket checklist: turn on two-step verification inside WhatsApp; refuse verification codes to every caller, in simple English. Highlight: a friend's number can send hijacked messages.
+Create a large-print one-page guide for senior citizens covering bank impersonation, pension verification calls, lottery wins and relative-in-trouble stories. Include a family code word, a pause rule, and numbers to call before paying anyone.
 
-### 22. Everyday Email Account Hardening Confidence For Small-Office Teams
+## 22. Freeze a Lost Debit Card Fast (free)
 
-Helping small-office teams handle email account hardening with shared computers starts with listening. Offer a practice script to protect the inbox that resets everything: how to review forwarding rules and recovery details and use a unique passphrase plus second factor, for a shared device. Mention that inbox access can reset many other accounts.
+Explain the fastest ways to freeze or block a lost debit or credit card through the banking app, helpline and branch. Cover checking recent transactions, disputing unknown ones, ordering a replacement, and updating saved card details safely.
 
-### 23. Kids' Online Accounts Habits For Parents Of Teenagers
+## 23. Recover a Locked Email Account (free)
 
-Kids' Online Accounts examples reach parents of teenagers at home evenings in real life monthly. Use them in a fill-in template to set children up safely online: keep real names and schools out of usernames, then agree rules for stranger messages together, with private details invented. Warn that game chats can hide adult strangers.
+Give a recovery plan for a locked-out email account, starting from official recovery pages only. Cover backup email and phone checks, identity questions, securing the account after regaining access, and warning contacts about possible impersonation.
 
-### 24. Protecting Parents At Home: Voice-Clone Calls Basics
+## 24. Verify a Voice That Sounds Like Family (free)
 
-My parents want voice-clone calls explained without jargon at home. Produce a short report to verify urgent family voice calls calmly in everyday words: agree a family code word beforehand; call back on the saved number, with only a phone. Reminder: a familiar voice can now be imitated.
+Explain voice-cloning scams where a call sounds exactly like a son, daughter or spouse asking for urgent money. Include a family code word, calling back on the saved number, and questions only the real person could answer.
 
-### 25. Monthly Digital Audits Safety For Family Sharing A Tablet
+## 25. Prepare for Ransomware Without Paying (free)
 
-Steady practice with monthly digital audits protects family members around one shared tablet. Arrange a tips sheet to run a monthly digital safety check around moments to review logins, devices and app permissions and update backups and recovery details together, with poor internet access. Warning: small monthly checks beat yearly panic.
+Outline ransomware readiness for a home computer: offline backups, updated software, limited user accounts, cautious attachments, and a written recovery order. Explain why paying criminals is risky and when to report through cybercrime.gov.in.
 
-### 26. SMS Scams Safety For Parents At Home
+## 26. Check a Suspicious Link Without Clicking (paid)
 
-SMS Scams safety matters for my parents at home. Build a pocket checklist to judge bank-style text messages safely: distrust links inside urgent texts; check balances inside official banking apps, in simple English. Remember: sender names can be imitated.
+Show how to inspect a shortened or unfamiliar link on a phone and computer without opening it. Cover long-press previews, sender context, spelling tricks in domain names, and searching for the organisation independently instead.
 
-### 27. WhatsApp Forwards: Calm Steps For College Students
+## 27. Fake KYC Update Messages (paid)
 
-When worries about WhatsApp forwards grow in a hostel, college students need trusted steps. Draft a risk analysis to slow down before forwarding alarming messages: first search exact phrases for official confirmation, then check dates on old viral warnings, with a paper backup option. End here: forwards often lose their original context.
+Explain messages claiming a bank account, wallet or SIM will close unless KYC is updated through a link. Describe how genuine KYC is completed, where to verify inside official apps, and why documents should never be sent to personal numbers.
 
-### 28. Small Shop Owners And Courier Parcel Scams Safety
+## 28. Electricity Bill Disconnection Threats (paid)
 
-Small shop owners face risks from courier parcel scams at billing counters. Prepare a pocket checklist to handle parcel delivery messages safely, with time to track parcels only on official courier sites and practice to refuse small fees through message links, in 15-minute daily steps. Mention that fake tracking pages harvest card details.
+Write guidance for messages threatening power disconnection within hours unless a bill is paid through a supplied number. Cover checking dues in the official electricity app, calling the printed helpline, and recognising personal mobile numbers as a warning sign.
 
-### 29. Electricity Bill Scams Habits For Remote Workers
+## 29. Job Offers That Ask for Money (paid)
 
-Blunting electricity bill scams fits routines for remote workers on home Wi-Fi. Design a risk analysis to verify power-bill threats without panic around chances to check dues through official utility channels and distrust personal numbers sending disconnection warnings, with poor internet access. Note that urgency pushes people past simple checks.
+Create a checklist for spotting fake job offers charging registration, training, laptop or uniform fees. Include verifying the company domain, interviewing through official channels, refusing cheque-deposit tasks, and reporting listings that target fresh graduates.
 
-### 30. KYC Update Scams Safety For Frequent Travellers
+## 30. Work-From-Home Task Scams (paid)
 
-Small habits against KYC update scams help frequent travellers on trips. Turn them into a pocket checklist to respond to KYC warnings through official routes: they use bank channels already known and trusted, then they refuse document uploads through message links, in under 20 minutes. Remember: copied bank logos prove nothing.
+Explain task-based earning scams that pay small amounts first, then demand larger deposits to unlock withdrawals. Show the psychological hook, why early payouts prove nothing, and how to stop, preserve evidence and report the accounts involved.
 
-### 31. SIM Swap Warnings: Calm Steps For Parents Of Teenagers
+## 31. Loan Apps and Harassment Risks (paid)
 
-SIM Swap Warnings confusion leaves parents of teenagers unsure at home evenings. Clear it with a risk analysis to notice signs a SIM may be hijacked: how to act quickly when signal vanishes unexpectedly, when to protect carrier accounts with extra verification, in simple English. Plainly: losing mobile signal can block recovery codes.
+Describe risks from instant loan apps that demand contacts, photos and gallery access before disbursing small sums. Cover checking lender registration, reading total repayment cost, refusing abusive permissions, and where to complain about harassment or morphed images.
 
-### 32. Freelancers And Job Offer Scams Safety
+## 32. Fake Customer Care Numbers Online (paid)
 
-Safer choices around job offer scams begin in a spare room for freelancers. Compare options in a pocket checklist to spot fake job offers early: chances to refuse fees for interviews or training kits versus verify companies through official websites independently, with a paper backup option. Flag this: easy money offers often target job seekers.
+Teach how scammers plant fake customer-care numbers in search results, maps and social posts. Show finding support only inside the official app or on the card, avoiding screen-sharing apps, and never paying a refundable verification fee.
 
-### 33. Loan App Traps Habits For Clinic Front-Desk Staff
+## 33. Screen-Sharing App Dangers (paid)
 
-Clinic front-desk staff deserve confidence with loan app traps during patient hours. Coach them to avoid predatory instant-loan apps using a risk analysis: first check lender identity before granting contacts access, next refuse apps demanding photo gallery access, in 15-minute daily steps. Remind them: borrowed money should never cost privacy and dignity.
+Explain why installing AnyDesk, TeamViewer or similar apps at a stranger's request hands over the phone. Describe what the caller can see and do, how to uninstall and revoke accessibility access, and changing banking passwords afterwards.
 
-### 34. Investment Tip Scams Safety For School Teachers
+## 34. Accessibility Permission Abuse (paid)
 
-Investment Tip Scams myths leave school teachers exposed between classes. Bust the biggest in a pocket checklist to question too-good investment pitches: verify advisers through official regulator listings; refuse tips arriving through chat groups, with poor internet access. Finish here: screenshots of profits can be fabricated.
+Write a plain explanation of Android accessibility services and why banking trojans beg for that permission. List legitimate uses, warning signs in overlay screens, and steps to review which apps hold this powerful access today.
 
-### 35. Crypto Giveaway Scams: Calm Steps For Online Sellers
+## 35. Sideloaded APK Files From Chats (paid)
 
-Online sellers asked for help with crypto giveaway scams handling daily orders. Respond with a risk analysis to ignore celebrity crypto giveaway bait: they refuse sending coins to receive more before they verify announcements on official project channels, in under 20 minutes. Add that giveaway pages often copy real branding.
+Explain dangers of installing APK files forwarded through WhatsApp or Telegram promising rewards, trading profits or free subscriptions. Cover unknown-source settings, fake banking overlays, and using only official app stores with developer names checked.
 
-### 36. Job Seekers And Charity Donation Scams Safety
+## 36. Fake Trading and Demat Apps (paid)
 
-Charity Donation Scams choices affect money and peace of mind for job seekers applying by phone. Guide them to donate after disasters without feeding impostors in a pocket checklist: reach charities through addresses already known; check receiver names before UPI payment, in simple English. Highlight: emotional photos can be copied from elsewhere.
+Create checks for investment apps that mimic real brokers with polished dashboards and fake profits. Include verifying the broker through exchange websites, withdrawing small amounts early, and refusing deposits into personal bank accounts.
 
-### 37. Tax Refund Scams Habits For Elderly Neighbours
+## 37. Matrimony and Romance Scams (paid)
 
-Tax Refund Scams examples reach elderly neighbours living alone in real life monthly. Use them in a risk analysis to handle refund messages through official tax channels: distrust refund links in texts and emails, then keep PAN details away from unknown callers, with a paper backup option. Warn that refunds never need secret codes.
+Write sensitive guidance for romance and matrimony scams involving customs fees, medical emergencies and stranded parcels. Cover reverse-checking profile photos cautiously, video-call avoidance, escalating money requests, and reporting without shame through cybercrime.gov.in.
 
-### 38. Travel Booking Scams Safety For Housing-Society Volunteers
+## 38. Sextortion: First Steps to Safety (paid)
 
-Steady practice with travel booking scams protects housing-society volunteers in the society office. Arrange a pocket checklist to book trips without fake agent traps around moments to verify hotel details through official property channels and refuse full payment to personal accounts, in 15-minute daily steps. Warning: copied hotel photos make fake listings look real.
+Provide calm, non-judgmental first steps for someone threatened with sharing private images. Cover stopping payment, preserving evidence without forwarding images, blocking after reporting, platform reporting routes, and calling 1930 or local police for support.
 
-### 39. Rental Deposit Scams: Calm Steps For Restaurant Billing Staff
+## 39. Fake Charity Appeals After Disasters (paid)
 
-Protecting restaurant billing staff in the lunch rush against rental deposit scams starts with calm habits. Create a risk analysis to rent homes without deposit fraud: visit properties or verify owners carefully; refuse token payments under time pressure, with poor internet access. Note that attractive rents can hide copied listings.
+Explain how to verify charity appeals during floods, earthquakes and medical emergencies. Cover checking registered trust details, donating through known organisations, avoiding personal UPI handles in forwarded posts, and confirming hospital appeals independently.
 
-### 40. Coaching-Centre Students And Matrimonial Profile Scams Safety
+## 40. Government Scheme Benefit Scams (paid)
 
-Questions about matrimonial profile scams keep coming from coaching-centre students sharing notes online. Answer with a pocket checklist to spot money traps in matrimonial chats, by urgency: delay financial help until identities are verified; watch for emergencies arriving too quickly, in under 20 minutes. Warn that affection can be scripted by impostors.
+Describe messages promising PM-Kisan, pension, housing or subsidy benefits through unofficial links and agents. Show checking status on official government portals, refusing processing fees, and recognising lookalike domains ending in unusual suffixes.
 
-### 41. Scholarship And Exam Scams Habits For Family Sharing A Tablet
+## 41. Income Tax Refund Phishing (paid)
 
-Handling scholarship and exam scams calmly is learnable for family members around one shared tablet. Shape a risk analysis to verify scholarship and exam offers safely: use official institution websites for applications, then refuse fees sent to personal accounts, in simple English. Close with this: fake deadlines push students into quick payments.
+Write guidance for refund messages asking taxpayers to verify bank details through a link. Cover checking refunds inside the official income-tax account, sender domain checks, and why the department does not ask for card PINs.
 
-### 42. Cyber Fraud Reporting Safety For New Smartphone Users
+## 42. FASTag and Traffic Challan Scams (paid)
 
-Nobody taught new smartphone users about cyber fraud reporting, yet risks arrive in month one online. Teach them to report cyber fraud through official Indian channels through a pocket checklist: call 1930 promptly after money loss; file on the official cybercrime portal, with a paper backup option. Final line: screenshots and transaction references strengthen reports.
+Explain fake FASTag recharge and traffic challan messages with payment links. Show checking balances and challans through official apps and portals, matching vehicle numbers, and refusing APK downloads sent for supposed penalty receipts.
 
-### 43. Deepfake Video Calls: Calm Steps For Small-Office Teams
+## 43. Hotel Booking Confirmation Frauds (paid)
 
-After a deepfake video calls scare, small-office teams with shared computers want steadier habits. Make a risk analysis to verify surprising video calls from bosses or relatives: immediately ask questions only the real person knows, later confirm payment requests through another channel, in 15-minute daily steps. Reassure them: seeing a face is no longer proof.
+Create checks for hotel bookings made through social media pages and messaging apps. Cover verifying property phone numbers independently, paying through traceable channels, confirming reservations directly with the hotel, and spotting too-cheap peak-season rates.
 
-### 44. Video Creators And Romance Scams Safety
+## 44. Flight Ticket Agents on Social Media (paid)
 
-For video creators posting daily, romance scams can feel urgent. Slow it down with a pocket checklist to notice money requests inside online relationships: keep financial boundaries with people never met; tell a trusted friend about escalating requests, with poor internet access. Note that secrecy requests protect the impostor.
+Write a guide to buying flight tickets through Instagram or WhatsApp agents safely. Include verifying PNRs on the airline website before paying balances, avoiding personal-account transfers, and recognising edited ticket screenshots.
 
-### 45. Browser Extensions Habits For Donation Volunteers
+## 45. Second-Hand Marketplace Advance Frauds (paid)
 
-Lessons on browser extensions for donation volunteers collecting locally should feel friendly. Write a risk analysis to keep browser add-ons trustworthy with room to remove extensions nobody remembers installing and time to limit extensions that read every page, in under 20 minutes. Warning: useful tools can change owners and behaviour.
+Explain advance-payment scams on resale platforms involving army postings, urgent transfers and fake courier links. Cover meeting safely, inspecting goods first, refusing QR codes for receiving payment, and keeping chats inside the platform.
 
-### 46. Parents At Home And Download Sources Safety
+## 46. Rental Deposit Scams in New Cities (paid)
 
-Download Sources choices affect money and peace of mind for my parents at home. Guide them to choose safe places to download software in a pocket checklist: prefer official maker or app-store listings; distrust unofficial free-copy download pages, in simple English. Highlight: free copies can carry hidden malware.
+Describe rental scams targeting students and new employees with copied flat photos and pressure deposits. Include visiting or video-verifying the property, checking owner identity documents carefully, and paying only after a written agreement.
 
-### 47. Email Attachments Habits For College Students
+## 47. Fake Prize and Lottery Wins (paid)
 
-Email Attachments examples reach college students in a hostel in real life monthly. Use them in a risk analysis to open attachments without inviting malware: confirm unexpected invoices through another channel, then distrust documents demanding macros be enabled, with a paper backup option. Warn that familiar sender names can be spoofed.
+Create a response plan for messages announcing prizes from contests never entered. Cover processing fees, tax-payment demands, courier charges, and why genuine prizes never require buying gift cards or sharing bank login details.
 
-### 48. USB Drives Safety For Small Shop Owners
+## 48. Gift Card Payment Demands (paid)
 
-Steady practice with USB drives protects small shop owners at billing counters. Arrange a pocket checklist to handle found or shared USB drives safely around moments to scan shared drives with updated protection and keep personal backups away from unknown computers, in 15-minute daily steps. Warning: a free drive can carry harmful files.
+Explain why scammers insist on gift cards, vouchers or crypto instead of traceable payments. List situations where this demand appears, what to say to end the conversation, and how retailers can help if codes were already shared.
 
-### 49. Public Charging Ports: Calm Steps For Remote Workers
+## 49. Impersonation of a Boss on WhatsApp (paid)
 
-Protecting remote workers on home Wi-Fi against public charging ports starts with calm habits. Create a risk analysis to charge phones safely while travelling: prefer personal chargers and power banks; choose charge-only options when prompts appear, with poor internet access. Note that unknown ports deserve caution like unknown networks.
+Write a workplace procedure for messages supposedly from a director asking staff to buy gift cards or transfer money urgently. Include verifying through a known number, finance approval rules, and reporting the impersonating account.
 
-### 50. Frequent Travellers And Bluetooth And Nearby Sharing Safety
+## 50. Invoice Fraud Against Small Businesses (paid)
 
-Questions about Bluetooth and nearby sharing keep coming from frequent travellers on trips. Answer with a pocket checklist to control wireless sharing around strangers, by urgency: turn off discoverability when not needed; decline unexpected pairing or file requests, in under 20 minutes. Warn that convenience settings can stay open too long.
+Explain how criminals alter supplier bank details on invoices through compromised email threads. Give a callback verification routine using previously known numbers, dual approval for account changes, and warning signs in payment urgency.
 
-### 51. Smart Cameras And TVs Habits For Parents Of Teenagers
+## 51. Business Email Compromise Basics (paid)
 
-Handling smart cameras and tvs calmly is learnable for parents of teenagers at home evenings. Shape a risk analysis to protect connected cameras and televisions: change default device account passwords, then review who can view camera feeds, in simple English. Close with this: indoor devices deserve account-level care.
+Outline business email compromise for a small firm: lookalike domains, hijacked inboxes and changed payment instructions. Include display-name checks, out-of-band confirmation, mailbox forwarding-rule audits, and training staff to question secrecy around transfers.
 
-### 52. Guest Wi-Fi Separation Safety For Freelancers
+## 52. Shop POS and Billing Computer Hygiene (paid)
 
-Nobody taught freelancers about guest Wi-Fi separation, yet risks arrive in a spare room. Teach them to separate visitors from home devices through a pocket checklist: enable guest networks for visitors and gadgets; keep router settings away from guests, with a paper backup option. Final line: shared passwords spread beyond intended guests.
+Create security rules for a shop billing computer handling card payments and customer phone numbers. Cover separate user accounts, no personal downloads, updated antivirus, locked screens during rush hours, and daily backup of billing data.
 
-### 53. VPN Choices: Calm Steps For Clinic Front-Desk Staff
+## 53. Customer Data in a Small Shop (paid)
 
-After a VPN choices scare, clinic front-desk staff during patient hours want steadier habits. Make a risk analysis to decide when a VPN actually helps: immediately compare privacy claims against real needs, later avoid free VPNs with unclear business models, in 15-minute daily steps. Reassure them: a VPN shifts trust rather than removing it.
+Write a practical policy for customer names, phone numbers and addresses collected by a local store. Cover collecting only what is needed, who may view the register, secure disposal of old bills, and responding to data requests.
 
-### 54. School Teachers And Passkeys Safety
+## 54. Staff Leavers and Access Removal (paid)
 
-For school teachers between classes, passkeys can feel urgent. Slow it down with a pocket checklist to move suitable accounts to passkey sign-in: test passkeys on a second device; keep recovery options until sign-in works everywhere, with poor internet access. Note that deleting old methods too early causes lockouts.
+Build an exit checklist for removing a departing employee's access to email, billing software, social pages, banking view rights and shared drives. Include changing shared passwords, retrieving devices, and reviewing recent downloads calmly.
 
-### 55. Recovery Codes Habits For Online Sellers
+## 55. Shared Family Tablet Accounts (paid)
 
-Lessons on recovery codes for online sellers handling daily orders should feel friendly. Write a risk analysis to store backup codes for locked-out days with room to keep printed codes away from devices and time to regenerate codes after sharing or losing them, in under 20 minutes. Warning: screenshots in cloud albums are weak storage.
+Design account rules for a tablet shared by parents and children. Cover separate profiles, purchase approvals, browser history expectations, app installation limits, and keeping banking apps off the shared device entirely.
 
-### 56. Login Alerts And Sessions Safety For Job Seekers
+## 56. Guest Wi-Fi for Visitors (paid)
 
-Monthly checks on login alerts and sessions suit job seekers applying by phone. Plan a pocket checklist to review active sessions and login alerts with triggers to sign out devices nobody recognises and check alert settings on email and banking, in simple English. Note that old sessions can outlive password changes.
+Explain setting up a guest Wi-Fi network with its own password, bandwidth limits and no access to home computers or cameras. Include changing the guest password after large gatherings and printing a small instruction card.
 
-### 57. Third-Party App Access: Calm Steps For Elderly Neighbours
+## 57. Smart Camera Privacy at Home (paid)
 
-Busy days make third-party app access harder for elderly neighbours living alone. Give them a risk analysis to prune apps connected to main accounts for real life: revoke access for services no longer used, then review what data each connection can see, with a paper backup option. Stress that forgotten connections keep quiet access.
+Write a checklist for indoor and doorbell cameras covering default passwords, two-step verification, who holds app access, microphone settings, recording retention, and telling domestic staff and guests where cameras operate.
 
-### 58. Housing-Society Volunteers And Old Account Closure Safety
+## 58. Smart TV and Streaming Account Safety (paid)
 
-Confidence around old account closure grows when housing-society volunteers practise in the society office. Set a pocket checklist to close forgotten accounts safely with drills to search inboxes for old signup messages and download needed records before closing accounts, in 15-minute daily steps. Remember: dormant accounts still hold personal data.
+Guide securing a smart television and streaming subscriptions: account passwords, profile PINs for children, removing unknown devices, disabling purchases, updating firmware, and signing out before selling or repairing the set.
 
-### 59. Cloud Drive Sharing Habits For Restaurant Billing Staff
+## 59. Voice Assistant Listening Controls (paid)
 
-Helping restaurant billing staff handle cloud drive sharing in the lunch rush starts with listening. Offer a risk analysis to share files without exposing whole folders: how to set view-only access for sensitive documents and expire links after the need ends, with poor internet access. Mention that anyone-with-link settings travel further than intended.
+Explain privacy controls for smart speakers, including wake-word history, voice recordings deletion, microphone mute switches, purchase confirmation, and reviewing linked skills or actions that children might trigger accidentally. End with a one-page checklist a beginner can follow unaided.
 
-### 60. Document Sharing Safety For Coaching-Centre Students
+## 60. Bluetooth Pairing in Public Places (paid)
 
-Coaching-centre students want document sharing explained without jargon sharing notes online. Produce a pocket checklist to share identity documents with less exposure in everyday words: mask copies where official guidance allows; send documents through channels already verified, in under 20 minutes. Reminder: full document images can be reused by impostors.
+Describe Bluetooth risks in airports, trains and malls, including unwanted pairing prompts and tracking accessories. Cover discoverable settings, forgetting old devices, updating earbuds firmware, and checking unknown trackers on both Android and iPhone.
 
-### 61. Photo Location Metadata: Calm Steps For Family Sharing A Tablet
+## 61. USB Drives From Unknown Sources (paid)
 
-Photo Location Metadata safety matters for family members around one shared tablet. Build a risk analysis to share photos without revealing home locations: remove location data before public posting; check camera location settings monthly, in simple English. Remember: holiday photos can reveal empty homes.
+Write rules for pen drives found in parking lots, received at conferences or borrowed from strangers. Explain autorun and shortcut malware risks, scanning before opening, using cloud transfer instead, and keeping work files separate.
 
-### 62. New Smartphone Users And Location Sharing Controls Safety
+## 62. Charging Phones at Public Ports (paid)
 
-When worries about location sharing controls grow in month one online, new smartphone users need trusted steps. Draft a pocket checklist to share live location only with clear limits: first set time limits for family location sharing, then review apps holding always-on location, with a paper backup option. End here: convenience can become quiet surveillance.
+Explain juice-jacking concerns at public USB charging points and practical alternatives. Cover carrying a power bank, using a wall adapter, selecting charge-only mode, and recognising prompts asking to trust a connected computer.
 
-### 63. Video Call Privacy Habits For Small-Office Teams
+## 63. Lost Phone: First Thirty Minutes (paid)
 
-Small-office teams face risks from video call privacy with shared computers. Prepare a risk analysis to run video calls without leaking private details, with time to check backgrounds for documents and screens and practice to use waiting rooms for public meeting links, in 15-minute daily steps. Mention that meeting links can travel beyond invitees.
+Create an ordered response for a lost or stolen phone: calling it, locating through official find-my-device services, locking remotely, informing the telecom provider, alerting banks, and filing a police report with the IMEI number.
 
-### 64. Invoice Fraud Safety For Video Creators
+## 64. Phone Theft and Banking App Exposure (paid)
 
-Blunting invoice fraud fits routines for video creators posting daily. Design a pocket checklist to verify supplier payment changes before paying around chances to confirm bank-detail changes through known numbers and pause when invoice urgency suddenly increases, with poor internet access. Note that copied letterheads make fake invoices look routine.
+Explain what a thief can attempt when a phone is snatched while unlocked. Cover app locks, biometric requirements for payments, hiding message previews, SIM blocking speed, and changing email passwords from a trusted device.
 
-### 65. Staff Access And Offboarding: Calm Steps For Donation Volunteers
+## 65. Lock Screen Notification Privacy (paid)
 
-Small habits against staff access and offboarding help donation volunteers collecting locally. Turn them into a risk analysis to give staff only access their roles need: they create separate logins for every person, then they remove access the day someone leaves, in under 20 minutes. Remember: shared logins hide who changed what.
+Show how to hide one-time codes and banking alerts from lock-screen previews while keeping useful notifications. Cover per-app settings, smartwatch mirroring risks, and testing what a stranger holding the phone can actually read.
 
-### 66. Customer Data Handling Safety For Parents At Home
+## 66. Biometric Unlock Trade-Offs (paid)
 
-Monthly checks on customer data handling suit my parents at home. Plan a pocket checklist to guard customer details in daily business with triggers to limit customer lists to staff who need them and avoid sending full lists through personal chats, in simple English. Note that customer trust is part of business value.
+Compare fingerprint and face unlock with PINs for everyday phone security. Discuss convenience, family members registering fingers, restarting to force PIN entry before travel, and protecting sensitive apps with separate authentication.
 
-### 67. Website Admin Accounts: Calm Steps For College Students
+## 67. Passkeys Explained for Beginners (paid)
 
-Busy days make website admin accounts harder for college students in a hostel. Give them a risk analysis to protect business websites from takeover for real life: update site software and plugins promptly, then remove unused admin accounts and plugins, with a paper backup option. Stress that abandoned plugins become open doors.
+Explain passkeys in simple language: where they live, how syncing works across devices, what happens after losing a phone, and which important accounts to convert first while keeping recovery methods current.
 
-### 68. Small Shop Owners And Domain And Hosting Accounts Safety
+## 68. Authenticator App Backup Traps (paid)
 
-Confidence around domain and hosting accounts grows when small shop owners practise at billing counters. Set a pocket checklist to secure domains and hosting logins with drills to lock domains against unauthorised transfers and protect registrar accounts with second factor, in 15-minute daily steps. Remember: losing a domain can silence a business online.
+Warn about losing authenticator codes when changing phones. Cover exporting or cloud backup options, saving recovery codes, testing one account before wiping the old handset, and avoiding screenshots stored in synced photo galleries.
 
-### 69. Billing Computers Habits For Remote Workers
+## 69. Password Reuse Across Shopping Sites (paid)
 
-Helping remote workers handle billing computers on home Wi-Fi starts with listening. Offer a risk analysis to protect shop billing computers daily: how to separate billing work from casual browsing and back up accounts data away from the counter, with poor internet access. Mention that one infected counter machine can stop billing.
+Explain credential stuffing using passwords leaked from one shopping site against email and banking accounts. Give a priority order for changing reused passwords, checking breach notifications, and using unique passwords generated by a manager.
 
-### 70. Seller Account Protection Safety For Frequent Travellers
+## 70. Checking Whether Email Was Breached (paid)
 
-Frequent travellers want seller account protection explained without jargon on trips. Produce a pocket checklist to protect marketplace seller accounts in everyday words: review payout bank details after every alert; distrust support chats asking for codes, in under 20 minutes. Reminder: payout changes deserve slow verification.
+Write steps for checking an email address in reputable breach-notification services without entering passwords anywhere. Explain interpreting results, changing affected passwords, enabling two-step verification, and ignoring paid removal promises. Finish with warning signs arranged from earliest to most serious.
 
-### 71. WhatsApp Business: Calm Steps For Parents Of Teenagers
+## 71. Email Forwarding Rules Audit (paid)
 
-WhatsApp Business safety matters for parents of teenagers at home evenings. Build a risk analysis to secure business WhatsApp numbers: limit linked devices to trusted staff computers; review catalogue and payment links regularly, in simple English. Remember: customers trust messages from hijacked numbers.
+Show how to inspect email settings for hidden forwarding addresses, filters deleting bank alerts, and unknown delegates. Explain why attackers add these after compromise and how to review sent mail and login history.
 
-### 72. Freelancers And Backup Restore Drills Safety
+## 72. Browser Extensions Worth Removing (paid)
 
-When worries about backup restore drills grow in a spare room, freelancers need trusted steps. Draft a pocket checklist to prove backups actually restore: first restore sample files on a spare device, then note how long recovery really takes, with a paper backup option. End here: untested backups are only hopeful copies.
+Create a review routine for browser extensions covering permissions, unknown publishers, coupon tools reading every page, and abandoned add-ons. Include removing duplicates, checking reviews cautiously, and using built-in features instead where possible.
 
-### 73. Malware Warning Signs Habits For Clinic Front-Desk Staff
+## 73. Fake Browser Virus Warnings (paid)
 
-Clinic front-desk staff face risks from malware warning signs during patient hours. Prepare a risk analysis to recognise possible malware without panic, with time to note new pop-ups, battery drain and redirects and practice to use built-in protection scans from official settings, in 15-minute daily steps. Mention that random cleaner apps can worsen problems.
+Explain full-screen browser warnings claiming viruses and urging calls to support numbers. Cover closing the tab safely, clearing site notifications, checking downloads, and why genuine antivirus alerts never arrive as web pages.
 
-### 74. Suspicious Login Response Safety For School Teachers
+## 74. Website Notification Permission Spam (paid)
 
-Blunting suspicious login response fits routines for school teachers between classes. Design a pocket checklist to respond to unknown login alerts calmly around chances to change passwords from a clean trusted device and revoke sessions after changing credentials, with poor internet access. Note that alert messages themselves can be fake.
+Show how sketchy sites trick visitors into allowing notifications, then flood the phone with fake prize and virus alerts. Include revoking permissions per site, blocking notification requests, and recognising the original prompt pattern.
 
-### 75. Data Breach Notices: Calm Steps For Online Sellers
+## 75. Download Safety for Free Software (paid)
 
-Small habits against data breach notices help online sellers handling daily orders. Turn them into a risk analysis to act sensibly after breach notifications: they change reused passwords on affected accounts first, then they watch for phishing using breach details, in under 20 minutes. Remember: breach emails can also be imitated.
+Write checks before downloading free software, PDFs, fonts or exam material. Cover official publisher sites, bundled installers, file extensions disguised as documents, checksum verification for advanced users, and scanning downloads before opening.
 
-### 76. Help College Students Handle SMS Scams
+## 76. Pirated Movies and Malware Risk (paid)
 
-Protecting college students in a hostel against SMS scams starts with calm habits. Create a monthly schedule to judge bank-style text messages safely: distrust links inside urgent texts; check balances inside official banking apps, for festival travel. Note that sender names can be imitated.
+Explain security risks around pirated movie and cracked software sites: fake play buttons, crypto miners, credential stealers and abusive notifications. Suggest legal low-cost alternatives and signs a device was infected afterwards.
 
-### 77. Practical WhatsApp Forwards Guidance For Small Shop Owners
+## 77. Cloud Photo Sharing Links (paid)
 
-Questions about WhatsApp forwards keep coming from small shop owners at billing counters. Answer with a simple action-steps card to slow down before forwarding alarming messages, by urgency: search exact phrases for official confirmation; check dates on old viral warnings, for a shared device. Warn that forwards often lose their original context.
+Guide safe sharing of cloud photo albums with relatives. Cover link expiry, view-only settings, removing location metadata, avoiding public links for children's photos, and revoking access after events end. Add a short example conversation showing the safe response in action.
 
-### 78. Everyday Courier Parcel Scams Confidence For Remote Workers
+## 78. Document Scans in Cloud Drives (paid)
 
-Handling courier parcel scams calmly is learnable for remote workers on home Wi-Fi. Shape a monthly schedule to handle parcel delivery messages safely: track parcels only on official courier sites, then refuse small fees through message links, with dummy examples only. Close with this: fake tracking pages harvest card details.
+Create rules for storing Aadhaar, PAN, passport and bank scans in cloud drives. Cover folder permissions, sharing links, masked copies for routine use, download alerts, and deleting copies sent through chat apps.
 
-### 79. Protecting Frequent Travellers: Electricity Bill Scams Basics
+## 79. Masked Aadhaar and Safer Copies (paid)
 
-Nobody taught frequent travellers about electricity bill scams, yet risks arrive on trips. Teach them to verify power-bill threats without panic through a simple action-steps card: check dues through official utility channels; distrust personal numbers sending disconnection warnings, in one focused sitting. Final line: urgency pushes people past simple checks.
+Explain when a masked Aadhaar copy is sufficient and how to download it from official UIDAI services. Cover refusing to share full numbers casually, locking biometrics, checking authentication history, and reporting misuse.
 
-### 80. Help Parents Of Teenagers Handle KYC Update Scams
+## 80. PAN and Bank Detail Misuse Signs (paid)
 
-After a KYC update scams scare, parents of teenagers at home evenings want steadier habits. Make a monthly schedule to respond to KYC warnings through official routes: immediately use bank channels already known and trusted, later refuse document uploads through message links, for [their device]. Reassure them: copied bank logos prove nothing.
+List warning signs that PAN or bank details were misused, such as unknown loans, credit enquiries or accounts. Give steps for credit report checks, bank disputes, police complaints and cybercrime.gov.in reporting.
 
-### 81. Practical SIM Swap Warnings Guidance For Freelancers
+## 81. Credit Report Monitoring Routine (paid)
 
-For freelancers in a spare room, SIM swap warnings can feel urgent. Slow it down with a simple action-steps card to notice signs a SIM may be hijacked: act quickly when signal vanishes unexpectedly; protect carrier accounts with extra verification, for festival travel. Note that losing mobile signal can block recovery codes.
+Build a quarterly routine for checking credit reports from bureaus for unknown loans and cards. Explain freezing or alert options where available, disputing errors with documents, and keeping report downloads off shared computers.
 
-### 82. Everyday Job Offer Scams Confidence For Clinic Front-Desk Staff
+## 82. Unknown Loan or EMI Deductions (paid)
 
-Lessons on job offer scams for clinic front-desk staff during patient hours should feel friendly. Write a monthly schedule to spot fake job offers early with room to refuse fees for interviews or training kits and time to verify companies through official websites independently, for a shared device. Warning: easy money offers often target job seekers.
+Write an action plan when an unfamiliar loan EMI or debit appears in a bank statement. Cover identifying the lender, stopping mandates carefully, gathering statements, filing bank and ombudsman complaints, and reporting identity theft.
 
-### 83. Protecting School Teachers: Loan App Traps Basics
+## 83. UPI Autopay Mandate Review (paid)
 
-Monthly checks on loan app traps suit school teachers between classes. Plan a simple action-steps card to avoid predatory instant-loan apps with triggers to check lender identity before granting contacts access and refuse apps demanding photo gallery access, with dummy examples only. Note that borrowed money should never cost privacy and dignity.
+Show how to review UPI autopay mandates and subscriptions inside banking and payment apps. Cover merchant names, maximum amounts, expiry dates, cancelling forgotten trials, and keeping alerts on for every debit.
 
-### 84. Help Online Sellers Handle Investment Tip Scams
+## 84. Card Tokenisation and Saved Cards (paid)
 
-Busy days make investment tip scams harder for online sellers handling daily orders. Give them a monthly schedule to question too-good investment pitches for real life: verify advisers through official regulator listings, then refuse tips arriving through chat groups, in one focused sitting. Stress that screenshots of profits can be fabricated.
+Explain card tokenisation on shopping sites and why saved card numbers differ now. Cover removing cards from rarely used merchants, checking recurring charges, and using bank controls to disable online or international transactions.
 
-### 85. Practical Crypto Giveaway Scams Guidance For Job Seekers
+## 85. International Transaction Switches (paid)
 
-Confidence around crypto giveaway scams grows when job seekers practise applying by phone. Set a simple action-steps card to ignore celebrity crypto giveaway bait with drills to refuse sending coins to receive more and verify announcements on official project channels, for [their device]. Remember: giveaway pages often copy real branding.
+Describe using banking app switches for ATM, online, contactless and international card transactions. Suggest default-off settings for rarely used channels, temporary enabling while travelling, and alerts that confirm each change.
 
-### 86. Everyday Charity Donation Scams Confidence For Elderly Neighbours
+## 86. Contactless Card Theft Concerns (paid)
 
-Helping elderly neighbours handle charity donation scams living alone starts with listening. Offer a monthly schedule to donate after disasters without feeding impostors: how to reach charities through addresses already known and check receiver names before UPI payment, for festival travel. Mention that emotional photos can be copied from elsewhere.
+Answer worries about contactless card skimming in crowded places with realistic risk levels. Cover transaction limits, instant alerts, shielding wallets, checking statements, and disputing small unknown taps quickly. Present the steps as a timeline covering the first day.
 
-### 87. Protecting Housing-Society Volunteers: Tax Refund Scams Basics
+## 87. ATM Safety Beyond PIN Covering (paid)
 
-Housing-society volunteers want tax refund scams explained without jargon in the society office. Produce a simple action-steps card to handle refund messages through official tax channels in everyday words: distrust refund links in texts and emails; keep PAN details away from unknown callers, for a shared device. Reminder: refunds never need secret codes.
+Write ATM safety guidance covering tampered keypads, card slots, shoulder surfing, help from strangers, and transactions left unfinished. Include choosing well-lit machines, cancelling properly, and what to do if a card is swallowed.
 
-### 88. Help Restaurant Billing Staff Handle Travel Booking Scams
+## 88. Cash Deposit Machine Mistakes (paid)
 
-Travel Booking Scams safety matters for restaurant billing staff in the lunch rush. Build a monthly schedule to book trips without fake agent traps: verify hotel details through official property channels; refuse full payment to personal accounts, with dummy examples only. Remember: copied hotel photos make fake listings look real.
+Explain safe use of cash deposit machines, including counting notes, verifying credited amounts, keeping receipts, and avoiding help from bystanders. Cover disputed short credits and preserving machine location and timing details.
 
-### 89. Practical Rental Deposit Scams Guidance For Coaching-Centre Students
+## 89. Cheque Fraud Prevention Habits (paid)
 
-When worries about rental deposit scams grow sharing notes online, coaching-centre students need trusted steps. Draft a simple action-steps card to rent homes without deposit fraud: first visit properties or verify owners carefully, then refuse token payments under time pressure, in one focused sitting. End here: attractive rents can hide copied listings.
+List habits reducing cheque fraud: crossing cheques, writing amounts carefully, avoiding blank signed leaves, secure storage, positive-pay features where offered, and reconciling statements for altered payee names. Include a simple table separating genuine requests from fraudulent ones.
 
-### 90. Everyday Matrimonial Profile Scams Confidence For Family Sharing A Tablet
+## 90. Passbook and Statement Review Ritual (paid)
 
-Family members face risks from matrimonial profile scams around one shared tablet. Prepare a monthly schedule to spot money traps in matrimonial chats, with time to delay financial help until identities are verified and practice to watch for emergencies arriving too quickly, for [their device]. Mention that affection can be scripted by impostors.
+Create a monthly fifteen-minute ritual for reviewing bank, card and wallet statements line by line. Cover tiny test debits, duplicate charges, forgotten subscriptions, mandate changes, and recording disputes with reference numbers.
 
-### 91. Protecting New Smartphone Users: Scholarship And Exam Scams Basics
+## 91. Dormant Accounts and Old Wallets (paid)
 
-Blunting scholarship and exam scams fits routines for new smartphone users in month one online. Design a simple action-steps card to verify scholarship and exam offers safely around chances to use official institution websites for applications and refuse fees sent to personal accounts, for festival travel. Note that fake deadlines push students into quick payments.
+Guide closing or securing dormant bank accounts, old wallets and forgotten investment logins. Explain risks from outdated phone numbers, unclaimed balances, nomination updates, and keeping a private inventory of financial accounts.
 
-### 92. Help Small-Office Teams Handle Cyber Fraud Reporting
+## 92. Nominee and Emergency Access Planning (paid)
 
-Small habits against cyber fraud reporting help small-office teams with shared computers. Turn them into a monthly schedule to report cyber fraud through official Indian channels: they call 1930 promptly after money loss, then they file on the official cybercrime portal, for a shared device. Remember: screenshots and transaction references strengthen reports.
+Write a family plan so a spouse can access essential accounts during a medical emergency without sharing every password daily. Cover nominees, sealed instructions, password-manager emergency access, and updating after major life changes.
 
-### 93. Practical Deepfake Video Calls Guidance For Video Creators
+## 93. Digital Will and Account Inventory (paid)
 
-Deepfake Video Calls confusion leaves video creators unsure posting daily. Clear it with a simple action-steps card to verify surprising video calls from bosses or relatives: how to ask questions only the real person knows, when to confirm payment requests through another channel, with dummy examples only. Plainly: seeing a face is no longer proof.
+Create an inventory template for online accounts, subscriptions, domains, photos and loyalty points with instructions for family after death. Cover platform legacy contacts, avoiding passwords in the document, and storing it securely.
 
-### 94. Everyday Romance Scams Confidence For Donation Volunteers
+## 94. Children's Gaming Accounts and Purchases (paid)
 
-Safer choices around romance scams begin collecting locally for donation volunteers. Compare options in a monthly schedule to notice money requests inside online relationships: chances to keep financial boundaries with people never met versus tell a trusted friend about escalating requests, in one focused sitting. Flag this: secrecy requests protect the impostor.
+Explain securing children's gaming accounts against theft, scams promising free currency, and accidental purchases. Cover parent controls, spending limits, chat restrictions, refund routes, and teaching children never to share login codes.
 
-### 95. Practical Browser Extensions Guidance For Parents At Home
+## 95. Free Game Currency Scams (paid)
 
-Confidence around browser extensions grows when my parents practise at home. Set a simple action-steps card to keep browser add-ons trustworthy with drills to remove extensions nobody remembers installing and limit extensions that read every page, for [their device]. Remember: useful tools can change owners and behaviour.
+Describe sites promising free Robux, V-Bucks, diamonds or coins in exchange for passwords or surveys. Show how accounts get stolen, how to recover them through official support, and safer ways to earn in-game items.
 
-### 96. Everyday Download Sources Confidence For College Students
+## 96. Online Exam and Assignment Scams (paid)
 
-Helping college students handle download sources in a hostel starts with listening. Offer a monthly schedule to choose safe places to download software: how to prefer official maker or app-store listings and distrust unofficial free-copy download pages, for festival travel. Mention that free copies can carry hidden malware.
+Write warnings for students about leaked-paper sellers, assignment-writing services stealing payments, and remote-access demands during exams. Cover verifying official notices, protecting college logins, and reporting impersonating faculty accounts. Close with questions to ask before trusting any unfamiliar caller.
 
-### 97. Protecting Small Shop Owners: Email Attachments Basics
+## 97. College Portal Login Sharing (paid)
 
-Small shop owners want email attachments explained without jargon at billing counters. Produce a simple action-steps card to open attachments without inviting malware in everyday words: confirm unexpected invoices through another channel; distrust documents demanding macros be enabled, for a shared device. Reminder: familiar sender names can be spoofed.
+Explain risks when students share portal, library or learning-platform passwords with friends and coaching centres. Cover changed passwords, impersonation during exams, session revocation, and using delegated access where institutions provide it.
 
-### 98. Help Remote Workers Handle USB Drives
+## 98. Hostel Wi-Fi and Shared Computers (paid)
 
-USB Drives safety matters for remote workers on home Wi-Fi. Build a monthly schedule to handle found or shared USB drives safely: scan shared drives with updated protection; keep personal backups away from unknown computers, with dummy examples only. Remember: a free drive can carry harmful files.
+Create safety rules for hostel networks and shared lab computers: signing out fully, private browsing limits, downloading assignments safely, avoiding banking, and clearing files from desktops after printing documents. Include a note on signing out before handing back shared machines.
 
-### 99. Practical Public Charging Ports Guidance For Frequent Travellers
+## 99. Printing Documents at Cyber Cafes (paid)
 
-When worries about public charging ports grow on trips, frequent travellers need trusted steps. Draft a simple action-steps card to charge phones safely while travelling: first prefer personal chargers and power banks, then choose charge-only options when prompts appear, in one focused sitting. End here: unknown ports deserve caution like unknown networks.
+Write a checklist for printing identity documents, tickets and bank forms at copy shops. Cover carrying files on a personal drive, watching deletion, avoiding email logins on shop computers, and collecting every printed page.
 
-### 100. Everyday Bluetooth And Nearby Sharing Confidence For Parents Of Teenagers
+## 100. Travel eSIM and Roaming Scams (paid)
 
-Parents of teenagers face risks from Bluetooth and nearby sharing at home evenings. Prepare a monthly schedule to control wireless sharing around strangers, with time to turn off discoverability when not needed and practice to decline unexpected pairing or file requests, for [their device]. Mention that convenience settings can stay open too long.
+Explain buying travel eSIMs and roaming packs safely before an international trip. Cover official provider apps, QR activation codes, data-only limitations, keeping the home SIM reachable for bank codes, and avoiding airport touts.
 
-### 101. Protecting Freelancers: Smart Cameras And TVs Basics
+## 101. Airport Lounge and Boarding Pass Privacy (paid)
 
-Blunting smart cameras and tvs fits routines for freelancers in a spare room. Design a simple action-steps card to protect connected cameras and televisions around chances to change default device account passwords and review who can view camera feeds, for festival travel. Note that indoor devices deserve account-level care.
+Describe why boarding-pass barcodes and lounge passes should not be posted online. Cover booking reference exposure, surname matching, cancelling or changing trips, and cropping photos while still sharing travel excitement.
 
-### 102. Help Clinic Front-Desk Staff Handle Guest Wi-Fi Separation
+## 102. Hotel Room Safe and Device Habits (paid)
 
-Small habits against guest Wi-Fi separation help clinic front-desk staff during patient hours. Turn them into a monthly schedule to separate visitors from home devices: they enable guest networks for visitors and gadgets, then they keep router settings away from guests, for a shared device. Remember: shared passwords spread beyond intended guests.
+Write hotel-room habits for passports, laptops and chargers: using the safe properly, locking devices before housekeeping, avoiding unknown USB ports, checking room Wi-Fi names, and keeping document copies separate from originals.
 
-### 103. Practical VPN Choices Guidance For School Teachers
+## 103. Rental Car Bluetooth Data Cleanup (paid)
 
-VPN Choices confusion leaves school teachers unsure between classes. Clear it with a simple action-steps card to decide when a VPN actually helps: how to compare privacy claims against real needs, when to avoid free VPNs with unclear business models, with dummy examples only. Plainly: a VPN shifts trust rather than removing it.
+Explain deleting paired phones, contacts and navigation history from rental cars before returning them. Cover checking USB media, removing saved home addresses, signing out of streaming apps, and photographing the dashboard condition.
 
-### 104. Everyday Passkeys Confidence For Online Sellers
+## 104. Ride-Hailing Account Safety (paid)
 
-Safer choices around passkeys begin handling daily orders for online sellers. Compare options in a monthly schedule to move suitable accounts to passkey sign-in: chances to test passkeys on a second device versus keep recovery options until sign-in works everywhere, in one focused sitting. Flag this: deleting old methods too early causes lockouts.
+Create checks for cab app accounts: verifying driver and vehicle details, sharing trip status, avoiding offline payment pressure, reviewing saved cards, and reporting accounts that ask to cancel and pay directly.
 
-### 105. Protecting Job Seekers: Recovery Codes Basics
+## 105. Food Delivery Account Takeover (paid)
 
-Job seekers deserve confidence with recovery codes applying by phone. Coach them to store backup codes for locked-out days using a simple action-steps card: first keep printed codes away from devices, next regenerate codes after sharing or losing them, for [their device]. Remind them: screenshots in cloud albums are weak storage.
+Explain signs a food-delivery account was hijacked, such as unknown orders and changed addresses. Cover password resets, removing saved payment methods, checking linked email, and contacting support before disputing charges with the bank.
 
-### 106. Help Elderly Neighbours Handle Login Alerts And Sessions
+## 106. E-Commerce Refund to Wrong Account (paid)
 
-Login Alerts And Sessions myths leave elderly neighbours exposed living alone. Bust the biggest in a monthly schedule to review active sessions and login alerts: sign out devices nobody recognises; check alert settings on email and banking, for festival travel. Finish here: old sessions can outlive password changes.
+Write steps when a refund is promised to a different account or through a link sent by chat. Cover official order-page tracking, original payment method rules, refusing collect requests, and escalating with order identifiers.
 
-### 107. Practical Third-Party App Access Guidance For Housing-Society Volunteers
+## 107. Fake Seller Stores on Social Media (paid)
 
-Housing-society volunteers asked for help with third-party app access in the society office. Respond with a simple action-steps card to prune apps connected to main accounts: they revoke access for services no longer used before they review what data each connection can see, for a shared device. Add that forgotten connections keep quiet access.
+Create verification checks for Instagram and Facebook stores selling clothes, shoes and gadgets. Cover business history, consistent contact details, cash-on-delivery caution, reverse-searching product photos, and small first orders. Add a brief note on preserving evidence for a later complaint.
 
-### 108. Everyday Old Account Closure Confidence For Restaurant Billing Staff
+## 108. Counterfeit Medicine Websites (paid)
 
-Old Account Closure choices affect money and peace of mind for restaurant billing staff in the lunch rush. Guide them to close forgotten accounts safely in a monthly schedule: search inboxes for old signup messages; download needed records before closing accounts, with dummy examples only. Highlight: dormant accounts still hold personal data.
+Explain dangers of buying prescription medicine from unverified websites and messaging sellers. Cover fake drugs, stolen card data, checking licensed pharmacy details, and consulting doctors rather than self-medicating from advertisements.
 
-### 109. Protecting Coaching-Centre Students: Cloud Drive Sharing Basics
+## 109. Weight-Loss and Supplement Ad Scams (paid)
 
-Cloud Drive Sharing examples reach coaching-centre students sharing notes online in real life monthly. Use them in a simple action-steps card to share files without exposing whole folders: set view-only access for sensitive documents, then expire links after the need ends, in one focused sitting. Warn that anyone-with-link settings travel further than intended.
+Describe deceptive supplement advertisements using celebrity images, before-after photos and subscription traps. Cover checking ingredients and approvals, recurring billing cancellation, card disputes, and reporting misleading health claims. Finish by naming official channels where readers can verify claims independently.
 
-### 110. Help Family Sharing A Tablet Handle Document Sharing
+## 110. Crypto Wallet Seed Phrase Safety (paid)
 
-Steady practice with document sharing protects family members around one shared tablet. Arrange a monthly schedule to share identity documents with less exposure around moments to mask copies where official guidance allows and send documents through channels already verified, for [their device]. Warning: full document images can be reused by impostors.
+Explain seed phrases for self-custody crypto wallets without encouraging speculation. Cover offline storage, never typing phrases into websites, fake support accounts, hardware wallet verification, and inheritance planning for digital assets.
 
-### 111. Practical Photo Location Metadata Guidance For New Smartphone Users
+## 111. Fake Crypto Exchange Support (paid)
 
-Protecting new smartphone users in month one online against photo location metadata starts with calm habits. Create a simple action-steps card to share photos without revealing home locations: remove location data before public posting; check camera location settings monthly, for festival travel. Note that holiday photos can reveal empty homes.
+Write guidance for recognising fake exchange support agents on Telegram and X who ask for wallet phrases or remote access. Cover official in-app support, withdrawal address whitelists, and pausing before irreversible transfers.
 
-### 112. Everyday Location Sharing Controls Confidence For Small-Office Teams
+## 112. NFT and Airdrop Wallet Drainers (paid)
 
-Questions about location sharing controls keep coming from small-office teams with shared computers. Answer with a monthly schedule to share live location only with clear limits, by urgency: set time limits for family location sharing; review apps holding always-on location, for a shared device. Warn that convenience can become quiet surveillance.
+Explain airdrop and minting scams that trick wallet owners into approving malicious permissions. Cover revoking token approvals, using a separate wallet for experiments, verifying contract addresses, and ignoring unsolicited tokens.
 
-### 113. Protecting Video Creators: Video Call Privacy Basics
+## 113. Online Betting App Risks (paid)
 
-Handling video call privacy calmly is learnable for video creators posting daily. Shape a simple action-steps card to run video calls without leaking private details: check backgrounds for documents and screens, then use waiting rooms for public meeting links, with dummy examples only. Close with this: meeting links can travel beyond invitees.
+Describe financial and legal risks of offshore betting apps promoted by influencers. Cover rigged withdrawals, identity document misuse, debt spirals, account freezes, and where to seek help for gambling harm.
 
-### 114. Help Donation Volunteers Handle Invoice Fraud
+## 114. Fantasy Sports Account Protection (paid)
 
-Nobody taught donation volunteers about invoice fraud, yet risks arrive collecting locally. Teach them to verify supplier payment changes before paying through a monthly schedule: confirm bank-detail changes through known numbers; pause when invoice urgency suddenly increases, in one focused sitting. Final line: copied letterheads make fake invoices look routine.
+Create safety checks for fantasy sports accounts holding wallet balances and identity documents. Cover withdrawal bank matching, password uniqueness, bonus traps, tax records, and recognising tipsters selling guaranteed teams. Include a five-minute weekly habit that keeps this protection current.
 
-### 115. Protecting Parents At Home: Staff Access And Offboarding Basics
+## 115. Influencer Giveaway Impersonation (paid)
 
-My parents deserve confidence with staff access and offboarding at home. Coach them to give staff only access their roles need using a simple action-steps card: first create separate logins for every person, next remove access the day someone leaves, for [their device]. Remind them: shared logins hide who changed what.
+Explain fake giveaway accounts copying creators and asking winners for shipping fees or wallet details. Cover verifying handles character by character, official announcement posts, and reporting impersonators through platform tools.
 
-### 116. Help College Students Handle Customer Data Handling
+## 116. Brand Impersonation in Comments (paid)
 
-Customer Data Handling myths leave college students exposed in a hostel. Bust the biggest in a monthly schedule to guard customer details in daily business: limit customer lists to staff who need them; avoid sending full lists through personal chats, for festival travel. Finish here: customer trust is part of business value.
+Write a moderation playbook for a small brand whose customers are targeted by fake support accounts in comments. Cover pinned warnings, reporting workflows, verified contact details, and never asking customers for codes publicly.
 
-### 117. Practical Website Admin Accounts Guidance For Small Shop Owners
+## 117. Review Extortion Against Restaurants (paid)
 
-Small shop owners asked for help with website admin accounts at billing counters. Respond with a simple action-steps card to protect business websites from takeover: they update site software and plugins promptly before they remove unused admin accounts and plugins, for a shared device. Add that abandoned plugins become open doors.
+Describe scams threatening negative reviews unless restaurants pay or offer free meals. Give evidence preservation steps, platform reporting, polite public responses, and staff instructions not to negotiate through personal numbers.
 
-### 118. Everyday Domain And Hosting Accounts Confidence For Remote Workers
+## 118. Google Business Profile Hijacking (paid)
 
-Domain And Hosting Accounts choices affect money and peace of mind for remote workers on home Wi-Fi. Guide them to secure domains and hosting logins in a monthly schedule: lock domains against unauthorised transfers; protect registrar accounts with second factor, with dummy examples only. Highlight: losing a domain can silence a business online.
+Explain how local business listings get hijacked through fake verification calls and suggested edits. Cover owner access reviews, manager permissions, phone number monitoring, and recovery through official support channels. End with mistakes people commonly make and how to avoid them.
 
-### 119. Protecting Frequent Travellers: Billing Computers Basics
+## 119. Domain Renewal and Website Expiry Scams (paid)
 
-Billing Computers examples reach frequent travellers on trips in real life monthly. Use them in a simple action-steps card to protect shop billing computers daily: separate billing work from casual browsing, then back up accounts data away from the counter, in one focused sitting. Warn that one infected counter machine can stop billing.
+Write guidance for website owners receiving urgent domain renewal invoices from unknown companies. Cover checking the real registrar, auto-renewal settings, transfer locks, and protecting the email account controlling the domain.
 
-### 120. Help Parents Of Teenagers Handle Seller Account Protection
+## 120. WordPress Site Hardening Basics (paid)
 
-Steady practice with seller account protection protects parents of teenagers at home evenings. Arrange a monthly schedule to protect marketplace seller accounts around moments to review payout bank details after every alert and distrust support chats asking for codes, for [their device]. Warning: payout changes deserve slow verification.
+Create a defensive checklist for a small WordPress site: updates, administrator passwords, two-step verification, least-privilege users, backups, removing unused plugins, and monitoring login attempts without buying unnecessary services. Add a monthly maintenance calendar covering updates, backups and user reviews.
 
-### 121. Practical WhatsApp Business Guidance For Freelancers
+## 121. Small Website Backup and Restore Drill (paid)
 
-Protecting freelancers in a spare room against WhatsApp business starts with calm habits. Create a simple action-steps card to secure business WhatsApp numbers: limit linked devices to trusted staff computers; review catalogue and payment links regularly, for festival travel. Note that customers trust messages from hijacked numbers.
+Design a restore drill for a business website and its database. Cover backup frequency, off-site copies, testing on a staging area, documenting registrar and hosting access, and timing how long recovery actually takes.
 
-### 122. Everyday Backup Restore Drills Confidence For Clinic Front-Desk Staff
+## 122. Email Deliverability and Spoofing Records (paid)
 
-Questions about backup restore drills keep coming from clinic front-desk staff during patient hours. Answer with a monthly schedule to prove backups actually restore, by urgency: restore sample files on a spare device; note how long recovery really takes, for a shared device. Warn that untested backups are only hopeful copies.
+Explain SPF, DKIM and DMARC in plain terms for a business domain owner. Cover preventing spoofed invoices, checking reports, coordinating with the email provider, and avoiding breaking legitimate newsletters during setup.
 
-### 123. Protecting School Teachers: Malware Warning Signs Basics
+## 123. Remote Work Laptop Rules (paid)
 
-Handling malware warning signs calmly is learnable for school teachers between classes. Shape a simple action-steps card to recognise possible malware without panic: note new pop-ups, battery drain and redirects, then use built-in protection scans from official settings, with dummy examples only. Close with this: random cleaner apps can worsen problems.
+Write home-working rules for an office laptop: separate personal browsing, VPN use, screen locking, family access boundaries, software installation approvals, and reporting loss or suspicious prompts to IT immediately. Present costs, risks and benefits plainly without exaggerating any danger.
 
-### 124. Help Online Sellers Handle Suspicious Login Response
+## 124. Video Meeting Bombing Prevention (paid)
 
-Nobody taught online sellers about suspicious login response, yet risks arrive handling daily orders. Teach them to respond to unknown login alerts calmly through a monthly schedule: change passwords from a clean trusted device; revoke sessions after changing credentials, in one focused sitting. Final line: alert messages themselves can be fake.
+Create meeting settings that prevent uninvited guests disrupting classes or office calls. Cover waiting rooms, passcodes, screen-share permissions, removing participants, recording consent, and not posting meeting links publicly. Close with host settings to enable before every scheduled session.
 
-### 125. Practical Data Breach Notices Guidance For Job Seekers
+## 125. Classroom Online Safety for Teachers (paid)
 
-After a data breach notices scare, job seekers applying by phone want steadier habits. Make a simple action-steps card to act sensibly after breach notifications: immediately change reused passwords on affected accounts first, later watch for phishing using breach details, for [their device]. Reassure them: breach emails can also be imitated.
+Build a teacher checklist for student data in online classes: approved platforms, display names, recording storage, parent communication channels, photo consent, and handling a student sharing another child's personal details.
 
-### 126. SMS Scams: Calm Steps For Small Shop Owners
+## 126. Parent-Teacher Messaging Boundaries (paid)
 
-When worries about SMS scams grow at billing counters, small shop owners need trusted steps. Draft a habit review to judge bank-style text messages safely: first distrust links inside urgent texts, then check balances inside official banking apps, at zero cost. End here: sender names can be imitated.
+Write guidance for school WhatsApp groups covering student photos, marks, phone numbers and complaints. Include admin settings, forwarding risks, private conversations for sensitive matters, and removing members who leave the school.
 
-### 127. Remote Workers And WhatsApp Forwards Safety
+## 127. Clinic Front-Desk Data Habits (paid)
 
-Remote workers face risks from WhatsApp forwards on home Wi-Fi. Prepare a fill-in template to slow down before forwarding alarming messages, with time to search exact phrases for official confirmation and practice to check dates on old viral warnings, for first-time users. Mention that forwards often lose their original context.
+Create privacy habits for a clinic reception handling appointments, reports and phone numbers. Cover screen positioning, WhatsApp report sharing, printer output, locked cabinets, and verifying callers before discussing patient details.
 
-### 128. Courier Parcel Scams Habits For Frequent Travellers
+## 128. Pharmacy Customer Record Privacy (paid)
 
-Blunting courier parcel scams fits routines for frequent travellers on trips. Design a habit review to handle parcel delivery messages safely around chances to track parcels only on official courier sites and refuse small fees through message links, with private details invented. Note that fake tracking pages harvest card details.
+Explain protecting prescription histories and phone numbers in a neighbourhood pharmacy. Cover staff access, delivery address handling, disposing labels, marketing consent, and refusing to discuss medicines with unrelated callers. Include what to do when the usual verification route fails.
 
-### 129. Electricity Bill Scams Safety For Parents Of Teenagers
+## 129. Law Office Client File Security (paid)
 
-Small habits against electricity bill scams help parents of teenagers at home evenings. Turn them into a fill-in template to verify power-bill threats without panic: they check dues through official utility channels, then they distrust personal numbers sending disconnection warnings, for [group size] people. Remember: urgency pushes people past simple checks.
+Outline basic safeguards for a small law practice: encrypted storage, client folder permissions, secure email attachments, conflict checks, backup testing, and staff training against court-fee payment scams. Finish with a calm script for refusing pressure without escalating conflict.
 
-### 130. KYC Update Scams: Calm Steps For Freelancers
+## 130. Accountant Data Exchange Safety (paid)
 
-KYC Update Scams confusion leaves freelancers unsure in a spare room. Clear it with a habit review to respond to KYC warnings through official routes: how to use bank channels already known and trusted, when to refuse document uploads through message links, with no new tools to buy. Plainly: copied bank logos prove nothing.
+Write a secure routine for sending tax documents between clients and an accountant. Cover portal uploads instead of chat apps, password-protected archives used carefully, verifying bank-detail changes, and deleting local copies.
 
-### 131. Clinic Front-Desk Staff And SIM Swap Warnings Safety
+## 131. Real Estate Agent Document Risks (paid)
 
-Safer choices around SIM swap warnings begin during patient hours for clinic front-desk staff. Compare options in a fill-in template to notice signs a SIM may be hijacked: chances to act quickly when signal vanishes unexpectedly versus protect carrier accounts with extra verification, at zero cost. Flag this: losing mobile signal can block recovery codes.
+Describe protecting buyer and seller identity documents during property transactions. Cover watermarked copies, limited sharing, verifying payment instructions, fake listing photos, and secure storage after registration completes. Add checks suitable for someone using only a basic smartphone.
 
-### 132. Job Offer Scams Habits For School Teachers
+## 132. Wedding Vendor Payment Verification (paid)
 
-School teachers deserve confidence with job offer scams between classes. Coach them to spot fake job offers early using a habit review: first refuse fees for interviews or training kits, next verify companies through official websites independently, for first-time users. Remind them: easy money offers often target job seekers.
+Create payment checks for wedding venues, photographers and caterers booked months ahead. Cover written contracts, milestone payments, verifying bank account names, confirming dates directly, and avoiding last-minute account-change messages. End by separating immediate actions from longer-term prevention habits clearly.
 
-### 133. Loan App Traps Safety For Online Sellers
+## 133. Event Ticket Resale Scams (paid)
 
-Loan App Traps myths leave online sellers exposed handling daily orders. Bust the biggest in a fill-in template to avoid predatory instant-loan apps: check lender identity before granting contacts access; refuse apps demanding photo gallery access, with private details invented. Finish here: borrowed money should never cost privacy and dignity.
+Explain buying concert and sports tickets from resale sellers safely. Cover transfer through official platforms, duplicated PDFs, pricing pressure, verifying seller history, and refusing screenshots as proof of ownership. Include a note about involving trusted family before large payments.
 
-### 134. Investment Tip Scams: Calm Steps For Job Seekers
+## 134. Pilgrimage Tour Booking Scams (paid)
 
-Job seekers asked for help with investment tip scams applying by phone. Respond with a habit review to question too-good investment pitches: they verify advisers through official regulator listings before they refuse tips arriving through chat groups, for [group size] people. Add that screenshots of profits can be fabricated.
+Write checks for pilgrimage and temple-tour packages sold through forwarded messages. Cover operator registration, hotel confirmations, advance limits, darshan ticket claims, and verifying government quota bookings independently. Make every recommendation possible without buying new software or devices.
 
-### 135. Elderly Neighbours And Crypto Giveaway Scams Safety
+## 135. Tirumala Ticket and Darshan Scams (paid)
 
-Crypto Giveaway Scams choices affect money and peace of mind for elderly neighbours living alone. Guide them to ignore celebrity crypto giveaway bait in a fill-in template: refuse sending coins to receive more; verify announcements on official project channels, with no new tools to buy. Highlight: giveaway pages often copy real branding.
+Explain fake darshan ticket sellers and agents promising special entry for Tirumala. Cover booking only through official TTD channels, identity matching, refusing edited tickets, and reporting impersonating websites or numbers.
 
-### 136. Charity Donation Scams Habits For Housing-Society Volunteers
+## 136. Train Ticket Agent Frauds (paid)
 
-Charity Donation Scams examples reach housing-society volunteers in the society office in real life monthly. Use them in a habit review to donate after disasters without feeding impostors: reach charities through addresses already known, then check receiver names before UPI payment, at zero cost. Warn that emotional photos can be copied from elsewhere.
+Describe railway ticket scams involving fake Tatkal agents, edited PNR screenshots and refund links. Cover checking PNR status officially, paying traceably, and understanding that confirmed tickets cannot simply be transferred.
 
-### 137. Tax Refund Scams Safety For Restaurant Billing Staff
+## 137. Visa Consultancy Document Safety (paid)
 
-Steady practice with tax refund scams protects restaurant billing staff in the lunch rush. Arrange a fill-in template to handle refund messages through official tax channels around moments to distrust refund links in texts and emails and keep PAN details away from unknown callers, for first-time users. Warning: refunds never need secret codes.
+Create questions for choosing a visa consultant without surrendering passports or blank signed forms. Cover written fees, application login ownership, fake appointment slots, document copies, and verifying submissions through official portals.
 
-### 138. Travel Booking Scams: Calm Steps For Coaching-Centre Students
+## 138. Study Abroad Agent Scams (paid)
 
-Protecting coaching-centre students sharing notes online against travel booking scams starts with calm habits. Create a habit review to book trips without fake agent traps: verify hotel details through official property channels; refuse full payment to personal accounts, with private details invented. Note that copied hotel photos make fake listings look real.
+Write guidance for students using overseas education agents: university application portals owned by the student, scholarship claims, forged document risks, fee receipts, and confirming offers directly with institutions. Close with red flags that should trigger reporting to authorities.
 
-### 139. Family Sharing A Tablet And Rental Deposit Scams Safety
+## 139. Immigration and Work Permit Frauds (paid)
 
-Questions about rental deposit scams keep coming from family members around one shared tablet. Answer with a fill-in template to rent homes without deposit fraud, by urgency: visit properties or verify owners carefully; refuse token payments under time pressure, for [group size] people. Warn that attractive rents can hide copied listings.
+Explain fake overseas job and work-permit offers demanding processing fees. Cover verifying employers, embassy procedures, medical test payments, passport retention risks, and reporting agents who guarantee visas. Add a worked example using invented names, amounts and dates.
 
-### 140. Matrimonial Profile Scams Habits For New Smartphone Users
+## 140. Domestic Help Hiring Privacy (paid)
 
-Handling matrimonial profile scams calmly is learnable for new smartphone users in month one online. Shape a habit review to spot money traps in matrimonial chats: delay financial help until identities are verified, then watch for emergencies arriving too quickly, with no new tools to buy. Close with this: affection can be scripted by impostors.
+Describe verifying domestic help identity respectfully while protecting household information. Cover agency checks, emergency contacts, camera disclosure, payment records, and not sharing banking or travel schedules unnecessarily. Include a respectful conversation guide for discussing household boundaries clearly.
 
-### 141. Scholarship And Exam Scams Safety For Small-Office Teams
+## 141. Elder Caregiver Access Boundaries (paid)
 
-Nobody taught small-office teams about scholarship and exam scams, yet risks arrive with shared computers. Teach them to verify scholarship and exam offers safely through a fill-in template: use official institution websites for applications; refuse fees sent to personal accounts, at zero cost. Final line: fake deadlines push students into quick payments.
+Write boundaries for caregivers assisting elderly parents with phones and banking. Cover view-only help, transaction alerts to family, never sharing PINs, documented cash expenses, and periodic account reviews with consent.
 
-### 142. Cyber Fraud Reporting: Calm Steps For Video Creators
+## 142. Family Location Sharing Choices (paid)
 
-After a cyber fraud reporting scare, video creators posting daily want steadier habits. Make a habit review to report cyber fraud through official Indian channels: immediately call 1930 promptly after money loss, later file on the official cybercrime portal, for first-time users. Reassure them: screenshots and transaction references strengthen reports.
+Compare family location-sharing options and consent conversations for spouses, children and elderly parents. Cover battery impact, pausing sharing, who can see history, and avoiding secret tracking that damages trust. Include accessibility tips for readers with low vision or hearing.
 
-### 143. Donation Volunteers And Deepfake Video Calls Safety
+## 143. Stalkerware Warning Signs (paid)
 
-For donation volunteers collecting locally, deepfake video calls can feel urgent. Slow it down with a fill-in template to verify surprising video calls from bosses or relatives: ask questions only the real person knows; confirm payment requests through another channel, with private details invented. Note that seeing a face is no longer proof.
+Provide safety guidance for suspected stalkerware on a phone, prioritising the person's physical safety. Cover battery and data changes, unknown device-admin apps, preserving evidence, specialist support organisations, and safe device replacement planning.
 
-### 144. Romance Scams: Calm Steps For Parents At Home
+## 144. Ex-Partner Account Access Cleanup (paid)
 
-My parents asked for help with romance scams at home. Respond with a habit review to notice money requests inside online relationships: they keep financial boundaries with people never met before they tell a trusted friend about escalating requests, for [group size] people. Add that secrecy requests protect the impostor.
+Create a checklist after a breakup for shared streaming, cloud photos, location sharing, smart-home access, passwords and recovery emails. Include changing locks codes, reviewing sessions, and documenting harassment for platform reports.
 
-### 145. College Students And Browser Extensions Safety
+## 145. Doxxing Response Plan (paid)
 
-Browser Extensions choices affect money and peace of mind for college students in a hostel. Guide them to keep browser add-ons trustworthy in a fill-in template: remove extensions nobody remembers installing; limit extensions that read every page, with no new tools to buy. Highlight: useful tools can change owners and behaviour.
+Write steps if a home address, phone number or workplace is published maliciously online. Cover platform reporting, search-result removal requests, locking profiles, informing employers, preserving URLs, and police reporting when threats appear.
 
-### 146. Download Sources Habits For Small Shop Owners
+## 146. Harassment Evidence Preservation (paid)
 
-Download Sources examples reach small shop owners at billing counters in real life monthly. Use them in a habit review to choose safe places to download software: prefer official maker or app-store listings, then distrust unofficial free-copy download pages, at zero cost. Warn that free copies can carry hidden malware.
+Explain preserving online harassment evidence without altering it: screenshots with URLs and timestamps, exported chats, original files, witness details, and a chronological log for platform, employer or police complaints. End with a reminder to keep records until disputes fully close.
 
-### 147. Email Attachments Safety For Remote Workers
+## 147. Fake News Forward Verification (paid)
 
-Steady practice with email attachments protects remote workers on home Wi-Fi. Arrange a fill-in template to open attachments without inviting malware around moments to confirm unexpected invoices through another channel and distrust documents demanding macros be enabled, for first-time users. Warning: familiar sender names can be spoofed.
+Create a five-minute verification routine for forwarded claims about health, schemes, accidents or communal incidents. Cover original source, date, reverse image search, official statements, and not forwarding while uncertain. Present the advice in order of impact, highest protection first.
 
-### 148. USB Drives: Calm Steps For Frequent Travellers
+## 148. Deepfake Video of Public Figures (paid)
 
-Protecting frequent travellers on trips against USB drives starts with calm habits. Create a habit review to handle found or shared USB drives safely: scan shared drives with updated protection; keep personal backups away from unknown computers, with private details invented. Note that a free drive can carry harmful files.
+Explain checking viral videos of politicians, actors or business leaders endorsing products or schemes. Cover lip-sync flaws cautiously, original event footage, reputable news coverage, and reporting investment scams using likenesses.
 
-### 149. Parents Of Teenagers And Public Charging Ports Safety
+## 149. AI Chatbot Privacy Habits (paid)
 
-Questions about public charging ports keep coming from parents of teenagers at home evenings. Answer with a fill-in template to charge phones safely while travelling, by urgency: prefer personal chargers and power banks; choose charge-only options when prompts appear, for [group size] people. Warn that unknown ports deserve caution like unknown networks.
+Write rules for using AI chatbots at work and home: never pasting passwords, client records, medical reports or unpublished financials. Cover anonymising examples, checking outputs, and understanding retention settings. Add a section for readers who share devices with other people.
 
-### 150. Bluetooth And Nearby Sharing Habits For Freelancers
+## 150. AI Image of a Real Person Misuse (paid)
 
-Handling Bluetooth and nearby sharing calmly is learnable for freelancers in a spare room. Shape a habit review to control wireless sharing around strangers: turn off discoverability when not needed, then decline unexpected pairing or file requests, with no new tools to buy. Close with this: convenience settings can stay open too long.
+Describe responding when a morphed or AI-generated image of someone circulates. Cover reporting to platforms, preserving links, supporting the victim, legal complaint options in India, and not forwarding the image further.
 
-### 151. Smart Cameras And TVs Safety For Clinic Front-Desk Staff
+## 151. Voice Note Forwarding Risks (paid)
 
-Nobody taught clinic front-desk staff about smart cameras and tvs, yet risks arrive during patient hours. Teach them to protect connected cameras and televisions through a fill-in template: change default device account passwords; review who can view camera feeds, at zero cost. Final line: indoor devices deserve account-level care.
+Explain how forwarded voice notes lose context and can carry scams, defamation or private information. Cover checking the original speaker, date, consent before forwarding family recordings, and verifying emergency claims separately.
 
-### 152. Guest Wi-Fi Separation: Calm Steps For School Teachers
+## 152. QR Menu and Restaurant Wi-Fi Traps (paid)
 
-After a guest Wi-Fi separation scare, school teachers between classes want steadier habits. Make a habit review to separate visitors from home devices: immediately enable guest networks for visitors and gadgets, later keep router settings away from guests, for first-time users. Reassure them: shared passwords spread beyond intended guests.
+Write guidance for scanning restaurant QR menus and joining cafe Wi-Fi. Cover fake stickers over genuine codes, payment requests disguised as menus, network name verification, and avoiding banking during the meal.
 
-### 153. Online Sellers And VPN Choices Safety
+## 153. Parking App and Valet Key Risks (paid)
 
-For online sellers handling daily orders, VPN choices can feel urgent. Slow it down with a fill-in template to decide when a VPN actually helps: compare privacy claims against real needs; avoid free VPNs with unclear business models, with private details invented. Note that a VPN shifts trust rather than removing it.
+Explain digital risks around parking apps, valet parking and car key fobs. Cover account payment methods, removing valuables and documents, photographing odometer readings, and checking connected-car app access after service.
 
-### 154. Passkeys Habits For Job Seekers
+## 154. Car Service Centre Data Access (paid)
 
-Lessons on passkeys for job seekers applying by phone should feel friendly. Write a habit review to move suitable accounts to passkey sign-in with room to test passkeys on a second device and time to keep recovery options until sign-in works everywhere, for [group size] people. Warning: deleting old methods too early causes lockouts.
+Describe protecting infotainment data, dashcam footage and connected-car accounts during vehicle servicing. Cover removing paired phones, valet mode, location history, spare key handling, and reviewing app access afterwards. Close by explaining when professional or police help becomes necessary.
 
-### 155. Recovery Codes Safety For Elderly Neighbours
+## 155. Home CCTV Footage Sharing (paid)
 
-Monthly checks on recovery codes suit elderly neighbours living alone. Plan a fill-in template to store backup codes for locked-out days with triggers to keep printed codes away from devices and regenerate codes after sharing or losing them, with no new tools to buy. Note that screenshots in cloud albums are weak storage.
+Create rules for sharing home CCTV clips with neighbours, police and social media. Cover faces of bystanders, exact address exposure, retaining originals, time synchronisation, and avoiding public posts that reveal security gaps.
 
-### 156. Login Alerts And Sessions: Calm Steps For Housing-Society Volunteers
+## 156. Neighbourhood Group Admin Safety (paid)
 
-Busy days make login alerts and sessions harder for housing-society volunteers in the society office. Give them a habit review to review active sessions and login alerts for real life: sign out devices nobody recognises, then check alert settings on email and banking, at zero cost. Stress that old sessions can outlive password changes.
+Write admin guidance for apartment or street messaging groups: member verification, scam post removal, visitor and maid details, emergency numbers, and keeping flat numbers or travel plans out of public threads.
 
-### 157. Restaurant Billing Staff And Third-Party App Access Safety
+## 157. Apartment Society App Permissions (paid)
 
-Confidence around third-party app access grows when restaurant billing staff practise in the lunch rush. Set a fill-in template to prune apps connected to main accounts with drills to revoke access for services no longer used and review what data each connection can see, for first-time users. Remember: forgotten connections keep quiet access.
+Explain reviewing society management apps that hold visitor logs, vehicle numbers, payment records and family details. Cover admin access, former resident removal, data export, and vendor questions before adoption. End with a one-page checklist a beginner can follow unaided.
 
-### 158. Old Account Closure Habits For Coaching-Centre Students
+## 158. School Bus Tracking App Privacy (paid)
 
-Helping coaching-centre students handle old account closure sharing notes online starts with listening. Offer a habit review to close forgotten accounts safely: how to search inboxes for old signup messages and download needed records before closing accounts, with private details invented. Mention that dormant accounts still hold personal data.
+Describe questions parents and schools should ask about bus GPS apps: who sees live locations, data retention, driver phone use, account sharing, and procedures when a child boards the wrong bus.
 
-### 159. Cloud Drive Sharing Safety For Family Sharing A Tablet
+## 159. Fitness App Route Privacy (paid)
 
-Family members want cloud drive sharing explained without jargon around one shared tablet. Produce a fill-in template to share files without exposing whole folders in everyday words: set view-only access for sensitive documents; expire links after the need ends, for [group size] people. Reminder: anyone-with-link settings travel further than intended.
+Write privacy settings for runners and cyclists sharing routes from fitness apps. Cover hiding home start points, delaying posts, private segments, follower approval, and not announcing empty-home travel plans. Finish with warning signs arranged from earliest to most serious.
 
-### 160. Document Sharing: Calm Steps For New Smartphone Users
+## 160. Health App and Wearable Data (paid)
 
-Document Sharing safety matters for new smartphone users in month one online. Build a habit review to share identity documents with less exposure: mask copies where official guidance allows; send documents through channels already verified, with no new tools to buy. Remember: full document images can be reused by impostors.
+Explain reviewing health app permissions, wearable syncing, menstrual and sleep data sharing, research participation toggles, and deleting accounts from abandoned fitness services while exporting records worth keeping. Add a short example conversation showing the safe response in action.
 
-### 161. Small-Office Teams And Photo Location Metadata Safety
+## 161. Telemedicine Consultation Privacy (paid)
 
-When worries about photo location metadata grow with shared computers, small-office teams need trusted steps. Draft a fill-in template to share photos without revealing home locations: first remove location data before public posting, then check camera location settings monthly, at zero cost. End here: holiday photos can reveal empty homes.
+Create a checklist for online doctor consultations: verifying the platform, private room, recording consent, prescription downloads, payment links, and storing reports where family members cannot casually open them. Present the steps as a timeline covering the first day.
 
-### 162. Location Sharing Controls Habits For Video Creators
+## 162. Genetic Testing Data Questions (paid)
 
-Video creators face risks from location sharing controls posting daily. Prepare a habit review to share live location only with clear limits, with time to set time limits for family location sharing and practice to review apps holding always-on location, for first-time users. Mention that convenience can become quiet surveillance.
+List questions before sending a DNA sample to a consumer testing company. Cover data sale, law-enforcement access, relative implications, deletion rights, breach history, and whether results could affect insurance or family relationships.
 
-### 163. Video Call Privacy Safety For Donation Volunteers
+## 163. Children's Photos on Parent Accounts (paid)
 
-Blunting video call privacy fits routines for donation volunteers collecting locally. Design a fill-in template to run video calls without leaking private details around chances to check backgrounds for documents and screens and use waiting rooms for public meeting links, with private details invented. Note that meeting links can travel beyond invitees.
+Write guidance for parents posting children's school, birthday and holiday photos. Cover uniforms and location clues, audience settings, consent as children grow, resharing by relatives, and removing images on request.
 
-### 164. Invoice Fraud Habits For Parents At Home
+## 164. Sharenting and School Identity Clues (paid)
 
-Lessons on invoice fraud for my parents at home should feel friendly. Write a habit review to verify supplier payment changes before paying with room to confirm bank-detail changes through known numbers and time to pause when invoice urgency suddenly increases, for [group size] people. Warning: copied letterheads make fake invoices look routine.
+Explain how school names, bus stops, report cards and certificates in photos expose children's routines. Suggest safer crops, delayed posting, private albums, and talking with grandparents about forwarding pictures. Include a simple table separating genuine requests from fraudulent ones.
 
-### 165. Staff Access And Offboarding Safety For College Students
+## 165. Teen Social Media Account Setup (paid)
 
-Monthly checks on staff access and offboarding suit college students in a hostel. Plan a fill-in template to give staff only access their roles need with triggers to create separate logins for every person and remove access the day someone leaves, with no new tools to buy. Note that shared logins hide who changed what.
+Build a setup plan for a teenager's first social account with parents involved. Cover private defaults, follower approval, direct-message limits, location off, reporting practice, and agreed check-in conversations. Close with questions to ask before trusting any unfamiliar caller.
 
-### 166. Customer Data Handling: Calm Steps For Small Shop Owners
+## 166. Cyberbullying Response for Parents (paid)
 
-Busy days make customer data handling harder for small shop owners at billing counters. Give them a habit review to guard customer details in daily business for real life: limit customer lists to staff who need them, then avoid sending full lists through personal chats, at zero cost. Stress that customer trust is part of business value.
+Write a parent response plan for cyberbullying that supports the child first. Cover preserving messages, blocking, school involvement, platform reporting, sleep and mood monitoring, and when police or counsellors should be involved.
 
-### 167. Remote Workers And Website Admin Accounts Safety
+## 167. Gaming Voice Chat Safety (paid)
 
-Confidence around website admin accounts grows when remote workers practise on home Wi-Fi. Set a fill-in template to protect business websites from takeover with drills to update site software and plugins promptly and remove unused admin accounts and plugins, for first-time users. Remember: abandoned plugins become open doors.
+Explain voice-chat risks in multiplayer games for children and teenagers. Cover mute and block tools, personal information leaks, friend requests from adults, recording threats, and moving conversations off-platform as a red flag.
 
-### 168. Domain And Hosting Accounts Habits For Frequent Travellers
+## 168. Livestreaming From Home Safely (paid)
 
-Helping frequent travellers handle domain and hosting accounts on trips starts with listening. Offer a habit review to secure domains and hosting logins: how to lock domains against unauthorised transfers and protect registrar accounts with second factor, with private details invented. Mention that losing a domain can silence a business online.
+Create a streamer safety checklist covering address leaks, donation scams, moderator tools, delay settings, separate email accounts, and handling viewers who send malicious links or attempt account recovery. Add a rehearsal routine to run before going live each time.
 
-### 169. Billing Computers Safety For Parents Of Teenagers
+## 169. Content Creator Account Protection (paid)
 
-Parents of teenagers want billing computers explained without jargon at home evenings. Produce a fill-in template to protect shop billing computers daily in everyday words: separate billing work from casual browsing; back up accounts data away from the counter, for [group size] people. Reminder: one infected counter machine can stop billing.
+Write account protection for creators earning from video and social platforms: hardware-backed login where available, manager permissions, brand-deal email verification, copyright scam notices, and backup channels. Add a brief note on preserving evidence for a later complaint.
 
-### 170. Seller Account Protection: Calm Steps For Freelancers
+## 170. Copyright Strike Scam Emails (paid)
 
-Seller Account Protection safety matters for freelancers in a spare room. Build a habit review to protect marketplace seller accounts: review payout bank details after every alert; distrust support chats asking for codes, with no new tools to buy. Remember: payout changes deserve slow verification.
+Explain fake copyright and account-deletion notices sent to creators. Cover checking platform dashboards directly, sender domains, attachment risks, appeal deadlines, and never entering passwords through emailed links. Finish by naming official channels where readers can verify claims independently.
 
-### 171. Clinic Front-Desk Staff And WhatsApp Business Safety
+## 171. Sponsored Post Contract Scams (paid)
 
-When worries about WhatsApp business grow during patient hours, clinic front-desk staff need trusted steps. Draft a fill-in template to secure business WhatsApp numbers: first limit linked devices to trusted staff computers, then review catalogue and payment links regularly, at zero cost. End here: customers trust messages from hijacked numbers.
+Describe brand-deal scams asking creators to pay shipping, download contracts with malware, or promote gambling and crypto schemes. Cover verifying agency domains, written terms, and disclosure duties. Include a five-minute weekly habit that keeps this protection current.
 
-### 172. Backup Restore Drills Habits For School Teachers
+## 172. Freelancer Client Payment Scams (paid)
 
-School teachers face risks from backup restore drills between classes. Prepare a habit review to prove backups actually restore, with time to restore sample files on a spare device and practice to note how long recovery really takes, for first-time users. Mention that untested backups are only hopeful copies.
+Write checks for freelancers facing overpayment cheques, fake escrow sites and clients demanding gift-card purchases. Cover milestone payments, contract identity, file-sharing safety, and keeping tax records separate. End with mistakes people commonly make and how to avoid them.
 
-### 173. Malware Warning Signs Safety For Online Sellers
+## 173. Freelancer Portfolio Site Security (paid)
 
-Blunting malware warning signs fits routines for online sellers handling daily orders. Design a fill-in template to recognise possible malware without panic around chances to note new pop-ups, battery drain and redirects and use built-in protection scans from official settings, with private details invented. Note that random cleaner apps can worsen problems.
+Create a maintenance list for a freelancer portfolio and contact form: updates, spam filtering, backup copies, admin access, domain renewal, and protecting client testimonials and unpublished work. Add guidance for helping a family member who already responded.
 
-### 174. Suspicious Login Response: Calm Steps For Job Seekers
+## 174. Online Tutoring Platform Safety (paid)
 
-Small habits against suspicious login response help job seekers applying by phone. Turn them into a habit review to respond to unknown login alerts calmly: they change passwords from a clean trusted device, then they revoke sessions after changing credentials, for [group size] people. Remember: alert messages themselves can be fake.
+Explain safeguards for independent tutors teaching children online: parent-visible communication, approved payment channels, recording policies, student data storage, and verifying new enquiries that request unusual personal details. Present costs, risks and benefits plainly without exaggerating any danger.
 
-### 175. Elderly Neighbours And Data Breach Notices Safety
+## 175. Coaching Centre Student Data (paid)
 
-Data Breach Notices confusion leaves elderly neighbours unsure living alone. Clear it with a fill-in template to act sensibly after breach notifications: how to change reused passwords on affected accounts first, when to watch for phishing using breach details, with no new tools to buy. Plainly: breach emails can also be imitated.
+Write data-handling rules for a coaching centre collecting marks, phone numbers and fee records. Cover staff access, result posters with consent, messaging lists, old student deletion, and securing printed registers.
 
-### 176. Practical SMS Scams Guidance For Remote Workers
+## 176. Exam Paper Leak Claim Checks (paid)
 
-Questions about SMS scams keep coming from remote workers on home Wi-Fi. Answer with a comparison table to judge bank-style text messages safely, by urgency: distrust links inside urgent texts; check balances inside official banking apps, with Indian examples. Warn that sender names can be imitated.
+Describe verifying claims of leaked exam papers sold through chat groups. Cover official board notices, edited screenshots, payment fraud, academic consequences, and reporting sellers without buying or forwarding material. Close with official notice sources students should check before believing claims.
 
-### 177. Everyday WhatsApp Forwards Confidence For Frequent Travellers
+## 177. Scholarship Application Scams (paid)
 
-Handling WhatsApp forwards calmly is learnable for frequent travellers on trips. Shape a message draft to slow down before forwarding alarming messages: search exact phrases for official confirmation, then check dates on old viral warnings, in large print. Close with this: forwards often lose their original context.
+Create checks for scholarship offers charging processing fees or demanding bank login details. Cover official institution portals, eligibility lists, document submission routes, and confirming awards directly with the provider. Include what to do when the usual verification route fails.
 
-### 178. Protecting Parents Of Teenagers: Courier Parcel Scams Basics
+## 178. Internship Offer Verification (paid)
 
-Nobody taught parents of teenagers about courier parcel scams, yet risks arrive at home evenings. Teach them to handle parcel delivery messages safely through a comparison table: track parcels only on official courier sites; refuse small fees through message links, in one weekend sitting. Final line: fake tracking pages harvest card details.
+Write verification steps for internship offers received through social media, including company registration, mentor identity, stipend payment methods, equipment deposits, and tasks that resemble money-muling. Finish with a calm script for refusing pressure without escalating conflict.
 
-### 179. Help Freelancers Handle Electricity Bill Scams
+## 179. Money Mule Recruitment Warnings (paid)
 
-After a electricity bill scams scare, freelancers in a spare room want steadier habits. Make a message draft to verify power-bill threats without panic: immediately check dues through official utility channels, later distrust personal numbers sending disconnection warnings, with only a phone. Reassure them: urgency pushes people past simple checks.
+Explain how students and job seekers are recruited to receive and forward stolen money through their accounts. Cover legal consequences, account freezes, refusing rent-your-account offers, and reporting recruiters. Add checks suitable for someone using only a basic smartphone.
 
-### 180. Practical KYC Update Scams Guidance For Clinic Front-Desk Staff
+## 180. Renting Bank Accounts and SIM Cards (paid)
 
-For clinic front-desk staff during patient hours, KYC update scams can feel urgent. Slow it down with a comparison table to respond to KYC warnings through official routes: use bank channels already known and trusted; refuse document uploads through message links, at a calm pace. Note that copied bank logos prove nothing.
+Describe dangers of renting out bank accounts, wallets, SIM cards or identity documents for commission. Cover fraud liability, tax notices, account closure, and how to exit an arrangement already started.
 
-### 181. Everyday SIM Swap Warnings Confidence For School Teachers
+## 181. Fake Police and Court Notices (paid)
 
-Lessons on SIM swap warnings for school teachers between classes should feel friendly. Write a message draft to notice signs a SIM may be hijacked with room to act quickly when signal vanishes unexpectedly and time to protect carrier accounts with extra verification, with Indian examples. Warning: losing mobile signal can block recovery codes.
+Write guidance for messages claiming arrest warrants, court summons or parcel seizures unless fines are paid immediately. Cover verifying through official court and police channels, refusing video-call custody, and reporting on 1930.
 
-### 182. Protecting Online Sellers: Job Offer Scams Basics
+## 182. Customs Parcel Scam Pattern (paid)
 
-Monthly checks on job offer scams suit online sellers handling daily orders. Plan a comparison table to spot fake job offers early with triggers to refuse fees for interviews or training kits and verify companies through official websites independently, in large print. Note that easy money offers often target job seekers.
+Explain calls about parcels containing illegal items, passports or drugs that escalate into digital arrest demands. Cover courier verification, refusing screen sharing, involving family, and disconnecting to call official numbers.
 
-### 183. Help Job Seekers Handle Loan App Traps
+## 183. Bank Account Freeze Threat Calls (paid)
 
-Busy days make loan app traps harder for job seekers applying by phone. Give them a message draft to avoid predatory instant-loan apps for real life: check lender identity before granting contacts access, then refuse apps demanding photo gallery access, in one weekend sitting. Stress that borrowed money should never cost privacy and dignity.
+Describe callers claiming accounts will freeze over suspicious transactions and demanding transfers to safe accounts. Explain banks never move money this way, how to verify balances in the app, and reporting the number.
 
-### 184. Practical Investment Tip Scams Guidance For Elderly Neighbours
+## 184. Reserve Bank Impersonation Claims (paid)
 
-Confidence around investment tip scams grows when elderly neighbours practise living alone. Set a comparison table to question too-good investment pitches with drills to verify advisers through official regulator listings and refuse tips arriving through chat groups, with only a phone. Remember: screenshots of profits can be fabricated.
+Write a fact-check guide for messages invoking the Reserve Bank, finance ministry or bank headquarters to demand fees or data. Cover official domains, circulars, and why regulators do not collect customer PINs.
 
-### 185. Everyday Crypto Giveaway Scams Confidence For Housing-Society Volunteers
+## 185. CIBIL Score Improvement Scams (paid)
 
-Helping housing-society volunteers handle crypto giveaway scams in the society office starts with listening. Offer a message draft to ignore celebrity crypto giveaway bait: how to refuse sending coins to receive more and verify announcements on official project channels, at a calm pace. Mention that giveaway pages often copy real branding.
+Explain agents promising instant credit-score repair for fees or loan approvals despite defaults. Cover legitimate dispute routes, checking reports directly, avoiding fake documents, and recognising identity theft in the process.
 
-### 186. Protecting Restaurant Billing Staff: Charity Donation Scams Basics
+## 186. Credit Card Limit Increase Offers (paid)
 
-Restaurant billing staff want charity donation scams explained without jargon in the lunch rush. Produce a comparison table to donate after disasters without feeding impostors in everyday words: reach charities through addresses already known; check receiver names before UPI payment, with Indian examples. Reminder: emotional photos can be copied from elsewhere.
+Create checks for calls and messages offering instant card limit increases or lifetime-free upgrades. Cover verifying inside the banking app, annual-fee traps, OTP requests, and refusing card collection by couriers.
 
-### 187. Help Coaching-Centre Students Handle Tax Refund Scams
+## 187. Pre-Approved Loan Message Traps (paid)
 
-Tax Refund Scams safety matters for coaching-centre students sharing notes online. Build a message draft to handle refund messages through official tax channels: distrust refund links in texts and emails; keep PAN details away from unknown callers, in large print. Remember: refunds never need secret codes.
+Describe pre-approved loan messages that harvest documents and charge disbursal fees. Cover lender registration, total cost disclosure, salary-account verification, and never paying to unlock a sanctioned loan. End by separating immediate actions from longer-term prevention habits clearly.
 
-### 188. Practical Travel Booking Scams Guidance For Family Sharing A Tablet
+## 188. Insurance Policy Renewal Scams (paid)
 
-When worries about travel booking scams grow around one shared tablet, family members need trusted steps. Draft a comparison table to book trips without fake agent traps: first verify hotel details through official property channels, then refuse full payment to personal accounts, in one weekend sitting. End here: copied hotel photos make fake listings look real.
+Write verification steps for motor and health insurance renewal calls with changed payment links. Cover insurer apps, policy numbers, agent identity, premium receipts, and checking coverage after payment. Include a note about involving trusted family before large payments.
 
-### 189. Everyday Rental Deposit Scams Confidence For New Smartphone Users
+## 189. Fake Insurance Claim Helpers (paid)
 
-New smartphone users face risks from rental deposit scams in month one online. Prepare a message draft to rent homes without deposit fraud, with time to visit properties or verify owners carefully and practice to refuse token payments under time pressure, with only a phone. Mention that attractive rents can hide copied listings.
+Explain fraudsters posing as claim assistants after accidents or hospitalisation. Cover insurer claim numbers, document sharing limits, garage and hospital verification, and refusing cash settlements outside official channels. Make every recommendation possible without buying new software or devices.
 
-### 190. Protecting Small-Office Teams: Matrimonial Profile Scams Basics
+## 190. Pension and Provident Fund Scams (paid)
 
-Blunting matrimonial profile scams fits routines for small-office teams with shared computers. Design a comparison table to spot money traps in matrimonial chats around chances to delay financial help until identities are verified and watch for emergencies arriving too quickly, at a calm pace. Note that affection can be scripted by impostors.
+Describe calls offering PF withdrawals, pension arrears or account updates for a fee. Cover official EPFO and pension portals, UAN login protection, nominee updates, and refusing remote-access help. Close with red flags that should trigger reporting to authorities.
 
-### 191. Help Video Creators Handle Scholarship And Exam Scams
+## 191. Share Demat Account Dormancy Risks (paid)
 
-Small habits against scholarship and exam scams help video creators posting daily. Turn them into a message draft to verify scholarship and exam offers safely: they use official institution websites for applications, then they refuse fees sent to personal accounts, with Indian examples. Remember: fake deadlines push students into quick payments.
+Write a review routine for old demat and mutual-fund accounts with outdated emails and nominees. Cover statements, pledged shares, debit alerts, closing unused accounts, and protecting PAN-linked logins. Add a worked example using invented names, amounts and dates.
 
-### 192. Practical Cyber Fraud Reporting Guidance For Donation Volunteers
+## 192. Mutual Fund Distributor Verification (paid)
 
-Cyber Fraud Reporting confusion leaves donation volunteers unsure collecting locally. Clear it with a comparison table to report cyber fraud through official Indian channels: how to call 1930 promptly after money loss, when to file on the official cybercrime portal, in large print. Plainly: screenshots and transaction references strengthen reports.
+Create checks before investing through an adviser or distributor met online. Cover registration numbers, payment only to fund houses, portfolio statement access, and refusing guaranteed-return presentations. Add a document checklist to request before investing any money.
 
-### 193. Help Parents At Home Handle Deepfake Video Calls
+## 193. Chit Fund and Committee Scams (paid)
 
-Busy days make deepfake video calls harder for my parents at home. Give them a message draft to verify surprising video calls from bosses or relatives for real life: ask questions only the real person knows, then confirm payment requests through another channel, in one weekend sitting. Stress that seeing a face is no longer proof.
+Explain risks in informal chit funds and online savings committees promoted through groups. Cover organiser identity, written records, default handling, legal registration, and avoiding borrowing to join multiple schemes. Include accessibility tips for readers with low vision or hearing.
 
-### 194. Practical Romance Scams Guidance For College Students
+## 194. MLM Recruitment and Inventory Traps (paid)
 
-Confidence around romance scams grows when college students practise in a hostel. Set a comparison table to notice money requests inside online relationships with drills to keep financial boundaries with people never met and tell a trusted friend about escalating requests, with only a phone. Remember: secrecy requests protect the impostor.
+Describe multi-level marketing pitches targeting homemakers and students with income screenshots. Cover inventory costs, refund policies, earnings disclosures, pressure tactics, and protecting contacts from recruitment spam. End with a reminder to keep records until disputes fully close.
 
-### 195. Everyday Browser Extensions Confidence For Small Shop Owners
+## 195. Franchise Opportunity Frauds (paid)
 
-Helping small shop owners handle browser extensions at billing counters starts with listening. Offer a message draft to keep browser add-ons trustworthy: how to remove extensions nobody remembers installing and limit extensions that read every page, at a calm pace. Mention that useful tools can change owners and behaviour.
+Write due-diligence questions for low-investment franchise offers advertised online. Cover company registration, existing outlet visits, agreement review, territory claims, and paying only through documented business accounts. Present the advice in order of impact, highest protection first.
 
-### 196. Protecting Remote Workers: Download Sources Basics
+## 196. Distributorship Advance Payment Scams (paid)
 
-Remote workers want download sources explained without jargon on home Wi-Fi. Produce a comparison table to choose safe places to download software in everyday words: prefer official maker or app-store listings; distrust unofficial free-copy download pages, with Indian examples. Reminder: free copies can carry hidden malware.
+Explain fake distributorship offers for popular brands demanding security deposits. Cover verifying through brand headquarters, warehouse visits, GST details, sample orders, and refusing personal-account transfers. Add a section for readers who share devices with other people.
 
-### 197. Help Frequent Travellers Handle Email Attachments
+## 197. Wholesale Supplier Verification Online (paid)
 
-Email Attachments safety matters for frequent travellers on trips. Build a message draft to open attachments without inviting malware: confirm unexpected invoices through another channel; distrust documents demanding macros be enabled, in large print. Remember: familiar sender names can be spoofed.
+Create checks for buying stock from new online wholesalers: business registration, video calls from premises, references, staged payments, transport documents, and recognising copied catalogue photos. Close by explaining when professional or police help becomes necessary.
 
-### 198. Practical USB Drives Guidance For Parents Of Teenagers
+## 198. Export Order and Buyer Scams (paid)
 
-When worries about USB drives grow at home evenings, parents of teenagers need trusted steps. Draft a comparison table to handle found or shared USB drives safely: first scan shared drives with updated protection, then keep personal backups away from unknown computers, in one weekend sitting. End here: a free drive can carry harmful files.
+Describe export enquiries with overpayments, fake inspection fees and altered shipping documents. Cover buyer verification, bank confirmation of funds, freight forwarder checks, and protecting company email accounts. End with a one-page checklist a beginner can follow unaided.
 
-### 199. Everyday Public Charging Ports Confidence For Freelancers
+## 199. Import Customs Clearance Frauds (paid)
 
-Freelancers face risks from public charging ports in a spare room. Prepare a message draft to charge phones safely while travelling, with time to prefer personal chargers and power banks and practice to choose charge-only options when prompts appear, with only a phone. Mention that unknown ports deserve caution like unknown networks.
+Write guidance for importers facing fake customs duty demands and clearing-agent impersonation. Cover official challans, broker credentials, shipment references, and verifying bank details before large transfers. Finish with warning signs arranged from earliest to most serious.
 
-### 200. Protecting Clinic Front-Desk Staff: Bluetooth And Nearby Sharing Basics
+## 200. Tender and Government Contract Scams (paid)
 
-Blunting Bluetooth and nearby sharing fits routines for clinic front-desk staff during patient hours. Design a comparison table to control wireless sharing around strangers around chances to turn off discoverability when not needed and decline unexpected pairing or file requests, at a calm pace. Note that convenience settings can stay open too long.
+Explain fake tender notices and consultants guaranteeing government contracts for registration fees. Cover official procurement portals, earnest-money payment routes, digital signature safety, and verifying award letters. Add a short example conversation showing the safe response in action.
 
-### 201. Help School Teachers Handle Smart Cameras And TVs
+## 201. Digital Signature Certificate Safety (paid)
 
-Small habits against smart cameras and tvs help school teachers between classes. Turn them into a message draft to protect connected cameras and televisions: they change default device account passwords, then they review who can view camera feeds, with Indian examples. Remember: indoor devices deserve account-level care.
+Describe protecting a digital signature token used for tenders and tax filings. Cover PIN secrecy, custody logs, revocation after staff changes, expiry renewals, and never lending the token to consultants.
 
-### 202. Practical Guest Wi-Fi Separation Guidance For Online Sellers
+## 202. GST Notice and Refund Phishing (paid)
 
-Guest Wi-Fi Separation confusion leaves online sellers unsure handling daily orders. Clear it with a comparison table to separate visitors from home devices: how to enable guest networks for visitors and gadgets, when to keep router settings away from guests, in large print. Plainly: shared passwords spread beyond intended guests.
+Write checks for GST notices, refund approvals and registration cancellation messages. Cover logging into the official portal directly, consultant access limits, bank-detail changes, and preserving notice references. Present the steps as a timeline covering the first day.
 
-### 203. Everyday VPN Choices Confidence For Job Seekers
+## 203. Business Registration Certificate Scams (paid)
 
-Safer choices around VPN choices begin applying by phone for job seekers. Compare options in a message draft to decide when a VPN actually helps: chances to compare privacy claims against real needs versus avoid free VPNs with unclear business models, in one weekend sitting. Flag this: a VPN shifts trust rather than removing it.
+Explain lookalike services charging for free or cheap registrations such as Udyam and FSSAI. Cover official portals, fee receipts, certificate verification, and refusing agents who retain login passwords. Include a simple table separating genuine requests from fraudulent ones.
 
-### 204. Protecting Elderly Neighbours: Passkeys Basics
+## 204. Trademark Filing Impersonation (paid)
 
-Elderly neighbours deserve confidence with passkeys living alone. Coach them to move suitable accounts to passkey sign-in using a comparison table: first test passkeys on a second device, next keep recovery options until sign-in works everywhere, with only a phone. Remind them: deleting old methods too early causes lockouts.
+Describe invoices and calls impersonating trademark offices or attorneys demanding urgent fees. Cover application status checks, attorney engagement letters, official payment receipts, and calendar reminders for genuine deadlines. Close with questions to ask before trusting any unfamiliar caller.
 
-### 205. Help Housing-Society Volunteers Handle Recovery Codes
+## 205. Patent and Invention Promotion Scams (paid)
 
-Recovery Codes myths leave housing-society volunteers exposed in the society office. Bust the biggest in a message draft to store backup codes for locked-out days: keep printed codes away from devices; regenerate codes after sharing or losing them, at a calm pace. Finish here: screenshots in cloud albums are weak storage.
+Write warnings for inventors approached by firms promising patents and buyers for large upfront fees. Cover prior-art searches, written deliverables, prototype disclosure limits, and independent legal advice. Include questions to ask before disclosing an invention to anyone.
 
-### 206. Practical Login Alerts And Sessions Guidance For Restaurant Billing Staff
+## 206. Incident Diary After a Scam (paid)
 
-Restaurant billing staff asked for help with login alerts and sessions in the lunch rush. Respond with a comparison table to review active sessions and login alerts: they sign out devices nobody recognises before they check alert settings on email and banking, with Indian examples. Add that old sessions can outlive password changes.
+Create a template for recording a fraud incident while details are fresh: timeline, numbers, account references, screenshots, bank complaint identifiers, 1930 call details and cybercrime.gov.in acknowledgement for follow-up. Add a brief note on preserving evidence for a later complaint.
 
-### 207. Everyday Third-Party App Access Confidence For Coaching-Centre Students
+## 207. Bank Dispute Letter That Works (paid)
 
-Third-Party App Access choices affect money and peace of mind for coaching-centre students sharing notes online. Guide them to prune apps connected to main accounts in a message draft: revoke access for services no longer used; review what data each connection can see, in large print. Highlight: forgotten connections keep quiet access.
+Draft a concise bank dispute letter for an unauthorised transaction, with placeholders described in words rather than brackets. Include transaction details, discovery time, police complaint reference, requested freeze and written acknowledgement.
 
-### 208. Protecting Family Sharing A Tablet: Old Account Closure Basics
+## 208. Following Up a Cybercrime Complaint (paid)
 
-Old Account Closure examples reach family members around one shared tablet in real life monthly. Use them in a comparison table to close forgotten accounts safely: search inboxes for old signup messages, then download needed records before closing accounts, in one weekend sitting. Warn that dormant accounts still hold personal data.
+Write a follow-up routine after filing on cybercrime.gov.in: saving acknowledgement, visiting the local police station when advised, supplying bank statements, tracking status, and escalating politely with documents organised. Finish by naming official channels where readers can verify claims independently.
 
-### 209. Help New Smartphone Users Handle Cloud Drive Sharing
+## 209. Evidence Folder Organisation (paid)
 
-Steady practice with cloud drive sharing protects new smartphone users in month one online. Arrange a message draft to share files without exposing whole folders around moments to set view-only access for sensitive documents and expire links after the need ends, with only a phone. Warning: anyone-with-link settings travel further than intended.
+Design folders for scam evidence across phone and computer: originals, screenshots, statements, correspondence and complaint copies. Cover naming by date, backing up the folder, and never editing original files. Include a five-minute weekly habit that keeps this protection current.
 
-### 210. Practical Document Sharing Guidance For Small-Office Teams
+## 210. Helping a Parent After Fraud (paid)
 
-Protecting small-office teams with shared computers against document sharing starts with calm habits. Create a comparison table to share identity documents with less exposure: mask copies where official guidance allows; send documents through channels already verified, at a calm pace. Note that full document images can be reused by impostors.
+Write a supportive plan for adult children helping a parent who lost money to scammers. Cover bank and 1930 calls together, changing passwords, removing remote-access apps, and avoiding blame while rebuilding confidence.
 
-### 211. Everyday Photo Location Metadata Confidence For Video Creators
+## 211. Helping a Friend Who Is Ashamed (paid)
 
-Questions about photo location metadata keep coming from video creators posting daily. Answer with a message draft to share photos without revealing home locations, by urgency: remove location data before public posting; check camera location settings monthly, with Indian examples. Warn that holiday photos can reveal empty homes.
+Create conversation guidance for supporting a friend targeted by romance, investment or sextortion scams. Cover listening without judgement, stopping further payments, preserving evidence, reporting options, and involving trusted family. End with mistakes people commonly make and how to avoid them.
 
-### 212. Protecting Donation Volunteers: Location Sharing Controls Basics
+## 212. Workplace Incident Reporting Culture (paid)
 
-Handling location sharing controls calmly is learnable for donation volunteers collecting locally. Shape a comparison table to share live location only with clear limits: set time limits for family location sharing, then review apps holding always-on location, in large print. Close with this: convenience can become quiet surveillance.
+Outline how a small company encourages staff to report clicked links and suspicious transfers quickly. Cover no-blame first response, isolating devices, resetting passwords, informing banks, and learning reviews after incidents.
 
-### 213. Everyday Video Call Privacy Confidence For Parents At Home
+## 213. Suspected Malware on a Laptop (paid)
 
-Safer choices around video call privacy begin at home for my parents. Compare options in a message draft to run video calls without leaking private details: chances to check backgrounds for documents and screens versus use waiting rooms for public meeting links, in one weekend sitting. Flag this: meeting links can travel beyond invitees.
+Give first steps when a laptop shows pop-ups, unknown programs, browser redirects or files changing extensions. Cover disconnecting from networks, preserving work, reputable scanning, password changes from another device, and professional help thresholds.
 
-### 214. Protecting College Students: Invoice Fraud Basics
+## 214. Phone Behaving Strangely After an App (paid)
 
-College students deserve confidence with invoice fraud in a hostel. Coach them to verify supplier payment changes before paying using a comparison table: first confirm bank-detail changes through known numbers, next pause when invoice urgency suddenly increases, with only a phone. Remind them: copied letterheads make fake invoices look routine.
+Write diagnostic steps for battery drain, heating, unknown apps and data spikes after installing something new. Cover safe mode, permission review, uninstalling recent apps, account alerts, and factory-reset backup precautions.
 
-### 215. Help Small Shop Owners Handle Staff Access And Offboarding
+## 215. Factory Reset Without Losing Everything (paid)
 
-Staff Access And Offboarding myths leave small shop owners exposed at billing counters. Bust the biggest in a message draft to give staff only access their roles need: create separate logins for every person; remove access the day someone leaves, at a calm pace. Finish here: shared logins hide who changed what.
+Create a pre-reset checklist covering photos, chats, authenticator codes, banking app reactivation, eSIM handling, document downloads and account passwords. Explain testing backups before erasing a phone for repair or resale.
 
-### 216. Practical Customer Data Handling Guidance For Remote Workers
+## 216. Selling an Old Phone Safely (paid)
 
-Remote workers asked for help with customer data handling on home Wi-Fi. Respond with a comparison table to guard customer details in daily business: they limit customer lists to staff who need them before they avoid sending full lists through personal chats, with Indian examples. Add that customer trust is part of business value.
+Guide preparing a phone for resale: signing out of accounts, removing SIM and memory cards, factory reset, deregistering messaging, wiping paired watches, and keeping proof of sale with buyer details.
 
-### 217. Everyday Website Admin Accounts Confidence For Frequent Travellers
+## 217. Buying a Refurbished Phone Checks (paid)
 
-Website Admin Accounts choices affect money and peace of mind for frequent travellers on trips. Guide them to protect business websites from takeover in a message draft: update site software and plugins promptly; remove unused admin accounts and plugins, in large print. Highlight: abandoned plugins become open doors.
+List security checks for a refurbished phone: activation locks, IMEI verification, battery and parts history, account removal by seller, software updates remaining, and resetting in front of the buyer. Add guidance for helping a family member who already responded.
 
-### 218. Protecting Parents Of Teenagers: Domain And Hosting Accounts Basics
+## 218. Repair Shop Data Protection (paid)
 
-Domain And Hosting Accounts examples reach parents of teenagers at home evenings in real life monthly. Use them in a comparison table to secure domains and hosting logins: lock domains against unauthorised transfers, then protect registrar accounts with second factor, in one weekend sitting. Warn that losing a domain can silence a business online.
+Write steps before handing a phone or laptop for repair: backups, removing sensitive apps or using repair mode, screen-lock sharing limits, component tracking, and checking accounts after collection. Present costs, risks and benefits plainly without exaggerating any danger.
 
-### 219. Help Freelancers Handle Billing Computers
+## 219. Warranty and Service Centre Scams (paid)
 
-Steady practice with billing computers protects freelancers in a spare room. Arrange a message draft to protect shop billing computers daily around moments to separate billing work from casual browsing and back up accounts data away from the counter, with only a phone. Warning: one infected counter machine can stop billing.
+Explain fake authorised service centres found through search ads that charge inspection fees and swap parts. Cover manufacturer support pages, job-sheet details, part serial numbers, and payment receipts. Close with a printable summary small enough for a wallet card.
 
-### 220. Practical Seller Account Protection Guidance For Clinic Front-Desk Staff
+## 220. Software Licence Key Scams (paid)
 
-Protecting clinic front-desk staff during patient hours against seller account protection starts with calm habits. Create a comparison table to protect marketplace seller accounts: review payout bank details after every alert; distrust support chats asking for codes, at a calm pace. Note that payout changes deserve slow verification.
+Describe cheap licence keys for office suites, antivirus and design tools sold through chat groups. Cover deactivation, malware installers, account bans, and legitimate student or family plans. Include what to do when the usual verification route fails.
 
-### 221. Everyday WhatsApp Business Confidence For School Teachers
+## 221. Antivirus Renewal Phishing (paid)
 
-Questions about WhatsApp business keep coming from school teachers between classes. Answer with a message draft to secure business WhatsApp numbers, by urgency: limit linked devices to trusted staff computers; review catalogue and payment links regularly, with Indian examples. Warn that customers trust messages from hijacked numbers.
+Write guidance for antivirus expiry pop-ups and emails demanding immediate renewal through unfamiliar sites. Cover checking the installed product dashboard, auto-renewal settings, duplicate subscriptions, and removing fake security apps. Finish with a calm script for refusing pressure without escalating conflict.
 
-### 222. Protecting Online Sellers: Backup Restore Drills Basics
+## 222. Fake Security Apps in Stores (paid)
 
-Handling backup restore drills calmly is learnable for online sellers handling daily orders. Shape a comparison table to prove backups actually restore: restore sample files on a spare device, then note how long recovery really takes, in large print. Close with this: untested backups are only hopeful copies.
+Explain spotting fake antivirus, cleaner and VPN apps with inflated reviews and excessive permissions. Cover developer history, subscription traps, accessibility requests, and using built-in device protection features. Add checks suitable for someone using only a basic smartphone.
 
-### 223. Help Job Seekers Handle Malware Warning Signs
+## 223. VPN Claims and Realistic Use (paid)
 
-Nobody taught job seekers about malware warning signs, yet risks arrive applying by phone. Teach them to recognise possible malware without panic through a message draft: note new pop-ups, battery drain and redirects; use built-in protection scans from official settings, in one weekend sitting. Final line: random cleaner apps can worsen problems.
+Explain what a VPN does and does not protect, especially on public Wi-Fi and while travelling. Cover provider trust, free VPN data risks, banking app conflicts, and legal or workplace restrictions.
 
-### 224. Practical Suspicious Login Response Guidance For Elderly Neighbours
+## 224. Tor and Privacy Tool Misconceptions (paid)
 
-After a suspicious login response scare, elderly neighbours living alone want steadier habits. Make a comparison table to respond to unknown login alerts calmly: immediately change passwords from a clean trusted device, later revoke sessions after changing credentials, with only a phone. Reassure them: alert messages themselves can be fake.
+Write a balanced explainer on privacy browsers and anonymity tools for journalists and researchers. Cover operational mistakes, malicious downloads, account login linkage, and when professional security advice is needed. End by separating immediate actions from longer-term prevention habits clearly.
 
-### 225. Everyday Data Breach Notices Confidence For Housing-Society Volunteers
+## 225. Metadata in Photos and PDFs (paid)
 
-For housing-society volunteers in the society office, data breach notices can feel urgent. Slow it down with a message draft to act sensibly after breach notifications: change reused passwords on affected accounts first; watch for phishing using breach details, at a calm pace. Note that breach emails can also be imitated.
+Explain hidden metadata in photos and documents, including location, device, author and edit history. Show removing it before sharing publicly, while preserving originals privately for evidence or copyright needs. Include a note about involving trusted family before large payments.
 
-### 226. Frequent Travellers And SMS Scams Safety
+## 226. Location History Review (paid)
 
-Frequent travellers face risks from SMS scams on trips. Prepare a tips sheet to judge bank-style text messages safely, with time to distrust links inside urgent texts and practice to check balances inside official banking apps, in under 20 minutes. Mention that sender names can be imitated.
+Guide reviewing location history across phone, maps, photos and social apps. Cover pausing collection, deleting sensitive periods, app-level precision settings, and family sharing differences. Make every recommendation possible without buying new software or devices.
 
-### 227. WhatsApp Forwards Habits For Parents Of Teenagers
+## 227. Ad Tracking and Personalised Prices (paid)
 
-Blunting WhatsApp forwards fits routines for parents of teenagers at home evenings. Design a plain-English guide to slow down before forwarding alarming messages around chances to search exact phrases for official confirmation and check dates on old viral warnings, in simple English. Note that forwards often lose their original context.
+Explain advertising identifiers, cross-app tracking prompts and cookie choices in plain language. Cover resetting identifiers, limiting ad personalisation, browser privacy settings, and realistic expectations about price differences. Close with red flags that should trigger reporting to authorities.
 
-### 228. Courier Parcel Scams Safety For Freelancers
+## 228. Data Broker Removal Requests (paid)
 
-Small habits against courier parcel scams help freelancers in a spare room. Turn them into a tips sheet to handle parcel delivery messages safely: they track parcels only on official courier sites, then they refuse small fees through message links, with a paper backup option. Remember: fake tracking pages harvest card details.
+Write a realistic plan for reducing personal data held by people-search and marketing brokers. Cover finding listings, opt-out forms, avoiding paid removal scams, and prioritising address and phone exposure. Add a worked example using invented names, amounts and dates.
 
-### 229. Electricity Bill Scams: Calm Steps For Clinic Front-Desk Staff
+## 229. Search Results Showing Personal Data (paid)
 
-Electricity Bill Scams confusion leaves clinic front-desk staff unsure during patient hours. Clear it with a plain-English guide to verify power-bill threats without panic: how to check dues through official utility channels, when to distrust personal numbers sending disconnection warnings, in 15-minute daily steps. Plainly: urgency pushes people past simple checks.
+Describe removing phone numbers, addresses and identity details from search results and websites. Cover contacting site owners, search-engine removal forms, documenting requests, and securing the original source account. Finish with a short quiz readers can use to test understanding.
 
-### 230. School Teachers And KYC Update Scams Safety
+## 230. Old Accounts Cleanup Weekend (paid)
 
-Safer choices around KYC update scams begin between classes for school teachers. Compare options in a tips sheet to respond to KYC warnings through official routes: chances to use bank channels already known and trusted versus refuse document uploads through message links, with poor internet access. Flag this: copied bank logos prove nothing.
+Create a weekend plan for finding and closing old shopping, forum, travel and gaming accounts. Cover password-manager search, email archive clues, data downloads, deletion confirmations, and updating recovery details on keepers.
 
-### 231. SIM Swap Warnings Habits For Online Sellers
+## 231. Email Inbox as a Security Risk (paid)
 
-Online sellers deserve confidence with SIM swap warnings handling daily orders. Coach them to notice signs a SIM may be hijacked using a plain-English guide: first act quickly when signal vanishes unexpectedly, next protect carrier accounts with extra verification, in under 20 minutes. Remind them: losing mobile signal can block recovery codes.
+Explain why a decade of email is a goldmine for attackers: password resets, statements, identity scans and travel plans. Cover archiving sensitive mail, labels, search habits, and stronger account protection.
 
-### 232. Job Offer Scams Safety For Job Seekers
+## 232. Calendar Invitation Scams (paid)
 
-Job Offer Scams myths leave job seekers exposed applying by phone. Bust the biggest in a tips sheet to spot fake job offers early: refuse fees for interviews or training kits; verify companies through official websites independently, in simple English. Finish here: easy money offers often target job seekers.
+Write guidance for unexpected calendar invites containing prize, invoice or meeting links. Cover declining without opening attachments, checking organiser domains, disabling automatic invitations, and warning colleagues about repeated events. Include accessibility tips for readers with low vision or hearing.
 
-### 233. Loan App Traps: Calm Steps For Elderly Neighbours
+## 233. Shared Drive Link Permissions (paid)
 
-Elderly neighbours asked for help with loan app traps living alone. Respond with a plain-English guide to avoid predatory instant-loan apps: they check lender identity before granting contacts access before they refuse apps demanding photo gallery access, with a paper backup option. Add that borrowed money should never cost privacy and dignity.
+Create a review routine for shared cloud folders and documents in a family or team. Cover anyone-with-link settings, editor access, external guests, download restrictions, and ownership when staff leave. End with a reminder to keep records until disputes fully close.
 
-### 234. Housing-Society Volunteers And Investment Tip Scams Safety
+## 234. Document Collaboration Version Risks (paid)
 
-Investment Tip Scams choices affect money and peace of mind for housing-society volunteers in the society office. Guide them to question too-good investment pitches in a tips sheet: verify advisers through official regulator listings; refuse tips arriving through chat groups, in 15-minute daily steps. Highlight: screenshots of profits can be fabricated.
+Explain risks when many people edit financial or legal documents online. Cover suggesting mode, version history, comment resolution, final PDF copies, and removing access after a project ends. Present the advice in order of impact, highest protection first.
 
-### 235. Crypto Giveaway Scams Habits For Restaurant Billing Staff
+## 235. E-Signature Request Verification (paid)
 
-Crypto Giveaway Scams examples reach restaurant billing staff in the lunch rush in real life monthly. Use them in a plain-English guide to ignore celebrity crypto giveaway bait: refuse sending coins to receive more, then verify announcements on official project channels, with poor internet access. Warn that giveaway pages often copy real branding.
+Write checks for unexpected e-signature requests involving loans, employment or property. Cover sender verification, reading every page, download copies, refusing blank documents, and confirming through known contacts. Add a section for readers who share devices with other people.
 
-### 236. Charity Donation Scams Safety For Coaching-Centre Students
+## 236. QR Code on Printed Posters (paid)
 
-Steady practice with charity donation scams protects coaching-centre students sharing notes online. Arrange a tips sheet to donate after disasters without feeding impostors around moments to reach charities through addresses already known and check receiver names before UPI payment, in under 20 minutes. Warning: emotional photos can be copied from elsewhere.
+Describe tampered QR stickers on shop counters, parking boards and donation posters. Cover comparing printed names, checking payee details after scanning, reporting altered codes, and offering alternative payment methods. Close by explaining when professional or police help becomes necessary.
 
-### 237. Tax Refund Scams: Calm Steps For Family Sharing A Tablet
+## 237. Contactless Menu and Feedback Scams (paid)
 
-Protecting family members around one shared tablet against tax refund scams starts with calm habits. Create a plain-English guide to handle refund messages through official tax channels: distrust refund links in texts and emails; keep PAN details away from unknown callers, in simple English. Note that refunds never need secret codes.
+Explain feedback forms after purchases that harvest card details or install apps for rewards. Cover official receipt links, survey impersonation, permission requests, and refusing payment for supposed cashback. End with a one-page checklist a beginner can follow unaided.
 
-### 238. New Smartphone Users And Travel Booking Scams Safety
+## 238. Loyalty Points Expiry Scams (paid)
 
-Questions about travel booking scams keep coming from new smartphone users in month one online. Answer with a tips sheet to book trips without fake agent traps, by urgency: verify hotel details through official property channels; refuse full payment to personal accounts, with a paper backup option. Warn that copied hotel photos make fake listings look real.
+Write guidance for messages claiming reward points expire today unless redeemed through a link. Cover checking balances in official apps, sender domains, small redemption fees, and account takeover signs. Finish with warning signs arranged from earliest to most serious.
 
-### 239. Rental Deposit Scams Habits For Small-Office Teams
+## 239. Airline Miles Theft Prevention (paid)
 
-Handling rental deposit scams calmly is learnable for small-office teams with shared computers. Shape a plain-English guide to rent homes without deposit fraud: visit properties or verify owners carefully, then refuse token payments under time pressure, in 15-minute daily steps. Close with this: attractive rents can hide copied listings.
+Create protection steps for frequent-flyer accounts holding valuable miles. Cover unique passwords, login alerts, booking notifications, family pooling rules, and reporting unauthorised redemptions quickly. Add a monthly statement check for unexpected mile redemptions or transfers.
 
-### 240. Matrimonial Profile Scams Safety For Video Creators
+## 240. Hotel Loyalty and Timeshare Scams (paid)
 
-Nobody taught video creators about matrimonial profile scams, yet risks arrive posting daily. Teach them to spot money traps in matrimonial chats through a tips sheet: delay financial help until identities are verified; watch for emergencies arriving too quickly, with poor internet access. Final line: affection can be scripted by impostors.
+Describe timeshare resale and hotel membership offers demanding maintenance or transfer fees. Cover contract review, cooling-off rights, verifying buyers, and refusing payments to personal accounts. Present the steps as a timeline covering the first day.
 
-### 241. Scholarship And Exam Scams: Calm Steps For Donation Volunteers
+## 241. Car Insurance Telematics Privacy (paid)
 
-After a scholarship and exam scams scare, donation volunteers collecting locally want steadier habits. Make a plain-English guide to verify scholarship and exam offers safely: immediately use official institution websites for applications, later refuse fees sent to personal accounts, in under 20 minutes. Reassure them: fake deadlines push students into quick payments.
+Explain data collected by usage-based car insurance apps and dongles. Cover location retention, driving-score disputes, family drivers, selling the vehicle, and opting out consequences. Include a simple table separating genuine requests from fraudulent ones.
 
-### 242. Cyber Fraud Reporting Safety For Parents At Home
+## 242. Smart Meter and Utility App Data (paid)
 
-Cyber Fraud Reporting myths leave my parents exposed at home. Bust the biggest in a tips sheet to report cyber fraud through official Indian channels: call 1930 promptly after money loss; file on the official cybercrime portal, in simple English. Finish here: screenshots and transaction references strengthen reports.
+Write questions about smart electricity meter data, billing apps and household usage patterns. Cover account access, tenant changes, data sharing, and recognising fake disconnection or meter-upgrade calls. Close with questions to ask before trusting any unfamiliar caller.
 
-### 243. Deepfake Video Calls: Calm Steps For College Students
+## 243. Water and Gas Bill Payment Scams (paid)
 
-College students asked for help with deepfake video calls in a hostel. Respond with a plain-English guide to verify surprising video calls from bosses or relatives: they ask questions only the real person knows before they confirm payment requests through another channel, with a paper backup option. Add that seeing a face is no longer proof.
+Explain fake utility payment links for water, gas and broadband services. Cover official apps, consumer numbers, autopay mandates, and verifying field staff identity before allowing meter access. Make the language suitable for reading aloud to elderly relatives.
 
-### 244. Small Shop Owners And Romance Scams Safety
+## 244. Broadband Installation Fraud (paid)
 
-Romance Scams choices affect money and peace of mind for small shop owners at billing counters. Guide them to notice money requests inside online relationships in a tips sheet: keep financial boundaries with people never met; tell a trusted friend about escalating requests, in 15-minute daily steps. Highlight: secrecy requests protect the impostor.
+Describe fake broadband offers collecting installation fees through social media agents. Cover provider verification, serviceability checks, written receipts, router ownership, and protecting the home network after installation. Add a brief note on preserving evidence for a later complaint.
 
-### 245. Browser Extensions Habits For Remote Workers
+## 245. DTH and Streaming Recharge Scams (paid)
 
-Browser Extensions examples reach remote workers on home Wi-Fi in real life monthly. Use them in a plain-English guide to keep browser add-ons trustworthy: remove extensions nobody remembers installing, then limit extensions that read every page, with poor internet access. Warn that useful tools can change owners and behaviour.
+Write checks for discounted recharge offers for television and streaming services. Cover official account balances, reseller risks, credential sharing, and payment reversals when packs never activate. Finish by naming official channels where readers can verify claims independently.
 
-### 246. Download Sources Safety For Frequent Travellers
+## 246. Mobile Recharge and Plan Scams (paid)
 
-Steady practice with download sources protects frequent travellers on trips. Arrange a tips sheet to choose safe places to download software around moments to prefer official maker or app-store listings and distrust unofficial free-copy download pages, in under 20 minutes. Warning: free copies can carry hidden malware.
+Explain fake recharge cashback and special-plan messages asking for UPI payments or codes. Cover operator apps, plan validity checks, porting fraud warnings, and refusing SIM upgrade requests from strangers. Include a five-minute weekly habit that keeps this protection current.
 
-### 247. Email Attachments: Calm Steps For Parents Of Teenagers
+## 247. Porting and SIM Upgrade Fraud (paid)
 
-Protecting parents of teenagers at home evenings against email attachments starts with calm habits. Create a plain-English guide to open attachments without inviting malware: confirm unexpected invoices through another channel; distrust documents demanding macros be enabled, in simple English. Note that familiar sender names can be spoofed.
+Describe fraudsters convincing users to send porting codes or accept new SIMs. Cover UPC secrecy, operator store verification, sudden signal loss, and immediate bank alerts if a swap is suspected.
 
-### 248. Freelancers And USB Drives Safety
+## 248. Call Forwarding Code Tricks (paid)
 
-Questions about USB drives keep coming from freelancers in a spare room. Answer with a tips sheet to handle found or shared USB drives safely, by urgency: scan shared drives with updated protection; keep personal backups away from unknown computers, with a paper backup option. Warn that a free drive can carry harmful files.
+Explain call-forwarding activation codes used by scammers to intercept bank and verification calls. Cover checking forwarding status with the operator, refusing dialling codes from strangers, and reviewing missed-call patterns. End with mistakes people commonly make and how to avoid them.
 
-### 249. Public Charging Ports Habits For Clinic Front-Desk Staff
+## 249. Missed Call and Callback Scams (paid)
 
-Handling public charging ports calmly is learnable for clinic front-desk staff during patient hours. Shape a plain-English guide to charge phones safely while travelling: prefer personal chargers and power banks, then choose charge-only options when prompts appear, in 15-minute daily steps. Close with this: unknown ports deserve caution like unknown networks.
+Write guidance for international missed calls, premium-rate callbacks and one-ring scams. Cover blocking ranges, operator billing checks, warning children, and verifying family emergencies through known numbers. Add guidance for helping a family member who already responded.
 
-### 250. Bluetooth And Nearby Sharing Safety For School Teachers
+## 250. Unknown Number Identification Apps (paid)
 
-Nobody taught school teachers about Bluetooth and nearby sharing, yet risks arrive between classes. Teach them to control wireless sharing around strangers through a tips sheet: turn off discoverability when not needed; decline unexpected pairing or file requests, with poor internet access. Final line: convenience settings can stay open too long.
+Explain benefits and privacy costs of caller-identification apps that upload contacts. Cover permission choices, crowd-sourced labels, business listings, and alternatives built into phones and telecom services. Present costs, risks and benefits plainly without exaggerating any danger.
 
-### 251. Smart Cameras And TVs: Calm Steps For Online Sellers
+## 251. Spam Call Blocking Without Missing Banks (paid)
 
-After a smart cameras and tvs scare, online sellers handling daily orders want steadier habits. Make a plain-English guide to protect connected cameras and televisions: immediately change default device account passwords, later review who can view camera feeds, in under 20 minutes. Reassure them: indoor devices deserve account-level care.
+Create a blocking strategy that reduces spam while preserving bank, delivery and hospital calls. Cover silence-unknown settings, contact lists, carrier filters, and reviewing blocked voicemail weekly. Close with a printable summary small enough for a wallet card.
 
-### 252. Job Seekers And Guest Wi-Fi Separation Safety
+## 252. WhatsApp Business Catalogue Scams (paid)
 
-For job seekers applying by phone, guest Wi-Fi separation can feel urgent. Slow it down with a tips sheet to separate visitors from home devices: enable guest networks for visitors and gadgets; keep router settings away from guests, in simple English. Note that shared passwords spread beyond intended guests.
+Explain verifying WhatsApp Business sellers using catalogue photos copied from real shops. Cover business address, payment names, order confirmations, delivery tracking, and starting with cash on delivery where possible. Include what to do when the usual verification route fails.
 
-### 253. VPN Choices Habits For Elderly Neighbours
+## 253. Telegram Channel Investment Traps (paid)
 
-Lessons on VPN choices for elderly neighbours living alone should feel friendly. Write a plain-English guide to decide when a VPN actually helps with room to compare privacy claims against real needs and time to avoid free VPNs with unclear business models, with a paper backup option. Warning: a VPN shifts trust rather than removing it.
+Describe Telegram channels selling intraday tips, account-handling services and doubled-money schemes. Cover admin impersonation, edited profit screenshots, withdrawal fees, and reporting channels after preserving evidence. Finish with a calm script for refusing pressure without escalating conflict.
 
-### 254. Passkeys Safety For Housing-Society Volunteers
+## 254. Discord and Community Server Scams (paid)
 
-Monthly checks on passkeys suit housing-society volunteers in the society office. Plan a tips sheet to move suitable accounts to passkey sign-in with triggers to test passkeys on a second device and keep recovery options until sign-in works everywhere, in 15-minute daily steps. Note that deleting old methods too early causes lockouts.
+Write safety rules for Discord communities: fake Nitro gifts, moderator impersonation, malicious bots, QR login tricks, and protecting accounts with two-step verification and limited direct messages. Add checks suitable for someone using only a basic smartphone.
 
-### 255. Recovery Codes: Calm Steps For Restaurant Billing Staff
+## 255. Reddit and Forum Advice Verification (paid)
 
-Busy days make recovery codes harder for restaurant billing staff in the lunch rush. Give them a plain-English guide to store backup codes for locked-out days for real life: keep printed codes away from devices, then regenerate codes after sharing or losing them, with poor internet access. Stress that screenshots in cloud albums are weak storage.
+Explain evaluating security advice from forums without following dangerous instructions. Cover checking dates, official documentation, conflicting opinions, and never downloading repair tools linked by anonymous accounts. End by separating immediate actions from longer-term prevention habits clearly.
 
-### 256. Coaching-Centre Students And Login Alerts And Sessions Safety
+## 256. YouTube Tutorial Download Risks (paid)
 
-Confidence around login alerts and sessions grows when coaching-centre students practise sharing notes online. Set a tips sheet to review active sessions and login alerts with drills to sign out devices nobody recognises and check alert settings on email and banking, in under 20 minutes. Remember: old sessions can outlive password changes.
+Describe fake tutorial videos linking to malware, cracked tools and crypto doublers in descriptions. Cover channel history, comment manipulation, official software sources, and reporting impersonating support channels. Include a note about involving trusted family before large payments.
 
-### 257. Third-Party App Access Habits For Family Sharing A Tablet
+## 257. Podcast and Webinar Registration Scams (paid)
 
-Helping family members handle third-party app access around one shared tablet starts with listening. Offer a plain-English guide to prune apps connected to main accounts: how to revoke access for services no longer used and review what data each connection can see, in simple English. Mention that forgotten connections keep quiet access.
+Write checks for paid webinars and courses sold through urgent advertisements. Cover organiser identity, refund terms, calendar invites, payment gateways, and protecting professional profiles shared during registration. Make every recommendation possible without buying new software or devices.
 
-### 258. Old Account Closure Safety For New Smartphone Users
+## 258. Online Course Certificate Mills (paid)
 
-New smartphone users want old account closure explained without jargon in month one online. Produce a tips sheet to close forgotten accounts safely in everyday words: search inboxes for old signup messages; download needed records before closing accounts, with a paper backup option. Reminder: dormant accounts still hold personal data.
+Explain fake certificate courses that harvest identity documents and charge for worthless credentials. Cover accreditation claims, employer recognition, sample lessons, and payment disputes when access never arrives. Close with red flags that should trigger reporting to authorities.
 
-### 259. Cloud Drive Sharing: Calm Steps For Small-Office Teams
+## 259. Language App Subscription Traps (paid)
 
-Cloud Drive Sharing safety matters for small-office teams with shared computers. Build a plain-English guide to share files without exposing whole folders: set view-only access for sensitive documents; expire links after the need ends, in 15-minute daily steps. Remember: anyone-with-link settings travel further than intended.
+Create a review routine for learning-app trials converting into expensive subscriptions. Cover app-store subscription pages, reminder timing, family plans, cancellation proof, and refusing off-platform payment discounts. Add a worked example using invented names, amounts and dates.
 
-### 260. Video Creators And Document Sharing Safety
+## 260. Dating App Safety and Privacy (paid)
 
-When worries about document sharing grow posting daily, video creators need trusted steps. Draft a tips sheet to share identity documents with less exposure: first mask copies where official guidance allows, then send documents through channels already verified, with poor internet access. End here: full document images can be reused by impostors.
+Write dating-app safety guidance covering profile photos, location precision, moving to messaging apps, video verification, meeting in public, and reporting extortion or impersonation without sharing identity documents. Finish with a short quiz readers can use to test understanding.
 
-### 261. Photo Location Metadata Habits For Donation Volunteers
+## 261. Matrimonial Site Profile Protection (paid)
 
-Donation volunteers face risks from photo location metadata collecting locally. Prepare a plain-English guide to share photos without revealing home locations, with time to remove location data before public posting and practice to check camera location settings monthly, in under 20 minutes. Mention that holiday photos can reveal empty homes.
+Explain protecting phone numbers, horoscopes, family details and photos on matrimonial platforms. Cover premium-agent scams, background-check claims, controlling who sees contact details, and reporting fake profiles. Include accessibility tips for readers with low vision or hearing.
 
-### 262. Parents At Home And Location Sharing Controls Safety
+## 262. House Hunting Data Exposure (paid)
 
-For my parents at home, location sharing controls can feel urgent. Slow it down with a tips sheet to share live location only with clear limits: set time limits for family location sharing; review apps holding always-on location, in simple English. Note that convenience can become quiet surveillance.
+Describe information revealed during flat hunting through broker forms and society gate apps. Cover identity copies, income details, visit logs, and asking how long records are retained. End with a reminder to keep records until disputes fully close.
 
-### 263. Video Call Privacy Habits For College Students
+## 263. Paying Guest and Hostel Scams (paid)
 
-Lessons on video call privacy for college students in a hostel should feel friendly. Write a plain-English guide to run video calls without leaking private details with room to check backgrounds for documents and screens and time to use waiting rooms for public meeting links, with a paper backup option. Warning: meeting links can travel beyond invitees.
+Write checks for paying-guest accommodation advertised to students moving cities. Cover visiting or live video tours, owner verification, deposit receipts, food and curfew terms, and avoiding full advance payments. Present the advice in order of impact, highest protection first.
 
-### 264. Invoice Fraud Safety For Small Shop Owners
+## 264. Vehicle Purchase Online Scams (paid)
 
-Monthly checks on invoice fraud suit small shop owners at billing counters. Plan a tips sheet to verify supplier payment changes before paying with triggers to confirm bank-detail changes through known numbers and pause when invoice urgency suddenly increases, in 15-minute daily steps. Note that copied letterheads make fake invoices look routine.
+Explain buying used cars and bikes through listings with cloned photos and token advances. Cover registration verification, inspection, loan dues, seller identity matching, and completing transfer before full payment. Add a section for readers who share devices with other people.
 
-### 265. Staff Access And Offboarding: Calm Steps For Remote Workers
+## 265. Vehicle Sale Buyer Scams (paid)
 
-Busy days make staff access and offboarding harder for remote workers on home Wi-Fi. Give them a plain-English guide to give staff only access their roles need for real life: create separate logins for every person, then remove access the day someone leaves, with poor internet access. Stress that shared logins hide who changed what.
+Describe sellers targeted by fake buyers sending excess payments, QR codes or courier links. Cover test-drive safety, payment confirmation in the bank app, transfer paperwork, and retaining number plates until formalities finish.
 
-### 266. Frequent Travellers And Customer Data Handling Safety
+## 266. Pet Adoption and Sale Scams (paid)
 
-Confidence around customer data handling grows when frequent travellers practise on trips. Set a tips sheet to guard customer details in daily business with drills to limit customer lists to staff who need them and avoid sending full lists through personal chats, in under 20 minutes. Remember: customer trust is part of business value.
+Write guidance for online pet adoption and puppy-sale scams using stolen photos and transport fees. Cover visiting breeders or shelters, veterinary records, video calls, and refusing advance payments for rare breeds.
 
-### 267. Website Admin Accounts Habits For Parents Of Teenagers
+## 267. Home Service App Impersonation (paid)
 
-Helping parents of teenagers handle website admin accounts at home evenings starts with listening. Offer a plain-English guide to protect business websites from takeover: how to update site software and plugins promptly and remove unused admin accounts and plugins, in simple English. Mention that abandoned plugins become open doors.
+Explain fake plumber, electrician and appliance-repair listings that collect visit fees. Cover brand service portals, technician identity, spare-part bills, warranty terms, and payment after work verification. Close by explaining when professional or police help becomes necessary.
 
-### 268. Domain And Hosting Accounts Safety For Freelancers
+## 268. Appliance Repair Data and Cameras (paid)
 
-Freelancers want domain and hosting accounts explained without jargon in a spare room. Produce a tips sheet to secure domains and hosting logins in everyday words: lock domains against unauthorised transfers; protect registrar accounts with second factor, with a paper backup option. Reminder: losing a domain can silence a business online.
+Describe privacy during television, laptop and phone repairs at home. Cover accounts signed in, camera and microphone access, replaced storage drives, and supervising technicians without obstructing work. End with a one-page checklist a beginner can follow unaided.
 
-### 269. Billing Computers: Calm Steps For Clinic Front-Desk Staff
+## 269. Solar Panel and Subsidy Scams (paid)
 
-Billing Computers safety matters for clinic front-desk staff during patient hours. Build a plain-English guide to protect shop billing computers daily: separate billing work from casual browsing; back up accounts data away from the counter, in 15-minute daily steps. Remember: one infected counter machine can stop billing.
+Write due diligence for rooftop solar offers claiming government subsidies and zero bills. Cover vendor registration, generation estimates, loan documents, net-metering approvals, and staged payments tied to installation milestones. Finish with warning signs arranged from earliest to most serious.
 
-### 270. School Teachers And Seller Account Protection Safety
+## 270. Water Purifier Service Scams (paid)
 
-When worries about seller account protection grow between classes, school teachers need trusted steps. Draft a tips sheet to protect marketplace seller accounts: first review payout bank details after every alert, then distrust support chats asking for codes, with poor internet access. End here: payout changes deserve slow verification.
+Explain fake annual-maintenance calls for water purifiers and air conditioners. Cover manufacturer records, technician verification, filter pricing, service history, and refusing advance payments to personal accounts. Add a short example conversation showing the safe response in action.
 
-### 271. WhatsApp Business Habits For Online Sellers
+## 271. Elevator and Society Maintenance Frauds (paid)
 
-Online sellers face risks from WhatsApp business handling daily orders. Prepare a plain-English guide to secure business WhatsApp numbers, with time to limit linked devices to trusted staff computers and practice to review catalogue and payment links regularly, in under 20 minutes. Mention that customers trust messages from hijacked numbers.
+Describe impersonation around apartment maintenance collections and lift repairs. Cover society office verification, official receipts, bank account names, tender documents, and alerting residents through known channels. Present the steps as a timeline covering the first day.
 
-### 272. Backup Restore Drills Safety For Job Seekers
+## 272. School Admission Agent Scams (paid)
 
-Blunting backup restore drills fits routines for job seekers applying by phone. Design a tips sheet to prove backups actually restore around chances to restore sample files on a spare device and note how long recovery really takes, in simple English. Note that untested backups are only hopeful copies.
+Write warnings for agents guaranteeing school or college admissions for donations. Cover official admission lists, fee receipts from institutions, document retention, and reporting demands routed through personal accounts. Include a simple table separating genuine requests from fraudulent ones.
 
-### 273. Malware Warning Signs: Calm Steps For Elderly Neighbours
+## 273. Coaching Scholarship Test Scams (paid)
 
-Small habits against malware warning signs help elderly neighbours living alone. Turn them into a plain-English guide to recognise possible malware without panic: they note new pop-ups, battery drain and redirects, then they use built-in protection scans from official settings, with a paper backup option. Remember: random cleaner apps can worsen problems.
+Explain scholarship tests that collect fees and student data while promising guaranteed discounts. Cover terms, refund rules, result verification, and comparing total course cost rather than headline waivers. Close with questions to ask before trusting any unfamiliar caller.
 
-### 274. Housing-Society Volunteers And Suspicious Login Response Safety
+## 274. Sports Academy Selection Frauds (paid)
 
-Suspicious Login Response confusion leaves housing-society volunteers unsure in the society office. Clear it with a tips sheet to respond to unknown login alerts calmly: how to change passwords from a clean trusted device, when to revoke sessions after changing credentials, in 15-minute daily steps. Plainly: alert messages themselves can be fake.
+Describe fake trials and selection camps charging registration for cricket, football and other academies. Cover organiser history, venue confirmation, coach identity, and refusing payments for guaranteed team places. Add a parent checklist for verifying venues, coaches and receipts.
 
-### 275. Data Breach Notices Habits For Restaurant Billing Staff
+## 275. Music and Dance Class Advance Scams (paid)
 
-Safer choices around data breach notices begin in the lunch rush for restaurant billing staff. Compare options in a plain-English guide to act sensibly after breach notifications: chances to change reused passwords on affected accounts first versus watch for phishing using breach details, with poor internet access. Flag this: breach emails can also be imitated.
+Write checks for online hobby classes collecting term fees through social media. Cover trial lessons, teacher identity, class recordings, refund policies, and protecting children's video participation. Add a brief note on preserving evidence for a later complaint.
 
-### 276. Everyday SMS Scams Confidence For Parents Of Teenagers
+## 276. Astrology and Remedy Payment Scams (paid)
 
-Handling SMS scams calmly is learnable for parents of teenagers at home evenings. Shape a pocket checklist to judge bank-style text messages safely: distrust links inside urgent texts, then check balances inside official banking apps, for [their device]. Close with this: sender names can be imitated.
+Explain online astrology services escalating from free readings to expensive remedies and fear-based payments. Cover spending limits, privacy of birth details, refund claims, and consulting trusted family before large transfers.
 
-### 277. Protecting Freelancers: WhatsApp Forwards Basics
+## 277. Religious Donation and Prasad Scams (paid)
 
-Nobody taught freelancers about WhatsApp forwards, yet risks arrive in a spare room. Teach them to slow down before forwarding alarming messages through a risk analysis: search exact phrases for official confirmation; check dates on old viral warnings, for festival travel. Final line: forwards often lose their original context.
+Describe fake temple donation, prasad delivery and special-puja booking sites. Cover official temple portals, receipt verification, festival-season urgency, and reporting impersonating social accounts. Finish by naming official channels where readers can verify claims independently.
 
-### 278. Help Clinic Front-Desk Staff Handle Courier Parcel Scams
+## 278. Funeral and Emergency Service Scams (paid)
 
-After a courier parcel scams scare, clinic front-desk staff during patient hours want steadier habits. Make a pocket checklist to handle parcel delivery messages safely: immediately track parcels only on official courier sites, later refuse small fees through message links, for a shared device. Reassure them: fake tracking pages harvest card details.
+Write sensitive checks for ambulance, funeral and emergency services found during a crisis. Cover hospital referrals, written charges, vehicle details, payment receipts, and protecting bereaved families from impersonators. Include a five-minute weekly habit that keeps this protection current.
 
-### 279. Practical Electricity Bill Scams Guidance For School Teachers
+## 279. Blood Donation Request Verification (paid)
 
-For school teachers between classes, electricity bill scams can feel urgent. Slow it down with a risk analysis to verify power-bill threats without panic: check dues through official utility channels; distrust personal numbers sending disconnection warnings, with dummy examples only. Note that urgency pushes people past simple checks.
+Explain verifying urgent blood requests forwarded online before travelling or paying anyone. Cover hospital confirmation, patient details privacy, donor eligibility, and recognising brokers charging for supposedly arranged units. End with mistakes people commonly make and how to avoid them.
 
-### 280. Everyday KYC Update Scams Confidence For Online Sellers
+## 280. Organ and Medical Tourism Frauds (paid)
 
-Lessons on KYC update scams for online sellers handling daily orders should feel friendly. Write a pocket checklist to respond to KYC warnings through official routes with room to use bank channels already known and trusted and time to refuse document uploads through message links, in one focused sitting. Warning: copied bank logos prove nothing.
+Describe illegal organ-sale and medical-tourism scams targeting desperate families. Cover hospital verification, legal transplant procedures, document risks, and reporting agents demanding advance payments. Add guidance for helping a family member who already responded.
 
-### 281. Protecting Job Seekers: SIM Swap Warnings Basics
+## 281. Disaster Relief Volunteer Impersonation (paid)
 
-Monthly checks on SIM swap warnings suit job seekers applying by phone. Plan a risk analysis to notice signs a SIM may be hijacked with triggers to act quickly when signal vanishes unexpectedly and protect carrier accounts with extra verification, for [their device]. Note that losing mobile signal can block recovery codes.
+Write guidance for verifying relief volunteers collecting money, food or documents after floods and fires. Cover recognised organisations, local administration lists, donation receipts, and safeguarding beneficiary information. Present costs, risks and benefits plainly without exaggerating any danger.
 
-### 282. Help Elderly Neighbours Handle Job Offer Scams
+## 282. Election and Voter Service Scams (paid)
 
-Busy days make job offer scams harder for elderly neighbours living alone. Give them a pocket checklist to spot fake job offers early for real life: refuse fees for interviews or training kits, then verify companies through official websites independently, for festival travel. Stress that easy money offers often target job seekers.
+Explain fake voter-card correction, polling-booth and benefit messages during elections. Cover official election portals, refusing document uploads to agents, and reporting impersonation or misinformation through authorised channels. Close with a printable summary small enough for a wallet card.
 
-### 283. Practical Loan App Traps Guidance For Housing-Society Volunteers
+## 283. Census and Survey Data Collection (paid)
 
-Confidence around loan app traps grows when housing-society volunteers practise in the society office. Set a risk analysis to avoid predatory instant-loan apps with drills to check lender identity before granting contacts access and refuse apps demanding photo gallery access, for a shared device. Remember: borrowed money should never cost privacy and dignity.
+Describe distinguishing genuine government surveys from data-harvesting calls and doorstep visits. Cover identity cards, official notifications, questions that should never be asked, and refusing bank or OTP details. Include what to do when the usual verification route fails.
 
-### 284. Everyday Investment Tip Scams Confidence For Restaurant Billing Staff
+## 284. Job Verification and Background Check Scams (paid)
 
-Helping restaurant billing staff handle investment tip scams in the lunch rush starts with listening. Offer a pocket checklist to question too-good investment pitches: how to verify advisers through official regulator listings and refuse tips arriving through chat groups, with dummy examples only. Mention that screenshots of profits can be fabricated.
+Write guidance for candidates asked to pay for background verification, medical tests or equipment before joining. Cover employer domains, offer-letter verification, agency identity, and refusing blank signed documents. Finish with a calm script for refusing pressure without escalating conflict.
 
-### 285. Protecting Coaching-Centre Students: Crypto Giveaway Scams Basics
+## 285. Salary Account Opening Frauds (paid)
 
-Coaching-centre students want crypto giveaway scams explained without jargon sharing notes online. Produce a risk analysis to ignore celebrity crypto giveaway bait in everyday words: refuse sending coins to receive more; verify announcements on official project channels, in one focused sitting. Reminder: giveaway pages often copy real branding.
+Explain risks when new employees hand identity documents and phone access to agents opening salary accounts. Cover visiting bank channels, keeping welcome kits sealed, changing passwords, and confirming account ownership.
 
-### 286. Help Family Sharing A Tablet Handle Charity Donation Scams
+## 286. Pensioner Life Certificate Scams (paid)
 
-Charity Donation Scams safety matters for family members around one shared tablet. Build a pocket checklist to donate after disasters without feeding impostors: reach charities through addresses already known; check receiver names before UPI payment, for [their device]. Remember: emotional photos can be copied from elsewhere.
+Describe helpers charging pensioners for digital life certificates while capturing biometrics or bank details. Cover official bank and post-office routes, family assistance, receipts, and confirming submission status independently. Add checks suitable for someone using only a basic smartphone.
 
-### 287. Practical Tax Refund Scams Guidance For New Smartphone Users
+## 287. Senior Citizen Health Card Scams (paid)
 
-When worries about tax refund scams grow in month one online, new smartphone users need trusted steps. Draft a risk analysis to handle refund messages through official tax channels: first distrust refund links in texts and emails, then keep PAN details away from unknown callers, for festival travel. End here: refunds never need secret codes.
+Write checks for health-card and insurance schemes marketed to senior citizens through camps and calls. Cover insurer registration, hospital network, exclusions, waiting periods, and involving family before payment. End by separating immediate actions from longer-term prevention habits clearly.
 
-### 288. Everyday Travel Booking Scams Confidence For Small-Office Teams
+## 288. Widow and Disability Benefit Scams (paid)
 
-Small-office teams face risks from travel booking scams with shared computers. Prepare a pocket checklist to book trips without fake agent traps, with time to verify hotel details through official property channels and practice to refuse full payment to personal accounts, for a shared device. Mention that copied hotel photos make fake listings look real.
+Explain agents charging vulnerable people to unlock widow, disability or old-age benefits. Cover official eligibility portals, free application routes, document copies, and reporting exploitation to local authorities. Include a note about involving trusted family before large payments.
 
-### 289. Protecting Video Creators: Rental Deposit Scams Basics
+## 289. Farmer Crop Insurance Scams (paid)
 
-Blunting rental deposit scams fits routines for video creators posting daily. Design a risk analysis to rent homes without deposit fraud around chances to visit properties or verify owners carefully and refuse token payments under time pressure, with dummy examples only. Note that attractive rents can hide copied listings.
+Describe fake crop-insurance enrolment and claim agents collecting premiums during sowing season. Cover bank and official portal enrolment, policy receipts, land-record privacy, and claim intimation deadlines. Make every recommendation possible without buying new software or devices.
 
-### 290. Help Donation Volunteers Handle Matrimonial Profile Scams
+## 290. Fertiliser and Seed Advance Scams (paid)
 
-Small habits against matrimonial profile scams help donation volunteers collecting locally. Turn them into a pocket checklist to spot money traps in matrimonial chats: they delay financial help until identities are verified, then they watch for emergencies arriving too quickly, in one focused sitting. Remember: affection can be scripted by impostors.
+Write checks for online seed, fertiliser and equipment sellers targeting farmers before season. Cover dealer licences, product labels, staged delivery, group purchasing records, and refusing full advances to unknown accounts.
 
-### 291. Protecting Parents At Home: Scholarship And Exam Scams Basics
+## 291. Mandi Price and Buyer App Scams (paid)
 
-Monthly checks on scholarship and exam scams suit my parents at home. Plan a risk analysis to verify scholarship and exam offers safely with triggers to use official institution websites for applications and refuse fees sent to personal accounts, for [their device]. Note that fake deadlines push students into quick payments.
+Explain fake produce-buyer apps and price alerts that collect bank details or transport advances. Cover mandi verification, weighbridge receipts, payment confirmation, and protecting farmer identity documents. Close with red flags that should trigger reporting to authorities.
 
-### 292. Help College Students Handle Cyber Fraud Reporting
+## 292. Dairy and Poultry Scheme Frauds (paid)
 
-Busy days make cyber fraud reporting harder for college students in a hostel. Give them a pocket checklist to report cyber fraud through official Indian channels for real life: call 1930 promptly after money loss, then file on the official cybercrime portal, for festival travel. Stress that screenshots and transaction references strengthen reports.
+Describe livestock subsidy and dairy-unit schemes demanding registration fees. Cover animal husbandry department verification, loan documents, supplier checks, and visiting existing beneficiaries before investing. Add a worked example using invented names, amounts and dates.
 
-### 293. Practical Deepfake Video Calls Guidance For Small Shop Owners
+## 293. Fishing and Coastal Livelihood Scams (paid)
 
-Confidence around deepfake video calls grows when small shop owners practise at billing counters. Set a risk analysis to verify surprising video calls from bosses or relatives with drills to ask questions only the real person knows and confirm payment requests through another channel, for a shared device. Remember: seeing a face is no longer proof.
+Write guidance for fisher families facing fake boat-subsidy, licence-renewal and insurance messages. Cover fisheries department offices, cooperative verification, document copies, and reporting agents collecting cash. Include a cooperative-level checklist families can review together every month.
 
-### 294. Everyday Romance Scams Confidence For Remote Workers
+## 294. Artisan Marketplace Account Safety (paid)
 
-Helping remote workers handle romance scams on home Wi-Fi starts with listening. Offer a pocket checklist to notice money requests inside online relationships: how to keep financial boundaries with people never met and tell a trusted friend about escalating requests, with dummy examples only. Mention that secrecy requests protect the impostor.
+Create protection steps for artisans selling through marketplaces and social media. Cover catalogue photo theft, payment confirmation, shipping labels, customer address privacy, and separating personal and business accounts. Include accessibility tips for readers with low vision or hearing.
 
-### 295. Protecting Frequent Travellers: Browser Extensions Basics
+## 295. Home Baker Order Scams (paid)
 
-Frequent travellers want browser extensions explained without jargon on trips. Produce a risk analysis to keep browser add-ons trustworthy in everyday words: remove extensions nobody remembers installing; limit extensions that read every page, in one focused sitting. Reminder: useful tools can change owners and behaviour.
+Explain fake bulk orders targeting home bakers with overpayment and refund requests. Cover advance confirmation in the bank app, delivery details, ingredient purchases, and refusing QR codes from buyers. End with a reminder to keep records until disputes fully close.
 
-### 296. Help Parents Of Teenagers Handle Download Sources
+## 296. Tailor and Boutique Advance Frauds (paid)
 
-Download Sources safety matters for parents of teenagers at home evenings. Build a pocket checklist to choose safe places to download software: prefer official maker or app-store listings; distrust unofficial free-copy download pages, for [their device]. Remember: free copies can carry hidden malware.
+Describe boutique orders using stolen design photos and urgent advance demands. Cover customer verification, measurement records, fabric purchase receipts, delivery timelines, and protecting client photos from reuse. Present the advice in order of impact, highest protection first.
 
-### 297. Practical Email Attachments Guidance For Freelancers
+## 297. Photographer Booking and Image Rights (paid)
 
-When worries about email attachments grow in a spare room, freelancers need trusted steps. Draft a risk analysis to open attachments without inviting malware: first confirm unexpected invoices through another channel, then distrust documents demanding macros be enabled, for festival travel. End here: familiar sender names can be spoofed.
+Write checks for photographers and clients exchanging advances and raw images online. Cover contracts, model releases, gallery passwords, backup copies, and recognising fake clients requesting payment reversals. Add a section for readers who share devices with other people.
 
-### 298. Everyday USB Drives Confidence For Clinic Front-Desk Staff
+## 298. Makeup Artist and Salon Package Scams (paid)
 
-Clinic front-desk staff face risks from USB drives during patient hours. Prepare a pocket checklist to handle found or shared USB drives safely, with time to scan shared drives with updated protection and practice to keep personal backups away from unknown computers, for a shared device. Mention that a free drive can carry harmful files.
+Explain verifying bridal makeup and salon packages sold through social pages. Cover studio visits, trial terms, product claims, advance receipts, and protecting client before-after photographs. Close by explaining when professional or police help becomes necessary.
 
-### 299. Protecting School Teachers: Public Charging Ports Basics
+## 299. Fitness Coach Transformation Scams (paid)
 
-Blunting public charging ports fits routines for school teachers between classes. Design a risk analysis to charge phones safely while travelling around chances to prefer personal chargers and power banks and choose charge-only options when prompts appear, with dummy examples only. Note that unknown ports deserve caution like unknown networks.
+Describe online fitness coaches selling unsafe plans, supplements and fake transformation photos. Cover qualifications, medical screening, refund terms, progress-photo privacy, and refusing steroid or crash-diet advice. End with a one-page checklist a beginner can follow unaided.
 
-### 300. Help Online Sellers Handle Bluetooth And Nearby Sharing
+## 300. Mental Health App Privacy Choices (paid)
 
-Small habits against Bluetooth and nearby sharing help online sellers handling daily orders. Turn them into a pocket checklist to control wireless sharing around strangers: they turn off discoverability when not needed, then they decline unexpected pairing or file requests, in one focused sitting. Remember: convenience settings can stay open too long.
+Write questions for choosing therapy and mental-health apps: clinician credentials, session recording, data sharing, crisis support limits, subscription cancellation, and deleting sensitive journals. Finish with questions about crisis support, confidentiality limits and data deletion.
 
-### 301. Practical Smart Cameras And TVs Guidance For Job Seekers
+## 301. Addiction Recovery Service Scams (paid)
 
-Smart Cameras And TVs confusion leaves job seekers unsure applying by phone. Clear it with a risk analysis to protect connected cameras and televisions: how to change default device account passwords, when to review who can view camera feeds, for [their device]. Plainly: indoor devices deserve account-level care.
+Explain fake de-addiction centres and online counsellors exploiting families. Cover facility registration, treatment claims, visit policies, payment transparency, and seeking recognised medical guidance. Add a short example conversation showing the safe response in action.
 
-### 302. Everyday Guest Wi-Fi Separation Confidence For Elderly Neighbours
+## 302. Legal Notice and Lawyer Impersonation (paid)
 
-Safer choices around guest Wi-Fi separation begin living alone for elderly neighbours. Compare options in a pocket checklist to separate visitors from home devices: chances to enable guest networks for visitors and gadgets versus keep router settings away from guests, for festival travel. Flag this: shared passwords spread beyond intended guests.
+Describe fake legal notices and lawyers demanding settlement through messaging apps. Cover bar registration checks, court case searches, written engagement, and refusing payments without verified documents. Present the steps as a timeline covering the first day.
 
-### 303. Protecting Housing-Society Volunteers: VPN Choices Basics
+## 303. Consumer Complaint Portal Impersonation (paid)
 
-Housing-society volunteers deserve confidence with VPN choices in the society office. Coach them to decide when a VPN actually helps using a risk analysis: first compare privacy claims against real needs, next avoid free VPNs with unclear business models, for a shared device. Remind them: a VPN shifts trust rather than removing it.
+Write guidance for fake consumer-court and refund officers contacting complainants. Cover official docket numbers, hearing notices, fee receipts, and never paying to release compensation. Include a simple table separating genuine requests from fraudulent ones.
 
-### 304. Help Restaurant Billing Staff Handle Passkeys
+## 304. Bank Ombudsman Complaint Preparation (paid)
 
-Passkeys myths leave restaurant billing staff exposed in the lunch rush. Bust the biggest in a pocket checklist to move suitable accounts to passkey sign-in: test passkeys on a second device; keep recovery options until sign-in works everywhere, with dummy examples only. Finish here: deleting old methods too early causes lockouts.
+Create an organised complaint pack for unresolved bank fraud or service failures. Cover chronology, bank responses, transaction proof, loss calculation, and submitting through official Reserve Bank channels. Close with questions to ask before trusting any unfamiliar caller.
 
-### 305. Practical Recovery Codes Guidance For Coaching-Centre Students
+## 305. Telecom Complaint Escalation Records (paid)
 
-Coaching-centre students asked for help with recovery codes sharing notes online. Respond with a risk analysis to store backup codes for locked-out days: they keep printed codes away from devices before they regenerate codes after sharing or losing them, in one focused sitting. Add that screenshots in cloud albums are weak storage.
+Explain documenting spam, SIM swap or billing complaints with the telecom provider. Cover service request numbers, nodal officer escalation, call recordings where lawful, and preserving operator responses. Make the language suitable for reading aloud to elderly relatives.
 
-### 306. Everyday Login Alerts And Sessions Confidence For Family Sharing A Tablet
+## 306. Platform Account Appeal Without Scams (paid)
 
-Login Alerts And Sessions choices affect money and peace of mind for family members around one shared tablet. Guide them to review active sessions and login alerts in a pocket checklist: sign out devices nobody recognises; check alert settings on email and banking, for [their device]. Highlight: old sessions can outlive password changes.
+Write steps for appealing suspended social, marketplace or payment accounts through official help centres. Cover avoiding paid recovery agents, identity document limits, case numbers, and securing linked email. Add a brief note on preserving evidence for a later complaint.
 
-### 307. Protecting New Smartphone Users: Third-Party App Access Basics
+## 307. Adding a New NEFT Beneficiary Safely (paid)
 
-Third-Party App Access examples reach new smartphone users in month one online in real life monthly. Use them in a risk analysis to prune apps connected to main accounts: revoke access for services no longer used, then review what data each connection can see, for festival travel. Warn that forgotten connections keep quiet access.
+Draft a short script and checklist for adding a new NEFT beneficiary in netbanking. Cover checking the account name shown after entering details, respecting the cooling period instead of rushing past it and setting a modest transfer limit for first payments. Close with how to review this again after any big life change.
 
-### 308. Help Small-Office Teams Handle Old Account Closure
+## 308. AePS Fingerprint Banking Without Surprises (paid)
 
-Steady practice with old account closure protects small-office teams with shared computers. Arrange a pocket checklist to close forgotten accounts safely around moments to search inboxes for old signup messages and download needed records before closing accounts, for a shared device. Warning: dormant accounts still hold personal data.
+Build a decision guide for using Aadhaar payment services at banking correspondents. Work through confirming the amount aloud before placing a fingerprint, then asking for the printed receipt every single time, and finally locking Aadhaar biometrics when the service is unused. End with a calm recovery path if the worst has already happened.
 
-### 309. Practical Cloud Drive Sharing Guidance For Video Creators
+## 309. Banking Correspondent Agent Verification (paid)
 
-Protecting video creators posting daily against cloud drive sharing starts with calm habits. Create a risk analysis to share files without exposing whole folders: set view-only access for sensitive documents; expire links after the need ends, with dummy examples only. Note that anyone-with-link settings travel further than intended.
+Write a practical guide for trusting a village banking correspondent with deposits. Explain verifying the agent identity card and bank name displayed first, followed by never leaving the passbook behind after a transaction and matching SMS alerts against the amount handed over. End with the records worth keeping and the ones safe to delete.
 
-### 310. Everyday Document Sharing Confidence For Donation Volunteers
+## 310. Micro-ATM Withdrawal Receipt Habits (paid)
 
-Questions about document sharing keep coming from donation volunteers collecting locally. Answer with a pocket checklist to share identity documents with less exposure, by urgency: mask copies where official guidance allows; send documents through channels already verified, in one focused sitting. Warn that full document images can be reused by impostors.
+Prepare careful steps for withdrawing cash through a micro-ATM device. List shielding the PIN entry on the small keypad, collecting the slip even when the screen shows success and reporting a failed withdrawal that still debited money as must-do items. Close by noting which details must never be shared with strangers.
 
-### 311. Practical Photo Location Metadata Guidance For Parents At Home
+## 311. Jan Dhan Account Dormancy Reactivation (paid)
 
-Photo Location Metadata confusion leaves my parents unsure at home. Clear it with a risk analysis to share photos without revealing home locations: how to remove location data before public posting, when to check camera location settings monthly, for [their device]. Plainly: holiday photos can reveal empty homes.
+Make a careful checklist for reactivating a dormant Jan Dhan account safely. Set out visiting the home branch with original identity documents, refusing paid helpers who promise faster activation and updating the mobile number linked for alerts as separate checks. Close by noting which details must never be shared with strangers.
 
-### 312. Everyday Location Sharing Controls Confidence For College Students
+## 312. Joint Account Operating Instructions Review (paid)
 
-Safer choices around location sharing controls begin in a hostel for college students. Compare options in a pocket checklist to share live location only with clear limits: chances to set time limits for family location sharing versus review apps holding always-on location, for festival travel. Flag this: convenience can become quiet surveillance.
+Create a clear checklist for reviewing how a joint bank account can be operated. Include understanding either-or-survivor versus joint signing; also checking who receives transaction alerts; and revisiting the mandate after family circumstances change. Close by noting which details must never be shared with strangers.
 
-### 313. Protecting Small Shop Owners: Video Call Privacy Basics
+## 313. Minor Account to Adult Conversion (paid)
 
-Small shop owners deserve confidence with video call privacy at billing counters. Coach them to run video calls without leaking private details using a risk analysis: first check backgrounds for documents and screens, next use waiting rooms for public meeting links, for a shared device. Remind them: meeting links can travel beyond invitees.
+Make a careful checklist for converting a minor bank account at eighteen. Deal with replacing guardian-operated access with fresh credentials, issuing a fresh debit card and updating nominee details one at a time. End with the records worth keeping and the ones safe to delete.
 
-### 314. Help Remote Workers Handle Invoice Fraud
+## 314. NRE and NRO Account Access From Abroad (paid)
 
-Invoice Fraud myths leave remote workers exposed on home Wi-Fi. Bust the biggest in a pocket checklist to verify supplier payment changes before paying: confirm bank-detail changes through known numbers; pause when invoice urgency suddenly increases, with dummy examples only. Finish here: copied letterheads make fake invoices look routine.
+Prepare careful steps for operating NRE and NRO accounts while living abroad. Show keeping Indian mobile alerts active through roaming or email, watching for unauthorised repatriation requests and renewing internet banking passwords on a private device in that order. End with the official route for complaints when support fails you.
 
-### 315. Practical Staff Access And Offboarding Guidance For Frequent Travellers
+## 315. Forex Card Loading and Unloading (paid)
 
-Frequent travellers asked for help with staff access and offboarding on trips. Respond with a risk analysis to give staff only access their roles need: they create separate logins for every person before they remove access the day someone leaves, in one focused sitting. Add that shared logins hide who changed what.
+Prepare an ordered plan for loading a forex travel card before a foreign trip. Work through buying currency only through the issuing bank channels, then keeping the card PIN separate from travel documents, and finally unloading leftover balance promptly after returning home. End by marking which steps need the account holder personally present.
 
-### 316. Everyday Customer Data Handling Confidence For Parents Of Teenagers
+## 316. Credit Card Chargeback for Undelivered Goods (paid)
 
-Customer Data Handling choices affect money and peace of mind for parents of teenagers at home evenings. Guide them to guard customer details in daily business in a pocket checklist: limit customer lists to staff who need them; avoid sending full lists through personal chats, for [their device]. Highlight: customer trust is part of business value.
+Make a one-page checklist for disputing a credit card charge for undelivered goods. Include saving order confirmations and delivery promises as evidence; also raising the dispute inside the statement cycle window; and refusing merchant pressure to withdraw the complaint early. End with a calm recovery path if the worst has already happened.
 
-### 317. Protecting Freelancers: Website Admin Accounts Basics
+## 317. BNPL Checkout Debt and Data Risks (paid)
 
-Website Admin Accounts examples reach freelancers in a spare room in real life monthly. Use them in a risk analysis to protect business websites from takeover: update site software and plugins promptly, then remove unused admin accounts and plugins, for festival travel. Warn that abandoned plugins become open doors.
+Prepare a calm, ordered checklist for using buy-now-pay-later options at online checkout. Describe reading the late fee schedule hidden behind one-tap approval, checking which credit bureau receives repayment reports and avoiding multiple BNPL accounts that blur total dues with everyday examples. End with a calm recovery path if the worst has already happened.
 
-### 318. Help Clinic Front-Desk Staff Handle Domain And Hosting Accounts
+## 318. Co-Branded Card Reward Point Theft (paid)
 
-Steady practice with domain and hosting accounts protects clinic front-desk staff during patient hours. Arrange a pocket checklist to secure domains and hosting logins around moments to lock domains against unauthorised transfers and protect registrar accounts with second factor, for a shared device. Warning: losing a domain can silence a business online.
+Create a simple review routine for protecting reward points on a co-branded credit card. Take treating points like cash that thieves convert quickly, redeeming only through the issuer official portal and questioning calls offering to convert points to money in a sensible sequence. End by marking which steps need the account holder personally present.
 
-### 319. Practical Billing Computers Guidance For School Teachers
+## 319. RuPay Credit Card on UPI Safety (paid)
 
-Protecting school teachers between classes against billing computers starts with calm habits. Create a risk analysis to protect shop billing computers daily: separate billing work from casual browsing; back up accounts data away from the counter, with dummy examples only. Note that one infected counter machine can stop billing.
+Prepare careful steps for linking a RuPay credit card to UPI payments. Cover remembering PIN entry still moves credit, not savings, setting a lower UPI limit than the card limit and checking statements for small test transactions. Finish by naming the warning sign that means stop and seek help.
 
-### 320. Everyday Seller Account Protection Confidence For Online Sellers
+## 320. Payment Bank Wallet KYC Limits (paid)
 
-Questions about seller account protection keep coming from online sellers handling daily orders. Answer with a pocket checklist to protect marketplace seller accounts, by urgency: review payout bank details after every alert; distrust support chats asking for codes, in one focused sitting. Warn that payout changes deserve slow verification.
+Draft ordered steps for using a payments bank wallet within KYC limits. Include knowing balance caps for minimum-KYC wallets; also completing full KYC only inside the official app; and never sharing wallet OTPs with shopkeepers. Add the exact words to use when refusing a suspicious request.
 
-### 321. Protecting Job Seekers: WhatsApp Business Basics
+## 321. Prepaid Meal Card Balance Protection (paid)
 
-Handling WhatsApp business calmly is learnable for job seekers applying by phone. Shape a risk analysis to secure business WhatsApp numbers: limit linked devices to trusted staff computers, then review catalogue and payment links regularly, for [their device]. Close with this: customers trust messages from hijacked numbers.
+Write a simple explanation for protecting a prepaid meal or gift card balance. Work through registering the card so loss can be reported, then photographing the card number stored away from the wallet, and finally spending down balances before expiry dates approach. Finish with a tidy folder structure for the related documents.
 
-### 322. Help Elderly Neighbours Handle Backup Restore Drills
+## 322. Metro Smart Card Auto-Recharge Controls (paid)
 
-Nobody taught elderly neighbours about backup restore drills, yet risks arrive living alone. Teach them to prove backups actually restore through a pocket checklist: restore sample files on a spare device; note how long recovery really takes, for festival travel. Final line: untested backups are only hopeful copies.
+Prepare a plain-language plan for managing auto-recharge on a metro smart card. Explain capping recharge amounts tied to a bank account first, followed by reviewing travel history for journeys never taken and blocking the card quickly after a lost commute. Finish with questions to ask the provider when answers stay unclear.
 
-### 323. Practical Malware Warning Signs Guidance For Housing-Society Volunteers
+## 323. NCMC Card Use Across Transport Systems (paid)
 
-After a malware warning signs scare, housing-society volunteers in the society office want steadier habits. Make a risk analysis to recognise possible malware without panic: immediately note new pop-ups, battery drain and redirects, later use built-in protection scans from official settings, for a shared device. Reassure them: random cleaner apps can worsen problems.
+Create a calm action plan for using a National Common Mobility Card across cities. Show checking which operators actually accept the card, keeping small balances for unfamiliar transit systems and disputing double deductions at interchange gates in that order. Close by noting which details must never be shared with strangers.
 
-### 324. Everyday Suspicious Login Response Confidence For Restaurant Billing Staff
+## 324. Toll Plaza FASTag Double Deduction Disputes (paid)
 
-For restaurant billing staff in the lunch rush, suspicious login response can feel urgent. Slow it down with a pocket checklist to respond to unknown login alerts calmly: change passwords from a clean trusted device; revoke sessions after changing credentials, with dummy examples only. Note that alert messages themselves can be fake.
+Create a simple review routine for disputing double FASTag deductions at toll plazas. Deal with saving the toll receipt and vehicle entry timestamps, raising disputes through the issuing bank portal and checking tag placement causing wrong-lane reads one at a time. Add a final self-test of five questions with honest answers.
 
-### 325. Protecting Coaching-Centre Students: Data Breach Notices Basics
+## 325. Vehicle Hypothecation Removal After Loan Closure (paid)
 
-Lessons on data breach notices for coaching-centre students sharing notes online should feel friendly. Write a risk analysis to act sensibly after breach notifications with room to change reused passwords on affected accounts first and time to watch for phishing using breach details, in one focused sitting. Warning: breach emails can also be imitated.
+Write short handbook notes for removing hypothecation after closing a vehicle loan. Set out collecting the no-objection certificate from the lender, updating the registration certificate through the transport office and refusing agents who demand payment for free corrections as separate checks. End with the official route for complaints when support fails you.
 
-### 326. SMS Scams Habits For Freelancers
+## 326. Driving Licence Details on mParivahan (paid)
 
-Blunting SMS scams fits routines for freelancers in a spare room. Design a monthly schedule to judge bank-style text messages safely around chances to distrust links inside urgent texts and check balances inside official banking apps, with no new tools to buy. Note that sender names can be imitated.
+Write a no-jargon explanation for keeping driving licence details correct on mParivahan. Go through verifying name spelling against the physical licence; next, reporting a licence number misused for challans; last, downloading documents from official transport portals. End by marking which steps need the account holder personally present.
 
-### 327. WhatsApp Forwards Safety For Clinic Front-Desk Staff
+## 327. E-Challan Payment Without Fake Portals (paid)
 
-Small habits against WhatsApp forwards help clinic front-desk staff during patient hours. Turn them into a simple action-steps card to slow down before forwarding alarming messages: they search exact phrases for official confirmation, then they check dates on old viral warnings, at zero cost. Remember: forwards often lose their original context.
+Write a practical guide for paying a genuine traffic e-challan safely. Describe reaching the official challan portal by typing its address, matching vehicle number and offence photographs first and keeping the payment receipt until records update with everyday examples. End by separating safe shortcuts from risky ones people often take.
 
-### 328. Courier Parcel Scams: Calm Steps For School Teachers
+## 328. Land Record Mutation Online Checks (paid)
 
-Courier Parcel Scams confusion leaves school teachers unsure between classes. Clear it with a monthly schedule to handle parcel delivery messages safely: how to track parcels only on official courier sites, when to refuse small fees through message links, for first-time users. Plainly: fake tracking pages harvest card details.
+Prepare a step-by-step summary for checking land record mutation status online. Show comparing survey numbers with the sale deed carefully, watching for unauthorised mutation applications and downloading records only from the state revenue portal in that order. Finish with questions to ask the provider when answers stay unclear.
 
-### 329. Online Sellers And Electricity Bill Scams Safety
+## 329. Property Registration Document Verification (paid)
 
-Safer choices around electricity bill scams begin handling daily orders for online sellers. Compare options in a simple action-steps card to verify power-bill threats without panic: chances to check dues through official utility channels versus distrust personal numbers sending disconnection warnings, with private details invented. Flag this: urgency pushes people past simple checks.
+Write short handbook notes for verifying documents before property registration day. Take checking encumbrance certificates for hidden loans, matching seller identity with revenue records and keeping originals in hand, never with brokers in a sensible sequence. Add what to do in the first hour if something still goes wrong.
 
-### 330. KYC Update Scams Habits For Job Seekers
+## 330. Stamp Duty E-Payment Receipt Safety (paid)
 
-Job seekers deserve confidence with KYC update scams applying by phone. Coach them to respond to KYC warnings through official routes using a monthly schedule: first use bank channels already known and trusted, next refuse document uploads through message links, for [group size] people. Remind them: copied bank logos prove nothing.
+Write practical tips for paying stamp duty through the e-payment system. Show generating challans only on the official state portal, verifying the property details printed on the certificate and storing the receipt with the registered deed copy in that order. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 331. SIM Swap Warnings Safety For Elderly Neighbours
+## 331. Birth Certificate Correction Online (paid)
 
-SIM Swap Warnings myths leave elderly neighbours exposed living alone. Bust the biggest in a simple action-steps card to notice signs a SIM may be hijacked: act quickly when signal vanishes unexpectedly; protect carrier accounts with extra verification, with no new tools to buy. Finish here: losing mobile signal can block recovery codes.
+Prepare a careful review for correcting errors on a birth certificate record. Take using the municipal portal rather than paid intermediaries, uploading only the documents the form requests and tracking application status with the acknowledgement number in a sensible sequence. End with what to save as proof and where to keep it safely.
 
-### 332. Job Offer Scams: Calm Steps For Housing-Society Volunteers
+## 332. Marriage Registration Portal Privacy (paid)
 
-Housing-society volunteers asked for help with job offer scams in the society office. Respond with a monthly schedule to spot fake job offers early: they refuse fees for interviews or training kits before they verify companies through official websites independently, at zero cost. Add that easy money offers often target job seekers.
+Prepare a plain-language plan for registering a marriage through an online portal. List limiting uploaded photographs to what officials require, checking witness details entered by the agent and collecting the certificate copy without extra charges as must-do items. Close with how to review this again after any big life change.
 
-### 333. Restaurant Billing Staff And Loan App Traps Safety
+## 333. Ration Card Member Addition Scams (paid)
 
-Loan App Traps choices affect money and peace of mind for restaurant billing staff in the lunch rush. Guide them to avoid predatory instant-loan apps in a simple action-steps card: check lender identity before granting contacts access; refuse apps demanding photo gallery access, for first-time users. Highlight: borrowed money should never cost privacy and dignity.
+Write practical tips for adding a family member to a ration card. Show applying through the state food department portal, refusing agents charging for a free government service and verifying the updated member list after approval in that order. Finish with questions to ask the provider when answers stay unclear.
 
-### 334. Investment Tip Scams Habits For Coaching-Centre Students
+## 334. Ayushman Card Hospital Admission Checks (paid)
 
-Investment Tip Scams examples reach coaching-centre students sharing notes online in real life monthly. Use them in a monthly schedule to question too-good investment pitches: verify advisers through official regulator listings, then refuse tips arriving through chat groups, with private details invented. Warn that screenshots of profits can be fabricated.
+Draft a short script and checklist for using an Ayushman card at admission. Deal with confirming the hospital appears on the empanelled list, never paying cash for covered treatment and keeping discharge summaries for claims one at a time. Add what to do in the first hour if something still goes wrong.
 
-### 335. Crypto Giveaway Scams Safety For Family Sharing A Tablet
+## 335. E-Shram Card Registration Without Agents (paid)
 
-Steady practice with crypto giveaway scams protects family members around one shared tablet. Arrange a simple action-steps card to ignore celebrity crypto giveaway bait around moments to refuse sending coins to receive more and verify announcements on official project channels, for [group size] people. Warning: giveaway pages often copy real branding.
+Create a simple review routine for registering for an e-Shram card as an unorganised worker. Cover using the official portal with Aadhaar-linked mobile, refusing shops charging high fees for free registration and updating occupation details when work changes. End by marking which steps need the account holder personally present.
 
-### 336. Charity Donation Scams: Calm Steps For New Smartphone Users
+## 336. EPFO UAN Activation and Passbook Access (paid)
 
-Protecting new smartphone users in month one online against charity donation scams starts with calm habits. Create a monthly schedule to donate after disasters without feeding impostors: reach charities through addresses already known; check receiver names before UPI payment, with no new tools to buy. Note that emotional photos can be copied from elsewhere.
+Prepare a calm, ordered checklist for activating a UAN and viewing the EPF passbook. Show setting the password on a personal device only, verifying employer contributions appear every month and correcting name mismatches before withdrawal season arrives in that order. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 337. Small-Office Teams And Tax Refund Scams Safety
+## 337. ESIC Health Card and Dispensary Records (paid)
 
-Questions about tax refund scams keep coming from small-office teams with shared computers. Answer with a simple action-steps card to handle refund messages through official tax channels, by urgency: distrust refund links in texts and emails; keep PAN details away from unknown callers, at zero cost. Warn that refunds never need secret codes.
+Draft a short script and checklist for using ESIC health benefits without record mix-ups. Cover checking dependant names listed on the card, updating family details after marriage or childbirth and keeping treatment records separate from employer files. Finish with questions to ask the provider when answers stay unclear.
 
-### 338. Travel Booking Scams Habits For Video Creators
+## 338. NPS Account Tier Choices and Passwords (paid)
 
-Handling travel booking scams calmly is learnable for video creators posting daily. Shape a monthly schedule to book trips without fake agent traps: verify hotel details through official property channels, then refuse full payment to personal accounts, for first-time users. Close with this: copied hotel photos make fake listings look real.
+Build a plain-English guide for managing a National Pension System account online. Work through understanding Tier 1 lock-in before adding extra money, then protecting the PRAN login like a bank account, and finally reviewing fund manager allocation once a year. Finish by naming the warning sign that means stop and seek help.
 
-### 339. Rental Deposit Scams Safety For Donation Volunteers
+## 339. PPF Account Online Deposit Verification (paid)
 
-Nobody taught donation volunteers about rental deposit scams, yet risks arrive collecting locally. Teach them to rent homes without deposit fraud through a simple action-steps card: visit properties or verify owners carefully; refuse token payments under time pressure, with private details invented. Final line: attractive rents can hide copied listings.
+Write short handbook notes for depositing into a Public Provident Fund account online. Include confirming the account number before the first transfer; also respecting the annual deposit ceiling across accounts; and downloading the passbook entry after each deposit. Add what to do in the first hour if something still goes wrong.
 
-### 340. Matrimonial Profile Scams Habits For Parents At Home
+## 340. Sukanya Samriddhi Account Guardian Access (paid)
 
-My parents deserve confidence with matrimonial profile scams at home. Coach them to spot money traps in matrimonial chats using a monthly schedule: first delay financial help until identities are verified, next watch for emergencies arriving too quickly, for [group size] people. Remind them: affection can be scripted by impostors.
+Write a practical guide for operating a Sukanya Samriddhi account for a daughter. Go through keeping guardian credentials away from school paperwork; next, tracking deposits against the yearly minimum; last, planning handover of documents when she turns adult. End with a calm recovery path if the worst has already happened.
 
-### 341. Scholarship And Exam Scams Safety For College Students
+## 341. Senior Citizen Savings Scheme Deposit Safety (paid)
 
-Scholarship And Exam Scams myths leave college students exposed in a hostel. Bust the biggest in a simple action-steps card to verify scholarship and exam offers safely: use official institution websites for applications; refuse fees sent to personal accounts, with no new tools to buy. Finish here: fake deadlines push students into quick payments.
+Write a structured set of notes for opening a Senior Citizens Savings Scheme deposit. Work through verifying interest payout dates into the savings account, then nominating family members at account opening itself, and finally refusing agents offering higher unofficial interest rates. Finish with a tidy folder structure for the related documents.
 
-### 342. Cyber Fraud Reporting: Calm Steps For Small Shop Owners
+## 342. Post Office Monthly Income Scheme Records (paid)
 
-Small shop owners asked for help with cyber fraud reporting at billing counters. Respond with a monthly schedule to report cyber fraud through official Indian channels: they call 1930 promptly after money loss before they file on the official cybercrime portal, at zero cost. Add that screenshots and transaction references strengthen reports.
+Write a practical guide for managing a post office monthly income scheme account. Describe checking interest credits reach the linked savings account, keeping the passbook updated at the home post office and renewing maturity instructions before the term ends with everyday examples. Finish with a tidy folder structure for the related documents.
 
-### 343. Remote Workers And Deepfake Video Calls Safety
+## 343. Kisan Vikas Patra Certificate Custody (paid)
 
-Deepfake Video Calls choices affect money and peace of mind for remote workers on home Wi-Fi. Guide them to verify surprising video calls from bosses or relatives in a simple action-steps card: ask questions only the real person knows; confirm payment requests through another channel, for first-time users. Highlight: seeing a face is no longer proof.
+Write short handbook notes for keeping Kisan Vikas Patra certificates safe. Describe storing physical certificates away from routine household papers, recording certificate numbers in a separate secure note and reporting loss to the issuing post office quickly with everyday examples. Add the exact words to use when refusing a suspicious request.
 
-### 344. Romance Scams Habits For Frequent Travellers
+## 344. Sovereign Gold Bond Demat Holding Checks (paid)
 
-Romance Scams examples reach frequent travellers on trips in real life monthly. Use them in a monthly schedule to notice money requests inside online relationships: keep financial boundaries with people never met, then tell a trusted friend about escalating requests, with private details invented. Warn that secrecy requests protect the impostor.
+Prepare an ordered plan for holding sovereign gold bonds in a demat account. Work through verifying interest credits arrive on schedule, then ignoring calls offering early redemption at a premium, and finally keeping nomination updated alongside other holdings. End by separating safe shortcuts from risky ones people often take.
 
-### 345. Browser Extensions Safety For Parents Of Teenagers
+## 345. RBI Retail Direct Gilt Account Security (paid)
 
-Steady practice with browser extensions protects parents of teenagers at home evenings. Arrange a simple action-steps card to keep browser add-ons trustworthy around moments to remove extensions nobody remembers installing and limit extensions that read every page, for [group size] people. Warning: useful tools can change owners and behaviour.
+Draft a short script and checklist for using the RBI Retail Direct platform for gilts. Set out logging in only through the official portal address, understanding settlement timelines before placing bids and refusing advisers promising promised auction allotments as separate checks. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 346. Download Sources: Calm Steps For Freelancers
+## 346. DigiLocker Document Sharing Controls (paid)
 
-Protecting freelancers in a spare room against download sources starts with calm habits. Create a monthly schedule to choose safe places to download software: prefer official maker or app-store listings; distrust unofficial free-copy download pages, with no new tools to buy. Note that free copies can carry hidden malware.
+Build a plain-English guide for sharing documents from DigiLocker with verifiers. Deal with issuing time-limited access instead of permanent shares, checking which documents were fetched by whom and revoking access after admission or job verification ends one at a time. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 347. Clinic Front-Desk Staff And Email Attachments Safety
+## 347. UMANG App Service Permissions Review (paid)
 
-Questions about email attachments keep coming from clinic front-desk staff during patient hours. Answer with a simple action-steps card to open attachments without inviting malware, by urgency: confirm unexpected invoices through another channel; distrust documents demanding macros be enabled, at zero cost. Warn that familiar sender names can be spoofed.
+Write practical tips for reviewing permissions granted to the UMANG app. Cover removing location access the services rarely need, logging out on shared family phones after use and updating the app only from the official store. Add what to do in the first hour if something still goes wrong.
 
-### 348. USB Drives Habits For School Teachers
+## 348. Income Tax E-Filing Account Lockdown (paid)
 
-Handling USB drives calmly is learnable for school teachers between classes. Shape a monthly schedule to handle found or shared USB drives safely: scan shared drives with updated protection, then keep personal backups away from unknown computers, for first-time users. Close with this: a free drive can carry harmful files.
+Prepare careful steps for locking down an income tax e-filing account. Take enabling pre-validated bank accounts for refunds only, checking filing history for returns never submitted and resetting the password after using an accountant computer in a sensible sequence. Finish with a tidy folder structure for the related documents.
 
-### 349. Public Charging Ports Safety For Online Sellers
+## 349. Form 16 and Salary Slip Sharing Limits (paid)
 
-Nobody taught online sellers about public charging ports, yet risks arrive handling daily orders. Teach them to charge phones safely while travelling through a simple action-steps card: prefer personal chargers and power banks; choose charge-only options when prompts appear, with private details invented. Final line: unknown ports deserve caution like unknown networks.
+Create a calm action plan for sharing Form 16 and salary slips for loan applications. Explain sending copies only to the lender official email first, followed by masking unrelated deductions where the lender allows and asking how long the documents stay on file. End by marking which steps need the account holder personally present.
 
-### 350. Bluetooth And Nearby Sharing: Calm Steps For Job Seekers
+## 350. GST Portal Login and Return Filing Access (paid)
 
-After a Bluetooth and nearby sharing scare, job seekers applying by phone want steadier habits. Make a monthly schedule to control wireless sharing around strangers: immediately turn off discoverability when not needed, later decline unexpected pairing or file requests, for [group size] people. Reassure them: convenience settings can stay open too long.
+Prepare an ordered plan for controlling access to the GST portal for a business. List giving accountants limited roles instead of the master login, reviewing return filing history for unknown entries and changing passwords when staff or consultants change as must-do items. Finish with a tidy folder structure for the related documents.
 
-### 351. Elderly Neighbours And Smart Cameras And TVs Safety
+## 351. MCA Company Director DIN Misuse Signs (paid)
 
-For elderly neighbours living alone, smart cameras and tvs can feel urgent. Slow it down with a simple action-steps card to protect connected cameras and televisions: change default device account passwords; review who can view camera feeds, with no new tools to buy. Note that indoor devices deserve account-level care.
+Write calm, usable notes for watching for misuse of a director identification number. Set out checking company master data for unknown appointments, keeping digital signature tokens physically secure and reporting forged filings to the registrar promptly as separate checks. End with the records worth keeping and the ones safe to delete.
 
-### 352. Guest Wi-Fi Separation Habits For Housing-Society Volunteers
+## 352. Trademark Journal Watch for Brand Misuse (paid)
 
-Lessons on guest Wi-Fi separation for housing-society volunteers in the society office should feel friendly. Write a monthly schedule to separate visitors from home devices with room to enable guest networks for visitors and gadgets and time to keep router settings away from guests, at zero cost. Warning: shared passwords spread beyond intended guests.
+Draft a short script and checklist for watching trademark journals for confusingly similar brands. Describe setting alerts for the business name and logo, consulting a trademark attorney before opposing filings and keeping first-use evidence organised by date with everyday examples. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 353. VPN Choices Safety For Restaurant Billing Staff
+## 353. Passport Seva Appointment Slot Scams (paid)
 
-Monthly checks on VPN choices suit restaurant billing staff in the lunch rush. Plan a simple action-steps card to decide when a VPN actually helps with triggers to compare privacy claims against real needs and avoid free VPNs with unclear business models, for first-time users. Note that a VPN shifts trust rather than removing it.
+Write short handbook notes for booking a passport appointment without paying slot sellers. Explain using only the official Passport Seva portal first, followed by refusing telegram groups selling earlier appointments and carrying originals listed on the appointment receipt. Add a final self-test of five questions with honest answers.
 
-### 354. Passkeys: Calm Steps For Coaching-Centre Students
+## 354. OCI Card Holder Travel Document Checks (paid)
 
-Busy days make passkeys harder for coaching-centre students sharing notes online. Give them a monthly schedule to move suitable accounts to passkey sign-in for real life: test passkeys on a second device, then keep recovery options until sign-in works everywhere, with private details invented. Stress that deleting old methods too early causes lockouts.
+Prepare a careful review for travelling with an OCI card and new passport. Describe carrying the OCI card alongside the current passport, updating passport particulars through the official service and verifying entry rules before booking non-refundable tickets with everyday examples. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 355. Family Sharing A Tablet And Recovery Codes Safety
+## 355. Voter ID Correction and Booth Information (paid)
 
-Confidence around recovery codes grows when family members practise around one shared tablet. Set a simple action-steps card to store backup codes for locked-out days with drills to keep printed codes away from devices and regenerate codes after sharing or losing them, for [group size] people. Remember: screenshots in cloud albums are weak storage.
+Create a calm action plan for correcting voter identity details before elections. Include applying through the official voter services portal; also checking the electoral roll entry after approval; and refusing callers asking for OTPs to fix records. End by separating safe shortcuts from risky ones people often take.
 
-### 356. Login Alerts And Sessions Habits For New Smartphone Users
+## 356. Aadhaar Virtual ID for Safer Sharing (paid)
 
-Helping new smartphone users handle login alerts and sessions in month one online starts with listening. Offer a monthly schedule to review active sessions and login alerts: how to sign out devices nobody recognises and check alert settings on email and banking, with no new tools to buy. Mention that old sessions can outlive password changes.
+Create a calm action plan for using an Aadhaar virtual ID. Explain generating a fresh virtual ID for each new verifier first, followed by knowing it expires and can be regenerated and refusing demands for the full number. End with the official route for complaints when support fails you.
 
-### 357. Third-Party App Access Safety For Small-Office Teams
+## 357. Aadhaar Biometric Locking and Unlocking (paid)
 
-Small-office teams want third-party app access explained without jargon with shared computers. Produce a simple action-steps card to prune apps connected to main accounts in everyday words: revoke access for services no longer used; review what data each connection can see, at zero cost. Reminder: forgotten connections keep quiet access.
+Write a practical guide for locking Aadhaar biometrics between uses. Cover unlocking only for the minutes a transaction needs, remembering the lock also blocks genuine authentication and using the official UIDAI channels for status checks. Add a final self-test of five questions with honest answers.
 
-### 358. Old Account Closure: Calm Steps For Video Creators
+## 358. Offline Aadhaar XML Verification Risks (paid)
 
-Old Account Closure safety matters for video creators posting daily. Build a monthly schedule to close forgotten accounts safely: search inboxes for old signup messages; download needed records before closing accounts, for first-time users. Remember: dormant accounts still hold personal data.
+Build a decision guide for sharing offline Aadhaar verification files safely. Go through setting a share code the verifier cannot guess; next, sending the file only to the requesting organisation; last, deleting copies from chat threads after verification. End with what to save as proof and where to keep it safely.
 
-### 359. Donation Volunteers And Cloud Drive Sharing Safety
+## 359. PAN Card Reprint and Correction Routes (paid)
 
-When worries about cloud drive sharing grow collecting locally, donation volunteers need trusted steps. Draft a simple action-steps card to share files without exposing whole folders: first set view-only access for sensitive documents, then expire links after the need ends, with private details invented. End here: anyone-with-link settings travel further than intended.
+Write a structured set of notes for ordering a PAN card reprint or correction. Go through using authorised PAN service portals only; next, checking the photograph and signature uploaded; last, tracking dispatch without paying delivery agents extra. Close with a two-minute monthly check that keeps this habit alive.
 
-### 360. Document Sharing: Calm Steps For Parents At Home
+## 360. Bank Account Nominee Registration Audit (paid)
 
-After a document sharing scare, my parents at home want steadier habits. Make a monthly schedule to share identity documents with less exposure: immediately mask copies where official guidance allows, later send documents through channels already verified, for [group size] people. Reassure them: full document images can be reused by impostors.
+Draft a short script and checklist for auditing nominee registrations across bank accounts. Deal with confirming nominee names match current family wishes, adding shares where multiple nominees are allowed and revisiting nominations after marriage, divorce or bereavement one at a time. Finish by naming the warning sign that means stop and seek help.
 
-### 361. College Students And Photo Location Metadata Safety
+## 361. Safe Deposit Locker Agreement Renewal (paid)
 
-For college students in a hostel, photo location metadata can feel urgent. Slow it down with a simple action-steps card to share photos without revealing home locations: remove location data before public posting; check camera location settings monthly, with no new tools to buy. Note that holiday photos can reveal empty homes.
+Make a one-page checklist for renewing a bank safe deposit locker agreement. Set out reading the revised liability clauses before signing, updating nominee details for locker access and inventorying contents privately after every visit as separate checks. End with the official route for complaints when support fails you.
 
-### 362. Location Sharing Controls Habits For Small Shop Owners
+## 362. Dormant Locker and Unclaimed Deposit Searches (paid)
 
-Lessons on location sharing controls for small shop owners at billing counters should feel friendly. Write a monthly schedule to share live location only with clear limits with room to set time limits for family location sharing and time to review apps holding always-on location, at zero cost. Warning: convenience can become quiet surveillance.
+Write a practical guide for searching for unclaimed deposits and dormant lockers. Deal with using the RBI UDGAM portal for old accounts, gathering death certificates for deceased relatives claims and refusing agents demanding a percentage of recovered money one at a time. Finish by naming the warning sign that means stop and seek help.
 
-### 363. Video Call Privacy Safety For Remote Workers
+## 363. Cheque Book Custody at Home and Office (paid)
 
-Monthly checks on video call privacy suit remote workers on home Wi-Fi. Plan a simple action-steps card to run video calls without leaking private details with triggers to check backgrounds for documents and screens and use waiting rooms for public meeting links, for first-time users. Note that meeting links can travel beyond invitees.
+Create a simple review routine for storing cheque books safely at home and office. Set out keeping signed blank cheques strictly forbidden, recording cheque numbers issued in a register and reporting a missing leaf to the bank immediately as separate checks. Add the exact words to use when refusing a suspicious request.
 
-### 364. Invoice Fraud: Calm Steps For Frequent Travellers
+## 364. Demand Draft Purchase and Cancellation (paid)
 
-Busy days make invoice fraud harder for frequent travellers on trips. Give them a monthly schedule to verify supplier payment changes before paying for real life: confirm bank-detail changes through known numbers, then pause when invoice urgency suddenly increases, with private details invented. Stress that copied letterheads make fake invoices look routine.
+Draft ordered steps for buying and cancelling a demand draft safely. Set out verifying payee name spelling before the draft prints, keeping the counterfoil until the payee confirms receipt and following the issuing branch process for cancellation refunds as separate checks. Add a final self-test of five questions with honest answers.
 
-### 365. Parents Of Teenagers And Staff Access And Offboarding Safety
+## 365. NEFT RTGS IMPS Cut-Off and Limits (paid)
 
-Confidence around staff access and offboarding grows when parents of teenagers practise at home evenings. Set a simple action-steps card to give staff only access their roles need with drills to create separate logins for every person and remove access the day someone leaves, for [group size] people. Remember: shared logins hide who changed what.
+Draft a short script and checklist for choosing between NEFT, RTGS and IMPS transfers. Show matching transfer urgency against charges and limits, noting settlement timings on bank holidays and splitting large payments only when limits truly require in that order. End with the official route for complaints when support fails you.
 
-### 366. Customer Data Handling Habits For Freelancers
+## 366. Standing Instruction Cancellation at Banks (paid)
 
-Helping freelancers handle customer data handling in a spare room starts with listening. Offer a monthly schedule to guard customer details in daily business: how to limit customer lists to staff who need them and avoid sending full lists through personal chats, with no new tools to buy. Mention that customer trust is part of business value.
+Write practical tips for cancelling standing instructions that keep debiting. Set out listing every auto-debit from recent statements, confirming cancellation in writing from the bank and watching the next cycle to verify debits stopped as separate checks. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 367. Website Admin Accounts Safety For Clinic Front-Desk Staff
+## 367. ECS Mandate Revocation for Old Loans (paid)
 
-Clinic front-desk staff want website admin accounts explained without jargon during patient hours. Produce a simple action-steps card to protect business websites from takeover in everyday words: update site software and plugins promptly; remove unused admin accounts and plugins, at zero cost. Reminder: abandoned plugins become open doors.
+Create a clear checklist for revoking ECS mandates after a loan closes. Set out collecting the loan closure letter from the lender, submitting mandate cancellation to the account bank and disputing debits that continue after revocation confirmation as separate checks. Finish with questions to ask the provider when answers stay unclear.
 
-### 368. Domain And Hosting Accounts: Calm Steps For School Teachers
+## 368. Credit Card EMI Conversion Traps (paid)
 
-Domain And Hosting Accounts safety matters for school teachers between classes. Build a monthly schedule to secure domains and hosting logins: lock domains against unauthorised transfers; protect registrar accounts with second factor, for first-time users. Remember: losing a domain can silence a business online.
+Make a one-page checklist for converting credit card purchases into EMI plans. Describe comparing total interest against the advertised monthly figure, checking foreclosure charges before choosing longer tenures and keeping the card limit headroom for genuine emergencies with everyday examples. Close by noting which details must never be shared with strangers.
 
-### 369. Online Sellers And Billing Computers Safety
+## 369. Balance Transfer Offer Verification (paid)
 
-When worries about billing computers grow handling daily orders, online sellers need trusted steps. Draft a simple action-steps card to protect shop billing computers daily: first separate billing work from casual browsing, then back up accounts data away from the counter, with private details invented. End here: one infected counter machine can stop billing.
+Build a decision guide for evaluating credit card balance transfer offers. Show reading processing fees and post-offer interest rates, confirming the old card closure after transfer completes and avoiding new spending on the transferred balance card in that order. Close by noting which details must never be shared with strangers.
 
-### 370. Seller Account Protection Habits For Job Seekers
+## 370. Debt Settlement Company Warning Signs (paid)
 
-Job seekers face risks from seller account protection applying by phone. Prepare a monthly schedule to protect marketplace seller accounts, with time to review payout bank details after every alert and practice to distrust support chats asking for codes, for [group size] people. Mention that payout changes deserve slow verification.
+Prepare a plain-language plan for recognising debt settlement companies that worsen debt. List refusing advice to stop paying banks deliberately, checking whether the firm is regulated at all and speaking directly with lenders about restructuring options as must-do items. Finish by naming the warning sign that means stop and seek help.
 
-### 371. WhatsApp Business Safety For Elderly Neighbours
+## 371. Gold Loan Online Application Privacy (paid)
 
-Blunting WhatsApp business fits routines for elderly neighbours living alone. Design a simple action-steps card to secure business WhatsApp numbers around chances to limit linked devices to trusted staff computers and review catalogue and payment links regularly, with no new tools to buy. Note that customers trust messages from hijacked numbers.
+Prepare a calm, ordered checklist for applying for a gold loan through digital channels. Describe verifying the lender is a regulated finance company, never couriering jewellery to unverified addresses and reading auction notice terms before pledging family gold with everyday examples. Add a final self-test of five questions with honest answers.
 
-### 372. Backup Restore Drills: Calm Steps For Housing-Society Volunteers
+## 372. Home Loan DSA Agent Document Handling (paid)
 
-Small habits against backup restore drills help housing-society volunteers in the society office. Turn them into a monthly schedule to prove backups actually restore: they restore sample files on a spare device, then they note how long recovery really takes, at zero cost. Remember: untested backups are only hopeful copies.
+Draft a short script and checklist for sharing documents with a home loan agent. Explain sending masked copies until the lender is confirmed first, followed by tracking which banks received the application file and refusing blank signed forms for faster processing. Close with how to review this again after any big life change.
 
-### 373. Restaurant Billing Staff And Malware Warning Signs Safety
+## 373. Education Loan Guarantor Fraud Risks (paid)
 
-Malware Warning Signs confusion leaves restaurant billing staff unsure in the lunch rush. Clear it with a simple action-steps card to recognise possible malware without panic: how to note new pop-ups, battery drain and redirects, when to use built-in protection scans from official settings, for first-time users. Plainly: random cleaner apps can worsen problems.
+Draft ordered steps for protecting guarantors in education loan applications. List reading liability clauses before signing as guarantor, verifying the institute admission letter independently and keeping copies of every document signed at the bank as must-do items. Finish by naming the warning sign that means stop and seek help.
 
-### 374. Suspicious Login Response Habits For Coaching-Centre Students
+## 374. Car Loan Foreclosure and NOC Collection (paid)
 
-Safer choices around suspicious login response begin sharing notes online for coaching-centre students. Compare options in a monthly schedule to respond to unknown login alerts calmly: chances to change passwords from a clean trusted device versus revoke sessions after changing credentials, with private details invented. Flag this: alert messages themselves can be fake.
+Build a short safety routine for foreclosing a car loan and collecting the NOC. Take confirming foreclosure charges in writing first, collecting the no-objection certificate for the transport office and checking credit reports update to closed status in a sensible sequence. Close by noting which details must never be shared with strangers.
 
-### 375. Data Breach Notices Safety For Family Sharing A Tablet
+## 375. Two-Wheeler Loan Dealer Add-On Traps (paid)
 
-Family members deserve confidence with data breach notices around one shared tablet. Coach them to act sensibly after breach notifications using a simple action-steps card: first change reused passwords on affected accounts first, next watch for phishing using breach details, for [group size] people. Remind them: breach emails can also be imitated.
+Prepare a calm, ordered checklist for avoiding add-on traps in two-wheeler loans. List separating insurance and accessory costs from the loan, refusing extended warranties bundled without consent and verifying the EMI schedule against the sanction letter as must-do items. Add a final self-test of five questions with honest answers.
 
-### 376. Protecting Clinic Front-Desk Staff: SMS Scams Basics
+## 376. Kisan Credit Card Limit Renewal Checks (paid)
 
-Nobody taught clinic front-desk staff about SMS scams, yet risks arrive during patient hours. Teach them to judge bank-style text messages safely through a habit review: distrust links inside urgent texts; check balances inside official banking apps, at a calm pace. Final line: sender names can be imitated.
+Make a one-page checklist for renewing a Kisan Credit Card limit each season. Go through confirming the crop and land details recorded; next, checking interest subvention applied correctly; last, refusing middlemen who charge for renewal paperwork. End with the official route for complaints when support fails you.
 
-### 377. Help School Teachers Handle WhatsApp Forwards
+## 377. Self-Help Group Loan Record Keeping (paid)
 
-After a WhatsApp forwards scare, school teachers between classes want steadier habits. Make a fill-in template to slow down before forwarding alarming messages: immediately search exact phrases for official confirmation, later check dates on old viral warnings, with Indian examples. Reassure them: forwards often lose their original context.
+Prepare a calm, ordered checklist for keeping self-help group loan records transparent. Show maintaining the group register with dual signatures, photographing ledger pages after every meeting and rotating cash handling duties among members regularly in that order. End by separating safe shortcuts from risky ones people often take.
 
-### 378. Practical Courier Parcel Scams Guidance For Online Sellers
+## 378. Microfinance Collection Agent Conduct (paid)
 
-For online sellers handling daily orders, courier parcel scams can feel urgent. Slow it down with a habit review to handle parcel delivery messages safely: track parcels only on official courier sites; refuse small fees through message links, in large print. Note that fake tracking pages harvest card details.
+Create a simple review routine for dealing with microfinance collection agents at home. Show verifying agent identity against the loan card, insisting on receipts for every cash repayment and reporting coercive collection to the lender grievance cell in that order. End with what to save as proof and where to keep it safely.
 
-### 379. Everyday Electricity Bill Scams Confidence For Job Seekers
+## 379. Chit Fund Auction Record Verification (paid)
 
-Lessons on electricity bill scams for job seekers applying by phone should feel friendly. Write a fill-in template to verify power-bill threats without panic with room to check dues through official utility channels and time to distrust personal numbers sending disconnection warnings, in one weekend sitting. Warning: urgency pushes people past simple checks.
+Write a practical guide for verifying chit fund auction records as a subscriber. Walk through checking the foreman registration with the state registrar, attending auctions or reading minutes after each draw and keeping payment receipts for every instalment made without skipping checks. Close with a two-minute monthly check that keeps this habit alive.
 
-### 380. Protecting Elderly Neighbours: KYC Update Scams Basics
+## 380. Nidhi Company Deposit Warning Signs (paid)
 
-Monthly checks on KYC update scams suit elderly neighbours living alone. Plan a habit review to respond to KYC warnings through official routes with triggers to use bank channels already known and trusted and refuse document uploads through message links, with only a phone. Note that copied bank logos prove nothing.
+Write a practical guide for recognising risks in Nidhi company deposits. Set out checking the company appears on official MCA records, doubting interest rates far above bank deposits and understanding deposits lack deposit insurance protection as separate checks. Add what to do in the first hour if something still goes wrong.
 
-### 381. Help Housing-Society Volunteers Handle SIM Swap Warnings
+## 381. Cooperative Bank Deposit Insurance Limits (paid)
 
-Busy days make SIM swap warnings harder for housing-society volunteers in the society office. Give them a fill-in template to notice signs a SIM may be hijacked for real life: act quickly when signal vanishes unexpectedly, then protect carrier accounts with extra verification, at a calm pace. Stress that losing mobile signal can block recovery codes.
+Build a decision guide for understanding deposit insurance in cooperative banks. Explain knowing the insured limit per depositor per bank first, followed by spreading large savings across institutions thoughtfully and checking the bank licence status with the regulator. Add the exact words to use when refusing a suspicious request.
 
-### 382. Practical Job Offer Scams Guidance For Restaurant Billing Staff
+## 382. Small Finance Bank Account Opening Checks (paid)
 
-Confidence around job offer scams grows when restaurant billing staff practise in the lunch rush. Set a habit review to spot fake job offers early with drills to refuse fees for interviews or training kits and verify companies through official websites independently, with Indian examples. Remember: easy money offers often target job seekers.
+Draft ordered steps for opening an account with a small finance bank. Set out verifying the bank licence and branch presence, reading charges for services marketed as free and testing small deposits before moving salary credits as separate checks. End with what to save as proof and where to keep it safely.
 
-### 383. Everyday Loan App Traps Confidence For Coaching-Centre Students
+## 383. Digital-Only Bank App Account Recovery (paid)
 
-Helping coaching-centre students handle loan app traps sharing notes online starts with listening. Offer a fill-in template to avoid predatory instant-loan apps: how to check lender identity before granting contacts access and refuse apps demanding photo gallery access, in large print. Mention that borrowed money should never cost privacy and dignity.
+Write short handbook notes for recovering access to a digital-only bank account. Describe keeping registered email and mobile details current, understanding video KYC steps for reactivation and saving the customer care number from the official site with everyday examples. Finish by naming the warning sign that means stop and seek help.
 
-### 384. Protecting Family Sharing A Tablet: Investment Tip Scams Basics
+## 384. Salary Account Conversion After Job Change (paid)
 
-Family members want investment tip scams explained without jargon around one shared tablet. Produce a habit review to question too-good investment pitches in everyday words: verify advisers through official regulator listings; refuse tips arriving through chat groups, in one weekend sitting. Reminder: screenshots of profits can be fabricated.
+Prepare a careful review for converting a salary account after changing jobs. Explain checking minimum balance rules once salary stops first, followed by updating employer details with the new organisation and closing duplicate accounts opened by each employer. Close with how long each record should be kept, and why.
 
-### 385. Help New Smartphone Users Handle Crypto Giveaway Scams
+## 385. Student Bank Account Campus Offer Traps (paid)
 
-Crypto Giveaway Scams safety matters for new smartphone users in month one online. Build a fill-in template to ignore celebrity crypto giveaway bait: refuse sending coins to receive more; verify announcements on official project channels, with only a phone. Remember: giveaway pages often copy real branding.
+Draft ordered steps for evaluating campus bank offers for students. Set out reading debit card annual fees after the free year, refusing credit cards pitched during enrolment and linking alerts to a personal phone as separate checks. End with what to save as proof and where to keep it safely.
 
-### 386. Practical Charity Donation Scams Guidance For Small-Office Teams
+## 386. NRI Property Sale Repatriation Paperwork (paid)
 
-When worries about charity donation scams grow with shared computers, small-office teams need trusted steps. Draft a habit review to donate after disasters without feeding impostors: first reach charities through addresses already known, then check receiver names before UPI payment, at a calm pace. End here: emotional photos can be copied from elsewhere.
+Draft a short script and checklist for repatriating proceeds from an NRI property sale. Go through preparing tax deduction certificates before transfer requests; next, using authorised dealer bank channels only; last, refusing informal hawala offers promising better rates. End with a calm recovery path if the worst has already happened.
 
-### 387. Everyday Tax Refund Scams Confidence For Video Creators
+## 387. Foreign Remittance Purpose Code Accuracy (paid)
 
-Video creators face risks from tax refund scams posting daily. Prepare a fill-in template to handle refund messages through official tax channels, with time to distrust refund links in texts and emails and practice to keep PAN details away from unknown callers, with Indian examples. Mention that refunds never need secret codes.
+Write a practical guide for sending foreign remittances with correct purpose codes. Explain choosing the purpose matching the actual transaction first, followed by keeping invoices and fee receipts for bank queries and understanding annual remittance limits under the scheme. End by marking which steps need the account holder personally present.
 
-### 388. Protecting Donation Volunteers: Travel Booking Scams Basics
+## 388. International Wire Recall for Wrong Details (paid)
 
-Blunting travel booking scams fits routines for donation volunteers collecting locally. Design a habit review to book trips without fake agent traps around chances to verify hotel details through official property channels and refuse full payment to personal accounts, in large print. Note that copied hotel photos make fake listings look real.
+Write a simple explanation for recalling an international wire sent with wrong details. Take contacting the sending bank within hours of discovery, providing the transaction reference exactly as printed and expecting recall fees and uncertain recovery timelines in a sensible sequence. Add a final self-test of five questions with honest answers.
 
-### 389. Everyday Rental Deposit Scams Confidence For Parents At Home
+## 389. SWIFT Copy and Payment Tracking Requests (paid)
 
-Lessons on rental deposit scams for my parents at home should feel friendly. Write a fill-in template to rent homes without deposit fraud with room to visit properties or verify owners carefully and time to refuse token payments under time pressure, in one weekend sitting. Warning: attractive rents can hide copied listings.
+Write a structured set of notes for tracking an international payment with bank references. Deal with asking the bank for the payment tracking reference, sharing references only with the intended beneficiary and ignoring third-party trackers asking for login details one at a time. End with the official route for complaints when support fails you.
 
-### 390. Protecting College Students: Matrimonial Profile Scams Basics
+## 390. Currency Exchange at Airports and Agents (paid)
 
-Monthly checks on matrimonial profile scams suit college students in a hostel. Plan a habit review to spot money traps in matrimonial chats with triggers to delay financial help until identities are verified and watch for emergencies arriving too quickly, with only a phone. Note that affection can be scripted by impostors.
+Make a careful checklist for exchanging currency at airports and local agents. Cover comparing the rate against the day reference rate, counting notes and checking denominations before leaving and keeping the encashment certificate for reconversion later. End with what to save as proof and where to keep it safely.
 
-### 391. Help Small Shop Owners Handle Scholarship And Exam Scams
+## 391. Smart Door Lock Guest Code Management (paid)
 
-Busy days make scholarship and exam scams harder for small shop owners at billing counters. Give them a fill-in template to verify scholarship and exam offers safely for real life: use official institution websites for applications, then refuse fees sent to personal accounts, at a calm pace. Stress that fake deadlines push students into quick payments.
+Draft ordered steps for managing guest codes on a smart door lock. Include giving visitors temporary codes that expire automatically; also deleting codes issued to former domestic staff; and keeping a physical key backup outside the app. End with what to save as proof and where to keep it safely.
 
-### 392. Practical Cyber Fraud Reporting Guidance For Remote Workers
+## 392. Video Doorbell Footage Sharing Limits (paid)
 
-Confidence around cyber fraud reporting grows when remote workers practise on home Wi-Fi. Set a habit review to report cyber fraud through official Indian channels with drills to call 1930 promptly after money loss and file on the official cybercrime portal, with Indian examples. Remember: screenshots and transaction references strengthen reports.
+Write a practical guide for sharing video doorbell footage with neighbours and police. Take exporting only the minutes relevant to an incident, blurring faces of uninvolved passers-by where possible and checking cloud subscription terms for footage retention in a sensible sequence. Add what to do in the first hour if something still goes wrong.
 
-### 393. Everyday Deepfake Video Calls Confidence For Frequent Travellers
+## 393. Smart Refrigerator Account and Camera Privacy (paid)
 
-Helping frequent travellers handle deepfake video calls on trips starts with listening. Offer a fill-in template to verify surprising video calls from bosses or relatives: how to ask questions only the real person knows and confirm payment requests through another channel, in large print. Mention that seeing a face is no longer proof.
+Prepare a step-by-step summary for setting up a smart refrigerator with a camera. List disabling interior cameras the household never uses, removing the previous owner account after buying second-hand and updating firmware through the manufacturer app only as must-do items. End by marking which steps need the account holder personally present.
 
-### 394. Protecting Parents Of Teenagers: Romance Scams Basics
+## 394. Robot Vacuum Floor Map Data (paid)
 
-Parents of teenagers want romance scams explained without jargon at home evenings. Produce a habit review to notice money requests inside online relationships in everyday words: keep financial boundaries with people never met; tell a trusted friend about escalating requests, in one weekend sitting. Reminder: secrecy requests protect the impostor.
+Prepare a careful review for controlling floor map data from a robot vacuum. Cover deleting maps before sending the device for repair, restricting cloud sharing of room layouts and resetting the device fully before resale or gifting. Close by noting which details must never be shared with strangers.
 
-### 395. Help Freelancers Handle Browser Extensions
+## 395. Smart Air Conditioner Remote Access (paid)
 
-Browser Extensions safety matters for freelancers in a spare room. Build a fill-in template to keep browser add-ons trustworthy: remove extensions nobody remembers installing; limit extensions that read every page, with only a phone. Remember: useful tools can change owners and behaviour.
+Create a clear checklist for securing remote access to a smart air conditioner. List changing the default account password at installation, removing installer access after the service visit and checking schedules nobody in the house created as must-do items. End with the records worth keeping and the ones safe to delete.
 
-### 396. Practical Download Sources Guidance For Clinic Front-Desk Staff
+## 396. Inverter and Solar App Account Safety (paid)
 
-When worries about download sources grow during patient hours, clinic front-desk staff need trusted steps. Draft a habit review to choose safe places to download software: first prefer official maker or app-store listings, then distrust unofficial free-copy download pages, at a calm pace. End here: free copies can carry hidden malware.
+Draft ordered steps for protecting inverter and rooftop solar monitoring apps. Include verifying generation figures against electricity bills; also limiting installer dashboard access after commissioning; and updating the Wi-Fi password the inverter stores. Close with a two-minute monthly check that keeps this habit alive.
 
-### 397. Everyday Email Attachments Confidence For School Teachers
+## 397. EV Home Charger Access Controls (paid)
 
-School teachers face risks from email attachments between classes. Prepare a fill-in template to open attachments without inviting malware, with time to confirm unexpected invoices through another channel and practice to distrust documents demanding macros be enabled, with Indian examples. Mention that familiar sender names can be spoofed.
+Draft ordered steps for controlling who can start a home EV charger. Walk through enabling RFID or app authorisation for shared parking, reviewing charging sessions for unknown vehicles and updating charger firmware during daylight hours without skipping checks. End with the official route for complaints when support fails you.
 
-### 398. Protecting Online Sellers: USB Drives Basics
+## 398. Dashcam Footage and GPS Privacy (paid)
 
-Blunting USB drives fits routines for online sellers handling daily orders. Design a habit review to handle found or shared USB drives safely around chances to scan shared drives with updated protection and keep personal backups away from unknown computers, in large print. Note that a free drive can carry harmful files.
+Draft ordered steps for handling dashcam footage and location tracks. Go through formatting memory cards before selling the car; next, sharing clips without exposing daily home routes; last, checking parking mode recordings after minor bumps. Add the exact words to use when refusing a suspicious request.
 
-### 399. Help Job Seekers Handle Public Charging Ports
+## 399. Baby Monitor Camera Account Hardening (paid)
 
-Small habits against public charging ports help job seekers applying by phone. Turn them into a fill-in template to charge phones safely while travelling: they prefer personal chargers and power banks, then they choose charge-only options when prompts appear, in one weekend sitting. Remember: unknown ports deserve caution like unknown networks.
+Create a simple review routine for hardening a baby monitor camera account. Include changing default passwords before first use; also disabling remote viewing when travelling without the baby; and pointing cameras away from changing areas. Add a final self-test of five questions with honest answers.
 
-### 400. Practical Bluetooth And Nearby Sharing Guidance For Elderly Neighbours
+## 400. Pet Feeder and Pet Camera Accounts (paid)
 
-Bluetooth And Nearby Sharing confusion leaves elderly neighbours unsure living alone. Clear it with a habit review to control wireless sharing around strangers: how to turn off discoverability when not needed, when to decline unexpected pairing or file requests, with only a phone. Plainly: convenience settings can stay open too long.
+Create a simple review routine for securing automatic pet feeder and camera accounts. Walk through limiting who can trigger feeding remotely, removing pet-sitter access after holidays end and checking feeding logs for unexplained extra portions without skipping checks. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 401. Everyday Smart Cameras And TVs Confidence For Housing-Society Volunteers
+## 401. Home Printer Network Exposure (paid)
 
-Safer choices around smart cameras and tvs begin in the society office for housing-society volunteers. Compare options in a fill-in template to protect connected cameras and televisions: chances to change default device account passwords versus review who can view camera feeds, at a calm pace. Flag this: indoor devices deserve account-level care.
+Prepare an ordered plan for keeping a home printer from exposing documents. Work through disabling cloud printing features never used, then clearing stored print jobs from device memory, and finally placing the printer on the guest network segment. Finish by naming the warning sign that means stop and seek help.
 
-### 402. Protecting Restaurant Billing Staff: Guest Wi-Fi Separation Basics
+## 402. Network Storage Drive Remote Access (paid)
 
-Restaurant billing staff deserve confidence with guest Wi-Fi separation in the lunch rush. Coach them to separate visitors from home devices using a habit review: first enable guest networks for visitors and gadgets, next keep router settings away from guests, with Indian examples. Remind them: shared passwords spread beyond intended guests.
+Write practical tips for controlling remote access to a home network storage drive. Explain disabling direct internet exposure of the admin panel first, followed by creating separate user accounts for each family member and testing backups before trusting the drive alone. End with what to save as proof and where to keep it safely.
 
-### 403. Help Coaching-Centre Students Handle VPN Choices
+## 403. Mesh Wi-Fi Node Placement and Admin Access (paid)
 
-VPN Choices myths leave coaching-centre students exposed sharing notes online. Bust the biggest in a fill-in template to decide when a VPN actually helps: compare privacy claims against real needs; avoid free VPNs with unclear business models, in large print. Finish here: a VPN shifts trust rather than removing it.
+Draft ordered steps for administering a mesh Wi-Fi system at home. Cover restricting admin app access to one trusted phone, updating all nodes during the same maintenance window and removing old nodes sold or given away. Add a final self-test of five questions with honest answers.
 
-### 404. Practical Passkeys Guidance For Family Sharing A Tablet
+## 404. Wi-Fi Repeater Default Password Cleanup (paid)
 
-Family members asked for help with passkeys around one shared tablet. Respond with a habit review to move suitable accounts to passkey sign-in: they test passkeys on a second device before they keep recovery options until sign-in works everywhere, in one weekend sitting. Add that deleting old methods too early causes lockouts.
+Write a simple explanation for cleaning up a Wi-Fi repeater after installation. Describe changing the repeater admin password from factory defaults, hiding management access from the extended network and resetting forgotten repeaters before discarding them with everyday examples. Finish with a tidy folder structure for the related documents.
 
-### 405. Everyday Recovery Codes Confidence For New Smartphone Users
+## 405. Smart Plug Energy Monitoring Privacy (paid)
 
-Recovery Codes choices affect money and peace of mind for new smartphone users in month one online. Guide them to store backup codes for locked-out days in a fill-in template: keep printed codes away from devices; regenerate codes after sharing or losing them, with only a phone. Highlight: screenshots in cloud albums are weak storage.
+Create a simple review routine for using smart plugs without leaking household routines. Describe recognising usage graphs reveal when homes sit empty, limiting account sharing with flatmates who move out and unplugging faulty plugs showing phantom switching with everyday examples. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 406. Protecting Small-Office Teams: Login Alerts And Sessions Basics
+## 406. Smart Bulb and Switch App Permissions (paid)
 
-Login Alerts And Sessions examples reach small-office teams with shared computers in real life monthly. Use them in a habit review to review active sessions and login alerts: sign out devices nobody recognises, then check alert settings on email and banking, at a calm pace. Warn that old sessions can outlive password changes.
+Write calm, usable notes for reviewing permissions for smart bulb apps. Cover removing location access lighting rarely needs, grouping control so guests cannot access cameras and deleting accounts of brands abandoned after upgrades. End with what to save as proof and where to keep it safely.
 
-### 407. Help Video Creators Handle Third-Party App Access
+## 407. Water Purifier Service App Data (paid)
 
-Steady practice with third-party app access protects video creators posting daily. Arrange a fill-in template to prune apps connected to main accounts around moments to revoke access for services no longer used and review what data each connection can see, with Indian examples. Warning: forgotten connections keep quiet access.
+Prepare a calm, ordered checklist for managing data in a water purifier service app. Cover verifying technician identity against the service booking, checking filter replacement claims against usage readings and removing address details after moving house. End with the records worth keeping and the ones safe to delete.
 
-### 408. Practical Old Account Closure Guidance For Donation Volunteers
+## 408. Geyser and Smart Water Heater Controls (paid)
 
-Protecting donation volunteers collecting locally against old account closure starts with calm habits. Create a habit review to close forgotten accounts safely: search inboxes for old signup messages; download needed records before closing accounts, in large print. Note that dormant accounts still hold personal data.
+Write a practical guide for securing smart geyser controls against misuse. Deal with setting maximum temperature limits for child safety, reviewing heating schedules created by installers and disabling remote control during long vacations one at a time. Close by noting which details must never be shared with strangers.
 
-### 409. Help Parents At Home Handle Cloud Drive Sharing
+## 409. Air Purifier Filter Subscription Scams (paid)
 
-Small habits against cloud drive sharing help my parents at home. Turn them into a fill-in template to share files without exposing whole folders: they set view-only access for sensitive documents, then they expire links after the need ends, in one weekend sitting. Remember: anyone-with-link settings travel further than intended.
+Create a clear checklist for avoiding filter subscription traps for air purifiers. Show comparing genuine filter prices across authorised sellers, refusing auto-renewal plans with unclear cancellation and checking air quality readings against independent sources in that order. End by marking which steps need the account holder personally present.
 
-### 410. Practical Document Sharing Guidance For College Students
+## 410. Smart Washing Machine Service Diagnostics (paid)
 
-Document Sharing confusion leaves college students unsure in a hostel. Clear it with a habit review to share identity documents with less exposure: how to mask copies where official guidance allows, when to send documents through channels already verified, with only a phone. Plainly: full document images can be reused by impostors.
+Write a no-jargon explanation for sharing diagnostics from a smart washing machine. Explain approving data uploads only during genuine service visits first, followed by removing the appliance from the account before resale and checking child lock settings after app updates. End with the records worth keeping and the ones safe to delete.
 
-### 411. Everyday Photo Location Metadata Confidence For Small Shop Owners
+## 411. Television Camera and Microphone Settings (paid)
 
-Safer choices around photo location metadata begin at billing counters for small shop owners. Compare options in a fill-in template to share photos without revealing home locations: chances to remove location data before public posting versus check camera location settings monthly, at a calm pace. Flag this: holiday photos can reveal empty homes.
+Write a no-jargon explanation for controlling camera and microphone settings on smart televisions. Go through covering built-in cameras when video calls end; next, reviewing voice recognition consent buried in menus; last, resetting the television before selling or donating. Add the exact words to use when refusing a suspicious request.
 
-### 412. Protecting Remote Workers: Location Sharing Controls Basics
+## 412. Set-Top Box and Streaming Stick Accounts (paid)
 
-Remote workers deserve confidence with location sharing controls on home Wi-Fi. Coach them to share live location only with clear limits using a habit review: first set time limits for family location sharing, next review apps holding always-on location, with Indian examples. Remind them: convenience can become quiet surveillance.
+Write short handbook notes for managing accounts on set-top boxes and streaming sticks. Cover signing out before returning rented equipment, setting purchase PINs children cannot guess and removing payment methods from shared living-room devices. End with a calm recovery path if the worst has already happened.
 
-### 413. Help Frequent Travellers Handle Video Call Privacy
+## 413. Gaming Console Account and Purchase Controls (paid)
 
-Video Call Privacy myths leave frequent travellers exposed on trips. Bust the biggest in a fill-in template to run video calls without leaking private details: check backgrounds for documents and screens; use waiting rooms for public meeting links, in large print. Finish here: meeting links can travel beyond invitees.
+Make a careful checklist for protecting a gaming console account from takeover. Cover enabling two-step verification on the console account, setting spending limits for younger players and reviewing linked payment methods every few months. End with what to save as proof and where to keep it safely.
 
-### 414. Practical Invoice Fraud Guidance For Parents Of Teenagers
+## 414. VR Headset Data and Room Scanning (paid)
 
-Parents of teenagers asked for help with invoice fraud at home evenings. Respond with a habit review to verify supplier payment changes before paying: they confirm bank-detail changes through known numbers before they pause when invoice urgency suddenly increases, in one weekend sitting. Add that copied letterheads make fake invoices look routine.
+Prepare a calm, ordered checklist for understanding data collected by a VR headset. Deal with reviewing room scan storage and sharing settings, limiting microphone access in social VR spaces and factory resetting before lending the headset to friends one at a time. End with what to save as proof and where to keep it safely.
 
-### 415. Everyday Staff Access And Offboarding Confidence For Freelancers
+## 415. Smart Glasses Recording Indicator Etiquette (paid)
 
-Staff Access And Offboarding choices affect money and peace of mind for freelancers in a spare room. Guide them to give staff only access their roles need in a fill-in template: create separate logins for every person; remove access the day someone leaves, with only a phone. Highlight: shared logins hide who changed what.
+Write a practical guide for using camera smart glasses responsibly in public. List respecting recording lights instead of covering them, asking consent before filming private conversations and deleting accidental recordings of strangers promptly as must-do items. Close with how to review this again after any big life change.
 
-### 416. Protecting Clinic Front-Desk Staff: Customer Data Handling Basics
+## 416. Drone Camera Privacy Over Neighbourhoods (paid)
 
-Customer Data Handling examples reach clinic front-desk staff during patient hours in real life monthly. Use them in a habit review to guard customer details in daily business: limit customer lists to staff who need them, then avoid sending full lists through personal chats, at a calm pace. Warn that customer trust is part of business value.
+Prepare a calm, ordered checklist for flying a camera drone without invading neighbour privacy. Include checking local permission rules before recreational flights; also avoiding hovering over courtyards and terraces; and storing flight logs away from public sharing links. Close with how to review this again after any big life change.
 
-### 417. Help School Teachers Handle Website Admin Accounts
+## 417. Smartwatch Health and Location Sharing (paid)
 
-Steady practice with website admin accounts protects school teachers between classes. Arrange a fill-in template to protect business websites from takeover around moments to update site software and plugins promptly and remove unused admin accounts and plugins, with Indian examples. Warning: abandoned plugins become open doors.
+Build a short safety routine for controlling smartwatch health and location sharing. List choosing who sees live location during workouts, reviewing fall detection contacts after family changes and wiping the watch before repair or resale as must-do items. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 418. Practical Domain And Hosting Accounts Guidance For Online Sellers
+## 418. Fitness Band Sleep Data Sensitivity (paid)
 
-Protecting online sellers handling daily orders against domain and hosting accounts starts with calm habits. Create a habit review to secure domains and hosting logins: lock domains against unauthorised transfers; protect registrar accounts with second factor, in large print. Note that losing a domain can silence a business online.
+Prepare a careful review for treating sleep data from a fitness band as sensitive. Describe limiting which apps receive detailed sleep stages, recognising employers should not demand tracker data and deleting old exports shared with coaches with everyday examples. End with the official route for complaints when support fails you.
 
-### 419. Everyday Billing Computers Confidence For Job Seekers
+## 419. Hearing Aid App Pairing Security (paid)
 
-Questions about billing computers keep coming from job seekers applying by phone. Answer with a fill-in template to protect shop billing computers daily, by urgency: separate billing work from casual browsing; back up accounts data away from the counter, in one weekend sitting. Warn that one infected counter machine can stop billing.
+Prepare a careful review for pairing hearing aids with phone apps securely. List pairing only in private settings away from crowds, removing old phones from the hearing aid memory and keeping audiologist remote adjustments documented as must-do items. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 420. Protecting Elderly Neighbours: Seller Account Protection Basics
+## 420. Blood Pressure Monitor App Records (paid)
 
-Handling seller account protection calmly is learnable for elderly neighbours living alone. Shape a habit review to protect marketplace seller accounts: review payout bank details after every alert, then distrust support chats asking for codes, with only a phone. Close with this: payout changes deserve slow verification.
+Make a careful checklist for keeping blood pressure records in a monitor app. List verifying readings sync to the correct family profile, exporting reports for doctors without full account access and deleting profiles of relatives who moved out as must-do items. Finish with questions to ask the provider when answers stay unclear.
 
-### 421. Help Housing-Society Volunteers Handle WhatsApp Business
+## 421. Glucometer and CGM Data Sharing (paid)
 
-Nobody taught housing-society volunteers about WhatsApp business, yet risks arrive in the society office. Teach them to secure business WhatsApp numbers through a fill-in template: limit linked devices to trusted staff computers; review catalogue and payment links regularly, at a calm pace. Final line: customers trust messages from hijacked numbers.
+Prepare careful steps for sharing glucose monitor data with family and doctors. Include granting follower access only to trusted people; also reviewing alert thresholds after medication changes; and removing clinic access when changing doctors. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 422. Practical Backup Restore Drills Guidance For Restaurant Billing Staff
+## 422. Smart Scale Body Composition Profiles (paid)
 
-After a backup restore drills scare, restaurant billing staff in the lunch rush want steadier habits. Make a habit review to prove backups actually restore: immediately restore sample files on a spare device, later note how long recovery really takes, with Indian examples. Reassure them: untested backups are only hopeful copies.
+Prepare a step-by-step summary for managing profiles on a smart weighing scale. Work through preventing guests readings polluting personal trends, then limiting cloud sync of body composition history, and finally resetting the scale before donating it. End by separating safe shortcuts from risky ones people often take.
 
-### 423. Everyday Malware Warning Signs Confidence For Coaching-Centre Students
+## 423. Electric Toothbrush and Bathroom Gadget Apps (paid)
 
-For coaching-centre students sharing notes online, malware warning signs can feel urgent. Slow it down with a fill-in template to recognise possible malware without panic: note new pop-ups, battery drain and redirects; use built-in protection scans from official settings, in large print. Note that random cleaner apps can worsen problems.
+Draft a short script and checklist for deciding whether bathroom gadgets need app accounts. Take refusing accounts that demand unnecessary personal details, disabling Bluetooth when features go unused and deleting profiles before replacing the device in a sensible sequence. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 424. Protecting Family Sharing A Tablet: Suspicious Login Response Basics
+## 424. Smart Mirror and Beauty Device Cameras (paid)
 
-Lessons on suspicious login response for family members around one shared tablet should feel friendly. Write a habit review to respond to unknown login alerts calmly with room to change passwords from a clean trusted device and time to revoke sessions after changing credentials, in one weekend sitting. Warning: alert messages themselves can be fake.
+Make a one-page checklist for using camera-equipped beauty devices privately. Work through covering lenses between skincare sessions, then reviewing photo storage terms in companion apps, and finally deleting skin analysis history before resale. Close with a two-minute monthly check that keeps this habit alive.
 
-### 425. Help New Smartphone Users Handle Data Breach Notices
+## 425. Home Security Alarm Panel Codes (paid)
 
-Monthly checks on data breach notices suit new smartphone users in month one online. Plan a fill-in template to act sensibly after breach notifications with triggers to change reused passwords on affected accounts first and watch for phishing using breach details, with only a phone. Note that breach emails can also be imitated.
+Write a no-jargon explanation for managing alarm panel codes for a household. Show giving each person a separate code for accountability, changing codes after staff or tenants leave and testing panic features without alarming neighbours in that order. End by marking which steps need the account holder personally present.
 
-### 426. SMS Scams Safety For School Teachers
+## 426. CCTV NVR Remote Viewing Hardening (paid)
 
-Small habits against SMS scams help school teachers between classes. Turn them into a comparison table to judge bank-style text messages safely: they distrust links inside urgent texts, then they check balances inside official banking apps, with poor internet access. Remember: sender names can be imitated.
+Draft a short script and checklist for hardening remote viewing on a CCTV recorder. Walk through changing default admin credentials immediately after installation, disabling port forwarding in favour of vendor relay apps and reviewing playback logs for unknown logins without skipping checks. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 427. WhatsApp Forwards: Calm Steps For Online Sellers
+## 427. IP Camera Firmware Update Routine (paid)
 
-WhatsApp Forwards confusion leaves online sellers unsure handling daily orders. Clear it with a message draft to slow down before forwarding alarming messages: how to search exact phrases for official confirmation, when to check dates on old viral warnings, in under 20 minutes. Plainly: forwards often lose their original context.
+Create a calm action plan for keeping IP cameras updated against known flaws. Go through checking manufacturer advisories for the exact model; next, updating one camera first before the whole set; last, replacing cameras that no longer receive patches. Add a final self-test of five questions with honest answers.
 
-### 428. Job Seekers And Courier Parcel Scams Safety
+## 428. Gate Automation and Boom Barrier Remotes (paid)
 
-Safer choices around courier parcel scams begin applying by phone for job seekers. Compare options in a comparison table to handle parcel delivery messages safely: chances to track parcels only on official courier sites versus refuse small fees through message links, in simple English. Flag this: fake tracking pages harvest card details.
+Write a practical guide for controlling remotes for automated gates and barriers. Deal with deregistering lost remotes from the controller memory, limiting society guard access to opening hours and keeping manual override keys with office bearers one at a time. Close by noting which details must never be shared with strangers.
 
-### 429. Electricity Bill Scams Habits For Elderly Neighbours
+## 429. Lift Access Card and Floor Restriction Systems (paid)
 
-Elderly neighbours deserve confidence with electricity bill scams living alone. Coach them to verify power-bill threats without panic using a message draft: first check dues through official utility channels, next distrust personal numbers sending disconnection warnings, with a paper backup option. Remind them: urgency pushes people past simple checks.
+Create a clear checklist for managing lift access cards in apartment buildings. Cover deactivating cards of tenants who vacate flats, auditing floor access logs after security incidents and refusing duplicate cards without society approval. Close with a two-minute monthly check that keeps this habit alive.
 
-### 430. KYC Update Scams Safety For Housing-Society Volunteers
+## 430. Biometric Attendance Device Data Retention (paid)
 
-KYC Update Scams myths leave housing-society volunteers exposed in the society office. Bust the biggest in a comparison table to respond to KYC warnings through official routes: use bank channels already known and trusted; refuse document uploads through message links, in 15-minute daily steps. Finish here: copied bank logos prove nothing.
+Create a clear checklist for questioning biometric attendance data retention at workplaces. Set out asking how long fingerprint templates stay stored, requesting deletion after leaving the organisation and checking who can export attendance reports as separate checks. End by marking which steps need the account holder personally present.
 
-### 431. SIM Swap Warnings: Calm Steps For Restaurant Billing Staff
+## 431. RFID Access Card Cloning Awareness (paid)
 
-Restaurant billing staff asked for help with SIM swap warnings in the lunch rush. Respond with a message draft to notice signs a SIM may be hijacked: they act quickly when signal vanishes unexpectedly before they protect carrier accounts with extra verification, with poor internet access. Add that losing mobile signal can block recovery codes.
+Write a no-jargon explanation for protecting RFID access cards from casual cloning. Set out keeping cards in shielded holders in crowded places, reporting lost cards the same day and asking facility teams about encrypted card upgrades as separate checks. End with the official route for complaints when support fails you.
 
-### 432. Coaching-Centre Students And Job Offer Scams Safety
+## 432. Vehicle Key Fob Relay Theft Prevention (paid)
 
-Job Offer Scams choices affect money and peace of mind for coaching-centre students sharing notes online. Guide them to spot fake job offers early in a comparison table: refuse fees for interviews or training kits; verify companies through official websites independently, in under 20 minutes. Highlight: easy money offers often target job seekers.
+Prepare careful steps for preventing relay theft of keyless entry cars. Deal with storing fobs away from doors and windows, using signal-blocking pouches at night and checking whether the fob sleeps when motionless one at a time. End by marking which steps need the account holder personally present.
 
-### 433. Loan App Traps Habits For Family Sharing A Tablet
+## 433. Car Infotainment Account and Phone Pairing (paid)
 
-Loan App Traps examples reach family members around one shared tablet in real life monthly. Use them in a message draft to avoid predatory instant-loan apps: check lender identity before granting contacts access, then refuse apps demanding photo gallery access, in simple English. Warn that borrowed money should never cost privacy and dignity.
+Write short handbook notes for cleaning car infotainment data after phone pairing. Set out deleting paired phones before selling the vehicle, removing navigation history showing home addresses and signing out of streaming accounts on the dashboard as separate checks. Close with how to review this again after any big life change.
 
-### 434. Investment Tip Scams Safety For New Smartphone Users
+## 434. OBD Dongle and Car Tracker Data (paid)
 
-Steady practice with investment tip scams protects new smartphone users in month one online. Arrange a comparison table to question too-good investment pitches around moments to verify advisers through official regulator listings and refuse tips arriving through chat groups, with a paper backup option. Warning: screenshots of profits can be fabricated.
+Make a one-page checklist for understanding data from plug-in car trackers. Work through checking who receives trip and location reports, then removing trackers installed by previous owners, and finally cancelling subscriptions after selling the car. Add a final self-test of five questions with honest answers.
 
-### 435. Crypto Giveaway Scams: Calm Steps For Small-Office Teams
+## 435. Two-Wheeler Smart Helmet and Tracker Apps (paid)
 
-Protecting small-office teams with shared computers against crypto giveaway scams starts with calm habits. Create a message draft to ignore celebrity crypto giveaway bait: refuse sending coins to receive more; verify announcements on official project channels, in 15-minute daily steps. Note that giveaway pages often copy real branding.
+Create a calm action plan for securing tracker apps fitted to two-wheelers. Describe verifying alerts reach the owner phone reliably, removing dealer access after purchase completes and testing geofence alerts before long tours with everyday examples. End with a calm recovery path if the worst has already happened.
 
-### 436. Video Creators And Charity Donation Scams Safety
+## 436. E-Bike Battery and Motor Controller Apps (paid)
 
-Questions about charity donation scams keep coming from video creators posting daily. Answer with a comparison table to donate after disasters without feeding impostors, by urgency: reach charities through addresses already known; check receiver names before UPI payment, with poor internet access. Warn that emotional photos can be copied from elsewhere.
+Make a one-page checklist for managing e-bike companion app accounts. Walk through transferring ownership in the app when reselling, checking battery health reports against seller claims and disabling remote unlock features rarely needed without skipping checks. Close with a two-minute monthly check that keeps this habit alive.
 
-### 437. Tax Refund Scams Habits For Donation Volunteers
+## 437. Smart Helmet Camera Footage Handling (paid)
 
-Handling tax refund scams calmly is learnable for donation volunteers collecting locally. Shape a message draft to handle refund messages through official tax channels: distrust refund links in texts and emails, then keep PAN details away from unknown callers, in under 20 minutes. Close with this: refunds never need secret codes.
+Draft clear steps for handling footage from a helmet camera. Set out preserving original files after road incidents, avoiding posting clips that reveal home addresses and formatting cards only after backups complete as separate checks. End with the official route for complaints when support fails you.
 
-### 438. Parents At Home And Travel Booking Scams Safety
+## 438. Home Theatre Receiver Network Settings (paid)
 
-Safer choices around travel booking scams begin at home for my parents. Compare options in a comparison table to book trips without fake agent traps: chances to verify hotel details through official property channels versus refuse full payment to personal accounts, in simple English. Flag this: copied hotel photos make fake listings look real.
+Draft ordered steps for securing a home theatre receiver on the network. Set out disabling network standby features never used, updating firmware from manufacturer sources only and removing streaming logins before servicing the unit as separate checks. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 439. Rental Deposit Scams Habits For College Students
+## 439. Soundbar Voice Assistant Microphone Controls (paid)
 
-College students deserve confidence with rental deposit scams in a hostel. Coach them to rent homes without deposit fraud using a message draft: first visit properties or verify owners carefully, next refuse token payments under time pressure, with a paper backup option. Remind them: attractive rents can hide copied listings.
+Draft ordered steps for controlling microphones on a soundbar with voice assistant. Include using the physical mute switch during private conversations; also reviewing voice history linked to the household account; and resetting the device before gifting it onward. Close with how long each record should be kept, and why.
 
-### 440. Matrimonial Profile Scams Safety For Small Shop Owners
+## 440. Wi-Fi Photo Frame Family Sharing (paid)
 
-Matrimonial Profile Scams myths leave small shop owners exposed at billing counters. Bust the biggest in a comparison table to spot money traps in matrimonial chats: delay financial help until identities are verified; watch for emergencies arriving too quickly, in 15-minute daily steps. Finish here: affection can be scripted by impostors.
+Create a calm action plan for sharing photos to a Wi-Fi photo frame safely. Go through inviting only close family to send pictures; next, moderating images before they appear in shared rooms; last, removing contributors after family disputes. Close with a two-minute monthly check that keeps this habit alive.
 
-### 441. Scholarship And Exam Scams: Calm Steps For Remote Workers
+## 441. Digital Calendar Display Household Information (paid)
 
-Remote workers asked for help with scholarship and exam scams on home Wi-Fi. Respond with a message draft to verify scholarship and exam offers safely: they use official institution websites for applications before they refuse fees sent to personal accounts, with poor internet access. Add that fake deadlines push students into quick payments.
+Write practical tips for deciding what a smart calendar display shows visitors. Include hiding medical appointments from the kitchen screen; also limiting which calendars sync to shared displays; and password protecting settings children might change. Finish with questions to ask the provider when answers stay unclear.
 
-### 442. Frequent Travellers And Cyber Fraud Reporting Safety
+## 442. Smart Thermostat Occupancy Data (paid)
 
-Cyber Fraud Reporting choices affect money and peace of mind for frequent travellers on trips. Guide them to report cyber fraud through official Indian channels in a comparison table: call 1930 promptly after money loss; file on the official cybercrime portal, in under 20 minutes. Highlight: screenshots and transaction references strengthen reports.
+Prepare a step-by-step summary for understanding occupancy data from smart thermostats. Take recognising schedules reveal holiday absences, limiting data sharing with energy companies and resetting learned schedules after tenants change in a sensible sequence. End with what to save as proof and where to keep it safely.
 
-### 443. Deepfake Video Calls Habits For Parents Of Teenagers
+## 443. Leak Sensor and Smart Water Valve Setup (paid)
 
-Deepfake Video Calls examples reach parents of teenagers at home evenings in real life monthly. Use them in a message draft to verify surprising video calls from bosses or relatives: ask questions only the real person knows, then confirm payment requests through another channel, in simple English. Warn that seeing a face is no longer proof.
+Write practical tips for setting up leak sensors and automatic water valves. Describe testing shutoff behaviour before trusting it fully, ensuring alerts reach someone during travel and documenting manual override steps for domestic staff with everyday examples. End with a calm recovery path if the worst has already happened.
 
-### 444. Romance Scams Safety For Freelancers
+## 444. Smoke and Carbon Monoxide Smart Alarms (paid)
 
-Steady practice with romance scams protects freelancers in a spare room. Arrange a comparison table to notice money requests inside online relationships around moments to keep financial boundaries with people never met and tell a trusted friend about escalating requests, with a paper backup option. Warning: secrecy requests protect the impostor.
+Build a decision guide for managing smart smoke and carbon monoxide alarms. Go through keeping alert contacts updated after number changes; next, testing sensors monthly despite app confidence; last, replacing units past their sensor expiry dates. Close by noting which details must never be shared with strangers.
 
-### 445. Browser Extensions: Calm Steps For Clinic Front-Desk Staff
+## 445. Smart Lockbox for Keys and Documents (paid)
 
-Protecting clinic front-desk staff during patient hours against browser extensions starts with calm habits. Create a message draft to keep browser add-ons trustworthy: remove extensions nobody remembers installing; limit extensions that read every page, in 15-minute daily steps. Note that useful tools can change owners and behaviour.
+Create a clear checklist for using a smart lockbox for spare keys. Take rotating codes after every guest or cleaner visit, avoiding lockboxes visible from the street and never storing bank documents inside key boxes in a sensible sequence. End with the official route for complaints when support fails you.
 
-### 446. School Teachers And Download Sources Safety
+## 446. Garage Door Opener App Access (paid)
 
-Questions about download sources keep coming from school teachers between classes. Answer with a comparison table to choose safe places to download software, by urgency: prefer official maker or app-store listings; distrust unofficial free-copy download pages, with poor internet access. Warn that free copies can carry hidden malware.
+Prepare a calm, ordered checklist for controlling garage door opener app access. Go through removing former flatmates from shared access lists; next, checking opening history after unexplained movements; last, keeping the wall button disabled during vacations. End with the official route for complaints when support fails you.
 
-### 447. Email Attachments Habits For Online Sellers
+## 447. Pool and Garden Automation Controllers (paid)
 
-Handling email attachments calmly is learnable for online sellers handling daily orders. Shape a message draft to open attachments without inviting malware: confirm unexpected invoices through another channel, then distrust documents demanding macros be enabled, in under 20 minutes. Close with this: familiar sender names can be spoofed.
+Build a plain-English guide for securing pool and garden automation controllers. Set out changing installer passwords after commissioning finishes, limiting remote pump control to household members and reviewing schedules after seasonal shutdowns as separate checks. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 448. USB Drives Safety For Job Seekers
+## 448. Solar Water Heater and Pump Controllers (paid)
 
-Nobody taught job seekers about USB drives, yet risks arrive applying by phone. Teach them to handle found or shared USB drives safely through a comparison table: scan shared drives with updated protection; keep personal backups away from unknown computers, in simple English. Final line: a free drive can carry harmful files.
+Prepare a calm, ordered checklist for managing controllers for solar heaters and pumps. Explain verifying temperature cutoffs protect against scalding first, followed by restricting app access given to maintenance vendors and documenting manual operation for power failures. Add a final self-test of five questions with honest answers.
 
-### 449. Public Charging Ports: Calm Steps For Elderly Neighbours
+## 449. Generator and UPS Monitoring Apps (paid)
 
-After a public charging ports scare, elderly neighbours living alone want steadier habits. Make a message draft to charge phones safely while travelling: immediately prefer personal chargers and power banks, later choose charge-only options when prompts appear, with a paper backup option. Reassure them: unknown ports deserve caution like unknown networks.
+Write a practical guide for protecting generator and UPS monitoring accounts. Cover checking fuel and runtime logs against vendor bills, limiting remote start permissions to trained staff and updating alert numbers when facility managers change. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 450. Housing-Society Volunteers And Bluetooth And Nearby Sharing Safety
+## 450. Elevator Intercom and Emergency Phone Privacy (paid)
 
-For housing-society volunteers in the society office, Bluetooth and nearby sharing can feel urgent. Slow it down with a comparison table to control wireless sharing around strangers: turn off discoverability when not needed; decline unexpected pairing or file requests, in 15-minute daily steps. Note that convenience settings can stay open too long.
+Prepare an ordered plan for understanding privacy in elevator intercom systems. List knowing calls may be recorded by building management, reporting faulty emergency phones to the society and avoiding sharing personal details over intercoms as must-do items. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 451. Smart Cameras And TVs Habits For Restaurant Billing Staff
+## 451. Intercom and Video Entry Panel Records (paid)
 
-Lessons on smart cameras and tvs for restaurant billing staff in the lunch rush should feel friendly. Write a message draft to protect connected cameras and televisions with room to change default device account passwords and time to review who can view camera feeds, with poor internet access. Warning: indoor devices deserve account-level care.
+Prepare a careful review for handling records from building video entry systems. Explain asking societies how long visitor footage is retained first, followed by requesting deletion of outdated resident photographs and updating nameplates after flats change occupants. End with a calm recovery path if the worst has already happened.
 
-### 452. Guest Wi-Fi Separation Safety For Coaching-Centre Students
+## 452. Smart Meter Data and Usage Pattern Privacy (paid)
 
-Monthly checks on guest Wi-Fi separation suit coaching-centre students sharing notes online. Plan a comparison table to separate visitors from home devices with triggers to enable guest networks for visitors and gadgets and keep router settings away from guests, in under 20 minutes. Note that shared passwords spread beyond intended guests.
+Draft clear steps for reading smart meter data without oversharing patterns. Work through recognising half-hourly data reveals household routines, then granting app access only to account holders, and finally disputing consumption spikes with timestamped evidence. Add a final self-test of five questions with honest answers.
 
-### 453. VPN Choices: Calm Steps For Family Sharing A Tablet
+## 453. Prepaid Electricity Meter Recharge Scams (paid)
 
-Busy days make VPN choices harder for family members around one shared tablet. Give them a message draft to decide when a VPN actually helps for real life: compare privacy claims against real needs, then avoid free VPNs with unclear business models, in simple English. Stress that a VPN shifts trust rather than removing it.
+Draft clear steps for recharging prepaid electricity meters safely. Set out using the distribution company official channels only, verifying meter number before paying agents and keeping recharge tokens until balance reflects as separate checks. End by separating safe shortcuts from risky ones people often take.
 
-### 454. New Smartphone Users And Passkeys Safety
+## 454. Piped Natural Gas KYC Update Scams (paid)
 
-Confidence around passkeys grows when new smartphone users practise in month one online. Set a comparison table to move suitable accounts to passkey sign-in with drills to test passkeys on a second device and keep recovery options until sign-in works everywhere, with a paper backup option. Remember: deleting old methods too early causes lockouts.
+Prepare a step-by-step summary for handling piped gas KYC update requests. Work through verifying requests through the gas company helpline, then refusing links sent by unknown mobile numbers, and finally never paying connection charges to personal accounts. Finish by naming the warning sign that means stop and seek help.
 
-### 455. Recovery Codes Habits For Small-Office Teams
+## 455. LPG Refill Booking and Subsidy Checks (paid)
 
-Helping small-office teams handle recovery codes with shared computers starts with listening. Offer a message draft to store backup codes for locked-out days: how to keep printed codes away from devices and regenerate codes after sharing or losing them, in 15-minute daily steps. Mention that screenshots in cloud albums are weak storage.
+Prepare a calm, ordered checklist for booking LPG refills and checking subsidy credits. Take using the official booking number or app, verifying delivery person identity before opening doors and matching subsidy credits against refill dates in a sensible sequence. Add what to do in the first hour if something still goes wrong.
 
-### 456. Login Alerts And Sessions Safety For Video Creators
+## 456. Water Tanker Booking and Society Payments (paid)
 
-Video creators want login alerts and sessions explained without jargon posting daily. Produce a comparison table to review active sessions and login alerts in everyday words: sign out devices nobody recognises; check alert settings on email and banking, with poor internet access. Reminder: old sessions can outlive password changes.
+Prepare careful steps for paying for water tanker deliveries in societies. Take verifying tanker quantity against society records, paying vendors through traceable channels with receipts and rotating verification duty among committee members in a sensible sequence. End with a calm recovery path if the worst has already happened.
 
-### 457. Third-Party App Access: Calm Steps For Donation Volunteers
+## 457. Borewell and Pump Maintenance Contractor Access (paid)
 
-Third-Party App Access safety matters for donation volunteers collecting locally. Build a message draft to prune apps connected to main accounts: revoke access for services no longer used; review what data each connection can see, in under 20 minutes. Remember: forgotten connections keep quiet access.
+Prepare a step-by-step summary for granting contractors access for borewell maintenance. Work through supervising electrical panel work during repairs, then recording motor serial numbers before removal, and finally paying against written estimates and completion notes. End by marking which steps need the account holder personally present.
 
-### 458. Old Account Closure Safety For Parents At Home
+## 458. Home Renovation Contractor Camera Access (paid)
 
-Nobody taught my parents about old account closure, yet risks arrive at home. Teach them to close forgotten accounts safely through a comparison table: search inboxes for old signup messages; download needed records before closing accounts, in simple English. Final line: dormant accounts still hold personal data.
+Write short handbook notes for limiting contractor access during home renovation. Describe removing temporary camera sharing after work ends, changing door codes given to daily workers and inventorying valuables before multi-week projects begin with everyday examples. End with the official route for complaints when support fails you.
 
-### 459. Cloud Drive Sharing: Calm Steps For College Students
+## 459. Interior Designer Advance and Material Verification (paid)
 
-After a cloud drive sharing scare, college students in a hostel want steadier habits. Make a message draft to share files without exposing whole folders: immediately set view-only access for sensitive documents, later expire links after the need ends, with a paper backup option. Reassure them: anyone-with-link settings travel further than intended.
+Prepare careful steps for paying interior designers without losing advances. Describe linking payments to material delivery milestones, verifying material brands against invoices supplied and keeping design files and warranties in owner name with everyday examples. Close by noting which details must never be shared with strangers.
 
-### 460. Small Shop Owners And Document Sharing Safety
+## 460. Architect Plan Approval Portal Submissions (paid)
 
-For small shop owners at billing counters, document sharing can feel urgent. Slow it down with a comparison table to share identity documents with less exposure: mask copies where official guidance allows; send documents through channels already verified, in 15-minute daily steps. Note that full document images can be reused by impostors.
+Prepare an ordered plan for submitting building plans through approval portals. Explain keeping login credentials with the property owner first, followed by verifying approval status on the municipal portal and refusing agents promising approvals for extra cash. End with a calm recovery path if the worst has already happened.
 
-### 461. Photo Location Metadata Habits For Remote Workers
+## 461. House Construction Stage Payment Controls (paid)
 
-Lessons on photo location metadata for remote workers on home Wi-Fi should feel friendly. Write a message draft to share photos without revealing home locations with room to remove location data before public posting and time to check camera location settings monthly, with poor internet access. Warning: holiday photos can reveal empty homes.
+Build a short safety routine for controlling stage payments during house construction. Cover releasing money only after engineer verification visits, photographing work stages with dates preserved and retaining a percentage until finishing defects clear. End with the records worth keeping and the ones safe to delete.
 
-### 462. Location Sharing Controls Safety For Frequent Travellers
+## 462. Tenant Police Verification Data Handling (paid)
 
-Monthly checks on location sharing controls suit frequent travellers on trips. Plan a comparison table to share live location only with clear limits with triggers to set time limits for family location sharing and review apps holding always-on location, in under 20 minutes. Note that convenience can become quiet surveillance.
+Prepare a step-by-step summary for handling tenant verification documents as a landlord. Show submitting details through official police channels, storing tenant identity copies securely offline and deleting copies after tenancy ends and dues clear in that order. Finish with questions to ask the provider when answers stay unclear.
 
-### 463. Video Call Privacy: Calm Steps For Parents Of Teenagers
+## 463. Landlord CCTV Limits in Rental Homes (paid)
 
-Busy days make video call privacy harder for parents of teenagers at home evenings. Give them a message draft to run video calls without leaking private details for real life: check backgrounds for documents and screens, then use waiting rooms for public meeting links, in simple English. Stress that meeting links can travel beyond invitees.
+Prepare an ordered plan for setting CCTV boundaries in rented homes. Walk through refusing cameras inside private living spaces, clarifying footage access in the rental agreement and changing smart lock codes between tenants without skipping checks. End with a calm recovery path if the worst has already happened.
 
-### 464. Freelancers And Invoice Fraud Safety
+## 464. Flatmate Shared Account Exit Checklist (paid)
 
-Confidence around invoice fraud grows when freelancers practise in a spare room. Set a comparison table to verify supplier payment changes before paying with drills to confirm bank-detail changes through known numbers and pause when invoice urgency suddenly increases, with a paper backup option. Remember: copied letterheads make fake invoices look routine.
+Write calm, usable notes for separating shared accounts when a flatmate moves out. Include removing streaming and grocery account access; also changing Wi-Fi and door codes promptly; and settling utility app balances with screenshots saved. End with the records worth keeping and the ones safe to delete.
 
-### 465. Staff Access And Offboarding Habits For Clinic Front-Desk Staff
+## 465. Paying Guest Wi-Fi and Device Privacy (paid)
 
-Helping clinic front-desk staff handle staff access and offboarding during patient hours starts with listening. Offer a message draft to give staff only access their roles need: how to create separate logins for every person and remove access the day someone leaves, in 15-minute daily steps. Mention that shared logins hide who changed what.
+Write a no-jargon explanation for protecting devices on paying guest accommodation Wi-Fi. Show using mobile data for banking on shared networks, disabling file sharing on laptops in common rooms and locking screens during shared kitchen breaks in that order. Finish by naming the warning sign that means stop and seek help.
 
-### 466. Customer Data Handling Safety For School Teachers
+## 466. Co-Living Space App and Access Cards (paid)
 
-School teachers want customer data handling explained without jargon between classes. Produce a comparison table to guard customer details in daily business in everyday words: limit customer lists to staff who need them; avoid sending full lists through personal chats, with poor internet access. Reminder: customer trust is part of business value.
+Write a simple explanation for managing co-living app accounts and access cards. Walk through reviewing which doors the access card opens, removing payment methods after moving out and reporting lost cards before someone misuses them without skipping checks. Add the exact words to use when refusing a suspicious request.
 
-### 467. Website Admin Accounts: Calm Steps For Online Sellers
+## 467. Hostel Room Smart Lock and Visitor Rules (paid)
 
-Website Admin Accounts safety matters for online sellers handling daily orders. Build a message draft to protect business websites from takeover: update site software and plugins promptly; remove unused admin accounts and plugins, in under 20 minutes. Remember: abandoned plugins become open doors.
+Prepare a calm, ordered checklist for using smart locks in hostel rooms safely. Set out refusing to share entry codes with casual visitors, checking warden override policies before storing valuables and changing codes after roommate changes each semester as separate checks. End by marking which steps need the account holder personally present.
 
-### 468. Job Seekers And Domain And Hosting Accounts Safety
+## 468. Old Age Home Digital Access Support (paid)
 
-When worries about domain and hosting accounts grow applying by phone, job seekers need trusted steps. Draft a comparison table to secure domains and hosting logins: first lock domains against unauthorised transfers, then protect registrar accounts with second factor, in simple English. End here: losing a domain can silence a business online.
+Prepare a plain-language plan for supporting digital access for residents of old age homes. Work through keeping banking credentials with residents themselves, then documenting who helps with which tasks, and finally reviewing helper access when staff rotate. End with what to save as proof and where to keep it safely.
 
-### 469. Billing Computers Habits For Elderly Neighbours
+## 469. Domestic Staff Phone Charging and Wi-Fi Boundaries (paid)
 
-Elderly neighbours face risks from billing computers living alone. Prepare a message draft to protect shop billing computers daily, with time to separate billing work from casual browsing and practice to back up accounts data away from the counter, with a paper backup option. Mention that one infected counter machine can stop billing.
+Make a one-page checklist for setting fair digital boundaries for domestic staff. Include agreeing Wi-Fi use without monitoring personal phones; also providing charging points away from family devices; and respecting privacy of staff messages and calls. End with the records worth keeping and the ones safe to delete.
 
-### 470. Seller Account Protection Safety For Housing-Society Volunteers
+## 470. Driver and Chauffeur Trip Data Boundaries (paid)
 
-Blunting seller account protection fits routines for housing-society volunteers in the society office. Design a comparison table to protect marketplace seller accounts around chances to review payout bank details after every alert and distrust support chats asking for codes, in 15-minute daily steps. Note that payout changes deserve slow verification.
+Write a practical guide for handling trip data when employing a driver. Include agreeing location tracking scope in writing; also deleting family trip history from shared apps; and removing driver access to garage codes after employment. Add what to do in the first hour if something still goes wrong.
 
-### 471. WhatsApp Business: Calm Steps For Restaurant Billing Staff
+## 471. Nanny Camera Disclosure and Consent (paid)
 
-Small habits against WhatsApp business help restaurant billing staff in the lunch rush. Turn them into a message draft to secure business WhatsApp numbers: they limit linked devices to trusted staff computers, then they review catalogue and payment links regularly, with poor internet access. Remember: customers trust messages from hijacked numbers.
+Build a plain-English guide for using nanny cameras with disclosure and consent. Cover informing caregivers about cameras in common areas, avoiding recording in bathrooms or rest spaces and reviewing footage access limited to parents only. Add a final self-test of five questions with honest answers.
 
-### 472. Coaching-Centre Students And Backup Restore Drills Safety
+## 472. Home Tutor Online Class Account Safety (paid)
 
-Backup Restore Drills confusion leaves coaching-centre students unsure sharing notes online. Clear it with a comparison table to prove backups actually restore: how to restore sample files on a spare device, when to note how long recovery really takes, in under 20 minutes. Plainly: untested backups are only hopeful copies.
+Create a simple review routine for running online classes as a home tutor safely. Work through using waiting rooms before admitting students, then recording lessons only with parent consent, and finally separating personal social accounts from student contact. End by marking which steps need the account holder personally present.
 
-### 473. Malware Warning Signs Habits For Family Sharing A Tablet
+## 473. Music Teacher Video Lesson Recordings (paid)
 
-Safer choices around malware warning signs begin around one shared tablet for family members. Compare options in a message draft to recognise possible malware without panic: chances to note new pop-ups, battery drain and redirects versus use built-in protection scans from official settings, in simple English. Flag this: random cleaner apps can worsen problems.
+Write a structured set of notes for handling recordings of online music lessons. List agreeing recording purposes with parents beforehand, storing lesson videos away from public links and deleting old recordings each academic term as must-do items. Close with how to review this again after any big life change.
 
-### 474. Suspicious Login Response Safety For New Smartphone Users
+## 474. Dance Academy Student Video Consent (paid)
 
-New smartphone users deserve confidence with suspicious login response in month one online. Coach them to respond to unknown login alerts calmly using a comparison table: first change passwords from a clean trusted device, next revoke sessions after changing credentials, with a paper backup option. Remind them: alert messages themselves can be fake.
+Create a clear checklist for managing student performance videos at a dance academy. Explain collecting written consent before posting performances first, followed by avoiding naming minors in public captions and removing videos promptly when parents withdraw consent. End with a calm recovery path if the worst has already happened.
 
-### 475. Data Breach Notices: Calm Steps For Small-Office Teams
+## 475. Sports Coaching Fitness Data of Minors (paid)
 
-Data Breach Notices myths leave small-office teams exposed with shared computers. Bust the biggest in a message draft to act sensibly after breach notifications: change reused passwords on affected accounts first; watch for phishing using breach details, in 15-minute daily steps. Finish here: breach emails can also be imitated.
+Write practical tips for handling fitness data of young athletes responsibly. List collecting only measurements coaching truly needs, sharing reports with parents, not group chats and deleting data when children leave the academy as must-do items. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 476. Help Online Sellers Handle SMS Scams
+## 476. HRMS Payroll Data Access Roles (paid)
 
-After a SMS scams scare, online sellers handling daily orders want steadier habits. Make a tips sheet to judge bank-style text messages safely: immediately distrust links inside urgent texts, later check balances inside official banking apps, in one focused sitting. Reassure them: sender names can be imitated.
+Prepare a plain-language plan for assigning access roles in an HR and payroll system. List separating salary visibility from general HR records, reviewing exports of employee bank details monthly and removing access the day an HR executive resigns as must-do items. Close with how to review this again after any big life change.
 
-### 477. Practical WhatsApp Forwards Guidance For Job Seekers
+## 477. CRM Customer Export Controls (paid)
 
-For job seekers applying by phone, WhatsApp forwards can feel urgent. Slow it down with a plain-English guide to slow down before forwarding alarming messages: search exact phrases for official confirmation; check dates on old viral warnings, for [their device]. Note that forwards often lose their original context.
+Prepare a careful review for controlling customer data exports from a CRM. Cover requiring approval for bulk contact downloads, watermarking reports shared with agencies and reviewing export logs after sales staff departures. Add a final self-test of five questions with honest answers.
 
-### 478. Everyday Courier Parcel Scams Confidence For Elderly Neighbours
+## 478. ERP Vendor Master Bank Detail Changes (paid)
 
-Lessons on courier parcel scams for elderly neighbours living alone should feel friendly. Write a tips sheet to handle parcel delivery messages safely with room to track parcels only on official courier sites and time to refuse small fees through message links, for festival travel. Warning: fake tracking pages harvest card details.
+Build a decision guide for verifying vendor bank detail changes in an ERP. Describe calling known vendor numbers before updating accounts, requiring dual approval for payment master edits and alerting finance heads to changes near payment runs with everyday examples. End by separating safe shortcuts from risky ones people often take.
 
-### 479. Protecting Housing-Society Volunteers: Electricity Bill Scams Basics
+## 479. Tally Data Backup and User Rights (paid)
 
-Monthly checks on electricity bill scams suit housing-society volunteers in the society office. Plan a plain-English guide to verify power-bill threats without panic with triggers to check dues through official utility channels and distrust personal numbers sending disconnection warnings, for a shared device. Note that urgency pushes people past simple checks.
+Create a calm action plan for protecting Tally accounting data in a small office. Take scheduling encrypted backups away from the billing computer, giving data entry staff restricted user rights and testing restore of last month company data in a sensible sequence. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 480. Help Restaurant Billing Staff Handle KYC Update Scams
+## 480. Vyapar and Khatabook Ledger Sharing (paid)
 
-Busy days make KYC update scams harder for restaurant billing staff in the lunch rush. Give them a tips sheet to respond to KYC warnings through official routes for real life: use bank channels already known and trusted, then refuse document uploads through message links, with dummy examples only. Stress that copied bank logos prove nothing.
+Write practical tips for sharing digital ledgers with customers safely. Include sending statements only to verified customer numbers; also reconciling app balances with physical bahi khata weekly; and removing staff devices when employees leave the shop. Finish with questions to ask the provider when answers stay unclear.
 
-### 481. Practical SIM Swap Warnings Guidance For Coaching-Centre Students
+## 481. Razorpay Payment Link Verification (paid)
 
-Confidence around SIM swap warnings grows when coaching-centre students practise sharing notes online. Set a plain-English guide to notice signs a SIM may be hijacked with drills to act quickly when signal vanishes unexpectedly and protect carrier accounts with extra verification, in one focused sitting. Remember: losing mobile signal can block recovery codes.
+Write a practical guide for verifying payment links sent to customers. Describe generating links only from the merchant dashboard, warning customers about lookalike payment pages and reconciling settlements against order records daily with everyday examples. Add a final self-test of five questions with honest answers.
 
-### 482. Everyday Job Offer Scams Confidence For Family Sharing A Tablet
+## 482. UPI Soundbox QR Sticker Swap Fraud (paid)
 
-Helping family members handle job offer scams around one shared tablet starts with listening. Offer a tips sheet to spot fake job offers early: how to refuse fees for interviews or training kits and verify companies through official websites independently, for [their device]. Mention that easy money offers often target job seekers.
+Create a clear checklist for detecting QR sticker swaps on shop payment stands. Work through checking the displayed merchant name before accepting payments, then photographing the original QR stand for comparison, and finally reconciling soundbox announcements with bank credits nightly. End by marking which steps need the account holder personally present.
 
-### 483. Protecting New Smartphone Users: Loan App Traps Basics
+## 483. Barcode Label Swapping in Retail Stores (paid)
 
-New smartphone users want loan app traps explained without jargon in month one online. Produce a plain-English guide to avoid predatory instant-loan apps in everyday words: check lender identity before granting contacts access; refuse apps demanding photo gallery access, for festival travel. Reminder: borrowed money should never cost privacy and dignity.
+Write a simple explanation for preventing barcode label swapping in retail stores. Show training cashiers to verify product names on screen, auditing high-value items for replaced labels and reviewing void and discount reports for patterns in that order. Close with how long each record should be kept, and why.
 
-### 484. Help Small-Office Teams Handle Investment Tip Scams
+## 484. GST E-Invoice IRN and Portal Access (paid)
 
-Investment Tip Scams safety matters for small-office teams with shared computers. Build a tips sheet to question too-good investment pitches: verify advisers through official regulator listings; refuse tips arriving through chat groups, for a shared device. Remember: screenshots of profits can be fabricated.
+Create a calm action plan for controlling GST e-invoice generation access. Go through limiting invoice cancellation rights to senior staff; next, reconciling e-invoice registers with sales ledgers; last, protecting API credentials used by billing software. Add the exact words to use when refusing a suspicious request.
 
-### 485. Practical Crypto Giveaway Scams Guidance For Video Creators
+## 485. E-Way Bill Generation Account Safety (paid)
 
-When worries about crypto giveaway scams grow posting daily, video creators need trusted steps. Draft a plain-English guide to ignore celebrity crypto giveaway bait: first refuse sending coins to receive more, then verify announcements on official project channels, with dummy examples only. End here: giveaway pages often copy real branding.
+Write calm, usable notes for managing e-way bill generation for goods transport. Take verifying transporter details before generating bills, cancelling bills for shipments that never moved and reviewing bills generated under the GSTIN weekly in a sensible sequence. End by marking which steps need the account holder personally present.
 
-### 486. Everyday Charity Donation Scams Confidence For Donation Volunteers
+## 486. Transporter Lorry Receipt Verification (paid)
 
-Donation volunteers face risks from charity donation scams collecting locally. Prepare a tips sheet to donate after disasters without feeding impostors, with time to reach charities through addresses already known and practice to check receiver names before UPI payment, in one focused sitting. Mention that emotional photos can be copied from elsewhere.
+Write a practical guide for verifying lorry receipts from transporters. Show matching vehicle numbers with e-way bill details, confirming delivery acknowledgements before releasing payment and keeping driver identity copies with dispatch records in that order. Add the exact words to use when refusing a suspicious request.
 
-### 487. Practical Tax Refund Scams Guidance For Parents At Home
+## 487. Warehouse Management System User Roles (paid)
 
-For my parents at home, tax refund scams can feel urgent. Slow it down with a plain-English guide to handle refund messages through official tax channels: distrust refund links in texts and emails; keep PAN details away from unknown callers, for [their device]. Note that refunds never need secret codes.
+Draft ordered steps for assigning roles in a warehouse management system. Explain separating stock adjustment rights from picking duties first, followed by auditing negative inventory adjustments every week and disabling handheld scanner logins of departed workers. Finish by naming the warning sign that means stop and seek help.
 
-### 488. Everyday Travel Booking Scams Confidence For College Students
+## 488. Restaurant Aggregator Partner Account Protection (paid)
 
-Lessons on travel booking scams for college students in a hostel should feel friendly. Write a tips sheet to book trips without fake agent traps with room to verify hotel details through official property channels and time to refuse full payment to personal accounts, for festival travel. Warning: copied hotel photos make fake listings look real.
+Make a careful checklist for protecting Zomato and Swiggy partner accounts. Go through restricting menu price edit rights to owners; next, reviewing payout statements against order volumes; last, changing passwords when restaurant managers change. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 489. Protecting Small Shop Owners: Rental Deposit Scams Basics
+## 489. Cloud Kitchen Order Tablet Security (paid)
 
-Monthly checks on rental deposit scams suit small shop owners at billing counters. Plan a plain-English guide to rent homes without deposit fraud with triggers to visit properties or verify owners carefully and refuse token payments under time pressure, for a shared device. Note that attractive rents can hide copied listings.
+Prepare careful steps for securing order tablets in a cloud kitchen. Show locking tablets to ordering apps during shifts, removing personal accounts from shared devices and reviewing refund approvals given by shift staff in that order. Close with a two-minute monthly check that keeps this habit alive.
 
-### 490. Help Remote Workers Handle Matrimonial Profile Scams
+## 490. Salon Booking App Customer Data (paid)
 
-Busy days make matrimonial profile scams harder for remote workers on home Wi-Fi. Give them a tips sheet to spot money traps in matrimonial chats for real life: delay financial help until identities are verified, then watch for emergencies arriving too quickly, with dummy examples only. Stress that affection can be scripted by impostors.
+Write a simple explanation for handling customer data in a salon booking app. Go through limiting staff visibility of customer phone numbers; next, deleting old appointment notes with personal details; last, controlling who sends promotional messages to clients. Finish with a tidy folder structure for the related documents.
 
-### 491. Practical Scholarship And Exam Scams Guidance For Frequent Travellers
+## 491. Gym Membership App and Biometric Entry (paid)
 
-Confidence around scholarship and exam scams grows when frequent travellers practise on trips. Set a plain-English guide to verify scholarship and exam offers safely with drills to use official institution websites for applications and refuse fees sent to personal accounts, in one focused sitting. Remember: fake deadlines push students into quick payments.
+Write calm, usable notes for managing gym member data and biometric entry. Walk through explaining fingerprint storage to new members, deleting templates when memberships lapse permanently and restricting trainer access to member contact details without skipping checks. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 492. Everyday Cyber Fraud Reporting Confidence For Parents Of Teenagers
+## 492. Diagnostic Lab Report Delivery Privacy (paid)
 
-Helping parents of teenagers handle cyber fraud reporting at home evenings starts with listening. Offer a tips sheet to report cyber fraud through official Indian channels: how to call 1930 promptly after money loss and file on the official cybercrime portal, for [their device]. Mention that screenshots and transaction references strengthen reports.
+Prepare a plain-language plan for delivering diagnostic lab reports without privacy leaks. Go through sending reports only to verified patient contacts; next, avoiding report links that never expire; last, training front desk staff on identity checks. Close with a two-minute monthly check that keeps this habit alive.
 
-### 493. Protecting Freelancers: Deepfake Video Calls Basics
+## 493. Hospital Information System Role Access (paid)
 
-Freelancers want deepfake video calls explained without jargon in a spare room. Produce a plain-English guide to verify surprising video calls from bosses or relatives in everyday words: ask questions only the real person knows; confirm payment requests through another channel, for festival travel. Reminder: seeing a face is no longer proof.
+Create a clear checklist for assigning role access in a hospital information system. Take limiting billing staff from viewing clinical notes, auditing record access for celebrity patients and disabling doctor logins after resignation immediately in a sensible sequence. Close with how to review this again after any big life change.
 
-### 494. Help Clinic Front-Desk Staff Handle Romance Scams
+## 494. Pharmacy Billing Software Schedule Drug Records (paid)
 
-Romance Scams safety matters for clinic front-desk staff during patient hours. Build a tips sheet to notice money requests inside online relationships: keep financial boundaries with people never met; tell a trusted friend about escalating requests, for a shared device. Remember: secrecy requests protect the impostor.
+Draft a short script and checklist for keeping pharmacy billing records for scheduled drugs. Describe restricting register edits to the responsible pharmacist, backing up prescription records with encryption and reviewing unusual bulk purchases flagged by software with everyday examples. Finish with questions to ask the provider when answers stay unclear.
 
-### 495. Practical Browser Extensions Guidance For School Teachers
+## 495. School ERP Parent Data Access (paid)
 
-When worries about browser extensions grow between classes, school teachers need trusted steps. Draft a plain-English guide to keep browser add-ons trustworthy: first remove extensions nobody remembers installing, then limit extensions that read every page, with dummy examples only. End here: useful tools can change owners and behaviour.
+Build a decision guide for controlling parent data access in a school ERP. Cover showing each family only their own child records, auditing bulk downloads of parent phone numbers and removing teacher access at academic year end. Finish with a tidy folder structure for the related documents.
 
-### 496. Everyday Download Sources Confidence For Online Sellers
+## 496. College Learning Management System Accounts (paid)
 
-Online sellers face risks from download sources handling daily orders. Prepare a tips sheet to choose safe places to download software, with time to prefer official maker or app-store listings and practice to distrust unofficial free-copy download pages, in one focused sitting. Mention that free copies can carry hidden malware.
+Create a clear checklist for managing accounts on a college learning platform. Include disabling student accounts after course completion; also restricting grade edit rights to faculty of record; and reviewing file uploads for malware before sharing. End with the records worth keeping and the ones safe to delete.
 
-### 497. Protecting Job Seekers: Email Attachments Basics
+## 497. Coaching Institute Test Series Data (paid)
 
-Blunting email attachments fits routines for job seekers applying by phone. Design a plain-English guide to open attachments without inviting malware around chances to confirm unexpected invoices through another channel and distrust documents demanding macros be enabled, for [their device]. Note that familiar sender names can be spoofed.
+Make a one-page checklist for protecting student performance data in test series. Set out publishing ranks without exposing full phone numbers, limiting counsellor access to assigned batches and deleting enquiry data of students who never joined as separate checks. End with the official route for complaints when support fails you.
 
-### 498. Help Elderly Neighbours Handle USB Drives
+## 498. Law Firm Document Management Permissions (paid)
 
-Small habits against USB drives help elderly neighbours living alone. Turn them into a tips sheet to handle found or shared USB drives safely: they scan shared drives with updated protection, then they keep personal backups away from unknown computers, for festival travel. Remember: a free drive can carry harmful files.
+Draft ordered steps for setting permissions in a law firm document system. Describe walling off matters between competing clients, logging downloads of sensitive case files and removing access when associates move firms with everyday examples. Add what to do in the first hour if something still goes wrong.
 
-### 499. Practical Public Charging Ports Guidance For Housing-Society Volunteers
+## 499. Chartered Accountant Client Portal Access (paid)
 
-Public Charging Ports confusion leaves housing-society volunteers unsure in the society office. Clear it with a plain-English guide to charge phones safely while travelling: how to prefer personal chargers and power banks, when to choose charge-only options when prompts appear, for a shared device. Plainly: unknown ports deserve caution like unknown networks.
+Build a decision guide for running a client portal in an accounting practice. Go through giving each client separate upload folders; next, expiring document links after filing season; last, reviewing staff access to client tax credentials. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 500. Everyday Bluetooth And Nearby Sharing Confidence For Restaurant Billing Staff
+## 500. Real Estate CRM Lead Data Theft Prevention (paid)
 
-Safer choices around Bluetooth and nearby sharing begin in the lunch rush for restaurant billing staff. Compare options in a tips sheet to control wireless sharing around strangers: chances to turn off discoverability when not needed versus decline unexpected pairing or file requests, with dummy examples only. Flag this: convenience settings can stay open too long.
+Prepare a calm, ordered checklist for preventing lead data theft in a real estate office. Cover masking buyer phone numbers until site visits confirm, logging exports by sales executives weekly and revoking access before announcing terminations. Finish with a tidy folder structure for the related documents.
 
-### 501. Protecting Coaching-Centre Students: Smart Cameras And TVs Basics
+## 501. Hotel Property Management System Guest Data (paid)
 
-Coaching-centre students deserve confidence with smart cameras and tvs sharing notes online. Coach them to protect connected cameras and televisions using a plain-English guide: first change default device account passwords, next review who can view camera feeds, in one focused sitting. Remind them: indoor devices deserve account-level care.
+Prepare an ordered plan for protecting guest data in a hotel management system. Explain limiting front desk visibility of payment details first, followed by purging identity document scans after checkout periods and auditing rate overrides given at reception. Close with how long each record should be kept, and why.
 
-### 502. Help Family Sharing A Tablet Handle Guest Wi-Fi Separation
+## 502. Travel Agency GDS Terminal Credentials (paid)
 
-Guest Wi-Fi Separation myths leave family members exposed around one shared tablet. Bust the biggest in a tips sheet to separate visitors from home devices: enable guest networks for visitors and gadgets; keep router settings away from guests, for [their device]. Finish here: shared passwords spread beyond intended guests.
+Write practical tips for protecting travel agency booking terminal credentials. Include giving each consultant separate sign-on codes; also reviewing ticket voids and refunds daily; and changing passwords after staff leave the agency. Finish with a tidy folder structure for the related documents.
 
-### 503. Practical VPN Choices Guidance For New Smartphone Users
+## 503. Fleet GPS Tracking Driver Privacy (paid)
 
-New smartphone users asked for help with VPN choices in month one online. Respond with a plain-English guide to decide when a VPN actually helps: they compare privacy claims against real needs before they avoid free VPNs with unclear business models, for festival travel. Add that a VPN shifts trust rather than removing it.
+Prepare a calm, ordered checklist for balancing fleet tracking with driver privacy. Show informing drivers what location data is collected, limiting tracking review to duty hours and deleting route history beyond operational needs in that order. Close by noting which details must never be shared with strangers.
 
-### 504. Everyday Passkeys Confidence For Small-Office Teams
+## 504. Cold Chain Temperature Sensor Records (paid)
 
-Passkeys choices affect money and peace of mind for small-office teams with shared computers. Guide them to move suitable accounts to passkey sign-in in a tips sheet: test passkeys on a second device; keep recovery options until sign-in works everywhere, for a shared device. Highlight: deleting old methods too early causes lockouts.
+Draft clear steps for trusting cold chain sensor records for perishables. Describe calibrating sensors against reference thermometers periodically, investigating gaps in temperature logs during transit and restricting record edits after delivery disputes begin with everyday examples. End with the official route for complaints when support fails you.
 
-### 505. Protecting Video Creators: Recovery Codes Basics
+## 505. Factory Machine PLC Network Segmentation (paid)
 
-Recovery Codes examples reach video creators posting daily in real life monthly. Use them in a plain-English guide to store backup codes for locked-out days: keep printed codes away from devices, then regenerate codes after sharing or losing them, with dummy examples only. Warn that screenshots in cloud albums are weak storage.
+Prepare a step-by-step summary for segmenting factory machine networks from office systems. Explain keeping machine controllers off the general office Wi-Fi first, followed by controlling vendor remote access through supervised sessions and backing up machine programs before maintenance visits. Close with a two-minute monthly check that keeps this habit alive.
 
-### 506. Help Donation Volunteers Handle Login Alerts And Sessions
+## 506. CNC Machine Program File Integrity (paid)
 
-Steady practice with login alerts and sessions protects donation volunteers collecting locally. Arrange a tips sheet to review active sessions and login alerts around moments to sign out devices nobody recognises and check alert settings on email and banking, in one focused sitting. Warning: old sessions can outlive password changes.
+Create a simple review routine for protecting CNC program files from tampering. Describe versioning programs with checksums before production runs, restricting edits to authorised programmers and verifying first-piece dimensions after file transfers with everyday examples. Add what to do in the first hour if something still goes wrong.
 
-### 507. Protecting Parents At Home: Third-Party App Access Basics
+## 507. POS Terminal Tamper Inspection Routine (paid)
 
-Blunting third-party app access fits routines for my parents at home. Design a plain-English guide to prune apps connected to main accounts around chances to revoke access for services no longer used and review what data each connection can see, for [their device]. Note that forgotten connections keep quiet access.
+Create a clear checklist for inspecting point-of-sale terminals for tampering. Show checking cable connections and overlays each morning, photographing terminal serial numbers for comparison and reporting swapped devices to the acquiring bank in that order. End with a calm recovery path if the worst has already happened.
 
-### 508. Help College Students Handle Old Account Closure
+## 508. ATM Cash Replenishment Vendor Verification (paid)
 
-Small habits against old account closure help college students in a hostel. Turn them into a tips sheet to close forgotten accounts safely: they search inboxes for old signup messages, then they download needed records before closing accounts, for festival travel. Remember: dormant accounts still hold personal data.
+Prepare a calm, ordered checklist for verifying cash replenishment vendors at ATMs. Take confirming crew identity against bank schedules, never accepting unscheduled maintenance visits and reviewing camera footage after cash discrepancies in a sensible sequence. End with a calm recovery path if the worst has already happened.
 
-### 509. Practical Cloud Drive Sharing Guidance For Small Shop Owners
+## 509. Bank Branch CCTV and Customer Privacy (paid)
 
-Cloud Drive Sharing confusion leaves small shop owners unsure at billing counters. Clear it with a plain-English guide to share files without exposing whole folders: how to set view-only access for sensitive documents, when to expire links after the need ends, for a shared device. Plainly: anyone-with-link settings travel further than intended.
+Draft clear steps for balancing branch CCTV with customer privacy. Cover positioning cameras away from PIN entry areas, limiting footage access to authorised officers and retaining recordings per regulatory timelines only. Add the exact words to use when refusing a suspicious request.
 
-### 510. Everyday Document Sharing Confidence For Remote Workers
+## 510. Call Centre Screen Recording Consent (paid)
 
-Safer choices around document sharing begin on home Wi-Fi for remote workers. Compare options in a tips sheet to share identity documents with less exposure: chances to mask copies where official guidance allows versus send documents through channels already verified, with dummy examples only. Flag this: full document images can be reused by impostors.
+Write a no-jargon explanation for handling screen recordings in a call centre. Work through informing agents and customers about recording purposes, then restricting playback to quality reviewers, and finally deleting recordings after the retention period ends. Add a final self-test of five questions with honest answers.
 
-### 511. Protecting Frequent Travellers: Photo Location Metadata Basics
+## 511. BPO Client Data Handling at Home (paid)
 
-Frequent travellers deserve confidence with photo location metadata on trips. Coach them to share photos without revealing home locations using a plain-English guide: first remove location data before public posting, next check camera location settings monthly, in one focused sitting. Remind them: holiday photos can reveal empty homes.
+Draft clear steps for handling client data while working from home for a BPO. Describe using only employer-managed devices for client systems, keeping family members away from work screens and reporting lost headsets and tokens immediately with everyday examples. Add the exact words to use when refusing a suspicious request.
 
-### 512. Help Parents Of Teenagers Handle Location Sharing Controls
+## 512. IT Helpdesk Identity Verification for Resets (paid)
 
-Location Sharing Controls myths leave parents of teenagers exposed at home evenings. Bust the biggest in a tips sheet to share live location only with clear limits: set time limits for family location sharing; review apps holding always-on location, for [their device]. Finish here: convenience can become quiet surveillance.
+Create a calm action plan for verifying callers before password resets at a helpdesk. Set out refusing resets based only on employee ID numbers, calling back on registered numbers for executives and logging reset requests that fail verification as separate checks. Finish by naming the warning sign that means stop and seek help.
 
-### 513. Practical Video Call Privacy Guidance For Freelancers
+## 513. Privileged Access Management for Administrators (paid)
 
-Freelancers asked for help with video call privacy in a spare room. Respond with a plain-English guide to run video calls without leaking private details: they check backgrounds for documents and screens before they use waiting rooms for public meeting links, for festival travel. Add that meeting links can travel beyond invitees.
+Draft clear steps for controlling privileged administrator access in a company. Show vaulting shared admin passwords with checkout logs, expiring elevated rights after maintenance windows and reviewing privileged sessions after major incidents in that order. Finish by naming the warning sign that means stop and seek help.
 
-### 514. Everyday Invoice Fraud Confidence For Clinic Front-Desk Staff
+## 514. Service Account Credential Rotation (paid)
 
-Invoice Fraud choices affect money and peace of mind for clinic front-desk staff during patient hours. Guide them to verify supplier payment changes before paying in a tips sheet: confirm bank-detail changes through known numbers; pause when invoice urgency suddenly increases, for a shared device. Highlight: copied letterheads make fake invoices look routine.
+Prepare a calm, ordered checklist for rotating credentials of automated service accounts. Work through inventorying accounts nobody remembers creating, then scheduling rotation without breaking nightly jobs, and finally alerting on service accounts used interactively. End with the records worth keeping and the ones safe to delete.
 
-### 515. Protecting School Teachers: Staff Access And Offboarding Basics
+## 515. API Key Storage for Small Websites (paid)
 
-Staff Access And Offboarding examples reach school teachers between classes in real life monthly. Use them in a plain-English guide to give staff only access their roles need: create separate logins for every person, then remove access the day someone leaves, with dummy examples only. Warn that shared logins hide who changed what.
+Build a decision guide for storing API keys for a small business website. Go through keeping keys out of public code repositories; next, restricting keys by domain or server address; last, rotating keys when developers leave the project. Close with a two-minute monthly check that keeps this habit alive.
 
-### 516. Help Online Sellers Handle Customer Data Handling
+## 516. Secrets Accidentally Committed to Git (paid)
 
-Steady practice with customer data handling protects online sellers handling daily orders. Arrange a tips sheet to guard customer details in daily business around moments to limit customer lists to staff who need them and avoid sending full lists through personal chats, in one focused sitting. Warning: customer trust is part of business value.
+Prepare a calm, ordered checklist for responding when secrets land in a Git repository. Cover rotating the exposed credential before rewriting history, checking repository visibility and fork history and adding pre-commit scanning for future pushes. Close with how long each record should be kept, and why.
 
-### 517. Practical Website Admin Accounts Guidance For Job Seekers
+## 517. SSH Key Management for Server Access (paid)
 
-Protecting job seekers applying by phone against website admin accounts starts with calm habits. Create a plain-English guide to protect business websites from takeover: update site software and plugins promptly; remove unused admin accounts and plugins, for [their device]. Note that abandoned plugins become open doors.
+Prepare an ordered plan for managing SSH keys for company servers. Set out removing keys of former developers promptly, protecting private keys with passphrases on laptops and auditing authorized keys files across servers quarterly as separate checks. End with the records worth keeping and the ones safe to delete.
 
-### 518. Everyday Domain And Hosting Accounts Confidence For Elderly Neighbours
+## 518. Cloud Root Account Lockdown (paid)
 
-Questions about domain and hosting accounts keep coming from elderly neighbours living alone. Answer with a tips sheet to secure domains and hosting logins, by urgency: lock domains against unauthorised transfers; protect registrar accounts with second factor, for festival travel. Warn that losing a domain can silence a business online.
+Draft a short script and checklist for locking down the root account of a cloud platform. Deal with enabling hardware-backed multi-factor authentication, creating named admin users for daily work and alerting on any root account sign-in one at a time. End by separating safe shortcuts from risky ones people often take.
 
-### 519. Protecting Housing-Society Volunteers: Billing Computers Basics
+## 519. Public Cloud Storage Bucket Audits (paid)
 
-Handling billing computers calmly is learnable for housing-society volunteers in the society office. Shape a plain-English guide to protect shop billing computers daily: separate billing work from casual browsing, then back up accounts data away from the counter, for a shared device. Close with this: one infected counter machine can stop billing.
+Build a short safety routine for auditing cloud storage buckets for public exposure. Walk through listing buckets readable by anyone on the internet, checking contents for customer documents and backups and enabling block-public-access at account level without skipping checks. Close with a two-minute monthly check that keeps this habit alive.
 
-### 520. Help Restaurant Billing Staff Handle Seller Account Protection
+## 520. Database Backup Encryption and Restore Tests (paid)
 
-Nobody taught restaurant billing staff about seller account protection, yet risks arrive in the lunch rush. Teach them to protect marketplace seller accounts through a tips sheet: review payout bank details after every alert; distrust support chats asking for codes, with dummy examples only. Final line: payout changes deserve slow verification.
+Prepare a careful review for encrypting database backups and testing restores. Work through storing backup keys separately from backup files, then restoring into an isolated environment quarterly, and finally timing recovery against business tolerance honestly. End with the records worth keeping and the ones safe to delete.
 
-### 521. Practical WhatsApp Business Guidance For Coaching-Centre Students
+## 521. Patch Management for Office Computers (paid)
 
-After a WhatsApp business scare, coaching-centre students sharing notes online want steadier habits. Make a plain-English guide to secure business WhatsApp numbers: immediately limit linked devices to trusted staff computers, later review catalogue and payment links regularly, in one focused sitting. Reassure them: customers trust messages from hijacked numbers.
+Write practical tips for running patch management across office computers. Show prioritising internet-facing systems for urgent updates, scheduling restarts outside billing hours and tracking machines that repeatedly miss patches in that order. End with the official route for complaints when support fails you.
 
-### 522. Everyday Backup Restore Drills Confidence For Family Sharing A Tablet
+## 522. Endpoint Detection Alert Triage Basics (paid)
 
-For family members around one shared tablet, backup restore drills can feel urgent. Slow it down with a tips sheet to prove backups actually restore: restore sample files on a spare device; note how long recovery really takes, for [their device]. Note that untested backups are only hopeful copies.
+Create a calm action plan for triaging endpoint security alerts without panic. Cover isolating a machine before investigating casually, preserving alert details for the IT vendor and distinguishing blocked threats from successful infections. Close with how to review this again after any big life change.
 
-### 523. Protecting New Smartphone Users: Malware Warning Signs Basics
+## 523. Firewall Rule Review for Small Offices (paid)
 
-Lessons on malware warning signs for new smartphone users in month one online should feel friendly. Write a plain-English guide to recognise possible malware without panic with room to note new pop-ups, battery drain and redirects and time to use built-in protection scans from official settings, for festival travel. Warning: random cleaner apps can worsen problems.
+Write calm, usable notes for reviewing firewall rules in a small office. Work through removing rules nobody can explain or own, then restricting remote desktop exposure from the internet, and finally documenting business reasons beside each open port. Close by noting which details must never be shared with strangers.
 
-### 524. Help Small-Office Teams Handle Suspicious Login Response
+## 524. VPN Split Tunnelling Policy Choices (paid)
 
-Monthly checks on suspicious login response suit small-office teams with shared computers. Plan a tips sheet to respond to unknown login alerts calmly with triggers to change passwords from a clean trusted device and revoke sessions after changing credentials, for a shared device. Note that alert messages themselves can be fake.
+Prepare a step-by-step summary for deciding split tunnelling policy for remote workers. Describe routing company applications through the tunnel always, explaining personal traffic visibility honestly to staff and testing DNS behaviour on home networks with everyday examples. Finish with a tidy folder structure for the related documents.
 
-### 525. Practical Data Breach Notices Guidance For Video Creators
+## 525. Zero Trust Access for Contractors (paid)
 
-Busy days make data breach notices harder for video creators posting daily. Give them a plain-English guide to act sensibly after breach notifications for real life: change reused passwords on affected accounts first, then watch for phishing using breach details, with dummy examples only. Stress that breach emails can also be imitated.
+Create a simple review routine for granting contractors zero-trust style limited access. Set out scoping access to named applications only, expiring contractor accounts on contract end dates and reviewing session logs during sensitive projects as separate checks. End by marking which steps need the account holder personally present.
 
-### 526. SMS Scams: Calm Steps For Job Seekers
+## 526. CI CD Pipeline Secret Handling (paid)
 
-SMS Scams confusion leaves job seekers unsure applying by phone. Clear it with a pocket checklist to judge bank-style text messages safely: how to distrust links inside urgent texts, when to check balances inside official banking apps, for [group size] people. Plainly: sender names can be imitated.
+Make a one-page checklist for handling secrets inside build pipelines. Set out masking secret values in build logs, restricting who can edit pipeline definitions and rotating deployment tokens after staff changes as separate checks. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 527. Elderly Neighbours And WhatsApp Forwards Safety
+## 527. Container Image Vulnerability Scanning (paid)
 
-Safer choices around WhatsApp forwards begin living alone for elderly neighbours. Compare options in a risk analysis to slow down before forwarding alarming messages: chances to search exact phrases for official confirmation versus check dates on old viral warnings, with no new tools to buy. Flag this: forwards often lose their original context.
+Make a careful checklist for scanning container images before deployment. Show rebuilding base images when critical flaws publish, pinning image versions instead of floating tags and removing unused packages that widen attack surface in that order. Close with how long each record should be kept, and why.
 
-### 528. Courier Parcel Scams Habits For Housing-Society Volunteers
+## 528. Kubernetes Secret and RBAC Review (paid)
 
-Housing-society volunteers deserve confidence with courier parcel scams in the society office. Coach them to handle parcel delivery messages safely using a pocket checklist: first track parcels only on official courier sites, next refuse small fees through message links, at zero cost. Remind them: fake tracking pages harvest card details.
+Prepare a calm, ordered checklist for reviewing secrets and permissions in Kubernetes. Set out limiting namespace admin rights to platform staff, rotating service account tokens regularly and auditing who can read production secrets as separate checks. Close with a two-minute monthly check that keeps this habit alive.
 
-### 529. Electricity Bill Scams Safety For Restaurant Billing Staff
+## 529. WordPress Plugin and Theme Supply Chain (paid)
 
-Electricity Bill Scams myths leave restaurant billing staff exposed in the lunch rush. Bust the biggest in a risk analysis to verify power-bill threats without panic: check dues through official utility channels; distrust personal numbers sending disconnection warnings, for first-time users. Finish here: urgency pushes people past simple checks.
+Draft ordered steps for vetting WordPress plugins before installation. Cover checking update history and maintainer responsiveness, removing abandoned plugins even when features appeal and testing updates on staging before production. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 530. KYC Update Scams: Calm Steps For Coaching-Centre Students
+## 530. Shopify Staff Account Permissions (paid)
 
-Coaching-centre students asked for help with KYC update scams sharing notes online. Respond with a pocket checklist to respond to KYC warnings through official routes: they use bank channels already known and trusted before they refuse document uploads through message links, with private details invented. Add that copied bank logos prove nothing.
+Write a no-jargon explanation for assigning staff permissions in a Shopify store. Include limiting refund and discount rights to trusted staff; also reviewing app installations that access customer data; and removing seasonal staff accounts after sales events. End with what to save as proof and where to keep it safely.
 
-### 531. Family Sharing A Tablet And SIM Swap Warnings Safety
+## 531. WooCommerce Checkout Fraud Signals (paid)
 
-SIM Swap Warnings choices affect money and peace of mind for family members around one shared tablet. Guide them to notice signs a SIM may be hijacked in a risk analysis: act quickly when signal vanishes unexpectedly; protect carrier accounts with extra verification, for [group size] people. Highlight: losing mobile signal can block recovery codes.
+Draft ordered steps for spotting checkout fraud on a WooCommerce store. List reviewing orders with mismatched billing geographies, holding high-value orders for manual verification and tuning payment gateway risk rules gradually as must-do items. Finish by naming the warning sign that means stop and seek help.
 
-### 532. Job Offer Scams Habits For New Smartphone Users
+## 532. Payment Gateway Webhook Signature Checks (paid)
 
-Job Offer Scams examples reach new smartphone users in month one online in real life monthly. Use them in a pocket checklist to spot fake job offers early: refuse fees for interviews or training kits, then verify companies through official websites independently, with no new tools to buy. Warn that easy money offers often target job seekers.
+Write a practical guide for verifying payment gateway webhook signatures. Explain rejecting callbacks that fail signature validation first, followed by reconciling webhook events with settlement reports and logging duplicate notifications without double shipping. Close with how long each record should be kept, and why.
 
-### 533. Loan App Traps Safety For Small-Office Teams
+## 533. Website Rate Limiting and Bot Traffic (paid)
 
-Steady practice with loan app traps protects small-office teams with shared computers. Arrange a risk analysis to avoid predatory instant-loan apps around moments to check lender identity before granting contacts access and refuse apps demanding photo gallery access, at zero cost. Warning: borrowed money should never cost privacy and dignity.
+Make a one-page checklist for applying rate limiting against abusive bot traffic. Go through protecting login and search endpoints first; next, allowing genuine search engine crawlers through; last, monitoring false positives affecting real customers. Close by noting which details must never be shared with strangers.
 
-### 534. Investment Tip Scams: Calm Steps For Video Creators
+## 534. Credential Stuffing Defence for Site Owners (paid)
 
-Protecting video creators posting daily against investment tip scams starts with calm habits. Create a pocket checklist to question too-good investment pitches: verify advisers through official regulator listings; refuse tips arriving through chat groups, for first-time users. Note that screenshots of profits can be fabricated.
+Build a plain-English guide for defending a website against credential stuffing. Deal with enforcing breached-password checks at login, throttling repeated attempts per account and notifying users of sign-ins from new locations one at a time. Close with how long each record should be kept, and why.
 
-### 535. Donation Volunteers And Crypto Giveaway Scams Safety
+## 535. Account Lockout Policy Without Denial Risks (paid)
 
-Questions about crypto giveaway scams keep coming from donation volunteers collecting locally. Answer with a risk analysis to ignore celebrity crypto giveaway bait, by urgency: refuse sending coins to receive more; verify announcements on official project channels, with private details invented. Warn that giveaway pages often copy real branding.
+Prepare a plain-language plan for setting account lockout policies carefully. List balancing brute-force resistance against lockout abuse, offering secure unlock routes through verified email and alerting administrators to targeted lockout campaigns as must-do items. Finish with questions to ask the provider when answers stay unclear.
 
-### 536. Charity Donation Scams: Calm Steps For Parents At Home
+## 536. CAPTCHA Accessibility and Bot Balance (paid)
 
-Charity Donation Scams confusion leaves my parents unsure at home. Clear it with a pocket checklist to donate after disasters without feeding impostors: how to reach charities through addresses already known, when to check receiver names before UPI payment, for [group size] people. Plainly: emotional photos can be copied from elsewhere.
+Create a calm action plan for choosing CAPTCHA settings that respect accessibility. Walk through offering audio or alternative challenges genuinely, measuring abandonment by elderly customers and exempting logged-in trusted users where sensible without skipping checks. End with the official route for complaints when support fails you.
 
-### 537. College Students And Tax Refund Scams Safety
+## 537. Session Cookie Security Flags Audit (paid)
 
-Safer choices around tax refund scams begin in a hostel for college students. Compare options in a risk analysis to handle refund messages through official tax channels: chances to distrust refund links in texts and emails versus keep PAN details away from unknown callers, with no new tools to buy. Flag this: refunds never need secret codes.
+Prepare a plain-language plan for auditing session cookie settings on a website. Walk through enabling secure and http-only flags everywhere, setting same-site attributes for login cookies and expiring sessions after password changes occur without skipping checks. Close with a two-minute monthly check that keeps this habit alive.
 
-### 538. Travel Booking Scams Habits For Small Shop Owners
+## 538. Content Security Policy Rollout Safety (paid)
 
-Small shop owners deserve confidence with travel booking scams at billing counters. Coach them to book trips without fake agent traps using a pocket checklist: first verify hotel details through official property channels, next refuse full payment to personal accounts, at zero cost. Remind them: copied hotel photos make fake listings look real.
+Prepare a plain-language plan for rolling out a content security policy safely. Deal with starting in report-only mode to find breakages, inventorying third-party scripts the site loads and tightening directives after payment pages stabilise one at a time. Close with how to review this again after any big life change.
 
-### 539. Rental Deposit Scams Safety For Remote Workers
+## 539. HSTS and TLS Certificate Expiry Monitoring (paid)
 
-Rental Deposit Scams myths leave remote workers exposed on home Wi-Fi. Bust the biggest in a risk analysis to rent homes without deposit fraud: visit properties or verify owners carefully; refuse token payments under time pressure, for first-time users. Finish here: attractive rents can hide copied listings.
+Create a calm action plan for monitoring TLS certificates before they expire. Take alerting thirty days before renewal deadlines, automating renewal where hosting supports it and checking subdomains forgotten in certificate lists in a sensible sequence. Finish with questions to ask the provider when answers stay unclear.
 
-### 540. Matrimonial Profile Scams: Calm Steps For Frequent Travellers
+## 540. Domain Registrar Lock and Transfer Protection (paid)
 
-Frequent travellers asked for help with matrimonial profile scams on trips. Respond with a pocket checklist to spot money traps in matrimonial chats: they delay financial help until identities are verified before they watch for emergencies arriving too quickly, with private details invented. Add that affection can be scripted by impostors.
+Make a one-page checklist for protecting domains at the registrar level. Cover enabling transfer locks on business-critical domains, using separate registrar accounts from hosting and alerting on registrant email changes immediately. Finish by naming the warning sign that means stop and seek help.
 
-### 541. Parents Of Teenagers And Scholarship And Exam Scams Safety
+## 541. DNSSEC and CAA Record Configuration (paid)
 
-Scholarship And Exam Scams choices affect money and peace of mind for parents of teenagers at home evenings. Guide them to verify scholarship and exam offers safely in a risk analysis: use official institution websites for applications; refuse fees sent to personal accounts, for [group size] people. Highlight: fake deadlines push students into quick payments.
+Prepare an ordered plan for configuring DNSSEC and CAA records for a domain. Cover verifying the registrar supports signing correctly, listing only authorised certificate issuers in CAA and testing resolution after each DNS change. End with a calm recovery path if the worst has already happened.
 
-### 542. Cyber Fraud Reporting Habits For Freelancers
+## 542. Subdomain Takeover Prevention Audits (paid)
 
-Cyber Fraud Reporting examples reach freelancers in a spare room in real life monthly. Use them in a pocket checklist to report cyber fraud through official Indian channels: call 1930 promptly after money loss, then file on the official cybercrime portal, with no new tools to buy. Warn that screenshots and transaction references strengthen reports.
+Make a careful checklist for auditing subdomains for takeover risks. Include removing DNS records pointing at deleted services; also inventorying marketing microsites nobody maintains; and monitoring certificate transparency logs for surprises. Close with a two-minute monthly check that keeps this habit alive.
 
-### 543. Deepfake Video Calls Safety For Clinic Front-Desk Staff
+## 543. Typosquatting Domain Monitoring for Brands (paid)
 
-Steady practice with deepfake video calls protects clinic front-desk staff during patient hours. Arrange a risk analysis to verify surprising video calls from bosses or relatives around moments to ask questions only the real person knows and confirm payment requests through another channel, at zero cost. Warning: seeing a face is no longer proof.
+Build a plain-English guide for monitoring typosquatted domains abusing a brand. Walk through watching newly registered lookalike names weekly, prioritising domains sending email or hosting pages and preparing registrar abuse complaint evidence templates without skipping checks. Add the exact words to use when refusing a suspicious request.
 
-### 544. Romance Scams: Calm Steps For School Teachers
+## 544. Email Authentication Alignment for Senders (paid)
 
-Protecting school teachers between classes against romance scams starts with calm habits. Create a pocket checklist to notice money requests inside online relationships: keep financial boundaries with people never met; tell a trusted friend about escalating requests, for first-time users. Note that secrecy requests protect the impostor.
+Draft ordered steps for aligning SPF, DKIM and DMARC for bulk senders. Set out inventorying every service sending as the domain, moving DMARC policy gradually toward rejection and reviewing aggregate reports for unknown senders as separate checks. End with the official route for complaints when support fails you.
 
-### 545. Online Sellers And Browser Extensions Safety
+## 545. BIMI Logo and Brand Indicator Setup (paid)
 
-Questions about browser extensions keep coming from online sellers handling daily orders. Answer with a risk analysis to keep browser add-ons trustworthy, by urgency: remove extensions nobody remembers installing; limit extensions that read every page, with private details invented. Warn that useful tools can change owners and behaviour.
+Build a short safety routine for preparing brand indicators for email inboxes. Set out ensuring DMARC enforcement precedes logo display, using a verified mark certificate where required and checking logo rendering across mailbox providers as separate checks. End by separating safe shortcuts from risky ones people often take.
 
-### 546. Download Sources Habits For Job Seekers
+## 546. MTA-STS and TLS Reporting for Mail Servers (paid)
 
-Handling download sources calmly is learnable for job seekers applying by phone. Shape a pocket checklist to choose safe places to download software: prefer official maker or app-store listings, then distrust unofficial free-copy download pages, for [group size] people. Close with this: free copies can carry hidden malware.
+Prepare an ordered plan for configuring mail transport security policies. Show publishing policies only after testing certificate validity, reviewing TLS failure reports for misconfigurations and keeping policy files updated during migrations in that order. Close by noting which details must never be shared with strangers.
 
-### 547. Email Attachments Safety For Elderly Neighbours
+## 547. Backup MX and Mail Continuity Planning (paid)
 
-Nobody taught elderly neighbours about email attachments, yet risks arrive living alone. Teach them to open attachments without inviting malware through a risk analysis: confirm unexpected invoices through another channel; distrust documents demanding macros be enabled, with no new tools to buy. Final line: familiar sender names can be spoofed.
+Prepare a plain-language plan for planning mail continuity during server outages. Include testing backup mail exchangers before emergencies; also setting retention so queued mail survives weekends; and communicating alternate contact routes to customers. End with the records worth keeping and the ones safe to delete.
 
-### 548. USB Drives: Calm Steps For Housing-Society Volunteers
+## 548. Shared Mailbox Access and Audit Trails (paid)
 
-After a USB drives scare, housing-society volunteers in the society office want steadier habits. Make a pocket checklist to handle found or shared USB drives safely: immediately scan shared drives with updated protection, later keep personal backups away from unknown computers, at zero cost. Reassure them: a free drive can carry harmful files.
+Prepare a calm, ordered checklist for governing shared mailboxes like support inboxes. Go through giving individuals delegate access instead of shared passwords; next, reviewing sent items for unauthorised replies; last, removing delegates when roles change internally. Close with how long each record should be kept, and why.
 
-### 549. Restaurant Billing Staff And Public Charging Ports Safety
+## 549. Calendar Free Busy Privacy at Work (paid)
 
-For restaurant billing staff in the lunch rush, public charging ports can feel urgent. Slow it down with a risk analysis to charge phones safely while travelling: prefer personal chargers and power banks; choose charge-only options when prompts appear, for first-time users. Note that unknown ports deserve caution like unknown networks.
+Draft ordered steps for controlling calendar visibility among colleagues. Set out showing busy blocks without meeting titles externally, marking medical appointments private by default and reviewing delegate access granted to assistants as separate checks. Finish with questions to ask the provider when answers stay unclear.
 
-### 550. Bluetooth And Nearby Sharing Habits For Coaching-Centre Students
+## 550. Meeting Recording Retention Policies (paid)
 
-Lessons on Bluetooth and nearby sharing for coaching-centre students sharing notes online should feel friendly. Write a pocket checklist to control wireless sharing around strangers with room to turn off discoverability when not needed and time to decline unexpected pairing or file requests, with private details invented. Warning: convenience settings can stay open too long.
+Write a structured set of notes for setting retention for recorded business meetings. Take announcing recording before discussions begin, limiting playback to meeting participants and deleting recordings after decisions are minuted in a sensible sequence. End with a calm recovery path if the worst has already happened.
 
-### 551. Smart Cameras And TVs Safety For Family Sharing A Tablet
+## 551. Screen Sharing Presenter Mode Habits (paid)
 
-Monthly checks on smart cameras and tvs suit family members around one shared tablet. Plan a risk analysis to protect connected cameras and televisions with triggers to change default device account passwords and review who can view camera feeds, for [group size] people. Note that indoor devices deserve account-level care.
+Write a structured set of notes for presenting screens without leaking notifications. Cover using presenter mode that hides message previews, closing unrelated tabs before client calls and pausing sharing during password entry moments. Finish by naming the warning sign that means stop and seek help.
 
-### 552. Guest Wi-Fi Separation: Calm Steps For New Smartphone Users
+## 552. Remote Desktop Access for Accountants (paid)
 
-Busy days make guest Wi-Fi separation harder for new smartphone users in month one online. Give them a pocket checklist to separate visitors from home devices for real life: enable guest networks for visitors and gadgets, then keep router settings away from guests, with no new tools to buy. Stress that shared passwords spread beyond intended guests.
+Create a simple review routine for granting remote desktop access to external accountants. Go through enabling access only during filing periods; next, restricting reachable folders to accounting data; last, reviewing session logs after each engagement. Add the exact words to use when refusing a suspicious request.
 
-### 553. Small-Office Teams And VPN Choices Safety
+## 553. USB Device Control on Office Computers (paid)
 
-Confidence around VPN choices grows when small-office teams practise with shared computers. Set a risk analysis to decide when a VPN actually helps with drills to compare privacy claims against real needs and avoid free VPNs with unclear business models, at zero cost. Remember: a VPN shifts trust rather than removing it.
+Draft ordered steps for controlling USB storage on office computers. Include allowing encrypted drives for approved transfers; also blocking unknown devices on finance machines; and logging large file copies to removable media. Add what to do in the first hour if something still goes wrong.
 
-### 554. Passkeys Habits For Video Creators
+## 554. Print Release Codes for Confidential Documents (paid)
 
-Helping video creators handle passkeys posting daily starts with listening. Offer a pocket checklist to move suitable accounts to passkey sign-in: how to test passkeys on a second device and keep recovery options until sign-in works everywhere, for first-time users. Mention that deleting old methods too early causes lockouts.
+Build a decision guide for using print release codes for sensitive documents. Set out holding jobs until the owner reaches the printer, purging unreleased jobs every evening and placing printers away from visitor areas as separate checks. Add what to do in the first hour if something still goes wrong.
 
-### 555. Recovery Codes Safety For Donation Volunteers
+## 555. Visitor Management System Data Retention (paid)
 
-Donation volunteers want recovery codes explained without jargon collecting locally. Produce a risk analysis to store backup codes for locked-out days in everyday words: keep printed codes away from devices; regenerate codes after sharing or losing them, with private details invented. Reminder: screenshots in cloud albums are weak storage.
+Write practical tips for retaining visitor data from office entry systems. Go through deleting identity scans after the visit purpose ends; next, limiting reception staff export rights; last, informing visitors why photographs are captured. End by separating safe shortcuts from risky ones people often take.
 
-### 556. Login Alerts And Sessions Habits For Parents At Home
+## 556. Employee Exit Data Return Checklist (paid)
 
-Handling login alerts and sessions calmly is learnable for my parents at home. Shape a pocket checklist to review active sessions and login alerts: sign out devices nobody recognises, then check alert settings on email and banking, for [group size] people. Close with this: old sessions can outlive password changes.
+Create a calm action plan for collecting data and devices when employees exit. Take revoking cloud access before farewell events, transferring file ownership to reporting managers and confirming personal data deletion from company devices in a sensible sequence. End with the records worth keeping and the ones safe to delete.
 
-### 557. Third-Party App Access Safety For College Students
+## 557. Intern and Trainee System Access Limits (paid)
 
-Nobody taught college students about third-party app access, yet risks arrive in a hostel. Teach them to prune apps connected to main accounts through a risk analysis: revoke access for services no longer used; review what data each connection can see, with no new tools to buy. Final line: forgotten connections keep quiet access.
+Write a no-jargon explanation for limiting system access for interns and trainees. Include scoping accounts to project folders only; also expiring access on internship end dates; and supervising exports of customer information. Add a final self-test of five questions with honest answers.
 
-### 558. Old Account Closure: Calm Steps For Small Shop Owners
+## 558. Volunteer Access in NGO Operations (paid)
 
-After a old account closure scare, small shop owners at billing counters want steadier habits. Make a pocket checklist to close forgotten accounts safely: immediately search inboxes for old signup messages, later download needed records before closing accounts, at zero cost. Reassure them: dormant accounts still hold personal data.
+Draft a short script and checklist for granting volunteers access in a non-profit. Deal with separating donor database access from event tools, expiring volunteer accounts after campaigns end and training volunteers on beneficiary data sensitivity one at a time. Add the exact words to use when refusing a suspicious request.
 
-### 559. Remote Workers And Cloud Drive Sharing Safety
+## 559. Trust and Society Office Bearer Handovers (paid)
 
-For remote workers on home Wi-Fi, cloud drive sharing can feel urgent. Slow it down with a risk analysis to share files without exposing whole folders: set view-only access for sensitive documents; expire links after the need ends, for first-time users. Note that anyone-with-link settings travel further than intended.
+Write a structured set of notes for handing over digital access between society office bearers. Set out transferring bank and portal logins formally, changing shared passwords at every committee change and inventorying domains and social accounts owned as separate checks. End with a calm recovery path if the worst has already happened.
 
-### 560. Document Sharing Habits For Frequent Travellers
+## 560. Housing Society Maintenance App Admin Rights (paid)
 
-Lessons on document sharing for frequent travellers on trips should feel friendly. Write a pocket checklist to share identity documents with less exposure with room to mask copies where official guidance allows and time to send documents through channels already verified, with private details invented. Warning: full document images can be reused by impostors.
+Draft clear steps for administering a housing society maintenance app. Walk through limiting billing edit rights to the treasurer, publishing expense reports residents can verify and removing former committee members promptly without skipping checks. Finish by naming the warning sign that means stop and seek help.
 
-### 561. Photo Location Metadata Safety For Parents Of Teenagers
+## 561. Temple Trust Donation Receipt Systems (paid)
 
-Monthly checks on photo location metadata suit parents of teenagers at home evenings. Plan a risk analysis to share photos without revealing home locations with triggers to remove location data before public posting and check camera location settings monthly, for [group size] people. Note that holiday photos can reveal empty homes.
+Create a clear checklist for running donation receipt systems for a temple trust. Show reconciling online donations with bank credits daily, issuing receipts with verifiable serial numbers and restricting devotee data access to office staff in that order. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 562. Location Sharing Controls: Calm Steps For Freelancers
+## 562. School Fee Payment Portal Reconciliation (paid)
 
-Busy days make location sharing controls harder for freelancers in a spare room. Give them a pocket checklist to share live location only with clear limits for real life: set time limits for family location sharing, then review apps holding always-on location, with no new tools to buy. Stress that convenience can become quiet surveillance.
+Write a no-jargon explanation for reconciling school fee portal payments. Set out matching gateway settlements with student ledgers, resolving duplicate payments before parents complain and restricting refund approvals to the principal office as separate checks. End by separating safe shortcuts from risky ones people often take.
 
-### 563. Clinic Front-Desk Staff And Video Call Privacy Safety
+## 563. Library Management System Member Privacy (paid)
 
-Confidence around video call privacy grows when clinic front-desk staff practise during patient hours. Set a risk analysis to run video calls without leaking private details with drills to check backgrounds for documents and screens and use waiting rooms for public meeting links, at zero cost. Remember: meeting links can travel beyond invitees.
+Prepare a plain-language plan for protecting member privacy in a library system. Explain limiting staff view of borrowing histories first, followed by deleting inactive member records periodically and securing self-checkout kiosks against session leftovers. End with the official route for complaints when support fails you.
 
-### 564. Invoice Fraud Habits For School Teachers
+## 564. Museum and Archive Digitisation Access (paid)
 
-Helping school teachers handle invoice fraud between classes starts with listening. Offer a pocket checklist to verify supplier payment changes before paying: how to confirm bank-detail changes through known numbers and pause when invoice urgency suddenly increases, for first-time users. Mention that copied letterheads make fake invoices look routine.
+Write calm, usable notes for controlling access to digitised archive collections. Set out watermarking high-resolution scans shared with researchers, logging downloads of restricted manuscripts and separating public catalogue data from donor records as separate checks. Finish by naming the warning sign that means stop and seek help.
 
-### 565. Staff Access And Offboarding Safety For Online Sellers
+## 565. Wedding Hall Booking Advance Verification (paid)
 
-Online sellers want staff access and offboarding explained without jargon handling daily orders. Produce a risk analysis to give staff only access their roles need in everyday words: create separate logins for every person; remove access the day someone leaves, with private details invented. Reminder: shared logins hide who changed what.
+Make a careful checklist for verifying a wedding hall before paying booking advances. List visiting the venue and meeting the authorised manager, checking the receipt carries the hall registered name and confirming cancellation terms in writing before paying as must-do items. Add what to do in the first hour if something still goes wrong.
 
-### 566. Customer Data Handling: Calm Steps For Job Seekers
+## 566. Caterer Tasting and Advance Payment Terms (paid)
 
-Customer Data Handling safety matters for job seekers applying by phone. Build a pocket checklist to guard customer details in daily business: limit customer lists to staff who need them; avoid sending full lists through personal chats, for [group size] people. Remember: customer trust is part of business value.
+Write practical tips for paying caterers without losing wedding advances. Go through linking payments to guest count confirmation dates; next, verifying the firm address and food licence; last, keeping menu and service inclusions in writing. Add a final self-test of five questions with honest answers.
 
-### 567. Elderly Neighbours And Website Admin Accounts Safety
+## 567. Honeymoon Package Operator Verification (paid)
 
-When worries about website admin accounts grow living alone, elderly neighbours need trusted steps. Draft a risk analysis to protect business websites from takeover: first update site software and plugins promptly, then remove unused admin accounts and plugins, with no new tools to buy. End here: abandoned plugins become open doors.
+Prepare a careful review for verifying a honeymoon package operator before paying. Go through checking hotel confirmations directly with properties; next, refusing full payment months before departure; last, confirming visa assistance scope in the contract. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 568. Domain And Hosting Accounts Habits For Housing-Society Volunteers
+## 568. House Shifting Packers Damage and Theft Claims (paid)
 
-Housing-society volunteers face risks from domain and hosting accounts in the society office. Prepare a pocket checklist to secure domains and hosting logins, with time to lock domains against unauthorised transfers and practice to protect registrar accounts with second factor, at zero cost. Mention that losing a domain can silence a business online.
+Write a no-jargon explanation for protecting belongings during house shifting. Explain photographing valuables before packers seal boxes first, followed by verifying the moving company physical office address and keeping jewellery and documents in personal custody. End with a calm recovery path if the worst has already happened.
 
-### 569. Billing Computers Safety For Restaurant Billing Staff
+## 569. Car Rental Self-Drive Deposit Disputes (paid)
 
-Blunting billing computers fits routines for restaurant billing staff in the lunch rush. Design a risk analysis to protect shop billing computers daily around chances to separate billing work from casual browsing and back up accounts data away from the counter, for first-time users. Note that one infected counter machine can stop billing.
+Write a simple explanation for renting a self-drive car without deposit disputes. Cover photographing existing dents with timestamps at pickup, reading fuel and kilometre terms before signing and refusing blank card pre-authorisations without receipts. End with the official route for complaints when support fails you.
 
-### 570. Seller Account Protection: Calm Steps For Coaching-Centre Students
+## 570. Bike Rental Tourist Town Scams (paid)
 
-Small habits against seller account protection help coaching-centre students sharing notes online. Turn them into a pocket checklist to protect marketplace seller accounts: they review payout bank details after every alert, then they distrust support chats asking for codes, with private details invented. Remember: payout changes deserve slow verification.
+Build a short safety routine for renting bikes in tourist towns safely. Go through checking registration and insurance papers before riding; next, photographing the vehicle condition with the owner present; last, never surrendering original passport as deposit. Add the exact words to use when refusing a suspicious request.
 
-### 571. Family Sharing A Tablet And WhatsApp Business Safety
+## 571. Houseboat and Cruise Booking Verification (paid)
 
-WhatsApp Business confusion leaves family members unsure around one shared tablet. Clear it with a risk analysis to secure business WhatsApp numbers: how to limit linked devices to trusted staff computers, when to review catalogue and payment links regularly, for [group size] people. Plainly: customers trust messages from hijacked numbers.
+Prepare a plain-language plan for booking houseboats and cruises without middleman fraud. Work through confirming the vessel registration with the operator, then verifying inclusions like meals and mooring charges, and finally paying advances to the operator account only. End by separating safe shortcuts from risky ones people often take.
 
-### 572. Backup Restore Drills Habits For New Smartphone Users
+## 572. Adventure Activity Operator Safety Credentials (paid)
 
-Safer choices around backup restore drills begin in month one online for new smartphone users. Compare options in a pocket checklist to prove backups actually restore: chances to restore sample files on a spare device versus note how long recovery really takes, with no new tools to buy. Flag this: untested backups are only hopeful copies.
+Draft ordered steps for checking adventure activity operators before booking. Describe verifying instructor certification and equipment condition, reading insurance coverage for injuries honestly and refusing operators pressuring instant cash payment with everyday examples. Finish with a tidy folder structure for the related documents.
 
-### 573. Malware Warning Signs Safety For Small-Office Teams
+## 573. Trekking Guide and Porter Payment Safety (paid)
 
-Small-office teams deserve confidence with malware warning signs with shared computers. Coach them to recognise possible malware without panic using a risk analysis: first note new pop-ups, battery drain and redirects, next use built-in protection scans from official settings, at zero cost. Remind them: random cleaner apps can worsen problems.
+Write practical tips for paying trekking guides and porters fairly and safely. Work through agreeing daily wages and food arrangements beforehand, then verifying guide registration with local associations, and finally carrying emergency cash separate from main funds. End by separating safe shortcuts from risky ones people often take.
 
-### 574. Suspicious Login Response: Calm Steps For Video Creators
+## 574. Homestay Host Verification on Booking Apps (paid)
 
-Suspicious Login Response myths leave video creators exposed posting daily. Bust the biggest in a pocket checklist to respond to unknown login alerts calmly: change passwords from a clean trusted device; revoke sessions after changing credentials, for first-time users. Finish here: alert messages themselves can be fake.
+Draft a short script and checklist for verifying homestay hosts before paying advances. Include keeping communication inside the booking platform; also checking recent guest reviews for safety complaints; and refusing hosts demanding payment outside the app. End with the records worth keeping and the ones safe to delete.
 
-### 575. Donation Volunteers And Data Breach Notices Safety
+## 575. Airbnb Host Cancellation and Relocation Scams (paid)
 
-Donation volunteers asked for help with data breach notices collecting locally. Respond with a risk analysis to act sensibly after breach notifications: they change reused passwords on affected accounts first before they watch for phishing using breach details, with private details invented. Add that breach emails can also be imitated.
+Write short handbook notes for handling sudden host cancellations on rental platforms. Explain reporting off-platform payment demands immediately first, followed by documenting messages promising better properties elsewhere and claiming refunds through the platform resolution centre. End by separating safe shortcuts from risky ones people often take.
 
-### 576. Practical SMS Scams Guidance For Elderly Neighbours
+## 576. Cab Driver OTP Sharing at Airports (paid)
 
-For elderly neighbours living alone, SMS scams can feel urgent. Slow it down with a monthly schedule to judge bank-style text messages safely: distrust links inside urgent texts; check balances inside official banking apps, with only a phone. Note that sender names can be imitated.
+Write short handbook notes for handling cab pickup OTPs at airports. Explain sharing the ride OTP only after boarding the correct car first, followed by matching number plate and driver photograph first and refusing drivers asking to cancel and pay cash. Finish by naming the warning sign that means stop and seek help.
 
-### 577. Everyday WhatsApp Forwards Confidence For Housing-Society Volunteers
+## 577. Train PNR Sharing and Ticket Fraud (paid)
 
-Lessons on WhatsApp forwards for housing-society volunteers in the society office should feel friendly. Write a simple action-steps card to slow down before forwarding alarming messages with room to search exact phrases for official confirmation and time to check dates on old viral warnings, at a calm pace. Warning: forwards often lose their original context.
+Prepare a plain-language plan for sharing train PNR details without enabling fraud. Show knowing PNR status pages reveal passenger details, booking only through authorised railway channels and checking chart status through official enquiry services in that order. Finish by naming the warning sign that means stop and seek help.
 
-### 578. Protecting Restaurant Billing Staff: Courier Parcel Scams Basics
+## 578. Flight PNR Retrieval With Surname Risks (paid)
 
-Monthly checks on courier parcel scams suit restaurant billing staff in the lunch rush. Plan a monthly schedule to handle parcel delivery messages safely with triggers to track parcels only on official courier sites and refuse small fees through message links, with Indian examples. Note that fake tracking pages harvest card details.
+Write a structured set of notes for protecting flight bookings from PNR misuse. Describe treating booking references like passwords for changes, avoiding posting boarding passes with barcodes visible and setting alerts for itinerary change emails with everyday examples. End with a calm recovery path if the worst has already happened.
 
-### 579. Help Coaching-Centre Students Handle Electricity Bill Scams
+## 579. Visa Appointment Slot Broker Scams (paid)
 
-Busy days make electricity bill scams harder for coaching-centre students sharing notes online. Give them a simple action-steps card to verify power-bill threats without panic for real life: check dues through official utility channels, then distrust personal numbers sending disconnection warnings, in large print. Stress that urgency pushes people past simple checks.
+Build a decision guide for avoiding brokers selling visa appointment slots. Describe booking through the authorised visa centre website, refusing agents demanding passport custody for slots and checking appointment letters against official formats with everyday examples. End with what to save as proof and where to keep it safely.
 
-### 580. Practical KYC Update Scams Guidance For Family Sharing A Tablet
+## 580. Passport Agent Document Custody Risks (paid)
 
-Confidence around KYC update scams grows when family members practise around one shared tablet. Set a monthly schedule to respond to KYC warnings through official routes with drills to use bank channels already known and trusted and refuse document uploads through message links, in one weekend sitting. Remember: copied bank logos prove nothing.
+Make a one-page checklist for using passport agents without surrendering documents. Walk through keeping originals until the official appointment day, verifying agent claims against Passport Seva rules and refusing payments for promised police verification outcomes without skipping checks. End by separating safe shortcuts from risky ones people often take.
 
-### 581. Everyday SIM Swap Warnings Confidence For New Smartphone Users
+## 581. Haj and Umrah Package Operator Checks (paid)
 
-Helping new smartphone users handle SIM swap warnings in month one online starts with listening. Offer a simple action-steps card to notice signs a SIM may be hijacked: how to act quickly when signal vanishes unexpectedly and protect carrier accounts with extra verification, with only a phone. Mention that losing mobile signal can block recovery codes.
+Prepare careful steps for verifying Haj and Umrah package operators. Walk through checking government registration of the tour operator, confirming hotel distances from holy sites in writing and understanding refund terms if visas are refused without skipping checks. Finish by naming the warning sign that means stop and seek help.
 
-### 582. Protecting Small-Office Teams: Job Offer Scams Basics
+## 582. Char Dham Yatra Registration Scams (paid)
 
-Small-office teams want job offer scams explained without jargon with shared computers. Produce a monthly schedule to spot fake job offers early in everyday words: refuse fees for interviews or training kits; verify companies through official websites independently, at a calm pace. Reminder: easy money offers often target job seekers.
+Build a short safety routine for registering for Char Dham yatra safely. Include using the official Uttarakhand tourism registration portal; also refusing agents charging for free registration; and verifying helicopter ticket bookings through authorised channels. Add what to do in the first hour if something still goes wrong.
 
-### 583. Help Video Creators Handle Loan App Traps
+## 583. Amarnath Yatra Permit and Helicopter Fraud (paid)
 
-Loan App Traps safety matters for video creators posting daily. Build a simple action-steps card to avoid predatory instant-loan apps: check lender identity before granting contacts access; refuse apps demanding photo gallery access, with Indian examples. Remember: borrowed money should never cost privacy and dignity.
+Create a simple review routine for obtaining Amarnath yatra permits without fraud. Explain registering through the shrine board authorised process first, followed by completing compulsory health certification honestly and booking helicopter seats only through listed operators. End with the official route for complaints when support fails you.
 
-### 584. Practical Investment Tip Scams Guidance For Donation Volunteers
+## 584. Vaishno Devi Helicopter Ticket Scams (paid)
 
-When worries about investment tip scams grow collecting locally, donation volunteers need trusted steps. Draft a monthly schedule to question too-good investment pitches: first verify advisers through official regulator listings, then refuse tips arriving through chat groups, in large print. End here: screenshots of profits can be fabricated.
+Write a no-jargon explanation for booking Vaishno Devi helicopter tickets safely. Cover using the shrine board official booking portal, refusing social media sellers offering confirmed seats and matching passenger identity details with tickets issued. Close with a two-minute monthly check that keeps this habit alive.
 
-### 585. Help Parents At Home Handle Crypto Giveaway Scams
+## 585. Sabarimala Virtual Queue Booking Safety (paid)
 
-After a crypto giveaway scams scare, my parents at home want steadier habits. Make a simple action-steps card to ignore celebrity crypto giveaway bait: immediately refuse sending coins to receive more, later verify announcements on official project channels, in one weekend sitting. Reassure them: giveaway pages often copy real branding.
+Build a plain-English guide for booking Sabarimala virtual queue passes safely. Go through using the Kerala Police official booking system; next, refusing agents selling queue slots for cash; last, carrying identity documents matching the booking. End by separating safe shortcuts from risky ones people often take.
 
-### 586. Practical Charity Donation Scams Guidance For College Students
+## 586. Shirdi Darshan Pass and Accommodation Fraud (paid)
 
-For college students in a hostel, charity donation scams can feel urgent. Slow it down with a monthly schedule to donate after disasters without feeding impostors: reach charities through addresses already known; check receiver names before UPI payment, with only a phone. Note that emotional photos can be copied from elsewhere.
+Build a plain-English guide for booking Shirdi darshan passes and rooms safely. Show using the temple trust official online services, verifying hotel bookings directly with properties and refusing touts promising special entry for cash in that order. Finish by naming the warning sign that means stop and seek help.
 
-### 587. Everyday Tax Refund Scams Confidence For Small Shop Owners
+## 587. Kailash Mansarovar Yatra Operator Verification (paid)
 
-Lessons on tax refund scams for small shop owners at billing counters should feel friendly. Write a simple action-steps card to handle refund messages through official tax channels with room to distrust refund links in texts and emails and time to keep PAN details away from unknown callers, at a calm pace. Warning: refunds never need secret codes.
+Draft clear steps for verifying Kailash Mansarovar yatra operators. Include checking operator experience with high-altitude logistics; also confirming permit and visa responsibilities in writing; and understanding medical fitness requirements before paying advances. End by separating safe shortcuts from risky ones people often take.
 
-### 588. Protecting Remote Workers: Travel Booking Scams Basics
+## 588. Golden Temple Sarai Booking Impersonation (paid)
 
-Monthly checks on travel booking scams suit remote workers on home Wi-Fi. Plan a monthly schedule to book trips without fake agent traps with triggers to verify hotel details through official property channels and refuse full payment to personal accounts, with Indian examples. Note that copied hotel photos make fake listings look real.
+Build a plain-English guide for booking sarai accommodation without impersonator fraud. List using official Shiromani committee channels only, refusing agents charging for free sarai rooms and verifying booking confirmations at the information centre as must-do items. End by marking which steps need the account holder personally present.
 
-### 589. Help Frequent Travellers Handle Rental Deposit Scams
+## 589. Church and Mosque Donation Appeal Verification (paid)
 
-Busy days make rental deposit scams harder for frequent travellers on trips. Give them a simple action-steps card to rent homes without deposit fraud for real life: visit properties or verify owners carefully, then refuse token payments under time pressure, in large print. Stress that attractive rents can hide copied listings.
+Prepare an ordered plan for verifying religious donation appeals received online. Explain confirming appeals through the institution official office first, followed by checking bank account names match the trust and refusing urgent appeals pressuring instant transfers. Add a final self-test of five questions with honest answers.
 
-### 590. Practical Matrimonial Profile Scams Guidance For Parents Of Teenagers
+## 590. Astrology Remedy Upselling and Fear Tactics (paid)
 
-Confidence around matrimonial profile scams grows when parents of teenagers practise at home evenings. Set a monthly schedule to spot money traps in matrimonial chats with drills to delay financial help until identities are verified and watch for emergencies arriving too quickly, in one weekend sitting. Remember: affection can be scripted by impostors.
+Prepare a step-by-step summary for resisting fear-based upselling by astrologers. Take refusing remedies priced to exploit anxiety, seeking second opinions before expensive rituals and setting a firm budget before consultations begin in a sensible sequence. End with the records worth keeping and the ones safe to delete.
 
-### 591. Everyday Scholarship And Exam Scams Confidence For Freelancers
+## 591. Vastu Consultant Report Manipulation (paid)
 
-Helping freelancers handle scholarship and exam scams in a spare room starts with listening. Offer a simple action-steps card to verify scholarship and exam offers safely: how to use official institution websites for applications and refuse fees sent to personal accounts, with only a phone. Mention that fake deadlines push students into quick payments.
+Make a careful checklist for evaluating vastu consultant recommendations critically. Cover doubting reports demanding costly structural changes, verifying consultant credentials and past clients and separating belief choices from safety compliance. End by separating safe shortcuts from risky ones people often take.
 
-### 592. Protecting Clinic Front-Desk Staff: Cyber Fraud Reporting Basics
+## 592. Tarot and Psychic Reading Payment Traps (paid)
 
-Clinic front-desk staff want cyber fraud reporting explained without jargon during patient hours. Produce a monthly schedule to report cyber fraud through official Indian channels in everyday words: call 1930 promptly after money loss; file on the official cybercrime portal, at a calm pace. Reminder: screenshots and transaction references strengthen reports.
+Prepare an ordered plan for paying for tarot readings without subscription traps. Go through checking per-minute billing before calls begin; next, refusing readers demanding payment to lift curses; last, setting spending limits inside the app. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 593. Help School Teachers Handle Deepfake Video Calls
+## 593. Crystal Healing and Wellness Product Claims (paid)
 
-Deepfake Video Calls safety matters for school teachers between classes. Build a simple action-steps card to verify surprising video calls from bosses or relatives: ask questions only the real person knows; confirm payment requests through another channel, with Indian examples. Remember: seeing a face is no longer proof.
+Draft ordered steps for evaluating crystal healing product claims online. Explain doubting medical benefits promised without evidence first, followed by checking return policies before expensive purchases and refusing sellers discouraging prescribed treatment. Close with a two-minute monthly check that keeps this habit alive.
 
-### 594. Practical Romance Scams Guidance For Online Sellers
+## 594. Ayurvedic Medicine Online Seller Verification (paid)
 
-When worries about romance scams grow handling daily orders, online sellers need trusted steps. Draft a monthly schedule to notice money requests inside online relationships: first keep financial boundaries with people never met, then tell a trusted friend about escalating requests, in large print. End here: secrecy requests protect the impostor.
+Write calm, usable notes for buying ayurvedic medicines from online sellers. Explain checking manufacturer licence details on labels first, followed by refusing products promising cures for serious diseases and consulting qualified practitioners about interactions. Add the exact words to use when refusing a suspicious request.
 
-### 595. Everyday Browser Extensions Confidence For Job Seekers
+## 595. Homeopathy Clinic Package Payment Traps (paid)
 
-Job seekers face risks from browser extensions applying by phone. Prepare a simple action-steps card to keep browser add-ons trustworthy, with time to remove extensions nobody remembers installing and practice to limit extensions that read every page, in one weekend sitting. Mention that useful tools can change owners and behaviour.
+Make a careful checklist for evaluating prepaid homeopathy treatment packages. Show asking what outcomes the package realistically covers, refusing large advance payments for unproven cures and keeping treatment records independent of the clinic in that order. Add the exact words to use when refusing a suspicious request.
 
-### 596. Protecting Elderly Neighbours: Download Sources Basics
+## 596. Physiotherapy Home Visit Practitioner Verification (paid)
 
-Blunting download sources fits routines for elderly neighbours living alone. Design a monthly schedule to choose safe places to download software around chances to prefer official maker or app-store listings and distrust unofficial free-copy download pages, with only a phone. Note that free copies can carry hidden malware.
+Write short handbook notes for verifying physiotherapists visiting at home. Take checking professional registration and qualifications, agreeing session fees before treatment begins and keeping a family member present during early visits in a sensible sequence. Finish with a tidy folder structure for the related documents.
 
-### 597. Help Housing-Society Volunteers Handle Email Attachments
+## 597. Dental Clinic Treatment Plan Price Transparency (paid)
 
-Small habits against email attachments help housing-society volunteers in the society office. Turn them into a simple action-steps card to open attachments without inviting malware: they confirm unexpected invoices through another channel, then they distrust documents demanding macros be enabled, at a calm pace. Remember: familiar sender names can be spoofed.
+Make a one-page checklist for comparing dental treatment plans without pressure. Go through seeking written estimates for implants and crowns; next, verifying dentist registration with the state council; last, refusing same-day discounts demanding full advance. Close with a two-minute monthly check that keeps this habit alive.
 
-### 598. Practical USB Drives Guidance For Restaurant Billing Staff
+## 598. Eye Surgery Package and Lens Upselling (paid)
 
-USB Drives confusion leaves restaurant billing staff unsure in the lunch rush. Clear it with a monthly schedule to handle found or shared USB drives safely: how to scan shared drives with updated protection, when to keep personal backups away from unknown computers, with Indian examples. Plainly: a free drive can carry harmful files.
+Build a short safety routine for evaluating eye surgery packages and lens choices. Go through understanding which lens types insurance covers; next, seeking second opinions for premium lens upgrades; last, confirming surgeon credentials and hospital accreditation. End by marking which steps need the account holder personally present.
 
-### 599. Everyday Public Charging Ports Confidence For Coaching-Centre Students
+## 599. Hair Transplant Clinic Result Claim Checks (paid)
 
-Safer choices around public charging ports begin sharing notes online for coaching-centre students. Compare options in a simple action-steps card to charge phones safely while travelling: chances to prefer personal chargers and power banks versus choose charge-only options when prompts appear, in large print. Flag this: unknown ports deserve caution like unknown networks.
+Create a clear checklist for checking hair transplant clinic claims critically. List verifying surgeon involvement versus technician-only procedures, doubting promised graft survival percentages and reading consent forms about scarring risks as must-do items. Finish by naming the warning sign that means stop and seek help.
 
-### 600. Protecting Family Sharing A Tablet: Bluetooth And Nearby Sharing Basics
+## 600. Fertility Clinic Package and Success Rate Claims (paid)
 
-Family members deserve confidence with Bluetooth and nearby sharing around one shared tablet. Coach them to control wireless sharing around strangers using a monthly schedule: first turn off discoverability when not needed, next decline unexpected pairing or file requests, in one weekend sitting. Remind them: convenience settings can stay open too long.
+Write calm, usable notes for evaluating fertility clinic packages and claims. Describe asking how success rates are calculated and audited, understanding medication costs excluded from packages and keeping medical records portable between clinics with everyday examples. Add a final self-test of five questions with honest answers.
 
-### 601. Help New Smartphone Users Handle Smart Cameras And TVs
+## 601. Weight Loss Clinic Injection Safety Claims (paid)
 
-Smart Cameras And TVs myths leave new smartphone users exposed in month one online. Bust the biggest in a simple action-steps card to protect connected cameras and televisions: change default device account passwords; review who can view camera feeds, with only a phone. Finish here: indoor devices deserve account-level care.
+Create a clear checklist for questioning weight loss injection offers from clinics. Take verifying prescribing doctor credentials and supervision, checking medicine sourcing and cold chain handling and refusing clinics selling injections without assessment in a sensible sequence. Add what to do in the first hour if something still goes wrong.
 
-### 602. Practical Guest Wi-Fi Separation Guidance For Small-Office Teams
+## 602. Skin Clinic Laser Package Expiry Traps (paid)
 
-Small-office teams asked for help with guest Wi-Fi separation with shared computers. Respond with a monthly schedule to separate visitors from home devices: they enable guest networks for visitors and gadgets before they keep router settings away from guests, at a calm pace. Add that shared passwords spread beyond intended guests.
+Build a decision guide for buying laser treatment packages without expiry traps. Go through checking session validity periods in writing; next, verifying practitioner training for the device used; last, photographing skin before treatments for records. End by marking which steps need the account holder personally present.
 
-### 603. Everyday VPN Choices Confidence For Video Creators
+## 603. Mental Health Therapy Platform Privacy (paid)
 
-VPN Choices choices affect money and peace of mind for video creators posting daily. Guide them to decide when a VPN actually helps in a simple action-steps card: compare privacy claims against real needs; avoid free VPNs with unclear business models, with Indian examples. Highlight: a VPN shifts trust rather than removing it.
+Write short handbook notes for choosing online therapy platforms with privacy care. Work through checking therapist licensing and session record policies, then understanding data sharing with advertisers, and finally verifying crisis support routes before starting therapy. Close with how to review this again after any big life change.
 
-### 604. Protecting Donation Volunteers: Passkeys Basics
+## 604. Addiction Deaddiction Centre Admission Verification (paid)
 
-Passkeys examples reach donation volunteers collecting locally in real life monthly. Use them in a monthly schedule to move suitable accounts to passkey sign-in: test passkeys on a second device, then keep recovery options until sign-in works everywhere, in large print. Warn that deleting old methods too early causes lockouts.
+Write calm, usable notes for verifying deaddiction centres before admission. List checking government registration and medical supervision, refusing centres using restraint or isolation punishment and confirming family visitation and discharge policies as must-do items. Finish by naming the warning sign that means stop and seek help.
 
-### 605. Everyday Recovery Codes Confidence For Parents At Home
+## 605. Old Age Care Home Admission Contract Checks (paid)
 
-My parents face risks from recovery codes at home. Prepare a simple action-steps card to store backup codes for locked-out days, with time to keep printed codes away from devices and practice to regenerate codes after sharing or losing them, in one weekend sitting. Mention that screenshots in cloud albums are weak storage.
+Prepare a plain-language plan for reviewing old age care home contracts carefully. List understanding medical emergency responsibilities in writing, checking staff ratios and night supervision arrangements and clarifying refund terms if residents leave early as must-do items. End with what to save as proof and where to keep it safely.
 
-### 606. Protecting College Students: Login Alerts And Sessions Basics
+## 606. Child Adoption Agency Process Verification (paid)
 
-Blunting login alerts and sessions fits routines for college students in a hostel. Design a monthly schedule to review active sessions and login alerts around chances to sign out devices nobody recognises and check alert settings on email and banking, with only a phone. Note that old sessions can outlive password changes.
+Prepare a plain-language plan for verifying child adoption processes through legal channels. Set out using only authorised adoption agencies and CARA processes, refusing intermediaries offering faster matching for cash and protecting family documents shared during home studies as separate checks. End with the records worth keeping and the ones safe to delete.
 
-### 607. Help Small Shop Owners Handle Third-Party App Access
+## 607. Surrogacy and Egg Donation Agency Risks (paid)
 
-Small habits against third-party app access help small shop owners at billing counters. Turn them into a simple action-steps card to prune apps connected to main accounts: they revoke access for services no longer used, then they review what data each connection can see, at a calm pace. Remember: forgotten connections keep quiet access.
+Make a careful checklist for understanding risks in surrogacy agency arrangements. Deal with verifying clinic registration under current law, seeking independent legal advice before signing and refusing agencies discouraging medical second opinions one at a time. End with what to save as proof and where to keep it safely.
 
-### 608. Practical Old Account Closure Guidance For Remote Workers
+## 608. Organ Donation Pledge and Family Consent (paid)
 
-Old Account Closure confusion leaves remote workers unsure on home Wi-Fi. Clear it with a monthly schedule to close forgotten accounts safely: how to search inboxes for old signup messages, when to download needed records before closing accounts, with Indian examples. Plainly: dormant accounts still hold personal data.
+Build a short safety routine for recording organ donation wishes safely. Show registering pledges through official government portals, discussing wishes clearly with close family and carrying donor cards without sharing identity numbers publicly in that order. Finish with a tidy folder structure for the related documents.
 
-### 609. Everyday Cloud Drive Sharing Confidence For Frequent Travellers
+## 609. Blood Bank Replacement Donor Scams (paid)
 
-Safer choices around cloud drive sharing begin on trips for frequent travellers. Compare options in a simple action-steps card to share files without exposing whole folders: chances to set view-only access for sensitive documents versus expire links after the need ends, in large print. Flag this: anyone-with-link settings travel further than intended.
+Prepare careful steps for avoiding replacement donor scams during hospitalisation. Work through contacting hospital blood banks directly for availability, then verifying voluntary donor groups through known organisations, and finally refusing strangers selling blood units for cash. End by separating safe shortcuts from risky ones people often take.
 
-### 610. Protecting Parents Of Teenagers: Document Sharing Basics
+## 610. Ambulance Booking and Hospital Commission Traps (paid)
 
-Parents of teenagers deserve confidence with document sharing at home evenings. Coach them to share identity documents with less exposure using a monthly schedule: first mask copies where official guidance allows, next send documents through channels already verified, in one weekend sitting. Remind them: full document images can be reused by impostors.
+Make a one-page checklist for booking ambulances without commission traps. Deal with calling hospital emergency desks for verified ambulances, confirming charges before the vehicle departs and refusing drivers diverting patients to commission hospitals one at a time. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 611. Help Freelancers Handle Photo Location Metadata
+## 611. Funeral Service Package Price Transparency (paid)
 
-Photo Location Metadata myths leave freelancers exposed in a spare room. Bust the biggest in a simple action-steps card to share photos without revealing home locations: remove location data before public posting; check camera location settings monthly, with only a phone. Finish here: holiday photos can reveal empty homes.
+Make a one-page checklist for arranging funeral services without price exploitation. Explain asking itemised costs during emotional distress first, followed by verifying crematorium charges at official counters and refusing package upsells presented as mandatory rituals. Add what to do in the first hour if something still goes wrong.
 
-### 612. Practical Location Sharing Controls Guidance For Clinic Front-Desk Staff
+## 612. Memorial and Obituary Website Scams (paid)
 
-Clinic front-desk staff asked for help with location sharing controls during patient hours. Respond with a monthly schedule to share live location only with clear limits: they set time limits for family location sharing before they review apps holding always-on location, at a calm pace. Add that convenience can become quiet surveillance.
+Create a simple review routine for publishing obituaries without website scams. Show verifying newspaper and portal advertising rates, limiting personal details that enable identity theft and refusing donation links added by strangers in that order. Finish with questions to ask the provider when answers stay unclear.
 
-### 613. Everyday Video Call Privacy Confidence For School Teachers
+## 613. Missing Person Social Media Appeal Safety (paid)
 
-Video Call Privacy choices affect money and peace of mind for school teachers between classes. Guide them to run video calls without leaking private details in a simple action-steps card: check backgrounds for documents and screens; use waiting rooms for public meeting links, with Indian examples. Highlight: meeting links can travel beyond invitees.
+Prepare careful steps for publishing missing person appeals safely online. Cover sharing police contact numbers instead of personal mobiles, removing appeals once the person is found and verifying tip-off calls before travelling anywhere. Close with how to review this again after any big life change.
 
-### 614. Protecting Online Sellers: Invoice Fraud Basics
+## 614. Lost Pet Recovery Scam Calls (paid)
 
-Invoice Fraud examples reach online sellers handling daily orders in real life monthly. Use them in a monthly schedule to verify supplier payment changes before paying: confirm bank-detail changes through known numbers, then pause when invoice urgency suddenly increases, in large print. Warn that copied letterheads make fake invoices look routine.
+Write a practical guide for handling calls claiming to have found a lost pet. List asking for a photograph before paying any reward, meeting in public places for pet handover and refusing advance payments for transport of found pets as must-do items. Add the exact words to use when refusing a suspicious request.
 
-### 615. Help Job Seekers Handle Staff Access And Offboarding
+## 615. Pet Breeder Puppy Sale Verification (paid)
 
-Steady practice with staff access and offboarding protects job seekers applying by phone. Arrange a simple action-steps card to give staff only access their roles need around moments to create separate logins for every person and remove access the day someone leaves, in one weekend sitting. Warning: shared logins hide who changed what.
+Write a structured set of notes for buying puppies from breeders without fraud. Deal with visiting premises to see mother and litter conditions, verifying vaccination records with a veterinarian and refusing breeders demanding full payment before viewing one at a time. End with what to save as proof and where to keep it safely.
 
-### 616. Practical Customer Data Handling Guidance For Elderly Neighbours
+## 616. Exotic Bird and Wildlife Trade Illegality (paid)
 
-Protecting elderly neighbours living alone against customer data handling starts with calm habits. Create a monthly schedule to guard customer details in daily business: limit customer lists to staff who need them; avoid sending full lists through personal chats, with only a phone. Note that customer trust is part of business value.
+Build a decision guide for recognising illegal exotic pet trade offers. Set out checking protected species rules before any purchase, refusing sellers without legal breeding documentation and reporting wildlife trade listings to forest authorities as separate checks. Close with a two-minute monthly check that keeps this habit alive.
 
-### 617. Everyday Website Admin Accounts Confidence For Housing-Society Volunteers
+## 617. Aquarium Fish and Equipment Seller Fraud (paid)
 
-Questions about website admin accounts keep coming from housing-society volunteers in the society office. Answer with a simple action-steps card to protect business websites from takeover, by urgency: update site software and plugins promptly; remove unused admin accounts and plugins, at a calm pace. Warn that abandoned plugins become open doors.
+Build a short safety routine for buying aquarium livestock and equipment online. Walk through verifying seller reviews for live arrival promises, checking water parameter advice against trusted sources and refusing advance payments to new social accounts without skipping checks. Finish with questions to ask the provider when answers stay unclear.
 
-### 618. Protecting Restaurant Billing Staff: Domain And Hosting Accounts Basics
+## 618. Plant Nursery Rare Species Scams (paid)
 
-Handling domain and hosting accounts calmly is learnable for restaurant billing staff in the lunch rush. Shape a monthly schedule to secure domains and hosting logins: lock domains against unauthorised transfers, then protect registrar accounts with second factor, with Indian examples. Close with this: losing a domain can silence a business online.
+Write short handbook notes for buying rare plants from online nurseries. Explain verifying seller location and dispatch photographs first, followed by understanding transit damage refund policies and refusing prices far below market for variegated plants. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 619. Help Coaching-Centre Students Handle Billing Computers
+## 619. Seed and Sapling Government Scheme Fraud (paid)
 
-Nobody taught coaching-centre students about billing computers, yet risks arrive sharing notes online. Teach them to protect shop billing computers daily through a simple action-steps card: separate billing work from casual browsing; back up accounts data away from the counter, in large print. Final line: one infected counter machine can stop billing.
+Write a practical guide for claiming seed and sapling scheme benefits safely. Cover applying through agriculture department channels, verifying beneficiary lists at panchayat offices and refusing agents charging for free saplings. Finish with a tidy folder structure for the related documents.
 
-### 620. Practical Seller Account Protection Guidance For Family Sharing A Tablet
+## 620. Tractor Rental and Custom Hiring Centre Booking (paid)
 
-After a seller account protection scare, family members around one shared tablet want steadier habits. Make a monthly schedule to protect marketplace seller accounts: immediately review payout bank details after every alert, later distrust support chats asking for codes, in one weekend sitting. Reassure them: payout changes deserve slow verification.
+Prepare a step-by-step summary for booking tractor rental through custom hiring centres. Include verifying operator identity and machine condition; also agreeing hourly rates and fuel terms beforehand; and photographing field work completed before final payment. End by separating safe shortcuts from risky ones people often take.
 
-### 621. Everyday WhatsApp Business Confidence For New Smartphone Users
+## 621. Drone Spraying Service Operator Verification (paid)
 
-For new smartphone users in month one online, WhatsApp business can feel urgent. Slow it down with a simple action-steps card to secure business WhatsApp numbers: limit linked devices to trusted staff computers; review catalogue and payment links regularly, with only a phone. Note that customers trust messages from hijacked numbers.
+Prepare a careful review for hiring drone spraying services for farms. Cover checking operator certification and insurance coverage, confirming chemical mixing ratios with agronomists and keeping livestock and children away during spraying. Close with how long each record should be kept, and why.
 
-### 622. Protecting Small-Office Teams: Backup Restore Drills Basics
+## 622. Warehouse Receipt and Cold Storage Fraud (paid)
 
-Lessons on backup restore drills for small-office teams with shared computers should feel friendly. Write a monthly schedule to prove backups actually restore with room to restore sample files on a spare device and time to note how long recovery really takes, at a calm pace. Warning: untested backups are only hopeful copies.
+Build a short safety routine for storing produce in warehouses and cold storages. Go through verifying warehouse registration and insurance coverage; next, obtaining receipts specifying quantity and quality grade; last, inspecting stored stock periodically without notice. Close with how to review this again after any big life change.
 
-### 623. Help Video Creators Handle Malware Warning Signs
+## 623. FPO Membership and Share Certificate Checks (paid)
 
-Monthly checks on malware warning signs suit video creators posting daily. Plan a simple action-steps card to recognise possible malware without panic with triggers to note new pop-ups, battery drain and redirects and use built-in protection scans from official settings, with Indian examples. Note that random cleaner apps can worsen problems.
+Write a practical guide for joining a farmer producer organisation safely. Explain verifying registration and audited accounts annually first, followed by understanding share capital refund rules on exit and attending general meetings before investing more. Finish with questions to ask the provider when answers stay unclear.
 
-### 624. Practical Suspicious Login Response Guidance For Donation Volunteers
+## 624. Sericulture and Beekeeping Scheme Scams (paid)
 
-Busy days make suspicious login response harder for donation volunteers collecting locally. Give them a monthly schedule to respond to unknown login alerts calmly for real life: change passwords from a clean trusted device, then revoke sessions after changing credentials, in large print. Stress that alert messages themselves can be fake.
+Draft ordered steps for evaluating sericulture and beekeeping scheme offers. Describe verifying subsidy routes through state departments, visiting demonstration units before buying equipment and doubting promised honey or cocoon buyback promises with everyday examples. Finish with questions to ask the provider when answers stay unclear.
 
-### 625. Help Parents At Home Handle Data Breach Notices
+## 625. Horticulture Subsidy Application Middlemen (paid)
 
-Steady practice with data breach notices protects my parents at home. Arrange a simple action-steps card to act sensibly after breach notifications around moments to change reused passwords on affected accounts first and watch for phishing using breach details, in one weekend sitting. Warning: breach emails can also be imitated.
+Draft clear steps for applying for horticulture subsidies without middlemen. Deal with using the state horticulture portal directly, tracking application status with acknowledgement numbers and refusing agents demanding percentage cuts of subsidy one at a time. Finish with a tidy folder structure for the related documents.
 
-### 626. Housing-Society Volunteers And SMS Scams Safety
+## 626. Drip Irrigation Subsidy Dealer Verification (paid)
 
-Safer choices around SMS scams begin in the society office for housing-society volunteers. Compare options in a habit review to judge bank-style text messages safely: chances to distrust links inside urgent texts versus check balances inside official banking apps, in 15-minute daily steps. Flag this: sender names can be imitated.
+Write short handbook notes for buying drip irrigation through subsidy dealers. List verifying dealer authorisation with the department, checking material quality marks on pipes delivered and ensuring subsidy credits reach the farmer account as must-do items. End by separating safe shortcuts from risky ones people often take.
 
-### 627. WhatsApp Forwards Habits For Restaurant Billing Staff
+## 627. Solar Pump PM-KUSUM Application Fraud (paid)
 
-Restaurant billing staff deserve confidence with WhatsApp forwards in the lunch rush. Coach them to slow down before forwarding alarming messages using a fill-in template: first search exact phrases for official confirmation, next check dates on old viral warnings, with poor internet access. Remind them: forwards often lose their original context.
+Draft clear steps for applying for solar pumps under PM-KUSUM safely. List registering only on the official scheme portal, refusing agents promising selection for fees and verifying pump installation against sanctioned specifications as must-do items. Finish with a tidy folder structure for the related documents.
 
-### 628. Courier Parcel Scams Safety For Coaching-Centre Students
+## 628. Land Record Khatauni and Circle Rate Checks (paid)
 
-Courier Parcel Scams myths leave coaching-centre students exposed sharing notes online. Bust the biggest in a habit review to handle parcel delivery messages safely: track parcels only on official courier sites; refuse small fees through message links, in under 20 minutes. Finish here: fake tracking pages harvest card details.
+Make a one-page checklist for checking khatauni records and circle rates. Set out downloading records from state revenue portals, comparing circle rates before negotiating land prices and verifying seller names across consecutive records as separate checks. End with a calm recovery path if the worst has already happened.
 
-### 629. Electricity Bill Scams: Calm Steps For Family Sharing A Tablet
+## 629. Stamp Paper and Notary Fraud Prevention (paid)
 
-Family members asked for help with electricity bill scams around one shared tablet. Respond with a fill-in template to verify power-bill threats without panic: they check dues through official utility channels before they distrust personal numbers sending disconnection warnings, in simple English. Add that urgency pushes people past simple checks.
+Build a plain-English guide for buying stamp papers and using notary services. Take purchasing e-stamp certificates from authorised vendors, verifying notary registration seals on documents and refusing backdated affidavits offered by agents in a sensible sequence. End with the official route for complaints when support fails you.
 
-### 630. New Smartphone Users And KYC Update Scams Safety
+## 630. Rent Agreement Registration and Police Intimation (paid)
 
-KYC Update Scams choices affect money and peace of mind for new smartphone users in month one online. Guide them to respond to KYC warnings through official routes in a habit review: use bank channels already known and trusted; refuse document uploads through message links, with a paper backup option. Highlight: copied bank logos prove nothing.
+Write a structured set of notes for registering rent agreements without agent fraud. Deal with using state registration portals where available, verifying landlord ownership before paying deposits and completing police intimation through official channels one at a time. Finish with questions to ask the provider when answers stay unclear.
 
-### 631. SIM Swap Warnings Habits For Small-Office Teams
+## 631. Property Title Search Lawyer Verification (paid)
 
-SIM Swap Warnings examples reach small-office teams with shared computers in real life monthly. Use them in a fill-in template to notice signs a SIM may be hijacked: act quickly when signal vanishes unexpectedly, then protect carrier accounts with extra verification, in 15-minute daily steps. Warn that losing mobile signal can block recovery codes.
+Write calm, usable notes for commissioning property title searches safely. Show verifying lawyer enrolment with the bar council, asking for written search reports with document references and cross-checking encumbrance certificates independently in that order. Close by noting which details must never be shared with strangers.
 
-### 632. Job Offer Scams Safety For Video Creators
+## 632. Home Inspection Service Before Purchase (paid)
 
-Steady practice with job offer scams protects video creators posting daily. Arrange a habit review to spot fake job offers early around moments to refuse fees for interviews or training kits and verify companies through official websites independently, with poor internet access. Warning: easy money offers often target job seekers.
+Make a one-page checklist for hiring home inspectors before buying property. Include checking inspector experience with local construction; also receiving photographic reports of seepage and cracks; and refusing inspectors tied to the seller broker. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 633. Loan App Traps: Calm Steps For Donation Volunteers
+## 633. Vastu and Structural Safety Conflict Decisions (paid)
 
-Protecting donation volunteers collecting locally against loan app traps starts with calm habits. Create a fill-in template to avoid predatory instant-loan apps: check lender identity before granting contacts access; refuse apps demanding photo gallery access, in under 20 minutes. Note that borrowed money should never cost privacy and dignity.
+Prepare a step-by-step summary for balancing vastu advice with structural safety. Explain refusing wall removals without engineer approval first, followed by checking municipal permissions for alterations and prioritising fire exits over directional preferences. Close with how long each record should be kept, and why.
 
-### 634. Investment Tip Scams Safety For Parents At Home
+## 634. Society Redevelopment Builder Agreement Checks (paid)
 
-Small habits against investment tip scams help my parents at home. Turn them into a habit review to question too-good investment pitches: they verify advisers through official regulator listings, then they refuse tips arriving through chat groups, in simple English. Remember: screenshots of profits can be fabricated.
+Write a simple explanation for evaluating society redevelopment builder agreements. Describe verifying builder project completion history, insisting on corpus and rent terms in writing and appointing society lawyers independent of the builder with everyday examples. Add the exact words to use when refusing a suspicious request.
 
-### 635. Crypto Giveaway Scams: Calm Steps For College Students
+## 635. Flat Buyer Possession Letter and OC Checks (paid)
 
-Crypto Giveaway Scams confusion leaves college students unsure in a hostel. Clear it with a fill-in template to ignore celebrity crypto giveaway bait: how to refuse sending coins to receive more, when to verify announcements on official project channels, with a paper backup option. Plainly: giveaway pages often copy real branding.
+Draft ordered steps for verifying possession documents for a new flat. Take checking occupancy certificate before final payment, matching carpet area against agreement specifications and documenting snag lists with dated photographs in a sensible sequence. Add what to do in the first hour if something still goes wrong.
 
-### 636. Small Shop Owners And Charity Donation Scams Safety
+## 636. Under-Construction Flat Payment Schedule Risks (paid)
 
-Safer choices around charity donation scams begin at billing counters for small shop owners. Compare options in a habit review to donate after disasters without feeding impostors: chances to reach charities through addresses already known versus check receiver names before UPI payment, in 15-minute daily steps. Flag this: emotional photos can be copied from elsewhere.
+Draft a short script and checklist for paying instalments for under-construction flats. Deal with linking payments to construction stages certified independently, verifying RERA registration and quarterly updates and refusing demands ahead of the agreed schedule one at a time. Finish with a tidy folder structure for the related documents.
 
-### 637. Tax Refund Scams Habits For Remote Workers
+## 637. Plot Purchase Layout Approval Verification (paid)
 
-Remote workers deserve confidence with tax refund scams on home Wi-Fi. Coach them to handle refund messages through official tax channels using a fill-in template: first distrust refund links in texts and emails, next keep PAN details away from unknown callers, with poor internet access. Remind them: refunds never need secret codes.
+Write calm, usable notes for buying plots in approved layouts safely. Deal with verifying layout approval with the development authority, checking road widths and amenity spaces promised and confirming plot numbers against the approved plan one at a time. Add the exact words to use when refusing a suspicious request.
 
-### 638. Travel Booking Scams Safety For Frequent Travellers
+## 638. Farm Land Purchase Ceiling and Conversion Rules (paid)
 
-Travel Booking Scams myths leave frequent travellers exposed on trips. Bust the biggest in a habit review to book trips without fake agent traps: verify hotel details through official property channels; refuse full payment to personal accounts, in under 20 minutes. Finish here: copied hotel photos make fake listings look real.
+Prepare a step-by-step summary for buying farm land with conversion rules in mind. Work through checking land ceiling and agricultural use restrictions, then verifying conversion permissions before paying advances, and finally confirming access road rights in revenue records. Close with a two-minute monthly check that keeps this habit alive.
 
-### 639. Rental Deposit Scams: Calm Steps For Parents Of Teenagers
+## 639. Timeshare Membership Resale and Exit Scams (paid)
 
-Parents of teenagers asked for help with rental deposit scams at home evenings. Respond with a fill-in template to rent homes without deposit fraud: they visit properties or verify owners carefully before they refuse token payments under time pressure, in simple English. Add that attractive rents can hide copied listings.
+Make a one-page checklist for exiting timeshare memberships without resale scams. Explain refusing upfront fees to sell memberships first, followed by reading annual maintenance escalation clauses and complaining through consumer forums with contract copies. End with the records worth keeping and the ones safe to delete.
 
-### 640. Freelancers And Matrimonial Profile Scams Safety
+## 640. Holiday Membership Club Cancellation Rights (paid)
 
-Matrimonial Profile Scams choices affect money and peace of mind for freelancers in a spare room. Guide them to spot money traps in matrimonial chats in a habit review: delay financial help until identities are verified; watch for emergencies arriving too quickly, with a paper backup option. Highlight: affection can be scripted by impostors.
+Write calm, usable notes for cancelling holiday club memberships effectively. Explain reading cooling-off and cancellation clauses carefully first, followed by sending cancellation through traceable written channels and disputing recurring card debits after cancellation confirmation. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 641. Scholarship And Exam Scams Habits For Clinic Front-Desk Staff
+## 641. Gym Membership Transfer and Freeze Scams (paid)
 
-Scholarship And Exam Scams examples reach clinic front-desk staff during patient hours in real life monthly. Use them in a fill-in template to verify scholarship and exam offers safely: use official institution websites for applications, then refuse fees sent to personal accounts, in 15-minute daily steps. Warn that fake deadlines push students into quick payments.
+Prepare careful steps for transferring or freezing gym memberships safely. Show getting transfer approvals in writing from management, refusing buyers paying through unverified links and confirming freeze periods before travelling long term in that order. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 642. Cyber Fraud Reporting Safety For School Teachers
+## 642. Salon Prepaid Package Expiry and Closure Risk (paid)
 
-Steady practice with cyber fraud reporting protects school teachers between classes. Arrange a habit review to report cyber fraud through official Indian channels around moments to call 1930 promptly after money loss and file on the official cybercrime portal, with poor internet access. Warning: screenshots and transaction references strengthen reports.
+Write a no-jargon explanation for buying salon prepaid packages cautiously. Work through checking validity periods and transfer rules, then doubting deep discounts from struggling outlets, and finally keeping payment receipts for consumer complaints. End by separating safe shortcuts from risky ones people often take.
 
-### 643. Deepfake Video Calls: Calm Steps For Online Sellers
+## 643. Restaurant Prepaid Wallet and Dineout Credits (paid)
 
-Protecting online sellers handling daily orders against deepfake video calls starts with calm habits. Create a fill-in template to verify surprising video calls from bosses or relatives: ask questions only the real person knows; confirm payment requests through another channel, in under 20 minutes. Note that seeing a face is no longer proof.
+Prepare an ordered plan for managing restaurant prepaid credits safely. Include tracking expiry dates across multiple apps; also refusing top-up offers from closing outlets; and reconciling credit usage against bills received. Add a final self-test of five questions with honest answers.
 
-### 644. Job Seekers And Romance Scams Safety
+## 644. Movie Ticket Resale and Fan Screening Fraud (paid)
 
-Questions about romance scams keep coming from job seekers applying by phone. Answer with a habit review to notice money requests inside online relationships, by urgency: keep financial boundaries with people never met; tell a trusted friend about escalating requests, in simple English. Warn that secrecy requests protect the impostor.
+Write a no-jargon explanation for buying movie tickets for fan screenings safely. List using authorised ticketing platforms only, refusing screenshots of tickets sold repeatedly and verifying theatre entry rules for special shows as must-do items. Finish with a tidy folder structure for the related documents.
 
-### 645. Browser Extensions Habits For Elderly Neighbours
+## 645. Concert Ticket Platinum Resale Verification (paid)
 
-Handling browser extensions calmly is learnable for elderly neighbours living alone. Shape a fill-in template to keep browser add-ons trustworthy: remove extensions nobody remembers installing, then limit extensions that read every page, with a paper backup option. Close with this: useful tools can change owners and behaviour.
+Create a calm action plan for buying concert tickets from resale platforms. Work through checking transfer mechanisms inside official apps, then refusing PDF tickets that duplicate easily, and finally verifying venue entry identification requirements. End by separating safe shortcuts from risky ones people often take.
 
-### 646. Download Sources Safety For Housing-Society Volunteers
+## 646. Sports Match Ticket Hospitality Package Fraud (paid)
 
-Nobody taught housing-society volunteers about download sources, yet risks arrive in the society office. Teach them to choose safe places to download software through a habit review: prefer official maker or app-store listings; distrust unofficial free-copy download pages, in 15-minute daily steps. Final line: free copies can carry hidden malware.
+Write calm, usable notes for buying match hospitality packages without fraud. Explain verifying authorised hospitality partners with organisers first, followed by confirming seat categories in writing before paying and refusing social media sellers with stock photographs. Close with a two-minute monthly check that keeps this habit alive.
 
-### 647. Email Attachments: Calm Steps For Restaurant Billing Staff
+## 647. Marathon and Running Event Registration Scams (paid)
 
-After a email attachments scare, restaurant billing staff in the lunch rush want steadier habits. Make a fill-in template to open attachments without inviting malware: immediately confirm unexpected invoices through another channel, later distrust documents demanding macros be enabled, with poor internet access. Reassure them: familiar sender names can be spoofed.
+Prepare a calm, ordered checklist for registering for marathons through genuine organisers. Cover checking event history and timing partner details, refusing duplicate registration pages collecting fees and verifying bib collection instructions from official mail. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 648. Coaching-Centre Students And USB Drives Safety
+## 648. Yoga Retreat and Wellness Camp Verification (paid)
 
-For coaching-centre students sharing notes online, USB drives can feel urgent. Slow it down with a habit review to handle found or shared USB drives safely: scan shared drives with updated protection; keep personal backups away from unknown computers, in under 20 minutes. Note that a free drive can carry harmful files.
+Prepare a step-by-step summary for booking yoga retreats and wellness camps safely. List verifying instructor credentials and venue existence, understanding medical disclaimer and refund terms and refusing camps demanding full cash payment upfront as must-do items. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 649. Public Charging Ports Habits For Family Sharing A Tablet
+## 649. Meditation Course Upselling and Guru Claims (paid)
 
-Lessons on public charging ports for family members around one shared tablet should feel friendly. Write a fill-in template to charge phones safely while travelling with room to prefer personal chargers and power banks and time to choose charge-only options when prompts appear, in simple English. Warning: unknown ports deserve caution like unknown networks.
+Write practical tips for evaluating meditation course upselling tactics. Go through refusing escalating payments for secret levels; next, checking teacher training lineage claims independently; last, setting a course budget before attending introductions. Finish by naming the warning sign that means stop and seek help.
 
-### 650. Bluetooth And Nearby Sharing Safety For New Smartphone Users
+## 650. Music Instrument Purchase and Lesson Bundles (paid)
 
-Monthly checks on Bluetooth and nearby sharing suit new smartphone users in month one online. Plan a habit review to control wireless sharing around strangers with triggers to turn off discoverability when not needed and decline unexpected pairing or file requests, with a paper backup option. Note that convenience settings can stay open too long.
+Prepare an ordered plan for buying instruments bundled with lessons cautiously. Take comparing instrument prices without lesson bundles, verifying teacher credentials before advance fees and checking return terms for defective instruments in a sensible sequence. Add what to do in the first hour if something still goes wrong.
 
-### 651. Smart Cameras And TVs: Calm Steps For Small-Office Teams
+## 651. Photography Workshop and Portfolio Review Scams (paid)
 
-Busy days make smart cameras and tvs harder for small-office teams with shared computers. Give them a fill-in template to protect connected cameras and televisions for real life: change default device account passwords, then review who can view camera feeds, in 15-minute daily steps. Stress that indoor devices deserve account-level care.
+Create a clear checklist for joining photography workshops without portfolio theft. Take verifying mentor work through independent publications, retaining copyright in images submitted for review and refusing workshops promising brand assignments promised in a sensible sequence. End with what to save as proof and where to keep it safely.
 
-### 652. Video Creators And Guest Wi-Fi Separation Safety
+## 652. Writing Course and Publishing Package Scams (paid)
 
-Confidence around guest Wi-Fi separation grows when video creators practise posting daily. Set a habit review to separate visitors from home devices with drills to enable guest networks for visitors and gadgets and keep router settings away from guests, with poor internet access. Remember: shared passwords spread beyond intended guests.
+Create a clear checklist for evaluating writing courses and publishing packages. Set out doubting promised bestseller and distribution claims, checking ISBN and royalty terms in contracts and retaining rights instead of signing away copyright as separate checks. Finish with questions to ask the provider when answers stay unclear.
 
-### 653. VPN Choices Habits For Donation Volunteers
+## 653. Self-Publishing Vanity Press Contract Traps (paid)
 
-Helping donation volunteers handle VPN choices collecting locally starts with listening. Offer a fill-in template to decide when a VPN actually helps: how to compare privacy claims against real needs and avoid free VPNs with unclear business models, in under 20 minutes. Mention that a VPN shifts trust rather than removing it.
+Prepare a calm, ordered checklist for reviewing vanity publishing contracts carefully. Work through comparing printing costs against market rates, then verifying distribution claims with bookstores directly, and finally refusing contracts grabbing film and translation rights. Close with a two-minute monthly check that keeps this habit alive.
 
-### 654. Parents At Home And Passkeys Safety
+## 654. Book Launch and Author Marketing Scams (paid)
 
-Questions about passkeys keep coming from my parents at home. Answer with a habit review to move suitable accounts to passkey sign-in, by urgency: test passkeys on a second device; keep recovery options until sign-in works everywhere, in simple English. Warn that deleting old methods too early causes lockouts.
+Prepare a careful review for buying author marketing services cautiously. Cover verifying claimed media placements independently, refusing promised review packages that violate policies and paying in milestones tied to delivered work. End with the official route for complaints when support fails you.
 
-### 655. Recovery Codes Habits For College Students
+## 655. Instagram DM Brand Collaboration Scams (paid)
 
-Handling recovery codes calmly is learnable for college students in a hostel. Shape a fill-in template to store backup codes for locked-out days: keep printed codes away from devices, then regenerate codes after sharing or losing them, with a paper backup option. Close with this: screenshots in cloud albums are weak storage.
+Make a careful checklist for handling brand collaboration offers in Instagram DMs. List verifying brand accounts through official websites, refusing links asking for login to view briefs and agreeing payment terms before creating content as must-do items. End with a calm recovery path if the worst has already happened.
 
-### 656. Login Alerts And Sessions Safety For Small Shop Owners
+## 656. LinkedIn Fake Recruiter Interview Scams (paid)
 
-Nobody taught small shop owners about login alerts and sessions, yet risks arrive at billing counters. Teach them to review active sessions and login alerts through a habit review: sign out devices nobody recognises; check alert settings on email and banking, in 15-minute daily steps. Final line: old sessions can outlive password changes.
+Write practical tips for spotting fake recruiters on LinkedIn. Deal with verifying company domains in recruiter email addresses, refusing interviews conducted only over chat apps and never paying for interview kits or assessments one at a time. Close with how to review this again after any big life change.
 
-### 657. Third-Party App Access: Calm Steps For Remote Workers
+## 657. X Impersonation and Verified Badge Confusion (paid)
 
-After a third-party app access scare, remote workers on home Wi-Fi want steadier habits. Make a fill-in template to prune apps connected to main accounts: immediately revoke access for services no longer used, later review what data each connection can see, with poor internet access. Reassure them: forgotten connections keep quiet access.
+Prepare a calm, ordered checklist for dealing with impersonation accounts on X. Walk through reporting copycat profiles with evidence screenshots, warning followers through pinned posts temporarily and checking badge meanings before trusting announcements without skipping checks. Close with how to review this again after any big life change.
 
-### 658. Frequent Travellers And Old Account Closure Safety
+## 658. Snapchat Snap Map Location Exposure (paid)
 
-For frequent travellers on trips, old account closure can feel urgent. Slow it down with a habit review to close forgotten accounts safely: search inboxes for old signup messages; download needed records before closing accounts, in under 20 minutes. Note that dormant accounts still hold personal data.
+Write a simple explanation for controlling location exposure on Snap Map. Describe limiting map visibility to close friends only, using ghost mode during travel and holidays and reviewing friends list for unknown accounts with everyday examples. End with what to save as proof and where to keep it safely.
 
-### 659. Cloud Drive Sharing Habits For Parents Of Teenagers
+## 659. BeReal Photo Timing and Location Leaks (paid)
 
-Lessons on cloud drive sharing for parents of teenagers at home evenings should feel friendly. Write a fill-in template to share files without exposing whole folders with room to set view-only access for sensitive documents and time to expire links after the need ends, in simple English. Warning: anyone-with-link settings travel further than intended.
+Build a plain-English guide for using BeReal without leaking daily routines. Describe disabling precise location on posts, delaying posts from sensitive places like hospitals and reviewing memories visible to friends only with everyday examples. Finish with a tidy folder structure for the related documents.
 
-### 660. Document Sharing Safety For Freelancers
+## 660. Threads Account Linking and Privacy Controls (paid)
 
-Monthly checks on document sharing suit freelancers in a spare room. Plan a habit review to share identity documents with less exposure with triggers to mask copies where official guidance allows and send documents through channels already verified, with a paper backup option. Note that full document images can be reused by impostors.
+Create a clear checklist for managing privacy on Threads linked accounts. Describe understanding profile visibility inherited from Instagram, limiting replies on posts attracting harassment and reviewing blocked accounts after platform migrations with everyday examples. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 661. Photo Location Metadata: Calm Steps For Clinic Front-Desk Staff
+## 661. Pinterest Board Privacy and Idea Theft (paid)
 
-Busy days make photo location metadata harder for clinic front-desk staff during patient hours. Give them a fill-in template to share photos without revealing home locations for real life: remove location data before public posting, then check camera location settings monthly, in 15-minute daily steps. Stress that holiday photos can reveal empty homes.
+Prepare careful steps for protecting creative work shared on Pinterest. Explain using secret boards for client mood boards first, followed by watermarking original design photographs lightly and reporting stolen pins through copyright forms. End with the records worth keeping and the ones safe to delete.
 
-### 662. School Teachers And Location Sharing Controls Safety
+## 662. Quora Answer Plagiarism and Profile Impersonation (paid)
 
-Confidence around location sharing controls grows when school teachers practise between classes. Set a habit review to share live location only with clear limits with drills to set time limits for family location sharing and review apps holding always-on location, with poor internet access. Remember: convenience can become quiet surveillance.
+Make a careful checklist for handling plagiarism and impersonation on Quora. Describe reporting copied answers with original links, verifying profile credentials claimed by impersonators and limiting personal details in answers about finances with everyday examples. Finish with a tidy folder structure for the related documents.
 
-### 663. Video Call Privacy Habits For Online Sellers
+## 663. Medium Publication Editor Access Risks (paid)
 
-Helping online sellers handle video call privacy handling daily orders starts with listening. Offer a fill-in template to run video calls without leaking private details: how to check backgrounds for documents and screens and use waiting rooms for public meeting links, in under 20 minutes. Mention that meeting links can travel beyond invitees.
+Prepare a step-by-step summary for granting editor access in Medium publications. Work through limiting editor rights to trusted collaborators, then reviewing draft access given to guest writers, and finally removing editors after publication disputes end. End with a calm recovery path if the worst has already happened.
 
-### 664. Invoice Fraud Safety For Job Seekers
+## 664. Substack Subscriber Email List Protection (paid)
 
-Job seekers want invoice fraud explained without jargon applying by phone. Produce a habit review to verify supplier payment changes before paying in everyday words: confirm bank-detail changes through known numbers; pause when invoice urgency suddenly increases, in simple English. Reminder: copied letterheads make fake invoices look routine.
+Build a plain-English guide for protecting subscriber lists on Substack. Cover exporting lists only to encrypted storage, limiting collaborator access to subscriber data and warning subscribers about impersonation newsletters. Add the exact words to use when refusing a suspicious request.
 
-### 665. Staff Access And Offboarding: Calm Steps For Elderly Neighbours
+## 665. Patreon Creator Payout Account Changes (paid)
 
-Staff Access And Offboarding safety matters for elderly neighbours living alone. Build a fill-in template to give staff only access their roles need: create separate logins for every person; remove access the day someone leaves, with a paper backup option. Remember: shared logins hide who changed what.
+Draft a short script and checklist for protecting creator payout settings on Patreon. Describe alerting on payout method changes by email, using separate passwords from fan accounts and reviewing connected apps with account access with everyday examples. Add a final self-test of five questions with honest answers.
 
-### 666. Housing-Society Volunteers And Customer Data Handling Safety
+## 666. Twitch Stream Key Leak Prevention (paid)
 
-When worries about customer data handling grow in the society office, housing-society volunteers need trusted steps. Draft a habit review to guard customer details in daily business: first limit customer lists to staff who need them, then avoid sending full lists through personal chats, in 15-minute daily steps. End here: customer trust is part of business value.
+Prepare a plain-language plan for preventing Twitch stream key leaks. Walk through never showing dashboard keys during broadcasts, resetting keys after collaborating with editors and enabling two-factor authentication on the account without skipping checks. Add a final self-test of five questions with honest answers.
 
-### 667. Website Admin Accounts Habits For Restaurant Billing Staff
+## 667. YouTube Channel Brand Account Permissions (paid)
 
-Restaurant billing staff face risks from website admin accounts in the lunch rush. Prepare a fill-in template to protect business websites from takeover, with time to update site software and plugins promptly and practice to remove unused admin accounts and plugins, with poor internet access. Mention that abandoned plugins become open doors.
+Build a short safety routine for assigning permissions on a YouTube brand account. Work through giving editors limited roles instead of owner access, then reviewing managers after team members leave, and finally protecting the Google account behind the channel. Close by noting which details must never be shared with strangers.
 
-### 668. Domain And Hosting Accounts Safety For Coaching-Centre Students
+## 668. Spotify Family Plan Member Removal (paid)
 
-Blunting domain and hosting accounts fits routines for coaching-centre students sharing notes online. Design a habit review to secure domains and hosting logins around chances to lock domains against unauthorised transfers and protect registrar accounts with second factor, in under 20 minutes. Note that losing a domain can silence a business online.
+Write a no-jargon explanation for managing members on a Spotify family plan. Include removing former flatmates from the plan promptly; also verifying address confirmation requests are genuine; and protecting the plan manager payment method. End with the official route for complaints when support fails you.
 
-### 669. Billing Computers: Calm Steps For Family Sharing A Tablet
+## 669. Netflix Household Verification Code Scams (paid)
 
-Small habits against billing computers help family members around one shared tablet. Turn them into a fill-in template to protect shop billing computers daily: they separate billing work from casual browsing, then they back up accounts data away from the counter, in simple English. Remember: one infected counter machine can stop billing.
+Write a no-jargon explanation for handling Netflix household verification prompts. Cover entering codes only on devices personally owned, refusing strangers asking to approve their televisions and reviewing active devices signed into the account. Finish with a tidy folder structure for the related documents.
 
-### 670. New Smartphone Users And Seller Account Protection Safety
+## 670. Disney Hotstar Profile PIN and Kids Controls (paid)
 
-Seller Account Protection confusion leaves new smartphone users unsure in month one online. Clear it with a habit review to protect marketplace seller accounts: how to review payout bank details after every alert, when to distrust support chats asking for codes, with a paper backup option. Plainly: payout changes deserve slow verification.
+Write practical tips for setting profile controls on streaming apps. List creating kids profiles with age-appropriate limits, changing profile PINs children have guessed and reviewing watch history for unknown devices as must-do items. End by marking which steps need the account holder personally present.
 
-### 671. WhatsApp Business Habits For Small-Office Teams
+## 671. Amazon Seller Account Hijack Prevention (paid)
 
-Safer choices around WhatsApp business begin with shared computers for small-office teams. Compare options in a fill-in template to secure business WhatsApp numbers: chances to limit linked devices to trusted staff computers versus review catalogue and payment links regularly, in 15-minute daily steps. Flag this: customers trust messages from hijacked numbers.
+Prepare a calm, ordered checklist for protecting an Amazon seller account from hijack. Include enabling two-step verification for all users; also reviewing user permissions granted to agencies; and alerting on bank account changes in seller central. Finish by naming the warning sign that means stop and seek help.
 
-### 672. Backup Restore Drills Safety For Video Creators
+## 672. Flipkart Seller Listing Hijack and Brand Registry (paid)
 
-Video creators deserve confidence with backup restore drills posting daily. Coach them to prove backups actually restore using a habit review: first restore sample files on a spare device, next note how long recovery really takes, with poor internet access. Remind them: untested backups are only hopeful copies.
+Write a practical guide for protecting listings as a Flipkart seller. List registering brands to prevent listing hijacks, monitoring duplicate listings using copied images and restricting catalogue edit rights among staff as must-do items. Add a final self-test of five questions with honest answers.
 
-### 673. Malware Warning Signs: Calm Steps For Donation Volunteers
+## 673. Meesho Reseller Customer Data Handling (paid)
 
-Malware Warning Signs myths leave donation volunteers exposed collecting locally. Bust the biggest in a fill-in template to recognise possible malware without panic: note new pop-ups, battery drain and redirects; use built-in protection scans from official settings, in under 20 minutes. Finish here: random cleaner apps can worsen problems.
+Create a calm action plan for handling customer data as a Meesho reseller. Work through avoiding storing buyer addresses in personal chats, then using platform returns instead of direct refunds, and finally warning customers about fake delivery calls. Close by noting which details must never be shared with strangers.
 
-### 674. Suspicious Login Response Safety For Parents At Home
+## 674. Instagram Shop Checkout and Payment Links (paid)
 
-My parents want suspicious login response explained without jargon at home. Produce a habit review to respond to unknown login alerts calmly in everyday words: change passwords from a clean trusted device; revoke sessions after changing credentials, in simple English. Reminder: alert messages themselves can be fake.
+Make a careful checklist for selling through Instagram shops safely. Explain using platform checkout instead of personal payment links first, followed by verifying order notifications inside the app and refusing buyers sending fake payment screenshots. End with what to save as proof and where to keep it safely.
 
-### 675. Data Breach Notices: Calm Steps For College Students
+## 675. WhatsApp Locked Chats and Chat Lock Codes (paid)
 
-Data Breach Notices safety matters for college students in a hostel. Build a fill-in template to act sensibly after breach notifications: change reused passwords on affected accounts first; watch for phishing using breach details, with a paper backup option. Remember: breach emails can also be imitated.
+Write calm, usable notes for using WhatsApp chat lock features effectively. Include choosing lock codes different from phone unlock; also understanding locked chats hide from main list; and reviewing which chats need extra protection. Add what to do in the first hour if something still goes wrong.
 
-### 676. Everyday SMS Scams Confidence For Restaurant Billing Staff
+## 676. WhatsApp Encrypted Backup Password Custody (paid)
 
-Lessons on SMS scams for restaurant billing staff in the lunch rush should feel friendly. Write a comparison table to judge bank-style text messages safely with room to distrust links inside urgent texts and time to check balances inside official banking apps, with dummy examples only. Warning: sender names can be imitated.
+Draft ordered steps for protecting encrypted WhatsApp backup passwords. Deal with storing the backup password in a password manager, testing restore awareness before changing phones and refusing recovery agents asking for backup keys one at a time. End with the official route for complaints when support fails you.
 
-### 677. Protecting Coaching-Centre Students: WhatsApp Forwards Basics
+## 677. Signal Safety Number Verification Habits (paid)
 
-Monthly checks on WhatsApp forwards suit coaching-centre students sharing notes online. Plan a message draft to slow down before forwarding alarming messages with triggers to search exact phrases for official confirmation and check dates on old viral warnings, in one focused sitting. Note that forwards often lose their original context.
+Write a simple explanation for verifying Signal safety numbers with contacts. List comparing numbers during in-person meetings, investigating safety number changes before sensitive chats and enabling registration lock with a strong PIN as must-do items. End by marking which steps need the account holder personally present.
 
-### 678. Help Family Sharing A Tablet Handle Courier Parcel Scams
+## 678. Telegram Secret Chats and Self-Destruct Timers (paid)
 
-Busy days make courier parcel scams harder for family members around one shared tablet. Give them a comparison table to handle parcel delivery messages safely for real life: track parcels only on official courier sites, then refuse small fees through message links, for [their device]. Stress that fake tracking pages harvest card details.
+Create a clear checklist for using Telegram secret chats appropriately. List remembering secret chats stay on one device, setting self-destruct timers for sensitive media and verifying encryption key images with contacts as must-do items. Close with how to review this again after any big life change.
 
-### 679. Practical Electricity Bill Scams Guidance For New Smartphone Users
+## 679. Discord Nitro Gift Scam Links (paid)
 
-Confidence around electricity bill scams grows when new smartphone users practise in month one online. Set a message draft to verify power-bill threats without panic with drills to check dues through official utility channels and distrust personal numbers sending disconnection warnings, for festival travel. Remember: urgency pushes people past simple checks.
+Create a simple review routine for recognising Discord Nitro gift scam links. Walk through checking sender accounts for recent compromise signs, refusing login pages reached through gift links and warning server members after clicking accidentally without skipping checks. End with the official route for complaints when support fails you.
 
-### 680. Everyday KYC Update Scams Confidence For Small-Office Teams
+## 680. Reddit Account Recovery and Email Verification (paid)
 
-Helping small-office teams handle KYC update scams with shared computers starts with listening. Offer a comparison table to respond to KYC warnings through official routes: how to use bank channels already known and trusted and refuse document uploads through message links, for a shared device. Mention that copied bank logos prove nothing.
+Create a clear checklist for securing a Reddit account against takeover. Show verifying email for password recovery routes, reviewing authorised apps connected to the account and avoiding posting identifying details across subreddits in that order. End by separating safe shortcuts from risky ones people often take.
 
-### 681. Protecting Video Creators: SIM Swap Warnings Basics
+## 681. Facebook Page Admin Role Cleanup (paid)
 
-Video creators want SIM swap warnings explained without jargon posting daily. Produce a message draft to notice signs a SIM may be hijacked in everyday words: act quickly when signal vanishes unexpectedly; protect carrier accounts with extra verification, with dummy examples only. Reminder: losing mobile signal can block recovery codes.
+Write a simple explanation for cleaning up admin roles on a Facebook Page. Work through removing former employees and agencies promptly, then requiring two-factor authentication for all admins, and finally reviewing business manager asset ownership regularly. End with what to save as proof and where to keep it safely.
 
-### 682. Help Donation Volunteers Handle Job Offer Scams
+## 682. Facebook Group Member Approval and Spam Bots (paid)
 
-Job Offer Scams safety matters for donation volunteers collecting locally. Build a comparison table to spot fake job offers early: refuse fees for interviews or training kits; verify companies through official websites independently, in one focused sitting. Remember: easy money offers often target job seekers.
+Prepare careful steps for moderating Facebook groups against spam bots. Go through asking membership questions bots answer poorly; next, reviewing pending posts from new members; last, removing admins inactive for long periods. Close with a two-minute monthly check that keeps this habit alive.
 
-### 683. Protecting Parents At Home: Loan App Traps Basics
+## 683. Meta Business Manager Asset Ownership (paid)
 
-Nobody taught my parents about loan app traps, yet risks arrive at home. Teach them to avoid predatory instant-loan apps through a message draft: check lender identity before granting contacts access; refuse apps demanding photo gallery access, for [their device]. Final line: borrowed money should never cost privacy and dignity.
+Prepare a step-by-step summary for governing Meta Business Manager asset ownership. Include keeping business ownership with the proprietor account; also auditing agency access after campaigns end; and documenting pixel and catalogue ownership clearly. End with what to save as proof and where to keep it safely.
 
-### 684. Help College Students Handle Investment Tip Scams
+## 684. Google Account Activity and Device Review (paid)
 
-After a investment tip scams scare, college students in a hostel want steadier habits. Make a comparison table to question too-good investment pitches: immediately verify advisers through official regulator listings, later refuse tips arriving through chat groups, for festival travel. Reassure them: screenshots of profits can be fabricated.
+Draft ordered steps for reviewing Google account activity and devices. Show signing out sessions on sold or lost devices, checking third-party access granted to apps and enabling security alerts on a recovery email in that order. End by separating safe shortcuts from risky ones people often take.
 
-### 685. Practical Crypto Giveaway Scams Guidance For Small Shop Owners
+## 685. YouTube Watch History and Recommendation Privacy (paid)
 
-For small shop owners at billing counters, crypto giveaway scams can feel urgent. Slow it down with a message draft to ignore celebrity crypto giveaway bait: refuse sending coins to receive more; verify announcements on official project channels, for a shared device. Note that giveaway pages often copy real branding.
+Create a calm action plan for controlling YouTube watch history privacy. Explain pausing history during shared television use first, followed by clearing searches children should not inherit and reviewing subscriptions visible on public profiles. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 686. Everyday Charity Donation Scams Confidence For Remote Workers
+## 686. Google Maps Timeline Location History Controls (paid)
 
-Lessons on charity donation scams for remote workers on home Wi-Fi should feel friendly. Write a comparison table to donate after disasters without feeding impostors with room to reach charities through addresses already known and time to check receiver names before UPI payment, with dummy examples only. Warning: emotional photos can be copied from elsewhere.
+Build a decision guide for controlling Maps timeline location history. Include setting auto-delete periods for location data; also pausing timeline during sensitive visits; and reviewing places shared through location sharing. Add the exact words to use when refusing a suspicious request.
 
-### 687. Protecting Frequent Travellers: Tax Refund Scams Basics
+## 687. Google Photos Face Grouping and Sharing Links (paid)
 
-Monthly checks on tax refund scams suit frequent travellers on trips. Plan a message draft to handle refund messages through official tax channels with triggers to distrust refund links in texts and emails and keep PAN details away from unknown callers, in one focused sitting. Note that refunds never need secret codes.
+Write practical tips for managing face grouping and sharing in Google Photos. Explain turning off face grouping for children photographs first, followed by expiring shared album links after events and reviewing partner sharing settings after relationships change. End with a calm recovery path if the worst has already happened.
 
-### 688. Help Parents Of Teenagers Handle Travel Booking Scams
+## 688. Google Assistant Voice Recording Retention (paid)
 
-Busy days make travel booking scams harder for parents of teenagers at home evenings. Give them a comparison table to book trips without fake agent traps for real life: verify hotel details through official property channels, then refuse full payment to personal accounts, for [their device]. Stress that copied hotel photos make fake listings look real.
+Create a calm action plan for controlling voice recordings stored by assistants. Set out setting auto-delete for audio activity, reviewing recordings triggered accidentally at home and disabling voice match for guest users as separate checks. End by marking which steps need the account holder personally present.
 
-### 689. Practical Rental Deposit Scams Guidance For Freelancers
+## 689. Alexa Skills Permissions and Purchase Controls (paid)
 
-Confidence around rental deposit scams grows when freelancers practise in a spare room. Set a message draft to rent homes without deposit fraud with drills to visit properties or verify owners carefully and refuse token payments under time pressure, for festival travel. Remember: attractive rents can hide copied listings.
+Write practical tips for reviewing Alexa skills and purchase settings. Cover disabling voice purchasing or adding a PIN, removing skills requesting unnecessary account linking and reviewing household profiles children can access. Close with how to review this again after any big life change.
 
-### 690. Everyday Matrimonial Profile Scams Confidence For Clinic Front-Desk Staff
+## 690. Siri Suggestions and Lock Screen Exposure (paid)
 
-Helping clinic front-desk staff handle matrimonial profile scams during patient hours starts with listening. Offer a comparison table to spot money traps in matrimonial chats: how to delay financial help until identities are verified and watch for emergencies arriving too quickly, for a shared device. Mention that affection can be scripted by impostors.
+Write practical tips for limiting Siri exposure on a locked iPhone. Work through disabling message previews through voice queries, then reviewing suggested contacts on the lock screen, and finally turning off assistant access while device locked. Close with a two-minute monthly check that keeps this habit alive.
 
-### 691. Protecting School Teachers: Scholarship And Exam Scams Basics
+## 691. Windows Telemetry and Diagnostic Data Settings (paid)
 
-School teachers want scholarship and exam scams explained without jargon between classes. Produce a message draft to verify scholarship and exam offers safely in everyday words: use official institution websites for applications; refuse fees sent to personal accounts, with dummy examples only. Reminder: fake deadlines push students into quick payments.
+Write a structured set of notes for reviewing Windows diagnostic data settings. Cover choosing basic diagnostic levels where available, clearing activity history shared across devices and reviewing advertising ID personalisation toggles. Close by noting which details must never be shared with strangers.
 
-### 692. Help Online Sellers Handle Cyber Fraud Reporting
+## 692. macOS App Permission and Screen Recording Grants (paid)
 
-Cyber Fraud Reporting safety matters for online sellers handling daily orders. Build a comparison table to report cyber fraud through official Indian channels: call 1930 promptly after money loss; file on the official cybercrime portal, in one focused sitting. Remember: screenshots and transaction references strengthen reports.
+Prepare a calm, ordered checklist for auditing macOS permissions for screen recording. Go through removing screen access from apps no longer used; next, reviewing full disk access granted during installs; last, checking login items that launch silently. Add what to do in the first hour if something still goes wrong.
 
-### 693. Practical Deepfake Video Calls Guidance For Job Seekers
+## 693. Android Private Space and Hidden Apps (paid)
 
-When worries about deepfake video calls grow applying by phone, job seekers need trusted steps. Draft a message draft to verify surprising video calls from bosses or relatives: first ask questions only the real person knows, then confirm payment requests through another channel, for [their device]. End here: seeing a face is no longer proof.
+Prepare an ordered plan for using Android private space for sensitive apps. Deal with moving banking apps away from casual browsing, choosing separate lock credentials for the space and understanding notifications still reveal app names one at a time. Finish by naming the warning sign that means stop and seek help.
 
-### 694. Everyday Romance Scams Confidence For Elderly Neighbours
+## 694. iOS Lockdown Mode for High-Risk Users (paid)
 
-Elderly neighbours face risks from romance scams living alone. Prepare a comparison table to notice money requests inside online relationships, with time to keep financial boundaries with people never met and practice to tell a trusted friend about escalating requests, for festival travel. Mention that secrecy requests protect the impostor.
+Write practical tips for deciding whether iOS Lockdown Mode fits personal risk. Cover understanding features disabled for journalists and activists, testing banking apps after enabling restrictions and keeping emergency contacts reachable during lockdown. End by marking which steps need the account holder personally present.
 
-### 695. Protecting Housing-Society Volunteers: Browser Extensions Basics
+## 695. Samsung Secure Folder Account Separation (paid)
 
-Blunting browser extensions fits routines for housing-society volunteers in the society office. Design a message draft to keep browser add-ons trustworthy around chances to remove extensions nobody remembers installing and limit extensions that read every page, for a shared device. Note that useful tools can change owners and behaviour.
+Create a simple review routine for using Samsung Secure Folder for account separation. Work through moving work documents away from personal apps, then choosing lock methods different from screen unlock, and finally backing up folder contents before device resets. Close with how long each record should be kept, and why.
 
-### 696. Help Restaurant Billing Staff Handle Download Sources
+## 696. Dual Apps and App Cloning Account Risks (paid)
 
-Small habits against download sources help restaurant billing staff in the lunch rush. Turn them into a comparison table to choose safe places to download software: they prefer official maker or app-store listings, then they distrust unofficial free-copy download pages, with dummy examples only. Remember: free copies can carry hidden malware.
+Prepare careful steps for understanding risks of cloned messaging apps. Explain recognising cloned apps bypass some security checks first, followed by avoiding banking inside cloned app environments and removing clones after second-number use ends. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 697. Practical Email Attachments Guidance For Coaching-Centre Students
+## 697. Call Recording Consent and Storage (paid)
 
-Email Attachments confusion leaves coaching-centre students unsure sharing notes online. Clear it with a message draft to open attachments without inviting malware: how to confirm unexpected invoices through another channel, when to distrust documents demanding macros be enabled, in one focused sitting. Plainly: familiar sender names can be spoofed.
+Write a structured set of notes for handling call recordings legally and safely. Show informing participants where consent rules require, storing recordings away from shared cloud folders and deleting recordings after dispute purposes end in that order. Close by noting which details must never be shared with strangers.
 
-### 698. Everyday USB Drives Confidence For Family Sharing A Tablet
+## 698. Screenshot Detection and Disappearing Messages (paid)
 
-Safer choices around USB drives begin around one shared tablet for family members. Compare options in a comparison table to handle found or shared USB drives safely: chances to scan shared drives with updated protection versus keep personal backups away from unknown computers, for [their device]. Flag this: a free drive can carry harmful files.
+Draft clear steps for understanding disappearing message limitations. Explain knowing screenshots and photographs bypass timers first, followed by avoiding sensitive documents in ephemeral chats and checking view-once media handling on each platform. End with the records worth keeping and the ones safe to delete.
 
-### 699. Protecting New Smartphone Users: Public Charging Ports Basics
+## 699. View-Once Media Forwarding Misconceptions (paid)
 
-New smartphone users deserve confidence with public charging ports in month one online. Coach them to charge phones safely while travelling using a message draft: first prefer personal chargers and power banks, next choose charge-only options when prompts appear, for festival travel. Remind them: unknown ports deserve caution like unknown networks.
+Create a simple review routine for treating view-once media as still copyable. Set out refusing pressure to send sensitive images this way, reporting threats involving captured media promptly and preserving evidence without forwarding further as separate checks. End by marking which steps need the account holder personally present.
 
-### 700. Help Small-Office Teams Handle Bluetooth And Nearby Sharing
+## 700. AI Photo Editor Face Upload Privacy (paid)
 
-Bluetooth And Nearby Sharing myths leave small-office teams exposed with shared computers. Bust the biggest in a comparison table to control wireless sharing around strangers: turn off discoverability when not needed; decline unexpected pairing or file requests, for a shared device. Finish here: convenience settings can stay open too long.
+Make a careful checklist for uploading faces to AI photo editors cautiously. Show reading retention terms for uploaded portraits, refusing apps demanding full photo library access and deleting edited images from cloud galleries in that order. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 701. Practical Smart Cameras And TVs Guidance For Video Creators
+## 701. AI Transcription of Confidential Meetings (paid)
 
-Video creators asked for help with smart cameras and tvs posting daily. Respond with a message draft to protect connected cameras and televisions: they change default device account passwords before they review who can view camera feeds, with dummy examples only. Add that indoor devices deserve account-level care.
+Write a structured set of notes for transcribing confidential meetings with AI tools. Set out checking whether recordings train vendor models, redacting client names before uploading audio and deleting transcripts after minutes are approved as separate checks. Finish with a tidy folder structure for the related documents.
 
-### 702. Everyday Guest Wi-Fi Separation Confidence For Donation Volunteers
+## 702. AI Coding Assistant Secret Leakage (paid)
 
-Guest Wi-Fi Separation choices affect money and peace of mind for donation volunteers collecting locally. Guide them to separate visitors from home devices in a comparison table: enable guest networks for visitors and gadgets; keep router settings away from guests, in one focused sitting. Highlight: shared passwords spread beyond intended guests.
+Write practical tips for using AI coding assistants without leaking secrets. Walk through excluding environment files from assistant context, reviewing suggested code for hardcoded credentials and checking employer policy on proprietary code sharing without skipping checks. End by marking which steps need the account holder personally present.
 
-### 703. Practical VPN Choices Guidance For Parents At Home
+## 703. AI Browser Extension Page Reading Risks (paid)
 
-When worries about VPN choices grow at home, my parents need trusted steps. Draft a message draft to decide when a VPN actually helps: first compare privacy claims against real needs, then avoid free VPNs with unclear business models, for [their device]. End here: a VPN shifts trust rather than removing it.
+Prepare a step-by-step summary for evaluating AI browser extensions that read pages. Describe limiting site access to when clicked only, refusing extensions reading banking pages continuously and reviewing developer identity and update history with everyday examples. Close by noting which details must never be shared with strangers.
 
-### 704. Everyday Passkeys Confidence For College Students
+## 704. AI Companion App Emotional Data Privacy (paid)
 
-College students face risks from passkeys in a hostel. Prepare a comparison table to move suitable accounts to passkey sign-in, with time to test passkeys on a second device and practice to keep recovery options until sign-in works everywhere, for festival travel. Mention that deleting old methods too early causes lockouts.
+Create a simple review routine for understanding data shared with AI companion apps. Work through recognising intimate conversations stored on servers, then checking deletion options for chat histories, and finally avoiding sharing financial details with companions. End with the records worth keeping and the ones safe to delete.
 
-### 705. Protecting Small Shop Owners: Recovery Codes Basics
+## 705. Voice Banking Authentication Weaknesses (paid)
 
-Blunting recovery codes fits routines for small shop owners at billing counters. Design a message draft to store backup codes for locked-out days around chances to keep printed codes away from devices and regenerate codes after sharing or losing them, for a shared device. Note that screenshots in cloud albums are weak storage.
+Write short handbook notes for questioning voice authentication for banking. Walk through knowing recordings can imitate voiceprints increasingly, preferring app-based approval for large transfers and asking banks about fallback verification options without skipping checks. Add what to do in the first hour if something still goes wrong.
 
-### 706. Help Remote Workers Handle Login Alerts And Sessions
+## 706. Face Recognition Attendance Consent at Work (paid)
 
-Small habits against login alerts and sessions help remote workers on home Wi-Fi. Turn them into a comparison table to review active sessions and login alerts: they sign out devices nobody recognises, then they check alert settings on email and banking, with dummy examples only. Remember: old sessions can outlive password changes.
+Draft ordered steps for questioning face recognition attendance systems. Go through asking where facial templates are stored; next, requesting alternatives for employees uncomfortable with biometrics; last, checking deletion timelines after resignation. End with the official route for complaints when support fails you.
 
-### 707. Practical Third-Party App Access Guidance For Frequent Travellers
+## 707. Liveness Check Video KYC Privacy (paid)
 
-Third-Party App Access confusion leaves frequent travellers unsure on trips. Clear it with a message draft to prune apps connected to main accounts: how to revoke access for services no longer used, when to review what data each connection can see, in one focused sitting. Plainly: forgotten connections keep quiet access.
+Prepare a calm, ordered checklist for completing video KYC without oversharing. Go through conducting calls in private rooms away from family; next, verifying the agent identity and institution name; last, refusing recordings requested outside official apps. Finish with questions to ask the provider when answers stay unclear.
 
-### 708. Everyday Old Account Closure Confidence For Parents Of Teenagers
+## 708. Smart Glasses Workplace Recording Policies (paid)
 
-Safer choices around old account closure begin at home evenings for parents of teenagers. Compare options in a comparison table to close forgotten accounts safely: chances to search inboxes for old signup messages versus download needed records before closing accounts, for [their device]. Flag this: dormant accounts still hold personal data.
+Write a no-jargon explanation for handling smart glasses recording in workplaces. Describe following meeting policies on wearable cameras, informing colleagues before recording discussions and storing work footage on approved systems only with everyday examples. End with the records worth keeping and the ones safe to delete.
 
-### 709. Protecting Freelancers: Cloud Drive Sharing Basics
+## 709. Bodycam Footage Handling for Security Staff (paid)
 
-Freelancers deserve confidence with cloud drive sharing in a spare room. Coach them to share files without exposing whole folders using a message draft: first set view-only access for sensitive documents, next expire links after the need ends, for festival travel. Remind them: anyone-with-link settings travel further than intended.
+Build a decision guide for handling bodycam footage as security staff. Describe uploading recordings to supervisor systems promptly, avoiding sharing incident clips on personal phones and documenting chain of custody for evidence with everyday examples. Add the exact words to use when refusing a suspicious request.
 
-### 710. Help Clinic Front-Desk Staff Handle Document Sharing
+## 710. CCTV Footage Requests From Strangers (paid)
 
-Document Sharing myths leave clinic front-desk staff exposed during patient hours. Bust the biggest in a comparison table to share identity documents with less exposure: mask copies where official guidance allows; send documents through channels already verified, for a shared device. Finish here: full document images can be reused by impostors.
+Write calm, usable notes for responding to strangers requesting CCTV footage. Take verifying police requests through official channels, sharing only relevant time windows with authorities and refusing neighbours demanding footage of disputes in a sensible sequence. End by separating safe shortcuts from risky ones people often take.
 
-### 711. Practical Photo Location Metadata Guidance For School Teachers
+## 711. Neighbourhood Watch Group Photo Sharing (paid)
 
-School teachers asked for help with photo location metadata between classes. Respond with a message draft to share photos without revealing home locations: they remove location data before public posting before they check camera location settings monthly, with dummy examples only. Add that holiday photos can reveal empty homes.
+Prepare an ordered plan for sharing photos in neighbourhood watch groups. Go through blurring number plates of uninvolved vehicles; next, avoiding naming suspects before police verification; last, removing posts once incidents resolve fully. End with the official route for complaints when support fails you.
 
-### 712. Everyday Location Sharing Controls Confidence For Online Sellers
+## 712. School WhatsApp Group Photo Consent (paid)
 
-Location Sharing Controls choices affect money and peace of mind for online sellers handling daily orders. Guide them to share live location only with clear limits in a comparison table: set time limits for family location sharing; review apps holding always-on location, in one focused sitting. Highlight: convenience can become quiet surveillance.
+Create a calm action plan for sharing school photographs in parent groups. Go through respecting consent lists maintained by teachers; next, avoiding tagging children locations in real time; last, removing photos when parents object later. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 713. Protecting Job Seekers: Video Call Privacy Basics
+## 713. Office Party Photo Posting Consent (paid)
 
-Video Call Privacy examples reach job seekers applying by phone in real life monthly. Use them in a message draft to run video calls without leaking private details: check backgrounds for documents and screens, then use waiting rooms for public meeting links, for [their device]. Warn that meeting links can travel beyond invitees.
+Make a one-page checklist for posting office party photographs responsibly. Work through asking colleagues before tagging them publicly, then avoiding images showing client documents on desks, and finally respecting employees who decline social visibility. End with what to save as proof and where to keep it safely.
 
-### 714. Help Elderly Neighbours Handle Invoice Fraud
+## 714. Wedding Photography Guest Upload Portals (paid)
 
-Steady practice with invoice fraud protects elderly neighbours living alone. Arrange a comparison table to verify supplier payment changes before paying around moments to confirm bank-detail changes through known numbers and pause when invoice urgency suddenly increases, for festival travel. Warning: copied letterheads make fake invoices look routine.
+Make a careful checklist for managing guest photo uploads at weddings. Cover using password-protected galleries for guests, moderating uploads before public display and closing upload links after celebrations end. End by separating safe shortcuts from risky ones people often take.
 
-### 715. Practical Staff Access And Offboarding Guidance For Housing-Society Volunteers
+## 715. Funeral Livestream Privacy and Access Links (paid)
 
-Protecting housing-society volunteers in the society office against staff access and offboarding starts with calm habits. Create a message draft to give staff only access their roles need: create separate logins for every person; remove access the day someone leaves, for a shared device. Note that shared logins hide who changed what.
+Build a plain-English guide for livestreaming funerals with dignity and privacy. List sharing access links only with invited mourners, disabling public comments during services and deleting recordings per family wishes afterwards as must-do items. End with the records worth keeping and the ones safe to delete.
 
-### 716. Everyday Customer Data Handling Confidence For Restaurant Billing Staff
+## 716. Religious Ceremony Recording Consent (paid)
 
-Questions about customer data handling keep coming from restaurant billing staff in the lunch rush. Answer with a comparison table to guard customer details in daily business, by urgency: limit customer lists to staff who need them; avoid sending full lists through personal chats, with dummy examples only. Warn that customer trust is part of business value.
+Create a calm action plan for recording religious ceremonies respectfully. List asking officiants about recording permissions, avoiding filming devotees in prayer close-ups and limiting livestream audiences for private rituals as must-do items. End with what to save as proof and where to keep it safely.
 
-### 717. Protecting Coaching-Centre Students: Website Admin Accounts Basics
+## 717. Hospital Ward Photography Restrictions (paid)
 
-Handling website admin accounts calmly is learnable for coaching-centre students sharing notes online. Shape a message draft to protect business websites from takeover: update site software and plugins promptly, then remove unused admin accounts and plugins, in one focused sitting. Close with this: abandoned plugins become open doors.
+Write a no-jargon explanation for respecting photography restrictions in hospitals. List never photographing other patients or monitors, asking staff before recording discharge instructions and avoiding sharing medical documents in family groups as must-do items. Add the exact words to use when refusing a suspicious request.
 
-### 718. Help Family Sharing A Tablet Handle Domain And Hosting Accounts
+## 718. Court Premises Phone and Recording Rules (paid)
 
-Nobody taught family members about domain and hosting accounts, yet risks arrive around one shared tablet. Teach them to secure domains and hosting logins through a comparison table: lock domains against unauthorised transfers; protect registrar accounts with second factor, for [their device]. Final line: losing a domain can silence a business online.
+Write a no-jargon explanation for following phone rules inside court premises. Include switching devices off where notices require; also never recording proceedings without permission; and storing case documents away from public sharing. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 719. Practical Billing Computers Guidance For New Smartphone Users
+## 719. Police Station Visit Documentation Safety (paid)
 
-After a billing computers scare, new smartphone users in month one online want steadier habits. Make a message draft to protect shop billing computers daily: immediately separate billing work from casual browsing, later back up accounts data away from the counter, for festival travel. Reassure them: one infected counter machine can stop billing.
+Prepare a plain-language plan for documenting visits to police stations safely. Explain carrying copies instead of original identity documents first, followed by noting officer names and diary numbers and following up complaints through official portals. Close with how long each record should be kept, and why.
 
-### 720. Everyday Seller Account Protection Confidence For Small-Office Teams
+## 720. Traffic Stop Dashcam and Phone Recording (paid)
 
-For small-office teams with shared computers, seller account protection can feel urgent. Slow it down with a comparison table to protect marketplace seller accounts: review payout bank details after every alert; distrust support chats asking for codes, for a shared device. Note that payout changes deserve slow verification.
+Write a structured set of notes for recording traffic stops calmly and lawfully. Describe keeping hands visible while informing officers, preserving original files without editing clips and sharing footage with lawyers before social media with everyday examples. End by separating safe shortcuts from risky ones people often take.
 
-### 721. Protecting Video Creators: WhatsApp Business Basics
+## 721. Workplace Harassment Chat Evidence Handling (paid)
 
-Lessons on WhatsApp business for video creators posting daily should feel friendly. Write a message draft to secure business WhatsApp numbers with room to limit linked devices to trusted staff computers and time to review catalogue and payment links regularly, with dummy examples only. Warning: customers trust messages from hijacked numbers.
+Write a simple explanation for preserving chat evidence of workplace harassment. Set out exporting conversations with timestamps intact, storing copies outside employer-controlled systems and sharing evidence only with investigators and lawyers as separate checks. Close with how to review this again after any big life change.
 
-### 722. Help Donation Volunteers Handle Backup Restore Drills
+## 722. Whistleblower Reporting Channel Anonymity (paid)
 
-Monthly checks on backup restore drills suit donation volunteers collecting locally. Plan a comparison table to prove backups actually restore with triggers to restore sample files on a spare device and note how long recovery really takes, in one focused sitting. Note that untested backups are only hopeful copies.
+Write a no-jargon explanation for using whistleblower channels without exposing identity. List understanding anonymity limits of internal hotlines, avoiding details that identify the reporter uniquely and keeping personal records of report dates as must-do items. End with a calm recovery path if the worst has already happened.
 
-### 723. Protecting Parents At Home: Malware Warning Signs Basics
+## 723. Journalist Source Protection Basics (paid)
 
-Malware Warning Signs examples reach my parents at home in real life monthly. Use them in a message draft to recognise possible malware without panic: note new pop-ups, battery drain and redirects, then use built-in protection scans from official settings, for [their device]. Warn that random cleaner apps can worsen problems.
+Prepare a step-by-step summary for protecting sources as a citizen journalist. Cover separating source contact details from story drafts, using encrypted channels for sensitive documents and verifying document authenticity before publishing claims. Add what to do in the first hour if something still goes wrong.
 
-### 724. Help College Students Handle Suspicious Login Response
+## 724. Activist Protest Phone Safety Planning (paid)
 
-Steady practice with suspicious login response protects college students in a hostel. Arrange a comparison table to respond to unknown login alerts calmly around moments to change passwords from a clean trusted device and revoke sessions after changing credentials, for festival travel. Warning: alert messages themselves can be fake.
+Draft clear steps for preparing phones before attending protests. Include backing up devices and enabling strong passcodes; also disabling biometric unlock before crowded events; and informing trusted contacts of emergency plans. End with the records worth keeping and the ones safe to delete.
 
-### 725. Practical Data Breach Notices Guidance For Small Shop Owners
+## 725. Election Campaign Volunteer Data Handling (paid)
 
-Protecting small shop owners at billing counters against data breach notices starts with calm habits. Create a message draft to act sensibly after breach notifications: change reused passwords on affected accounts first; watch for phishing using breach details, for a shared device. Note that breach emails can also be imitated.
+Prepare an ordered plan for handling voter data as a campaign volunteer. Work through collecting only information the campaign authorises, then refusing to buy leaked voter databases, and finally deleting canvassing lists after elections conclude. End with the records worth keeping and the ones safe to delete.
 
-### 726. SMS Scams Habits For Coaching-Centre Students
+## 726. Census Enumerator Identity Verification at Door (paid)
 
-Coaching-centre students deserve confidence with SMS scams sharing notes online. Coach them to judge bank-style text messages safely using a tips sheet: first distrust links inside urgent texts, next check balances inside official banking apps, with private details invented. Remind them: sender names can be imitated.
+Make a careful checklist for verifying census enumerators visiting homes. Go through checking identity cards issued by authorities; next, refusing questions beyond the official questionnaire; last, never sharing bank or OTP details during enumeration. Finish with questions to ask the provider when answers stay unclear.
 
-### 727. WhatsApp Forwards Safety For Family Sharing A Tablet
+## 727. Survey Caller Data Collection Boundaries (paid)
 
-WhatsApp Forwards myths leave family members exposed around one shared tablet. Bust the biggest in a plain-English guide to slow down before forwarding alarming messages: search exact phrases for official confirmation; check dates on old viral warnings, for [group size] people. Finish here: forwards often lose their original context.
+Create a calm action plan for setting boundaries with survey callers. Work through refusing financial details in opinion surveys, then verifying organisations through official websites, and finally ending calls that pressure immediate answers. Close with how to review this again after any big life change.
 
-### 728. Courier Parcel Scams: Calm Steps For New Smartphone Users
+## 728. Market Research Panel Data Selling Awareness (paid)
 
-New smartphone users asked for help with courier parcel scams in month one online. Respond with a tips sheet to handle parcel delivery messages safely: they track parcels only on official courier sites before they refuse small fees through message links, with no new tools to buy. Add that fake tracking pages harvest card details.
+Write a no-jargon explanation for understanding market research panel data use. Explain reading how browsing data gets sold onward first, followed by withdrawing from panels that feel intrusive and separating research accounts from primary email. End with a calm recovery path if the worst has already happened.
 
-### 729. Small-Office Teams And Electricity Bill Scams Safety
+## 729. Loyalty Programme Data Sharing With Partners (paid)
 
-Electricity Bill Scams choices affect money and peace of mind for small-office teams with shared computers. Guide them to verify power-bill threats without panic in a plain-English guide: check dues through official utility channels; distrust personal numbers sending disconnection warnings, at zero cost. Highlight: urgency pushes people past simple checks.
+Write practical tips for reviewing loyalty programme data sharing. Work through checking partner categories receiving purchase history, then opting out of third-party marketing where offered, and finally using separate email aliases for retail programmes. Close by noting which details must never be shared with strangers.
 
-### 730. KYC Update Scams Habits For Video Creators
+## 730. Airline Frequent Flyer Account Audits (paid)
 
-KYC Update Scams examples reach video creators posting daily in real life monthly. Use them in a tips sheet to respond to KYC warnings through official routes: use bank channels already known and trusted, then refuse document uploads through message links, for first-time users. Warn that copied bank logos prove nothing.
+Write a practical guide for auditing frequent flyer accounts for theft. Go through reviewing mileage redemptions never requested; next, enabling alerts for profile changes; last, protecting accounts with unique passwords. Add what to do in the first hour if something still goes wrong.
 
-### 731. SIM Swap Warnings Safety For Donation Volunteers
+## 731. Hotel Loyalty Points Expiry and Theft (paid)
 
-Steady practice with SIM swap warnings protects donation volunteers collecting locally. Arrange a plain-English guide to notice signs a SIM may be hijacked around moments to act quickly when signal vanishes unexpectedly and protect carrier accounts with extra verification, with private details invented. Warning: losing mobile signal can block recovery codes.
+Draft ordered steps for protecting hotel loyalty points from theft. Set out redeeming points before expiry dates approach, questioning calls offering to buy points and reviewing stays credited to the account as separate checks. End with the records worth keeping and the ones safe to delete.
 
-### 732. Job Offer Scams Habits For Parents At Home
+## 732. Railway Loyalty and Season Ticket Accounts (paid)
 
-Blunting job offer scams fits routines for my parents at home. Design a tips sheet to spot fake job offers early around chances to refuse fees for interviews or training kits and verify companies through official websites independently, for [group size] people. Note that easy money offers often target job seekers.
+Write a structured set of notes for managing railway season ticket digital accounts. Describe keeping ticket QR codes away from public posts, verifying renewal amounts on official apps and reporting lost smart cards promptly with everyday examples. End with what to save as proof and where to keep it safely.
 
-### 733. Loan App Traps Safety For College Students
+## 733. Bus Pass and City Transport App Accounts (paid)
 
-Small habits against loan app traps help college students in a hostel. Turn them into a plain-English guide to avoid predatory instant-loan apps: they check lender identity before granting contacts access, then they refuse apps demanding photo gallery access, with no new tools to buy. Remember: borrowed money should never cost privacy and dignity.
+Draft ordered steps for protecting city transport app accounts. Deal with reviewing auto-recharge mandates monthly, removing payment methods from lost phones and disputing journeys recorded after card loss one at a time. Finish by naming the warning sign that means stop and seek help.
 
-### 734. Investment Tip Scams: Calm Steps For Small Shop Owners
+## 734. Parking App Vehicle and Location Data (paid)
 
-Investment Tip Scams confusion leaves small shop owners unsure at billing counters. Clear it with a tips sheet to question too-good investment pitches: how to verify advisers through official regulator listings, when to refuse tips arriving through chat groups, at zero cost. Plainly: screenshots of profits can be fabricated.
+Draft clear steps for reviewing data held by parking apps. Explain deleting old vehicle numbers after selling cars first, followed by limiting location history retained by operators and checking payment receipts against parking sessions. Close with how to review this again after any big life change.
 
-### 735. Remote Workers And Crypto Giveaway Scams Safety
+## 735. Toll and Fuel Fleet Card Controls (paid)
 
-Safer choices around crypto giveaway scams begin on home Wi-Fi for remote workers. Compare options in a plain-English guide to ignore celebrity crypto giveaway bait: chances to refuse sending coins to receive more versus verify announcements on official project channels, for first-time users. Flag this: giveaway pages often copy real branding.
+Make a one-page checklist for controlling fleet fuel and toll cards. Take setting per-vehicle daily limits on cards, reviewing fuel purchases against trip logs and deactivating cards of vehicles sold or scrapped in a sensible sequence. Close with how to review this again after any big life change.
 
-### 736. Charity Donation Scams Habits For Frequent Travellers
+## 736. Corporate Travel Booking Profile Data (paid)
 
-Frequent travellers deserve confidence with charity donation scams on trips. Coach them to donate after disasters without feeding impostors using a tips sheet: first reach charities through addresses already known, next check receiver names before UPI payment, with private details invented. Remind them: emotional photos can be copied from elsewhere.
+Write a structured set of notes for protecting corporate travel booking profiles. Include limiting passport details stored by travel desks; also reviewing traveller profiles after role changes; and removing personal trips from company systems. Add what to do in the first hour if something still goes wrong.
 
-### 737. Tax Refund Scams Safety For Parents Of Teenagers
+## 737. Expense Management App Receipt Privacy (paid)
 
-Tax Refund Scams myths leave parents of teenagers exposed at home evenings. Bust the biggest in a plain-English guide to handle refund messages through official tax channels: distrust refund links in texts and emails; keep PAN details away from unknown callers, for [group size] people. Finish here: refunds never need secret codes.
+Create a simple review routine for submitting expense receipts without oversharing. List cropping personal purchases from shared bills, checking location metadata in receipt photographs and retaining originals until reimbursements settle fully as must-do items. End with the official route for complaints when support fails you.
 
-### 738. Travel Booking Scams: Calm Steps For Freelancers
+## 738. First Smartphone Family Agreement for Teens (paid)
 
-Freelancers asked for help with travel booking scams in a spare room. Respond with a tips sheet to book trips without fake agent traps: they verify hotel details through official property channels before they refuse full payment to personal accounts, with no new tools to buy. Add that copied hotel photos make fake listings look real.
+Create a calm action plan for drafting a first smartphone agreement with a teenager. Include agreeing charging locations outside bedrooms overnight; also setting app download approval expectations clearly; and reviewing the agreement each school term together. Finish with a tidy folder structure for the related documents.
 
-### 739. Clinic Front-Desk Staff And Rental Deposit Scams Safety
+## 739. School Chromebook Student Account Boundaries (paid)
 
-Rental Deposit Scams choices affect money and peace of mind for clinic front-desk staff during patient hours. Guide them to rent homes without deposit fraud in a plain-English guide: visit properties or verify owners carefully; refuse token payments under time pressure, at zero cost. Highlight: attractive rents can hide copied listings.
+Write calm, usable notes for managing a school-issued Chromebook at home. Walk through separating personal logins from school accounts, understanding school monitoring of device activity and reporting damage through official channels promptly without skipping checks. Close with how to review this again after any big life change.
 
-### 740. Matrimonial Profile Scams Habits For School Teachers
+## 740. Roblox Friend Requests and Robux Scams (paid)
 
-Matrimonial Profile Scams examples reach school teachers between classes in real life monthly. Use them in a tips sheet to spot money traps in matrimonial chats: delay financial help until identities are verified, then watch for emergencies arriving too quickly, for first-time users. Warn that affection can be scripted by impostors.
+Draft clear steps for supervising Roblox friendships and currency offers. Describe disabling chat with strangers for younger children, refusing free Robux generators asking for passwords and reviewing game purchases on parent statements with everyday examples. Close with how to review this again after any big life change.
 
-### 741. Scholarship And Exam Scams Safety For Online Sellers
+## 741. Minecraft Server Whitelisting for Children (paid)
 
-Steady practice with scholarship and exam scams protects online sellers handling daily orders. Arrange a plain-English guide to verify scholarship and exam offers safely around moments to use official institution websites for applications and refuse fees sent to personal accounts, with private details invented. Warning: fake deadlines push students into quick payments.
+Write a structured set of notes for running a Minecraft server for children safely. Deal with whitelisting only known school friends, disabling public server listings and chat and backing up worlds before plugin experiments one at a time. Finish with questions to ask the provider when answers stay unclear.
 
-### 742. Cyber Fraud Reporting: Calm Steps For Job Seekers
+## 742. Fortnite V-Bucks Generator Scam Recognition (paid)
 
-Protecting job seekers applying by phone against cyber fraud reporting starts with calm habits. Create a tips sheet to report cyber fraud through official Indian channels: call 1930 promptly after money loss; file on the official cybercrime portal, for [group size] people. Note that screenshots and transaction references strengthen reports.
+Write a no-jargon explanation for recognising V-Bucks generator scams targeting players. Cover refusing sites asking for account passwords, buying currency only inside official game stores and enabling two-factor authentication on gaming accounts. Add a final self-test of five questions with honest answers.
 
-### 743. Elderly Neighbours And Deepfake Video Calls Safety
+## 743. YouTube Kids Supervised Account Settings (paid)
 
-Questions about deepfake video calls keep coming from elderly neighbours living alone. Answer with a plain-English guide to verify surprising video calls from bosses or relatives, by urgency: ask questions only the real person knows; confirm payment requests through another channel, with no new tools to buy. Warn that seeing a face is no longer proof.
+Write practical tips for setting up supervised YouTube accounts for children. List choosing content levels matching child maturity, disabling autoplay during homework hours and reviewing watch history together weekly as must-do items. End by separating safe shortcuts from risky ones people often take.
 
-### 744. Romance Scams Habits For Housing-Society Volunteers
+## 744. Kids Smartwatch GPS and Calling Controls (paid)
 
-Handling romance scams calmly is learnable for housing-society volunteers in the society office. Shape a tips sheet to notice money requests inside online relationships: keep financial boundaries with people never met, then tell a trusted friend about escalating requests, at zero cost. Close with this: secrecy requests protect the impostor.
+Write a no-jargon explanation for configuring a GPS smartwatch for a child. Walk through limiting callable contacts to family numbers, reviewing location history access among relatives and teaching children the SOS button purpose calmly without skipping checks. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 745. Browser Extensions Safety For Restaurant Billing Staff
+## 745. School Bag GPS Tracker Privacy Choices (paid)
 
-Nobody taught restaurant billing staff about browser extensions, yet risks arrive in the lunch rush. Teach them to keep browser add-ons trustworthy through a plain-English guide: remove extensions nobody remembers installing; limit extensions that read every page, for first-time users. Final line: useful tools can change owners and behaviour.
+Draft a short script and checklist for deciding on GPS trackers in school bags. Cover informing children about tracking honestly, limiting location access to parents only and removing trackers during school trips if rules require. Add the exact words to use when refusing a suspicious request.
 
-### 746. Download Sources: Calm Steps For Coaching-Centre Students
+## 746. Online Exam Proctoring Privacy at Home (paid)
 
-After a download sources scare, coaching-centre students sharing notes online want steadier habits. Make a tips sheet to choose safe places to download software: immediately prefer official maker or app-store listings, later distrust unofficial free-copy download pages, with private details invented. Reassure them: free copies can carry hidden malware.
+Write a simple explanation for preparing for proctored online exams at home. Take understanding room scans and recording retention, removing family photographs from camera view and testing software permissions before exam day in a sensible sequence. Add what to do in the first hour if something still goes wrong.
 
-### 747. Family Sharing A Tablet And Email Attachments Safety
+## 747. University Alumni Portal Account Access (paid)
 
-For family members around one shared tablet, email attachments can feel urgent. Slow it down with a plain-English guide to open attachments without inviting malware: confirm unexpected invoices through another channel; distrust documents demanding macros be enabled, for [group size] people. Note that familiar sender names can be spoofed.
+Prepare careful steps for maintaining alumni portal accounts after graduation. Include updating contact details for transcript requests; also revoking access granted to placement consultants; and verifying degree verification requests from employers. End by marking which steps need the account holder personally present.
 
-### 748. USB Drives Habits For New Smartphone Users
+## 748. Teen First Bank Account Debit Card Limits (paid)
 
-Lessons on USB drives for new smartphone users in month one online should feel friendly. Write a tips sheet to handle found or shared USB drives safely with room to scan shared drives with updated protection and time to keep personal backups away from unknown computers, with no new tools to buy. Warning: a free drive can carry harmful files.
+Write a simple explanation for setting limits on a teenager first debit card. Describe enabling transaction alerts to parent phones, disabling online transactions until maturity grows and teaching statement review as a monthly habit with everyday examples. Close by noting which details must never be shared with strangers.
 
-### 749. Public Charging Ports Safety For Small-Office Teams
+## 749. Screen Time Bypass and App Timer Workarounds (paid)
 
-Monthly checks on public charging ports suit small-office teams with shared computers. Plan a plain-English guide to charge phones safely while travelling with triggers to prefer personal chargers and power banks and choose charge-only options when prompts appear, at zero cost. Note that unknown ports deserve caution like unknown networks.
+Create a calm action plan for addressing screen time bypass tricks by children. Go through reviewing app limits after operating system updates; next, discussing rules instead of escalating surveillance; last, keeping parent passcodes away from birthday guesses. End with what to save as proof and where to keep it safely.
 
-### 750. Bluetooth And Nearby Sharing: Calm Steps For Video Creators
+## 750. In-App Purchase Refund Requests for Parents (paid)
 
-Busy days make Bluetooth and nearby sharing harder for video creators posting daily. Give them a tips sheet to control wireless sharing around strangers for real life: turn off discoverability when not needed, then decline unexpected pairing or file requests, for first-time users. Stress that convenience settings can stay open too long.
+Draft a short script and checklist for requesting refunds for accidental in-app purchases. Walk through gathering order receipts from app store accounts, explaining accidental purchase circumstances honestly and enabling purchase authentication on family devices without skipping checks. Close with how to review this again after any big life change.
 
-### 751. Donation Volunteers And Smart Cameras And TVs Safety
+## 751. Esports Tournament Entry Fee Scams (paid)
 
-Confidence around smart cameras and tvs grows when donation volunteers practise collecting locally. Set a plain-English guide to protect connected cameras and televisions with drills to change default device account passwords and review who can view camera feeds, with private details invented. Remember: indoor devices deserve account-level care.
+Prepare an ordered plan for entering online esports tournaments safely. Include verifying organiser identity and prize pool funding; also refusing entry fees to personal accounts; and checking anti-cheat software permissions before installing. End with a calm recovery path if the worst has already happened.
 
-### 752. Guest Wi-Fi Separation: Calm Steps For Parents At Home
+## 752. Child Influencer Account Earnings and Consent (paid)
 
-Protecting my parents at home against guest Wi-Fi separation starts with calm habits. Create a tips sheet to separate visitors from home devices: enable guest networks for visitors and gadgets; keep router settings away from guests, for [group size] people. Note that shared passwords spread beyond intended guests.
+Draft a short script and checklist for managing child influencer accounts responsibly. Include understanding platform age rules for monetisation; also preserving earnings in accounts for the child; and respecting refusal to film on difficult days. Finish with questions to ask the provider when answers stay unclear.
 
-### 753. College Students And VPN Choices Safety
+## 753. Baby Photo Sharing With Extended Family (paid)
 
-Questions about VPN choices keep coming from college students in a hostel. Answer with a plain-English guide to decide when a VPN actually helps, by urgency: compare privacy claims against real needs; avoid free VPNs with unclear business models, with no new tools to buy. Warn that a VPN shifts trust rather than removing it.
+Create a clear checklist for sharing baby photographs with extended family. Show using private albums instead of public posts, asking relatives not to forward images onward and avoiding location details in captions and backgrounds in that order. Finish by naming the warning sign that means stop and seek help.
 
-### 754. Passkeys Habits For Small Shop Owners
+## 754. New Parent Hospital Document Organisation (paid)
 
-Handling passkeys calmly is learnable for small shop owners at billing counters. Shape a tips sheet to move suitable accounts to passkey sign-in: test passkeys on a second device, then keep recovery options until sign-in works everywhere, at zero cost. Close with this: deleting old methods too early causes lockouts.
+Write a no-jargon explanation for organising documents after a baby birth. Deal with storing birth registration acknowledgement safely, applying for identity documents through official channels and keeping vaccination records backed up digitally one at a time. Close by noting which details must never be shared with strangers.
 
-### 755. Recovery Codes Safety For Remote Workers
+## 755. Divorce Digital Separation Checklist (paid)
 
-Nobody taught remote workers about recovery codes, yet risks arrive on home Wi-Fi. Teach them to store backup codes for locked-out days through a plain-English guide: keep printed codes away from devices; regenerate codes after sharing or losing them, for first-time users. Final line: screenshots in cloud albums are weak storage.
+Create a calm action plan for separating digital lives during divorce. Walk through changing passwords on jointly used accounts, dividing cloud photo libraries respectfully and updating emergency contacts and nominees everywhere without skipping checks. Finish with a tidy folder structure for the related documents.
 
-### 756. Login Alerts And Sessions: Calm Steps For Frequent Travellers
+## 756. Death in Family Account Closure Process (paid)
 
-After a login alerts and sessions scare, frequent travellers on trips want steadier habits. Make a tips sheet to review active sessions and login alerts: immediately sign out devices nobody recognises, later check alert settings on email and banking, with private details invented. Reassure them: old sessions can outlive password changes.
+Create a simple review routine for closing accounts after a death in the family. Cover gathering death certificate copies for institutions, notifying banks and insurers through official channels and preserving photographs before closing social profiles. Add a final self-test of five questions with honest answers.
 
-### 757. Parents Of Teenagers And Third-Party App Access Safety
+## 757. Job Loss Access Revocation Personal Checklist (paid)
 
-For parents of teenagers at home evenings, third-party app access can feel urgent. Slow it down with a plain-English guide to prune apps connected to main accounts: revoke access for services no longer used; review what data each connection can see, for [group size] people. Note that forgotten connections keep quiet access.
+Build a decision guide for protecting personal accounts after job loss. Work through removing employer device management from personal phones, then downloading payslips and relieving documents promptly, and finally changing passwords shared during employment. End by marking which steps need the account holder personally present.
 
-### 758. Old Account Closure Habits For Freelancers
+## 758. Retirement Digital Transition Planning (paid)
 
-Lessons on old account closure for freelancers in a spare room should feel friendly. Write a tips sheet to close forgotten accounts safely with room to search inboxes for old signup messages and time to download needed records before closing accounts, with no new tools to buy. Warning: dormant accounts still hold personal data.
+Write practical tips for planning digital transition into retirement. Show consolidating bank accounts for simpler monitoring, documenting pension login recovery routes and teaching a trusted family member emergency access in that order. Add what to do in the first hour if something still goes wrong.
 
-### 759. Cloud Drive Sharing Safety For Clinic Front-Desk Staff
+## 759. Moving House Digital Address Change List (paid)
 
-Monthly checks on cloud drive sharing suit clinic front-desk staff during patient hours. Plan a plain-English guide to share files without exposing whole folders with triggers to set view-only access for sensitive documents and expire links after the need ends, at zero cost. Note that anyone-with-link settings travel further than intended.
+Prepare a step-by-step summary for updating addresses after moving house. List notifying banks, insurers and government records, redirecting mail during transition months and updating delivery apps to prevent parcel misdirection as must-do items. Add the exact words to use when refusing a suspicious request.
 
-### 760. Document Sharing: Calm Steps For School Teachers
+## 760. Starting a Business Digital Foundations (paid)
 
-Busy days make document sharing harder for school teachers between classes. Give them a tips sheet to share identity documents with less exposure for real life: mask copies where official guidance allows, then send documents through channels already verified, for first-time users. Stress that full document images can be reused by impostors.
+Draft ordered steps for setting digital foundations for a new business. Explain registering domains in the proprietor name first, followed by separating business banking from personal accounts and creating role-based email addresses early. Finish with questions to ask the provider when answers stay unclear.
 
-### 761. Online Sellers And Photo Location Metadata Safety
+## 761. Closing a Business Data Retention Duties (paid)
 
-Confidence around photo location metadata grows when online sellers practise handling daily orders. Set a plain-English guide to share photos without revealing home locations with drills to remove location data before public posting and check camera location settings monthly, with private details invented. Remember: holiday photos can reveal empty homes.
+Write a structured set of notes for closing a business while retaining required records. Work through archiving tax and employee records per legal periods, then notifying customers about data handling after closure, and finally cancelling software subscriptions and payment mandates. Close with how to review this again after any big life change.
 
-### 762. Location Sharing Controls Habits For Job Seekers
+## 762. Selling a House Document Handover Safety (paid)
 
-Helping job seekers handle location sharing controls applying by phone starts with listening. Offer a tips sheet to share live location only with clear limits: how to set time limits for family location sharing and review apps holding always-on location, for [group size] people. Mention that convenience can become quiet surveillance.
+Write calm, usable notes for handing over documents when selling a house. Include sharing copies until registration completes fully; also removing smart home accounts before possession; and cancelling utility connections in seller name. Close with how to review this again after any big life change.
 
-### 763. Video Call Privacy Safety For Elderly Neighbours
+## 763. Buying a Car Digital Ownership Transfer (paid)
 
-Elderly neighbours want video call privacy explained without jargon living alone. Produce a plain-English guide to run video calls without leaking private details in everyday words: check backgrounds for documents and screens; use waiting rooms for public meeting links, with no new tools to buy. Reminder: meeting links can travel beyond invitees.
+Prepare careful steps for transferring digital ownership when buying a car. Take updating connected car app accounts to the buyer, removing seller phones from infotainment pairing and verifying insurance transfer before driving away in a sensible sequence. End with the official route for complaints when support fails you.
 
-### 764. Invoice Fraud: Calm Steps For Housing-Society Volunteers
+## 764. Wedding Planning Shared Spreadsheet Privacy (paid)
 
-Invoice Fraud safety matters for housing-society volunteers in the society office. Build a tips sheet to verify supplier payment changes before paying: confirm bank-detail changes through known numbers; pause when invoice urgency suddenly increases, at zero cost. Remember: copied letterheads make fake invoices look routine.
+Draft clear steps for sharing wedding planning spreadsheets safely. Describe limiting guest phone numbers visible to vendors, separating budget sheets from guest lists and revoking vendor access after celebrations end with everyday examples. Finish with a tidy folder structure for the related documents.
 
-### 765. Restaurant Billing Staff And Staff Access And Offboarding Safety
+## 765. Baby Shower Registry Address Privacy (paid)
 
-When worries about staff access and offboarding grow in the lunch rush, restaurant billing staff need trusted steps. Draft a plain-English guide to give staff only access their roles need: first create separate logins for every person, then remove access the day someone leaves, for first-time users. End here: shared logins hide who changed what.
+Draft a short script and checklist for creating baby registries without address exposure. Work through using platform fulfilment instead of home addresses, then limiting registry visibility to invited guests, and finally removing registry links after the event. End by marking which steps need the account holder personally present.
 
-### 766. Customer Data Handling Habits For Coaching-Centre Students
+## 766. School Admission Document Upload Safety (paid)
 
-Coaching-centre students face risks from customer data handling sharing notes online. Prepare a tips sheet to guard customer details in daily business, with time to limit customer lists to staff who need them and practice to avoid sending full lists through personal chats, with private details invented. Mention that customer trust is part of business value.
+Create a calm action plan for uploading documents for school admissions. Deal with using official school portals instead of agent emails, masking unrelated details on income certificates and tracking application numbers without sharing passwords one at a time. Close with how long each record should be kept, and why.
 
-### 767. Website Admin Accounts Safety For Family Sharing A Tablet
+## 767. Parent Teacher Meeting Recording Consent (paid)
 
-Blunting website admin accounts fits routines for family members around one shared tablet. Design a plain-English guide to protect business websites from takeover around chances to update site software and plugins promptly and remove unused admin accounts and plugins, for [group size] people. Note that abandoned plugins become open doors.
+Build a plain-English guide for recording parent teacher meetings appropriately. Deal with asking teacher consent before recording discussions, storing recordings for family reference only and deleting recordings after concerns resolve one at a time. Close with a two-minute monthly check that keeps this habit alive.
 
-### 768. Domain And Hosting Accounts: Calm Steps For New Smartphone Users
+## 768. Tuition Teacher Background Verification Online (paid)
 
-Small habits against domain and hosting accounts help new smartphone users in month one online. Turn them into a tips sheet to secure domains and hosting logins: they lock domains against unauthorised transfers, then they protect registrar accounts with second factor, with no new tools to buy. Remember: losing a domain can silence a business online.
+Build a short safety routine for verifying home tuition teachers found online. List checking references from other parents directly, agreeing fees and schedules in writing and keeping early classes in shared family spaces as must-do items. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 769. Small-Office Teams And Billing Computers Safety
+## 769. Elderly Parent Smartphone Simplification Setup (paid)
 
-Billing Computers confusion leaves small-office teams unsure with shared computers. Clear it with a plain-English guide to protect shop billing computers daily: how to separate billing work from casual browsing, when to back up accounts data away from the counter, at zero cost. Plainly: one infected counter machine can stop billing.
+Draft ordered steps for simplifying a smartphone for an elderly parent. Go through enlarging text and removing confusing apps; next, pinning essential contacts on the home screen; last, enabling automatic updates and backups quietly. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 770. Seller Account Protection Habits For Video Creators
+## 770. Senior Citizen Property Fraud Prevention (paid)
 
-Safer choices around seller account protection begin posting daily for video creators. Compare options in a tips sheet to protect marketplace seller accounts: chances to review payout bank details after every alert versus distrust support chats asking for codes, for first-time users. Flag this: payout changes deserve slow verification.
+Draft a short script and checklist for protecting senior citizens from property fraud. Cover verifying visitors claiming to survey land, refusing thumb impressions on unexplained documents and involving family lawyers before property transfers. Add a final self-test of five questions with honest answers.
 
-### 771. WhatsApp Business Safety For Donation Volunteers
+## 771. Reverse Mortgage Offer Evaluation for Seniors (paid)
 
-Donation volunteers deserve confidence with WhatsApp business collecting locally. Coach them to secure business WhatsApp numbers using a plain-English guide: first limit linked devices to trusted staff computers, next review catalogue and payment links regularly, with private details invented. Remind them: customers trust messages from hijacked numbers.
+Prepare a step-by-step summary for evaluating reverse mortgage offers for seniors. List understanding interest accumulation against home value, seeking independent legal advice before signing and discussing inheritance implications with family openly as must-do items. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 772. Backup Restore Drills Habits For Parents At Home
+## 772. Annuity Mis-Selling to Retirees (paid)
 
-Helping my parents handle backup restore drills at home starts with listening. Offer a tips sheet to prove backups actually restore: how to restore sample files on a spare device and note how long recovery really takes, for [group size] people. Mention that untested backups are only hopeful copies.
+Draft clear steps for recognising annuity mis-selling to retirees. Explain comparing payout rates across insurers directly first, followed by understanding surrender charges during early years and refusing agents rushing decisions before deadlines. End by marking which steps need the account holder personally present.
 
-### 773. Malware Warning Signs Safety For College Students
+## 773. Health Insurance Claim Denial Appeal Process (paid)
 
-College students want malware warning signs explained without jargon in a hostel. Produce a plain-English guide to recognise possible malware without panic in everyday words: note new pop-ups, battery drain and redirects; use built-in protection scans from official settings, with no new tools to buy. Reminder: random cleaner apps can worsen problems.
+Write a no-jargon explanation for appealing health insurance claim denials. Take reading denial reasons against policy exclusions carefully, gathering treating doctor clarifications in writing and escalating through insurer grievance and ombudsman routes in a sensible sequence. Finish by naming the warning sign that means stop and seek help.
 
-### 774. Suspicious Login Response: Calm Steps For Small Shop Owners
+## 774. Cashless Hospitalisation Pre-Authorisation Delays (paid)
 
-Suspicious Login Response safety matters for small shop owners at billing counters. Build a tips sheet to respond to unknown login alerts calmly: change passwords from a clean trusted device; revoke sessions after changing credentials, at zero cost. Remember: alert messages themselves can be fake.
+Write a no-jargon explanation for handling cashless treatment authorisation delays. Work through submitting documents through hospital insurance desks, then tracking claim numbers with the TPA directly, and finally keeping copies of every form submitted. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 775. Remote Workers And Data Breach Notices Safety
+## 775. Medical Report Sharing With Insurers (paid)
 
-When worries about data breach notices grow on home Wi-Fi, remote workers need trusted steps. Draft a plain-English guide to act sensibly after breach notifications: first change reused passwords on affected accounts first, then watch for phishing using breach details, for first-time users. End here: breach emails can also be imitated.
+Prepare a careful review for sharing medical reports with insurers cautiously. Deal with sending only reports relevant to the claim, using insurer portals instead of personal emails and asking retention periods for health data one at a time. End by marking which steps need the account holder personally present.
 
-### 776. Protecting Family Sharing A Tablet: SMS Scams Basics
+## 776. Prescription Medicine Delivery App Privacy (paid)
 
-Monthly checks on SMS scams suit family members around one shared tablet. Plan a pocket checklist to judge bank-style text messages safely with triggers to distrust links inside urgent texts and check balances inside official banking apps, in one weekend sitting. Note that sender names can be imitated.
+Build a plain-English guide for ordering prescription medicines through delivery apps. Take uploading prescriptions only to licensed pharmacies, reviewing order history visibility on shared phones and refusing substitutes offered without pharmacist consultation in a sensible sequence. Add a final self-test of five questions with honest answers.
 
-### 777. Help New Smartphone Users Handle WhatsApp Forwards
+## 777. Lab Test Home Collection Identity Verification (paid)
 
-Busy days make WhatsApp forwards harder for new smartphone users in month one online. Give them a risk analysis to slow down before forwarding alarming messages for real life: search exact phrases for official confirmation, then check dates on old viral warnings, with only a phone. Stress that forwards often lose their original context.
+Draft ordered steps for verifying phlebotomists visiting for home collection. Include matching identity cards with booking confirmations; also checking sample labelling in front of patients; and receiving reports through verified channels only. End by marking which steps need the account holder personally present.
 
-### 778. Practical Courier Parcel Scams Guidance For Small-Office Teams
+## 778. Vaccination Certificate Download and Correction (paid)
 
-Confidence around courier parcel scams grows when small-office teams practise with shared computers. Set a pocket checklist to handle parcel delivery messages safely with drills to track parcels only on official courier sites and refuse small fees through message links, at a calm pace. Remember: fake tracking pages harvest card details.
+Build a decision guide for downloading and correcting vaccination certificates. Cover using official health portals for certificates, correcting name mismatches through authorised centres and refusing agents charging for free corrections. Close by noting which details must never be shared with strangers.
 
-### 779. Everyday Electricity Bill Scams Confidence For Video Creators
+## 779. Health Locker and ABHA Account Controls (paid)
 
-Helping video creators handle electricity bill scams posting daily starts with listening. Offer a risk analysis to verify power-bill threats without panic: how to check dues through official utility channels and distrust personal numbers sending disconnection warnings, with Indian examples. Mention that urgency pushes people past simple checks.
+Build a plain-English guide for managing ABHA health account sharing. Deal with linking records only from trusted providers, granting time-limited consent for record access and reviewing consent logs for unknown requests one at a time. Close with how long each record should be kept, and why.
 
-### 780. Protecting Donation Volunteers: KYC Update Scams Basics
+## 780. Sleep Clinic Study Data and Device Returns (paid)
 
-Donation volunteers want KYC update scams explained without jargon collecting locally. Produce a pocket checklist to respond to KYC warnings through official routes in everyday words: use bank channels already known and trusted; refuse document uploads through message links, in large print. Reminder: copied bank logos prove nothing.
+Write calm, usable notes for undergoing an overnight sleep clinic study. Take asking how sleep recordings are stored and shared, returning loaned monitoring devices with receipts and obtaining reports in formats other doctors can read in a sensible sequence. Add what to do in the first hour if something still goes wrong.
 
-### 781. Everyday SIM Swap Warnings Confidence For Parents At Home
+## 781. Dietitian Meal Plan Subscription Traps (paid)
 
-Handling SIM swap warnings calmly is learnable for my parents at home. Shape a risk analysis to notice signs a SIM may be hijacked: act quickly when signal vanishes unexpectedly, then protect carrier accounts with extra verification, in one weekend sitting. Close with this: losing mobile signal can block recovery codes.
+Write short handbook notes for subscribing to dietitian meal plans cautiously. List checking cancellation terms before annual plans, verifying qualifications of consulting dietitians and refusing plans promising rapid unsafe weight loss as must-do items. Close with how to review this again after any big life change.
 
-### 782. Protecting College Students: Job Offer Scams Basics
+## 782. Yoga Teacher Online Class Recording Rights (paid)
 
-Nobody taught college students about job offer scams, yet risks arrive in a hostel. Teach them to spot fake job offers early through a pocket checklist: refuse fees for interviews or training kits; verify companies through official websites independently, with only a phone. Final line: easy money offers often target job seekers.
+Draft clear steps for protecting recordings of online yoga classes. Set out watermarking class videos shared with students, limiting download options on streaming platforms and agreeing student recording rules before sessions as separate checks. End by separating safe shortcuts from risky ones people often take.
 
-### 783. Help Small Shop Owners Handle Loan App Traps
+## 783. Physiotherapy Exercise App Data Sharing (paid)
 
-After a loan app traps scare, small shop owners at billing counters want steadier habits. Make a risk analysis to avoid predatory instant-loan apps: immediately check lender identity before granting contacts access, later refuse apps demanding photo gallery access, at a calm pace. Reassure them: borrowed money should never cost privacy and dignity.
+Write a practical guide for sharing exercise data from physiotherapy apps. Set out granting therapist access only during treatment, reviewing pain diary entries before sharing and removing clinic access after recovery completes as separate checks. End by separating safe shortcuts from risky ones people often take.
 
-### 784. Practical Investment Tip Scams Guidance For Remote Workers
+## 784. Mental Health Crisis Helpline Verification (paid)
 
-For remote workers on home Wi-Fi, investment tip scams can feel urgent. Slow it down with a pocket checklist to question too-good investment pitches: verify advisers through official regulator listings; refuse tips arriving through chat groups, with Indian examples. Note that screenshots of profits can be fabricated.
+Prepare a careful review for verifying mental health crisis helplines. Take using numbers published by health authorities, saving trusted contacts before crises occur and refusing paid counsellors found through random advertisements in a sensible sequence. End by marking which steps need the account holder personally present.
 
-### 785. Everyday Crypto Giveaway Scams Confidence For Frequent Travellers
+## 785. Sleep Tracking Employer Wellness Programme Risks (paid)
 
-Lessons on crypto giveaway scams for frequent travellers on trips should feel friendly. Write a risk analysis to ignore celebrity crypto giveaway bait with room to refuse sending coins to receive more and time to verify announcements on official project channels, in large print. Warning: giveaway pages often copy real branding.
+Write practical tips for joining employer wellness programmes with trackers. Set out understanding aggregate versus individual data visibility, refusing penalties tied to sleep scores and separating personal devices from employer dashboards as separate checks. Add the exact words to use when refusing a suspicious request.
 
-### 786. Protecting Parents Of Teenagers: Charity Donation Scams Basics
+## 786. Travel Insurance Claim Documentation Abroad (paid)
 
-Monthly checks on charity donation scams suit parents of teenagers at home evenings. Plan a pocket checklist to donate after disasters without feeding impostors with triggers to reach charities through addresses already known and check receiver names before UPI payment, in one weekend sitting. Note that emotional photos can be copied from elsewhere.
+Write short handbook notes for documenting travel insurance claims while abroad. Set out photographing receipts and medical reports promptly, obtaining police reports for stolen belongings and notifying insurers within policy timelines stated as separate checks. End with the records worth keeping and the ones safe to delete.
 
-### 787. Help Freelancers Handle Tax Refund Scams
+## 787. Passport Lost Abroad Emergency Certificate (paid)
 
-Busy days make tax refund scams harder for freelancers in a spare room. Give them a risk analysis to handle refund messages through official tax channels for real life: distrust refund links in texts and emails, then keep PAN details away from unknown callers, with only a phone. Stress that refunds never need secret codes.
+Prepare a step-by-step summary for handling a lost passport while travelling abroad. Explain reporting loss to local police promptly first, followed by contacting the nearest Indian mission for guidance and keeping digital copies separate from originals. End with the records worth keeping and the ones safe to delete.
 
-### 788. Practical Travel Booking Scams Guidance For Clinic Front-Desk Staff
+## 788. Wallet Stolen Abroad Card Blocking Sequence (paid)
 
-Confidence around travel booking scams grows when clinic front-desk staff practise during patient hours. Set a pocket checklist to book trips without fake agent traps with drills to verify hotel details through official property channels and refuse full payment to personal accounts, at a calm pace. Remember: copied hotel photos make fake listings look real.
+Prepare a step-by-step summary for responding to a stolen wallet abroad. Include blocking cards through banking apps immediately; also listing documents lost for replacement applications; and keeping emergency cash separate from main wallet. End with what to save as proof and where to keep it safely.
 
-### 789. Everyday Rental Deposit Scams Confidence For School Teachers
+## 789. Hostel Locker and Dormitory Valuables Safety (paid)
 
-Helping school teachers handle rental deposit scams between classes starts with listening. Offer a risk analysis to rent homes without deposit fraud: how to visit properties or verify owners carefully and refuse token payments under time pressure, with Indian examples. Mention that attractive rents can hide copied listings.
+Draft clear steps for protecting valuables in hostel dormitories. Show using personal padlocks on assigned lockers, keeping passports in money belts while sleeping and photographing locker contents before day trips in that order. End by separating safe shortcuts from risky ones people often take.
 
-### 790. Protecting Online Sellers: Matrimonial Profile Scams Basics
+## 790. Airbnb Abroad Address and Host Verification (paid)
 
-Online sellers want matrimonial profile scams explained without jargon handling daily orders. Produce a pocket checklist to spot money traps in matrimonial chats in everyday words: delay financial help until identities are verified; watch for emergencies arriving too quickly, in large print. Reminder: affection can be scripted by impostors.
+Make a careful checklist for verifying overseas rental addresses before arrival. Cover confirming check-in instructions inside the platform, researching neighbourhood safety through independent sources and sharing itinerary with family back home. Finish by naming the warning sign that means stop and seek help.
 
-### 791. Help Job Seekers Handle Scholarship And Exam Scams
+## 791. Foreign SIM and Airport Connectivity Scams (paid)
 
-Scholarship And Exam Scams safety matters for job seekers applying by phone. Build a risk analysis to verify scholarship and exam offers safely: use official institution websites for applications; refuse fees sent to personal accounts, in one weekend sitting. Remember: fake deadlines push students into quick payments.
+Make a one-page checklist for buying connectivity at foreign airports safely. Include comparing official carrier counters against resellers; also testing data activation before leaving the airport; and refusing SIM registration using another person identity. End by marking which steps need the account holder personally present.
 
-### 792. Practical Cyber Fraud Reporting Guidance For Elderly Neighbours
+## 792. International Roaming Bill Shock Prevention (paid)
 
-When worries about cyber fraud reporting grow living alone, elderly neighbours need trusted steps. Draft a pocket checklist to report cyber fraud through official Indian channels: first call 1930 promptly after money loss, then file on the official cybercrime portal, with only a phone. End here: screenshots and transaction references strengthen reports.
+Prepare careful steps for preventing roaming bill shock on foreign trips. Deal with checking pack activation confirmations before departure, disabling automatic app updates on mobile data and setting data usage alerts inside phone settings one at a time. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 793. Everyday Deepfake Video Calls Confidence For Housing-Society Volunteers
+## 793. Forex Cash Declaration and Customs Rules (paid)
 
-Housing-society volunteers face risks from deepfake video calls in the society office. Prepare a risk analysis to verify surprising video calls from bosses or relatives, with time to ask questions only the real person knows and practice to confirm payment requests through another channel, at a calm pace. Mention that seeing a face is no longer proof.
+Write short handbook notes for carrying foreign currency across borders lawfully. Set out checking declaration thresholds for cash carried, keeping exchange receipts for large amounts and refusing strangers asking to carry packages or cash as separate checks. Finish with a tidy folder structure for the related documents.
 
-### 794. Protecting Restaurant Billing Staff: Romance Scams Basics
+## 794. Duty Free Shopping Receipt and Allowance Checks (paid)
 
-Blunting romance scams fits routines for restaurant billing staff in the lunch rush. Design a pocket checklist to notice money requests inside online relationships around chances to keep financial boundaries with people never met and tell a trusted friend about escalating requests, with Indian examples. Note that secrecy requests protect the impostor.
+Draft a short script and checklist for shopping duty free within allowance rules. Cover checking customs allowances for returning travellers, keeping receipts until baggage clears customs and refusing to carry duty free bags for strangers. Finish with questions to ask the provider when answers stay unclear.
 
-### 795. Help Coaching-Centre Students Handle Browser Extensions
+## 795. Airport Porter and Taxi Tout Scams (paid)
 
-Small habits against browser extensions help coaching-centre students sharing notes online. Turn them into a risk analysis to keep browser add-ons trustworthy: they remove extensions nobody remembers installing, then they limit extensions that read every page, in large print. Remember: useful tools can change owners and behaviour.
+Make a one-page checklist for avoiding porter and taxi touts at airports. Set out using prepaid taxi counters with printed receipts, agreeing porter charges before handing luggage and keeping valuables in hand baggage always as separate checks. Close with how to review this again after any big life change.
 
-### 796. Practical Download Sources Guidance For Family Sharing A Tablet
+## 796. Railway Station Coolie and Cloak Room Safety (paid)
 
-Download Sources confusion leaves family members unsure around one shared tablet. Clear it with a pocket checklist to choose safe places to download software: how to prefer official maker or app-store listings, when to distrust unofficial free-copy download pages, in one weekend sitting. Plainly: free copies can carry hidden malware.
+Create a simple review routine for using railway cloak rooms and porters safely. Show verifying cloak room receipts and sealing luggage, agreeing porter rates before loading bags and never leaving documents inside deposited luggage in that order. End by separating safe shortcuts from risky ones people often take.
 
-### 797. Everyday Email Attachments Confidence For New Smartphone Users
+## 797. Bus Travel Luggage and Ticket Verification (paid)
 
-Safer choices around email attachments begin in month one online for new smartphone users. Compare options in a risk analysis to open attachments without inviting malware: chances to confirm unexpected invoices through another channel versus distrust documents demanding macros be enabled, with only a phone. Flag this: familiar sender names can be spoofed.
+Build a plain-English guide for travelling by intercity bus without luggage loss. Work through tagging bags with contact details inside covers, then verifying operator boarding points through official apps, and finally keeping valuables in cabin bags overhead. End with what to save as proof and where to keep it safely.
 
-### 798. Protecting Small-Office Teams: USB Drives Basics
+## 798. Ferry and Boat Ride Life Jacket Checks (paid)
 
-Small-office teams deserve confidence with USB drives with shared computers. Coach them to handle found or shared USB drives safely using a pocket checklist: first scan shared drives with updated protection, next keep personal backups away from unknown computers, at a calm pace. Remind them: a free drive can carry harmful files.
+Create a clear checklist for checking safety on ferry and boat rides. Describe insisting on life jackets for all passengers, verifying operator licences at jetties and refusing overloaded boats during festival rush with everyday examples. Close by noting which details must never be shared with strangers.
 
-### 799. Help Video Creators Handle Public Charging Ports
+## 799. Mountain Road Travel Weather Alert Sources (paid)
 
-Public Charging Ports myths leave video creators exposed posting daily. Bust the biggest in a risk analysis to charge phones safely while travelling: prefer personal chargers and power banks; choose charge-only options when prompts appear, with Indian examples. Finish here: unknown ports deserve caution like unknown networks.
+Make a one-page checklist for checking mountain road conditions before travel. Cover using official meteorological and highway updates, informing family of route and expected arrival and carrying offline maps for no-signal stretches. Add what to do in the first hour if something still goes wrong.
 
-### 800. Practical Bluetooth And Nearby Sharing Guidance For Donation Volunteers
+## 800. Desert Safari Operator and Vehicle Safety (paid)
 
-Donation volunteers asked for help with Bluetooth and nearby sharing collecting locally. Respond with a pocket checklist to control wireless sharing around strangers: they turn off discoverability when not needed before they decline unexpected pairing or file requests, in large print. Add that convenience settings can stay open too long.
+Prepare a step-by-step summary for booking desert safaris with safe operators. Work through verifying vehicle fitness and driver experience, then confirming emergency communication arrangements in remote areas, and finally agreeing total charges before departure. End by separating safe shortcuts from risky ones people often take.
 
-### 801. Help Parents At Home Handle Smart Cameras And TVs
+## 801. Backwater Houseboat Safety Equipment Checks (paid)
 
-Smart Cameras And TVs safety matters for my parents at home. Build a risk analysis to protect connected cameras and televisions: change default device account passwords; review who can view camera feeds, in one weekend sitting. Remember: indoor devices deserve account-level care.
+Create a clear checklist for checking houseboat safety before boarding. Walk through verifying life jackets and fire extinguishers onboard, confirming crew licences and overnight mooring spots and understanding kitchen hygiene arrangements for meals without skipping checks. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 802. Practical Guest Wi-Fi Separation Guidance For College Students
+## 802. Pilgrimage Crowd Safety and Mobile Connectivity (paid)
 
-When worries about guest Wi-Fi separation grow in a hostel, college students need trusted steps. Draft a pocket checklist to separate visitors from home devices: first enable guest networks for visitors and gadgets, then keep router settings away from guests, with only a phone. End here: shared passwords spread beyond intended guests.
+Build a plain-English guide for preparing phones for crowded pilgrimage routes. Describe downloading offline maps and emergency numbers, agreeing family meeting points if separated and carrying power banks in accessible pockets with everyday examples. Close with how to review this again after any big life change.
 
-### 803. Everyday VPN Choices Confidence For Small Shop Owners
+## 803. Festival Crowd Pickpocket Prevention Habits (paid)
 
-Small shop owners face risks from VPN choices at billing counters. Prepare a risk analysis to decide when a VPN actually helps, with time to compare privacy claims against real needs and practice to avoid free VPNs with unclear business models, at a calm pace. Mention that a VPN shifts trust rather than removing it.
+Draft a short script and checklist for protecting belongings in festival crowds. Set out keeping phones in front pockets with zips closed, splitting cash across family members and avoiding displaying jewellery and expensive watches as separate checks. Finish with questions to ask the provider when answers stay unclear.
 
-### 804. Protecting Remote Workers: Passkeys Basics
+## 804. Wedding Venue Valuables Custody Planning (paid)
 
-Blunting passkeys fits routines for remote workers on home Wi-Fi. Design a pocket checklist to move suitable accounts to passkey sign-in around chances to test passkeys on a second device and keep recovery options until sign-in works everywhere, with Indian examples. Note that deleting old methods too early causes lockouts.
+Prepare a careful review for planning custody of valuables at weddings. Work through assigning one trusted person for jewellery boxes, then using venue safes with documented handovers, and finally photographing gift envelopes received during ceremonies. End with the records worth keeping and the ones safe to delete.
 
-### 805. Help Frequent Travellers Handle Recovery Codes
+## 805. Housewarming Guest Photo and Address Sharing (paid)
 
-Small habits against recovery codes help frequent travellers on trips. Turn them into a risk analysis to store backup codes for locked-out days: they keep printed codes away from devices, then they regenerate codes after sharing or losing them, in large print. Remember: screenshots in cloud albums are weak storage.
+Prepare a plain-language plan for sharing housewarming invitations without address leaks. List sending location pins only to invited guests, avoiding public posts announcing new home address and removing invitation links after the event as must-do items. End with the records worth keeping and the ones safe to delete.
 
-### 806. Practical Login Alerts And Sessions Guidance For Parents Of Teenagers
+## 806. New Baby Hospital Visitor Photo Boundaries (paid)
 
-Login Alerts And Sessions confusion leaves parents of teenagers unsure at home evenings. Clear it with a pocket checklist to review active sessions and login alerts: how to sign out devices nobody recognises, when to check alert settings on email and banking, in one weekend sitting. Plainly: old sessions can outlive password changes.
+Draft a short script and checklist for setting photo boundaries for newborn hospital visits. Go through asking visitors to avoid flash photography; next, limiting social posts until parents announce; last, keeping hospital room details off public posts. Finish with questions to ask the provider when answers stay unclear.
 
-### 807. Everyday Third-Party App Access Confidence For Freelancers
+## 807. Child Modelling Agency Scam Recognition (paid)
 
-Safer choices around third-party app access begin in a spare room for freelancers. Compare options in a risk analysis to prune apps connected to main accounts: chances to revoke access for services no longer used versus review what data each connection can see, with only a phone. Flag this: forgotten connections keep quiet access.
+Create a clear checklist for recognising child modelling agency scams. Take refusing registration fees for portfolio shoots, verifying agency clients through independent sources and keeping parents present during all shoots in a sensible sequence. End with the official route for complaints when support fails you.
 
-### 808. Protecting Clinic Front-Desk Staff: Old Account Closure Basics
+## 808. Teen Part-Time Job Offer Verification (paid)
 
-Clinic front-desk staff deserve confidence with old account closure during patient hours. Coach them to close forgotten accounts safely using a pocket checklist: first search inboxes for old signup messages, next download needed records before closing accounts, at a calm pace. Remind them: dormant accounts still hold personal data.
+Prepare a plain-language plan for verifying part-time job offers for teenagers. Explain checking employer identity and workplace address first, followed by refusing jobs requiring upfront kit purchases and informing parents about shift timings and locations. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 809. Help School Teachers Handle Cloud Drive Sharing
+## 809. Student Internship Stipend Payment Scams (paid)
 
-Cloud Drive Sharing myths leave school teachers exposed between classes. Bust the biggest in a risk analysis to share files without exposing whole folders: set view-only access for sensitive documents; expire links after the need ends, with Indian examples. Finish here: anyone-with-link settings travel further than intended.
+Draft clear steps for verifying internship stipend payment processes. Deal with confirming offer letters through company domains, refusing fees for internship confirmation letters and keeping work samples portable after internships one at a time. Finish with a tidy folder structure for the related documents.
 
-### 810. Practical Document Sharing Guidance For Online Sellers
+## 810. Scholarship Essay Writing Service Risks (paid)
 
-Online sellers asked for help with document sharing handling daily orders. Respond with a pocket checklist to share identity documents with less exposure: they mask copies where official guidance allows before they send documents through channels already verified, in large print. Add that full document images can be reused by impostors.
+Build a decision guide for avoiding scholarship essay writing services. Work through understanding academic integrity consequences of ghostwriting, then seeking legitimate mentoring instead of purchased essays, and finally verifying scholarship deadlines on official portals. Finish with a tidy folder structure for the related documents.
 
-### 811. Everyday Photo Location Metadata Confidence For Job Seekers
+## 811. Study Abroad Loan and Visa Document Fraud (paid)
 
-Photo Location Metadata choices affect money and peace of mind for job seekers applying by phone. Guide them to share photos without revealing home locations in a risk analysis: remove location data before public posting; check camera location settings monthly, in one weekend sitting. Highlight: holiday photos can reveal empty homes.
+Build a short safety routine for preparing study abroad documents honestly. Cover refusing agents offering fabricated bank statements, verifying university offers through official portals and understanding visa refusal consequences of false documents. Close by noting which details must never be shared with strangers.
 
-### 812. Protecting Elderly Neighbours: Location Sharing Controls Basics
+## 812. Work Permit Abroad Agent Verification (paid)
 
-Location Sharing Controls examples reach elderly neighbours living alone in real life monthly. Use them in a pocket checklist to share live location only with clear limits: set time limits for family location sharing, then review apps holding always-on location, with only a phone. Warn that convenience can become quiet surveillance.
+Write short handbook notes for verifying overseas work permit agents. List checking recruiter registration with government authorities, refusing payments for promised job placements and verifying employer existence through independent channels as must-do items. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 813. Help Housing-Society Volunteers Handle Video Call Privacy
+## 813. Au Pair and Nanny Placement Abroad Scams (paid)
 
-Steady practice with video call privacy protects housing-society volunteers in the society office. Arrange a risk analysis to run video calls without leaking private details around moments to check backgrounds for documents and screens and use waiting rooms for public meeting links, at a calm pace. Warning: meeting links can travel beyond invitees.
+Write a practical guide for evaluating au pair placements abroad safely. Show verifying host family identity through video calls, understanding visa categories for domestic work and keeping passport custody with the traveller always in that order. Close with a two-minute monthly check that keeps this habit alive.
 
-### 814. Practical Invoice Fraud Guidance For Restaurant Billing Staff
+## 814. Cruise Ship Job Offer Scams (paid)
 
-Protecting restaurant billing staff in the lunch rush against invoice fraud starts with calm habits. Create a pocket checklist to verify supplier payment changes before paying: confirm bank-detail changes through known numbers; pause when invoice urgency suddenly increases, with Indian examples. Note that copied letterheads make fake invoices look routine.
+Create a simple review routine for recognising cruise ship job offer scams. Work through verifying recruiters through cruise line career pages, then refusing fees for medical and training kits upfront, and finally checking contract terms before resigning current jobs. End with what to save as proof and where to keep it safely.
 
-### 815. Everyday Staff Access And Offboarding Confidence For Coaching-Centre Students
+## 815. Airline Cabin Crew Training Institute Claims (paid)
 
-Questions about staff access and offboarding keep coming from coaching-centre students sharing notes online. Answer with a risk analysis to give staff only access their roles need, by urgency: create separate logins for every person; remove access the day someone leaves, in large print. Warn that shared logins hide who changed what.
+Write a simple explanation for evaluating cabin crew training institute claims. Cover verifying airline placement records independently, understanding airlines recruit directly through portals and refusing institutes promising airline jobs for fees. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 816. Protecting Family Sharing A Tablet: Customer Data Handling Basics
+## 816. Pilot Training School Fee and Licence Checks (paid)
 
-Handling customer data handling calmly is learnable for family members around one shared tablet. Shape a pocket checklist to guard customer details in daily business: limit customer lists to staff who need them, then avoid sending full lists through personal chats, in one weekend sitting. Close with this: customer trust is part of business value.
+Prepare a plain-language plan for choosing pilot training schools cautiously. Work through verifying regulator approval of training organisations, then understanding total flying hour costs upfront, and finally checking aircraft maintenance and instructor credentials. Close with a two-minute monthly check that keeps this habit alive.
 
-### 817. Help New Smartphone Users Handle Website Admin Accounts
+## 817. Merchant Navy Training Institute Verification (paid)
 
-Nobody taught new smartphone users about website admin accounts, yet risks arrive in month one online. Teach them to protect business websites from takeover through a risk analysis: update site software and plugins promptly; remove unused admin accounts and plugins, with only a phone. Final line: abandoned plugins become open doors.
+Create a calm action plan for verifying merchant navy training institutes. Explain checking directorate approval for courses offered first, followed by confirming sea-time placement arrangements in writing and refusing agents promising ship jobs without training. End with the official route for complaints when support fails you.
 
-### 818. Practical Domain And Hosting Accounts Guidance For Small-Office Teams
+## 818. SIP Mandate Amount Change Verification (paid)
 
-After a domain and hosting accounts scare, small-office teams with shared computers want steadier habits. Make a pocket checklist to secure domains and hosting logins: immediately lock domains against unauthorised transfers, later protect registrar accounts with second factor, at a calm pace. Reassure them: losing a domain can silence a business online.
+Draft ordered steps for changing SIP mandate amounts safely. Walk through confirming changes inside the fund house portal, checking bank mandate limits cover revised amounts and reviewing next debit dates after modifications without skipping checks. Add what to do in the first hour if something still goes wrong.
 
-### 819. Everyday Billing Computers Confidence For Video Creators
+## 819. Mutual Fund Folio Nominee and Bank Updates (paid)
 
-For video creators posting daily, billing computers can feel urgent. Slow it down with a risk analysis to protect shop billing computers daily: separate billing work from casual browsing; back up accounts data away from the counter, with Indian examples. Note that one infected counter machine can stop billing.
+Write short handbook notes for updating mutual fund folio details securely. Explain verifying bank account changes through penny-drop checks first, followed by adding nominees across every folio held and reviewing consolidated account statements quarterly. Close with how long each record should be kept, and why.
 
-### 820. Protecting Donation Volunteers: Seller Account Protection Basics
+## 820. Demat Account Pledge and Margin Risks (paid)
 
-Lessons on seller account protection for donation volunteers collecting locally should feel friendly. Write a pocket checklist to protect marketplace seller accounts with room to review payout bank details after every alert and time to distrust support chats asking for codes, in large print. Warning: payout changes deserve slow verification.
+Write a practical guide for understanding pledge risks in demat accounts. Describe reading margin shortfall liquidation terms carefully, pledging only securities intended for trading and revoking pledges after positions close fully with everyday examples. End with the official route for complaints when support fails you.
 
-### 821. Everyday WhatsApp Business Confidence For Parents At Home
+## 821. Stock Tips Telegram Paid Group Traps (paid)
 
-WhatsApp Business choices affect money and peace of mind for my parents at home. Guide them to secure business WhatsApp numbers in a risk analysis: limit linked devices to trusted staff computers; review catalogue and payment links regularly, in one weekend sitting. Highlight: customers trust messages from hijacked numbers.
+Build a short safety routine for evaluating paid stock tip groups critically. Describe doubting screenshots of profits without losses, checking adviser registration with the regulator and refusing groups demanding demat login access with everyday examples. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 822. Protecting College Students: Backup Restore Drills Basics
+## 822. IPO Application ASBA and UPI Mandate Safety (paid)
 
-Backup Restore Drills examples reach college students in a hostel in real life monthly. Use them in a pocket checklist to prove backups actually restore: restore sample files on a spare device, then note how long recovery really takes, with only a phone. Warn that untested backups are only hopeful copies.
+Make a one-page checklist for applying for IPOs through ASBA and UPI mandates. Go through approving mandates only for intended applications; next, checking blocked amounts release after allotment; last, refusing agents applying using personal credentials. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 823. Help Small Shop Owners Handle Malware Warning Signs
+## 823. Rights Issue and Buyback Offer Verification (paid)
 
-Steady practice with malware warning signs protects small shop owners at billing counters. Arrange a risk analysis to recognise possible malware without panic around moments to note new pop-ups, battery drain and redirects and use built-in protection scans from official settings, at a calm pace. Warning: random cleaner apps can worsen problems.
+Prepare a step-by-step summary for verifying rights issue and buyback offers. Deal with checking exchange announcements for offer details, applying through registrar portals listed officially and refusing callers offering promised buyback acceptance one at a time. End with the official route for complaints when support fails you.
 
-### 824. Practical Suspicious Login Response Guidance For Remote Workers
+## 824. Dividend Credit and Unclaimed Dividend Searches (paid)
 
-Protecting remote workers on home Wi-Fi against suspicious login response starts with calm habits. Create a pocket checklist to respond to unknown login alerts calmly: change passwords from a clean trusted device; revoke sessions after changing credentials, with Indian examples. Note that alert messages themselves can be fake.
+Prepare a calm, ordered checklist for tracking dividends and unclaimed amounts. Work through verifying bank details with registrars directly, then searching investor education fund records for old dividends, and finally refusing agents charging recovery percentages upfront. Close with a two-minute monthly check that keeps this habit alive.
 
-### 825. Everyday Data Breach Notices Confidence For Frequent Travellers
+## 825. Share Transfer Physical Certificate Risks (paid)
 
-Questions about data breach notices keep coming from frequent travellers on trips. Answer with a risk analysis to act sensibly after breach notifications, by urgency: change reused passwords on affected accounts first; watch for phishing using breach details, in large print. Warn that breach emails can also be imitated.
+Prepare a step-by-step summary for transferring physical share certificates safely. Walk through verifying signature mismatches before submission, using registrar processes instead of informal buyers and dematerialising holdings to reduce loss risks without skipping checks. Close with a two-minute monthly check that keeps this habit alive.
 
-### 826. SMS Scams Safety For New Smartphone Users
+## 826. Bond Platform Yield Claim Verification (paid)
 
-SMS Scams myths leave new smartphone users exposed in month one online. Bust the biggest in a monthly schedule to judge bank-style text messages safely: distrust links inside urgent texts; check balances inside official banking apps, with a paper backup option. Finish here: sender names can be imitated.
+Build a decision guide for evaluating corporate bond platform claims. Take checking credit ratings and issuer financials, understanding liquidity limits before maturity dates and refusing platforms promising equity-like returns safely in a sensible sequence. Add what to do in the first hour if something still goes wrong.
 
-### 827. WhatsApp Forwards: Calm Steps For Small-Office Teams
+## 827. Invoice Discounting Platform Risks (paid)
 
-Small-office teams asked for help with WhatsApp forwards with shared computers. Respond with a simple action-steps card to slow down before forwarding alarming messages: they search exact phrases for official confirmation before they check dates on old viral warnings, in 15-minute daily steps. Add that forwards often lose their original context.
+Write a structured set of notes for understanding invoice discounting platform risks. Explain verifying buyer payment history behind invoices first, followed by reading recourse clauses when buyers default and diversifying across invoices instead of concentrating. Finish by naming the warning sign that means stop and seek help.
 
-### 828. Video Creators And Courier Parcel Scams Safety
+## 828. P2P Lending Platform Default Risks (paid)
 
-Courier Parcel Scams choices affect money and peace of mind for video creators posting daily. Guide them to handle parcel delivery messages safely in a monthly schedule: track parcels only on official courier sites; refuse small fees through message links, with poor internet access. Highlight: fake tracking pages harvest card details.
+Create a calm action plan for assessing peer-to-peer lending risks honestly. Walk through understanding borrower defaults reduce returns, checking platform registration with the regulator and limiting exposure to money affordable to lose without skipping checks. Close with how long each record should be kept, and why.
 
-### 829. Electricity Bill Scams Habits For Donation Volunteers
+## 829. Digital Gold Platform Custody Questions (paid)
 
-Electricity Bill Scams examples reach donation volunteers collecting locally in real life monthly. Use them in a simple action-steps card to verify power-bill threats without panic: check dues through official utility channels, then distrust personal numbers sending disconnection warnings, in under 20 minutes. Warn that urgency pushes people past simple checks.
+Write a simple explanation for questioning digital gold custody arrangements. Include verifying vaulting partners and audit reports; also understanding GST and spread costs on resale; and preferring regulated alternatives for large holdings. End by separating safe shortcuts from risky ones people often take.
 
-### 830. Parents At Home And KYC Update Scams Safety
+## 830. Gold ETF and Gold Fund Account Safety (paid)
 
-My parents face risks from KYC update scams at home. Prepare a monthly schedule to respond to KYC warnings through official routes, with time to use bank channels already known and trusted and practice to refuse document uploads through message links, in simple English. Mention that copied bank logos prove nothing.
+Build a short safety routine for holding gold through ETFs and funds safely. Show comparing expense ratios across fund houses, verifying demat holdings match broker statements and understanding tracking error during volatile periods in that order. Add what to do in the first hour if something still goes wrong.
 
-### 831. SIM Swap Warnings Habits For College Students
+## 831. Silver ETF and Commodity Fund Volatility (paid)
 
-Blunting SIM swap warnings fits routines for college students in a hostel. Design a simple action-steps card to notice signs a SIM may be hijacked around chances to act quickly when signal vanishes unexpectedly and protect carrier accounts with extra verification, with a paper backup option. Note that losing mobile signal can block recovery codes.
+Create a clear checklist for evaluating silver and commodity funds cautiously. Take understanding industrial demand swings affecting prices, limiting allocation within overall portfolio plans and checking fund liquidity during market stress in a sensible sequence. End with a calm recovery path if the worst has already happened.
 
-### 832. Job Offer Scams Safety For Small Shop Owners
+## 832. REIT and InvIT Distribution Claim Checks (paid)
 
-Small habits against job offer scams help small shop owners at billing counters. Turn them into a monthly schedule to spot fake job offers early: they refuse fees for interviews or training kits, then they verify companies through official websites independently, in 15-minute daily steps. Remember: easy money offers often target job seekers.
+Write a structured set of notes for evaluating REIT and InvIT distribution claims. Work through reading occupancy and asset quality disclosures, then understanding distributions include capital returns sometimes, and finally checking sponsor track records before investing. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 833. Loan App Traps: Calm Steps For Remote Workers
+## 833. Index Fund Direct Plan Expense Checks (paid)
 
-Loan App Traps confusion leaves remote workers unsure on home Wi-Fi. Clear it with a simple action-steps card to avoid predatory instant-loan apps: how to check lender identity before granting contacts access, when to refuse apps demanding photo gallery access, with poor internet access. Plainly: borrowed money should never cost privacy and dignity.
+Write a structured set of notes for choosing direct plans for index funds. Take comparing expense ratios against regular plans, understanding distributor commissions embedded in regular plans and switching plans with tax implications considered in a sensible sequence. Finish with questions to ask the provider when answers stay unclear.
 
-### 834. Frequent Travellers And Investment Tip Scams Safety
+## 834. ELSS Lock-In and Tax Saving Misconceptions (paid)
 
-Safer choices around investment tip scams begin on trips for frequent travellers. Compare options in a monthly schedule to question too-good investment pitches: chances to verify advisers through official regulator listings versus refuse tips arriving through chat groups, in under 20 minutes. Flag this: screenshots of profits can be fabricated.
+Create a clear checklist for understanding ELSS lock-in before tax season. Work through noting each SIP instalment locks separately, then refusing last-minute agent pressure in March, and finally aligning equity exposure with long-term goals. Close with how to review this again after any big life change.
 
-### 835. Crypto Giveaway Scams Habits For Parents Of Teenagers
+## 835. NPS Corporate Tier and Employer Contributions (paid)
 
-Parents of teenagers deserve confidence with crypto giveaway scams at home evenings. Coach them to ignore celebrity crypto giveaway bait using a simple action-steps card: first refuse sending coins to receive more, next verify announcements on official project channels, in simple English. Remind them: giveaway pages often copy real branding.
+Build a plain-English guide for managing corporate NPS contributions through employers. Explain verifying employer credits appear in PRAN statements first, followed by understanding tax treatment of employer contributions and updating nominee details after family changes. Add a final self-test of five questions with honest answers.
 
-### 836. Charity Donation Scams Safety For Freelancers
+## 836. Atal Pension Yojana Contribution Continuity (paid)
 
-Charity Donation Scams myths leave freelancers exposed in a spare room. Bust the biggest in a monthly schedule to donate after disasters without feeding impostors: reach charities through addresses already known; check receiver names before UPI payment, with a paper backup option. Finish here: emotional photos can be copied from elsewhere.
+Create a simple review routine for maintaining Atal Pension Yojana contributions. Show ensuring bank balance covers auto-debits monthly, understanding pension amounts by entry age chosen and updating nominee and spouse details promptly in that order. End with a calm recovery path if the worst has already happened.
 
-### 837. Tax Refund Scams: Calm Steps For Clinic Front-Desk Staff
+## 837. PMJJBY and PMSBY Insurance Renewal Checks (paid)
 
-Clinic front-desk staff asked for help with tax refund scams during patient hours. Respond with a simple action-steps card to handle refund messages through official tax channels: they distrust refund links in texts and emails before they keep PAN details away from unknown callers, in 15-minute daily steps. Add that refunds never need secret codes.
+Write calm, usable notes for renewing government insurance schemes annually. Deal with confirming premium debits from bank accounts each year, verifying nominee details recorded by banks and understanding claim procedures for family members one at a time. End with a calm recovery path if the worst has already happened.
 
-### 838. School Teachers And Travel Booking Scams Safety
+## 838. Term Insurance Medical Disclosure Honesty (paid)
 
-Travel Booking Scams choices affect money and peace of mind for school teachers between classes. Guide them to book trips without fake agent traps in a monthly schedule: verify hotel details through official property channels; refuse full payment to personal accounts, with poor internet access. Highlight: copied hotel photos make fake listings look real.
+Build a decision guide for disclosing medical history for term insurance. Go through declaring smoking and pre-existing conditions truthfully; next, understanding claim rejection risks from non-disclosure; last, keeping proposal forms and medical reports filed. End with the official route for complaints when support fails you.
 
-### 839. Rental Deposit Scams Habits For Online Sellers
+## 839. Health Insurance Waiting Period Understanding (paid)
 
-Rental Deposit Scams examples reach online sellers handling daily orders in real life monthly. Use them in a simple action-steps card to rent homes without deposit fraud: visit properties or verify owners carefully, then refuse token payments under time pressure, in under 20 minutes. Warn that attractive rents can hide copied listings.
+Build a plain-English guide for understanding health insurance waiting periods. Walk through noting pre-existing disease waiting timelines clearly, checking room rent limits before hospitalisation and reviewing network hospitals near home annually without skipping checks. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 840. Matrimonial Profile Scams Safety For Job Seekers
+## 840. Super Top-Up Health Policy Deductible Logic (paid)
 
-Steady practice with matrimonial profile scams protects job seekers applying by phone. Arrange a monthly schedule to spot money traps in matrimonial chats around moments to delay financial help until identities are verified and watch for emergencies arriving too quickly, in simple English. Warning: affection can be scripted by impostors.
+Prepare careful steps for evaluating super top-up health policies. Set out aligning deductible with base policy coverage, checking claim triggers across hospitalisation bills and understanding aggregate versus per-claim deductibles as separate checks. End with the official route for complaints when support fails you.
 
-### 841. Scholarship And Exam Scams: Calm Steps For Elderly Neighbours
+## 841. Critical Illness Policy Definition Traps (paid)
 
-Protecting elderly neighbours living alone against scholarship and exam scams starts with calm habits. Create a simple action-steps card to verify scholarship and exam offers safely: use official institution websites for applications; refuse fees sent to personal accounts, with a paper backup option. Note that fake deadlines push students into quick payments.
+Draft clear steps for reading critical illness policy definitions carefully. Describe checking illness definitions against medical terminology, understanding survival period clauses after diagnosis and comparing lump sum triggers across insurers with everyday examples. Finish with a tidy folder structure for the related documents.
 
-### 842. Housing-Society Volunteers And Cyber Fraud Reporting Safety
+## 842. Personal Accident Policy Coverage Gaps (paid)
 
-Questions about cyber fraud reporting keep coming from housing-society volunteers in the society office. Answer with a monthly schedule to report cyber fraud through official Indian channels, by urgency: call 1930 promptly after money loss; file on the official cybercrime portal, in 15-minute daily steps. Warn that screenshots and transaction references strengthen reports.
+Draft clear steps for reviewing personal accident policy coverage. Show checking disability benefit scales in policy wording, understanding adventure activity exclusions clearly and updating occupation details after job changes in that order. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 843. Deepfake Video Calls Habits For Restaurant Billing Staff
+## 843. Motor Insurance NCB Transfer and Claim History (paid)
 
-Handling deepfake video calls calmly is learnable for restaurant billing staff in the lunch rush. Shape a simple action-steps card to verify surprising video calls from bosses or relatives: ask questions only the real person knows, then confirm payment requests through another channel, with poor internet access. Close with this: seeing a face is no longer proof.
+Build a plain-English guide for protecting no-claim bonus on motor insurance. Describe evaluating small repairs against bonus loss, transferring NCB when selling vehicles properly and verifying claim history statements from insurers with everyday examples. Close with how to review this again after any big life change.
 
-### 844. Romance Scams Safety For Coaching-Centre Students
+## 844. Two-Wheeler Insurance Long-Term Policy Traps (paid)
 
-Nobody taught coaching-centre students about romance scams, yet risks arrive sharing notes online. Teach them to notice money requests inside online relationships through a monthly schedule: keep financial boundaries with people never met; tell a trusted friend about escalating requests, in under 20 minutes. Final line: secrecy requests protect the impostor.
+Make a careful checklist for buying long-term two-wheeler insurance cautiously. Describe checking own-damage versus third-party components, understanding claim processes during multi-year terms and verifying policy issuance on insurer portals with everyday examples. End by separating safe shortcuts from risky ones people often take.
 
-### 845. Browser Extensions: Calm Steps For Family Sharing A Tablet
+## 845. Home Insurance Contents Valuation Records (paid)
 
-After a browser extensions scare, family members around one shared tablet want steadier habits. Make a simple action-steps card to keep browser add-ons trustworthy: immediately remove extensions nobody remembers installing, later limit extensions that read every page, in simple English. Reassure them: useful tools can change owners and behaviour.
+Write short handbook notes for valuing home contents for insurance claims. Include photographing valuables with purchase receipts stored; also updating sums insured after major purchases; and understanding depreciation applied during claims. End by separating safe shortcuts from risky ones people often take.
 
-### 846. New Smartphone Users And Download Sources Safety
+## 846. Shop Insurance Fire and Burglary Coverage (paid)
 
-For new smartphone users in month one online, download sources can feel urgent. Slow it down with a monthly schedule to choose safe places to download software: prefer official maker or app-store listings; distrust unofficial free-copy download pages, with a paper backup option. Note that free copies can carry hidden malware.
+Prepare careful steps for insuring shop stock against fire and burglary. Take verifying stock values declared match inventory, checking burglary clauses requiring forcible entry and maintaining fire extinguisher servicing records in a sensible sequence. Add what to do in the first hour if something still goes wrong.
 
-### 847. Email Attachments Habits For Small-Office Teams
+## 847. Professional Indemnity Insurance for Consultants (paid)
 
-Lessons on email attachments for small-office teams with shared computers should feel friendly. Write a simple action-steps card to open attachments without inviting malware with room to confirm unexpected invoices through another channel and time to distrust documents demanding macros be enabled, in 15-minute daily steps. Warning: familiar sender names can be spoofed.
+Prepare a careful review for evaluating professional indemnity cover for consultants. Set out matching coverage limits to contract values, understanding retroactive dates for past work and declaring services accurately in proposal forms as separate checks. Close with a two-minute monthly check that keeps this habit alive.
 
-### 848. USB Drives Safety For Video Creators
+## 848. Cyber Insurance for Small Businesses (paid)
 
-Monthly checks on USB drives suit video creators posting daily. Plan a monthly schedule to handle found or shared USB drives safely with triggers to scan shared drives with updated protection and keep personal backups away from unknown computers, with poor internet access. Note that a free drive can carry harmful files.
+Write short handbook notes for evaluating cyber insurance for a small business. Describe understanding ransomware and fraud coverage exclusions, checking incident response panel requirements and maintaining security controls insurers expect documented with everyday examples. Finish with a tidy folder structure for the related documents.
 
-### 849. Public Charging Ports: Calm Steps For Donation Volunteers
+## 849. Crop Insurance PMFBY Claim Documentation (paid)
 
-Busy days make public charging ports harder for donation volunteers collecting locally. Give them a simple action-steps card to charge phones safely while travelling for real life: prefer personal chargers and power banks, then choose charge-only options when prompts appear, in under 20 minutes. Stress that unknown ports deserve caution like unknown networks.
+Create a calm action plan for documenting crop insurance claims under PMFBY. Take reporting crop loss within stipulated timelines, photographing damaged fields with location evidence and tracking claim status through official portals in a sensible sequence. Close by noting which details must never be shared with strangers.
 
-### 850. Bluetooth And Nearby Sharing Safety For Parents At Home
+## 850. Livestock Insurance Animal Identification Records (paid)
 
-Steady practice with Bluetooth and nearby sharing protects my parents at home. Arrange a monthly schedule to control wireless sharing around strangers around moments to turn off discoverability when not needed and decline unexpected pairing or file requests, in simple English. Warning: convenience settings can stay open too long.
+Prepare careful steps for insuring livestock with proper identification. Set out tagging animals as policy conditions require, reporting illness and death within timelines and keeping vaccination records for claim support as separate checks. End by separating safe shortcuts from risky ones people often take.
 
-### 851. Smart Cameras And TVs: Calm Steps For College Students
+## 851. Marine Transit Insurance for Goods Shipments (paid)
 
-Protecting college students in a hostel against smart cameras and tvs starts with calm habits. Create a simple action-steps card to protect connected cameras and televisions: change default device account passwords; review who can view camera feeds, with a paper backup option. Note that indoor devices deserve account-level care.
+Build a short safety routine for insuring goods during transit commercially. Cover declaring accurate invoice values for shipments, photographing packaging before dispatch to carriers and reporting damage within carrier claim windows. Close with how long each record should be kept, and why.
 
-### 852. Small Shop Owners And Guest Wi-Fi Separation Safety
+## 852. Travel Insurance Adventure Activity Exclusions (paid)
 
-Questions about guest Wi-Fi separation keep coming from small shop owners at billing counters. Answer with a monthly schedule to separate visitors from home devices, by urgency: enable guest networks for visitors and gadgets; keep router settings away from guests, in 15-minute daily steps. Warn that shared passwords spread beyond intended guests.
+Prepare a careful review for checking travel insurance activity exclusions. Show declaring trekking altitude and water sports honestly, verifying medical evacuation limits for remote regions and carrying policy emergency numbers offline in that order. Finish with questions to ask the provider when answers stay unclear.
 
-### 853. VPN Choices Habits For Remote Workers
+## 853. Student Travel Insurance University Requirements (paid)
 
-Handling VPN choices calmly is learnable for remote workers on home Wi-Fi. Shape a simple action-steps card to decide when a VPN actually helps: compare privacy claims against real needs, then avoid free VPNs with unclear business models, with poor internet access. Close with this: a VPN shifts trust rather than removing it.
+Build a plain-English guide for meeting university insurance requirements abroad. Walk through comparing waiver criteria against cheaper policies, verifying coverage dates match academic terms and keeping claim documentation for campus clinics without skipping checks. Add the exact words to use when refusing a suspicious request.
 
-### 854. Passkeys Safety For Frequent Travellers
+## 854. Loan Against Property Valuation Fraud (paid)
 
-Nobody taught frequent travellers about passkeys, yet risks arrive on trips. Teach them to move suitable accounts to passkey sign-in through a monthly schedule: test passkeys on a second device; keep recovery options until sign-in works everywhere, in under 20 minutes. Final line: deleting old methods too early causes lockouts.
+Make a careful checklist for avoiding valuation fraud in property loans. Walk through verifying valuer identity assigned by lenders, refusing inflated valuations promising higher loans and understanding auction risks after repayment defaults without skipping checks. End with a calm recovery path if the worst has already happened.
 
-### 855. Recovery Codes: Calm Steps For Parents Of Teenagers
+## 855. Loan Against Shares Margin Call Readiness (paid)
 
-After a recovery codes scare, parents of teenagers at home evenings want steadier habits. Make a simple action-steps card to store backup codes for locked-out days: immediately keep printed codes away from devices, later regenerate codes after sharing or losing them, in simple English. Reassure them: screenshots in cloud albums are weak storage.
+Draft ordered steps for preparing for margin calls on share loans. List maintaining buffer collateral beyond minimum requirements, monitoring pledged share prices during volatility and understanding lender sale rights without notice as must-do items. End with the official route for complaints when support fails you.
 
-### 856. Freelancers And Login Alerts And Sessions Safety
+## 856. Education Loan Moratorium Interest Accumulation (paid)
 
-For freelancers in a spare room, login alerts and sessions can feel urgent. Slow it down with a monthly schedule to review active sessions and login alerts: sign out devices nobody recognises; check alert settings on email and banking, with a paper backup option. Note that old sessions can outlive password changes.
+Prepare careful steps for understanding education loan moratorium interest. Include calculating interest accruing during study periods; also considering partial interest payments while studying; and verifying subsidy eligibility through official schemes. Close with how to review this again after any big life change.
 
-### 857. Third-Party App Access Habits For Clinic Front-Desk Staff
+## 857. Home Loan Prepayment and Part-Payment Strategy (paid)
 
-Lessons on third-party app access for clinic front-desk staff during patient hours should feel friendly. Write a simple action-steps card to prune apps connected to main accounts with room to revoke access for services no longer used and time to review what data each connection can see, in 15-minute daily steps. Warning: forgotten connections keep quiet access.
+Prepare careful steps for planning home loan part-payments wisely. Describe checking prepayment charges for fixed-rate loans, choosing tenure reduction versus EMI reduction and keeping emergency funds before aggressive prepayment with everyday examples. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 858. Old Account Closure Safety For School Teachers
+## 858. Car Loan Top-Up and Refinancing Offers (paid)
 
-Monthly checks on old account closure suit school teachers between classes. Plan a monthly schedule to close forgotten accounts safely with triggers to search inboxes for old signup messages and download needed records before closing accounts, with poor internet access. Note that dormant accounts still hold personal data.
+Make a careful checklist for evaluating car loan top-up offers. Work through comparing interest rates against personal loans, then understanding vehicle age limits for refinancing, and finally refusing top-ups extending debt beyond car life. Close with how to review this again after any big life change.
 
-### 859. Cloud Drive Sharing: Calm Steps For Online Sellers
+## 859. Personal Loan App Permission and Contact Access (paid)
 
-Busy days make cloud drive sharing harder for online sellers handling daily orders. Give them a simple action-steps card to share files without exposing whole folders for real life: set view-only access for sensitive documents, then expire links after the need ends, in under 20 minutes. Stress that anyone-with-link settings travel further than intended.
+Write a no-jargon explanation for granting permissions to personal loan apps. Set out refusing contact and photo access demands, verifying lender registration before uploading documents and checking annual percentage rates including fees as separate checks. End by separating safe shortcuts from risky ones people often take.
 
-### 860. Job Seekers And Document Sharing Safety
+## 860. Instant Loan Disbursal Without Consent Fraud (paid)
 
-Confidence around document sharing grows when job seekers practise applying by phone. Set a monthly schedule to share identity documents with less exposure with drills to mask copies where official guidance allows and send documents through channels already verified, in simple English. Remember: full document images can be reused by impostors.
+Write a simple explanation for handling loans disbursed without consent. Cover reporting credits from unknown lenders immediately, refusing repayment demands from fraudsters and complaining through lender grievance and regulator channels. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 861. Photo Location Metadata Habits For Elderly Neighbours
+## 861. Credit Card Cash Withdrawal Cost Awareness (paid)
 
-Helping elderly neighbours handle photo location metadata living alone starts with listening. Offer a simple action-steps card to share photos without revealing home locations: how to remove location data before public posting and check camera location settings monthly, with a paper backup option. Mention that holiday photos can reveal empty homes.
+Write calm, usable notes for understanding credit card cash withdrawal costs. Cover noting interest accrues from withdrawal day itself, comparing alternatives during genuine emergencies and checking cash advance limits separate from credit limits. Finish by naming the warning sign that means stop and seek help.
 
-### 862. Location Sharing Controls Safety For Housing-Society Volunteers
+## 862. Credit Utilisation and Score Improvement Myths (paid)
 
-Housing-society volunteers want location sharing controls explained without jargon in the society office. Produce a monthly schedule to share live location only with clear limits in everyday words: set time limits for family location sharing; review apps holding always-on location, in 15-minute daily steps. Reminder: convenience can become quiet surveillance.
+Write a simple explanation for improving credit scores without myths. Cover keeping utilisation moderate across billing cycles, disputing errors through bureau processes directly and refusing paid score boosters promising instant jumps. Add what to do in the first hour if something still goes wrong.
 
-### 863. Video Call Privacy: Calm Steps For Restaurant Billing Staff
+## 863. Loan Guarantor Release After Repayment (paid)
 
-Video Call Privacy safety matters for restaurant billing staff in the lunch rush. Build a simple action-steps card to run video calls without leaking private details: check backgrounds for documents and screens; use waiting rooms for public meeting links, with poor internet access. Remember: meeting links can travel beyond invitees.
+Write short handbook notes for obtaining guarantor release after loan repayment. List collecting closure letters naming guarantor discharge, verifying credit reports remove covered loans and keeping release documents for future loan applications as must-do items. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 864. Coaching-Centre Students And Invoice Fraud Safety
+## 864. Co-Applicant Liability in Family Loans (paid)
 
-When worries about invoice fraud grow sharing notes online, coaching-centre students need trusted steps. Draft a monthly schedule to verify supplier payment changes before paying: first confirm bank-detail changes through known numbers, then pause when invoice urgency suddenly increases, in under 20 minutes. End here: copied letterheads make fake invoices look routine.
+Prepare a careful review for understanding co-applicant liability in family loans. Include reading repayment obligations if primary borrower defaults; also tracking loan statements despite not paying EMIs; and discussing exit routes before signing documents. End with the records worth keeping and the ones safe to delete.
 
-### 865. Staff Access And Offboarding Habits For Family Sharing A Tablet
+## 865. Will Registration and Executor Digital Access (paid)
 
-Family members face risks from staff access and offboarding around one shared tablet. Prepare a simple action-steps card to give staff only access their roles need, with time to create separate logins for every person and practice to remove access the day someone leaves, in simple English. Mention that shared logins hide who changed what.
+Write a simple explanation for registering wills and preparing executors. Cover storing will copies with trusted executors, listing digital accounts without sharing passwords prematurely and reviewing wills after major asset changes. End with the records worth keeping and the ones safe to delete.
 
-### 866. Customer Data Handling Safety For New Smartphone Users
+## 866. Power of Attorney Scope and Revocation (paid)
 
-Blunting customer data handling fits routines for new smartphone users in month one online. Design a monthly schedule to guard customer details in daily business around chances to limit customer lists to staff who need them and avoid sending full lists through personal chats, with a paper backup option. Note that customer trust is part of business value.
+Write a simple explanation for granting power of attorney with limited scope. Go through specifying transactions attorneys may perform; next, registering revocation when trust breaks down; last, informing banks about revoked authority promptly. Finish by naming the warning sign that means stop and seek help.
 
-### 867. Website Admin Accounts: Calm Steps For Small-Office Teams
+## 867. Family Settlement Deed Document Safety (paid)
 
-Small habits against website admin accounts help small-office teams with shared computers. Turn them into a simple action-steps card to protect business websites from takeover: they update site software and plugins promptly, then they remove unused admin accounts and plugins, in 15-minute daily steps. Remember: abandoned plugins become open doors.
+Prepare a careful review for documenting family settlements safely. Go through recording property divisions through registered deeds; next, involving independent lawyers for all parties; last, storing originals with clear access instructions. End with what to save as proof and where to keep it safely.
 
-### 868. Video Creators And Domain And Hosting Accounts Safety
+## 868. Hindu Undivided Family Account Operations (paid)
 
-Domain And Hosting Accounts confusion leaves video creators unsure posting daily. Clear it with a monthly schedule to secure domains and hosting logins: how to lock domains against unauthorised transfers, when to protect registrar accounts with second factor, with poor internet access. Plainly: losing a domain can silence a business online.
+Build a decision guide for operating Hindu Undivided Family accounts properly. Go through keeping HUF finances separate from personal accounts; next, documenting karta decisions for coparceners; last, updating PAN and bank mandates after karta changes. Close with how long each record should be kept, and why.
 
-### 869. Billing Computers Habits For Donation Volunteers
+## 869. Trust Registration and Trustee Bank Mandates (paid)
 
-Safer choices around billing computers begin collecting locally for donation volunteers. Compare options in a simple action-steps card to protect shop billing computers daily: chances to separate billing work from casual browsing versus back up accounts data away from the counter, in under 20 minutes. Flag this: one infected counter machine can stop billing.
+Make a careful checklist for governing charitable trust bank mandates. Describe requiring dual signatures for large payments, auditing donations against receipt books annually and updating trustee details with banks after changes with everyday examples. End with the official route for complaints when support fails you.
 
-### 870. Parents At Home And Seller Account Protection Safety
+## 870. Partnership Firm Current Account Controls (paid)
 
-Confidence around seller account protection grows when my parents practise at home. Set a monthly schedule to protect marketplace seller accounts with drills to review payout bank details after every alert and distrust support chats asking for codes, in simple English. Remember: payout changes deserve slow verification.
+Create a clear checklist for controlling partnership firm bank accounts. Include defining signing authority in partnership deeds; also reviewing partner drawings against agreed limits; and changing mandates when partners retire or join. Close with how long each record should be kept, and why.
 
-### 871. WhatsApp Business Habits For College Students
+## 871. LLP Designated Partner Digital Signature Custody (paid)
 
-Helping college students handle WhatsApp business in a hostel starts with listening. Offer a simple action-steps card to secure business WhatsApp numbers: how to limit linked devices to trusted staff computers and review catalogue and payment links regularly, with a paper backup option. Mention that customers trust messages from hijacked numbers.
+Build a short safety routine for protecting digital signatures of LLP partners. Describe keeping tokens with individual partners personally, renewing certificates before filing deadlines and revoking certificates when partners exit firms with everyday examples. End with what to save as proof and where to keep it safely.
 
-### 872. Backup Restore Drills Safety For Small Shop Owners
+## 872. Private Limited Company Board Resolution Records (paid)
 
-Small shop owners want backup restore drills explained without jargon at billing counters. Produce a monthly schedule to prove backups actually restore in everyday words: restore sample files on a spare device; note how long recovery really takes, in 15-minute daily steps. Reminder: untested backups are only hopeful copies.
+Prepare a calm, ordered checklist for maintaining board resolution records digitally. Include storing signed minutes with access controls; also verifying bank mandate changes against resolutions; and backing up statutory registers offsite securely. End with what to save as proof and where to keep it safely.
 
-### 873. Malware Warning Signs: Calm Steps For Remote Workers
+## 873. Startup ESOP Grant Documentation Safety (paid)
 
-Malware Warning Signs safety matters for remote workers on home Wi-Fi. Build a simple action-steps card to recognise possible malware without panic: note new pop-ups, battery drain and redirects; use built-in protection scans from official settings, with poor internet access. Remember: random cleaner apps can worsen problems.
+Create a simple review routine for documenting employee stock option grants. Deal with issuing grant letters with vesting schedules clearly, maintaining cap tables with version control and explaining exercise costs and tax implications honestly one at a time. Finish with a tidy folder structure for the related documents.
 
-### 874. Frequent Travellers And Suspicious Login Response Safety
+## 874. Angel Investment Term Sheet Fraud Checks (paid)
 
-When worries about suspicious login response grow on trips, frequent travellers need trusted steps. Draft a monthly schedule to respond to unknown login alerts calmly: first change passwords from a clean trusted device, then revoke sessions after changing credentials, in under 20 minutes. End here: alert messages themselves can be fake.
+Prepare careful steps for verifying angel investment offers to startups. Go through confirming investor identity through independent references; next, refusing upfront fees for term sheet issuance; last, engaging lawyers before sharing sensitive financials. Finish with a tidy folder structure for the related documents.
 
-### 875. Data Breach Notices Habits For Parents Of Teenagers
+## 875. Franchise Disclosure Document Verification (paid)
 
-Parents of teenagers face risks from data breach notices at home evenings. Prepare a simple action-steps card to act sensibly after breach notifications, with time to change reused passwords on affected accounts first and practice to watch for phishing using breach details, in simple English. Mention that breach emails can also be imitated.
+Write a simple explanation for verifying franchise disclosure documents carefully. Take visiting existing franchise outlets unannounced, checking litigation history of franchisors and understanding territory exclusivity limits in writing in a sensible sequence. Add the exact words to use when refusing a suspicious request.
 
-### 876. Help Small-Office Teams Handle SMS Scams
+## 876. Distributorship Security Deposit Protection (paid)
 
-Busy days make SMS scams harder for small-office teams with shared computers. Give them a habit review to judge bank-style text messages safely for real life: distrust links inside urgent texts, then check balances inside official banking apps, for a shared device. Stress that sender names can be imitated.
+Write short handbook notes for protecting distributorship security deposits. Include verifying company registration and market presence; also insisting deposit refund terms in agreements; and starting with smaller territories before expanding. End with a calm recovery path if the worst has already happened.
 
-### 877. Practical WhatsApp Forwards Guidance For Video Creators
+## 877. Wholesale Credit Terms and Cheque Security (paid)
 
-Confidence around WhatsApp forwards grows when video creators practise posting daily. Set a fill-in template to slow down before forwarding alarming messages with drills to search exact phrases for official confirmation and check dates on old viral warnings, with dummy examples only. Remember: forwards often lose their original context.
+Make a careful checklist for managing wholesale credit and security cheques. List limiting credit exposure per retailer account, documenting security cheque purposes in writing and reviewing outstanding ageing reports weekly as must-do items. Close with how to review this again after any big life change.
 
-### 878. Everyday Courier Parcel Scams Confidence For Donation Volunteers
+## 878. Export Advance Payment and LC Verification (paid)
 
-Helping donation volunteers handle courier parcel scams collecting locally starts with listening. Offer a habit review to handle parcel delivery messages safely: how to track parcels only on official courier sites and refuse small fees through message links, in one focused sitting. Mention that fake tracking pages harvest card details.
+Write a no-jargon explanation for verifying export letters of credit safely. List confirming LC authenticity through advising banks, checking shipment deadlines against production capacity and refusing buyers demanding advance refunds via personal accounts as must-do items. End by separating safe shortcuts from risky ones people often take.
 
-### 879. Practical Electricity Bill Scams Guidance For Parents At Home
+## 879. Import Duty Payment and Clearing Agent Fraud (paid)
 
-Questions about electricity bill scams keep coming from my parents at home. Answer with a fill-in template to verify power-bill threats without panic, by urgency: check dues through official utility channels; distrust personal numbers sending disconnection warnings, for [their device]. Warn that urgency pushes people past simple checks.
+Make a careful checklist for paying import duties without clearing agent fraud. Walk through verifying duty challans on customs portals, paying duties directly to government accounts and reconciling agent bills against official receipts without skipping checks. Close with how to review this again after any big life change.
 
-### 880. Everyday KYC Update Scams Confidence For College Students
+## 880. Tender Earnest Money Deposit Safety (paid)
 
-Handling KYC update scams calmly is learnable for college students in a hostel. Shape a habit review to respond to KYC warnings through official routes: use bank channels already known and trusted, then refuse document uploads through message links, for festival travel. Close with this: copied bank logos prove nothing.
+Prepare a calm, ordered checklist for paying tender earnest money deposits safely. Deal with verifying tender notices on official portals, paying EMD through prescribed channels only and tracking refund timelines after bid results one at a time. End with a calm recovery path if the worst has already happened.
 
-### 881. Protecting Small Shop Owners: SIM Swap Warnings Basics
+## 881. Government Contract Performance Guarantee Checks (paid)
 
-Nobody taught small shop owners about SIM swap warnings, yet risks arrive at billing counters. Teach them to notice signs a SIM may be hijacked through a fill-in template: act quickly when signal vanishes unexpectedly; protect carrier accounts with extra verification, for a shared device. Final line: losing mobile signal can block recovery codes.
+Create a clear checklist for issuing performance guarantees for contracts. List verifying guarantee invocation conditions carefully, tracking expiry dates against project completion and obtaining release letters after defect liability periods as must-do items. End with the records worth keeping and the ones safe to delete.
 
-### 882. Help Remote Workers Handle Job Offer Scams
+## 882. Digital Signature Certificate Renewal Reminders (paid)
 
-After a job offer scams scare, remote workers on home Wi-Fi want steadier habits. Make a habit review to spot fake job offers early: immediately refuse fees for interviews or training kits, later verify companies through official websites independently, with dummy examples only. Reassure them: easy money offers often target job seekers.
+Prepare an ordered plan for renewing digital signature certificates on time. Take tracking expiry across directors and partners, renewing through authorised certifying authorities and revoking certificates of departed employees promptly in a sensible sequence. Close by noting which details must never be shared with strangers.
 
-### 883. Practical Loan App Traps Guidance For Frequent Travellers
+## 883. GST Input Credit Vendor Compliance Checks (paid)
 
-For frequent travellers on trips, loan app traps can feel urgent. Slow it down with a fill-in template to avoid predatory instant-loan apps: check lender identity before granting contacts access; refuse apps demanding photo gallery access, in one focused sitting. Note that borrowed money should never cost privacy and dignity.
+Build a decision guide for protecting input tax credit from vendor defaults. Go through verifying supplier return filing before paying invoices; next, reconciling purchase registers with GSTR-2B monthly; last, holding payments for non-compliant vendors contractually. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 884. Everyday Investment Tip Scams Confidence For Parents Of Teenagers
+## 884. Income Tax Notice Response Document Handling (paid)
 
-Lessons on investment tip scams for parents of teenagers at home evenings should feel friendly. Write a habit review to question too-good investment pitches with room to verify advisers through official regulator listings and time to refuse tips arriving through chat groups, for [their device]. Warning: screenshots of profits can be fabricated.
+Make a one-page checklist for responding to income tax notices safely. List verifying notices through the e-filing portal inbox, engaging chartered accountants before replying substantively and preserving assessment records for stipulated years as must-do items. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 885. Protecting Freelancers: Crypto Giveaway Scams Basics
+## 885. Tax Refund Bank Account Pre-Validation (paid)
 
-Monthly checks on crypto giveaway scams suit freelancers in a spare room. Plan a fill-in template to ignore celebrity crypto giveaway bait with triggers to refuse sending coins to receive more and verify announcements on official project channels, for festival travel. Note that giveaway pages often copy real branding.
+Prepare a calm, ordered checklist for pre-validating bank accounts for tax refunds. Deal with ensuring account holder name matches PAN records, checking refund status through official portals and refusing callers asking for OTPs to release refunds one at a time. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 886. Help Clinic Front-Desk Staff Handle Charity Donation Scams
+## 886. Capital Gains Property Sale Tax Documentation (paid)
 
-Busy days make charity donation scams harder for clinic front-desk staff during patient hours. Give them a habit review to donate after disasters without feeding impostors for real life: reach charities through addresses already known, then check receiver names before UPI payment, for a shared device. Stress that emotional photos can be copied from elsewhere.
+Create a clear checklist for documenting capital gains on property sales. Work through preserving purchase deeds and improvement bills, then calculating indexation with professional help, and finally tracking reinvestment deadlines for exemptions claimed. Finish with a tidy folder structure for the related documents.
 
-### 887. Practical Tax Refund Scams Guidance For School Teachers
+## 887. Email Account Sending Spam to Contacts (paid)
 
-Confidence around tax refund scams grows when school teachers practise between classes. Set a fill-in template to handle refund messages through official tax channels with drills to distrust refund links in texts and emails and keep PAN details away from unknown callers, with dummy examples only. Remember: refunds never need secret codes.
+Write a structured set of notes for responding when email sends spam to contacts. List changing the password from a clean device, revoking third-party app access immediately and warning contacts not to open recent messages as must-do items. Add a final self-test of five questions with honest answers.
 
-### 888. Everyday Travel Booking Scams Confidence For Online Sellers
+## 888. Instagram Account Hacked Recovery Steps (paid)
 
-Helping online sellers handle travel booking scams handling daily orders starts with listening. Offer a habit review to book trips without fake agent traps: how to verify hotel details through official property channels and refuse full payment to personal accounts, in one focused sitting. Mention that copied hotel photos make fake listings look real.
+Write practical tips for recovering a hacked Instagram account. Explain using official account recovery flows only first, followed by securing the linked email account first and warning followers about scam posts appearing. End by marking which steps need the account holder personally present.
 
-### 889. Protecting Job Seekers: Rental Deposit Scams Basics
+## 889. Bank Account Lien by Cyber Cell (paid)
 
-Job seekers want rental deposit scams explained without jargon applying by phone. Produce a fill-in template to rent homes without deposit fraud in everyday words: visit properties or verify owners carefully; refuse token payments under time pressure, for [their device]. Reminder: attractive rents can hide copied listings.
+Build a short safety routine for handling a bank account lien placed by investigators. Describe obtaining lien details from the home branch, cooperating with the investigating police station and documenting legitimate transaction sources for release with everyday examples. Close with how long each record should be kept, and why.
 
-### 890. Help Elderly Neighbours Handle Matrimonial Profile Scams
+## 890. Money Sent to Wrong UPI ID Recovery (paid)
 
-Matrimonial Profile Scams safety matters for elderly neighbours living alone. Build a habit review to spot money traps in matrimonial chats: delay financial help until identities are verified; watch for emergencies arriving too quickly, for festival travel. Remember: affection can be scripted by impostors.
+Prepare a careful review for recovering money sent to a wrong UPI ID. Describe contacting the receiving bank through your own bank, filing complaints with transaction references preserved and refusing recovery agents demanding advance fees with everyday examples. Close with how to review this again after any big life change.
 
-### 891. Practical Scholarship And Exam Scams Guidance For Housing-Society Volunteers
+## 891. Wrong NEFT Beneficiary Transfer Recall (paid)
 
-When worries about scholarship and exam scams grow in the society office, housing-society volunteers need trusted steps. Draft a fill-in template to verify scholarship and exam offers safely: first use official institution websites for applications, then refuse fees sent to personal accounts, for a shared device. End here: fake deadlines push students into quick payments.
+Prepare a calm, ordered checklist for recalling a NEFT transfer to wrong beneficiaries. Go through alerting the sending bank within hours; next, providing UTR numbers exactly as printed; last, understanding beneficiary consent affects recovery chances. Close with how to review this again after any big life change.
 
-### 892. Everyday Cyber Fraud Reporting Confidence For Restaurant Billing Staff
+## 892. Card Cloned and Used Abroad Response (paid)
 
-Restaurant billing staff face risks from cyber fraud reporting in the lunch rush. Prepare a habit review to report cyber fraud through official Indian channels, with time to call 1930 promptly after money loss and practice to file on the official cybercrime portal, with dummy examples only. Mention that screenshots and transaction references strengthen reports.
+Create a clear checklist for responding to cloned card use abroad. Show blocking the card through banking channels immediately, disputing foreign transactions with travel proof and requesting replacement cards with new numbers in that order. Add what to do in the first hour if something still goes wrong.
 
-### 893. Protecting Coaching-Centre Students: Deepfake Video Calls Basics
+## 893. Phone Snatched While Unlocked Response (paid)
 
-Blunting deepfake video calls fits routines for coaching-centre students sharing notes online. Design a fill-in template to verify surprising video calls from bosses or relatives around chances to ask questions only the real person knows and confirm payment requests through another channel, in one focused sitting. Note that seeing a face is no longer proof.
+Write short handbook notes for responding when a snatched phone was unlocked. Set out blocking SIM and banking apps from another device, changing email and payment passwords urgently and reporting theft with IMEI details to police as separate checks. End with a calm recovery path if the worst has already happened.
 
-### 894. Help Family Sharing A Tablet Handle Romance Scams
+## 894. Laptop Stolen From Car Data Exposure (paid)
 
-Small habits against romance scams help family members around one shared tablet. Turn them into a habit review to notice money requests inside online relationships: they keep financial boundaries with people never met, then they tell a trusted friend about escalating requests, for [their device]. Remember: secrecy requests protect the impostor.
+Draft a short script and checklist for assessing data exposure after laptop theft. Take remotely locking or wiping managed devices, changing passwords for accounts signed in and notifying employers about client data risks in a sensible sequence. Close by noting which details must never be shared with strangers.
 
-### 895. Practical Browser Extensions Guidance For New Smartphone Users
+## 895. Bag With Documents Lost While Travelling (paid)
 
-Browser Extensions confusion leaves new smartphone users unsure in month one online. Clear it with a fill-in template to keep browser add-ons trustworthy: how to remove extensions nobody remembers installing, when to limit extensions that read every page, for festival travel. Plainly: useful tools can change owners and behaviour.
+Prepare an ordered plan for responding to lost bags containing documents. Explain listing identity documents needing replacement applications first, followed by alerting banks about cheque books inside and filing police reports for insurance claims. End with the records worth keeping and the ones safe to delete.
 
-### 896. Everyday Download Sources Confidence For Small-Office Teams
+## 896. House Burglary Document and Jewellery Records (paid)
 
-Safer choices around download sources begin with shared computers for small-office teams. Compare options in a habit review to choose safe places to download software: chances to prefer official maker or app-store listings versus distrust unofficial free-copy download pages, for a shared device. Flag this: free copies can carry hidden malware.
+Write practical tips for documenting losses after house burglary. Cover photographing disturbed areas before cleaning up, listing stolen items with purchase proofs and reporting to police and insurers promptly. End by marking which steps need the account holder personally present.
 
-### 897. Protecting Video Creators: Email Attachments Basics
+## 897. Fire or Flood Document Recovery Planning (paid)
 
-Video creators deserve confidence with email attachments posting daily. Coach them to open attachments without inviting malware using a fill-in template: first confirm unexpected invoices through another channel, next distrust documents demanding macros be enabled, with dummy examples only. Remind them: familiar sender names can be spoofed.
+Draft clear steps for recovering documents after fire or flood. Deal with drying and photographing damaged papers carefully, applying for duplicates through issuing authorities and prioritising identity and property documents first one at a time. Close by noting which details must never be shared with strangers.
 
-### 898. Help Donation Volunteers Handle USB Drives
+## 898. Ransomware at a Small Clinic Response (paid)
 
-USB Drives myths leave donation volunteers exposed collecting locally. Bust the biggest in a habit review to handle found or shared USB drives safely: scan shared drives with updated protection; keep personal backups away from unknown computers, in one focused sitting. Finish here: a free drive can carry harmful files.
+Prepare careful steps for responding to ransomware in a small clinic. Take isolating infected systems from the network, assessing patient record backups before decisions and reporting incidents through official cyber channels in a sensible sequence. End with a calm recovery path if the worst has already happened.
 
-### 899. Protecting Parents At Home: Public Charging Ports Basics
+## 899. Website Defaced Recovery and Hardening (paid)
 
-My parents want public charging ports explained without jargon at home. Produce a fill-in template to charge phones safely while travelling in everyday words: prefer personal chargers and power banks; choose charge-only options when prompts appear, for [their device]. Reminder: unknown ports deserve caution like unknown networks.
+Draft clear steps for recovering a defaced business website. Set out preserving screenshots and server logs as evidence, restoring from clean backups predating intrusion and changing all admin and hosting passwords as separate checks. Finish with a tidy folder structure for the related documents.
 
-### 900. Help College Students Handle Bluetooth And Nearby Sharing
+## 900. Fake Profile Impersonating You Online (paid)
 
-Bluetooth And Nearby Sharing safety matters for college students in a hostel. Build a habit review to control wireless sharing around strangers: turn off discoverability when not needed; decline unexpected pairing or file requests, for festival travel. Remember: convenience settings can stay open too long.
+Create a simple review routine for removing fake profiles impersonating you. Cover reporting profiles through platform impersonation forms, warning contacts through genuine accounts and preserving profile URLs and screenshots first. Close with how long each record should be kept, and why.
 
-### 901. Practical Smart Cameras And TVs Guidance For Small Shop Owners
+## 901. Morphed Photo Circulation Response Plan (paid)
 
-When worries about smart cameras and tvs grow at billing counters, small shop owners need trusted steps. Draft a fill-in template to protect connected cameras and televisions: first change default device account passwords, then review who can view camera feeds, for a shared device. End here: indoor devices deserve account-level care.
+Prepare a careful review for responding to morphed photo circulation. Deal with preserving evidence without forwarding images further, reporting content to platforms and cybercrime portal and seeking legal help for takedown notices one at a time. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 902. Everyday Guest Wi-Fi Separation Confidence For Remote Workers
+## 902. Exam Result Portal Fake Link Scams (paid)
 
-Remote workers face risks from guest Wi-Fi separation on home Wi-Fi. Prepare a habit review to separate visitors from home devices, with time to enable guest networks for visitors and gadgets and practice to keep router settings away from guests, with dummy examples only. Mention that shared passwords spread beyond intended guests.
+Create a calm action plan for checking exam results without fake portals. Walk through using official board websites typed manually, refusing sites demanding payment for results and verifying roll number entry pages carefully without skipping checks. End with the official route for complaints when support fails you.
 
-### 903. Protecting Frequent Travellers: VPN Choices Basics
+## 903. Child Contacted by Stranger in Game (paid)
 
-Blunting VPN choices fits routines for frequent travellers on trips. Design a fill-in template to decide when a VPN actually helps around chances to compare privacy claims against real needs and avoid free VPNs with unclear business models, in one focused sitting. Note that a VPN shifts trust rather than removing it.
+Write practical tips for responding when strangers contact children in games. Show preserving chat screenshots before blocking accounts, reporting users through game safety tools and reassuring children they did nothing wrong in that order. Finish with questions to ask the provider when answers stay unclear.
 
-### 904. Help Parents Of Teenagers Handle Passkeys
+## 904. Missing Child Online Contact Investigation Support (paid)
 
-Small habits against passkeys help parents of teenagers at home evenings. Turn them into a habit review to move suitable accounts to passkey sign-in: they test passkeys on a second device, then they keep recovery options until sign-in works everywhere, for [their device]. Remember: deleting old methods too early causes lockouts.
+Create a calm action plan for supporting searches when children go missing. Cover sharing device and account details with police, preserving recent messages without deleting anything and coordinating public appeals through authorities. End with the official route for complaints when support fails you.
 
-### 905. Practical Recovery Codes Guidance For Freelancers
+## 905. Elderly Parent Victim of Digital Arrest (paid)
 
-Recovery Codes confusion leaves freelancers unsure in a spare room. Clear it with a fill-in template to store backup codes for locked-out days: how to keep printed codes away from devices, when to regenerate codes after sharing or losing them, for festival travel. Plainly: screenshots in cloud albums are weak storage.
+Make a careful checklist for supporting elderly parents after digital arrest scams. Take reassuring them without blame or shame, reporting losses on the 1930 helpline quickly and changing bank credentials and reviewing statements in a sensible sequence. End with the records worth keeping and the ones safe to delete.
 
-### 906. Everyday Login Alerts And Sessions Confidence For Clinic Front-Desk Staff
+## 906. Spouse Account Compromise Household Response (paid)
 
-Safer choices around login alerts and sessions begin during patient hours for clinic front-desk staff. Compare options in a habit review to review active sessions and login alerts: chances to sign out devices nobody recognises versus check alert settings on email and banking, for a shared device. Flag this: old sessions can outlive password changes.
+Write a practical guide for responding when a spouse account is compromised. Take securing shared family accounts first, checking joint banking alerts for unauthorised activity and changing Wi-Fi and streaming passwords together in a sensible sequence. Finish by naming the warning sign that means stop and seek help.
 
-### 907. Protecting School Teachers: Third-Party App Access Basics
+## 907. Employee Clicked Phishing Link Incident Steps (paid)
 
-School teachers deserve confidence with third-party app access between classes. Coach them to prune apps connected to main accounts using a fill-in template: first revoke access for services no longer used, next review what data each connection can see, with dummy examples only. Remind them: forgotten connections keep quiet access.
+Create a calm action plan for responding when an employee clicks phishing links. Work through isolating the workstation from office networks, then resetting credentials from a clean machine, and finally checking mailbox rules for hidden forwarding. End with what to save as proof and where to keep it safely.
 
-### 908. Help Online Sellers Handle Old Account Closure
+## 908. Vendor Email Compromise Payment Recall (paid)
 
-Old Account Closure myths leave online sellers exposed handling daily orders. Bust the biggest in a habit review to close forgotten accounts safely: search inboxes for old signup messages; download needed records before closing accounts, in one focused sitting. Finish here: dormant accounts still hold personal data.
+Prepare an ordered plan for recalling payments after vendor email compromise. Show calling the bank about recall possibilities immediately, verifying genuine vendor details through known numbers and preserving fraudulent email headers for investigators in that order. End with the records worth keeping and the ones safe to delete.
 
-### 909. Practical Cloud Drive Sharing Guidance For Job Seekers
+## 909. Customer Data Breach Notification Duties (paid)
 
-Job seekers asked for help with cloud drive sharing applying by phone. Respond with a fill-in template to share files without exposing whole folders: they set view-only access for sensitive documents before they expire links after the need ends, for [their device]. Add that anyone-with-link settings travel further than intended.
+Write a structured set of notes for notifying customers after a data breach. Explain establishing what data was actually exposed first, followed by informing affected people without minimising risks and reporting through required regulatory channels promptly. Close with a two-minute monthly check that keeps this habit alive.
 
-### 910. Everyday Document Sharing Confidence For Elderly Neighbours
+## 910. Ransomware Note on Office Server Triage (paid)
 
-Document Sharing choices affect money and peace of mind for elderly neighbours living alone. Guide them to share identity documents with less exposure in a habit review: mask copies where official guidance allows; send documents through channels already verified, for festival travel. Highlight: full document images can be reused by impostors.
+Prepare a plain-language plan for triaging a ransomware note on office servers. List disconnecting affected servers from networks, checking backup integrity before restoration attempts and engaging incident responders through insurer panels as must-do items. End with the records worth keeping and the ones safe to delete.
 
-### 911. Protecting Housing-Society Volunteers: Photo Location Metadata Basics
+## 911. Cryptocurrency Sent to Scam Wallet Recovery Myths (paid)
 
-Photo Location Metadata examples reach housing-society volunteers in the society office in real life monthly. Use them in a fill-in template to share photos without revealing home locations: remove location data before public posting, then check camera location settings monthly, for a shared device. Warn that holiday photos can reveal empty homes.
+Prepare a careful review for understanding recovery myths after crypto scams. Set out refusing recovery firms demanding upfront fees, reporting wallet addresses through cybercrime portal and preserving transaction hashes for investigators as separate checks. End with the official route for complaints when support fails you.
 
-### 912. Help Restaurant Billing Staff Handle Location Sharing Controls
+## 912. Gift Cards Given to Scammers Recovery Options (paid)
 
-Steady practice with location sharing controls protects restaurant billing staff in the lunch rush. Arrange a habit review to share live location only with clear limits around moments to set time limits for family location sharing and review apps holding always-on location, with dummy examples only. Warning: convenience can become quiet surveillance.
+Create a simple review routine for responding after gift cards go to scammers. Walk through contacting card issuers with card numbers quickly, preserving receipts and redemption details and reporting incidents on the 1930 helpline without skipping checks. Finish with questions to ask the provider when answers stay unclear.
 
-### 913. Practical Video Call Privacy Guidance For Coaching-Centre Students
+## 913. Wire Transfer to Romance Scammer Response (paid)
 
-Protecting coaching-centre students sharing notes online against video call privacy starts with calm habits. Create a fill-in template to run video calls without leaking private details: check backgrounds for documents and screens; use waiting rooms for public meeting links, in one focused sitting. Note that meeting links can travel beyond invitees.
+Create a calm action plan for responding after wiring money to romance scammers. Set out contacting sending banks about recall options, preserving chat records and beneficiary details and seeking emotional support without self-blame as separate checks. Add the exact words to use when refusing a suspicious request.
 
-### 914. Everyday Invoice Fraud Confidence For Family Sharing A Tablet
+## 914. Investment App Withdrawal Blocked Response (paid)
 
-Questions about invoice fraud keep coming from family members around one shared tablet. Answer with a habit review to verify supplier payment changes before paying, by urgency: confirm bank-detail changes through known numbers; pause when invoice urgency suddenly increases, for [their device]. Warn that copied letterheads make fake invoices look routine.
+Build a plain-English guide for responding when investment apps block withdrawals. Work through preserving balance screenshots and transaction histories, then complaining through regulator investor grievance portals, and finally refusing additional deposits demanded for release. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 915. Protecting New Smartphone Users: Staff Access And Offboarding Basics
+## 915. Loan App Harassment and Contact List Abuse (paid)
 
-Handling staff access and offboarding calmly is learnable for new smartphone users in month one online. Shape a fill-in template to give staff only access their roles need: create separate logins for every person, then remove access the day someone leaves, for festival travel. Close with this: shared logins hide who changed what.
+Create a simple review routine for responding to loan app harassment tactics. Take preserving threatening messages and call records, reporting apps through cybercrime and regulator channels and informing contacts about morphed image threats in a sensible sequence. Finish with a tidy folder structure for the related documents.
 
-### 916. Help Small-Office Teams Handle Customer Data Handling
+## 916. Children Library Card Account Privacy (paid)
 
-Nobody taught small-office teams about customer data handling, yet risks arrive with shared computers. Teach them to guard customer details in daily business through a habit review: limit customer lists to staff who need them; avoid sending full lists through personal chats, for a shared device. Final line: customer trust is part of business value.
+Create a calm action plan for managing library card accounts for children. Go through limiting borrowing history visibility at service desks; next, setting PINs children can remember safely; last, reporting lost cards before fines accumulate. Add the exact words to use when refusing a suspicious request.
 
-### 917. Practical Website Admin Accounts Guidance For Video Creators
+## 917. Stalkerware Discovery Safe Removal Planning (paid)
 
-After a website admin accounts scare, video creators posting daily want steadier habits. Make a fill-in template to protect business websites from takeover: immediately update site software and plugins promptly, later remove unused admin accounts and plugins, with dummy examples only. Reassure them: abandoned plugins become open doors.
+Write short handbook notes for planning safe removal of stalkerware. Include seeking help from trusted people outside the home; also preserving evidence before removing applications; and changing passwords from a safe device afterwards. Close with how to review this again after any big life change.
 
-### 918. Everyday Domain And Hosting Accounts Confidence For Donation Volunteers
+## 918. Doxxing of Home Address Response (paid)
 
-For donation volunteers collecting locally, domain and hosting accounts can feel urgent. Slow it down with a habit review to secure domains and hosting logins: lock domains against unauthorised transfers; protect registrar accounts with second factor, in one focused sitting. Note that losing a domain can silence a business online.
+Prepare a step-by-step summary for responding when home addresses get doxxed. Deal with reporting posts through platform privacy forms, alerting building security about unwanted visitors and documenting threats for police complaints one at a time. End with a calm recovery path if the worst has already happened.
 
-### 919. Practical Billing Computers Guidance For Parents At Home
+## 919. Online Harassment Mob Targeting Response (paid)
 
-My parents asked for help with billing computers at home. Respond with a fill-in template to protect shop billing computers daily: they separate billing work from casual browsing before they back up accounts data away from the counter, for [their device]. Add that one infected counter machine can stop billing.
+Create a clear checklist for responding to coordinated online harassment. Work through locking accounts and filtering message requests, then preserving evidence of threats systematically, and finally delegating account monitoring to trusted friends. End with the official route for complaints when support fails you.
 
-### 920. Everyday Seller Account Protection Confidence For College Students
+## 920. Fake News About Your Business Response (paid)
 
-Seller Account Protection choices affect money and peace of mind for college students in a hostel. Guide them to protect marketplace seller accounts in a habit review: review payout bank details after every alert; distrust support chats asking for codes, for festival travel. Highlight: payout changes deserve slow verification.
+Build a short safety routine for responding to false news about a business. Walk through publishing corrections with verifiable evidence, reporting impersonation pages spreading claims and avoiding legal threats that amplify attention without skipping checks. End by marking which steps need the account holder personally present.
 
-### 921. Protecting Small Shop Owners: WhatsApp Business Basics
+## 921. Review Bombing Attack on Business Listings (paid)
 
-WhatsApp Business examples reach small shop owners at billing counters in real life monthly. Use them in a fill-in template to secure business WhatsApp numbers: limit linked devices to trusted staff computers, then review catalogue and payment links regularly, for a shared device. Warn that customers trust messages from hijacked numbers.
+Prepare a calm, ordered checklist for responding to review bombing of business listings. Show reporting fake reviews through platform tools, responding calmly without accusing reviewers publicly and documenting timing patterns for platform appeals in that order. Close with how long each record should be kept, and why.
 
-### 922. Help Remote Workers Handle Backup Restore Drills
+## 922. Competitor Click Fraud on Ad Campaigns (paid)
 
-Steady practice with backup restore drills protects remote workers on home Wi-Fi. Arrange a habit review to prove backups actually restore around moments to restore sample files on a spare device and note how long recovery really takes, with dummy examples only. Warning: untested backups are only hopeful copies.
+Make a one-page checklist for detecting click fraud draining ad budgets. Take analysing traffic geography against customer locations, excluding suspicious placements and IP ranges and reporting invalid activity through ad platforms in a sensible sequence. End with what to save as proof and where to keep it safely.
 
-### 923. Practical Malware Warning Signs Guidance For Frequent Travellers
+## 923. Domain Hijack Recovery Through Registrar (paid)
 
-Protecting frequent travellers on trips against malware warning signs starts with calm habits. Create a fill-in template to recognise possible malware without panic: note new pop-ups, battery drain and redirects; use built-in protection scans from official settings, in one focused sitting. Note that random cleaner apps can worsen problems.
+Make a one-page checklist for recovering a hijacked domain name. Set out contacting registrar abuse teams with ownership proof, preserving WHOIS history and payment receipts and securing registrar accounts after recovery completes as separate checks. Add the exact words to use when refusing a suspicious request.
 
-### 924. Everyday Suspicious Login Response Confidence For Parents Of Teenagers
+## 924. Social Account Recovery After SIM Loss (paid)
 
-Questions about suspicious login response keep coming from parents of teenagers at home evenings. Answer with a habit review to respond to unknown login alerts calmly, by urgency: change passwords from a clean trusted device; revoke sessions after changing credentials, for [their device]. Warn that alert messages themselves can be fake.
+Write short handbook notes for recovering social accounts after SIM loss. Set out using backup codes stored in password managers, updating recovery numbers after SIM replacement and reviewing active sessions on recovered accounts as separate checks. Add a final self-test of five questions with honest answers.
 
-### 925. Protecting Freelancers: Data Breach Notices Basics
+## 925. Two-Factor Device Lost Account Recovery (paid)
 
-Handling data breach notices calmly is learnable for freelancers in a spare room. Shape a fill-in template to act sensibly after breach notifications: change reused passwords on affected accounts first, then watch for phishing using breach details, for festival travel. Close with this: breach emails can also be imitated.
+Write a no-jargon explanation for recovering accounts when authenticator devices are lost. Deal with using printed backup codes stored securely, contacting support with identity verification documents and re-enrolling authenticators on replacement devices one at a time. Close with how to review this again after any big life change.
 
-### 926. SMS Scams: Calm Steps For Video Creators
+## 926. Password Manager Vault Corruption Recovery (paid)
 
-Video creators asked for help with SMS scams posting daily. Respond with a comparison table to judge bank-style text messages safely: they distrust links inside urgent texts before they check balances inside official banking apps, for first-time users. Add that sender names can be imitated.
+Write a no-jargon explanation for recovering from password manager vault problems. Cover restoring from encrypted backups kept separately, verifying master password entry on another device and contacting vendor support without sharing vault contents. Finish with a tidy folder structure for the related documents.
 
-### 927. Donation Volunteers And WhatsApp Forwards Safety
+## 927. Cloud Drive Ransomware Sync Damage Control (paid)
 
-WhatsApp Forwards choices affect money and peace of mind for donation volunteers collecting locally. Guide them to slow down before forwarding alarming messages in a message draft: search exact phrases for official confirmation; check dates on old viral warnings, with private details invented. Highlight: forwards often lose their original context.
+Prepare a plain-language plan for controlling ransomware damage synced to cloud drives. Include pausing sync clients on infected machines; also restoring previous file versions from cloud history; and checking shared folders for encrypted files. Close with how long each record should be kept, and why.
 
-### 928. Courier Parcel Scams: Calm Steps For Parents At Home
+## 928. Photo Library Accidental Deletion Recovery (paid)
 
-When worries about courier parcel scams grow at home, my parents need trusted steps. Draft a comparison table to handle parcel delivery messages safely: first track parcels only on official courier sites, then refuse small fees through message links, for [group size] people. End here: fake tracking pages harvest card details.
+Prepare an ordered plan for recovering accidentally deleted photo libraries. Explain checking trash and recently deleted albums first, followed by restoring from device backups before overwriting and pausing cloud sync during recovery attempts. Close with how to review this again after any big life change.
 
-### 929. College Students And Electricity Bill Scams Safety
+## 929. WhatsApp Chat History Transfer Failures (paid)
 
-College students face risks from electricity bill scams in a hostel. Prepare a message draft to verify power-bill threats without panic, with time to check dues through official utility channels and practice to distrust personal numbers sending disconnection warnings, with no new tools to buy. Mention that urgency pushes people past simple checks.
+Prepare careful steps for troubleshooting WhatsApp history transfer failures. Take verifying backup completion before switching phones, keeping old devices until chats confirm restored and checking storage space on receiving phones in a sensible sequence. Finish with questions to ask the provider when answers stay unclear.
 
-### 930. KYC Update Scams Habits For Small Shop Owners
+## 930. Banking App Locked After Failed Attempts (paid)
 
-Blunting KYC update scams fits routines for small shop owners at billing counters. Design a comparison table to respond to KYC warnings through official routes around chances to use bank channels already known and trusted and refuse document uploads through message links, at zero cost. Note that copied bank logos prove nothing.
+Prepare a calm, ordered checklist for unlocking banking apps after failed attempts. Set out using official unlock flows inside the app, visiting branches with identity documents if required and refusing callers offering instant unlocking services as separate checks. End by separating safe shortcuts from risky ones people often take.
 
-### 931. SIM Swap Warnings Safety For Remote Workers
+## 931. Demat Account Frozen for KYC Non-Compliance (paid)
 
-Small habits against SIM swap warnings help remote workers on home Wi-Fi. Turn them into a message draft to notice signs a SIM may be hijacked: they act quickly when signal vanishes unexpectedly, then they protect carrier accounts with extra verification, for first-time users. Remember: losing mobile signal can block recovery codes.
+Prepare a careful review for unfreezing demat accounts frozen for KYC. Go through completing KYC through depository participant channels; next, verifying PAN and address records match; last, checking holdings remain intact after unfreezing. Close with a two-minute monthly check that keeps this habit alive.
 
-### 932. Job Offer Scams: Calm Steps For Frequent Travellers
+## 932. Mutual Fund Folio Frozen for Nominee Rules (paid)
 
-Job Offer Scams confusion leaves frequent travellers unsure on trips. Clear it with a comparison table to spot fake job offers early: how to refuse fees for interviews or training kits, when to verify companies through official websites independently, with private details invented. Plainly: easy money offers often target job seekers.
+Write short handbook notes for unfreezing folios frozen over nominee rules. List adding nominees or opting out through fund portals, verifying transmission requirements for deceased holders and confirming folios across fund houses individually as must-do items. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 933. Parents Of Teenagers And Loan App Traps Safety
+## 933. Insurance Policy Lapsed Revival Process (paid)
 
-Safer choices around loan app traps begin at home evenings for parents of teenagers. Compare options in a message draft to avoid predatory instant-loan apps: chances to check lender identity before granting contacts access versus refuse apps demanding photo gallery access, for [group size] people. Flag this: borrowed money should never cost privacy and dignity.
+Prepare a calm, ordered checklist for reviving lapsed insurance policies safely. Set out checking revival windows and medical requirements, paying arrears through insurer official channels and confirming coverage restart dates in writing as separate checks. Add a final self-test of five questions with honest answers.
 
-### 934. Investment Tip Scams Habits For Freelancers
+## 934. Credit Card Blocked for Suspicious Activity (paid)
 
-Freelancers deserve confidence with investment tip scams in a spare room. Coach them to question too-good investment pitches using a comparison table: first verify advisers through official regulator listings, next refuse tips arriving through chat groups, with no new tools to buy. Remind them: screenshots of profits can be fabricated.
+Make a careful checklist for unblocking credit cards flagged for suspicious activity. List verifying transactions through bank official numbers, confirming travel plans that triggered alerts and requesting replacement cards if fraud confirmed as must-do items. End with the official route for complaints when support fails you.
 
-### 935. Crypto Giveaway Scams Safety For Clinic Front-Desk Staff
+## 935. UPI Account Blocked by Bank Risk Systems (paid)
 
-Crypto Giveaway Scams myths leave clinic front-desk staff exposed during patient hours. Bust the biggest in a message draft to ignore celebrity crypto giveaway bait: refuse sending coins to receive more; verify announcements on official project channels, at zero cost. Finish here: giveaway pages often copy real branding.
+Make a careful checklist for resolving UPI blocks imposed by bank systems. Take understanding transaction patterns triggering risk flags, visiting branches with identity proof if required and reviewing linked accounts for unauthorised activity in a sensible sequence. Finish with a tidy folder structure for the related documents.
 
-### 936. Charity Donation Scams: Calm Steps For School Teachers
+## 936. FASTag Blacklisted at Toll Plazas (paid)
 
-School teachers asked for help with charity donation scams between classes. Respond with a comparison table to donate after disasters without feeding impostors: they reach charities through addresses already known before they check receiver names before UPI payment, for first-time users. Add that emotional photos can be copied from elsewhere.
+Write short handbook notes for resolving FASTag blacklisting at toll plazas. Show checking wallet balance and KYC status, clearing pending toll dues through issuing banks and replacing damaged tags mounted incorrectly in that order. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 937. Online Sellers And Tax Refund Scams Safety
+## 937. Vehicle Challan Wrongly Issued Dispute (paid)
 
-Tax Refund Scams choices affect money and peace of mind for online sellers handling daily orders. Guide them to handle refund messages through official tax channels in a message draft: distrust refund links in texts and emails; keep PAN details away from unknown callers, with private details invented. Highlight: refunds never need secret codes.
+Write a practical guide for disputing wrongly issued traffic challans. Deal with gathering dashcam and toll evidence of location, filing grievances through traffic police portals and attending court dates if disputes remain unresolved one at a time. Close with a two-minute monthly check that keeps this habit alive.
 
-### 938. Travel Booking Scams Habits For Job Seekers
+## 938. Electricity Meter Tampering Accusation Defence (paid)
 
-Travel Booking Scams examples reach job seekers applying by phone in real life monthly. Use them in a comparison table to book trips without fake agent traps: verify hotel details through official property channels, then refuse full payment to personal accounts, for [group size] people. Warn that copied hotel photos make fake listings look real.
+Create a calm action plan for responding to meter tampering accusations. Include requesting meter testing through distribution companies; also preserving consumption bills showing normal patterns; and engaging consumer forum help if demands persist. End by marking which steps need the account holder personally present.
 
-### 939. Rental Deposit Scams Safety For Elderly Neighbours
+## 939. Water Bill Abnormally High Dispute Process (paid)
 
-Steady practice with rental deposit scams protects elderly neighbours living alone. Arrange a message draft to rent homes without deposit fraud around moments to visit properties or verify owners carefully and refuse token payments under time pressure, with no new tools to buy. Warning: attractive rents can hide copied listings.
+Write a practical guide for disputing abnormally high water bills. List checking for underground leakage with plumbers, requesting meter accuracy testing formally and documenting readings with dated photographs monthly as must-do items. End by marking which steps need the account holder personally present.
 
-### 940. Matrimonial Profile Scams: Calm Steps For Housing-Society Volunteers
+## 940. Broadband Bill Charges After Disconnection (paid)
 
-Protecting housing-society volunteers in the society office against matrimonial profile scams starts with calm habits. Create a comparison table to spot money traps in matrimonial chats: delay financial help until identities are verified; watch for emergencies arriving too quickly, at zero cost. Note that affection can be scripted by impostors.
+Draft clear steps for disputing broadband charges after disconnection. Show preserving disconnection acknowledgement emails, returning equipment with receipt copies and escalating through telecom grievance portals in that order. End by marking which steps need the account holder personally present.
 
-### 941. Restaurant Billing Staff And Scholarship And Exam Scams Safety
+## 941. Mobile Bill Value-Added Service Charges (paid)
 
-Questions about scholarship and exam scams keep coming from restaurant billing staff in the lunch rush. Answer with a message draft to verify scholarship and exam offers safely, by urgency: use official institution websites for applications; refuse fees sent to personal accounts, for first-time users. Warn that fake deadlines push students into quick payments.
+Build a plain-English guide for disputing value-added service charges on mobile bills. Explain checking subscription activation records with operators first, followed by deactivating services through official codes and requesting refunds for unauthorised activations. Close with a two-minute monthly check that keeps this habit alive.
 
-### 942. Cyber Fraud Reporting Habits For Coaching-Centre Students
+## 942. DTH Account Recharge Not Reflecting (paid)
 
-Handling cyber fraud reporting calmly is learnable for coaching-centre students sharing notes online. Shape a comparison table to report cyber fraud through official Indian channels: call 1930 promptly after money loss, then file on the official cybercrime portal, with private details invented. Close with this: screenshots and transaction references strengthen reports.
+Make a careful checklist for resolving DTH recharges not reflecting. Explain verifying customer ID entered during payment first, followed by refreshing accounts through official helplines and preserving payment receipts for provider disputes. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 943. Deepfake Video Calls Safety For Family Sharing A Tablet
+## 943. Flight Cancellation Refund Escalation Process (paid)
 
-Nobody taught family members about deepfake video calls, yet risks arrive around one shared tablet. Teach them to verify surprising video calls from bosses or relatives through a message draft: ask questions only the real person knows; confirm payment requests through another channel, for [group size] people. Final line: seeing a face is no longer proof.
+Make a one-page checklist for escalating flight cancellation refunds. Take claiming through airline official refund portals, documenting promised timelines from support chats and complaining through aviation grievance channels in a sensible sequence. End by separating safe shortcuts from risky ones people often take.
 
-### 944. Romance Scams: Calm Steps For New Smartphone Users
+## 944. Hotel Booking Denied at Check-In Response (paid)
 
-After a romance scams scare, new smartphone users in month one online want steadier habits. Make a comparison table to notice money requests inside online relationships: immediately keep financial boundaries with people never met, later tell a trusted friend about escalating requests, with no new tools to buy. Reassure them: secrecy requests protect the impostor.
+Build a short safety routine for responding when hotels deny confirmed bookings. Take presenting booking vouchers and payment proofs, contacting booking platforms for relocation help and documenting extra costs for refund claims in a sensible sequence. Add the exact words to use when refusing a suspicious request.
 
-### 945. Small-Office Teams And Browser Extensions Safety
+## 945. Train Ticket Waitlist and Tatkal Agent Fraud (paid)
 
-For small-office teams with shared computers, browser extensions can feel urgent. Slow it down with a message draft to keep browser add-ons trustworthy: remove extensions nobody remembers installing; limit extensions that read every page, at zero cost. Note that useful tools can change owners and behaviour.
+Prepare an ordered plan for avoiding tatkal ticket agent fraud. Show booking through authorised railway channels only, refusing agents using personal accounts for bookings and verifying PNR status through official enquiry in that order. Finish with a tidy folder structure for the related documents.
 
-### 946. Download Sources Habits For Video Creators
+## 946. Bus Operator Cancellation Refund Recovery (paid)
 
-Lessons on download sources for video creators posting daily should feel friendly. Write a comparison table to choose safe places to download software with room to prefer official maker or app-store listings and time to distrust unofficial free-copy download pages, for first-time users. Warning: free copies can carry hidden malware.
+Prepare careful steps for recovering refunds after bus cancellations. Walk through claiming through booking platform support channels, preserving cancellation messages from operators and disputing card charges when refunds stall without skipping checks. Add the exact words to use when refusing a suspicious request.
 
-### 947. Email Attachments Safety For Donation Volunteers
+## 947. Courier Parcel Lost Claim Documentation (paid)
 
-Monthly checks on email attachments suit donation volunteers collecting locally. Plan a message draft to open attachments without inviting malware with triggers to confirm unexpected invoices through another channel and distrust documents demanding macros be enabled, with private details invented. Note that familiar sender names can be spoofed.
+Prepare a calm, ordered checklist for claiming compensation for lost courier parcels. Set out preserving booking receipts and declared values, filing claims within courier stipulated timelines and escalating through consumer forums if ignored as separate checks. Add a final self-test of five questions with honest answers.
 
-### 948. USB Drives Habits For Parents At Home
+## 948. E-Commerce Wrong Item Delivered Evidence (paid)
 
-USB Drives examples reach my parents at home in real life monthly. Use them in a comparison table to handle found or shared USB drives safely: scan shared drives with updated protection, then keep personal backups away from unknown computers, for [group size] people. Warn that a free drive can carry harmful files.
+Prepare an ordered plan for documenting wrong item deliveries for refunds. Describe recording unboxing videos for high-value orders, photographing shipping labels and contents together and raising returns within platform windows promptly with everyday examples. Close with how to review this again after any big life change.
 
-### 949. Public Charging Ports Safety For College Students
+## 949. Food Delivery Foreign Object Complaint Process (paid)
 
-Steady practice with public charging ports protects college students in a hostel. Arrange a message draft to charge phones safely while travelling around moments to prefer personal chargers and power banks and choose charge-only options when prompts appear, with no new tools to buy. Warning: unknown ports deserve caution like unknown networks.
+Make a one-page checklist for complaining about foreign objects in delivered food. Deal with photographing evidence before discarding meals, reporting through app support with order details and seeking medical attention if consumed accidentally one at a time. Add the exact words to use when refusing a suspicious request.
 
-### 950. Bluetooth And Nearby Sharing: Calm Steps For Small Shop Owners
+## 950. Restaurant Billing Service Charge Disputes (paid)
 
-Protecting small shop owners at billing counters against Bluetooth and nearby sharing starts with calm habits. Create a comparison table to control wireless sharing around strangers: turn off discoverability when not needed; decline unexpected pairing or file requests, at zero cost. Note that convenience settings can stay open too long.
+Create a simple review routine for disputing restaurant service charges calmly. Go through knowing service charges remain voluntary for customers; next, asking managers to remove disputed charges; last, preserving bills for consumer complaints. End with the records worth keeping and the ones safe to delete.
 
-### 951. Remote Workers And Smart Cameras And TVs Safety
+## 951. Salon Service Injury and Allergy Complaints (paid)
 
-Questions about smart cameras and tvs keep coming from remote workers on home Wi-Fi. Answer with a message draft to protect connected cameras and televisions, by urgency: change default device account passwords; review who can view camera feeds, for first-time users. Warn that indoor devices deserve account-level care.
+Write a practical guide for complaining about salon service injuries. Cover photographing reactions and preserving product details, seeking medical treatment and documenting costs and reporting through consumer forums with bills. Add the exact words to use when refusing a suspicious request.
 
-### 952. Guest Wi-Fi Separation Habits For Frequent Travellers
+## 952. Gym Closure Membership Refund Recovery (paid)
 
-Handling guest Wi-Fi separation calmly is learnable for frequent travellers on trips. Shape a comparison table to separate visitors from home devices: enable guest networks for visitors and gadgets, then keep router settings away from guests, with private details invented. Close with this: shared passwords spread beyond intended guests.
+Write a practical guide for recovering membership fees after gym closures. Walk through gathering payment receipts and membership contracts, joining other members for collective complaints and filing consumer forum cases with documentation without skipping checks. Finish by naming the warning sign that means stop and seek help.
 
-### 953. VPN Choices Safety For Parents Of Teenagers
+## 953. Coaching Institute Closure Fee Refunds (paid)
 
-Nobody taught parents of teenagers about VPN choices, yet risks arrive at home evenings. Teach them to decide when a VPN actually helps through a message draft: compare privacy claims against real needs; avoid free VPNs with unclear business models, for [group size] people. Final line: a VPN shifts trust rather than removing it.
+Prepare an ordered plan for recovering fees after coaching institute closures. Walk through preserving admission receipts and course promises, coordinating with other parents for complaints and approaching education authorities with evidence without skipping checks. Close with how to review this again after any big life change.
 
-### 954. Passkeys: Calm Steps For Freelancers
+## 954. Builder Delay Possession Compensation Claims (paid)
 
-After a passkeys scare, freelancers in a spare room want steadier habits. Make a comparison table to move suitable accounts to passkey sign-in: immediately test passkeys on a second device, later keep recovery options until sign-in works everywhere, with no new tools to buy. Reassure them: deleting old methods too early causes lockouts.
+Draft clear steps for claiming compensation for builder possession delays. Walk through documenting agreement possession dates and payments, filing RERA complaints with complete records and calculating interest entitlements with legal help without skipping checks. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 955. Clinic Front-Desk Staff And Recovery Codes Safety
+## 955. Landlord Deposit Deduction Dispute Evidence (paid)
 
-For clinic front-desk staff during patient hours, recovery codes can feel urgent. Slow it down with a message draft to store backup codes for locked-out days: keep printed codes away from devices; regenerate codes after sharing or losing them, at zero cost. Note that screenshots in cloud albums are weak storage.
+Write short handbook notes for disputing landlord deposit deductions. Describe comparing move-in and move-out photographs, demanding itemised repair bills from landlords and sending legal notices through registered post with everyday examples. Finish with questions to ask the provider when answers stay unclear.
 
-### 956. Login Alerts And Sessions Habits For School Teachers
+## 956. Employer Salary Non-Payment Documentation (paid)
 
-Lessons on login alerts and sessions for school teachers between classes should feel friendly. Write a comparison table to review active sessions and login alerts with room to sign out devices nobody recognises and time to check alert settings on email and banking, for first-time users. Warning: old sessions can outlive password changes.
+Build a decision guide for documenting unpaid salary claims against employers. Take preserving offer letters and attendance records, filing complaints through labour department channels and calculating dues including notice period amounts in a sensible sequence. Finish by naming the warning sign that means stop and seek help.
 
-### 957. Third-Party App Access Safety For Online Sellers
+## 957. Freelancer Non-Payment Client Escalation (paid)
 
-Monthly checks on third-party app access suit online sellers handling daily orders. Plan a message draft to prune apps connected to main accounts with triggers to revoke access for services no longer used and review what data each connection can see, with private details invented. Note that forgotten connections keep quiet access.
+Write a structured set of notes for escalating freelancer payment defaults. Go through preserving contracts, deliverables and approval emails; next, sending formal demand notices with deadlines; last, filing MSME Samadhaan claims where eligible. Close by noting which details must never be shared with strangers.
 
-### 958. Old Account Closure: Calm Steps For Job Seekers
+## 958. Online Degree University Recognition Checks (paid)
 
-Busy days make old account closure harder for job seekers applying by phone. Give them a comparison table to close forgotten accounts safely for real life: search inboxes for old signup messages, then download needed records before closing accounts, for [group size] people. Stress that dormant accounts still hold personal data.
+Prepare a plain-language plan for verifying online degree university recognition. List checking UGC and AICTE approval listings, confirming degree validity for government jobs and refusing agents promising marks without study as must-do items. Finish by naming the warning sign that means stop and seek help.
 
-### 959. Elderly Neighbours And Cloud Drive Sharing Safety
+## 959. Distance Education Study Centre Fraud (paid)
 
-Confidence around cloud drive sharing grows when elderly neighbours practise living alone. Set a message draft to share files without exposing whole folders with drills to set view-only access for sensitive documents and expire links after the need ends, with no new tools to buy. Remember: anyone-with-link settings travel further than intended.
+Prepare a step-by-step summary for evaluating distance education study centres. Take verifying centre authorisation with the university, paying fees directly to university accounts and collecting enrolment numbers verifiable online in a sensible sequence. Finish with a tidy folder structure for the related documents.
 
-### 960. Document Sharing Habits For Housing-Society Volunteers
+## 960. Vocational Course NSDC Certification Claims (paid)
 
-Helping housing-society volunteers handle document sharing in the society office starts with listening. Offer a comparison table to share identity documents with less exposure: how to mask copies where official guidance allows and send documents through channels already verified, at zero cost. Mention that full document images can be reused by impostors.
+Prepare a careful review for checking vocational course certification claims. List verifying training partner registration with NSDC, understanding job placement assistance limits honestly and refusing courses demanding full fees before batches as must-do items. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 961. Photo Location Metadata Safety For Restaurant Billing Staff
+## 961. Computer Course Institute Placement Promises (paid)
 
-Restaurant billing staff want photo location metadata explained without jargon in the lunch rush. Produce a message draft to share photos without revealing home locations in everyday words: remove location data before public posting; check camera location settings monthly, for first-time users. Reminder: holiday photos can reveal empty homes.
+Create a calm action plan for evaluating computer institute placement promises. Describe speaking with past students independently, verifying curriculum against current job requirements and paying fees in instalments tied to modules with everyday examples. Add the exact words to use when refusing a suspicious request.
 
-### 962. Location Sharing Controls: Calm Steps For Coaching-Centre Students
+## 962. Spoken English App Subscription Cancellation (paid)
 
-Location Sharing Controls safety matters for coaching-centre students sharing notes online. Build a comparison table to share live location only with clear limits: set time limits for family location sharing; review apps holding always-on location, with private details invented. Remember: convenience can become quiet surveillance.
+Build a plain-English guide for cancelling spoken English app subscriptions. Go through checking auto-renewal terms before free trials; next, cancelling through app store subscription settings; last, disputing charges after cancellation confirmations. Close with how long each record should be kept, and why.
 
-### 963. Family Sharing A Tablet And Video Call Privacy Safety
+## 963. Coding Bootcamp Income Share Agreement Risks (paid)
 
-When worries about video call privacy grow around one shared tablet, family members need trusted steps. Draft a message draft to run video calls without leaking private details: first check backgrounds for documents and screens, then use waiting rooms for public meeting links, for [group size] people. End here: meeting links can travel beyond invitees.
+Build a short safety routine for evaluating income share agreements at bootcamps. Explain understanding salary thresholds triggering repayments first, followed by checking total repayment caps in contracts and verifying placement records with alumni directly. Finish by naming the warning sign that means stop and seek help.
 
-### 964. Invoice Fraud Habits For New Smartphone Users
+## 964. Data Science Course Job Promise Claims (paid)
 
-New smartphone users face risks from invoice fraud in month one online. Prepare a comparison table to verify supplier payment changes before paying, with time to confirm bank-detail changes through known numbers and practice to pause when invoice urgency suddenly increases, with no new tools to buy. Mention that copied letterheads make fake invoices look routine.
+Prepare an ordered plan for questioning data science course job promises. Go through reading promise conditions and exclusion clauses; next, verifying hiring partner claims independently; last, comparing curriculum depth against free resources. End with the official route for complaints when support fails you.
 
-### 965. Staff Access And Offboarding Safety For Small-Office Teams
+## 965. Digital Marketing Course Agency Internship Traps (paid)
 
-Blunting staff access and offboarding fits routines for small-office teams with shared computers. Design a message draft to give staff only access their roles need around chances to create separate logins for every person and remove access the day someone leaves, at zero cost. Note that shared logins hide who changed what.
+Write a no-jargon explanation for evaluating digital marketing course internships. Include checking whether internships involve real client work; also refusing unpaid work disguised as training; and verifying mentor agency credentials independently. End with the official route for complaints when support fails you.
 
-### 966. Customer Data Handling: Calm Steps For Video Creators
+## 966. Stock Market Course Mentor Track Records (paid)
 
-Small habits against customer data handling help video creators posting daily. Turn them into a comparison table to guard customer details in daily business: they limit customer lists to staff who need them, then they avoid sending full lists through personal chats, for first-time users. Remember: customer trust is part of business value.
+Make a one-page checklist for verifying stock market course mentor claims. Show demanding audited trading records over screenshots, checking adviser registration status with regulators and refusing courses selling tips alongside training in that order. Add a final self-test of five questions with honest answers.
 
-### 967. Donation Volunteers And Website Admin Accounts Safety
+## 967. Real Estate Course and Property Tour Scams (paid)
 
-Website Admin Accounts confusion leaves donation volunteers unsure collecting locally. Clear it with a message draft to protect business websites from takeover: how to update site software and plugins promptly, when to remove unused admin accounts and plugins, with private details invented. Plainly: abandoned plugins become open doors.
+Build a plain-English guide for evaluating property investment courses and tours. Work through verifying claimed portfolio returns independently, then refusing pressure to buy properties during tours, and finally checking developer approvals for showcased projects. End by marking which steps need the account holder personally present.
 
-### 968. Domain And Hosting Accounts: Calm Steps For Parents At Home
+## 968. Franchise Expo Lead Data Sharing (paid)
 
-Busy days make domain and hosting accounts harder for my parents at home. Give them a comparison table to secure domains and hosting logins for real life: lock domains against unauthorised transfers, then protect registrar accounts with second factor, for [group size] people. Stress that losing a domain can silence a business online.
+Create a calm action plan for sharing contact details at franchise expos. Go through using separate email addresses for expo registrations; next, expecting follow-up calls from exhibitors; last, verifying franchisors met at expos independently. Close by noting which details must never be shared with strangers.
 
-### 969. College Students And Billing Computers Safety
+## 969. Business Opportunity Seminar Pressure Tactics (paid)
 
-Confidence around billing computers grows when college students practise in a hostel. Set a message draft to protect shop billing computers daily with drills to separate billing work from casual browsing and back up accounts data away from the counter, with no new tools to buy. Remember: one infected counter machine can stop billing.
+Make a one-page checklist for resisting pressure at business opportunity seminars. Work through refusing same-day signing discounts expiring hourly, then researching opportunities away from seminar venues, and finally consulting family before committing savings. Finish with questions to ask the provider when answers stay unclear.
 
-### 970. Seller Account Protection Habits For Small Shop Owners
+## 970. Network Marketing Product Return Rights (paid)
 
-Helping small shop owners handle seller account protection at billing counters starts with listening. Offer a comparison table to protect marketplace seller accounts: how to review payout bank details after every alert and distrust support chats asking for codes, at zero cost. Mention that payout changes deserve slow verification.
+Create a clear checklist for understanding product return rights in network marketing. List reading cooling-off return policies in writing, refusing inventory loading to reach ranks and documenting income claims made during recruitment as must-do items. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 971. WhatsApp Business Safety For Remote Workers
+## 971. Cryptocurrency Mining Package Scams (paid)
 
-Remote workers want WhatsApp business explained without jargon on home Wi-Fi. Produce a message draft to secure business WhatsApp numbers in everyday words: limit linked devices to trusted staff computers; review catalogue and payment links regularly, for first-time users. Reminder: customers trust messages from hijacked numbers.
+Prepare an ordered plan for recognising cloud mining package scams. Set out doubting promised daily mining returns, verifying mining company registration and facilities and refusing packages requiring recruitment for withdrawals as separate checks. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 972. Backup Restore Drills: Calm Steps For Frequent Travellers
+## 972. Forex Trading Signal and Account Management Scams (paid)
 
-Backup Restore Drills safety matters for frequent travellers on trips. Build a comparison table to prove backups actually restore: restore sample files on a spare device; note how long recovery really takes, with private details invented. Remember: untested backups are only hopeful copies.
+Make a careful checklist for recognising forex account management scams. Show checking broker regulation in operating countries, refusing managers demanding trading account passwords and understanding leverage risks before depositing funds in that order. Add a final self-test of five questions with honest answers.
 
-### 973. Parents Of Teenagers And Malware Warning Signs Safety
+## 973. Binary Options Platform Withdrawal Traps (paid)
 
-When worries about malware warning signs grow at home evenings, parents of teenagers need trusted steps. Draft a message draft to recognise possible malware without panic: first note new pop-ups, battery drain and redirects, then use built-in protection scans from official settings, for [group size] people. End here: random cleaner apps can worsen problems.
+Draft clear steps for avoiding binary options platform traps. Work through recognising unregulated platforms blocking withdrawals, then refusing bonus terms locking deposits indefinitely, and finally reporting losses through cybercrime channels. Finish with a tidy folder structure for the related documents.
 
-### 974. Suspicious Login Response Habits For Freelancers
+## 974. Online Rummy and Poker Platform Legality (paid)
 
-Freelancers face risks from suspicious login response in a spare room. Prepare a comparison table to respond to unknown login alerts calmly, with time to change passwords from a clean trusted device and practice to revoke sessions after changing credentials, with no new tools to buy. Mention that alert messages themselves can be fake.
+Draft a short script and checklist for understanding online card game platform risks. Go through checking state laws on real-money gaming; next, setting deposit limits inside platform settings; last, refusing agents offering credit for gameplay. Add what to do in the first hour if something still goes wrong.
 
-### 975. Data Breach Notices Safety For Clinic Front-Desk Staff
+## 975. Fantasy Sports Tax and Withdrawal Documentation (paid)
 
-Blunting data breach notices fits routines for clinic front-desk staff during patient hours. Design a message draft to act sensibly after breach notifications around chances to change reused passwords on affected accounts first and watch for phishing using breach details, at zero cost. Note that breach emails can also be imitated.
+Build a short safety routine for documenting fantasy sports winnings and withdrawals. List tracking TDS deductions on net winnings, preserving platform statements for tax filing and verifying bank account ownership for withdrawals as must-do items. End with what to save as proof and where to keep it safely.
 
-### 976. Practical SMS Scams Guidance For Donation Volunteers
+## 976. Lottery Ticket Online Purchase Legality (paid)
 
-Confidence around SMS scams grows when donation volunteers practise collecting locally. Set a tips sheet to judge bank-style text messages safely with drills to distrust links inside urgent texts and check balances inside official banking apps, in large print. Remember: sender names can be imitated.
+Create a simple review routine for understanding online lottery purchase legality. Explain checking state lottery rules before buying first, followed by refusing foreign lottery syndicate offers and verifying prize claims through official gazettes. End with what to save as proof and where to keep it safely.
 
-### 977. Help Parents At Home Handle WhatsApp Forwards
+## 977. Horse Racing Betting Tipster Scams (paid)
 
-Protecting my parents at home against WhatsApp forwards starts with calm habits. Create a plain-English guide to slow down before forwarding alarming messages: search exact phrases for official confirmation; check dates on old viral warnings, in one weekend sitting. Note that forwards often lose their original context.
+Create a clear checklist for recognising racing tipster scams. Work through doubting promised winner information sales, then refusing tipsters demanding percentages after losses, and finally understanding betting legality in your state. End with what to save as proof and where to keep it safely.
 
-### 978. Practical Courier Parcel Scams Guidance For College Students
+## 978. Casino Junket and Credit Marker Risks (paid)
 
-Questions about courier parcel scams keep coming from college students in a hostel. Answer with a tips sheet to handle parcel delivery messages safely, by urgency: track parcels only on official courier sites; refuse small fees through message links, with only a phone. Warn that fake tracking pages harvest card details.
+Build a plain-English guide for evaluating casino junket offers abroad. Work through understanding credit marker repayment obligations, then checking travel and hotel inclusions honestly, and finally setting loss limits before departure dates. Add the exact words to use when refusing a suspicious request.
 
-### 979. Everyday Electricity Bill Scams Confidence For Small Shop Owners
+## 979. Chit Auction Online Platform Verification (paid)
 
-Handling electricity bill scams calmly is learnable for small shop owners at billing counters. Shape a plain-English guide to verify power-bill threats without panic: check dues through official utility channels, then distrust personal numbers sending disconnection warnings, at a calm pace. Close with this: urgency pushes people past simple checks.
+Create a clear checklist for verifying online chit platforms before joining. Set out checking state chit registrar approvals, understanding foreman commission structures clearly and starting with small chit values initially as separate checks. End with what to save as proof and where to keep it safely.
 
-### 980. Protecting Remote Workers: KYC Update Scams Basics
+## 980. Crowdfunding Platform Donation Verification (paid)
 
-Nobody taught remote workers about KYC update scams, yet risks arrive on home Wi-Fi. Teach them to respond to KYC warnings through official routes through a tips sheet: use bank channels already known and trusted; refuse document uploads through message links, with Indian examples. Final line: copied bank logos prove nothing.
+Draft ordered steps for verifying crowdfunding campaigns before donating. Walk through checking beneficiary identity and hospital estimates, preferring platforms verifying medical documents and refusing campaigns pressuring urgent anonymous transfers without skipping checks. End with what to save as proof and where to keep it safely.
 
-### 981. Help Frequent Travellers Handle SIM Swap Warnings
+## 981. Charity NGO Registration and FCRA Checks (paid)
 
-After a SIM swap warnings scare, frequent travellers on trips want steadier habits. Make a plain-English guide to notice signs a SIM may be hijacked: immediately act quickly when signal vanishes unexpectedly, later protect carrier accounts with extra verification, in large print. Reassure them: losing mobile signal can block recovery codes.
+Prepare a step-by-step summary for verifying charity registrations before donating. List checking NGO Darpan and tax exemption status, reviewing annual reports for fund utilisation and confirming bank accounts match registered names as must-do items. End by separating safe shortcuts from risky ones people often take.
 
-### 982. Practical Job Offer Scams Guidance For Parents Of Teenagers
+## 982. Temple Renovation Fund Collection Verification (paid)
 
-For parents of teenagers at home evenings, job offer scams can feel urgent. Slow it down with a tips sheet to spot fake job offers early: refuse fees for interviews or training kits; verify companies through official websites independently, in one weekend sitting. Note that easy money offers often target job seekers.
+Write a structured set of notes for verifying temple renovation fund collections. Go through confirming collections authorised by trust boards; next, donating through trust bank accounts directly; last, asking for receipts with registration numbers. End by separating safe shortcuts from risky ones people often take.
 
-### 983. Everyday Loan App Traps Confidence For Freelancers
+## 983. School Building Fund Alumni Collection Scams (paid)
 
-Lessons on loan app traps for freelancers in a spare room should feel friendly. Write a plain-English guide to avoid predatory instant-loan apps with room to check lender identity before granting contacts access and time to refuse apps demanding photo gallery access, with only a phone. Warning: borrowed money should never cost privacy and dignity.
+Build a short safety routine for verifying alumni school fund collections. List confirming appeals through school administration offices, checking bank account names against school trusts and refusing collectors using personal UPI IDs as must-do items. End by separating safe shortcuts from risky ones people often take.
 
-### 984. Protecting Clinic Front-Desk Staff: Investment Tip Scams Basics
+## 984. Disaster Relief Fund Official Channel Verification (paid)
 
-Monthly checks on investment tip scams suit clinic front-desk staff during patient hours. Plan a tips sheet to question too-good investment pitches with triggers to verify advisers through official regulator listings and refuse tips arriving through chat groups, at a calm pace. Note that screenshots of profits can be fabricated.
+Build a plain-English guide for donating to disaster relief through official channels. Walk through using government relief fund portals directly, verifying NGO relief work through local reports and refusing viral appeals with personal accounts without skipping checks. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 985. Help School Teachers Handle Crypto Giveaway Scams
+## 985. Blood Donation Camp Organiser Verification (paid)
 
-Busy days make crypto giveaway scams harder for school teachers between classes. Give them a plain-English guide to ignore celebrity crypto giveaway bait for real life: refuse sending coins to receive more, then verify announcements on official project channels, with Indian examples. Stress that giveaway pages often copy real branding.
+Build a decision guide for verifying blood donation camp organisers. Set out checking hospital or blood bank partnerships, confirming sterile single-use equipment practices and receiving donor cards with camp details as separate checks. Finish with a tidy folder structure for the related documents.
 
-### 986. Practical Charity Donation Scams Guidance For Online Sellers
+## 986. Organ Donation Pledge Card Misuse Myths (paid)
 
-Confidence around charity donation scams grows when online sellers practise handling daily orders. Set a tips sheet to donate after disasters without feeding impostors with drills to reach charities through addresses already known and check receiver names before UPI payment, in large print. Remember: emotional photos can be copied from elsewhere.
+Make a one-page checklist for understanding organ donation pledge card limits. Cover knowing family consent matters at hospitals, registering through official transplant authority portals and discussing wishes with family members clearly. Add what to do in the first hour if something still goes wrong.
 
-### 987. Everyday Tax Refund Scams Confidence For Job Seekers
+## 987. Eye Donation Pledge and Family Awareness (paid)
 
-Helping job seekers handle tax refund scams applying by phone starts with listening. Offer a plain-English guide to handle refund messages through official tax channels: how to distrust refund links in texts and emails and keep PAN details away from unknown callers, in one weekend sitting. Mention that refunds never need secret codes.
+Write a structured set of notes for recording eye donation wishes responsibly. Describe registering with eye banks serving your city, informing family about time-sensitive procedures and keeping contact numbers accessible at home with everyday examples. Close with how to review this again after any big life change.
 
-### 988. Protecting Elderly Neighbours: Travel Booking Scams Basics
+## 988. Body Donation to Medical Colleges Process (paid)
 
-Elderly neighbours want travel booking scams explained without jargon living alone. Produce a tips sheet to book trips without fake agent traps in everyday words: verify hotel details through official property channels; refuse full payment to personal accounts, with only a phone. Reminder: copied hotel photos make fake listings look real.
+Prepare a calm, ordered checklist for arranging body donation to medical colleges. Describe contacting anatomy departments for consent forms, discussing decisions with close family members and documenting wishes alongside will papers with everyday examples. End by separating safe shortcuts from risky ones people often take.
 
-### 989. Help Housing-Society Volunteers Handle Rental Deposit Scams
+## 989. Medical Second Opinion Online Platform Privacy (paid)
 
-Rental Deposit Scams safety matters for housing-society volunteers in the society office. Build a plain-English guide to rent homes without deposit fraud: visit properties or verify owners carefully; refuse token payments under time pressure, at a calm pace. Remember: attractive rents can hide copied listings.
+Create a clear checklist for seeking second opinions through online platforms. Deal with uploading reports only to verified specialist platforms, redacting identity details where platforms allow and verifying doctor registration numbers displayed one at a time. End with the records worth keeping and the ones safe to delete.
 
-### 990. Practical Matrimonial Profile Scams Guidance For Restaurant Billing Staff
+## 990. Genetic Test Result Insurance Implications (paid)
 
-When worries about matrimonial profile scams grow in the lunch rush, restaurant billing staff need trusted steps. Draft a tips sheet to spot money traps in matrimonial chats: first delay financial help until identities are verified, then watch for emergencies arriving too quickly, with Indian examples. End here: affection can be scripted by impostors.
+Prepare a calm, ordered checklist for understanding genetic test result implications. Go through asking how results affect insurance disclosures; next, checking laboratory accreditation before testing; last, seeking genetic counselling for serious findings. Close with how long each record should be kept, and why.
 
-### 991. Everyday Scholarship And Exam Scams Confidence For Coaching-Centre Students
+## 991. Fertility App Cycle Data Privacy (paid)
 
-Coaching-centre students face risks from scholarship and exam scams sharing notes online. Prepare a plain-English guide to verify scholarship and exam offers safely, with time to use official institution websites for applications and practice to refuse fees sent to personal accounts, in large print. Mention that fake deadlines push students into quick payments.
+Build a plain-English guide for protecting cycle data in fertility apps. Take reviewing data sharing with advertisers carefully, using apps with local storage options and deleting accounts when tracking ends in a sensible sequence. Close with a two-minute monthly check that keeps this habit alive.
 
-### 992. Protecting Family Sharing A Tablet: Cyber Fraud Reporting Basics
+## 992. Pregnancy App Hospital Marketing Data (paid)
 
-Blunting cyber fraud reporting fits routines for family members around one shared tablet. Design a tips sheet to report cyber fraud through official Indian channels around chances to call 1930 promptly after money loss and file on the official cybercrime portal, in one weekend sitting. Note that screenshots and transaction references strengthen reports.
+Prepare a step-by-step summary for understanding pregnancy app data marketing. Explain limiting due date and location sharing first, followed by refusing targeted loan offers during pregnancy and reviewing partner sharing settings monthly. Finish with a tidy folder structure for the related documents.
 
-### 993. Help New Smartphone Users Handle Deepfake Video Calls
+## 993. Baby Name and Astrology App Data (paid)
 
-Small habits against deepfake video calls help new smartphone users in month one online. Turn them into a plain-English guide to verify surprising video calls from bosses or relatives: they ask questions only the real person knows, then they confirm payment requests through another channel, with only a phone. Remember: seeing a face is no longer proof.
+Make a careful checklist for using baby name apps without oversharing. Deal with avoiding exact birth time and hospital details, checking horoscope report upselling tactics and deleting profiles after naming decisions one at a time. Finish with a tidy folder structure for the related documents.
 
-### 994. Practical Romance Scams Guidance For Small-Office Teams
+## 994. Matrimonial Biodata Sharing Boundaries (paid)
 
-Romance Scams confusion leaves small-office teams unsure with shared computers. Clear it with a tips sheet to notice money requests inside online relationships: how to keep financial boundaries with people never met, when to tell a trusted friend about escalating requests, at a calm pace. Plainly: secrecy requests protect the impostor.
+Write a no-jargon explanation for sharing matrimonial biodata safely. Cover limiting salary and property details initially, watermarking photographs sent to prospects and verifying family details through mutual contacts. End by marking which steps need the account holder personally present.
 
-### 995. Everyday Browser Extensions Confidence For Video Creators
+## 995. Wedding Invitation Website Guest Data (paid)
 
-Safer choices around browser extensions begin posting daily for video creators. Compare options in a plain-English guide to keep browser add-ons trustworthy: chances to remove extensions nobody remembers installing versus limit extensions that read every page, with Indian examples. Flag this: useful tools can change owners and behaviour.
+Make a careful checklist for collecting RSVPs through wedding websites. Explain password protecting guest list pages first, followed by limiting address details visible to visitors and deleting guest data after celebrations conclude. End with what to save as proof and where to keep it safely.
 
-### 996. Protecting Donation Volunteers: Download Sources Basics
+## 996. Funeral Announcement Contact Number Exposure (paid)
 
-Donation volunteers deserve confidence with download sources collecting locally. Coach them to choose safe places to download software using a tips sheet: first prefer official maker or app-store listings, next distrust unofficial free-copy download pages, in large print. Remind them: free copies can carry hidden malware.
+Create a calm action plan for publishing funeral announcements safely. Take using family member numbers prepared for calls, avoiding home addresses in public notices and removing online announcements after ceremonies in a sensible sequence. End with what to save as proof and where to keep it safely.
 
-### 997. Everyday Email Attachments Confidence For Parents At Home
+## 997. Property Sale Listing Photo Privacy (paid)
 
-Helping my parents handle email attachments at home starts with listening. Offer a plain-English guide to open attachments without inviting malware: how to confirm unexpected invoices through another channel and distrust documents demanding macros be enabled, in one weekend sitting. Mention that familiar sender names can be spoofed.
+Prepare a step-by-step summary for photographing homes for sale listings safely. Set out removing family photographs and documents from frames, avoiding shots revealing security system details and watermarking images against listing theft as separate checks. End with a calm recovery path if the worst has already happened.
 
-### 998. Protecting College Students: USB Drives Basics
+## 998. Vehicle Sale Listing Number Plate Exposure (paid)
 
-College students want USB drives explained without jargon in a hostel. Produce a tips sheet to handle found or shared USB drives safely in everyday words: scan shared drives with updated protection; keep personal backups away from unknown computers, with only a phone. Reminder: a free drive can carry harmful files.
+Write a structured set of notes for listing vehicles for sale without plate misuse. Walk through blurring registration plates in public photographs, meeting buyers at neutral public locations and completing transfer paperwork before handing keys without skipping checks. Finish with questions to ask the provider when answers stay unclear.
 
-### 999. Help Small Shop Owners Handle Public Charging Ports
+## 999. Furniture Resale Buyer Visit Safety (paid)
 
-Public Charging Ports safety matters for small shop owners at billing counters. Build a plain-English guide to charge phones safely while travelling: prefer personal chargers and power banks; choose charge-only options when prompts appear, at a calm pace. Remember: unknown ports deserve caution like unknown networks.
+Create a calm action plan for selling furniture to online buyers safely. Describe scheduling visits when family members are home, accepting payment confirmation before loading items and avoiding sharing full address until appointments confirm with everyday examples. End with what to save as proof and where to keep it safely.
 
-### 1000. Practical Bluetooth And Nearby Sharing Guidance For Remote Workers
+## 1000. Electronics Resale IMEI and Serial Checks (paid)
 
-When worries about Bluetooth and nearby sharing grow on home Wi-Fi, remote workers need trusted steps. Draft a tips sheet to control wireless sharing around strangers: first turn off discoverability when not needed, then decline unexpected pairing or file requests, with Indian examples. End here: convenience settings can stay open too long.
+Draft clear steps for selling electronics with serial number safety. Work through recording IMEI numbers before buyer meetings, then factory resetting devices in buyer presence, and finally issuing sale receipts with buyer identity noted. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 1001. Everyday Smart Cameras And TVs Confidence For Frequent Travellers
+## 1001. Jewellery Sale to Online Buyers Risks (paid)
 
-Frequent travellers face risks from smart cameras and tvs on trips. Prepare a plain-English guide to protect connected cameras and televisions, with time to change default device account passwords and practice to review who can view camera feeds, in large print. Mention that indoor devices deserve account-level care.
+Draft ordered steps for selling jewellery outside established jewellers. List preferring hallmarking centres and reputed buyers, verifying payment settlement before handing ornaments and avoiding home visits from unknown buyers as must-do items. Finish with questions to ask the provider when answers stay unclear.
 
-### 1002. Protecting Parents Of Teenagers: Guest Wi-Fi Separation Basics
+## 1002. Antique and Collectible Valuation Scams (paid)
 
-Blunting guest Wi-Fi separation fits routines for parents of teenagers at home evenings. Design a tips sheet to separate visitors from home devices around chances to enable guest networks for visitors and gadgets and keep router settings away from guests, in one weekend sitting. Note that shared passwords spread beyond intended guests.
+Prepare an ordered plan for valuing antiques and collectibles safely. Walk through seeking multiple independent valuations first, refusing buyers demanding certification fees upfront and checking export restrictions on heritage items without skipping checks. Finish with questions to ask the provider when answers stay unclear.
 
-### 1003. Help Freelancers Handle VPN Choices
+## 1003. Stamp and Coin Collection Online Trading (paid)
 
-Small habits against VPN choices help freelancers in a spare room. Turn them into a plain-English guide to decide when a VPN actually helps: they compare privacy claims against real needs, then they avoid free VPNs with unclear business models, with only a phone. Remember: a VPN shifts trust rather than removing it.
+Write a practical guide for trading stamps and coins online safely. Show verifying dealer association memberships, using escrow or platform payments where available and photographing collections for insurance records in that order. Add what to do in the first hour if something still goes wrong.
 
-### 1004. Practical Passkeys Guidance For Clinic Front-Desk Staff
+## 1004. Comic and Trading Card Investment Hype (paid)
 
-Passkeys confusion leaves clinic front-desk staff unsure during patient hours. Clear it with a tips sheet to move suitable accounts to passkey sign-in: how to test passkeys on a second device, when to keep recovery options until sign-in works everywhere, at a calm pace. Plainly: deleting old methods too early causes lockouts.
+Make a careful checklist for evaluating collectible card investment hype. Set out checking graded population reports independently, refusing promised appreciation claims by sellers and storing valuable cards in insured locations as separate checks. End by separating safe shortcuts from risky ones people often take.
 
-### 1005. Everyday Recovery Codes Confidence For School Teachers
+## 1005. Sneaker Resale Authentication Platform Risks (paid)
 
-Safer choices around recovery codes begin between classes for school teachers. Compare options in a plain-English guide to store backup codes for locked-out days: chances to keep printed codes away from devices versus regenerate codes after sharing or losing them, with Indian examples. Flag this: screenshots in cloud albums are weak storage.
+Build a short safety routine for buying limited sneakers through resale platforms. List verifying authentication processes and return rights, checking size and condition photographs carefully and refusing off-platform payment discounts as must-do items. Add what to do in the first hour if something still goes wrong.
 
-### 1006. Protecting Online Sellers: Login Alerts And Sessions Basics
+## 1006. Luxury Watch Purchase Authentication Checks (paid)
 
-Online sellers deserve confidence with login alerts and sessions handling daily orders. Coach them to review active sessions and login alerts using a tips sheet: first sign out devices nobody recognises, next check alert settings on email and banking, in large print. Remind them: old sessions can outlive password changes.
+Write a structured set of notes for buying luxury watches without counterfeit risk. Walk through verifying serial numbers with authorised service centres, demanding box and papers matching the watch and using escrow for high-value private sales without skipping checks. End by marking which steps need the account holder personally present.
 
-### 1007. Help Job Seekers Handle Third-Party App Access
+## 1007. Designer Handbag Resale Verification (paid)
 
-Third-Party App Access myths leave job seekers exposed applying by phone. Bust the biggest in a plain-English guide to prune apps connected to main accounts: revoke access for services no longer used; review what data each connection can see, in one weekend sitting. Finish here: forgotten connections keep quiet access.
+Prepare careful steps for verifying designer handbags in resale markets. Set out checking authenticity cards and stitching details, using professional authentication services for costly pieces and refusing sellers avoiding platform payments as separate checks. Close with how long each record should be kept, and why.
 
-### 1008. Practical Old Account Closure Guidance For Elderly Neighbours
+## 1008. Perfume and Cosmetic Counterfeit Online Sales (paid)
 
-Elderly neighbours asked for help with old account closure living alone. Respond with a tips sheet to close forgotten accounts safely: they search inboxes for old signup messages before they download needed records before closing accounts, with only a phone. Add that dormant accounts still hold personal data.
+Make a one-page checklist for avoiding counterfeit perfumes and cosmetics online. Show buying from authorised brand stores where possible, checking batch codes and packaging quality and refusing prices far below retail for luxury brands in that order. Finish with a tidy folder structure for the related documents.
 
-### 1009. Everyday Cloud Drive Sharing Confidence For Housing-Society Volunteers
+## 1009. Protein Supplement Authenticity Verification (paid)
 
-Cloud Drive Sharing choices affect money and peace of mind for housing-society volunteers in the society office. Guide them to share files without exposing whole folders in a plain-English guide: set view-only access for sensitive documents; expire links after the need ends, at a calm pace. Highlight: anyone-with-link settings travel further than intended.
+Make a one-page checklist for verifying protein supplement authenticity. Set out checking importer stickers and batch verification codes, buying from authorised distributors only and reporting counterfeit products to brand companies as separate checks. Add what to do in the first hour if something still goes wrong.
 
-### 1010. Protecting Restaurant Billing Staff: Document Sharing Basics
+## 1010. Baby Formula and Diaper Subscription Scams (paid)
 
-Document Sharing examples reach restaurant billing staff in the lunch rush in real life monthly. Use them in a tips sheet to share identity documents with less exposure: mask copies where official guidance allows, then send documents through channels already verified, with Indian examples. Warn that full document images can be reused by impostors.
+Draft a short script and checklist for subscribing to baby product deliveries safely. Include verifying seller authorisation for formula brands; also checking expiry dates on delivered stock; and pausing subscriptions as babies outgrow sizes. Close with how to review this again after any big life change.
 
-### 1011. Help Coaching-Centre Students Handle Photo Location Metadata
+## 1011. Pet Food Subscription and Recall Alerts (paid)
 
-Steady practice with photo location metadata protects coaching-centre students sharing notes online. Arrange a plain-English guide to share photos without revealing home locations around moments to remove location data before public posting and check camera location settings monthly, in large print. Warning: holiday photos can reveal empty homes.
+Create a clear checklist for managing pet food subscriptions and recalls. Include registering products for recall notifications; also checking batch numbers during safety alerts; and storing food away from humidity and pests. Add what to do in the first hour if something still goes wrong.
 
-### 1012. Practical Location Sharing Controls Guidance For Family Sharing A Tablet
+## 1012. Home Cleaning Service Staff Verification (paid)
 
-Protecting family members around one shared tablet against location sharing controls starts with calm habits. Create a tips sheet to share live location only with clear limits: set time limits for family location sharing; review apps holding always-on location, in one weekend sitting. Note that convenience can become quiet surveillance.
+Write a no-jargon explanation for verifying home cleaning service staff. Deal with booking through platforms with identity verification, securing valuables before deep cleaning sessions and rating services honestly after completion one at a time. End by marking which steps need the account holder personally present.
 
-### 1013. Everyday Video Call Privacy Confidence For New Smartphone Users
+## 1013. Plumber and Electrician Aggregator Verification (paid)
 
-Questions about video call privacy keep coming from new smartphone users in month one online. Answer with a plain-English guide to run video calls without leaking private details, by urgency: check backgrounds for documents and screens; use waiting rooms for public meeting links, with only a phone. Warn that meeting links can travel beyond invitees.
+Create a clear checklist for hiring plumbers and electricians through aggregators. Deal with verifying technician identity against booking details, agreeing charges before work begins and paying through platform channels for warranty support one at a time. Finish by naming the warning sign that means stop and seek help.
 
-### 1014. Protecting Small-Office Teams: Invoice Fraud Basics
+## 1014. Pest Control Chemical Safety Documentation (paid)
 
-Handling invoice fraud calmly is learnable for small-office teams with shared computers. Shape a tips sheet to verify supplier payment changes before paying: confirm bank-detail changes through known numbers, then pause when invoice urgency suddenly increases, at a calm pace. Close with this: copied letterheads make fake invoices look routine.
+Prepare an ordered plan for hiring pest control services safely. Explain asking chemical names and safety data sheets first, followed by keeping children and pets away during treatment and verifying service warranty terms in writing. End with a calm recovery path if the worst has already happened.
 
-### 1015. Help Video Creators Handle Staff Access And Offboarding
+## 1015. Water Tank Cleaning Service Verification (paid)
 
-Nobody taught video creators about staff access and offboarding, yet risks arrive posting daily. Teach them to give staff only access their roles need through a plain-English guide: create separate logins for every person; remove access the day someone leaves, with Indian examples. Final line: shared logins hide who changed what.
+Prepare careful steps for hiring water tank cleaning services. Take checking equipment and disinfection methods used, supervising access to terraces and tanks and scheduling cleaning before summer demand peaks in a sensible sequence. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 1016. Practical Customer Data Handling Guidance For Donation Volunteers
+## 1016. Septic Tank Cleaning Safety and Legality (paid)
 
-After a customer data handling scare, donation volunteers collecting locally want steadier habits. Make a tips sheet to guard customer details in daily business: immediately limit customer lists to staff who need them, later avoid sending full lists through personal chats, in large print. Reassure them: customer trust is part of business value.
+Write calm, usable notes for arranging septic tank cleaning lawfully. Deal with hiring mechanised cleaning services only, refusing manual scavenging arrangements firmly and verifying disposal at authorised treatment plants one at a time. End with the records worth keeping and the ones safe to delete.
 
-### 1017. Help Parents At Home Handle Website Admin Accounts
+## 1017. Lift Maintenance Contract and Safety Audits (paid)
 
-Website Admin Accounts myths leave my parents exposed at home. Bust the biggest in a plain-English guide to protect business websites from takeover: update site software and plugins promptly; remove unused admin accounts and plugins, in one weekend sitting. Finish here: abandoned plugins become open doors.
+Prepare an ordered plan for auditing lift maintenance contracts in buildings. Go through verifying annual maintenance visit records; next, checking emergency alarm and intercom function monthly; last, confirming licence renewal with lift inspectorate. Close by noting which details must never be shared with strangers.
 
-### 1018. Practical Domain And Hosting Accounts Guidance For College Students
+## 1018. Fire Extinguisher Refilling Service Verification (paid)
 
-College students asked for help with domain and hosting accounts in a hostel. Respond with a tips sheet to secure domains and hosting logins: they lock domains against unauthorised transfers before they protect registrar accounts with second factor, with only a phone. Add that losing a domain can silence a business online.
+Build a plain-English guide for verifying fire extinguisher refilling services. Deal with checking pressure gauges and service tags, using authorised refilling agencies only and training household members on extinguisher use one at a time. End with the records worth keeping and the ones safe to delete.
 
-### 1019. Everyday Billing Computers Confidence For Small Shop Owners
+## 1019. Gas Pipeline Leak Emergency Response (paid)
 
-Billing Computers choices affect money and peace of mind for small shop owners at billing counters. Guide them to protect shop billing computers daily in a plain-English guide: separate billing work from casual browsing; back up accounts data away from the counter, at a calm pace. Highlight: one infected counter machine can stop billing.
+Write a no-jargon explanation for responding to suspected piped gas leaks. Set out ventilating rooms without switching electrical appliances, calling gas company emergency numbers from outside and avoiding flames until technicians declare safety as separate checks. End with what to save as proof and where to keep it safely.
 
-### 1020. Protecting Remote Workers: Seller Account Protection Basics
+## 1020. Electrical Earthing and Lightning Protection Checks (paid)
 
-Seller Account Protection examples reach remote workers on home Wi-Fi in real life monthly. Use them in a tips sheet to protect marketplace seller accounts: review payout bank details after every alert, then distrust support chats asking for codes, with Indian examples. Warn that payout changes deserve slow verification.
+Prepare an ordered plan for checking home earthing and lightning protection. List testing earth pit resistance through licensed electricians, inspecting surge protectors after monsoon storms and documenting wiring diagrams for future repairs as must-do items. End with the records worth keeping and the ones safe to delete.
 
-### 1021. Help Frequent Travellers Handle WhatsApp Business
+## 1021. Water Quality Testing Laboratory Verification (paid)
 
-Steady practice with WhatsApp business protects frequent travellers on trips. Arrange a plain-English guide to secure business WhatsApp numbers around moments to limit linked devices to trusted staff computers and review catalogue and payment links regularly, in large print. Warning: customers trust messages from hijacked numbers.
+Prepare careful steps for choosing water quality testing laboratories. Cover checking NABL accreditation for test reports, collecting samples in sterile containers provided and comparing results against drinking water standards. Close with a two-minute monthly check that keeps this habit alive.
 
-### 1022. Practical Backup Restore Drills Guidance For Parents Of Teenagers
+## 1022. Air Quality Monitor Calibration and Placement (paid)
 
-Protecting parents of teenagers at home evenings against backup restore drills starts with calm habits. Create a tips sheet to prove backups actually restore: restore sample files on a spare device; note how long recovery really takes, in one weekend sitting. Note that untested backups are only hopeful copies.
+Write practical tips for placing home air quality monitors correctly. Explain positioning sensors away from kitchens and windows first, followed by calibrating against reference readings periodically and interpreting AQI trends without panic buying purifiers. Add the exact words to use when refusing a suspicious request.
 
-### 1023. Everyday Malware Warning Signs Confidence For Freelancers
+## 1023. Noise Pollution Complaint Documentation Process (paid)
 
-Questions about malware warning signs keep coming from freelancers in a spare room. Answer with a plain-English guide to recognise possible malware without panic, by urgency: note new pop-ups, battery drain and redirects; use built-in protection scans from official settings, with only a phone. Warn that random cleaner apps can worsen problems.
+Build a short safety routine for documenting noise pollution complaints effectively. Include recording decibel readings with timestamps; also filing complaints through municipal portals; and coordinating with neighbours for collective representation. End with the records worth keeping and the ones safe to delete.
 
-### 1024. Protecting Clinic Front-Desk Staff: Suspicious Login Response Basics
+## 1024. Stray Animal Feeding and Society Disputes (paid)
 
-Handling suspicious login response calmly is learnable for clinic front-desk staff during patient hours. Shape a tips sheet to respond to unknown login alerts calmly: change passwords from a clean trusted device, then revoke sessions after changing credentials, at a calm pace. Close with this: alert messages themselves can be fake.
+Make a one-page checklist for handling stray animal feeding disputes peacefully. Include following animal welfare board guidelines on feeding spots; also documenting harassment incidents with dates; and involving municipal animal control for sterilisation drives. Finish with a tidy folder structure for the related documents.
 
-### 1025. Help School Teachers Handle Data Breach Notices
+## 1025. Tree Felling Permission and Neighbour Disputes (paid)
 
-Nobody taught school teachers about data breach notices, yet risks arrive between classes. Teach them to act sensibly after breach notifications through a plain-English guide: change reused passwords on affected accounts first; watch for phishing using breach details, with Indian examples. Final line: breach emails can also be imitated.
+Prepare a calm, ordered checklist for seeking tree felling permissions lawfully. Go through applying through municipal tree authorities; next, documenting dangerous tree conditions photographically; last, refusing contractors offering illegal felling services. Finish with a note on costs, so safety never needs paid shortcuts.
+
