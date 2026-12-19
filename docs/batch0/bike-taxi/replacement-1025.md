@@ -1412,7 +1412,7 @@ I left my umbrella on a bike taxi after dropping near [office gate]. Draft a mes
 
 ### 352. Wrong Vehicle Type Booked
 
-Provide a message for this ride problem: I accidentally booked a bike when I needed space for a large parcel. Note the booking and cancellation times in case a charge appears later. Refer to [booking time] and [reason for cancelling], keep sentences short, and make it usable at the pickup point.
+Build a vehicle-selection checklist for transporting [parcel dimensions] and [weight] after mistakenly ordering a bike taxi. Check platform baggage restrictions and choose an appropriate courier or larger vehicle; never balance an oversized load on a motorcycle. Explain how to cancel the unsuitable booking through the app and verify any displayed fee before arranging replacement transport.
 
 ### 353. Office Presentation Day Travel Prep
 
@@ -3312,7 +3312,7 @@ A court hearing at [court complex] demands early arrival and formal appearance. 
 
 ### 827. Improvement Suggestion Feedback
 
-Outline a template because pickup instructions in my area are confusing and I want to suggest a fix. Be fair about traffic and gate delays that were outside the driver control. Mention [pickup area] with [ride time], stay courteous but firm, and flag anything to confirm in the app.
+Draft a product improvement report about confusing pickup instructions at [location]. Identify the ambiguous interface text, describe the expected behavior, provide reproducible steps without personal identifiers, and propose a landmark confirmation screen. Include measurable acceptance criteria for clearer pickup guidance.
 
 ### 828. Work Trip Reimbursement Ride Records
 
@@ -3852,7 +3852,7 @@ Steep winding roads in [hill town] feel different from city bike taxi rides. Cre
 
 ### 962. Documents Folder Missing
 
-Create a step list for this bike-taxi situation: a folder with office papers was left behind during a rushed drop. Contact the driver through the app quickly and describe the item without sharing passwords. Include [item description] and [drop point], keep it polite, and end with one clear request.
+Prepare a confidential-document incident checklist after leaving [document types] in a bike taxi. Use the platform's lost-item channel, notify the responsible workplace information-security contact if sensitive papers are involved, record the incident timeline, and assess whether access credentials or identifiers need protection. Avoid revealing document contents to strangers; distinguish confirmed recovery from suspected exposure.
 
 ### 963. Cab Versus Metro Interview Day
 
