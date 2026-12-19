@@ -992,7 +992,7 @@ I exit the metro at [metro station] and need a bike taxi for the last three kilo
 
 ### 247. Payment Method Receipt Mismatch
 
-Draft a guide because I paid by UPI but the receipt summary mentions cash for the same ride. Keep the transaction time and status ready, but hide bank details and passwords. Include [amount paid] and [ride date and time], keep it polite, and end with one clear request.
+Act as a receipt reconciliation assistant. Build a three-column comparison of [UPI transaction reference], [app receipt payment method] and [settlement status]. Draft a correction request for the billing team, asking for an amended receipt rather than another payment. Redact account identifiers and distinguish pending transactions from confirmed debits.
 
 ### 248. New Metro Line Commute Redesign
 
@@ -1052,7 +1052,7 @@ Waterlogging near [underpass name] often blocks my usual bike taxi route during 
 
 ### 262. Partial Payment After Dispute
 
-Prepare a checklist after this happened: I agree with part of the fare but dispute an extra charge on the bill. Confirm whether the driver or app shows the payment as received before paying again. Include [amount paid] and [ride date and time], keep it polite, and end with one clear request.
+Help me separate the undisputed base fare from [contested surcharge]. Produce a ledger showing agreed amount, disputed amount, already settled amount and outstanding balance. Explain how to request an official split-payment or dispute process without assuming it exists; avoid unilateral deductions or repeat transfers.
 
 ### 263. Back To Back Meetings Travel Gap
 
@@ -1432,7 +1432,7 @@ I want to rate riders honestly without punishing traffic delays beyond their con
 
 ### 357. Cancel After Driver Arrives
 
-Build a checklist around this situation: the driver reached my building but my trip was cancelled by my family. Note the booking and cancellation times in case a charge appears later. Refer to [pickup landmark] and [new plan], keep sentences short, and make it usable at the pickup point.
+My plans changed after the booked rider arrived. Give me a passenger-initiated cancellation decision tree: notify the rider promptly, check the displayed fee before confirming, record the cancellation acknowledgement, and arrange an alternative only if needed. Explain how to contest a fee solely if the published terms or recorded facts support it.
 
 ### 358. Multiple Office Locations Weekly Schedule
 
@@ -1752,7 +1752,7 @@ A guest at my home near [area name] needs a late ride back after dinner. Give me
 
 ### 437. Refund Escalation Message
 
-Create for me a template for a bike-taxi issue where my refund request was closed without resolving the duplicate payment issue. Ask where the money will return and how I will know it has arrived. Include [amount charged] plus [ride date and time], mention the pickup landmark, and keep personal details out.
+Prepare an escalation packet for a closed duplicate-payment refund case. Organize two redacted transaction references, settlement dates, original case ID, prior response and outstanding remedy into a timeline. Write a concise escalation asking for reconciliation by the payments team and a written resolution, without promising a refund.
 
 ### 438. Windy Day Bag Stability Check
 
@@ -2292,7 +2292,7 @@ Some riders arrive without a spare helmet near [college area]. Give me steps for
 
 ### 572. Toll Dispute Support Message
 
-Convert these details into a clear message: I need to question a toll charge with route and time details. Keep cash reimbursement separate from app payment so nothing is paid twice. Add [charge shown] and [route taken], note the ride time, and phrase it ready for app chat or a call.
+Assess whether [toll location] plausibly belongs to [recorded itinerary]. Create an evidence matrix comparing trip map, timestamp, vehicle eligibility, posted toll rules and itemized bill. Mark unknowns for verification rather than inventing rates; draft a request for the platform to substantiate or correct the disputed line item.
 
 ### 573. College Fee Receipt Document Carry
 
@@ -2592,7 +2592,7 @@ Shallow pockets in my trousers make phones slide during rides to [gym]. Create a
 
 ### 647. Receipt For Cancelled Ride
 
-Outline a message because I need proof of a cancellation charge for my travel expense file. Label the purpose of the trip while the details are still fresh in memory. Mention [pickup area] with [drop area], stay courteous but firm, and flag anything to confirm in the app.
+Generate a reimbursement documentation checklist for a cancelled business ride. Request a cancellation-fee receipt with booking identifier, date, currency, fee and tax breakdown where applicable. Provide a short explanation for finance that distinguishes an uncompleted trip from a completed journey, and list acceptable substitute records to confirm with the employer.
 
 ### 648. Office Courier Drop Lunch Pickup
 
@@ -2872,7 +2872,7 @@ As a hearing-impaired passenger travelling to [office area], I rely on text and 
 
 ### 717. Reopening Closed Dispute
 
-Build a template around this situation: support closed my ticket but the duplicate charge is still visible. Ask for the ticket reference and expected update time before closing the chat. Refer to [ticket number if any] and [drop point], keep sentences short, and make it usable at the pickup point.
+Create a reopening brief for a closed support case with an unresolved duplicate debit. Summarize the original ticket, closure reason, new evidence and precise remaining discrepancy. Draft a follow-up referencing the previous case and requesting a linked escalation instead of opening multiple unrelated tickets; omit sensitive banking credentials.
 
 ### 718. Home Repair Technician Coordination Trip
 
@@ -4032,7 +4032,7 @@ Midway to [destination], a rider demanded extra cash beyond the app fare. Write 
 
 ### 1007. Gloves Forgotten After Ride
 
-Outline a script because my riding gloves were left near the seat after a cold morning trip. Thank the driver and agree any return trip cost clearly in advance. Mention [item description] with [drop point], stay courteous but firm, and flag anything to confirm in the app.
+Design a lost-gloves retrieval plan using the official ride-history contact channel. Describe [glove material], [size] and distinctive markings without sharing home address. Ask whether the rider found them, arrange a mutually convenient public handover or platform-approved return, and set a sensible cutoff for replacing the item.
 
 ### 1008. Monthly Commute Carbon Footprint Review
 
