@@ -204,7 +204,7 @@ Compose a talking-points checklist for explaining bike-taxi work to family in [c
 
 ### 50. Airport Ride Battery Low
 
-My phone is at eight percent and I still need a bike taxi from [terminal] to [home locality]. Give me steps to screenshot the rider and vehicle details, note the OTP on paper, agree the drop landmark verbally, and keep enough charge for payment at the end.
+My phone is at eight percent and I need a bike taxi from [terminal] to [home locality]. Explain how to save battery, verify the rider and vehicle before boarding, follow the app's designated trip-start code procedure, and arrange payment safely. Never record or disclose account or payment OTPs.
 
 ### 51. Carrying Laptop Bag Safely
 
@@ -284,7 +284,7 @@ Set out a phone setup guide for bike-taxi work using a [phone model], covering m
 
 ### 70. Sharing OTP At Airport Pickup
 
-At the crowded [terminal] pickup bay, several riders ask for my OTP before I find mine. Write a short script for verifying the vehicle number and rider photo first, sharing the OTP only after mounting, and cancelling safely if a stranger pressures me to board.
+At the crowded [terminal] pickup bay, several riders request a code. Write a script to verify the assigned rider and vehicle before boarding, share only the app-designated trip-start code with that verified rider when required, and cancel safely if pressured. Never disclose account or payment OTPs.
 
 ### 71. Night Ride After Train Arrival
 
@@ -2624,7 +2624,7 @@ Lay out a near-miss log template for bike-taxi riding in [city], recording locat
 
 ### 655. Low Vision Pickup Guidance
 
-I have low vision and cannot read number plates at the busy [station name] pickup point. Plan a booking routine where the rider calls out my name, I verify OTP verbally, and I mount only after confirming the destination aloud.
+I have low vision at [station name] pickup point. Plan accessible verification using the app's accessibility features, official support or trusted assistance to confirm the assigned rider and vehicle before boarding. Explain when to share only the designated trip-start code; never disclose account or payment OTPs.
 
 ### 656. Jewellery Safety On Ride
 
