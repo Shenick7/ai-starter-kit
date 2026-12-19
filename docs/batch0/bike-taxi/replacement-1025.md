@@ -2012,7 +2012,7 @@ The fare estimate to [airport area] jumped sharply during rain and I must decide
 
 ### 502. Waiting After Reaching Drop
 
-Prepare a message after this happened: we reached the building but payment and gate entry took extra minutes. Explain gate, security, or crowd delays factually without blaming the driver unfairly. Work in [driver arrival time] and [pickup gate], separate facts from requests, and end with one clear next step.
+Help me close a completed bike-taxi trip when payment or building entry delays the driver's departure. Use [drop arrival time], [payment status] and [gate access status] to distinguish a completed ride from an unresolved transaction. Check the in-app receipt before paying again, suggest a safe place to finish the transaction without obstructing traffic, and draft a brief acknowledgement if the driver had to wait. Do not assume any extra charge is owed.
 
 ### 503. Fragile Parcel Hand Carry Plan
 
@@ -2892,7 +2892,7 @@ I have low vision and need bike taxi rides to [training centre] with confidence.
 
 ### 722. Compensation Request Without Assumptions
 
-Create a checklist for this bike-taxi situation: I lost time due to a cancelled ride and want support to review options. Stick to observable facts, times, and screenshots rather than guesses about motives. Include [driver arrival time] and [amount shown], keep it polite, and end with one clear request.
+Prepare a cancellation-related compensation request using [promised pickup window], [actual cancellation time], [documented extra expense] and [platform policy]. Separate a refund of an actual charge from a discretionary goodwill credit, calculate only documented incremental costs, and provide a concise support request with evidence and a fallback if the policy excludes compensation. Do not invent entitlement or lost earnings.
 
 ### 723. Weekend Family Errands Bike Loop
 
