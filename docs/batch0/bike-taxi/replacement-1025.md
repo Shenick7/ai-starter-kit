@@ -652,7 +652,7 @@ Longer bike taxi rides leave my back stiff and legs numb, especially in [city] t
 
 ### 162. Comparing Surge With Auto
 
-Make a plan covering this case: I am choosing between a bike taxi and an auto for a time-sensitive trip. Set a firm budget cut-off and a latest departure time before deciding. Mention [budget limit] with [drop area], stay courteous but firm, and flag anything to confirm in the app.
+Compare the bike taxi and auto quotes for [pickup area] to [drop area] at [departure time]. Build a decision table using displayed total fare, pickup ETA, estimated arrival, luggage capacity, weather exposure and cancellation terms. Mark unknowns rather than guessing. Apply my [budget limit] and [arrival deadline], then recommend the feasible option or explain why neither qualifies.
 
 ### 163. Peak Metro Crowd Bike Alternative
 
@@ -932,7 +932,7 @@ I dislike high-speed highway stretches and prefer city roads to [destination]. W
 
 ### 232. Cash Denomination Problem
 
-Provide a message for this ride problem: I need smaller notes before a cash ride from a place with no nearby shops. Avoid paying twice while a pending transaction could still complete on its own. Include [amount paid] and [ride date and time], keep it polite, and end with one clear request.
+Help me prepare exact change for a cash-only bike taxi from [pickup area] where shops are unavailable. Using [estimated fare] and [notes and coins available], list workable denomination combinations, a small contingency for fare variation, and a short message asking whether the rider can provide change. If neither party has change, suggest an agreed platform-supported alternative before departure; never assume the rider must accept it.
 
 ### 233. Metro Weekend Maintenance Bike Plan
 
@@ -972,7 +972,7 @@ My office allows drop-offs only near [parking zone] and guards redirect vehicles
 
 ### 242. Payment During Network Failure
 
-Create a checklist for this bike-taxi situation: mobile data dropped at the drop point just as I opened the payment screen. Keep the transaction time and status ready, but hide bank details and passwords. Include [transaction time] and [pickup area], keep it polite, and end with one clear request.
+My mobile connection failed at the payment screen after a bike taxi ride. Build a decision tree for [payment method], [fare] and [last visible transaction status]: distinguish not initiated, pending, successful and failed. Explain how to check the payment provider and ride receipt once connected, agree a safe resolution with the rider, and document any alternate payment to prevent double charging. Never request account PINs or payment OTPs.
 
 ### 243. Airport Metro Bike Final Leg
 
@@ -1732,7 +1732,7 @@ My relative visiting [city] does not know local landmarks or app booking. Create
 
 ### 432. Refund Proof Documents
 
-Provide me a step list to handle this: support asked for screenshots and I want to send only relevant proof. Attach only the bill, payment status, and ride timeline that support actually needs. Include [charge shown] plus [pickup and drop], mention the pickup landmark, and keep personal details out.
+Create a minimal evidence pack for my bike taxi refund case [ticket reference]. Map each disputed charge to the relevant receipt line, payment status and timestamp. Specify which screenshot regions to crop or redact, including unrelated transactions, account identifiers and home addresses. Preserve the originals privately, provide a short attachment index and use only the official support channel.
 
 ### 433. Rainy Season Helmet Visor Care
 
@@ -2852,7 +2852,7 @@ I do not speak the local language well in [city] and riders struggle with my dir
 
 ### 712. Support Callback Request
 
-Provide a message for this ride problem: typing the full issue is difficult and I need a callback from support. Ask for the ticket reference and expected update time before closing the chat. Include [ride date and time] and [pickup point], keep it polite, and end with one clear request.
+Draft an accessible callback request for bike taxi support because typing is difficult for me. Use [ticket reference], [issue summary], [preferred language] and [available callback window]. Ask for an official callback or accessible alternative, a reference number and an estimated response window. Include a brief verification plan that never requires sharing payment credentials or account OTPs.
 
 ### 713. Exam Form Photo Studio Errand
 
@@ -3592,7 +3592,7 @@ A religious procession near [temple street] may block my ride to [office area]. 
 
 ### 897. Battery Drain During Ride
 
-Build a checklist around this situation: the app drains my battery quickly during longer cross-city trips. Try the simplest fix first and record whether the same error returns. Refer to [pickup area] and [time of problem], keep sentences short, and make it usable at the pickup point.
+Design a battery budget for a long bike taxi trip using [current battery percentage], [estimated ride duration] and [phone model]. Prioritize keeping navigation, emergency calling and necessary location sharing available; suggest reducing screen brightness and nonessential background activity. Include a predeparture charging option and a contingency if the battery approaches depletion. Do not disable essential safety features or ask me to adjust settings while moving.
 
 ### 898. Bus Versus Bike Taxi College Route
 
@@ -3632,7 +3632,7 @@ A power cut made my street near [apartment gate] completely dark tonight. Prepar
 
 ### 907. Share Trip Link Failed
 
-Draft a message because the share-trip link would not open for my family member waiting at home. Note the exact screen, error wording, and time before restarting the app. Use [phone model] and [app version if known], keep it polite and specific, and do not assume any fare, refund, or policy outcome.
+My family cannot open the bike taxi trip-sharing link. Give me a fallback communication plan using [destination], [expected arrival] and [trusted contact]. Check whether the official link has expired or requires app access, then suggest sharing only necessary trip details privately and arranging check-ins before departure or at safe stops. Include a missed-check-in escalation plan and avoid posting live location publicly.
 
 ### 908. Metro Versus Walking Station Approach
 
@@ -3692,7 +3692,7 @@ Pickups inside [wholesale market] trap bikes between carts and shoppers. Make a 
 
 ### 922. Editing Saved Places
 
-Prepare a guide after this happened: my saved home location still points to my previous apartment building. Check location, notifications, and internet permissions before booking another ride. Work in [phone model] and [app version if known], separate facts from requests, and end with one clear next step.
+Guide me through replacing an outdated saved home address in my bike taxi app on [phone model]. Distinguish editing a saved place from moving the pickup pin for a single booking. Explain how to locate the saved-address controls without inventing exact menu names, enter [new landmark], verify the map pin and remove the obsolete entry if desired. Finish with a prebooking confirmation of the new pickup point; avoid exposing the full address in support screenshots.
 
 ### 923. Bike Taxi Versus Train Suburban Route
 
