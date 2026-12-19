@@ -270,9 +270,9 @@ Airport road traffic often stalls near [junction] before evening flights. Plan t
 
 Please give a bike taxi to reach [hospital name] for a morning appointment and cannot afford confusion. Give me a checklist covering booking time buffer, exact entrance details, documents to carry, helmet comfort, and a backup plan if the rider cancels.
 
-### 67. Fare Difference Between Apps
+### 67. Bike Taxi Pickup Across a Municipal Boundary
 
-Draft a guide because the same pickup and drop show different prices on two booking apps. Compare the estimate with the route, traffic, and drop pin shown before confirming anything. Use [fare shown] and [ride time], keep it polite and specific, and do not assume any fare, refund, or policy outcome.
+My pickup is near [municipal boundary] and the destination is in [adjacent municipality]. Help me verify whether bike taxi passenger service is permitted and supported on both sides using current official transport notices and the booking app. Distinguish legal restrictions from app coverage, identify a lawful alternative if either is uncertain, and avoid assuming that a displayed fare proves permission.
 
 ### 68. Stadium Event Traffic Escape
 
@@ -432,7 +432,7 @@ On my way to [office area], I need a two-minute stop to collect a parcel. Write 
 
 ### 107. Late Night Surge Decision
 
-Outline a message because it is past midnight and I must decide whether to book now or wait. Tell anyone waiting for me early, rather than after the delay becomes unavoidable. Mention [current fare shown] with [pickup area], stay courteous but firm, and flag anything to confirm in the app.
+Build a decision table for booking a bike taxi after midnight from [pickup area] to [destination]. Compare the current quoted fare, availability of a staffed waiting location, safe alternative transport and the latest acceptable arrival time. Recommend waiting only when the location and time constraints make it safe; otherwise prioritize a verified lawful ride or another safe transport option over savings.
 
 ### 108. Ring Road Versus Inner Roads
 
