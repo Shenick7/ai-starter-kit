@@ -112,7 +112,7 @@ My elderly parent needs a short ride to [market name] but climbs slowly and disl
 
 ### 27. Short Trip Fare Check
 
-Help me write a guide when the ride is only a few streets away but the estimate seems unexpectedly high. Note what changed between the first estimate and the final amount, with times. Work in [pickup landmark] and [destination], separate facts from requests, and end with one clear next step.
+For a bike taxi quote covering only a few streets between [pickup landmark] and [destination], explain how minimum fares, booking fees and demand may affect the price before booking. Compare walking, public transport and the quoted ride using travel time, accessibility and total cost. Do not assume any particular platform fee applies without checking.
 
 ### 28. Roadwork Diversion Daily Commute
 
@@ -252,7 +252,7 @@ I must collect my teenager by bike taxi from outside [school name] when hundreds
 
 ### 62. Daily Commute Fare Check
 
-Create a checklist for this bike-taxi situation: I ride to work most weekdays and want a simple way to track changing estimates. Compare the estimate with the route, traffic, and drop pin shown before confirming anything. Include [pickup area] and [drop area], keep it polite, and end with one clear request.
+Design a four-week commute budget tracker for bike taxi journeys between [home area] and [work area]. Specify columns for weekday, departure window, quoted fare, actual fare and cancellations. Calculate median weekly spending and a realistic monthly allowance from completed trips, separating exceptional journeys from routine commuting.
 
 ### 63. Festival Procession Route Detour
 
