@@ -1372,7 +1372,7 @@ I prefer paying cash for short rides around [neighbourhood] but often lack small
 
 ### 342. Destination Changed Completely
 
-Make a step list covering this case: my plans changed and I now need a different part of the city. Keep a backup plan ready so cancelling does not leave me stranded at the gate. Include [pickup landmark] and [new plan], keep it polite, and end with one clear request.
+Help me decide whether to amend or rebook a bike-taxi journey when my destination changes before boarding. Compare [original destination], [new destination], [quoted fare] and [arrival deadline]. Check whether the app supports destination edits and obtain a revised quote before accepting. If not, compare cancellation terms and alternative transport; never ask the driver to bypass platform rules.
 
 ### 343. Night Shift Return Home Safety
 
@@ -1392,7 +1392,7 @@ My digital payment failed after reaching [drop point] and the rider is waiting. 
 
 ### 347. Companion Not Ready Yet
 
-Outline a script because the person I was meeting is delayed and my ride timing no longer works. Note the booking and cancellation times in case a charge appears later. Mention [pickup point] with [driver arrival time], stay courteous but firm, and flag anything to confirm in the app.
+Create a departure decision plan when my companion is running late. Use [expected ready time], [driver waiting allowance] and [latest departure time] to set a cutoff for waiting, rescheduling or travelling separately. Draft a short update to the companion and a courteous notice to the driver. Check applicable waiting fees without assuming they are waived.
 
 ### 348. College Library Late Evening Return
 
@@ -1692,7 +1692,7 @@ Helmets muffle conversation and I miss rider questions at noisy junctions near [
 
 ### 422. Extra Stop Charge Refund
 
-Create a message for this bike-taxi situation: I was charged for an extra stop that the driver never actually made. Attach only the bill, payment status, and ride timeline that support actually needs. Include [amount charged] and [ride date and time], keep it polite, and end with one clear request.
+Audit an extra-stop charge on a completed bike-taxi receipt. Compare [itemised receipt], [actual route], [recorded stops] and [quoted fare]; identify the disputed line item and distinguish it from legitimate distance or time adjustments. Draft a request for an itemised explanation and correction if warranted, using redacted evidence only.
 
 ### 423. Cold Morning Layering Bike Commute
 
@@ -2572,7 +2572,7 @@ I worry about handbag snatching or slipping during slow traffic near [market roa
 
 ### 642. Name Correction On Receipt
 
-Make a step list covering this case: my name is misspelled on the receipt needed for office submission. Ask support to correct errors rather than editing the receipt myself. Mention [ride date] with [amount paid], stay courteous but firm, and flag anything to confirm in the app.
+Prepare a receipt identity correction request using [incorrect name], [correct billing name] and [receipt reference]. Check whether the platform can reissue the document and what minimal proof is required. Provide a message to accounts payable explaining the pending correction; retain the original and never alter an official receipt yourself.
 
 ### 643. College Print Shop Stationery Errands
 
@@ -2912,7 +2912,7 @@ A sprained ankle makes mounting a bike taxi to [physiotherapy clinic] painful. G
 
 ### 727. Apology Message After Argument
 
-Draft a script because I argued with the driver over waiting time and want to apologise politely. Stick to observable facts, times, and screenshots rather than guesses about motives. Use [ride date and time] and [pickup point], keep it polite and specific, and do not assume any fare, refund, or policy outcome.
+Draft a brief apology to a bike-taxi driver after a disagreement about waiting. Acknowledge my own words or tone using [what I said] and [what I regret], without accepting disputed charges or assigning blame. Offer a respectful closing, use official communication channels, and avoid further contact if either party feels unsafe.
 
 ### 728. Monthly Bike Taxi Budget Tracker
 
@@ -3272,7 +3272,7 @@ A family emergency at [hospital name] requires leaving home immediately by bike 
 
 ### 817. Private Feedback Wording
 
-Write a message for the moment when I want to share feedback without naming my home or office location publicly. Rate the ride itself, not a separate app or payment problem still being resolved. Include [one helpful detail] and [drop area], keep it polite, and end with one clear request.
+Help me redact a bike-taxi feedback draft before posting it publicly. Identify home and workplace addresses, landmarks that reveal routines, phone numbers, vehicle identifiers and personal names in [draft feedback]. Return a privacy-safe version that preserves the service issue, plus a separate private support note if identifying details are necessary.
 
 ### 818. Exam Month Travel Budget Protection
 
@@ -3292,7 +3292,7 @@ Travelling to a funeral at [venue name] by bike taxi needs quiet respect and pun
 
 ### 822. Thank You Note For Driver
 
-Make a list covering this case: the driver returned my dropped glove at the gate before leaving. Rate the ride itself, not a separate app or payment problem still being resolved. Mention [rating chosen] with [main reason], stay courteous but firm, and flag anything to confirm in the app.
+Write a warm thank-you note to a bike-taxi driver who returned my dropped glove. Use [helpful action] and [preferred tone] to express specific appreciation without revealing personal details. Offer a short in-app compliment and a longer private version; do not imply that a tip or rating is required.
 
 ### 823. New City First Month Commute Budget
 
@@ -4072,7 +4072,7 @@ Security guards at [residential complex] question every bike taxi entering. Crea
 
 ### 1017. Medicine Pouch Missing
 
-Build a checklist around this situation: a small pouch with daily medicines was left behind after a clinic visit. Thank the driver and agree any return trip cost clearly in advance. Refer to [item colour] and [last seen place], keep sentences short, and make it usable at the pickup point.
+Make a time-sensitive recovery plan for a medicine pouch left in a bike taxi. Use [last known location], [next scheduled dose] and [official ride contact channel]. Contact platform support promptly and arrange a safe return; if recovery may be delayed, contact a pharmacist or prescribing clinician about replacement and missed-dose guidance. Do not recommend doubling doses or sharing medical details with the driver.
 
 ### 1018. Two Stop School And Pharmacy Morning
 
