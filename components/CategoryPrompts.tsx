@@ -7,6 +7,8 @@ import JsonLd from "@/components/JsonLd";
 import { categoryCollectionJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
 import PromptCard from "@/components/PromptCard";
+import FaqBlock from "@/components/Faq";
+import { buildCategoryFaqs } from "@/lib/category-faq";
 import PromptPager from "@/components/PromptPager";
 import { SignupForm } from "@/components/Forms";
 import { categoryDescription, categoryOgTitle, categoryTitle, formatExact, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
@@ -86,6 +88,10 @@ export default async function CategoryPrompts({ category, page }: { category: st
   const priority = page === 1 && isPriorityCategory(c.slug) && !result.failed
     ? buildPriorityContent({ name: c.name, groupName: c.groupName ?? null, blurb: c.blurb ?? "", promptCount: c.promptCount, freeCount: c.promptCount, prompts: result.prompts })
     : null;
+  const categoryFaqs = page === 1 && !priority && !result.failed && result.prompts.length > 0
+    ? buildCategoryFaqs({ name: c.name, groupName: c.groupName ?? null, promptCount: c.promptCount, prompts: result.prompts })
+    : [];
+  const faqSchemaItems = priority ? priority.faqs : categoryFaqs;
   const priorityRelated = priority
     ? await (async () => {
         const mine = priorityCategory(c.slug);
@@ -109,7 +115,7 @@ export default async function CategoryPrompts({ category, page }: { category: st
   return (
     <div>
       <JsonLd data={categoryCollectionJsonLd({ url: canonical, name: `${c.name} AI prompts`, description, crumbs, items: result.failed ? [] : result.prompts.map((p) => p.title) })} />
-      {priority ? <JsonLd data={faqJsonLd(priority.faqs)} /> : null}
+      {faqSchemaItems.length > 0 ? <JsonLd data={faqJsonLd(faqSchemaItems)} /> : null}
       <p className="crumbs">
         <Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link>
         {c.groupName && c.groupSlug ? <> / <Link href={`/prompts/groups/${c.groupSlug}`}>{c.groupName}</Link></> : null}
@@ -178,7 +184,7 @@ export default async function CategoryPrompts({ category, page }: { category: st
           ))}
         </p>
       )}
-      {priority ? <PriorityFooter name={c.name} content={priority} related={priorityRelated} /> : null}
+      {priority ? <PriorityFooter name={c.name} content={priority} related={priorityRelated} /> : categoryFaqs.length > 0 ? <FaqBlock faqs={categoryFaqs} /> : null}
       <div className="prose">
         {related.length === 0 ? <h2>{c.groupName ? `More from ${c.groupName}` : "More prompts"}</h2> : null}
         <p>

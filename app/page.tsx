@@ -8,6 +8,7 @@ import ToolCard from "@/components/ToolCard";
 import { SignupForm, RequestCategoryForm, NewsletterSignup } from "@/components/Forms";
 import HomeSearchInput from "@/components/HomeSearchInput";
 import FaqBlock from "@/components/Faq";
+import PromptWorkflowFinder from "@/components/PromptWorkflowFinder";
 import HomeTabHash from "@/components/HomeTabHash";
 import JsonLd from "@/components/JsonLd";
 import { itemListJsonLd, websiteJsonLd } from "@/lib/jsonld";
@@ -74,6 +75,8 @@ export default async function Home() {
           <Link href="/prompts">Browse all {cats.value} categories →</Link>
         </nav>
       </section>
+
+      <PromptWorkflowFinder />
 
       <NewsletterSignup source="home" headingId="home-newsletter" />
 

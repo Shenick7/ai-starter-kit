@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { serializeJsonLd } from "./json-ld";
-import { hubItemListJsonLd } from "./jsonld";
+import { faqJsonLd, hubItemListJsonLd, websiteJsonLd } from "./jsonld";
 import { SITE_URL } from "./util";
 
 test("a title containing </script> cannot close the script tag", () => {
@@ -75,4 +75,24 @@ test("hubItemListJsonLd lists every item past 50 and serializes cleanly", () => 
   assert.equal((parsedList.itemListElement as unknown[]).length, 100);
   assert.equal((parsedList.itemListElement as Array<{ name: string; position: number }>)[0].name, "Item <1> & friends");
   assert.equal((parsedList.itemListElement as Array<{ position: number }>)[54].position, 55);
+});
+
+test("websiteJsonLd includes SearchAction pointing to /prompts/search", () => {
+  const data = websiteJsonLd("Free AI prompt library") as { "@graph": Record<string, unknown>[] };
+  const site = data["@graph"].find((n) => n["@type"] === "WebSite") as Record<string, unknown>;
+  assert.ok(site, "WebSite node present");
+  const action = site.potentialAction as Record<string, unknown>;
+  assert.equal(action["@type"], "SearchAction");
+  const target = action.target as Record<string, unknown>;
+  assert.equal(target.urlTemplate, `${SITE_URL}/prompts/search?q={search_term_string}`);
+});
+
+test("faqJsonLd emits valid FAQPage schema", () => {
+  const data = faqJsonLd([{ q: "Are prompts free?", a: "Yes, 100% free." }]) as {
+    "@type": string;
+    mainEntity: { "@type": string; name: string }[];
+  };
+  assert.equal(data["@type"], "FAQPage");
+  assert.equal(data.mainEntity.length, 1);
+  assert.equal(data.mainEntity[0].name, "Are prompts free?");
 });

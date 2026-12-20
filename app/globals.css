@@ -215,3 +215,21 @@ body>main.wrap{flex:1 0 auto;width:100%}
 .big-claim,.prose .big-claim{font-family:var(--font-display),Georgia,serif;font-size:34px;line-height:1.2;margin:12px 0 10px;max-width:22ch}
 .ink-mark{background:var(--ink);color:#fff;padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media(min-width:701px){.big-steps{grid-template-columns:repeat(3,1fr);gap:32px}.big-claim,.prose .big-claim{font-size:42px}}
+
+/* Interactive Prompt Workflow Finder (homepage cold-traffic entry point) */
+.wf-finder{margin:28px 0;padding:20px;border:2px solid var(--hard);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+.wf-head .sec{margin:4px 0 6px}
+.wf-eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--brand-dark);margin:0}
+.wf-controls{display:grid;gap:14px;margin:16px 0}
+.wf-label{font-size:14px;font-weight:700;margin:0 0 8px}
+.wf-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wf-chip{cursor:pointer;font:inherit;background:#fff;border:1.5px solid var(--line);transition:background .12s,border-color .12s}
+.wf-chip.wf-active{background:var(--hard);color:#fff;border-color:var(--hard)}
+.wf-result{border-top:1px solid var(--line);padding-top:16px}
+.wf-prompt-box{background:#f8fafc;border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:0 0 16px}
+.wf-prompt-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.wf-tip{margin:2px 0 0;font-size:13.5px}
+.wf-actions{display:flex;flex-wrap:wrap;gap:8px}
+.wf-prompt-text{margin:0;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.wf-grid{margin-bottom:12px}
+.wf-guide-link{margin:4px 0 0;font-size:14.5px}
