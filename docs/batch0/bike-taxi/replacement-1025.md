@@ -2616,7 +2616,7 @@ Provide a message for this ride problem: the driver spoke harshly when I asked h
 
 ### 653. Temple Visit Then Office Commute
 
-Design a calm solution: Sequence a morning temple visit at [temple] then bike taxi to [office], covering footwear, prasad carry and arrival freshness. Note delays honestly for tomorrow's departure plan. Please output the recommended option, reasons, and warning signs to switch plans quickly.
+Schedule my temple visit at [temple] before reporting to [office] by [arrival time]. Work backward from the office deadline using estimated queue, worship, footwear retrieval and pickup durations. Include respectful handling of offerings, a legal pickup location outside the temple crowd, and a cutoff time for shortening the visit or choosing another transport mode.
 
 ### 654. Near Miss Learning Log
 
@@ -3432,7 +3432,7 @@ My cat needs a vet visit at [veterinary clinic] and I wonder about bike taxi opt
 
 ### 857. App Crashed During Payment
 
-Prepare checks covering this for a bike-taxi issue where the app closed while I was paying and I do not know the status. Check location, notifications, and internet permissions before booking another ride. Include [screenshot description] plus [ride time], mention the pickup landmark, and keep personal details out.
+The bike-taxi app crashed during payment at [ride time] for [amount]. Create a reconciliation flow distinguishing pending, failed, successful and duplicate debits using the app receipt, bank or wallet transaction history and reference number. Avoid retrying while status is uncertain; use official support and applicable dispute timelines. Draft a redacted support message without PINs, OTPs, full account details or card numbers.
 
 ### 858. Bike Taxi Versus Cab Rainy Day
 
@@ -3876,7 +3876,7 @@ Draft a script because my folded umbrella was hooked near the seat during a rain
 
 ### 968. Bike Taxi Versus Walking Night Safety
 
-Help me decide: Compare walking and bike taxi at night from [station] to [home area], checking lighting, open shops, phone battery and trip sharing. Tell family your expected arrival time beforehand. Please output a minute-by-minute plan, safety notes, and what to confirm with the rider.
+Compare walking and a bike taxi for the nighttime journey from [station] to [home area]. Use a decision table covering staffed exits, illuminated routes, verified vehicle and rider, helmet availability, local restrictions and access to trusted contacts. If neither option is suitable, suggest waiting in a staffed public area for safer transport. Include a check-in plan and avoid assuming any route is risk-free.
 
 ### 969. Air Quality Bad Day Decisions
 
@@ -3972,7 +3972,7 @@ A sudden dust storm reduced visibility near [highway junction] during my booking
 
 ### 992. Identity Card Lost
 
-Transform the following into a clear message: an identity card may have fallen from my wallet during the ride. Check the drop location and my own bag again before assuming the driver has it. Include [item description] and [drop point], keep it polite, and end with one clear request.
+My identity card may have fallen from my wallet during a bike-taxi trip at [ride time]. Build a loss-response checklist: retrace locations, contact platform support through its official channel, notify the issuing authority and check its replacement and misuse-reporting procedures. Draft a recovery request using only a non-sensitive card description; never include the full ID number or a scan.
 
 ### 993. Cab Versus Bike Taxi Medical Appointment
 
@@ -4076,7 +4076,7 @@ Make a time-sensitive recovery plan for a medicine pouch left in a bike taxi. Us
 
 ### 1018. Two Stop School And Pharmacy Morning
 
-Organise this request into a checklist: Sequence school drop at [school] and pharmacy pickup before office by bike taxi, checking prescription readiness and child handover timing. Keep emergency contact reachable throughout the trip. Please output a packing list, route notes, and an arrival buffer that feels realistic.
+Build a morning itinerary from [home] to [school], [pharmacy] and [office] using their opening and handover windows. Check whether the child can legally and safely travel on the proposed vehicle with appropriate protective equipment; if not, choose suitable family transport. Confirm authorized school handover and prescription availability, allow time for collection, and identify which stop can be deferred if late.
 
 ### 1019. App Trip History Review
 
