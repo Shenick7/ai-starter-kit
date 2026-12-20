@@ -376,7 +376,7 @@ Transform the following into a clear tip list: rain started suddenly and the far
 
 ### 93. Coastal Road Morning Ride Plan
 
-Plan for the worst case: Plan a coastal road bike taxi commute from [origin] to [destination], noting sea breeze, sand on bends, tourist stops and helmet visor cleaning before departure. Note delays honestly for tomorrow's departure plan. Please output pros, cons, and a final recommendation I can follow without overthinking.
+Prepare a coastal-road motorcycle passenger safety assessment for [origin] to [destination]. Check local weather warnings, visibility, crosswinds, salt spray, loose sand on curves and flooding before departure. Identify exposed stretches and sheltered legal pickup points using available route information; do not invent road conditions. Set clear cancellation triggers and choose a car or public transport if conditions are unsafe. Provide a departure checklist focused on helmet visibility and secure seating.
 
 ### 94. Rider Identity And Presentation
 
@@ -3036,7 +3036,7 @@ Write a message for the moment when pickup was late and communication was poor, 
 
 ### 758. Subscription Pass Versus Pay Per Ride
 
-Sort this commute out: Compare a travel pass with pay-per-ride bike taxi use from [origin] to [destination], using trip frequency and expiry risk without assuming prices. Confirm rider name and vehicle number aloud. Please output clear thresholds, next actions, and what to track for next time.
+Evaluate whether a bike-taxi subscription is worth purchasing. Ask for the upfront fee, per-trip discount, eligible routes, usage cap, validity period, cancellation terms and expected rides. Calculate break-even rides using actual savings per eligible journey; model low, typical and high usage, including unused benefits and expiry. If the terms or savings are unknown, leave them as variables. Return a buy-or-skip decision with the assumptions and a reminder to reassess before renewal.
 
 ### 759. Screenshot Records Rider Habit
 
