@@ -90,7 +90,7 @@ I have never taken a bike taxi and feel nervous about balance, speed, and where 
 
 ### 22. Fare Split With Friend
 
-Prepare a checklist after this happened: my friend and I shared part of the route and need a fair split. Note what changed between the first estimate and the final amount, with times. Work in [fare shown] and [ride time], separate facts from requests, and end with one clear next step.
+Help my friend and me agree on a fair contribution for a trip with a shared segment. Ask for the actual fare, individual distances, common distance and any discount. Show equal splitting and a distance-weighted allocation with arithmetic that reconciles to the amount paid. Explain that sharing a fare does not authorize two passengers on one motorcycle; use separate legal rides where necessary.
 
 ### 23. Market Street Crowd Avoidance
 
@@ -2096,7 +2096,7 @@ Make a step list covering this case: parking was charged during a drop at the cr
 
 ### 523. Helmet Storage Extra Bag Problem
 
-Prepare me before I book: Solve carrying a personal helmet plus a work bag on rides to [office], covering storage at work, hygiene cover and mounting without dropping items. Keep payment ready to avoid roadside delays. Please output booking timing, pickup instructions, and checks before mounting the bike. Include a short checklist.
+I own a helmet and carry a work bag to [office]. Compare secure workplace helmet storage, a protective helmet pouch and leaving a spare helmet at work. Check whether my luggage can be carried without obstructing controls, footrests or balance; choose another vehicle if it cannot. Include a hygiene routine and a storage checklist.
 
 ### 524. Passenger Demanding Speeding Response
 
@@ -2716,7 +2716,7 @@ Create for me a template for a bike-taxi issue where no spare helmet was offered
 
 ### 678. Library Book Return Renewal Errand
 
-Review this journey honestly: Plan a library return and renewal errand to [library] by bike taxi, checking due dates, fines readiness and carrying books without damage. Confirm rider name and vehicle number aloud. Please output a simple table, preparation steps, and a calm fallback for traffic surprises.
+My library books are due on [date]. Build an errand around opening hours, renewal eligibility, reservation holds and any outstanding fines. Separate books that must be physically returned from those renewable online. Suggest waterproof packing within safe luggage limits and a fallback if the return desk is closed.
 
 ### 679. Sleep Schedule For Late Shifts
 
@@ -3556,7 +3556,7 @@ Outline a message because I want ride instructions and support messages in a lan
 
 ### 888. Metro Versus Cab Late Night Return
 
-Make this trip predictable: Compare late night metro, cab and bike taxi from [office area] to [home area], prioritising safety, waiting spot and family updates. Tell family your expected arrival time beforehand. Please output the best sequence, common mistakes, and a quick review after the trip.
+I finish work at [time] and need to reach [home area]. Compare the last metro departure, a licensed cab and a lawful bike taxi using verified service hours, door-to-door walking exposure and pickup visibility. Give a decision tree for missed trains, isolated waiting areas and unsafe weather; do not assume a cheaper mode is safer.
 
 ### 889. Pricing Own Time Honestly
 
@@ -4056,7 +4056,7 @@ Provide a message for this ride problem: my cap blew into the driver's bag area 
 
 ### 1013. Rain Cover For Office Shoes Plan
 
-Design a calm solution: Protect office shoes during a rainy bike taxi ride to [office], covering spare socks, shoe covers, drying space and arrival appearance. Tuck bag straps away from moving parts. Please output the recommended option, reasons, and warning signs to switch plans quickly.
+I need dry office shoes after a wet commute to [office]. Compare slip-resistant waterproof footwear with changing into dry shoes at work. Specify how to pack spare socks and shoes in a sealed bag, avoid loose covers near wheels or footrests, and dry wet footwear without damaging it. Recommend postponing the motorcycle ride or choosing enclosed transport in unsafe rain.
 
 ### 1014. Weekly Rest And Earnings Balance
 
