@@ -292,7 +292,7 @@ My train reaches [station name] close to midnight and I need a bike taxi home. P
 
 ### 72. Fare After Route Change
 
-Provide me a list to handle this: the driver took a longer road because the usual lane was blocked by digging work. Compare the estimate with the route, traffic, and drop pin shown before confirming anything. Include [pickup landmark] plus [destination], mention the pickup landmark, and keep personal details out.
+My completed ride was diverted around roadworks. Using [original route], [actual route], [quoted fare] and [final fare], reconstruct the detour and separate legitimate distance adjustments from unexplained charges. Draft a support enquiry requesting an itemized calculation; omit personal identifiers and avoid assuming entitlement to a refund.
 
 ### 73. Airport Road Commuter Cut Through
 
@@ -1012,7 +1012,7 @@ A sudden shower could soak my formal clothes before a meeting at [office name]. 
 
 ### 252. Advance Payment Request
 
-Provide me a message to handle this: the driver is asking for part payment before starting a long cross-city trip. Keep the transaction time and status ready, but hide bank details and passwords. Include [payment method] plus [drop point], mention the pickup landmark, and keep personal details out.
+A rider requests an advance before departure. Build a decision tree using [app payment rules] and [requested amount]: distinguish an official in-app prepayment from an off-platform transfer, decline unsupported requests, never disclose authentication codes, and explain when to cancel through the platform or contact support from a safe location.
 
 ### 253. Office Arrival Buffer Time Plan
 
@@ -1072,7 +1072,7 @@ Early winter fog reduces visibility on my 5 a.m. ride to [railway station]. Prep
 
 ### 267. Payment Confirmation Screenshot
 
-Write with me a guide when I need to share proof of payment without exposing unrelated bank details. Confirm whether the driver or app shows the payment as received before paying again. Work in [payment method] and [drop point], separate facts from requests, and end with one clear next step.
+Prepare a redaction checklist for a payment receipt submitted through official support. Retain only the relevant amount, date, transaction reference and status if required; obscure balances, account numbers, unrelated transactions and authentication information. Explain how to flatten redactions, inspect the exported image and verify the recipient before sending.
 
 ### 268. Interview Day Commute Calm Plan
 
@@ -2276,7 +2276,7 @@ Please write me a guide when parking was added after a drop near the hospital em
 
 ### 568. Office Access Card Backup Plan
 
-Create a decision guide: Plan for a forgotten office access card during a bike taxi commute to [office], including reception entry, manager message and returning home decision. Tell family your expected arrival time beforehand. Please output departure steps, what to carry, and a short message to send if delayed.
+I forgot my office access badge while travelling to [office]. Compare the time cost of returning home with obtaining an authorized temporary pass. Draft a reception enquiry and manager notification, list acceptable identity documents to confirm with security, and explicitly rule out tailgating or borrowing another employee's credentials.
 
 ### 569. Passenger Asking Personal Questions
 
@@ -3256,7 +3256,7 @@ Transform the following into a clear draft: I do not want to rate a ride where a
 
 ### 813. Quarterly Commute Budget Reset Plan
 
-Plan for the worst case: Reset a quarterly commute budget for rides to [destination], reviewing season, office days, metro changes and setting the next monthly cap. Note delays honestly for tomorrow's departure plan. Please output pros, cons, and a final recommendation I can follow without overthinking.
+Build a quarterly transport budget from [previous three months of expenses], [office attendance forecast] and [monthly ceiling]. Separate fixed passes from variable fares, calculate cost per office day, model seasonal changes and reserve a contingency. Return a spreadsheet-ready table and a trigger for revising the budget when actual spending exceeds the plan.
 
 ### 814. School Hour Demand Awareness
 
@@ -3436,7 +3436,7 @@ Prepare checks covering this for a bike-taxi issue where the app closed while I 
 
 ### 858. Bike Taxi Versus Cab Rainy Day
 
-Walk me through this: Compare bike taxi and cab on a rainy day from [origin] to [destination], covering arrival dryness, waiting time, traffic and document safety. Keep emergency contact reachable throughout the trip. Please output a simple table, preparation steps, and a calm fallback for traffic surprises.
+For a rainy-day journey carrying [documents], compare enclosed cab travel with a motorcycle taxi using current weather warnings, road flooding, visibility, estimated pickup delays and total fare. Define conditions that rule out two-wheelers, including severe weather or unsafe roads; recommend postponement if neither option is safe.
 
 ### 859. Gear Replacement Cost Planning
 
@@ -3736,7 +3736,7 @@ Convert these details into a clear message: I realised my phone was missing minu
 
 ### 933. Bike Taxi Versus Metro Exam Day
 
-Plan for the worst case: Compare bike taxi and metro on exam day to [exam centre], prioritising calm arrival, document safety and backup if one mode fails. Tuck bag straps away from moving parts. Please output pros, cons, and a final recommendation I can follow without overthinking.
+My exam begins at [reporting time] at [exam centre]. Work backwards from the mandatory gate-closing time, using verified metro schedules, transfer walking times and a conservative road-delay allowance. Provide a primary itinerary, a latest safe switch time to an alternative, and a document checklist; do not invent live schedules.
 
 ### 934. Fuel Price Rise Communication
 
@@ -3816,7 +3816,7 @@ Provide a message for this ride problem: I left my own helmet hanging on the bik
 
 ### 953. Walking Versus Auto Heatwave Errand
 
-Show me the trade-offs: Compare walking, auto and bike taxi for a heatwave errand to [destination], protecting hydration, shade, waiting time and return energy. Carry water and keep valuables zipped inside. Please output the recommended option, reasons, and warning signs to switch plans quickly.
+Evaluate a short errand during a heatwave using [distance], [temperature warning], [available shaded stops] and [budget]. Prefer postponing or enclosed transport when exposure is unsafe; compare door-to-door heat exposure rather than speed alone. Include a return plan and symptoms that warrant stopping and seeking medical help.
 
 ### 954. Passenger Trust Through Punctuality
 
