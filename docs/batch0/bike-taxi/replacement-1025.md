@@ -2676,7 +2676,7 @@ Draft a script because the driver demanded extra cash beyond the amount shown in
 
 ### 668. Gift Purchase And Delivery Stops
 
-Map the smartest option: Plan gift purchase at [shop area] and delivery to [recipient area] by bike taxi, protecting wrapping, card message and timing surprise arrival. Choose a visible, shaded waiting spot nearby. Please output a minute-by-minute plan, safety notes, and what to confirm with the rider.
+Build a gift-shopping itinerary from [shop area] to [recipient area] using the package dimensions, fragility, weather and delivery deadline I provide. Check whether the parcel can be secured without obstructing the rider or passenger; otherwise choose a cab or authorised courier. Separate purchase, wrapping and handover milestones, preserve the surprise without sharing private recipient details unnecessarily, and include a missed-delivery contingency.
 
 ### 669. Rest Day Planning Importance
 
@@ -2876,7 +2876,7 @@ Create a reopening brief for a closed support case with an unresolved duplicate 
 
 ### 718. Home Repair Technician Coordination Trip
 
-Build a simple daily habit: Coordinate a home repair technician visit with a bike taxi parts run to [shop], timing access to home and carrying tools safely. Watch footpath access at the drop point. Please output a packing list, route notes, and an arrival buffer that feels realistic.
+Coordinate a technician appointment at my home with a parts purchase at [shop]. Ask for the technician's arrival window, exact part specification, tool dimensions and who can provide authorised access. Schedule the purchase only after confirming stock and compatibility; arrange separate transport for sharp, heavy or bulky tools rather than carrying them on a motorcycle. Produce a dependency timeline with a rescheduling trigger and a checklist for receipts and warranty.
 
 ### 719. Rejecting Unsafe Trip Politely
 
@@ -3252,7 +3252,7 @@ My partner and I book separate bike taxis to [restaurant area] and often arrive 
 
 ### 812. Skipping Rating Prompt
 
-Transform the following into a clear draft: I do not want to rate a ride where a fare dispute is still open. Rate the ride itself, not a separate app or payment problem still being resolved. Include [pickup area] and [ride time], keep it polite, and end with one clear request.
+I have an unresolved fare dispute and the app is requesting a ride rating. Explain how to check whether dismissal or postponement is available without assuming the app supports either. Distinguish optional feedback from the existing support ticket; draft a factual message asking support to preserve the dispute reference and clarify rating options. Do not suggest retaliatory ratings or disclose payment credentials.
 
 ### 813. Quarterly Commute Budget Reset Plan
 
@@ -3676,7 +3676,7 @@ A checklist would help for a bike-taxi issue where my profile photo upload fails
 
 ### 918. Cab Pool Versus Bike Taxi Solo
 
-Review this journey honestly: Compare cab pool detours with solo bike taxi from [origin] to [destination], weighing privacy, arrival certainty and meeting readiness. Confirm rider name and vehicle number aloud. Please output a simple table, preparation steps, and a calm fallback for traffic surprises.
+Compare a shared cab and a solo bike taxi for my journey from [origin] to [destination] before [meeting time]. Use quoted fares, expected pooled pickup detours, walking distance, weather exposure and privacy needs as inputs. Calculate the latest acceptable departure for each option and identify the uncertainty that could make either miss the meeting. Recommend a fallback booking trigger without inventing live availability.
 
 ### 919. Rider Community Support Network
 
@@ -3756,7 +3756,7 @@ Write a checklist for the moment when my wallet slipped from my pocket during a 
 
 ### 938. Auto Versus Bike Taxi Elderly Passenger
 
-Make the morning easier: Choose between auto, cab and bike taxi for an elderly passenger travelling to [destination], covering mounting ease, support, speed and dignity. Keep emergency contact reachable throughout the trip. Please output clear thresholds, next actions, and what to track for next time. Include a short checklist.
+Help an older passenger choose transport to [destination] based on their stated mobility, balance, ability to mount and dismount, luggage and need for assistance. Ask about preferences rather than assuming age alone determines ability. Rule out motorcycle travel if safe seating, helmet fit or stable mounting cannot be assured; compare accessible cab and auto options, boarding assistance and door-to-door walking distance. Provide a respectful booking checklist and contingency.
 
 ### 939. Learning New App Features
 
@@ -3916,7 +3916,7 @@ Please list checks for a bike-taxi issue where my phone charger was in the side 
 
 ### 978. Bike Taxi Versus Carpool Office Route
 
-Walk me through this: Compare office carpool and bike taxi to [office], covering pickup detours, social obligation, departure flexibility and late meeting days. Keep address screenshot ready for data drops. Please output a simple table, preparation steps, and a calm fallback for traffic surprises.
+Design a weekly office commute comparison between a colleague carpool and bike taxi to [office]. Use workdays, agreed cost sharing, pickup deviations, flexible departure needs and expected late meetings to estimate weekly cost and time. Identify which days suit a fixed shared schedule and which require independent transport. Draft a fair cancellation and contribution agreement with colleagues, including a backup for unexpected overtime.
 
 ### 979. Rider First Aid Basics Kit
 
