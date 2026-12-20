@@ -616,7 +616,7 @@ I have a clinic appointment at [appointment time], leaving from [pickup area], a
 
 ### 153. Interchange Station Transfer Timing
 
-Show me a step-by-step approach: Calculate transfer time at [interchange station] plus a bike taxi leg to [destination], allowing for platform changes, stairs, crowds and ticket gate queues. Carry water and keep valuables zipped inside. Please output pros, cons, and a final recommendation I can follow without overthinking. Include a short checklist.
+Using [interchange station] and [destination], construct a transfer-time budget: platform exit, walking distance, vertical circulation, fare gates, pickup rendezvous and onward ride. Show optimistic, typical and conservative totals using supplied durations or labeled assumptions. Calculate the latest train arrival compatible with [appointment time], and specify when to abandon the connection for an accessible alternative.
 
 ### 154. Engine Oil Check Habit
 
@@ -2556,7 +2556,7 @@ Write a template for the moment when the receipt file will not download from the
 
 ### 638. Tailor Pickup And Market Run
 
-Sort this commute out: Combine tailor pickup at [tailor shop] with market shopping by bike taxi, protecting clothes from dust and sequencing heavy purchases last. Watch footpath access at the drop point. Please output clear thresholds, next actions, and what to track for next time. Include a short checklist.
+Collect altered garments from [tailor shop] before buying goods at [market]. Design a collection inspection (fit, stitching, stains, receipt), then sequence purchases by bulk and fragility. Specify protective packaging and a luggage-size decision: switch to a suitable car or delivery service if bags interfere with riding posture, footrests or safe handling. Return an errand itinerary with shop closing times as inputs.
 
 ### 639. Eye Strain And Glare Management
 
@@ -2836,7 +2836,7 @@ Outline a script because the dispute involves calls, waiting time, and a route c
 
 ### 708. Religious Offering Items Shopping Loop
 
-Prepare a backup-first plan: Plan shopping for offering items at [market] then travel to [temple] by bike taxi, keeping flowers fresh and fragile items upright. Leave buffer for lifts and security checks. Please output the best sequence, common mistakes, and a quick review after the trip.
+Prepare a temple-offering procurement itinerary from [market] to [temple]. Ask for the temple's permitted offerings, opening hours and any restrictions on containers or food. Group purchases by perishability, protect flowers from crushing, and choose transport that keeps fragile or liquid items secure without obstructing the rider. Provide a shopping inventory, collection order and delivery fallback if the load is unsuitable for a motorcycle.
 
 ### 709. Long Pickup Distance Judgement
 
@@ -3376,7 +3376,7 @@ Create a guide for this bike-taxi situation: the driver is asking for a start co
 
 ### 843. Annual Commute Budget Season Planning
 
-Plan this carefully: Plan an annual commute budget across seasons for rides to [destination], anticipating monsoon, festival and holiday changes within a monthly average. Keep payment ready to avoid roadside delays. Please output a timed checklist, key risks, and one backup move if the first rider cancels.
+Build a twelve-month transport spending model for journeys to [destination]. Inputs: working days per month, rides per day, baseline fare, seasonal surcharge estimates and holiday absences. Produce monthly totals, annual sum, contingency reserve and sensitivity to fare increases. Separate observed prices from assumptions and identify the months when a transit pass or other mode would reduce expenditure.
 
 ### 844. Bank Account Separation Habit
 
