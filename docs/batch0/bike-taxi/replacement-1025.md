@@ -2776,7 +2776,7 @@ Make from this a clear message: my fare issue was closed twice without anyone ch
 
 ### 693. Child Activity Class Pickup Loop
 
-Plan for the worst case: Plan pickup from a child activity class at [activity centre] by bike taxi, checking safety rules, bag carry and informing the teacher. Tuck bag straps away from moving parts. Please output pros, cons, and a final recommendation I can follow without overthinking.
+Create a safeguarding-first pickup plan for a child leaving [activity centre] in [city]. Check current local law and operator rules for minimum passenger age, permitted passenger count and correctly fitted certified helmets before considering a motorcycle. Never assume an adult and child can share one passenger seat or that a child may travel alone. If eligibility, supervision or helmet fit cannot be confirmed, choose a suitable car or another authorised transport option. Include teacher handover, guardian identity verification, emergency contact and secure luggage arrangements; finish with a go/no-go checklist.
 
 ### 694. Recovery After Long Day
 
