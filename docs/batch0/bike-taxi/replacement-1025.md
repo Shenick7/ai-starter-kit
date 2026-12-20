@@ -632,7 +632,7 @@ My office campus has three gates and riders often wait at the wrong one near [ca
 
 ### 157. Walking To Main Road
 
-Write a checklist for the moment when moving from a narrow lane to the main road might make pickup easier during surge. Set a firm budget cut-off and a latest departure time before deciding. Include [latest arrival time] and [pickup landmark], keep it polite, and end with one clear request.
+Evaluate whether walking out of a narrow lane to meet a bike taxi is worthwhile. Use [walking distance], [lighting], [footpath condition], [weather] and [mobility constraints]. Reject unsafe crossings or isolated waiting areas; compare remaining at the original pin with relocating to a legal, accessible landmark. Draft a location update only after choosing.
 
 ### 158. Metro Card Balance Commute Check
 
@@ -1332,7 +1332,7 @@ My phone battery is at five percent and I still need a bike taxi from [mall name
 
 ### 332. Driver Going Opposite Direction
 
-Turn my situation into a clear message: the map shows the driver moving away from me on a one-way road. Keep a backup plan ready so cancelling does not leave me stranded at the gate. Include [pickup point] and [driver arrival time], keep it polite, and end with one clear request.
+Help interpret a driver marker moving away on a one-way street. Ask for [map direction], [estimated arrival] and [road restrictions]. Distinguish a legal detour from a stale GPS marker, suggest a stationary check-in message, and define when to contact platform assistance. Never encourage illegal turns.
 
 ### 333. Internship Daily Commute Routine Design
 
@@ -2932,7 +2932,7 @@ My slipped disc makes jerky rides to [hospital] risky. Prepare a checklist of qu
 
 ### 732. Lost Time Complaint
 
-Deliver a message to handle this: a driver cancellation made me miss the start of an important appointment. Stick to observable facts, times, and screenshots rather than guesses about motives. Include [ticket number if any] plus [drop point], mention the pickup landmark, and keep personal details out.
+Prepare an appointment-delay incident summary using [scheduled appointment], [booking timestamp], [cancellation timestamp] and [actual arrival]. Calculate documented delay, separate transport disruption from other causes, and draft a factual explanation for the appointment organizer plus a separate platform complaint if warranted.
 
 ### 733. Weekday Versus Weekend Ride Spending
 
@@ -2952,7 +2952,7 @@ Traffic fumes near [industrial area] trigger my asthma during bike taxi rides. M
 
 ### 737. Support Ticket Follow Up
 
-Build me a template for a bike-taxi issue where several days passed without an update on my refund ticket. State one clear request at the end so support knows what to check first. Include [driver arrival time] plus [amount shown], mention the pickup landmark, and keep personal details out.
+Build a refund-ticket follow-up tracker using [case ID], [submission date], [promised response window] and [last reply]. Calculate elapsed days from supplied dates, identify missing evidence, and draft a follow-up referencing the existing case rather than opening duplicate tickets. Do not invent refund deadlines.
 
 ### 738. Emergency Ride Reserve Monthly Plan
 
@@ -2972,7 +2972,7 @@ Pollen and dust during rides to [park side office] set off sneezing fits. Give m
 
 ### 742. Polite But Firm Complaint
 
-Prepare a checklist after this happened: I want to stay courteous while clearly stating the fare problem remains unresolved. State one clear request at the end so support knows what to check first. Include [ride date and time] and [pickup point], keep it polite, and end with one clear request.
+Draft a concise escalation email for an unresolved fare complaint. Inputs: [original ticket], [quoted fare], [charged fare], [previous reply]. Separate undisputed facts from contested amounts, explain why the earlier response did not resolve the discrepancy, and request a written itemized decision. Avoid threats or unsupported accusations.
 
 ### 743. College Student Monthly Travel Allowance
 
@@ -3456,7 +3456,7 @@ Prepare a guide after this happened: the login code arrives late every time I op
 
 ### 863. Bike Taxi Versus Metro Daily Office
 
-Create a clear routine: Compare daily bike taxi and metro for office at [office area], scoring door-to-door time, crowding, walking and arrival energy across a week. Check helmet strap before the bike moves. Please output decision rules, preparation steps, and a polite delay message if needed.
+Design a five-workday commute comparison between metro and bike taxi. Record actual door-to-door minutes, total fares, transfer effort, reliability and fatigue in a daily log. Compute median journey time and weekly cost from supplied observations; recommend a primary mode and a fallback based on the commuter's stated priorities.
 
 ### 864. Data Plan Cost Optimisation
 
@@ -3636,7 +3636,7 @@ My family cannot open the bike taxi trip-sharing link. Give me a fallback commun
 
 ### 908. Metro Versus Walking Station Approach
 
-Map the smartest option: Compare walking to [metro station] with a bike taxi feeder, scoring footpath quality, heat, time and arriving presentable for office. Choose a visible, shaded waiting spot nearby. Please output a minute-by-minute plan, safety notes, and what to confirm with the rider.
+Assess the first-mile approach to [metro station] on foot versus a bike taxi feeder. Ask about sidewalk continuity, crossings, heat exposure, luggage and mobility needs. Produce an accessibility-first route decision with a maximum acceptable walking distance and a contingency for unsafe conditions. Avoid claiming live route conditions without evidence.
 
 ### 909. Riding In Unfamiliar Areas
 
@@ -3652,7 +3652,7 @@ Stray dogs gather near my usual pickup corner in [neighbourhood] and chase bikes
 
 ### 912. Emergency Feature Information
 
-Deliver a step list to handle this: I want to understand the in-app safety options before a late-night ride. Note the exact screen, error wording, and time before restarting the app. Include [pickup area] plus [time of problem], mention the pickup landmark, and keep personal details out.
+Create a pre-ride safety-feature rehearsal for [app] and [city]. Explain how to locate official emergency assistance, trusted-contact sharing and trip identification using current app documentation or user-provided screens. Include a fallback to local emergency services when immediate danger exists. Never activate an emergency alert merely to test it.
 
 ### 913. Bike Taxi Versus Cycle Short Commute
 
