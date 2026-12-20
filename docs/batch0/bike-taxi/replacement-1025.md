@@ -1916,7 +1916,7 @@ Build a step list around this situation: I want a clear breakup of how long the 
 
 ### 478. Laptop Bag Bike Ride Safety
 
-Build a simple daily habit: Carry a laptop safely on a bike taxi ride to [office], covering bag position, padding, rain cover and checking straps before mounting. Watch footpath access at the drop point. Please output a packing list, route notes, and an arrival buffer that feels realistic.
+I need to transport a laptop to [office] by bike taxi. Produce a pre-boarding equipment inspection covering padded sleeve, waterproof enclosure, secure straps and unobstructed rider movement. Reject loose or oversized bags and switch to an enclosed vehicle if the device cannot be secured or weather threatens it. Include a post-arrival moisture and damage check.
 
 ### 479. Language Barrier Passenger Communication
 
@@ -2916,7 +2916,7 @@ Draft a brief apology to a bike-taxi driver after a disagreement about waiting. 
 
 ### 728. Monthly Bike Taxi Budget Tracker
 
-Help me decide: Create a monthly bike taxi budget tracker within [monthly budget] for rides to [destination], logging date, purpose, weather reason and weekly totals. Tell family your expected arrival time beforehand. Please output a minute-by-minute plan, safety notes, and what to confirm with the rider.
+Design a spreadsheet-ready expense ledger for bike taxi trips to [destination] under [monthly budget]. Include date, actual fare, discounts, purpose, cumulative spend and remaining allowance. Give formulas for weekly totals and projected month-end expenditure, plus an example using clearly hypothetical fares. Set an alert when projected spending exceeds the cap and suggest cheaper alternatives.
 
 ### 729. Data And Network Problem Plan
 
@@ -4096,7 +4096,7 @@ Create a step list for this bike-taxi situation: I rushed for a train and left m
 
 ### 1023. Weekend Coaching Class Commute Routine
 
-Advise me like a friend: Design a weekend coaching commute to [coaching centre] by bike taxi, balancing revision time, meal breaks and a return plan after tests. Check helmet strap before the bike moves. Please output a timed checklist, key risks, and one backup move if the first rider cancels.
+My weekend coaching session at [coaching centre] starts at [class time] and ends after a test of uncertain duration. Build a study-first timetable with a protected revision block, meal break, booking cutoff and flexible return window. Compare prebooking against requesting a ride after the test; explain when public transport is preferable. Never recommend studying while riding.
 
 ### 1024. Year End Rider Record Summary
 
