@@ -612,7 +612,7 @@ I sometimes reach the pickup point late because the lift in [building name] is s
 
 ### 152. Urgent Trip During Surge
 
-Turn my situation into a clear tip list: I need to reach a clinic appointment soon while surge pricing is active nearby. Set a firm budget cut-off and a latest departure time before deciding. Include [current fare shown] and [pickup area], keep it polite, and end with one clear request.
+I have a clinic appointment at [appointment time], leaving from [pickup area], and the bike taxi quote is [current fare shown]. First distinguish a routine time-sensitive appointment from symptoms requiring emergency medical help; for suspected emergencies recommend local emergency services rather than a bike taxi. For routine travel, compare realistic arrival times and total prices for available modes, account for mobility needs, and give a departure cutoff plus a message to the clinic if late. Do not invent live fares.
 
 ### 153. Interchange Station Transfer Timing
 
@@ -836,7 +836,7 @@ Compose for me a guide when my saved card was declined even though the ride is a
 
 ### 208. Metro Station Stairs Luggage Transfer
 
-Create a decision guide: Plan moving with luggage from metro at [station] to a bike taxi, covering lift locations, stair avoidance and securing a bag safely on the bike. Stay calm if the first rider cancels. Please output departure steps, what to carry, and a short message to send if delayed.
+At [station], I need to transfer from the metro with [bag dimensions and weight] and [mobility needs]. Make a step-free exit plan using confirmed lift availability or ask me to check station staff. Assess whether the bag can be carried without affecting balance, footrests or the driver's control; check operator limits and choose an accessible auto or cab if unsuitable. Provide a meeting landmark and a fallback if the lift is unavailable.
 
 ### 209. Permit And Platform Requirements
 
@@ -1556,7 +1556,7 @@ Prepare wording for a checklist when the app showed payment failure while my ban
 
 ### 388. Summer Heat Midday Ride Protection
 
-Think like a local commuter: Plan a midday summer bike taxi ride to [destination], covering hydration, sun protection, seat heat and choosing shaded pickup points. Leave buffer for lifts and security checks. Please output departure steps, what to carry, and a short message to send if delayed.
+For a midday summer ride to [destination] at [temperature or heat advisory], assess whether postponing or using an enclosed vehicle is safer. Suggest water, breathable protective clothing, a properly fitted helmet, shaded waiting and a check of hot contact surfaces. Explain when dizziness, confusion or fainting requires stopping and seeking medical help, with emergency assistance for severe symptoms. Do not suggest removing protective equipment to cool down.
 
 ### 389. Clutch And Gear Smoothness
 
@@ -2256,7 +2256,7 @@ Prepare a step list after this happened: the return journey used a toll road unl
 
 ### 563. Passport Safe Carry For Appointment
 
-Help me avoid last-minute stress: Carry a passport safely to an appointment at [appointment venue] by bike taxi, covering waterproof pouch, copies and keeping it on your person. Keep phone charged and share live location. Please output decision rules, preparation steps, and a polite delay message if needed.
+I must bring my passport to [appointment venue] by bike taxi. Design a document custody checklist: use a closed waterproof pouch secured inside a zipped bag, avoid displaying identity pages in public, and keep the bag under my control. Explain when a copy is useful but not a substitute for the original, and what to do if the passport is lost, including contacting the issuing authority. Avoid sharing passport numbers or scans with the rider.
 
 ### 564. Wrong Pickup Location Conflict
 
@@ -3616,7 +3616,7 @@ Create a guide for this bike-taxi situation: data disconnected during the ride a
 
 ### 903. Auto Versus Cab Family Errand
 
-Advise me like a friend: Compare auto, cab and bike taxi for a family errand to [destination], checking passenger count, child comfort, bags and weather cover. Confirm drop side before starting the ride. Please output a timed checklist, key risks, and one backup move if the first rider cancels.
+Compare auto, cab and bike taxi for a family errand to [destination] with [adult count], [child ages], [luggage] and [weather]. Eliminate options that exceed legal seating capacity or lack suitable child restraints where required; never suggest carrying multiple passengers on one bike taxi. Compare remaining modes for accessibility, weather protection, total group fare and door-to-door time. Give a preferred option and a safe fallback without assuming local rules or live prices.
 
 ### 904. Passenger Luggage Weight Judgement
 
