@@ -14,6 +14,13 @@ export type FreeTool = {
 
 export const FREE_TOOLS: readonly FreeTool[] = [
   {
+    href: "/improve",
+    emoji: "✨",
+    name: "Instant Prompt Upgrader",
+    blurb: "Paste a rough prompt and get a scored, structured upgrade for ChatGPT, Claude, Gemini, Grok or Perplexity.",
+    footer: "Prompt upgrader",
+  },
+  {
     href: "/start",
     emoji: "🚀",
     name: "50 prompts for your business",

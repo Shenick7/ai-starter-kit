@@ -65,6 +65,7 @@ export default async function Home() {
         </form>
         <p className="hero-links">
           <Link href="/start">New here? Start with 50 prompts for your business →</Link>
+          <Link href="/improve">Upgrade a rough prompt →</Link>
         </p>
         <nav className="quick-row" aria-label="Quick categories">
           {quick.map((item) => (

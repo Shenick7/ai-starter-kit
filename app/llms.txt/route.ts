@@ -29,6 +29,7 @@ export async function GET() {
     `- Popular prompt categories: ${SITE_URL}/prompts/popular`,
     `- Small business starter pack: ${SITE_URL}/start`,
     `- Free interactive tools: ${SITE_URL}/free-tools`,
+    `- Instant Prompt Upgrader: ${SITE_URL}/improve`,
     `- Claude skills: ${SITE_URL}/claude-skills`,
     `- Claude prompts: ${SITE_URL}/claude-prompts`,
     `- Learn guides: ${SITE_URL}/learn`,
