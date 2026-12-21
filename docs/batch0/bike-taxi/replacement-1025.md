@@ -22,7 +22,7 @@ Shape a seven-day starter plan for a new bike-taxi rider in [city] using a [bike
 
 ### 5. Early Airport Ride Plan
 
-My flight leaves at [flight time] and I have only a cabin bag, so a bike taxi from [pickup area] could beat cab queues. Give me a booking plan with the latest safe departure, where the rider can legally wait near departures, and how to keep the bag between my feet without blocking the footrests.
+For a flight at [flight time], assess whether a motorcycle transfer from [pickup area] is appropriate for my cabin bag. Verify operator baggage limits and lawful airport pickup/drop-off zones. Require secure luggage placement that leaves both passenger footrests unobstructed, preserves stable seating and does not interfere with steering or balance. If these conditions cannot be met, choose a suitable car instead. Work backward from airline check-in and security deadlines, allowing a conservative traffic buffer.
 
 ### 6. Choose Pickup Point Near Station
 
