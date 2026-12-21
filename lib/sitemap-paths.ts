@@ -3,6 +3,7 @@
 export const STATIC_SITEMAP_PATHS = [
   "",
   "/free-tools",
+  "/improve",
   "/start",
   "/gift",
   "/festival-posts",

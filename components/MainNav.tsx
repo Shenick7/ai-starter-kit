@@ -21,6 +21,7 @@ export default function MainNav() {
         <Link href="/start">Start here</Link>
         <Link href="/prompts">Prompts</Link>
         <Link href="/prompts/search">Search</Link>
+        <Link href="/improve">Improve prompt</Link>
         <Link href="/free-tools">Free tools</Link>
         <Link href="/claude-skills">Claude skills</Link>
         <Link href="/tools">AI tools</Link>
