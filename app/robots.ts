@@ -5,11 +5,10 @@ const SHARED_ALLOW = ["/", "/api/mcp", "/api/open/"];
 const SHARED_DISALLOW = ["/api/", "/go/", "/admin", "/*?cursor=", "/*?q=", "/*?group="];
 const AI_AND_SEARCH_BOTS = [
   "Googlebot",
-  "Google-Extended",
   "OAI-SearchBot",
   "ChatGPT-User",
   "PerplexityBot",
-  "ClaudeBot",
+  "Claude-SearchBot",
 ];
 
 export default function robots(): MetadataRoute.Robots {

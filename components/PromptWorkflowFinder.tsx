@@ -13,16 +13,24 @@ export default function PromptWorkflowFinder() {
   const [goalId, setGoalId] = useState<string>(FINDER_GOALS[0].id);
   const [toolId, setToolId] = useState<FinderToolId>("chatgpt");
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
 
   const { goal, tool, launchUrl } = getWorkflowRecommendation(goalId, toolId);
+
+  function resetCopyState() {
+    setCopied(false);
+    setCopyFailed(false);
+  }
 
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(goal.starterPromptText);
       setCopied(true);
+      setCopyFailed(false);
       setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
+      setCopyFailed(true);
     }
   }
 
@@ -46,7 +54,7 @@ export default function PromptWorkflowFinder() {
                 type="button"
                 className={`chip wf-chip${g.id === goal.id ? " wf-active" : ""}`}
                 aria-pressed={g.id === goal.id}
-                onClick={() => { setGoalId(g.id); setCopied(false); }}
+                onClick={() => { setGoalId(g.id); resetCopyState(); }}
               >
                 <span aria-hidden="true">{g.emoji} </span>{g.label}
               </button>
@@ -63,7 +71,7 @@ export default function PromptWorkflowFinder() {
                 type="button"
                 className={`chip wf-chip${t.id === tool.id ? " wf-active" : ""}`}
                 aria-pressed={t.id === tool.id}
-                onClick={() => { setToolId(t.id); setCopied(false); }}
+                onClick={() => { setToolId(t.id); resetCopyState(); }}
               >
                 {t.label}
               </button>
@@ -78,6 +86,9 @@ export default function PromptWorkflowFinder() {
             <div>
               <strong>{goal.starterPromptTitle}</strong>
               <p className="muted wf-tip">{tool.label} tip: {tool.tip}</p>
+              {tool.id === "gemini" ? (
+                <p className="muted wf-tip">Gemini doesn&apos;t prefill prompts from URLs — click Copy prompt, then paste into Gemini</p>
+              ) : null}
             </div>
             <div className="wf-actions">
               <button type="button" className="btn" onClick={handleCopy}>
@@ -89,10 +100,15 @@ export default function PromptWorkflowFinder() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open in {tool.label} ↗
+                {tool.id === "gemini" ? "Open Gemini ↗" : `Open in ${tool.label} ↗`}
               </a>
             </div>
           </div>
+          {copyFailed ? (
+            <p className="note err wf-copy-error" role="alert">
+              Could not copy automatically — select the prompt text below to copy
+            </p>
+          ) : null}
           <p className="wf-prompt-text">{goal.starterPromptText}</p>
         </div>
 

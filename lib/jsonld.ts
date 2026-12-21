@@ -52,14 +52,6 @@ export function websiteJsonLd(description: string) {
         url: SITE_URL,
         description,
         publisher: { "@id": "https://aikitstart.com/#organization" },
-        potentialAction: {
-          "@type": "SearchAction",
-          target: {
-            "@type": "EntryPoint",
-            urlTemplate: `${SITE_URL}/prompts/search?q={search_term_string}`,
-          },
-          "query-input": "required name=search_term_string",
-        },
       },
       organizationJsonLd(description),
       personJsonLd(),

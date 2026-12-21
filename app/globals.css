@@ -230,6 +230,7 @@ body>main.wrap{flex:1 0 auto;width:100%}
 .wf-prompt-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
 .wf-tip{margin:2px 0 0;font-size:13.5px}
 .wf-actions{display:flex;flex-wrap:wrap;gap:8px}
+.wf-copy-error{margin:0 0 10px}
 .wf-prompt-text{margin:0;font-size:15px;line-height:1.55;white-space:pre-wrap}
 .wf-grid{margin-bottom:12px}
 .wf-guide-link{margin:4px 0 0;font-size:14.5px}

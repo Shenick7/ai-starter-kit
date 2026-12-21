@@ -77,14 +77,11 @@ test("hubItemListJsonLd lists every item past 50 and serializes cleanly", () => 
   assert.equal((parsedList.itemListElement as Array<{ position: number }>)[54].position, 55);
 });
 
-test("websiteJsonLd includes SearchAction pointing to /prompts/search", () => {
+test("websiteJsonLd does not emit retired SearchAction markup", () => {
   const data = websiteJsonLd("Free AI prompt library") as { "@graph": Record<string, unknown>[] };
   const site = data["@graph"].find((n) => n["@type"] === "WebSite") as Record<string, unknown>;
   assert.ok(site, "WebSite node present");
-  const action = site.potentialAction as Record<string, unknown>;
-  assert.equal(action["@type"], "SearchAction");
-  const target = action.target as Record<string, unknown>;
-  assert.equal(target.urlTemplate, `${SITE_URL}/prompts/search?q={search_term_string}`);
+  assert.equal(site.potentialAction, undefined);
 });
 
 test("faqJsonLd emits valid FAQPage schema", () => {

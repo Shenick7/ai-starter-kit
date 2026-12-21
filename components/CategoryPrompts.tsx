@@ -89,9 +89,8 @@ export default async function CategoryPrompts({ category, page }: { category: st
     ? buildPriorityContent({ name: c.name, groupName: c.groupName ?? null, blurb: c.blurb ?? "", promptCount: c.promptCount, freeCount: c.promptCount, prompts: result.prompts })
     : null;
   const categoryFaqs = page === 1 && !priority && !result.failed && result.prompts.length > 0
-    ? buildCategoryFaqs({ name: c.name, groupName: c.groupName ?? null, promptCount: c.promptCount, prompts: result.prompts })
+    ? buildCategoryFaqs({ slug: c.slug, name: c.name, groupName: c.groupName ?? null, promptCount: c.promptCount, prompts: result.prompts })
     : [];
-  const faqSchemaItems = priority ? priority.faqs : categoryFaqs;
   const priorityRelated = priority
     ? await (async () => {
         const mine = priorityCategory(c.slug);
@@ -115,7 +114,7 @@ export default async function CategoryPrompts({ category, page }: { category: st
   return (
     <div>
       <JsonLd data={categoryCollectionJsonLd({ url: canonical, name: `${c.name} AI prompts`, description, crumbs, items: result.failed ? [] : result.prompts.map((p) => p.title) })} />
-      {faqSchemaItems.length > 0 ? <JsonLd data={faqJsonLd(faqSchemaItems)} /> : null}
+      {priority && priority.faqs.length > 0 ? <JsonLd data={faqJsonLd(priority.faqs)} /> : null}
       <p className="crumbs">
         <Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link>
         {c.groupName && c.groupSlug ? <> / <Link href={`/prompts/groups/${c.groupSlug}`}>{c.groupName}</Link></> : null}
