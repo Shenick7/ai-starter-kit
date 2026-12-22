@@ -248,3 +248,6 @@ body>main.wrap{flex:1 0 auto;width:100%}
 .pi-badges{margin:0}
 .pi-result .prompt-actions{margin-top:12px}
 .pi-result .note{margin:10px 0 0}
+.pi-privacy-note{font-size:13px;margin:10px 0 0}
+.pi-share-fallback p{margin:0 0 8px}
+.pi-share-url{font:inherit;font-size:14px;padding:8px 10px;border:2px solid var(--hard);border-radius:var(--radius);width:100%;background:#fff;color:var(--ink)}

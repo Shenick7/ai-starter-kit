@@ -6,6 +6,7 @@ import {
   improvePrompt,
   parseShareParams,
   scorePrompt,
+  shareHref,
 } from "./prompt-improver";
 
 const weak = {
@@ -94,6 +95,20 @@ test("share query round-trips q, goal, tone and ai", () => {
   assert.equal(fallback.goal, "work");
   assert.equal(fallback.tone, "direct");
   assert.equal(fallback.targetAi, "chatgpt");
+});
+
+test("explicit share href round-trips a synthetic marker without using a live user prompt", () => {
+  const marker = {
+    rawPrompt: "SYNTHETIC_SHARE_MARKER_7f3a",
+    goal: "coding" as const,
+    tone: "step-by-step" as const,
+    targetAi: "claude" as const,
+  };
+  const href = shareHref("/improve", marker);
+  assert.match(href, /^\/improve\?/);
+  assert.match(href, /q=SYNTHETIC_SHARE_MARKER_7f3a/);
+  const url = new URL(href, "https://aikitstart.com");
+  assert.deepEqual(parseShareParams(url.searchParams), marker);
 });
 
 test("four one-tap examples keep the advertised wording", () => {
