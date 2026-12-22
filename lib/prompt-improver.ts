@@ -389,6 +389,11 @@ export function parseShareParams(search: string | URLSearchParams): PromptImprov
   });
 }
 
+export function shareHref(pathname: string, input: PromptImproverInput): string {
+  const query = buildShareQuery(input);
+  return query ? `${pathname}?${query}` : pathname;
+}
+
 export function improvePrompt(raw: Partial<PromptImproverInput> | PromptImproverInput): PromptImproverResult {
   const input = normalizeInput(raw);
   const upgradedPrompt = buildUpgradedPrompt(input);

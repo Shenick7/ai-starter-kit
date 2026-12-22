@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   EXAMPLE_PROMPTS,
   PROMPT_GOALS,
@@ -9,6 +9,7 @@ import {
   TARGET_AIS,
   improvePrompt,
   parseShareParams,
+  shareHref,
   type PromptGoal,
   type PromptTone,
   type TargetAi,
@@ -79,7 +80,6 @@ function ScoreBar({ label, value }: { label: string; value: number }) {
 
 export default function PromptImprover() {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const pathname = usePathname();
   const initial = parseShareParams(searchParams);
 
@@ -89,6 +89,7 @@ export default function PromptImprover() {
   const [targetAi, setTargetAi] = useState<TargetAi>(initial.targetAi);
   const [copied, setCopied] = useState<"prompt" | "share" | null>(null);
   const [copyFailed, setCopyFailed] = useState<"prompt" | "share" | null>(null);
+  const [manualShareUrl, setManualShareUrl] = useState<string | null>(null);
   const [geminiHint, setGeminiHint] = useState(false);
 
   const hasPrompt = rawPrompt.trim().length > 0;
@@ -116,6 +117,7 @@ export default function PromptImprover() {
     setTargetAi(example.targetAi);
     setCopied(null);
     setCopyFailed(null);
+    setManualShareUrl(null);
   }
 
   async function copy(kind: "prompt" | "share", text: string) {
@@ -123,17 +125,22 @@ export default function PromptImprover() {
     if (ok) {
       setCopied(kind);
       setCopyFailed(null);
+      if (kind === "share") setManualShareUrl(null);
       window.setTimeout(() => setCopied((cur) => (cur === kind ? null : cur)), 2000);
     } else {
       setCopied(null);
       setCopyFailed(kind);
+      if (kind === "share") setManualShareUrl(text);
     }
   }
 
   function shareUrl() {
-    const query = result.shareQuery;
     const origin = typeof window !== "undefined" ? window.location.origin : "https://aikitstart.com";
-    return `${origin}${pathname}?${query}`;
+    return `${origin}${shareHref(pathname, { rawPrompt, goal, tone, targetAi })}`;
+  }
+
+  async function copyShareLink() {
+    await copy("share", shareUrl());
   }
 
   async function openSelectedAi() {
@@ -147,18 +154,12 @@ export default function PromptImprover() {
     window.open(result.selectedLaunch.url, "_blank", "noopener,noreferrer");
   }
 
-  function syncShareUrl() {
-    const query = result.shareQuery;
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  }
-
   return (
     <div className="pi">
       <form
         className="f pi-form"
         onSubmit={(e) => {
           e.preventDefault();
-          syncShareUrl();
         }}
       >
         <label>
@@ -233,15 +234,27 @@ export default function PromptImprover() {
           <button type="button" className="btn ghost" disabled={!hasPrompt} onClick={openSelectedAi}>
             Open in {AI_LABEL[targetAi]} ↗
           </button>
-          <button type="button" className="btn ghost" onClick={() => copy("share", shareUrl())}>
+          <button type="button" className="btn ghost" onClick={() => void copyShareLink()}>
             {copied === "share" ? "Link copied ✓" : "Copy shareable link"}
           </button>
         </div>
+        <p className="muted pi-privacy-note">
+          A share link contains your prompt text. Opening ChatGPT, Claude, Perplexity, Grok, or Gemini sends the prompt to that provider.
+        </p>
         {copyFailed === "prompt" ? (
           <p className="note err" role="alert">Could not copy automatically — select the upgraded prompt and copy it yourself.</p>
         ) : null}
-        {copyFailed === "share" ? (
-          <p className="note err" role="alert">Could not copy the link automatically — copy it from the address bar after you update the URL.</p>
+        {copyFailed === "share" && manualShareUrl ? (
+          <div className="note err pi-share-fallback" role="alert">
+            <p>Could not copy the link automatically. Select the share URL below and copy it yourself.</p>
+            <input
+              className="pi-share-url"
+              readOnly
+              value={manualShareUrl}
+              aria-label="Shareable link"
+              onFocus={(e) => e.currentTarget.select()}
+            />
+          </div>
         ) : null}
         {targetAi === "gemini" || geminiHint ? (
           <p className="note ok">Gemini does not prefill from a URL. Copy the upgraded prompt, then paste it into Gemini.</p>
