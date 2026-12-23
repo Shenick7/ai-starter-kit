@@ -156,7 +156,12 @@ const loadActiveSponsor = unstable_cache(
     };
   },
   ["active-sponsor-v1"],
-  { revalidate: 300, tags: ["sponsor"] },
+  // The root layout reads this, so its revalidate caps every page on the
+  // site (a data cache entry lowers the route's revalidate like a segment
+  // does). At 300 it kept category pages at 5 minutes. Booking a sponsor
+  // week revalidates the "sponsor" tag (app/api/admin/sponsors); a week
+  // starting or ending on its own shows within the hour.
+  { revalidate: 3600, tags: ["sponsor"] },
 );
 
 // Per isolate. A hiccup returns null (the house ad) and does not open

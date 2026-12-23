@@ -20,7 +20,15 @@ import { LOWEST_PRICE_LABEL } from "@/lib/prices";
 import { collectionBySlug, FOOTER_COLLECTION_SLUGS } from "@/lib/seo-collections";
 import { FREE_TOOLS } from "@/lib/free-tools";
 
-export const revalidate = 300;
+// The lowest revalidate of a route's layouts and page wins, so this value
+// is a ceiling for every page on the site. At 300 it cut the category
+// pages' own 3600 down to 5 minutes (x-nextjs-stale-time: 300 on
+// /prompts/yoga, 23 Dec 2026): each ~200KB category page was rebuilt 12
+// times an hour, and ISR writes were the largest hosting cost. Pages that
+// need 5 minutes set it themselves (home, tools, compare, press, live
+// counts). Approving a sponsor revalidates this layout straight away
+// (app/api/admin/approve); an expired sponsor can stay up to an hour.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

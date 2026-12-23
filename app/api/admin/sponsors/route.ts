@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { sql } from "@/lib/db";
 import { guard } from "@/lib/admin";
 import { isHttpUrl } from "@/lib/util";
@@ -21,5 +22,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "need slot, sponsor_name, go_slug (a-z0-9-), target_url, week_start, week_end" }, { status: 400 });
   const [row] = await sql()`insert into sponsor_weeks (slot,sponsor_name,go_slug,target_url,headline,entry_slug,week_start,week_end,price_inr,status)
     values (${j.slot},${j.sponsor_name},${j.go_slug},${j.target_url},${j.headline || null},${j.entry_slug || null},${j.week_start},${j.week_end},${Number(j.price_inr) || SPONSOR_DEFAULT_PRICE_INR[j.slot] || FEATURED_PRICE_INR},${j.status || "booked"}) returning *`;
+  // The sponsor bar is cached for an hour; show a booking that is already live now.
+  try { revalidateTag("sponsor", { expire: 0 }); } catch {}
   return NextResponse.json({ ok: true, sponsorWeek: row });
 }
