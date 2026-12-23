@@ -75,7 +75,7 @@ export async function getPromptStats(): Promise<PromptStats> {
   const fallback = fallbackStats();
   let value: PromptStats;
   if (!dbState.loaded) {
-    value = { totalCount: fallback.total, freeCount: fallback.free, categoryCount: PROMPT_CATEGORIES.length, hiddenCategoryCount: 0, hiddenPromptCount: 0, libraryTotalCount: fallback.total, liveCategoryCount: null, source: "fallback", updatedAt: null };
+    value = { totalCount: fallback.total, freeCount: fallback.total, categoryCount: PROMPT_CATEGORIES.length, hiddenCategoryCount: 0, hiddenPromptCount: 0, libraryTotalCount: fallback.total, liveCategoryCount: null, source: "fallback", updatedAt: null };
   } else {
     const stats = await readPromptStats(db());
     // The public category count is complete categories only. A null
@@ -354,7 +354,7 @@ function fallbackCategoryCards(): BrowseCategory[] {
     const listed = fallbackListedCount(c.slug);
     return {
       slug: c.slug, name: c.label, emoji: c.emoji, blurb: c.blurb, caption: c.caption || null,
-      promptCount: listed, freeCount: Math.min(25, listed), groupSlug: group.slug, groupName: group.name,
+      promptCount: listed, freeCount: listed, groupSlug: group.slug, groupName: group.name,
     };
   });
 }
@@ -501,7 +501,7 @@ async function readStoredPreview(category: string): Promise<CategoryPreviewPack 
   return { titles: row.titles.slice(0, 5), samples: samples.slice(0, 3) };
 }
 
-// Paid previews are ORDER BY sort_key LIMIT N. A sequential scan has to
+// Preview samples are ORDER BY sort_key LIMIT N. A sequential scan has to
 // read prompts to find the lowest keys, which is what hits the 2.5s
 // statement timeout. Turning seq scans off for this transaction makes the
 // planner use prompts_category_sort_idx (or prompts_paid_preview_idx once
@@ -522,7 +522,7 @@ async function categoryPreviewPackUncached(category: string): Promise<CategoryPr
   });
   if (!hasDb()) return fallback();
 
-  // Pack previews are blocked for hidden (and incomplete) categories:
+  // Previews are blocked for hidden (and incomplete) categories:
   // readCategory only returns complete visible rows. Hand-written
   // free-only categories keep their repo previews.
   if (!fallbackIsFreeOnly(category)) {

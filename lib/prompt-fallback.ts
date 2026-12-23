@@ -1,7 +1,7 @@
 import { searchQueryForDb } from "./search-query";
-// Free prompts used when Postgres has no prompt rows yet. This file is the
-// current library (25 free prompts per category) and must not be imported
-// from a Client Component. Paid prompt text is not in this file.
+// Fallback prompts used when Postgres has no prompt rows yet: the repo
+// copy of the first 25 prompts per category. The library is all-free;
+// this file must not be imported from a Client Component.
 
 import raw from "../data/prompts-public.json";
 import type { Prompt } from "./prompt-types";

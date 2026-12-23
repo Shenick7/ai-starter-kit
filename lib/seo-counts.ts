@@ -41,7 +41,7 @@ function step(n: number): number {
 export function seoCounts(s: SeoStatsInput, now: Date = new Date()): SeoCounts {
   const ok = s.source === "database" && s.categoryCount > 0 && s.totalCount > 0;
   const catsN = ok ? floorTo(s.categoryCount, 100) : 1_000;
-  const freeN = ok ? floorTo(s.freeCount, step(s.freeCount)) : 25_000;
+  const freeN = ok ? floorTo(s.freeCount, step(s.freeCount)) : 1_000_000; // all-free fallback matches total
   const millions = Math.floor((ok ? s.totalCount : 0) / 1_000_000);
   const totalN = ok ? (millions >= 1 ? millions * 1_000_000 : floorTo(s.totalCount, 10_000)) : 1_000_000;
   const total = ok ? (millions >= 1 ? `${millions} million+` : `${nf(totalN)}+`) : "1 million+";
@@ -63,7 +63,7 @@ export function seoCounts(s: SeoStatsInput, now: Date = new Date()): SeoCounts {
 
 /**
  * Headline beside a prompt total. Always the complete-category count
- * (1,025 prompts, 25 of them free). `liveCategories` is the cached
+ * (1,025 prompts, all free). `liveCategories` is the cached
  * prompt_categories span (prompt_count > 0). It is not the headline.
  */
 export function promptsInCategories(

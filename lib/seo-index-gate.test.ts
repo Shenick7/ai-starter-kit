@@ -55,6 +55,8 @@ test("null share fails open only for hand-written slugs with enough free rows", 
   assert.equal(isCategoryIndexable(slug, 20, null), true);
   assert.equal(isCategoryIndexable(slug, 19, null), false);
   assert.equal(isCategoryIndexable(UNCHECKED_COMPLETE_SLUG, 25, null), false);
+  // All-free counts do not promote an unchecked category either.
+  assert.equal(isCategoryIndexable(UNCHECKED_COMPLETE_SLUG, 1025, 0), false);
 });
 
 test("invalid gate inputs never pass", () => {

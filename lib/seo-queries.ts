@@ -115,8 +115,9 @@ export async function listCompleteCategorySlugs(): Promise<string[] | null> {
   }
 }
 
-// Categories whose free prompts mostly share an opening. One lateral index
-// lookup of 25 free rows per category (prompts_category_sort_idx). No join
+// Categories whose opening sample mostly shares an opening. One lateral
+// index lookup of the first 25 rows per category (prompts_category_sort_idx);
+// all-free keeps the same first-25 sample, legacy is_free is not consulted. No join
 // across the whole prompts table, and no new index. Cached by the caller.
 export async function listNoindexCategorySlugs(): Promise<string[] | null> {
   const q = db();
@@ -139,7 +140,7 @@ export async function listNoindexCategorySlugs(): Promise<string[] | null> {
               from prompt_categories c
               join lateral (
                 select body from prompts p
-                where p.category = c.slug and p.is_free and not p.retired
+                where p.category = c.slug and not p.retired
                 order by p.sort_key, p.id
                 limit 25
               ) p on true
@@ -183,7 +184,7 @@ export async function categoryOpeningShare(slug: string): Promise<number | null>
           select ${q.unsafe(OPENING)} as opening
           from (
             select body from prompts p
-            where p.category = ${slug} and p.is_free and not p.retired
+            where p.category = ${slug} and not p.retired
             order by p.sort_key, p.id
             limit 25
           ) p
@@ -279,7 +280,7 @@ export async function listGroupCategories(group: string, page: number): Promise<
   try {
     return await q<SeoCategoryCard[]>`
       select c.slug, c.name, c.emoji, c.blurb, c.caption,
-        c.free_count as "freeCount", c.prompt_count as "promptCount",
+        c.prompt_count as "freeCount", c.prompt_count as "promptCount",
         g.name as "groupName"
       from prompt_categories c
       join prompt_categories g on g.slug = c.parent_slug
@@ -342,7 +343,7 @@ async function categoriesBySlugs(slugs: string[]): Promise<SeoCategoryCard[]> {
   const vis = visibleOnly(q, "c", await hiddenColumnAvailable(q));
   const rows = await q<SeoCategoryCard[]>`
     select c.slug, c.name, c.emoji, c.blurb, c.caption,
-      c.free_count as "freeCount", c.prompt_count as "promptCount",
+      c.prompt_count as "freeCount", c.prompt_count as "promptCount",
       coalesce(g.name, '') as "groupName"
     from prompt_categories c
     left join prompt_categories g on g.slug = c.parent_slug
