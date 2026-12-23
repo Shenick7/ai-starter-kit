@@ -46,7 +46,8 @@ export async function categoryMetadata(category: string, page: number): Promise<
     page === 1 && isHandWrittenCategory(c.slug) ? getCategoryOpeningShare(c.slug) : Promise.resolve(null),
   ]);
   const counts = seoCounts(stats);
-  const indexable = page === 1 && isCategoryIndexable(c.slug, c.freeCount, share);
+  // All-free count; hand-checked + opening-share gate unchanged.
+  const indexable = page === 1 && isCategoryIndexable(c.slug, c.promptCount, share);
   const title = page > 1 ? `${c.name} AI prompts — page ${page}` : categoryTitle(c.name);
   const description = categoryDescription({ name: c.name, promptCount: c.promptCount, blurb: c.blurb, cats: counts.cats });
   const ogTitle = page > 1 ? title : categoryOgTitle(c.name);

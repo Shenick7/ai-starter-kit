@@ -5,7 +5,7 @@
 //   X-Agent-Id: <agent id>, X-Category: <category slug>.
 //   Body: one JSON object per line (JSONL), max 5,000 rows.
 //   Each row: { title, body, use_case?, sub_topic?, is_free? }.
-//   is_free is ignored: the worker assigns free/paid from the quota.
+//   is_free is ignored: all-free, every accepted row is stored free.
 // GET /api/ingest — { ok: true, workers: "vercel", queue: N } (liveness only).
 //
 // This is the same ingest as the standalone worker

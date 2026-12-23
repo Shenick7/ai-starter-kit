@@ -71,7 +71,7 @@ test("seoCounts ignores fallback catalogue totals", () => {
   const c = seoCounts({ categoryCount: 1100, totalCount: 1_127_500, freeCount: 27_500, source: "fallback" }, NOW);
   assert.equal(c.ok, false);
   assert.equal(c.cats, "1,000+");
-  assert.equal(c.free, "25,000+");
+  assert.equal(c.free, "1,000,000+"); // all-free fallback
   assert.equal(c.total, "1 million+");
   assert.equal(c.floored.total, 1_000_000);
 });

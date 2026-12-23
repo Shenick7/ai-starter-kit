@@ -12,15 +12,20 @@ import { PROMPT_CATEGORIES } from "./prompt-categories";
  * spam policy can demote a whole site).
  *
  * A hand-written page also has to pass the opening check: at least
- * INDEX_GATE_MIN_FREE free prompts, and the share of those prompts that open
- * with the same four words as another free prompt in the category at most
- * INDEX_GATE_MAX_SAME_OPENING_SHARE (docs/indexing-gate.md).
+ * INDEX_GATE_MIN_PROMPTS prompts, and the share of the first-25 sample
+ * (by sort_key) that open with the same four words as another prompt in
+ * that sample at most INDEX_GATE_MAX_SAME_OPENING_SHARE
+ * (docs/indexing-gate.md). All-free does not relax this gate: the
+ * hand-checked list and the opening-share sample are unchanged, only
+ * the count is now the category's prompt count, not a free subset.
  *
  * To let a template-built category back into Google, read its prompts first,
  * fix any that read badly, then add its slug to HAND_CHECKED_SLUGS.
  */
 export const INDEX_GATE_MAX_SAME_OPENING_SHARE = 0.5;
-export const INDEX_GATE_MIN_FREE = 20;
+export const INDEX_GATE_MIN_PROMPTS = 20;
+/** @deprecated All-free: use INDEX_GATE_MIN_PROMPTS. Kept for callers/tests. */
+export const INDEX_GATE_MIN_FREE = INDEX_GATE_MIN_PROMPTS;
 
 /**
  * Template-built categories that a person has read and fixed. Shenick approved
@@ -44,8 +49,9 @@ export function indexableSlugCount(): number {
 }
 
 export function passesIndexGate(input: { freeCount: number; sameOpeningShare: number }): boolean {
+  // freeCount is the all-free prompt count (kept name for callers).
   if (!Number.isFinite(input.freeCount) || !Number.isFinite(input.sameOpeningShare)) return false;
-  if (input.freeCount < INDEX_GATE_MIN_FREE) return false;
+  if (input.freeCount < INDEX_GATE_MIN_PROMPTS) return false;
   if (input.sameOpeningShare < 0 || input.sameOpeningShare > 1) return false;
   return input.sameOpeningShare <= INDEX_GATE_MAX_SAME_OPENING_SHARE;
 }
@@ -58,6 +64,6 @@ export function passesIndexGate(input: { freeCount: number; sameOpeningShare: nu
  */
 export function isCategoryIndexable(slug: string, freeCount: number, sameOpeningShare: number | null): boolean {
   if (!isHandWrittenCategory(slug)) return false;
-  if (sameOpeningShare == null) return freeCount >= INDEX_GATE_MIN_FREE;
+  if (sameOpeningShare == null) return freeCount >= INDEX_GATE_MIN_PROMPTS;
   return passesIndexGate({ freeCount, sameOpeningShare });
 }
