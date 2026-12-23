@@ -11,8 +11,11 @@ type Sql = ReturnType<typeof postgres>;
 
 export { PROMPT_PAGE_SIZE };
 
-// A category is public only once it is complete: all 1,025 prompts
-// (25 free + 1,000 paid). Rows below that are still ingesting and must
+// A category is public only once it is complete: all 1,025 prompts,
+// all free since 21 Dec 2026. COMPLETE_FREE_COUNT stays as the legacy
+// completeness floor on the cached free_count column (existing rows
+// carry 25, new ingest carries 1,025; both pass). Rows below that are
+// still ingesting and must
 // not appear anywhere on the public site. Completeness is judged on the
 // cached prompt_count / free_count columns of prompt_categories, so hot
 // pages never need a per-category live count. The ingest path is

@@ -38,7 +38,8 @@ const hasHiddenFilter = (queries: { values: unknown[] }[]) =>
 test("visibleStats excludes hidden from public totals, keeps library total", () => {
   const v = visibleStats(10_509_070, 256_497, { categories: 5, prompts: 5_125, free: 125 });
   assert.equal(v.totalCount, 10_503_945);
-  assert.equal(v.freeCount, 256_372);
+  assert.equal(v.freeCount, 10_503_945); // all-free: free == visible total
+  assert.equal(v.freeCount, v.totalCount);
   assert.equal(v.libraryTotalCount, 10_509_070);
   assert.equal(v.hiddenCategoryCount, 5);
   assert.equal(v.hiddenPromptCount, 5_125);

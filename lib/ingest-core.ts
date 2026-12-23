@@ -376,7 +376,7 @@ export async function processBatch(
     if (!q0) {
       await tx`
         insert into category_quota (category, target_free, target_paid, next_n)
-        values (${category}, 25, 1000, 1)
+        values (${category}, 1025, 0, 1)
         on conflict (category) do nothing
       `;
     }
@@ -583,8 +583,8 @@ export async function processBatch(
         nearIds.add(p.content.toString("hex"));
       }
     }
-    // Allocate sort numbers from the quota, in order.
-    // sort 1-25 are free (the best ones, first), 26-1025 paid.
+    // Allocate sort numbers from the quota, in order. All-free
+    // (21 Dec 2026): every accepted row is free; sort_key only orders.
     type Accepted = {
       title: string;
       body: string;
@@ -624,7 +624,7 @@ export async function processBatch(
         title: p.title,
         body: p.body,
         useCase: p.useCase,
-        isFree: nextN <= 25,
+        isFree: true,
         sortKey: nextN,
         publicId: `${category}-${String(nextN).padStart(5, "0")}`,
         content: p.content,
@@ -656,7 +656,7 @@ export async function processBatch(
                unnest(${titles}::text[]),
                unnest(${bodies}::text[]),
                unnest(${useCases}::text[]),
-               (unnest(${sortKeys}::int[]) <= 25),
+               true,
                unnest(${sortKeys}::int[]),
                decode(unnest(${contents}::text[]), 'hex'),
                decode(unnest(${skeletons}::text[]), 'hex'),
