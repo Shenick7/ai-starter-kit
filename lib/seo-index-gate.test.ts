@@ -83,3 +83,20 @@ test("sitemap uses the same hand-written policy as page metadata", () => {
   assert.match(source, /isHandWrittenCategory\(row\.slug\)/);
   assert.match(source, /getNoindexCategorySlugs\(\)/);
 });
+
+// 23 Dec 2026: after the all-free change the opening sample dropped its
+// is_free condition, so prompts_category_sort_idx could no longer return
+// rows in sort_key order and the sitemap gate sorted every category's
+// ~1,025 rows (40s timeout). Both gate queries must read the first 25
+// through the two index ranges.
+test("the opening sample reads the first 25 rows through the category index", () => {
+  const src = readFileSync(fileURLToPath(new URL("./seo-queries.ts", import.meta.url)), "utf8");
+  const helper = src.slice(src.indexOf("export function first25Bodies"), src.indexOf("export type SeoCategoryCard"));
+  assert.match(helper, /p\.is_free and not p\.retired\s+order by p\.sort_key, p\.id limit 25/);
+  assert.match(helper, /not p\.is_free and not p\.retired\s+order by p\.sort_key, p\.id limit 25/);
+  assert.match(helper, /order by sort_key, id limit 25/);
+  assert.match(src, /first25Bodies\("c\.slug"\)/);
+  assert.match(src, /first25Bodies\("\$1"\)/);
+  // No sample query sorts a whole category any more.
+  assert.doesNotMatch(src, /where p\.category = (c\.slug|\$\{slug\}) and not p\.retired\s+order by/);
+});
