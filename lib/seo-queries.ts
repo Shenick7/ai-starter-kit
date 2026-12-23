@@ -17,6 +17,27 @@ export const GROUP_PAGE_SIZE = 100;
 // SQL, no user input. Punctuation stays attached to the word.
 const OPENING = `lower(split_part(p.body, ' ', 1) || ' ' || split_part(p.body, ' ', 2) || ' ' || split_part(p.body, ' ', 3) || ' ' || split_part(p.body, ' ', 4))`;
 
+// The first 25 rows of a category by (sort_key, id), read through
+// prompts_category_sort_idx (category, is_free, sort_key, id). Without an
+// is_free condition that index cannot return rows in sort_key order, so
+// Postgres read and sorted all ~1,025 rows of every category: the
+// sitemap gate went from 25 index rows per category to ~180 heap pages
+// and timed out at 40s (23 Dec, after the all-free change). Two index
+// ranges, one per is_free value, each stop at 25; a merge keeps the
+// first 25 overall. Same rows as the all-free query, gate run 15.8s cold.
+// ${alias}.slug or a bound value goes in place of CATEGORY.
+export function first25Bodies(category: string): string {
+  return `select body from (
+    (select body, sort_key, id from prompts p
+      where p.category = ${category} and p.is_free and not p.retired
+      order by p.sort_key, p.id limit 25)
+    union all
+    (select body, sort_key, id from prompts p
+      where p.category = ${category} and not p.is_free and not p.retired
+      order by p.sort_key, p.id limit 25)
+  ) first_rows order by sort_key, id limit 25`;
+}
+
 export type SeoCategoryCard = {
   slug: string;
   name: string;
@@ -139,10 +160,7 @@ export async function listNoindexCategorySlugs(): Promise<string[] | null> {
               select c.slug as category, ${OPENING} as opening
               from prompt_categories c
               join lateral (
-                select body from prompts p
-                where p.category = c.slug and not p.retired
-                order by p.sort_key, p.id
-                limit 25
+                ${first25Bodies("c.slug")}
               ) p on true
               where c.parent_slug is not null
                 and c.prompt_count >= ${Number(COMPLETE_PROMPT_COUNT)}
@@ -176,22 +194,20 @@ export async function categoryOpeningShare(slug: string): Promise<number | null>
   const q = db();
   if (!q) return null;
   try {
-    const rows = await q<{ share: number | null }[]>`
+    // The slug is the one bound parameter ($1); SLUG has already checked it.
+    const rows = (await q.unsafe(`
       select count(*) filter (where n > 1)::float / nullif(count(*), 0) as share
       from (
         select count(*) over (partition by opening) as n
         from (
-          select ${q.unsafe(OPENING)} as opening
+          select ${OPENING} as opening
           from (
-            select body from prompts p
-            where p.category = ${slug} and not p.retired
-            order by p.sort_key, p.id
-            limit 25
+            ${first25Bodies("$1")}
           ) p
         ) openings
         where opening is not null and opening <> ''
       ) marked
-    `;
+    `, [slug])) as unknown as { share: number | null }[];
     const share = rows[0]?.share;
     return share == null ? 0 : Number(share);
   } catch (e) {
