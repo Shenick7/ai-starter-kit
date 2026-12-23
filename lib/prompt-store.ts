@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { hasDb, sql as db } from "./db";
 import { isConnectionFailure, isStatementTimeout, isUndefinedColumn } from "./db-errors";
 import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
-import { listCategoryPage, listChildCategories, listGroups, listPublicCategories, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, searchPasses, searchHasSupplements, mergePromptPages, exactLexemeTsquery, finishWithAlternate, FTS_FENCE_TIMEOUT_MS, clampStatementTimeout, formatSearchTiming, countChildCategories, countCompleteChildCategories, isCompleteCategory, readHiddenCategoryStats, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
+import { listCategoryPage, listChildCategories, listGroups, listPublicCategories, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, searchPasses, searchHasSupplements, mergePromptPages, exactLexemeTsquery, finishWithAlternate, FTS_FENCE_TIMEOUT_MS, clampStatementTimeout, commonSearchElems, SEARCH_WORK_MEM, formatSearchTiming, countChildCategories, countCompleteChildCategories, isCompleteCategory, readHiddenCategoryStats, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackCategoryPrompts, fallbackIsFreeOnly, fallbackListedCount, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
 import { categoryQueryMatch } from "./search-best";
@@ -161,13 +161,15 @@ function isTimeout(e: unknown): boolean {
 
 async function timed<T>(
   run: (tx: ReturnType<typeof db>) => Promise<T>,
-  opts?: { timeoutMs?: number },
+  opts?: { timeoutMs?: number; search?: boolean },
 ): Promise<T> {
   // Never above the existing 2.5s cap. Search passes a shorter cap so a
   // bad plan can switch before the page is late.
   const timeoutMs = clampStatementTimeout(opts?.timeoutMs ?? 2500);
   const result = await db().begin(async (tx) => {
     await tx.unsafe(`set local statement_timeout = '${timeoutMs}ms'`);
+    // Keeps the GIN bitmap exact for this transaction (see SEARCH_WORK_MEM).
+    if (opts?.search) await tx.unsafe(`set local work_mem = '${SEARCH_WORK_MEM}'`);
     return run(tx as unknown as ReturnType<typeof db>);
   });
   return result as T;
@@ -257,7 +259,7 @@ export async function searchPrompts(query: string, cursor: string | null): Promi
   if (q.length < 2) return { prompts: [], nextCursor: null, hasPrev: false, prevCursor: null };
   const state = await databaseIsLoaded();
   if (!state.loaded) return fallbackSearchPage(q, cursor);
-  const passes = searchPasses(q);
+  const passes = searchPasses(q, await commonSearchElems(db()));
   if (passes.length === 0) return { prompts: [], nextCursor: null, hasPrev: false, prevCursor: null };
   const run = async (pass: (typeof passes)[number]) => {
     const startedAt = Date.now();
@@ -274,7 +276,7 @@ export async function searchPrompts(query: string, cursor: string | null): Promi
       // Each statement keeps the full cap. The shared shrinking budget was
       // cutting the title scan to 200ms and cancelling the walk.
       ...(single ? { steadyTimeout: true } : { scope: "fts" as const }),
-    }), { timeoutMs: pass.timeoutMs });
+    }), { timeoutMs: pass.timeoutMs, search: true });
     if (single) {
       // The walk has returned. The other number is a new transaction with
       // its own cap. It does not read the walk clock.
@@ -286,7 +288,7 @@ export async function searchPrompts(query: string, cursor: string | null): Promi
             ftsTimeoutMs: FTS_FENCE_TIMEOUT_MS,
             scope: "alternate",
             steadyTimeout: true,
-          }), { timeoutMs: FTS_FENCE_TIMEOUT_MS });
+          }), { timeoutMs: FTS_FENCE_TIMEOUT_MS, search: true });
           page = mergePromptPages(page, extra);
         } catch (e) {
           if (!isTimeout(e)) throw e;
@@ -301,7 +303,7 @@ export async function searchPrompts(query: string, cursor: string | null): Promi
           ftsFence: scope === "alternate" || pass.ftsFence,
           ftsTimeoutMs: timeoutMs,
           scope,
-        }), { timeoutMs });
+        }), { timeoutMs, search: true });
         page = mergePromptPages(page, extra);
       };
       const extraBudget = leftover();

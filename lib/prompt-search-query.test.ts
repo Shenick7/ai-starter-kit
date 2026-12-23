@@ -4,7 +4,7 @@
 // covers that path end to end plus the trigram title-branch gate.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clampStatementTimeout, exactLexemeTsquery, formatSearchTiming, fullTextSearchPlan, FTS_FENCE_TIMEOUT_MS, FTS_WALK_TIMEOUT_MS, searchPasses, statementBudgetLeft, toPrefixTsquery, useTitleBranch } from "./prompt-db";
+import { clampStatementTimeout, exactLexemeTsquery, formatSearchTiming, fullTextSearchPlan, FTS_FENCE_TIMEOUT_MS, FTS_WALK_TIMEOUT_MS, isCommonSearchWord, SEARCH_WORK_MEM, searchPasses, statementBudgetLeft, toPrefixTsquery, useTitleBranch } from "./prompt-db";
 import { searchQueryForDb } from "./search-query";
 
 test("filler words are dropped before the tsquery (P0 query)", () => {
@@ -215,4 +215,47 @@ test("search timing is a header-sized string with no query text", () => {
     "plan=walk;attempt=1;fts=40;title=12;category=0;db=52",
   );
   assert.equal(formatSearchTiming(undefined), undefined);
+});
+
+// 23 Dec 2026: background refreshes of "gardeners", "nurses", "engineers"
+// timed out every morning. Their id walk can never finish early (gardeners
+// removed 883,814 rows, 38.8s), so it burned 1.6s and left the GIN retry
+// cold. A word that no common lexeme starts with now goes to the GIN
+// lookup first; common words keep the walk.
+const COMMON = ["teachers", "teacher", "travel", "email", "students", "notes", "apps", "application", "business"];
+
+test("a rare single word starts on the GIN lookup, a common one keeps the walk", () => {
+  for (const word of ["gardeners", "nurses", "engineers", "yoga", "annaprashan", "lawyers"]) {
+    const passes = searchPasses(word, COMMON);
+    assert.equal(passes[0].ftsFence, true, word);
+    assert.equal(passes[0].timeoutMs, FTS_WALK_TIMEOUT_MS, word);
+    assert.equal(passes[1].ftsFence, true, word);
+    assert.equal(passes[1].timeoutMs, FTS_FENCE_TIMEOUT_MS, word);
+    assert.equal(passes[0].tsquery, `${word}:*`);
+  }
+  for (const word of ["teachers", "travel", "email", "student", "app"]) {
+    assert.equal(searchPasses(word, COMMON)[0].ftsFence, false, word);
+  }
+  // Filler words are dropped first: this is the single word "teachers".
+  assert.equal(searchPasses("ai prompts for teachers", COMMON)[0].ftsFence, false);
+  assert.equal(searchPasses("prompts for gardeners", COMMON)[0].ftsFence, true);
+});
+
+test("without statistics every single word keeps production's walk", () => {
+  assert.equal(searchPasses("gardeners")[0].ftsFence, false);
+  assert.equal(searchPasses("gardeners", null)[0].ftsFence, false);
+  // Multi-word queries are unchanged either way.
+  assert.equal(searchPasses("notes app", COMMON)[0].ftsFence, true);
+  assert.equal(searchPasses("notes app", null)[0].ftsFence, true);
+});
+
+test("a prefix counts as common when any common lexeme starts with it", () => {
+  assert.equal(isCommonSearchWord("app", COMMON), true);
+  assert.equal(isCommonSearchWord("Teach", COMMON), true);
+  assert.equal(isCommonSearchWord("gardeners", COMMON), false);
+  assert.equal(isCommonSearchWord("gardeners", []), false);
+});
+
+test("search transactions keep the GIN bitmap exact", () => {
+  assert.equal(SEARCH_WORK_MEM, "32MB");
 });

@@ -232,12 +232,60 @@ export function searchHasSupplements(query: string, trigram: boolean): boolean {
   return useTitleBranch(dbq, trigram) || matchingCategorySlugs(dbq, false).length > 0;
 }
 
-export function searchPasses(query: string): { attempt: 1 | 2; ftsFence: boolean; timeoutMs: number; tsquery: string }[] {
+// Search transactions raise work_mem for themselves only. At the 4MB
+// default, the GIN bitmap for a prefix AND goes lossy: "notes app"
+// rechecked 76,703 heap pages (5.3s cold) instead of the 25,584 pages
+// that hold its matches (23 Dec, production). 32MB keeps it exact; 16MB
+// was still lossy. It is a per-query ceiling, not an allocation.
+export const SEARCH_WORK_MEM = "32MB";
+
+// The words the planner's statistics list as common (most_common_elems
+// of prompts.search_vector, about 1,000 lexemes, each in at least ~0.6%
+// of rows). A single word that no common lexeme starts with matches at
+// most a few tens of thousands of rows, so the GIN lookup reads a bounded
+// set of pages. The id walk for such a word only finishes early when its
+// matches happen to sit at low ids. When they sit in a few late
+// categories it cannot: "gardeners" removed 883,814 rows and took 38.8s,
+// so it always spent the full 1.6s, read and dirtied pages the retry then
+// needed, and left the retry cold (23 Dec, production). Common words keep
+// the walk, where matches are spread and 51 turn up early.
+export function isCommonSearchWord(word: string, commonElems: readonly string[]): boolean {
+  const w = word.toLowerCase();
+  return commonElems.some((e) => e.startsWith(w));
+}
+
+let commonElemsCache: { at: number; value: readonly string[] | null } | null = null;
+
+/** Common lexemes from pg_stats, cached per instance. Null when unreadable. */
+export async function commonSearchElems(sql: Sql): Promise<readonly string[] | null> {
+  const now = Date.now();
+  if (commonElemsCache) {
+    const ttl = commonElemsCache.value ? 60 * 60_000 : 10 * 60_000;
+    if (now - commonElemsCache.at < ttl) return commonElemsCache.value;
+  }
+  let value: readonly string[] | null = null;
+  try {
+    const rows = await sql<{ elems: string[] | null }[]>`
+      select most_common_elems::text::text[] as elems from pg_stats
+      where schemaname = 'public' and tablename = 'prompts' and attname = 'search_vector'
+    `;
+    const elems = rows[0]?.elems;
+    value = Array.isArray(elems) && elems.length > 0 ? elems : null;
+  } catch {
+    value = null;
+  }
+  commonElemsCache = { at: now, value };
+  return value;
+}
+
+export function searchPasses(query: string, commonElems: readonly string[] | null = null): { attempt: 1 | 2; ftsFence: boolean; timeoutMs: number; tsquery: string }[] {
   const dbq = searchQueryForDb(query.trim().slice(0, 80));
   const tsquery = toPrefixTsquery(dbq);
   if (!tsquery) return [];
   const words = dbq.toLowerCase().match(/[a-z0-9]+/g) ?? [];
-  const first = words.length >= 2
+  // Unknown statistics keep production's order: walk first.
+  const rareWord = words.length === 1 && commonElems != null && !isCommonSearchWord(words[0], commonElems);
+  const first = words.length >= 2 || rareWord
     ? { ftsFence: true, timeoutMs: FTS_WALK_TIMEOUT_MS }
     : fullTextSearchPlan(1);
   const second = fullTextSearchPlan(2);
