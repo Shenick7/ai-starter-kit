@@ -1,8 +1,8 @@
-# Passwords — repair5 replacement draft (1,025 prompts, offline)
+# Passwords — replacement draft (1,025 prompts, offline)
 
-Status: OFFLINE DRAFT, repair5 18 Dec 2026. QA 7835019640 row 863 replaced with secure credential recovery. No swap/unhide. First 25 = free, remaining 1,000 = paid.
+Status: OFFLINE DRAFT, finish pass 23 Dec 2026. All-free: 100% free under CC BY 4.0 (founder decision 21 Dec 2026); no free/paid split. Same-intent duplicate groups rewritten (see EVIDENCE-finish-2026-12-23.md). No swap, no unhide, no merge — Claude Duet recheck requested before any live change.
 
-## Free (1-25)
+## Prompts (1-1025)
 
 ### 1. Change Router Admin Password Safely
 
@@ -104,7 +104,6 @@ I use one password for every shopping website because checkout is rushed. Give m
 
 If I am hospitalised, my spouse needs access to email, banking and insurance accounts. Help me prepare a sealed emergency envelope listing account names and recovery steps, where to keep it, and how often to refresh its contents.
 
-## Paid (26-1025)
 
 ### 26. Create A Long Passphrase I Remember
 
@@ -1362,9 +1361,9 @@ I read about duress passwords that open a decoy vault under coercion. Assess whe
 
 My password manager flagged three accounts in a data breach watch report and I do not know which matter. Prioritise changing them by account value, checking for reuse elsewhere, and turning on extra verification where available.
 
-### 340. Weak Password Report Cleanup Weekend
+### 340. Password Health Check Before Selling A Business
 
-My manager's health report lists eighty weak or reused passwords and the number feels overwhelming. Build a weekend cleanup schedule in batches, starting with email and money, with breaks so I actually finish the list.
+Before selling our shop, buyers will inherit supplier portals, billing software and domain accounts. Plan a credential handover audit that lists every account, transfers ownership formally, and removes my personal recovery email and phone after completion.
 
 ### 341. Generated Username For Privacy Signups
 
@@ -1386,9 +1385,9 @@ I administer our family password plan and nobody else knows how billing or membe
 
 My accountant needs temporary access to a few financial logins every tax season. Compare sharing through the manager with expiry dates versus screen sharing, and revoking access the day filing is complete.
 
-### 346. Password Manager Offline Access On Flights
+### 346. FASTag Wallet Login After Vehicle Sale
 
-I often need account details during flights and in areas without mobile signal. Test my manager's offline mode before travel, what syncs in advance, and a paper fallback for the two most critical accounts. Write a brief script for the phone call to support, including details to keep ready before dialling.
+I sold my car but its FASTag still draws toll charges from my wallet account. Walk me through closing or transferring that tag through the issuing bank, removing the vehicle registration, and checking for pending toll debits before the buyer drives through plazas.
 
 ### 347. Biometric Unlock For Vault On Shared Phone
 
@@ -1534,9 +1533,9 @@ Dozens of hide-my-email addresses forward shop mail to my inbox and I cannot tel
 
 Our website's reset page confirms whether an email is registered, and a security friend flagged it. Explain username enumeration risk in plain steps and wording that helps real users without revealing account existence.
 
-### 383. Password Reset Token Expiry Frustrations
+### 383. Reset Links Consumed By Email Scanners
 
-Reset links from our clinic portal expire in ten minutes and patients on slow connections keep failing. Balance security against usability: longer windows, single-use tokens, and clear instructions in the email itself.
+Our clinic reset links arrive already used because hospital mail scanners open every link to inspect it. Explain single-use token designs that survive link prefetching, such as confirm-on-page buttons, and what patients should do when a fresh link fails instantly.
 
 ### 384. Session Timeout On Banking Website
 
@@ -1666,9 +1665,9 @@ I shared a screenshot of our dashboard and the API key was visible in the corner
 
 Our inventory software admin page is reachable from the internet with only a username and password. Assess restricting it to VPN access, enabling extra verification, and reviewing login attempts in the server logs.
 
-### 416. Default Credentials In Camera Firmware
+### 416. Pet Microchip Registry Account Transfer
 
-Security news says our camera model ships with a default service account that cannot be changed. Evaluate firmware updates, isolating cameras on a separate network, and replacement criteria if the vendor offers no fix. Give me a checklist for the day someone leaves this arrangement, so access ends cleanly and kindly.
+We adopted a dog whose microchip registry account still lists the previous owner and an old phone number. Help me transfer the registration with adoption papers, update emergency contacts, and keep the chip number private so strangers cannot claim our pet.
 
 ### 417. Ransomware Note On Billing Computer
 
@@ -1678,9 +1677,9 @@ Our billing computer shows a ransom note and customer invoice files will not ope
 
 Antivirus found a password-stealing trojan on my laptop after I downloaded a cracked utility. Sequence cleanup from a clean device: changing email and banking passwords first, revoking sessions, and rebuilding the machine safely.
 
-### 419. Keylogger Found On Family Computer
+### 419. Hardware Keylogger Check On Office Keyboards
 
-A scan suggests keylogging software on the family computer everyone uses for banking and school. Plan treating every typed password as exposed, cleaning or replacing the machine, and informing family members without panic.
+A keyboard cable adapter appeared behind our billing computer and nobody admits fitting it. Describe how to inspect for a hardware keylogger safely, preserve it as evidence, and decide which typed credentials must change before that machine is trusted again.
 
 ### 420. Session Cookie Theft Explained Simply
 
@@ -1878,9 +1877,9 @@ My glucose sensor app shares readings with my doctor and spouse, and alerts wake
 
 My mother cannot read English SMS codes quickly, but her bank offers voice OTP calls in her language that she sometimes misses. Set up voice code delivery safely, callback verification habits, and a family routine that never requires sharing codes aloud. Include a routine reminder for yearly review.
 
-### 469. Frequent Flyer Account Theft Prevention
+### 469. Frequent Flyer Family Pooling Controls
 
-My airline miles balance is large enough to tempt account thieves who book tickets for resale. Plan securing the frequent flyer account, transaction alerts, and what to do if miles disappear.
+Our airline family pooling account lets relatives spend miles I earned, and a cousin keeps booking without asking. Set pooling permissions, spending approvals, and exit rules so shared miles stay fair without giving anyone my main account password.
 
 ### 470. Vault Item Sharing With Expiry
 
@@ -1910,21 +1909,21 @@ Our cooking gas booking account shows subsidy credits going to an old bank accou
 
 Our family vault has grown to hundreds of items across folders nobody maintains, and finding the gas portal login takes minutes. Design a tag and folder scheme by owner and criticality, cleanup order, and search habits that keep it tidy. Write a routine for monthly review at home.
 
-### 477. Duplicate Vault Entries Cleanup
+### 477. Vault URLs After A Bank Merger
 
-Years of imports left three entries for the same bank with different passwords, and autofill picks the wrong one at login. Plan deduplication by testing each entry, merging notes and attachments, and deleting duplicates without losing the working password. Include a template for similar accounts later.
+My bank merged and its login moved to a new domain, so autofill no longer matches my saved entry and lookalike sites are appearing. Plan verifying the new address from official letters, updating vault URLs, and retiring the old entry safely.
 
 ### 478. Home Services App Address And Access
 
 Booking home services means sharing flat address, gate codes and appliance details in an app account. Review saved addresses, technician verification, and removing access notes after each job completes. Give me questions for the vendor or provider before committing money or handing over my documents.
 
-### 479. Emergency Access Wait Period Choice
+### 479. Pet Care Account Emergency Vet Access
 
-My password manager lets a trusted contact request emergency access after a waiting period I choose between zero and thirty days. Choose a wait period balancing coma scenarios against malicious requests, notification settings, and testing the flow with my contact. End with questions for anyone offering help.
+Our pet care app holds vaccination records, feeding instructions and the vet's contact, but only I can sign in during emergencies. Arrange emergency access for my spouse and pet sitter, with limits on payment methods and address visibility.
 
-### 480. Family Organiser Transfer Planning
+### 480. Hearing Aid App Sharing With Audiologist
 
-I organise our family password manager plan and worry what happens to everyone's vaults if I am hospitalised or die. Plan organiser succession, recovery keys per member, and documentation my spouse can follow without technical help. Provide a summary with owners and dates.
+My hearing aid app holds audiogram results and lets my audiologist adjust settings remotely. Explain granting clinic access for one appointment, revoking it afterwards, and keeping my own login separate from the hearing centre's shared tablet.
 
 ### 481. Importing From KeePass To Cloud Manager
 
@@ -2290,9 +2289,9 @@ Password Checkup flags reused, weak and compromised passwords in one report and 
 
 Apple now lets me share selected passwords with family through a shared group, but I fear everyone can edit everything. Explain shared group permissions, who can add or change items, and which household passwords belong there versus staying private. Structure questions and answers for common doubts.
 
-### 572. Chrome Family Password Sharing
+### 572. Shared Shopping List App Account Roles
 
-Chrome offers to share a saved password with family members, and I want my spouse to have the gas portal login without texting it. Walk through the sharing flow, what the recipient can see and change, and revoking when circumstances change. Include an analysis of attacker impact tomorrow.
+Our household shopping list app is signed in as me on everyone's phone, so items vanish without trace. Set individual member roles, decide who can edit the shared pantry list, and remove a former flatmate without losing our saved lists.
 
 ### 573. Autofill On Plain HTTP Pages
 
@@ -2310,9 +2309,9 @@ Login pages on accounts subdomains confuse my manager, which offers credentials 
 
 A shopping site embeds its login form from another domain inside a frame, and my manager will not fill it. Explain cross origin frame risks, checking the real login domain, and deciding when manual entry is acceptable. Provide an agenda for a family discussion.
 
-### 577. Malicious Browser Extension Credential Theft
+### 577. Drone Registration Account And Pilot Login
 
-A coupon extension I installed requests permission to read all websites, including banking pages where I type passwords. Assess extension permissions, removing risky ones, auditing what was exposed, and rotating passwords typed while it was active. Include a budget note with free alternatives.
+I registered my camera drone for wedding shoots and the portal holds my identity documents and flight permissions. Help me secure that account, separate client shoot records, and prepare recovery before a venue asks for proof on location.
 
 ### 578. Calendar Sharing Link Exposure
 
@@ -2326,9 +2325,9 @@ Years of document links I sent may still let anyone view contracts and family fi
 
 Brand deal offers arrive in my creator inbox alongside impersonators offering fake sponsorships. Set verification habits, separate business email, and contract document access that assistants can use safely. Present it as a plan my spouse could follow if I were travelling and unreachable for a week.
 
-### 581. Sync Encryption Passphrase For Browsers
+### 581. Browser Sync Revocation After Laptop Repair
 
-My browser syncs passwords across devices and I can add a custom passphrase, but forgetting it may wipe synced data. Weigh custom sync passphrase benefits against recovery loss, document it safely, and test sign-in on a spare profile first. Write notes I can save on my phone.
+My laptop returns from a repair shop where technicians may have seen my signed-in browser profile. Show me revoking that device from sync, reviewing saved sessions, and deciding which passwords to rotate based on what was accessible.
 
 ### 582. Monetisation Tax Account Access For Creators
 
@@ -2674,9 +2673,9 @@ Password managers misfill our login form because fields lack proper autocomplete
 
 Users abandon passkey enrolment when errors say only that something went wrong during the ceremony. Write error messages for cancelled, timed out and unsupported cases, with recovery paths that keep password fallback clear. Add a fallback plan for night time problems.
 
-### 668. Account Enumeration Timing Tests
+### 668. Signup Form Bot Account Creation Defence
 
-Our forgot password page says an email is sent either way, but timing and wording differences leak account existence. Test enumeration channels, standardise responses, and add throttling that does not reveal itself. Structure questions and answers for common doubts.
+Bots create hundreds of fake accounts on our community marketplace signup form every night. Design defences combining rate limits, disposable domain checks, and manual review queues that keep genuine rural users on slow connections able to register.
 
 ### 669. Refresh Token Rotation Reuse Detection
 
@@ -2918,9 +2917,9 @@ My SIM has a PIN I never set, and three wrong tries would demand a PUK code I do
 
 Moving my number to a new phone through eSIM transfer asks for carrier verification that fails while travelling abroad. Prepare transfer before travel, keep old device active until confirmation, and protect bank codes during the switch. Include a budget note with free alternatives.
 
-### 729. Smart TV App Store Purchase Controls
+### 729. Smart TV Camera And Microphone Privacy
 
-Smart television app store purchases use a PIN my children guessed from birthdays. Change purchase controls, separate profiles, and review subscriptions started from the television. Finish with a routine reminder I can put in my calendar so this stays maintained over the years.
+Our new smart television has a camera and microphone for video calls, and guests worry it listens during family conversations. Show me disabling voice wake-up, covering or switching off the camera, and checking which apps hold microphone permission.
 
 ### 730. Secure Boot And TPM PIN
 
@@ -2990,9 +2989,9 @@ Hotels and offices keep asking for Aadhaar copies, and I want to share masked ve
 
 My e PAN PDF password follows a predictable pattern anyone knowing my birth date could guess if the file leaks. Store the PDF encrypted in a vault, avoid emailing it, and understand pattern based protection limits. Include an explanation with practical steps.
 
-### 747. Bank Statement PDF Password Habits
+### 747. Sharing Bank Statements With A Loan Agent
 
-Monthly statement PDFs use passwords printed in the email itself, defeating the protection entirely. Download statements inside banking apps, store decrypted copies encrypted, and delete email copies with passwords. List warning signs for stopping and seeking help.
+A loan agent wants six months of bank statements over WhatsApp and I worry about identity theft. Suggest safer sharing through the bank's own channel, masking account numbers, and confirming receipt without sending my net banking password or OTP.
 
 ### 748. Salary Slip Portal Password Sharing
 
@@ -3074,9 +3073,9 @@ Underground mine access uses lamp room tokens and biometric gates, yet contracto
 
 Chemical plant control operators share DCS logins, making alarm acknowledgement history unreliable after incidents. Set individual DCS accounts, alarm response attribution, and simulator training accounts separated from live plant. Shape this as a plan for this week.
 
-### 768. Smart Lock Guest Code Expiry
+### 768. Rental Lock Entry Log Review For Tenants
 
-Our smart lock lets me issue guest codes, but old codes for cleaners and relatives still work months later. Audit active codes, set expiry by default, and notify household members when codes are created or used. Give numbered steps with risks flagged clearly.
+Tenants in my rental flat worry I can see every smart lock entry and unlock remotely without telling them. Draft a transparent arrangement covering log access, emergency entry notice, code changes between tenancies, and disabling owner remote unlock.
 
 ### 769. Lockbox Code Rotation For Rentals
 
@@ -3266,9 +3265,9 @@ Logging into personal accounts through Tor may trigger security alerts and link 
 
 Encrypted email services require key management that confuses my correspondents. Compare usability, recovery if keys are lost, and which messages truly need encryption. Organise the reply as questions and answers covering the doubts people in my situation usually raise.
 
-### 816. Secure Messaging Backup Password Custody
+### 816. Messaging Backup Restore On A New Phone
 
-Encrypted chat backups need passwords I rarely type and might forget. Plan backup password storage, testing restoration on a spare phone, and family guidance. Give me a step list with time estimates, marking which parts need another person present with me.
+I am moving encrypted chats to a new phone and fear the backup restore will fail halfway, losing family photos. Prepare the transfer sequence, verify backup completeness first, and keep the old phone untouched until chats open correctly.
 
 ### 817. Disappearing Messages Account Evidence Needs
 
@@ -3370,13 +3369,13 @@ My laptop unlocks when my phone is near, including when I leave both on a cafe t
 
 Ultra wideband car keys measure distance precisely, reducing relay attacks compared with older Bluetooth keys. Compare key technologies before buying, sharing limits, and fallback when phones are replaced. Draft a message for my family.
 
-### 842. Photo Album Password For Clients
+### 842. Wedding Registry Account Guest Access
 
-Photographers deliver galleries behind a password clients forward to relatives, exposing full resolution downloads. Set per client passwords, download controls, expiry dates, and watermarking for preview galleries. Add tips for phone screens and poor connectivity.
+Our wedding registry account lists gifts, delivery address and guest messages, and relatives keep asking for the login to help. Set up guest viewing without account access, hide our home address until checkout, and close the registry after the event.
 
-### 843. Video Meeting Passcode Distribution
+### 843. Coworking Space Day Pass Door Access
 
-Webinar passcodes posted publicly let disruptors join, while strict registration reduces genuine attendance. Balance registration approval, passcode rotation, and moderator tools for removing disruptive participants. Include an explanation with practical steps. Keep it practical for daily use at home.
+Our coworking space gives day visitors a shared door code that never changes, and members worry about laptop theft. Design expiring visitor passes, member-only zones, and entry logs that respect privacy while tracing genuine incidents.
 
 ### 844. Addiction Recovery App Account Anonymity
 
@@ -3418,9 +3417,9 @@ Sextortion messages threaten to share private images unless paid. Preserve evide
 
 Impersonators copy my business profile to scam customers through fake accounts. Document evidence, report across platforms, and warn customers through verified channels. Add tips for doing this on a phone screen, since I rarely sit at a desktop computer these days.
 
-### 854. Online Exam Login Identity Checks
+### 854. Online Exam Proctoring Privacy Boundaries
 
-Remote exams verify identity by webcam and ID scan, raising privacy concerns for students at home. Prepare identity documents safely, room setup, and data retention questions for the exam provider. List warning signs for stopping and seeking help.
+My daughter's remote exam software requests room scans, microphone access and screen recording on our family laptop. Help me create a separate exam profile, limit permissions to exam hours, and remove proctoring software and recordings afterwards.
 
 ### 855. GitHub Two Factor Recovery Codes
 
@@ -3486,9 +3485,9 @@ My email provider shuts down in a month and decades of accounts use that address
 
 Developers hold permanent IAM users with broad policies instead of assuming roles per task and environment. Migrate to roles with session duration, permission boundaries, and break glass access for incidents. Present an outline for fallback options.
 
-### 871. WordPress Admin Login Hardening
+### 871. WordPress Plugin Compromise Cleanup
 
-Our WordPress admin login faces constant password guessing, and editors share one administrator account. Create individual editor accounts, limit login attempts, add two factor, and hide version details. Add a fallback plan for night time problems.
+A plugin vulnerability let attackers create hidden admin users on our shop blog overnight. Plan removing rogue accounts, rotating every credential and secret key, and verifying no backdoor files remain before reopening comments and orders.
 
 ### 872. cPanel Account Credential Sharing
 
@@ -3498,17 +3497,17 @@ Web designers receive our full cPanel password to fix small issues, gaining emai
 
 Friends received calendar invites with malicious links from my account. Revoke sessions, warn contacts, and check calendar sharing permissions. Include a fallback plan for the moment something goes wrong halfway through the process at night.
 
-### 874. Email Rules Sending Copies To Stranger
+### 874. Mailbox Rule Approval Workflow For Finance
 
-Hidden email rules forwarded invoices to an unknown address for months. Audit rules, assess exposed documents, and notify affected clients honestly. Draft a short email for support that states my problem clearly without oversharing personal details.
+Finance staff create inbox rules that auto-forward supplier invoices, and nobody reviews them. Design an approval workflow where new external forwarding rules need manager sign-off, expire quarterly, and alert the mailbox owner in plain language.
 
 ### 875. SSL Private Key Custody
 
 Our website private key sits in email attachments from the certificate vendor and a former developer laptop. Move keys into a vault or HSM, reissue certificates after exposure, and automate renewal without sharing keys. Include an analysis of attacker impact tomorrow.
 
-### 876. Password Manager Sync Conflict Resolution
+### 876. Vault Sync On A Metered Rural Connection
 
-Editing vault entries on phone and laptop created conflicting versions of banking passwords. Resolve conflicts by testing logins, keeping notes, and preventing recurrence. Finish with a routine reminder I can put in my calendar so this stays maintained over the years.
+Our village home internet is metered and my password vault syncs large attachments repeatedly, exhausting the monthly data pack. Configure sync timing, attachment handling, and offline access so new passwords still reach my phone without surprise bills.
 
 ### 877. Authenticator Codes For Deleted Accounts Cleanup
 
@@ -3634,9 +3633,9 @@ Family shopping and medical notes sit in a shared notes app account whose passwo
 
 Children order toys through our smart speaker because voice purchasing has no PIN confirmation enabled. Set voice purchase PIN, disable ordering for child profiles, and review order history alerts. Finish with a review after one month.
 
-### 908. Television App Store Purchase PIN
+### 908. School Bus Tracking App Parent Login
 
-Our smart television lets anyone buy films and apps charged to my card without entering a PIN. Enable purchase PIN, separate profiles, and remove stored cards from shared televisions. Write a guide for non technical readers.
+Our school bus tracking app shows my child's live route to anyone holding the parent login, which grandparents also use. Set individual family access, limit location history visibility, and remove access when our child changes school or route.
 
 ### 909. Game Console Child Account Passkey
 
@@ -3650,9 +3649,9 @@ My fitness account shows activities in another city and friends I never added, s
 
 I shared health data with a former trainer app that still reads heart rate and sleep after our sessions ended. Revoke connected app permissions, export data I need, and audit other health integrations quarterly. Present an outline for fallback options.
 
-### 912. Period Tracker Account Privacy Lock
+### 912. Fertility Clinic Portal Partner Access
 
-Cycle tracking data sits in an app without a lock, visible when family borrows my phone for photos. Enable app lock, review data sharing settings, and consider local only tracking alternatives. Add a fallback plan for night time problems.
+Our fertility clinic portal holds test results and treatment plans that my partner and I both need, but only one login was issued. Arrange separate partner access with consent, decide which results each of us sees, and plan account closure after treatment.
 
 ### 913. Tutoring Platform Student Recording Access
 
@@ -3718,9 +3717,9 @@ Executives exempt themselves from phishing simulations, although attackers targe
 
 Field staff with basic phones receive OTP scams in regional languages and cannot attend office training. Create voice and poster based awareness, supervisor escalation, and reporting channels that work without email. Organise a comparison with costs and effort.
 
-### 929. New Hire Login Day One Experience
+### 929. Community Fridge Volunteer Roster Login
 
-New hires wait for accounts and borrow logins, learning bad habits before security training begins. Prepare accounts before joining, identity verification at reception, and manager confirmation of access scope. Write a routine for monthly review at home.
+Volunteers at our community fridge share one login for the roster and stock list, so nobody knows who changed a shift. Set individual volunteer accounts, a coordinator role for approvals, and simple sign-in help for elderly helpers without smartphones.
 
 ### 930. Passwordless Email Link Expiry Design
 
@@ -3746,25 +3745,25 @@ Family members enrol fingerprints on my phone for convenience, giving them banki
 
 Phone banking voice verification may accept recordings or cloned voices generated from social media clips. Compare voice verification strength, liveness prompts, and fallback questions that remain private. Include an explanation with practical steps.
 
-### 936. Behavioural Biometrics False Rejects
+### 936. Behavioural Biometrics Consent Notice Wording
 
-Banking apps flag my father typing pattern as suspicious after his hand injury, blocking genuine payments. Handle false rejects, re enrolment after injury, and alternative verification without weakening fraud checks. List warning signs for stopping and seeking help.
+Our banking app quietly measures typing rhythm and swipe patterns to flag fraud, and customers never agreed clearly. Draft a plain-language consent notice explaining what is measured, how long profiles are kept, and how to opt for alternative verification.
 
-### 937. CAPTCHA Alternatives For Login
+### 937. Audio CAPTCHA Privacy In Open Offices
 
-Login captchas block screen reader users and still fail to stop modern bot farms attacking our portal. Compare invisible risk checks, passkeys, and accessible challenges that bots cannot solve cheaply. Finish with a review after one month.
+Audio CAPTCHA challenges announce codes aloud in our open office, letting neighbours hear sign-in answers. Find private alternatives for visually impaired staff, such as hardware keys or trusted devices, without weakening bot protection on the portal.
 
-### 938. Account Lockout Threshold Tuning
+### 938. Irrigation Pump Controller App For Farm
 
-Locking accounts after three failures lets attackers deny service to executives before board meetings. Tune thresholds with progressive delays, IP based limits, and unlock routes that verify identity. Write a guide for non technical readers.
+My farm irrigation pump now starts from a phone app shared with two workers, and a wrong start can flood a field. Set individual worker logins, schedule change approvals, and alerts when the pump runs outside planned watering hours.
 
-### 939. Password Length Maximum Database Limits
+### 939. CPAP Machine Cloud Account Privacy
 
-Old systems silently truncate passwords at sixteen characters, so longer passphrases differ between web and mobile login. Detect truncation, fix storage and hashing, and communicate maximums honestly during signup. Give a schedule for the first month.
+My sleep apnoea machine uploads nightly breathing data to a manufacturer cloud account my clinic also views. Review sharing settings, separate clinic access from my personal login, and export my records before changing equipment suppliers.
 
-### 940. Spaces And Unicode In Passphrases
+### 940. Organ Donor Registry Login Updates
 
-Passphrases with spaces and regional language characters fail on some apps while working on others. Test normalisation, keyboard input, and manager storage so the same passphrase works everywhere. Include notes for my records.
+I pledged organ donation years ago and the registry login still shows my old address and nominee. Walk me through updating contact and family nominee details through official channels, and telling relatives where the pledge record lives.
 
 ### 941. Password Rotation After Role Promotion
 
@@ -3774,29 +3773,29 @@ Promotion to finance approver should trigger credential review, yet old password
 
 Single sign on keeps staff signed into every app for thirty days, including after laptop theft reports. Set session lifetimes by app sensitivity, revoke centrally, and require fresh verification for payroll. Add a fallback plan for night time problems.
 
-### 943. Social Login Account Linking Risks
+### 943. Greenhouse Climate Controller Login
 
-Linking social login to an existing account by email alone lets attackers claim accounts they do not own. Require password confirmation before linking, notify owners, and handle email changes at providers. Structure questions and answers for common doubts.
+Our greenhouse fans and misters run from a controller account the installer still controls. Transfer ownership to our farm, give workers view-only access, and set alerts for temperature changes made outside daylight hours.
 
 ### 944. Reset Token Single Use Enforcement
 
 Password reset links remain valid after use and get forwarded in support tickets with full access. Enforce single use, short expiry, session revocation after reset, and ticket redaction rules. Include an analysis of attacker impact tomorrow.
 
-### 945. Login Alert Fatigue Tuning
+### 945. Blood Donor App Account And Camp Records
 
-Login alerts fire for every genuine sign in, so family members ignore the one alert that matters. Tune alerts to new devices and locations, summarise routine logins, and test alert delivery. Write a script for family phone calls.
+I donate blood through camps that record my group, haemoglobin and donation history in an app account. Help me secure that login, correct a wrong blood group entry through the blood bank, and control who sees my donation certificates.
 
-### 946. Identity Document Recovery Submission
+### 946. Translation Memory Cloud Account For Freelancers
 
-Account recovery demands passport scans through email, and I fear copies leaking from support inboxes. Use secure upload portals, redact unnecessary fields, and ask retention and deletion commitments. Give steps with time estimates per stage.
+My freelance translation memory cloud account contains client documents in several languages and a subcontractor still has access. Separate client workspaces, revoke the subcontractor, and back up translation memories before renewing the subscription.
 
 ### 947. Name Change Account Credential Updates
 
 After marriage, name mismatch between bank, PAN and portal accounts blocks password recovery and KYC checks. Sequence name updates across identity and financial accounts, keeping recovery contacts consistent throughout. End with a checklist verifying access afterwards.
 
-### 948. Sticky Note Password Office Audit
+### 948. 3D Printer Remote Access Account Safety
 
-Sticky notes under keyboards hold admin passwords in our office despite repeated reminders from IT. Audit desks respectfully, migrate secrets to vaults, and change exposed passwords without shaming staff. Provide an agenda for a family discussion.
+My home 3D printer accepts jobs through a cloud account and camera feed that my children also watch. Secure remote printing so strangers cannot start heated prints, separate viewer access, and disable cloud control during holidays.
 
 ### 949. Router Admin Interface Remote Management
 
@@ -3810,9 +3809,9 @@ Selling a mesh Wi-Fi node without factory reset could expose my network name, pa
 
 Relatives received baby monitor app access during infancy and can still view the nursery camera years later. Revoke viewer access, change account password, and check camera sharing lists across devices. Add an explanation for my family.
 
-### 952. Smart TV Account Sign Out Audit
+### 952. Smart TV Viewing History Privacy For Guests
 
-Streaming and shopping accounts remain signed in on televisions in rental homes and hotel rooms we visited. Audit signed in devices per service, sign out remotely, and set PINs for purchases at home. Present steps in careful practical order.
+Guests using our television see recommendations from our viewing history, including children's shows and late-night films. Create a guest profile that hides history, clears searches after visits, and keeps our own profiles PIN-protected without blocking streaming.
 
 ### 953. Printer Cloud Print Account Access
 
@@ -3862,21 +3861,21 @@ Bank locker keys stay in a drawer known to household staff, while nominee detail
 
 Important documents sit in a home safe whose combination only I know, creating crisis if I am incapacitated. Share combination through sealed emergency process, test opening, and inventory contents for family. Add tips for phone screens and poor connectivity.
 
-### 965. Storage Unit Gate Code Rotation
+### 965. Storage Unit Insurance And Inventory Account
 
-Storage unit gate codes shared with movers remain valid, and autopay cards belong to a former partner. Rotate codes, update payment and emergency contacts, and inventory stored items with photos. Include an explanation with practical steps.
+Our storage unit contents are insured through an online account listing furniture and documents we stored years ago. Update the inventory with photos, confirm cover limits for jewellery and electronics, and nominate who can claim if I am unreachable.
 
 ### 966. Parking App Ex Employee Vehicles
 
 Office parking app still grants entry to vehicles of ex employees and visitors from old projects. Prune vehicle access, reconcile passes, and set expiry for visitor entries by default. List warning signs for stopping and seeking help.
 
-### 967. Fleet Fuel PIN Driver Accountability
+### 967. Beekeeping Hive Sensor Account Sharing
 
-Fleet drivers share fuel PINs, making theft and personal use hard to separate from genuine consumption. Issue driver specific PINs, alerts by route, and reconciliation against odometer readings. Finish with a review after one month.
+Sensors on our beehives report weight and temperature to an app account my brother and I both use for honey harvest planning. Set separate logins, alert thresholds for hive theft or swarming, and remove a seasonal helper's access after harvest.
 
-### 968. Two Wheeler Tracker Account Access
+### 968. Two Wheeler Insurance Renewal Portal Login
 
-Motorcycle tracker app access remains with a former rider who can see current location and trip history. Revoke tracker sharing, change account password, and set theft alerts to current owner only. Write a guide for non technical readers.
+My motorcycle insurance renewal portal holds policy, nominee and payment details, and the agent who sold it still knows my login. Reset access to my own phone and email, verify nominee details, and download the policy without agent help.
 
 ### 969. Bicycle Computer Ride Privacy
 
@@ -3894,9 +3893,9 @@ Office Wi-Fi uses a shared passphrase known to former staff, while enterprise au
 
 Network switches accept shared admin passwords, so configuration changes cannot be traced to engineers. Introduce TACACS or RADIUS admin authentication, command authorisation, and accounting logs. Add a fallback plan for night time problems.
 
-### 973. LDAP Bind Account Least Privilege
+### 973. Network Access Control For Guest Laptops
 
-Applications bind to the directory with a powerful account whose password sits in configuration files everywhere. Scope bind accounts to read only attributes needed, rotate passwords, and monitor bind failures. Structure questions and answers for common doubts.
+Visitors plug laptops into our office network ports and reach internal printers and file shares. Plan network access control that places unknown devices on a guest segment, with simple onboarding for auditors who need temporary internal access.
 
 ### 974. FedCM Browser Login Mediation
 
@@ -3962,9 +3961,9 @@ Login bots solve captchas cheaply, while proof of work challenges may drain phon
 
 Backup codes printed for customers use short numeric strings attackers can guess during account recovery. Design code length, grouping, single use, and regeneration after suspected exposure. Write a routine for monthly review at home.
 
-### 990. TOTP Drift Window Settings
+### 990. Authenticator Codes On A Smartwatch
 
-Authenticator codes fail for users whose phone clocks drift, while wide acceptance windows help attackers. Set drift tolerance, time sync guidance, and monitoring for code reuse attempts. Include a template for similar accounts later.
+My authenticator codes live only on my phone, which stays in a locker during factory shifts where I still need system logins. Evaluate watch-based code apps, their backup and theft risks, and employer approval before enrolling work accounts.
 
 ### 991. HOTP Counter Resynchronisation
 
@@ -4034,9 +4033,9 @@ Aadhaar enabled payments use fingerprints at micro ATMs, raising concerns about 
 
 Similar passwords for similar sites interfere in memory, causing lockouts when I rotate one account. Design distinct passphrase themes per account tier, manager reliance, and rehearsal for master password only. End with a checklist verifying access afterwards.
 
-### 1008. Story Method Passphrase Creation
+### 1008. Voice Recorder App Account For Journalists
 
-Turning a personal story into a passphrase feels memorable, but details may appear in social media posts. Create stories from private memories, word selection, and test recall after a week. Provide an agenda for a family discussion.
+I record interviews in a voice recorder app that auto-uploads to a cloud account shared with my editor. Separate sensitive source recordings, control editor access per story, and prepare account recovery that never exposes unpublished material.
 
 ### 1009. Spaced Repetition Master Password
 
@@ -4066,9 +4065,9 @@ Passwords tracing keyboard shapes feel random to users but appear in every crack
 
 Attackers guess passwords from birthdays, teams, pets and anniversaries posted publicly by families. Audit public details, replace guessable passwords, and tighten social profile visibility. Give a checklist for my household. Keep it practical for daily use at home.
 
-### 1016. Diceware Offline Generation Method
+### 1016. Family Recipe Archive Account Sharing
 
-Generating passphrases with physical dice avoids trusting software randomness for my most important accounts. Use dice and wordlists correctly, record rolls privately, and test typing the result accurately. Shape this as a plan for this week.
+Our family recipe archive account holds scanned handwritten recipes from my grandmother, and cousins keep asking for the password. Set view-only family sharing, protect originals from accidental edits, and name a successor who keeps the archive alive.
 
 ### 1017. EFF Wordlist Passphrase Choices
 
@@ -4098,9 +4097,9 @@ Vault reports show which accounts support two factor that I never enabled during
 
 Many accounts now offer passkeys hidden in settings, while I still type passwords from the vault daily. Find passkey capable accounts, enrol in priority order, and keep passwords until passkeys prove reliable. Draft a message for my family.
 
-### 1024. Inactive Account Vault Cleanup
+### 1024. Library Card Account After Moving Cities
 
-Vault entries for closed services retain old passwords that might unlock reused credentials elsewhere. Verify closures, delete entries after export, and rotate reused passwords on surviving accounts. Add tips for phone screens and poor connectivity.
+After moving cities I still hold library accounts in two places, with deposits, borrowed ebook licences and reading history attached. Close or transfer each account properly, recover deposits, and decide what reading history to export or erase.
 
 ### 1025. Archive Versus Delete Vault Items
 
