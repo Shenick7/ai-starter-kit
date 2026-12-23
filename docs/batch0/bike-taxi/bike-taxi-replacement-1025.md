@@ -1,8 +1,8 @@
-# Bike Taxi — repair5 replacement draft (1,025 prompts, offline)
+# Bike Taxi — replacement draft (1,025 prompts, offline)
 
-Status: OFFLINE DRAFT, repair5 18 Dec 2026. QA 7835019640 row 490 OTP distinction fixed. No swap/unhide. First 25 = free, remaining 1,000 = paid.
+Status: OFFLINE DRAFT, consolidated 23 Dec 2026 from chatgpt/batch0-otp-repair @ e640b4f (blob 4c7605f) with Claude REJECT fixes (Issue #130 comment 7977164446): 22 same-intent groups rewritten one side, row 265 child seating and rows 527/532/537 wording fixed. All 1,025 prompts are free under the founder all-free decision of 21 Dec 2026 (100% free, CC BY 4.0); no free/paid split. No swap/unhide.
 
-## Free (1-25)
+## Prompts (1-1025)
 
 ### 1. Book Morning Office Ride Calmly
 
@@ -22,7 +22,7 @@ Shape a seven-day starter plan for a new bike-taxi rider in [city] using a [bike
 
 ### 5. Early Airport Ride Plan
 
-My flight leaves at [flight time] and I have only a cabin bag, so a bike taxi from [pickup area] could beat cab queues. Give me a booking plan with the latest safe departure, where the rider can legally wait near departures, and how to keep the bag between my feet without blocking the footrests.
+For a flight at [flight time], assess whether a motorcycle transfer from [pickup area] is appropriate for my cabin bag. Verify operator baggage limits and lawful airport pickup/drop-off zones. Require secure luggage placement that leaves both passenger footrests unobstructed, preserves stable seating and does not interfere with steering or balance. If these conditions cannot be met, choose a suitable car instead. Work backward from airline check-in and security deadlines, allowing a conservative traffic buffer.
 
 ### 6. Choose Pickup Point Near Station
 
@@ -90,7 +90,7 @@ I have never taken a bike taxi and feel nervous about balance, speed, and where 
 
 ### 22. Fare Split With Friend
 
-Prepare a checklist after this happened: my friend and I shared part of the route and need a fair split. Note what changed between the first estimate and the final amount, with times. Work in [fare shown] and [ride time], separate facts from requests, and end with one clear next step.
+Help my friend and me agree on a fair contribution for a trip with a shared segment. Ask for the actual fare, individual distances, common distance and any discount. Show equal splitting and a distance-weighted allocation with arithmetic that reconciles to the amount paid. Explain that sharing a fare does not authorize two passengers on one motorcycle; use separate legal rides where necessary.
 
 ### 23. Market Street Crowd Avoidance
 
@@ -104,7 +104,6 @@ Shape a practice routine for a new rider on a [bike model] in [city], covering s
 
 My flight from [terminal] was moved earlier and I have ninety minutes to leave [home area]. Build a minute-by-minute plan for booking a bike taxi, messaging the rider my gate, keeping documents in a chest pocket, and a fallback if no rider accepts within five minutes.
 
-## Paid (26-1025)
 
 ### 26. Elderly Parent Short Market Trip
 
@@ -112,7 +111,7 @@ My elderly parent needs a short ride to [market name] but climbs slowly and disl
 
 ### 27. Short Trip Fare Check
 
-Help me write a guide when the ride is only a few streets away but the estimate seems unexpectedly high. Note what changed between the first estimate and the final amount, with times. Work in [pickup landmark] and [destination], separate facts from requests, and end with one clear next step.
+For a bike taxi quote covering only a few streets between [pickup landmark] and [destination], explain how minimum fares, booking fees and demand may affect the price before booking. Compare walking, public transport and the quoted ride using travel time, accessibility and total cost. Do not assume any particular platform fee applies without checking.
 
 ### 28. Roadwork Diversion Daily Commute
 
@@ -204,7 +203,7 @@ Compose a talking-points checklist for explaining bike-taxi work to family in [c
 
 ### 50. Airport Ride Battery Low
 
-My phone is at eight percent and I still need a bike taxi from [terminal] to [home locality]. Give me steps to screenshot the rider and vehicle details, note the OTP on paper, agree the drop landmark verbally, and keep enough charge for payment at the end.
+My phone is at eight percent and I need a bike taxi from [terminal] to [home locality]. Explain how to save battery, verify the rider and vehicle before boarding, follow the app's designated trip-start code procedure, and arrange payment safely. Never record or disclose account or payment OTPs.
 
 ### 51. Carrying Laptop Bag Safely
 
@@ -252,7 +251,7 @@ I must collect my teenager by bike taxi from outside [school name] when hundreds
 
 ### 62. Daily Commute Fare Check
 
-Create a checklist for this bike-taxi situation: I ride to work most weekdays and want a simple way to track changing estimates. Compare the estimate with the route, traffic, and drop pin shown before confirming anything. Include [pickup area] and [drop area], keep it polite, and end with one clear request.
+Design a four-week commute budget tracker for bike taxi journeys between [home area] and [work area]. Specify columns for weekday, departure window, quoted fare, actual fare and cancellations. Calculate median weekly spending and a realistic monthly allowance from completed trips, separating exceptional journeys from routine commuting.
 
 ### 63. Festival Procession Route Detour
 
@@ -270,9 +269,9 @@ Airport road traffic often stalls near [junction] before evening flights. Plan t
 
 Please give a bike taxi to reach [hospital name] for a morning appointment and cannot afford confusion. Give me a checklist covering booking time buffer, exact entrance details, documents to carry, helmet comfort, and a backup plan if the rider cancels.
 
-### 67. Fare Difference Between Apps
+### 67. Bike Taxi Pickup Across a Municipal Boundary
 
-Draft a guide because the same pickup and drop show different prices on two booking apps. Compare the estimate with the route, traffic, and drop pin shown before confirming anything. Use [fare shown] and [ride time], keep it polite and specific, and do not assume any fare, refund, or policy outcome.
+My pickup is near [municipal boundary] and the destination is in [adjacent municipality]. Help me verify whether bike taxi passenger service is permitted and supported on both sides using current official transport notices and the booking app. Distinguish legal restrictions from app coverage, identify a lawful alternative if either is uncertain, and avoid assuming that a displayed fare proves permission.
 
 ### 68. Stadium Event Traffic Escape
 
@@ -284,7 +283,7 @@ Set out a phone setup guide for bike-taxi work using a [phone model], covering m
 
 ### 70. Sharing OTP At Airport Pickup
 
-At the crowded [terminal] pickup bay, several riders ask for my OTP before I find mine. Write a short script for verifying the vehicle number and rider photo first, sharing the OTP only after mounting, and cancelling safely if a stranger pressures me to board.
+At the crowded [terminal] pickup bay, several riders request a code. Write a script to verify the assigned rider and vehicle before boarding, share only the app-designated trip-start code with that verified rider when required, and cancel safely if pressured. Never disclose account or payment OTPs.
 
 ### 71. Night Ride After Train Arrival
 
@@ -292,7 +291,7 @@ My train reaches [station name] close to midnight and I need a bike taxi home. P
 
 ### 72. Fare After Route Change
 
-Provide me a list to handle this: the driver took a longer road because the usual lane was blocked by digging work. Compare the estimate with the route, traffic, and drop pin shown before confirming anything. Include [pickup landmark] plus [destination], mention the pickup landmark, and keep personal details out.
+My completed ride was diverted around roadworks. Using [original route], [actual route], [quoted fare] and [final fare], reconstruct the detour and separate legitimate distance adjustments from unexplained charges. Draft a support enquiry requesting an itemized calculation; omit personal identifiers and avoid assuming entitlement to a refund.
 
 ### 73. Airport Road Commuter Cut Through
 
@@ -376,7 +375,7 @@ Transform the following into a clear tip list: rain started suddenly and the far
 
 ### 93. Coastal Road Morning Ride Plan
 
-Plan for the worst case: Plan a coastal road bike taxi commute from [origin] to [destination], noting sea breeze, sand on bends, tourist stops and helmet visor cleaning before departure. Note delays honestly for tomorrow's departure plan. Please output pros, cons, and a final recommendation I can follow without overthinking.
+Prepare a coastal-road motorcycle passenger safety assessment for [origin] to [destination]. Check local weather warnings, visibility, crosswinds, salt spray, loose sand on curves and flooding before departure. Identify exposed stretches and sheltered legal pickup points using available route information; do not invent road conditions. Set clear cancellation triggers and choose a car or public transport if conditions are unsafe. Provide a departure checklist focused on helmet visibility and secure seating.
 
 ### 94. Rider Identity And Presentation
 
@@ -432,7 +431,7 @@ On my way to [office area], I need a two-minute stop to collect a parcel. Write 
 
 ### 107. Late Night Surge Decision
 
-Outline a message because it is past midnight and I must decide whether to book now or wait. Tell anyone waiting for me early, rather than after the delay becomes unavoidable. Mention [current fare shown] with [pickup area], stay courteous but firm, and flag anything to confirm in the app.
+Build a decision table for booking a bike taxi after midnight from [pickup area] to [destination]. Compare the current quoted fare, availability of a staffed waiting location, safe alternative transport and the latest acceptable arrival time. Recommend waiting only when the location and time constraints make it safe; otherwise prioritize a verified lawful ride or another safe transport option over savings.
 
 ### 108. Ring Road Versus Inner Roads
 
@@ -612,11 +611,11 @@ I sometimes reach the pickup point late because the lift in [building name] is s
 
 ### 152. Urgent Trip During Surge
 
-Turn my situation into a clear tip list: I need to reach a clinic appointment soon while surge pricing is active nearby. Set a firm budget cut-off and a latest departure time before deciding. Include [current fare shown] and [pickup area], keep it polite, and end with one clear request.
+I have a clinic appointment at [appointment time], leaving from [pickup area], and the bike taxi quote is [current fare shown]. First distinguish a routine time-sensitive appointment from symptoms requiring emergency medical help; for suspected emergencies recommend local emergency services rather than a bike taxi. For routine travel, compare realistic arrival times and total prices for available modes, account for mobility needs, and give a departure cutoff plus a message to the clinic if late. Do not invent live fares.
 
 ### 153. Interchange Station Transfer Timing
 
-Show me a step-by-step approach: Calculate transfer time at [interchange station] plus a bike taxi leg to [destination], allowing for platform changes, stairs, crowds and ticket gate queues. Carry water and keep valuables zipped inside. Please output pros, cons, and a final recommendation I can follow without overthinking. Include a short checklist.
+Using [interchange station] and [destination], construct a transfer-time budget: platform exit, walking distance, vertical circulation, fare gates, pickup rendezvous and onward ride. Show optimistic, typical and conservative totals using supplied durations or labeled assumptions. Calculate the latest train arrival compatible with [appointment time], and specify when to abandon the connection for an accessible alternative.
 
 ### 154. Engine Oil Check Habit
 
@@ -632,7 +631,7 @@ My office campus has three gates and riders often wait at the wrong one near [ca
 
 ### 157. Walking To Main Road
 
-Write a checklist for the moment when moving from a narrow lane to the main road might make pickup easier during surge. Set a firm budget cut-off and a latest departure time before deciding. Include [latest arrival time] and [pickup landmark], keep it polite, and end with one clear request.
+Evaluate whether walking out of a narrow lane to meet a bike taxi is worthwhile. Use [walking distance], [lighting], [footpath condition], [weather] and [mobility constraints]. Reject unsafe crossings or isolated waiting areas; compare remaining at the original pin with relocating to a legal, accessible landmark. Draft a location update only after choosing.
 
 ### 158. Metro Card Balance Commute Check
 
@@ -652,7 +651,7 @@ Longer bike taxi rides leave my back stiff and legs numb, especially in [city] t
 
 ### 162. Comparing Surge With Auto
 
-Make a plan covering this case: I am choosing between a bike taxi and an auto for a time-sensitive trip. Set a firm budget cut-off and a latest departure time before deciding. Mention [budget limit] with [drop area], stay courteous but firm, and flag anything to confirm in the app.
+Compare the bike taxi and auto quotes for [pickup area] to [drop area] at [departure time]. Build a decision table using displayed total fare, pickup ETA, estimated arrival, luggage capacity, weather exposure and cancellation terms. Mark unknowns rather than guessing. Apply my [budget limit] and [arrival deadline], then recommend the feasible option or explain why neither qualifies.
 
 ### 163. Peak Metro Crowd Bike Alternative
 
@@ -836,7 +835,7 @@ Compose for me a guide when my saved card was declined even though the ride is a
 
 ### 208. Metro Station Stairs Luggage Transfer
 
-Create a decision guide: Plan moving with luggage from metro at [station] to a bike taxi, covering lift locations, stair avoidance and securing a bag safely on the bike. Stay calm if the first rider cancels. Please output departure steps, what to carry, and a short message to send if delayed.
+At [station], I need to transfer from the metro with [bag dimensions and weight] and [mobility needs]. Make a step-free exit plan using confirmed lift availability or ask me to check station staff. Assess whether the bag can be carried without affecting balance, footrests or the driver's control; check operator limits and choose an accessible auto or cab if unsuitable. Provide a meeting landmark and a fallback if the lift is unavailable.
 
 ### 209. Permit And Platform Requirements
 
@@ -932,7 +931,7 @@ I dislike high-speed highway stretches and prefer city roads to [destination]. W
 
 ### 232. Cash Denomination Problem
 
-Provide a message for this ride problem: I need smaller notes before a cash ride from a place with no nearby shops. Avoid paying twice while a pending transaction could still complete on its own. Include [amount paid] and [ride date and time], keep it polite, and end with one clear request.
+Help me prepare exact change for a cash-only bike taxi from [pickup area] where shops are unavailable. Using [estimated fare] and [notes and coins available], list workable denomination combinations, a small contingency for fare variation, and a short message asking whether the rider can provide change. If neither party has change, suggest an agreed platform-supported alternative before departure; never assume the rider must accept it.
 
 ### 233. Metro Weekend Maintenance Bike Plan
 
@@ -972,7 +971,7 @@ My office allows drop-offs only near [parking zone] and guards redirect vehicles
 
 ### 242. Payment During Network Failure
 
-Create a checklist for this bike-taxi situation: mobile data dropped at the drop point just as I opened the payment screen. Keep the transaction time and status ready, but hide bank details and passwords. Include [transaction time] and [pickup area], keep it polite, and end with one clear request.
+My mobile connection failed at the payment screen after a bike taxi ride. Build a decision tree for [payment method], [fare] and [last visible transaction status]: distinguish not initiated, pending, successful and failed. Explain how to check the payment provider and ride receipt once connected, agree a safe resolution with the rider, and document any alternate payment to prevent double charging. Never request account PINs or payment OTPs.
 
 ### 243. Airport Metro Bike Final Leg
 
@@ -992,7 +991,7 @@ I exit the metro at [metro station] and need a bike taxi for the last three kilo
 
 ### 247. Payment Method Receipt Mismatch
 
-Draft a guide because I paid by UPI but the receipt summary mentions cash for the same ride. Keep the transaction time and status ready, but hide bank details and passwords. Include [amount paid] and [ride date and time], keep it polite, and end with one clear request.
+Act as a receipt reconciliation assistant. Build a three-column comparison of [UPI transaction reference], [app receipt payment method] and [settlement status]. Draft a correction request for the billing team, asking for an amended receipt rather than another payment. Redact account identifiers and distinguish pending transactions from confirmed debits.
 
 ### 248. New Metro Line Commute Redesign
 
@@ -1012,7 +1011,7 @@ A sudden shower could soak my formal clothes before a meeting at [office name]. 
 
 ### 252. Advance Payment Request
 
-Provide me a message to handle this: the driver is asking for part payment before starting a long cross-city trip. Keep the transaction time and status ready, but hide bank details and passwords. Include [payment method] plus [drop point], mention the pickup landmark, and keep personal details out.
+A rider requests an advance before departure. Build a decision tree using [app payment rules] and [requested amount]: distinguish an official in-app prepayment from an off-platform transfer, decline unsupported requests, never disclose authentication codes, and explain when to cancel through the platform or contact support from a safe location.
 
 ### 253. Office Arrival Buffer Time Plan
 
@@ -1052,7 +1051,7 @@ Waterlogging near [underpass name] often blocks my usual bike taxi route during 
 
 ### 262. Partial Payment After Dispute
 
-Prepare a checklist after this happened: I agree with part of the fare but dispute an extra charge on the bill. Confirm whether the driver or app shows the payment as received before paying again. Include [amount paid] and [ride date and time], keep it polite, and end with one clear request.
+Help me separate the undisputed base fare from [contested surcharge]. Produce a ledger showing agreed amount, disputed amount, already settled amount and outstanding balance. Explain how to request an official split-payment or dispute process without assuming it exists; avoid unilateral deductions or repeat transfers.
 
 ### 263. Back To Back Meetings Travel Gap
 
@@ -1064,7 +1063,7 @@ Design a savings plan for a bike-taxi rider in [city] aiming to save [target amo
 
 ### 265. Market Ride With Child
 
-I need to take my six-year-old to [market name] and wonder if a bike taxi is appropriate. Give me a safety checklist covering helmet availability in child size, seating between adults, legal rules to confirm, and when an auto is the responsible choice.
+I need to take my six-year-old to [market name] and wonder if a bike taxi is appropriate. Give me a safety checklist covering helmet availability in child size, sitting as the single pillion with a secure grip, legal rules to confirm, and when an auto is the responsible choice.
 
 ### 266. Foggy Early Morning Ride
 
@@ -1072,7 +1071,7 @@ Early winter fog reduces visibility on my 5 a.m. ride to [railway station]. Prep
 
 ### 267. Payment Confirmation Screenshot
 
-Write with me a guide when I need to share proof of payment without exposing unrelated bank details. Confirm whether the driver or app shows the payment as received before paying again. Work in [payment method] and [drop point], separate facts from requests, and end with one clear next step.
+Prepare a redaction checklist for a payment receipt submitted through official support. Retain only the relevant amount, date, transaction reference and status if required; obscure balances, account numbers, unrelated transactions and authentication information. Explain how to flatten redactions, inspect the exported image and verify the recipient before sending.
 
 ### 268. Interview Day Commute Calm Plan
 
@@ -1094,9 +1093,10 @@ Midday summer heat makes waiting for a bike taxi at [bus stop] exhausting. Give 
 
 Rework this situation into a clear message: the assigned driver is far across a bridge and pickup will take too long. Keep a backup plan ready so cancelling does not leave me stranded at the gate. Include [pickup point] and [driver arrival time], keep it polite, and end with one clear request.
 
-### 273. Exam Centre Arrival Timing Plan
+### 273. Exam Day Phone Storage Plan
 
-Hand me a step-by-step approach: Plan exam day travel to [exam centre] by bike taxi, covering reporting time, admit card checks, prohibited items and a quiet arrival buffer. Carry tissues and a small plastic cover. Please output pros, cons, and a final recommendation I can follow without overthinking.
+Phones are banned inside my exam hall at [exam centre], yet I need mine to book the ride home afterwards. Plan where to deposit it safely before entry, what receipt or token to keep, how to note the locker location, and how to retrieve it quickly once the paper ends.
+
 
 ### 274. Fuel Cost Per Trip
 
@@ -1332,7 +1332,7 @@ My phone battery is at five percent and I still need a bike taxi from [mall name
 
 ### 332. Driver Going Opposite Direction
 
-Turn my situation into a clear message: the map shows the driver moving away from me on a one-way road. Keep a backup plan ready so cancelling does not leave me stranded at the gate. Include [pickup point] and [driver arrival time], keep it polite, and end with one clear request.
+Help interpret a driver marker moving away on a one-way street. Ask for [map direction], [estimated arrival] and [road restrictions]. Distinguish a legal detour from a stale GPS marker, suggest a stationary check-in message, and define when to contact platform assistance. Never encourage illegal turns.
 
 ### 333. Internship Daily Commute Routine Design
 
@@ -1372,7 +1372,7 @@ I prefer paying cash for short rides around [neighbourhood] but often lack small
 
 ### 342. Destination Changed Completely
 
-Make a step list covering this case: my plans changed and I now need a different part of the city. Keep a backup plan ready so cancelling does not leave me stranded at the gate. Include [pickup landmark] and [new plan], keep it polite, and end with one clear request.
+Help me decide whether to amend or rebook a bike-taxi journey when my destination changes before boarding. Compare [original destination], [new destination], [quoted fare] and [arrival deadline]. Check whether the app supports destination edits and obtain a revised quote before accepting. If not, compare cancellation terms and alternative transport; never ask the driver to bypass platform rules.
 
 ### 343. Night Shift Return Home Safety
 
@@ -1392,7 +1392,7 @@ My digital payment failed after reaching [drop point] and the rider is waiting. 
 
 ### 347. Companion Not Ready Yet
 
-Outline a script because the person I was meeting is delayed and my ride timing no longer works. Note the booking and cancellation times in case a charge appears later. Mention [pickup point] with [driver arrival time], stay courteous but firm, and flag anything to confirm in the app.
+Create a departure decision plan when my companion is running late. Use [expected ready time], [driver waiting allowance] and [latest departure time] to set a cutoff for waiting, rescheduling or travelling separately. Draft a short update to the companion and a courteous notice to the driver. Check applicable waiting fees without assuming they are waived.
 
 ### 348. College Library Late Evening Return
 
@@ -1412,7 +1412,7 @@ I left my umbrella on a bike taxi after dropping near [office gate]. Draft a mes
 
 ### 352. Wrong Vehicle Type Booked
 
-Provide a message for this ride problem: I accidentally booked a bike when I needed space for a large parcel. Note the booking and cancellation times in case a charge appears later. Refer to [booking time] and [reason for cancelling], keep sentences short, and make it usable at the pickup point.
+Build a vehicle-selection checklist for transporting [parcel dimensions] and [weight] after mistakenly ordering a bike taxi. Check platform baggage restrictions and choose an appropriate courier or larger vehicle; never balance an oversized load on a motorcycle. Explain how to cancel the unsuitable booking through the app and verify any displayed fee before arranging replacement transport.
 
 ### 353. Office Presentation Day Travel Prep
 
@@ -1432,7 +1432,7 @@ I want to rate riders honestly without punishing traffic delays beyond their con
 
 ### 357. Cancel After Driver Arrives
 
-Build a checklist around this situation: the driver reached my building but my trip was cancelled by my family. Note the booking and cancellation times in case a charge appears later. Refer to [pickup landmark] and [new plan], keep sentences short, and make it usable at the pickup point.
+My plans changed after the booked rider arrived. Give me a passenger-initiated cancellation decision tree: notify the rider promptly, check the displayed fee before confirming, record the cancellation acknowledgement, and arrange an alternative only if needed. Explain how to contest a fee solely if the published terms or recorded facts support it.
 
 ### 358. Multiple Office Locations Weekly Schedule
 
@@ -1556,7 +1556,7 @@ Prepare wording for a checklist when the app showed payment failure while my ban
 
 ### 388. Summer Heat Midday Ride Protection
 
-Think like a local commuter: Plan a midday summer bike taxi ride to [destination], covering hydration, sun protection, seat heat and choosing shaded pickup points. Leave buffer for lifts and security checks. Please output departure steps, what to carry, and a short message to send if delayed.
+For a midday summer ride to [destination] at [temperature or heat advisory], assess whether postponing or using an enclosed vehicle is safer. Suggest water, breathable protective clothing, a properly fitted helmet, shaded waiting and a check of hot contact surfaces. Explain when dizziness, confusion or fainting requires stopping and seeking medical help, with emergency assistance for severe symptoms. Do not suggest removing protective equipment to cool down.
 
 ### 389. Clutch And Gear Smoothness
 
@@ -1574,9 +1574,10 @@ I once left gloves behind after a rushed drop at [college gate]. Build a ten-sec
 
 Convert these details into a clear step list: I never boarded the bike but the trip shows completed in my history. Separate the amount I accept from the amount I am asking support to review. Include [amount charged] and [ride date and time], keep it polite, and end with one clear request.
 
-### 393. Winter Fog Morning Commute Caution
+### 393. Fog Missed Highway Exit Recovery
 
-Share with me a step-by-step approach: Plan a foggy morning commute from [origin] to [destination], covering visibility, rider communication, slower route choice and extra departure buffer. Carry water and keep valuables zipped inside. Please output pros, cons, and a final recommendation I can follow without overthinking.
+In thick fog our rider missed the highway exit for [destination area] and the next turn is far ahead. Give me calm steps to reroute safely without sudden U-turns, how to discuss extra distance and fare fairly, and when to stop at a lit fuel station instead.
+
 
 ### 394. Air Filter Dust Management
 
@@ -1622,9 +1623,10 @@ Prepare me before I book: Plan a light drizzle ride to [office] without arriving
 
 Devise a bike-washing routine for a rider in [city] that protects electrical parts, chain lubrication, brake discs, seat material, and document storage, finishing with a short test ride and light check before the next shift begins.
 
-### 405. College Fest Crowd Ride
+### 405. College Fest Volunteer Early Shift Ride
 
-College fest at [college name] floods the main gate with students. Plan a bike taxi drop at the side gate, keeping my ID accessible, and a return pickup two streets away where the rider can actually stop.
+I am volunteering at our college fest and must report to [college name] two hours before gates open, carrying banners and a registration kit. Plan the early bike taxi ride, service-gate entry, keeping supplies dry and uncrumpled, and conserving energy for a long day.
+
 
 ### 406. Bringing Own Helmet Daily
 
@@ -1692,7 +1694,7 @@ Helmets muffle conversation and I miss rider questions at noisy junctions near [
 
 ### 422. Extra Stop Charge Refund
 
-Create a message for this bike-taxi situation: I was charged for an extra stop that the driver never actually made. Attach only the bill, payment status, and ride timeline that support actually needs. Include [amount charged] and [ride date and time], keep it polite, and end with one clear request.
+Audit an extra-stop charge on a completed bike-taxi receipt. Compare [itemised receipt], [actual route], [recorded stops] and [quoted fare]; identify the disputed line item and distinguish it from legitimate distance or time adjustments. Draft a request for an itemised explanation and correction if warranted, using redacted evidence only.
 
 ### 423. Cold Morning Layering Bike Commute
 
@@ -1732,7 +1734,7 @@ My relative visiting [city] does not know local landmarks or app booking. Create
 
 ### 432. Refund Proof Documents
 
-Provide me a step list to handle this: support asked for screenshots and I want to send only relevant proof. Attach only the bill, payment status, and ride timeline that support actually needs. Include [charge shown] plus [pickup and drop], mention the pickup landmark, and keep personal details out.
+Create a minimal evidence pack for my bike taxi refund case [ticket reference]. Map each disputed charge to the relevant receipt line, payment status and timestamp. Specify which screenshot regions to crop or redact, including unrelated transactions, account identifiers and home addresses. Preserve the originals privately, provide a short attachment index and use only the official support channel.
 
 ### 433. Rainy Season Helmet Visor Care
 
@@ -1752,7 +1754,7 @@ A guest at my home near [area name] needs a late ride back after dinner. Give me
 
 ### 437. Refund Escalation Message
 
-Create for me a template for a bike-taxi issue where my refund request was closed without resolving the duplicate payment issue. Ask where the money will return and how I will know it has arrived. Include [amount charged] plus [ride date and time], mention the pickup landmark, and keep personal details out.
+Prepare an escalation packet for a closed duplicate-payment refund case. Organize two redacted transaction references, settlement dates, original case ID, prior response and outstanding remedy into a timeline. Write a concise escalation asking for reconciliation by the payments team and a written resolution, without promising a refund.
 
 ### 438. Windy Day Bag Stability Check
 
@@ -1916,7 +1918,7 @@ Build a step list around this situation: I want a clear breakup of how long the 
 
 ### 478. Laptop Bag Bike Ride Safety
 
-Build a simple daily habit: Carry a laptop safely on a bike taxi ride to [office], covering bag position, padding, rain cover and checking straps before mounting. Watch footpath access at the drop point. Please output a packing list, route notes, and an arrival buffer that feels realistic.
+I need to transport a laptop to [office] by bike taxi. Produce a pre-boarding equipment inspection covering padded sleeve, waterproof enclosure, secure straps and unobstructed rider movement. Reject loose or oversized bags and switch to an enclosed vehicle if the device cannot be secured or weather threatens it. Include a post-arrival moisture and damage check.
 
 ### 479. Language Barrier Passenger Communication
 
@@ -1934,9 +1936,10 @@ I want to schedule tomorrow's 6 a.m. ride to [railway station] tonight. Give me 
 
 Create a message for this bike-taxi situation: the app timer and my call log show different arrival times for the driver. Compare the driver arrival time, my arrival time, and the timer shown in the app. Include [pickup landmark] and [minutes waited], keep it polite, and end with one clear request.
 
-### 483. Grocery Bags Bike Taxi Limits
+### 483. Frozen Grocery Thaw Timing Ride
 
-Plan this carefully: Decide how many grocery bags can safely go on a bike taxi from [market] to [home area], balancing weight, fragile items and a second trip option. Keep phone charged and share live location. Please output a timed checklist, key risks, and one backup move if the first rider cancels.
+My shopping at [supermarket name] includes ice cream, frozen peas and paneer that will thaw quickly in traffic. Plan the order of buying, insulated bag packing, the fastest sensible route home, and the point at which a cab with air conditioning beats a bike taxi.
+
 
 ### 484. Elderly Passenger Extra Care
 
@@ -1994,9 +1997,10 @@ During peak hour near [business district], no bike taxi accepts my booking. Give
 
 Build me a step list for a bike-taxi issue where the driver arrived but the trip start was delayed while we confirmed the drop. Explain gate, security, or crowd delays factually without blaming the driver unfairly. Include [pickup landmark] plus [minutes waited], mention the pickup landmark, and keep personal details out.
 
-### 498. Musical Instrument Bike Transport Care
+### 498. Tabla Pair Transport Balance
 
-Walk me through this: Transport a musical instrument by bike taxi to [destination], covering case padding, holding position, speed requests and weather protection. Keep address screenshot ready for data drops. Please output a simple table, preparation steps, and a calm fallback for traffic surprises.
+I carry a pair of tabla drums in padded covers to classes near [music school], and the heavier drum pulls me sideways. Plan strap arrangement, balancing both sides, informing the rider about the width, and protecting the drum heads from rain and sudden braking.
+
 
 ### 499. Consistency Across Every Trip
 
@@ -2012,7 +2016,7 @@ The fare estimate to [airport area] jumped sharply during rain and I must decide
 
 ### 502. Waiting After Reaching Drop
 
-Prepare a message after this happened: we reached the building but payment and gate entry took extra minutes. Explain gate, security, or crowd delays factually without blaming the driver unfairly. Work in [driver arrival time] and [pickup gate], separate facts from requests, and end with one clear next step.
+Help me close a completed bike-taxi trip when payment or building entry delays the driver's departure. Use [drop arrival time], [payment status] and [gate access status] to distinguish a completed ride from an unresolved transaction. Check the in-app receipt before paying again, suggest a safe place to finish the transaction without obstructing traffic, and draft a brief acknowledgement if the driver had to wait. Do not assume any extra charge is owed.
 
 ### 503. Fragile Parcel Hand Carry Plan
 
@@ -2096,7 +2100,7 @@ Make a step list covering this case: parking was charged during a drop at the cr
 
 ### 523. Helmet Storage Extra Bag Problem
 
-Prepare me before I book: Solve carrying a personal helmet plus a work bag on rides to [office], covering storage at work, hygiene cover and mounting without dropping items. Keep payment ready to avoid roadside delays. Please output booking timing, pickup instructions, and checks before mounting the bike. Include a short checklist.
+I own a helmet and carry a work bag to [office]. Compare secure workplace helmet storage, a protective helmet pouch and leaving a spare helmet at work. Check whether my luggage can be carried without obstructing controls, footrests or balance; choose another vehicle if it cannot. Include a hygiene routine and a storage checklist.
 
 ### 524. Passenger Demanding Speeding Response
 
@@ -2112,7 +2116,7 @@ I rarely explore safety tools inside [app name] before travelling. Make a guided
 
 ### 527. Airport Entry Charge
 
-Outline a guide because the bike entered the airport approach area and an entry charge was added. Share the cost only after both riders agree the charge was genuinely incurred. Mention [charge shown] with [route taken], stay courteous but firm, and flag anything to confirm in the app.
+Outline a guide because the bike entered the airport approach area and an entry charge was added. Share the cost only after rider and passenger agree the charge was genuinely incurred. Mention [charge shown] with [route taken], stay courteous but firm, and flag anything to confirm in the app.
 
 ### 528. Water Bottle And Tiffin Secure
 
@@ -2132,7 +2136,7 @@ Before a late trip to [relative's home], I want emergency contacts ready in the 
 
 ### 532. Gated Society Parking
 
-Provide a message for this ride problem: security directed the driver into visitor parking inside my apartment complex. Share the cost only after both riders agree the charge was genuinely incurred. Refer to [drop point] and [ride time], keep sentences short, and make it usable at the pickup point.
+Provide a message for this ride problem: security directed the driver into visitor parking inside my apartment complex. Share the cost only after rider and passenger agree the charge was genuinely incurred. Refer to [drop point] and [ride time], keep sentences short, and make it usable at the pickup point.
 
 ### 533. Art Supplies College Bike Carry
 
@@ -2152,7 +2156,7 @@ If a ride towards [destination area] suddenly feels wrong, I need clear options.
 
 ### 537. Toll Already In Fare
 
-Build a checklist around this situation: I thought the toll was included in the estimate but it was charged again. Share the cost only after both riders agree the charge was genuinely incurred. Refer to [amount paid] and [pickup area], keep sentences short, and make it usable at the pickup point.
+Build a checklist around this situation: I thought the toll was included in the estimate but it was charged again. Share the cost only after rider and passenger agree the charge was genuinely incurred. Refer to [amount paid] and [pickup area], keep sentences short, and make it usable at the pickup point.
 
 ### 538. Medical Equipment Small Carry Plan
 
@@ -2234,9 +2238,10 @@ A rider waited patiently, offered a clean helmet, and drove gently to [hospital]
 
 I want a checklist for a bike-taxi issue where the driver parked and waited while I collected documents from an office. Ask whether the amount was included in the estimate or added during the ride. Include [charge shown] plus [route taken], mention the pickup landmark, and keep personal details out.
 
-### 558. Exam Admit Card Travel Folder
+### 558. Exam Centre Scout Ride Day Before
 
-Review this journey honestly: Prepare an exam travel folder for a bike taxi ride to [exam centre], ordering admit card, identity proof, pens and a checklist before leaving. Watch footpath access at the drop point. Please output a simple table, preparation steps, and a calm fallback for traffic surprises.
+I want to ride to [exam centre] the afternoon before my paper just to learn the route. Plan a short reconnaissance trip covering the correct gate, nearby landmarks, where a bike taxi can legally stop, and timing notes so exam morning holds no surprises.
+
 
 ### 559. Passenger No Show Waiting
 
@@ -2256,7 +2261,7 @@ Prepare a step list after this happened: the return journey used a toll road unl
 
 ### 563. Passport Safe Carry For Appointment
 
-Help me avoid last-minute stress: Carry a passport safely to an appointment at [appointment venue] by bike taxi, covering waterproof pouch, copies and keeping it on your person. Keep phone charged and share live location. Please output decision rules, preparation steps, and a polite delay message if needed.
+I must bring my passport to [appointment venue] by bike taxi. Design a document custody checklist: use a closed waterproof pouch secured inside a zipped bag, avoid displaying identity pages in public, and keep the bag under my control. Explain when a copy is useful but not a substitute for the original, and what to do if the passport is lost, including contacting the issuing authority. Avoid sharing passport numbers or scans with the rider.
 
 ### 564. Wrong Pickup Location Conflict
 
@@ -2276,7 +2281,7 @@ Please write me a guide when parking was added after a drop near the hospital em
 
 ### 568. Office Access Card Backup Plan
 
-Create a decision guide: Plan for a forgotten office access card during a bike taxi commute to [office], including reception entry, manager message and returning home decision. Tell family your expected arrival time beforehand. Please output departure steps, what to carry, and a short message to send if delayed.
+I forgot my office access badge while travelling to [office]. Compare the time cost of returning home with obtaining an authorized temporary pass. Draft a reception enquiry and manager notification, list acceptable identity documents to confirm with security, and explicitly rule out tailgating or borrowing another employee's credentials.
 
 ### 569. Passenger Asking Personal Questions
 
@@ -2292,7 +2297,7 @@ Some riders arrive without a spare helmet near [college area]. Give me steps for
 
 ### 572. Toll Dispute Support Message
 
-Convert these details into a clear message: I need to question a toll charge with route and time details. Keep cash reimbursement separate from app payment so nothing is paid twice. Add [charge shown] and [route taken], note the ride time, and phrase it ready for app chat or a call.
+Assess whether [toll location] plausibly belongs to [recorded itinerary]. Create an evidence matrix comparing trip map, timestamp, vehicle eligibility, posted toll rules and itemized bill. Mark unknowns for verification rather than inventing rates; draft a request for the platform to substantiate or correct the disputed line item.
 
 ### 573. College Fee Receipt Document Carry
 
@@ -2556,7 +2561,7 @@ Write a template for the moment when the receipt file will not download from the
 
 ### 638. Tailor Pickup And Market Run
 
-Sort this commute out: Combine tailor pickup at [tailor shop] with market shopping by bike taxi, protecting clothes from dust and sequencing heavy purchases last. Watch footpath access at the drop point. Please output clear thresholds, next actions, and what to track for next time. Include a short checklist.
+Collect altered garments from [tailor shop] before buying goods at [market]. Design a collection inspection (fit, stitching, stains, receipt), then sequence purchases by bulk and fragility. Specify protective packaging and a luggage-size decision: switch to a suitable car or delivery service if bags interfere with riding posture, footrests or safe handling. Return an errand itinerary with shop closing times as inputs.
 
 ### 639. Eye Strain And Glare Management
 
@@ -2572,7 +2577,7 @@ I worry about handbag snatching or slipping during slow traffic near [market roa
 
 ### 642. Name Correction On Receipt
 
-Make a step list covering this case: my name is misspelled on the receipt needed for office submission. Ask support to correct errors rather than editing the receipt myself. Mention [ride date] with [amount paid], stay courteous but firm, and flag anything to confirm in the app.
+Prepare a receipt identity correction request using [incorrect name], [correct billing name] and [receipt reference]. Check whether the platform can reissue the document and what minimal proof is required. Provide a message to accounts payable explaining the pending correction; retain the original and never alter an official receipt yourself.
 
 ### 643. College Print Shop Stationery Errands
 
@@ -2582,9 +2587,10 @@ Prepare me before I book: Plan print shop and stationery errands near [college] 
 
 Prepare an emergency information card template for a bike-taxi rider in [city], listing family contact, blood group if I choose to share it, allergies, platform support, and bike details, stored in wallet and phone lock screen.
 
-### 645. Wheelchair User Transport Options
+### 645. Folding Walker Transport Question
 
-I use a wheelchair and a colleague suggests a bike taxi for a short trip to [destination]. Write a respectful decision guide explaining transfer risks, why most bikes will not work, and accessible alternatives to book instead.
+My father uses a folding walker and a short bike taxi trip to [clinic name] has been suggested. Assess honestly whether the folded walker can be carried safely, mounting and dismounting risks for him, rider consent to confirm first, and accessible alternatives if it cannot.
+
 
 ### 646. Wallet And Phone Pocket Check
 
@@ -2592,7 +2598,7 @@ Shallow pockets in my trousers make phones slide during rides to [gym]. Create a
 
 ### 647. Receipt For Cancelled Ride
 
-Outline a message because I need proof of a cancellation charge for my travel expense file. Label the purpose of the trip while the details are still fresh in memory. Mention [pickup area] with [drop area], stay courteous but firm, and flag anything to confirm in the app.
+Generate a reimbursement documentation checklist for a cancelled business ride. Request a cancellation-fee receipt with booking identifier, date, currency, fee and tax breakdown where applicable. Provide a short explanation for finance that distinguishes an uncompleted trip from a completed journey, and list acceptable substitute records to confirm with the employer.
 
 ### 648. Office Courier Drop Lunch Pickup
 
@@ -2616,7 +2622,7 @@ Provide a message for this ride problem: the driver spoke harshly when I asked h
 
 ### 653. Temple Visit Then Office Commute
 
-Design a calm solution: Sequence a morning temple visit at [temple] then bike taxi to [office], covering footwear, prasad carry and arrival freshness. Note delays honestly for tomorrow's departure plan. Please output the recommended option, reasons, and warning signs to switch plans quickly.
+Schedule my temple visit at [temple] before reporting to [office] by [arrival time]. Work backward from the office deadline using estimated queue, worship, footwear retrieval and pickup durations. Include respectful handling of offerings, a legal pickup location outside the temple crowd, and a cutoff time for shortening the visit or choosing another transport mode.
 
 ### 654. Near Miss Learning Log
 
@@ -2624,7 +2630,7 @@ Lay out a near-miss log template for bike-taxi riding in [city], recording locat
 
 ### 655. Low Vision Pickup Guidance
 
-I have low vision and cannot read number plates at the busy [station name] pickup point. Plan a booking routine where the rider calls out my name, I verify OTP verbally, and I mount only after confirming the destination aloud.
+I have low vision at [station name] pickup point. Plan accessible verification using the app's accessibility features, official support or trusted assistance to confirm the assigned rider and vehicle before boarding. Explain when to share only the designated trip-start code; never disclose account or payment OTPs.
 
 ### 656. Jewellery Safety On Ride
 
@@ -2676,7 +2682,7 @@ Draft a script because the driver demanded extra cash beyond the amount shown in
 
 ### 668. Gift Purchase And Delivery Stops
 
-Map the smartest option: Plan gift purchase at [shop area] and delivery to [recipient area] by bike taxi, protecting wrapping, card message and timing surprise arrival. Choose a visible, shaded waiting spot nearby. Please output a minute-by-minute plan, safety notes, and what to confirm with the rider.
+Build a gift-shopping itinerary from [shop area] to [recipient area] using the package dimensions, fragility, weather and delivery deadline I provide. Check whether the parcel can be secured without obstructing the rider or passenger; otherwise choose a cab or authorised courier. Separate purchase, wrapping and handover milestones, preserve the surprise without sharing private recipient details unnecessarily, and include a missed-delivery contingency.
 
 ### 669. Rest Day Planning Importance
 
@@ -2702,9 +2708,10 @@ Set up a repeatable system: Combine laundry drop and grocery return by bike taxi
 
 Build a sleep schedule plan for a rider starting bike-taxi work at [start time] in [city], covering wind-down habits, phone limits, meal timing, nap rules, and what to do after a poor night instead of riding exhausted.
 
-### 675. Pregnant Traveller Ride Decision
+### 675. Postpartum First Outing Transport
 
-I am pregnant and considering a bike taxi to [clinic name] for a routine visit. Write a decision guide to discuss with my doctor, covering fall risk, road quality, helmet fit, and why a car is usually recommended.
+Six weeks after delivery, I have a check-up at [clinic name] and wonder what transport is sensible for my first outing. Build a cautious plan covering doctor clearance, wound or stitch comfort, feeding breaks, travelling with the baby, and why a car is usually the safer choice.
+
 
 ### 676. Fasting Day Low Energy Travel
 
@@ -2716,15 +2723,16 @@ Create for me a template for a bike-taxi issue where no spare helmet was offered
 
 ### 678. Library Book Return Renewal Errand
 
-Review this journey honestly: Plan a library return and renewal errand to [library] by bike taxi, checking due dates, fines readiness and carrying books without damage. Confirm rider name and vehicle number aloud. Please output a simple table, preparation steps, and a calm fallback for traffic surprises.
+My library books are due on [date]. Build an errand around opening hours, renewal eligibility, reservation holds and any outstanding fines. Separate books that must be physically returned from those renewable online. Suggest waterproof packing within safe luggage limits and a fallback if the return desk is closed.
 
 ### 679. Sleep Schedule For Late Shifts
 
 Devise a recovery sleep plan for a rider finishing bike-taxi work at [end time] in [city], covering light exposure, family quiet hours, caffeine cut-off, next-day start flexibility, and signs that late shifts harm health.
 
-### 680. Child Seat Safety Question
+### 680. Child Helmet Fit Check At Home
 
-I must travel with my four-year-old to [destination] and wonder about bike taxi safety. Give me a checklist on child helmet availability, seating position, legal rules to verify locally, and booking an auto as the safer default.
+Before ever considering a bike taxi with my daughter, I want to check whether a properly fitting child helmet exists for her head size. Give me a home measuring guide, fit signs to look for in a shop near [market name], and why a loose adult helmet is never acceptable.
+
 
 ### 681. Motion Sickness On Bike
 
@@ -2776,7 +2784,7 @@ Make from this a clear message: my fare issue was closed twice without anyone ch
 
 ### 693. Child Activity Class Pickup Loop
 
-Plan for the worst case: Plan pickup from a child activity class at [activity centre] by bike taxi, checking safety rules, bag carry and informing the teacher. Tuck bag straps away from moving parts. Please output pros, cons, and a final recommendation I can follow without overthinking.
+Create a safeguarding-first pickup plan for a child leaving [activity centre] in [city]. Check current local law and operator rules for minimum passenger age, permitted passenger count and correctly fitted certified helmets before considering a motorcycle. Never assume an adult and child can share one passenger seat or that a child may travel alone. If eligibility, supervision or helmet fit cannot be confirmed, choose a suitable car or another authorised transport option. Include teacher handover, guardian identity verification, emergency contact and secure luggage arrangements; finish with a go/no-go checklist.
 
 ### 694. Recovery After Long Day
 
@@ -2822,9 +2830,10 @@ Organise this travel choice: Sequence clinic visit and lab report collection bet
 
 Make a trip-acceptance framework for a rider in [city], weighing pickup distance, drop area, traffic, fuel, time of day, passenger safety, and likely return demand, so decisions stay consistent instead of emotional during busy periods. Include a short checklist.
 
-### 705. Medical Equipment Carry Plan
+### 705. Dialysis Session Transport Routine
 
-I carry a small oxygen concentrator to [destination] and must keep it upright and powered. Plan whether a bike taxi can carry it safely, battery backup, informing the rider, and when medical transport is required.
+My mother travels to [hospital name] three times a week for dialysis and returns exhausted. Build a weekly transport routine comparing bike taxi, auto and cab for each direction, rest and food timing, a regular driver arrangement, and signs she should never ride pillion.
+
 
 ### 706. Booking For Someone Without Smartphone
 
@@ -2836,7 +2845,7 @@ Outline a script because the dispute involves calls, waiting time, and a route c
 
 ### 708. Religious Offering Items Shopping Loop
 
-Prepare a backup-first plan: Plan shopping for offering items at [market] then travel to [temple] by bike taxi, keeping flowers fresh and fragile items upright. Leave buffer for lifts and security checks. Please output the best sequence, common mistakes, and a quick review after the trip.
+Prepare a temple-offering procurement itinerary from [market] to [temple]. Ask for the temple's permitted offerings, opening hours and any restrictions on containers or food. Group purchases by perishability, protect flowers from crushing, and choose transport that keeps fragile or liquid items secure without obstructing the rider. Provide a shopping inventory, collection order and delivery fallback if the load is unsuitable for a motorcycle.
 
 ### 709. Long Pickup Distance Judgement
 
@@ -2846,13 +2855,14 @@ Put together a judgement guide for trip requests with pickup [distance] away in 
 
 I need a step-free drop point close to the entrance of [building name] when arriving by bike taxi. Plan choosing the ramp-side gate, messaging the rider in advance, and avoiding drop points across busy traffic.
 
-### 711. Language Barrier With Rider
+### 711. Local Script Address Card Preparation
 
-I do not speak the local language well in [city] and riders struggle with my directions. Prepare useful phrases, map-pointing tips, written address cards, and polite gestures for pickup, route, speed, and drop-off communication.
+Riders in [city] cannot read my English address, so I want a card written in the local script to show at pickup. Help me prepare cards for home, office and [landmark name], verify the spelling with a neighbour, and keep phone photos as backup.
+
 
 ### 712. Support Callback Request
 
-Provide a message for this ride problem: typing the full issue is difficult and I need a callback from support. Ask for the ticket reference and expected update time before closing the chat. Include [ride date and time] and [pickup point], keep it polite, and end with one clear request.
+Draft an accessible callback request for bike taxi support because typing is difficult for me. Use [ticket reference], [issue summary], [preferred language] and [available callback window]. Ask for an official callback or accessible alternative, a reference number and an estimated response window. Include a brief verification plan that never requires sharing payment credentials or account OTPs.
 
 ### 713. Exam Form Photo Studio Errand
 
@@ -2872,19 +2882,20 @@ As a hearing-impaired passenger travelling to [office area], I rely on text and 
 
 ### 717. Reopening Closed Dispute
 
-Build a template around this situation: support closed my ticket but the duplicate charge is still visible. Ask for the ticket reference and expected update time before closing the chat. Refer to [ticket number if any] and [drop point], keep sentences short, and make it usable at the pickup point.
+Create a reopening brief for a closed support case with an unresolved duplicate debit. Summarize the original ticket, closure reason, new evidence and precise remaining discrepancy. Draft a follow-up referencing the previous case and requesting a linked escalation instead of opening multiple unrelated tickets; omit sensitive banking credentials.
 
 ### 718. Home Repair Technician Coordination Trip
 
-Build a simple daily habit: Coordinate a home repair technician visit with a bike taxi parts run to [shop], timing access to home and carrying tools safely. Watch footpath access at the drop point. Please output a packing list, route notes, and an arrival buffer that feels realistic.
+Coordinate a technician appointment at my home with a parts purchase at [shop]. Ask for the technician's arrival window, exact part specification, tool dimensions and who can provide authorised access. Schedule the purchase only after confirming stock and compatibility; arrange separate transport for sharp, heavy or bulky tools rather than carrying them on a motorcycle. Produce a dependency timeline with a rescheduling trigger and a checklist for receipts and warranty.
 
 ### 719. Rejecting Unsafe Trip Politely
 
 Pen rejection decision notes for unsafe bike-taxi requests in [city], covering flooded roads, threatening pickup areas, overloading, severe weather, and fatigue, using platform options correctly and recording reasons in case account questions arise later.
 
-### 720. Passport Document Safe Carry
+### 720. Foreign Currency Exchange Trip Safety
 
-I carry my passport to [embassy area] by bike taxi for a visa appointment. Make a checklist for a zip pouch worn across my body, copies on my phone, and checking the pouch before paying the rider.
+I need to exchange currency at [exchange office] before an overseas trip and will carry cash plus my passport. Plan a discreet bike taxi trip, splitting cash between pockets, verifying notes and rates at the counter, and keeping the receipt separate from the money.
+
 
 ### 721. Visually Impaired Passenger Guidance
 
@@ -2892,7 +2903,7 @@ I have low vision and need bike taxi rides to [training centre] with confidence.
 
 ### 722. Compensation Request Without Assumptions
 
-Create a checklist for this bike-taxi situation: I lost time due to a cancelled ride and want support to review options. Stick to observable facts, times, and screenshots rather than guesses about motives. Include [driver arrival time] and [amount shown], keep it polite, and end with one clear request.
+Prepare a cancellation-related compensation request using [promised pickup window], [actual cancellation time], [documented extra expense] and [platform policy]. Separate a refund of an actual charge from a discretionary goodwill credit, calculate only documented incremental costs, and provide a concise support request with evidence and a fallback if the policy excludes compensation. Do not invent entitlement or lost earnings.
 
 ### 723. Weekend Family Errands Bike Loop
 
@@ -2912,11 +2923,11 @@ A sprained ankle makes mounting a bike taxi to [physiotherapy clinic] painful. G
 
 ### 727. Apology Message After Argument
 
-Draft a script because I argued with the driver over waiting time and want to apologise politely. Stick to observable facts, times, and screenshots rather than guesses about motives. Use [ride date and time] and [pickup point], keep it polite and specific, and do not assume any fare, refund, or policy outcome.
+Draft a brief apology to a bike-taxi driver after a disagreement about waiting. Acknowledge my own words or tone using [what I said] and [what I regret], without accepting disputed charges or assigning blame. Offer a respectful closing, use official communication channels, and avoid further contact if either party feels unsafe.
 
 ### 728. Monthly Bike Taxi Budget Tracker
 
-Help me decide: Create a monthly bike taxi budget tracker within [monthly budget] for rides to [destination], logging date, purpose, weather reason and weekly totals. Tell family your expected arrival time beforehand. Please output a minute-by-minute plan, safety notes, and what to confirm with the rider.
+Design a spreadsheet-ready expense ledger for bike taxi trips to [destination] under [monthly budget]. Include date, actual fare, discounts, purpose, cumulative spend and remaining allowance. Give formulas for weekly totals and projected month-end expenditure, plus an example using clearly hypothetical fares. Set an alert when projected spending exceeds the cap and suggest cheaper alternatives.
 
 ### 729. Data And Network Problem Plan
 
@@ -2932,7 +2943,7 @@ My slipped disc makes jerky rides to [hospital] risky. Prepare a checklist of qu
 
 ### 732. Lost Time Complaint
 
-Deliver a message to handle this: a driver cancellation made me miss the start of an important appointment. Stick to observable facts, times, and screenshots rather than guesses about motives. Include [ticket number if any] plus [drop point], mention the pickup landmark, and keep personal details out.
+Prepare an appointment-delay incident summary using [scheduled appointment], [booking timestamp], [cancellation timestamp] and [actual arrival]. Calculate documented delay, separate transport disruption from other causes, and draft a factual explanation for the appointment organizer plus a separate platform complaint if warranted.
 
 ### 733. Weekday Versus Weekend Ride Spending
 
@@ -2952,7 +2963,7 @@ Traffic fumes near [industrial area] trigger my asthma during bike taxi rides. M
 
 ### 737. Support Ticket Follow Up
 
-Build me a template for a bike-taxi issue where several days passed without an update on my refund ticket. State one clear request at the end so support knows what to check first. Include [driver arrival time] plus [amount shown], mention the pickup landmark, and keep personal details out.
+Build a refund-ticket follow-up tracker using [case ID], [submission date], [promised response window] and [last reply]. Calculate elapsed days from supplied dates, identify missing evidence, and draft a follow-up referencing the existing case rather than opening duplicate tickets. Do not invent refund deadlines.
 
 ### 738. Emergency Ride Reserve Monthly Plan
 
@@ -2972,7 +2983,7 @@ Pollen and dust during rides to [park side office] set off sneezing fits. Give m
 
 ### 742. Polite But Firm Complaint
 
-Prepare a checklist after this happened: I want to stay courteous while clearly stating the fare problem remains unresolved. State one clear request at the end so support knows what to check first. Include [ride date and time] and [pickup point], keep it polite, and end with one clear request.
+Draft a concise escalation email for an unresolved fare complaint. Inputs: [original ticket], [quoted fare], [charged fare], [previous reply]. Separate undisputed facts from contested amounts, explain why the earlier response did not resolve the discrepancy, and request a written itemized decision. Avoid threats or unsupported accusations.
 
 ### 743. College Student Monthly Travel Allowance
 
@@ -2982,13 +2993,15 @@ Create a clear routine: Plan a college student monthly travel allowance of [mont
 
 Set out an app-update review checklist for [platform name] used in [city], covering reading release notes, checking earnings screens, testing settings before a shift, screenshot records of important terms, and asking support about unclear changes promptly.
 
-### 745. Cake Transport Bike Decision
+### 745. Cake Shop Advance Order Pickup Timing
 
-I bought a birthday cake in [bakery area] and wonder if a bike taxi home is wise. Give me a decision checklist on box size, holding it level with one hand free, road smoothness, and booking an auto instead.
+I have pre-ordered a birthday cake from [bakery name] and must collect it between other errands. Plan the pickup window, confirming readiness by phone before booking the bike taxi, checking the inscription at the counter, and sequencing stops so the cake travels last.
 
-### 746. Carrying Medicine Safely In Heat
 
-Temperature-sensitive medicine must travel with me to [relative's home] on a hot afternoon. Create a packing list using insulated pouches, shade during waiting, bag positioning away from engine heat, and checking storage instructions first.
+### 746. Medicine Refill Reminder Pharmacy Loop
+
+My father's monthly medicines run out at different times and I keep making rushed pharmacy trips. Build a refill system tracking strip counts and expiry dates, one planned bike taxi loop to [pharmacy name] each month, and a buffer stock rule for delays.
+
 
 ### 747. Driver Behaviour Feedback
 
@@ -3002,9 +3015,10 @@ Think like a local commuter: Calculate commute cost per working day for bike tax
 
 Draft a response plan for an account warning from [platform name] in [city], covering reading the notice fully, gathering trip evidence, replying respectfully within deadlines, correcting genuine mistakes, and avoiding repeated behaviour that triggered the warning.
 
-### 750. Flowers Bouquet Carry Ride
+### 750. Dried Flower Arrangement Fragile Carry
 
-I carry a large bouquet by bike taxi to [venue name] and wind will damage it. Plan wrapping, holding it against my chest away from the rider back, and asking for slower speed on open stretches.
+I must carry a dried flower arrangement in a shallow box to [venue name] for a home ceremony, and even small jolts snap the stems. Plan cushioning inside the box, holding it flat with both hands supported, route smoothness, and when to choose an auto instead.
+
 
 ### 751. Ride After Blood Donation
 
@@ -3036,7 +3050,7 @@ Write a message for the moment when pickup was late and communication was poor, 
 
 ### 758. Subscription Pass Versus Pay Per Ride
 
-Sort this commute out: Compare a travel pass with pay-per-ride bike taxi use from [origin] to [destination], using trip frequency and expiry risk without assuming prices. Confirm rider name and vehicle number aloud. Please output clear thresholds, next actions, and what to track for next time.
+Evaluate whether a bike-taxi subscription is worth purchasing. Ask for the upfront fee, per-trip discount, eligible routes, usage cap, validity period, cancellation terms and expected rides. Calculate break-even rides using actual savings per eligible journey; model low, typical and high usage, including unused benefits and expiry. If the terms or savings are unknown, leave them as variables. Return a buy-or-skip decision with the assumptions and a reminder to reassess before renewal.
 
 ### 759. Screenshot Records Rider Habit
 
@@ -3062,9 +3076,10 @@ Prepare me before I book: Control commute spending in salary week for rides to [
 
 Assemble a go-online timing strategy for a rider in [city] working [preferred hours], using demand notes, weather, events, fuel readiness, and family commitments, plus a rule for logging off when fatigue or low demand makes continuing unwise.
 
-### 765. Exam Admit Card Trip
+### 765. Admit Card Name Mismatch Trip
 
-I ride to an exam centre in [area name] with admit card and ID by bike taxi. Plan a zip folder, arrival buffer for gate checks, prohibited items left at home, and a return booking after the exam rush.
+My admit card spells my name differently from my identity proof, and the helpdesk at [university office] may need to correct it before exam day. Plan the bike taxi trip there, originals and photocopies to carry, questions to ask, and written confirmation to bring back.
+
 
 ### 766. New City First Week Transport
 
@@ -3162,9 +3177,10 @@ Map the smartest option: Survive on an intern stipend while commuting to [office
 
 Construct an evening-peak routine for bike-taxi work in [city], covering afternoon rest, visibility gear, fuel top-up before rush, dinner timing, family communication, and a firm ending time even when requests continue after dark.
 
-### 790. Feeling Unwell During Ride
+### 790. Recovering After Fainting Roadside
 
-I start feeling nauseous during a bike taxi ride near [road name]. Write steps to signal the rider, stop at a lit shop, sit and sip water, and decide whether to continue, rebook or call family.
+I fainted briefly after stepping off a bike taxi near [road name] and bystanders helped me sit in the shade. Give me steps for the next hour: fluids, checking for injury, deciding between clinic and home, informing family, and questions for a doctor later.
+
 
 ### 791. Freelancer Client Visit Rides
 
@@ -3206,9 +3222,10 @@ Compose a decision guide for high-demand rainy periods in [city], weighing extra
 
 My rider is weaving through traffic near [area name] and ignoring my requests to slow down. Write a firm script to demand a safe stop, steps to get down at a public place, and reporting the ride in the app.
 
-### 801. Delivery Of Documents By Passenger
+### 801. Notary Office Witness Trip Plan
 
-I personally carry signed contracts to [lawyer's office] by bike taxi. Give me a security checklist for folder placement, weather protection, identity verification at drop, and confirming handover before booking the return ride.
+I must visit a notary near [court complex] with a witness to attest documents. Plan coordinating two bike taxi rides so we arrive together, identity proofs each of us should carry, originals versus copies, and checking every stamp and signature before leaving.
+
 
 ### 802. Neutral Balanced Review
 
@@ -3252,11 +3269,11 @@ My partner and I book separate bike taxis to [restaurant area] and often arrive 
 
 ### 812. Skipping Rating Prompt
 
-Transform the following into a clear draft: I do not want to rate a ride where a fare dispute is still open. Rate the ride itself, not a separate app or payment problem still being resolved. Include [pickup area] and [ride time], keep it polite, and end with one clear request.
+I have an unresolved fare dispute and the app is requesting a ride rating. Explain how to check whether dismissal or postponement is available without assuming the app supports either. Distinguish optional feedback from the existing support ticket; draft a factual message asking support to preserve the dispute reference and clarify rating options. Do not suggest retaliatory ratings or disclose payment credentials.
 
 ### 813. Quarterly Commute Budget Reset Plan
 
-Plan for the worst case: Reset a quarterly commute budget for rides to [destination], reviewing season, office days, metro changes and setting the next monthly cap. Note delays honestly for tomorrow's departure plan. Please output pros, cons, and a final recommendation I can follow without overthinking.
+Build a quarterly transport budget from [previous three months of expenses], [office attendance forecast] and [monthly ceiling]. Separate fixed passes from variable fares, calculate cost per office day, model seasonal changes and reserve a contingency. Return a spreadsheet-ready table and a trigger for revising the budget when actual spending exceeds the plan.
 
 ### 814. School Hour Demand Awareness
 
@@ -3272,7 +3289,7 @@ A family emergency at [hospital name] requires leaving home immediately by bike 
 
 ### 817. Private Feedback Wording
 
-Write a message for the moment when I want to share feedback without naming my home or office location publicly. Rate the ride itself, not a separate app or payment problem still being resolved. Include [one helpful detail] and [drop area], keep it polite, and end with one clear request.
+Help me redact a bike-taxi feedback draft before posting it publicly. Identify home and workplace addresses, landmarks that reveal routines, phone numbers, vehicle identifiers and personal names in [draft feedback]. Return a privacy-safe version that preserves the service issue, plus a separate private support note if identifying details are necessary.
 
 ### 818. Exam Month Travel Budget Protection
 
@@ -3292,7 +3309,7 @@ Travelling to a funeral at [venue name] by bike taxi needs quiet respect and pun
 
 ### 822. Thank You Note For Driver
 
-Make a list covering this case: the driver returned my dropped glove at the gate before leaving. Rate the ride itself, not a separate app or payment problem still being resolved. Mention [rating chosen] with [main reason], stay courteous but firm, and flag anything to confirm in the app.
+Write a warm thank-you note to a bike-taxi driver who returned my dropped glove. Use [helpful action] and [preferred tone] to express specific appreciation without revealing personal details. Offer a short in-app compliment and a longer private version; do not imply that a tip or rating is required.
 
 ### 823. New City First Month Commute Budget
 
@@ -3312,7 +3329,7 @@ A court hearing at [court complex] demands early arrival and formal appearance. 
 
 ### 827. Improvement Suggestion Feedback
 
-Outline a template because pickup instructions in my area are confusing and I want to suggest a fix. Be fair about traffic and gate delays that were outside the driver control. Mention [pickup area] with [ride time], stay courteous but firm, and flag anything to confirm in the app.
+Draft a product improvement report about confusing pickup instructions at [location]. Identify the ambiguous interface text, describe the expected behavior, provide reproducible steps without personal identifiers, and propose a landmark confirmation screen. Include measurable acceptance criteria for clearer pickup guidance.
 
 ### 828. Work Trip Reimbursement Ride Records
 
@@ -3376,15 +3393,16 @@ Create a guide for this bike-taxi situation: the driver is asking for a start co
 
 ### 843. Annual Commute Budget Season Planning
 
-Plan this carefully: Plan an annual commute budget across seasons for rides to [destination], anticipating monsoon, festival and holiday changes within a monthly average. Keep payment ready to avoid roadside delays. Please output a timed checklist, key risks, and one backup move if the first rider cancels.
+Build a twelve-month transport spending model for journeys to [destination]. Inputs: working days per month, rides per day, baseline fare, seasonal surcharge estimates and holiday absences. Produce monthly totals, annual sum, contingency reserve and sensitivity to fare increases. Separate observed prices from assumptions and identify the months when a transit pass or other mode would reduce expenditure.
 
 ### 844. Bank Account Separation Habit
 
 Write a money-separation plan for a rider in [city], using separate accounts or wallets where practical for earnings, vehicle expenses, savings, and household money, making monthly reviews clearer and reducing accidental spending of repair funds.
 
-### 845. Family Emergency Quick Travel
+### 845. Emergency Blood Donor Ride Coordination
 
-I must reach [hospital name] quickly for a family emergency from [home area]. Plan the fastest safe bike taxi booking, documents and cash to carry, informing the rider of urgency without asking him to speed dangerously.
+A relative at [hospital name] urgently needs a blood donor of my group and I am travelling there now. Plan the fastest safe bike taxi trip, identity proof and recent donation history to carry, eating and hydrating first, and resting before the return journey.
+
 
 ### 846. Electronics Purchase Fragile Box
 
@@ -3402,9 +3420,10 @@ Help me decide: Split commute expenses fairly between partners travelling to [de
 
 Assemble a loan-tracking template for a bike loan of [loan amount] used for bike-taxi work in [city], recording due dates, interest, remaining balance, late-fee risks, and how extra payments would affect monthly cash flow.
 
-### 850. Child Pillion Helmet Decision
+### 850. Explaining No Bike Ride To Child
 
-I am tempted to take my seven-year-old pillion on a bike taxi to [school area] because autos are scarce. Give me a decision checklist on child-size helmet availability, seating and grip, legal rules to verify, and booking an auto instead.
+My son keeps asking why we cannot take a bike taxi like his friend's family does. Write a kind explanation I can give a seven-year-old about helmets, holding on, and traffic, plus an auto-rickshaw plan to [park name] that still feels like an adventure.
+
 
 ### 851. Plant Sapling Transport Home
 
@@ -3426,17 +3445,18 @@ Formulate an insurance-premium budgeting plan for a rider in [city], saving mont
 
 Diwali shopping at [market name] means packed lanes and surge pricing after dark. Plan a bike taxi drop two streets away, carrying sweet boxes level, and booking the return from a lit main road before shops close.
 
-### 856. Pet Carrier Question For Ride
+### 856. Adopting Puppy First Journey Home
 
-My cat needs a vet visit at [veterinary clinic] and I wonder about bike taxi options. Prepare questions about carrier size, rider consent, animal stress, secure holding, and safer alternatives if the ride seems unsuitable.
+We are adopting a puppy from a shelter near [shelter area] and must bring her home calmly. Plan the safest transport choice, a ventilated carrier or box with familiar bedding, avoiding a bike taxi for a frightened animal, and settling steps on arrival.
+
 
 ### 857. App Crashed During Payment
 
-Prepare checks covering this for a bike-taxi issue where the app closed while I was paying and I do not know the status. Check location, notifications, and internet permissions before booking another ride. Include [screenshot description] plus [ride time], mention the pickup landmark, and keep personal details out.
+The bike-taxi app crashed during payment at [ride time] for [amount]. Create a reconciliation flow distinguishing pending, failed, successful and duplicate debits using the app receipt, bank or wallet transaction history and reference number. Avoid retrying while status is uncertain; use official support and applicable dispute timelines. Draft a redacted support message without PINs, OTPs, full account details or card numbers.
 
 ### 858. Bike Taxi Versus Cab Rainy Day
 
-Walk me through this: Compare bike taxi and cab on a rainy day from [origin] to [destination], covering arrival dryness, waiting time, traffic and document safety. Keep emergency contact reachable throughout the trip. Please output a simple table, preparation steps, and a calm fallback for traffic surprises.
+For a rainy-day journey carrying [documents], compare enclosed cab travel with a motorcycle taxi using current weather warnings, road flooding, visibility, estimated pickup delays and total fare. Define conditions that rule out two-wheelers, including severe weather or unsafe roads; recommend postponement if neither option is safe.
 
 ### 859. Gear Replacement Cost Planning
 
@@ -3456,7 +3476,7 @@ Prepare a guide after this happened: the login code arrives late every time I op
 
 ### 863. Bike Taxi Versus Metro Daily Office
 
-Create a clear routine: Compare daily bike taxi and metro for office at [office area], scoring door-to-door time, crowding, walking and arrival energy across a week. Check helmet strap before the bike moves. Please output decision rules, preparation steps, and a polite delay message if needed.
+Design a five-workday commute comparison between metro and bike taxi. Record actual door-to-door minutes, total fares, transfer effort, reliability and fatigue in a daily log. Compute median journey time and weekly cost from supplied observations; recommend a primary mode and a fallback based on the commuter's stated priorities.
 
 ### 864. Data Plan Cost Optimisation
 
@@ -3556,7 +3576,7 @@ Outline a message because I want ride instructions and support messages in a lan
 
 ### 888. Metro Versus Cab Late Night Return
 
-Make this trip predictable: Compare late night metro, cab and bike taxi from [office area] to [home area], prioritising safety, waiting spot and family updates. Tell family your expected arrival time beforehand. Please output the best sequence, common mistakes, and a quick review after the trip.
+I finish work at [time] and need to reach [home area]. Compare the last metro departure, a licensed cab and a lawful bike taxi using verified service hours, door-to-door walking exposure and pickup visibility. Give a decision tree for missed trains, isolated waiting areas and unsafe weather; do not assume a cheaper mode is safer.
 
 ### 889. Pricing Own Time Honestly
 
@@ -3592,7 +3612,7 @@ A religious procession near [temple street] may block my ride to [office area]. 
 
 ### 897. Battery Drain During Ride
 
-Build a checklist around this situation: the app drains my battery quickly during longer cross-city trips. Try the simplest fix first and record whether the same error returns. Refer to [pickup area] and [time of problem], keep sentences short, and make it usable at the pickup point.
+Design a battery budget for a long bike taxi trip using [current battery percentage], [estimated ride duration] and [phone model]. Prioritize keeping navigation, emergency calling and necessary location sharing available; suggest reducing screen brightness and nonessential background activity. Include a predeparture charging option and a contingency if the battery approaches depletion. Do not disable essential safety features or ask me to adjust settings while moving.
 
 ### 898. Bus Versus Bike Taxi College Route
 
@@ -3616,7 +3636,7 @@ Create a guide for this bike-taxi situation: data disconnected during the ride a
 
 ### 903. Auto Versus Cab Family Errand
 
-Advise me like a friend: Compare auto, cab and bike taxi for a family errand to [destination], checking passenger count, child comfort, bags and weather cover. Confirm drop side before starting the ride. Please output a timed checklist, key risks, and one backup move if the first rider cancels.
+Compare auto, cab and bike taxi for a family errand to [destination] with [adult count], [child ages], [luggage] and [weather]. Eliminate options that exceed legal seating capacity or lack suitable child restraints where required; never suggest carrying multiple passengers on one bike taxi. Compare remaining modes for accessibility, weather protection, total group fare and door-to-door time. Give a preferred option and a safe fallback without assuming local rules or live prices.
 
 ### 904. Passenger Luggage Weight Judgement
 
@@ -3632,11 +3652,11 @@ A power cut made my street near [apartment gate] completely dark tonight. Prepar
 
 ### 907. Share Trip Link Failed
 
-Draft a message because the share-trip link would not open for my family member waiting at home. Note the exact screen, error wording, and time before restarting the app. Use [phone model] and [app version if known], keep it polite and specific, and do not assume any fare, refund, or policy outcome.
+My family cannot open the bike taxi trip-sharing link. Give me a fallback communication plan using [destination], [expected arrival] and [trusted contact]. Check whether the official link has expired or requires app access, then suggest sharing only necessary trip details privately and arranging check-ins before departure or at safe stops. Include a missed-check-in escalation plan and avoid posting live location publicly.
 
 ### 908. Metro Versus Walking Station Approach
 
-Map the smartest option: Compare walking to [metro station] with a bike taxi feeder, scoring footpath quality, heat, time and arriving presentable for office. Choose a visible, shaded waiting spot nearby. Please output a minute-by-minute plan, safety notes, and what to confirm with the rider.
+Assess the first-mile approach to [metro station] on foot versus a bike taxi feeder. Ask about sidewalk continuity, crossings, heat exposure, luggage and mobility needs. Produce an accessibility-first route decision with a maximum acceptable walking distance and a contingency for unsafe conditions. Avoid claiming live route conditions without evidence.
 
 ### 909. Riding In Unfamiliar Areas
 
@@ -3652,7 +3672,7 @@ Stray dogs gather near my usual pickup corner in [neighbourhood] and chase bikes
 
 ### 912. Emergency Feature Information
 
-Deliver a step list to handle this: I want to understand the in-app safety options before a late-night ride. Note the exact screen, error wording, and time before restarting the app. Include [pickup area] plus [time of problem], mention the pickup landmark, and keep personal details out.
+Create a pre-ride safety-feature rehearsal for [app] and [city]. Explain how to locate official emergency assistance, trusted-contact sharing and trip identification using current app documentation or user-provided screens. Include a fallback to local emergency services when immediate danger exists. Never activate an emergency alert merely to test it.
 
 ### 913. Bike Taxi Versus Cycle Short Commute
 
@@ -3662,9 +3682,10 @@ Set up a repeatable system: Compare bike taxi and cycling for a short commute to
 
 Design a late-shift homecoming routine for a rider in [city] finishing at [end time], covering well-lit routes, fuel reserve, family message, avoiding drowsy riding, and parking, locking, and covering the bike properly on arrival.
 
-### 915. Tourist Old City Rides
+### 915. Tourist Sunrise Viewpoint Ride
 
-I explore the old city in [city] using short bike taxi hops between sights. Plan booking each hop from main roads, confirming drop landmarks with the rider, carrying water and sun protection, and capping daily fare spend.
+As a tourist in [city], I want a bike taxi before dawn to a sunrise viewpoint and back for breakfast. Plan booking the night before, confirming the rider knows the exact viewpoint gate, carrying a torch and warm layer, and agreeing the return pickup spot.
+
 
 ### 916. Monkeys Near Temple Pickup
 
@@ -3676,7 +3697,7 @@ A checklist would help for a bike-taxi issue where my profile photo upload fails
 
 ### 918. Cab Pool Versus Bike Taxi Solo
 
-Review this journey honestly: Compare cab pool detours with solo bike taxi from [origin] to [destination], weighing privacy, arrival certainty and meeting readiness. Confirm rider name and vehicle number aloud. Please output a simple table, preparation steps, and a calm fallback for traffic surprises.
+Compare a shared cab and a solo bike taxi for my journey from [origin] to [destination] before [meeting time]. Use quoted fares, expected pooled pickup detours, walking distance, weather exposure and privacy needs as inputs. Calculate the latest acceptable departure for each option and identify the uncertainty that could make either miss the meeting. Recommend a fallback booking trigger without inventing live availability.
 
 ### 919. Rider Community Support Network
 
@@ -3692,7 +3713,7 @@ Pickups inside [wholesale market] trap bikes between carts and shoppers. Make a 
 
 ### 922. Editing Saved Places
 
-Prepare a guide after this happened: my saved home location still points to my previous apartment building. Check location, notifications, and internet permissions before booking another ride. Work in [phone model] and [app version if known], separate facts from requests, and end with one clear next step.
+Guide me through replacing an outdated saved home address in my bike taxi app on [phone model]. Distinguish editing a saved place from moving the pickup pin for a single booking. Explain how to locate the saved-address controls without inventing exact menu names, enter [new landmark], verify the map pin and remove the obsolete entry if desired. Finish with a prebooking confirmation of the new pickup point; avoid exposing the full address in support screenshots.
 
 ### 923. Bike Taxi Versus Train Suburban Route
 
@@ -3736,7 +3757,7 @@ Convert these details into a clear message: I realised my phone was missing minu
 
 ### 933. Bike Taxi Versus Metro Exam Day
 
-Plan for the worst case: Compare bike taxi and metro on exam day to [exam centre], prioritising calm arrival, document safety and backup if one mode fails. Tuck bag straps away from moving parts. Please output pros, cons, and a final recommendation I can follow without overthinking.
+My exam begins at [reporting time] at [exam centre]. Work backwards from the mandatory gate-closing time, using verified metro schedules, transfer walking times and a conservative road-delay allowance. Provide a primary itinerary, a latest safe switch time to an alternative, and a document checklist; do not invent live schedules.
 
 ### 934. Fuel Price Rise Communication
 
@@ -3750,13 +3771,14 @@ I visit two museums in [city] in one day using bike taxi hops. Plan drop points 
 
 Concerts at [stadium name] release huge crowds onto surrounding roads. Create an exit plan for meeting points away from gates, booking timing, recognising the rider, and walking safely through traffic and parked vehicles.
 
-### 937. Wallet Left With Driver
+### 937. Wallet Returned By Rider Thanks
 
-Write a checklist for the moment when my wallet slipped from my pocket during a ride to the market. Check the drop location and my own bag again before assuming the driver has it. Include [ride date and time] and [pickup area], keep it polite, and end with one clear request.
+A bike taxi rider found my wallet after my ride to [destination] and is returning it through the app. Plan verifying the contents together, thanking him properly, tipping through the app rather than cash, and checking cards and documents are all present.
+
 
 ### 938. Auto Versus Bike Taxi Elderly Passenger
 
-Make the morning easier: Choose between auto, cab and bike taxi for an elderly passenger travelling to [destination], covering mounting ease, support, speed and dignity. Keep emergency contact reachable throughout the trip. Please output clear thresholds, next actions, and what to track for next time. Include a short checklist.
+Help an older passenger choose transport to [destination] based on their stated mobility, balance, ability to mount and dismount, luggage and need for assistance. Ask about preferences rather than assuming age alone determines ability. Rule out motorcycle travel if safe seating, helmet fit or stable mounting cannot be assured; compare accessible cab and auto options, boarding assistance and door-to-door walking distance. Provide a respectful booking checklist and contingency.
 
 ### 939. Learning New App Features
 
@@ -3816,7 +3838,7 @@ Provide a message for this ride problem: I left my own helmet hanging on the bik
 
 ### 953. Walking Versus Auto Heatwave Errand
 
-Show me the trade-offs: Compare walking, auto and bike taxi for a heatwave errand to [destination], protecting hydration, shade, waiting time and return energy. Carry water and keep valuables zipped inside. Please output the recommended option, reasons, and warning signs to switch plans quickly.
+Evaluate a short errand during a heatwave using [distance], [temperature warning], [available shaded stops] and [budget]. Prefer postponing or enclosed transport when exposure is unsafe; compare door-to-door heat exposure rather than speed alone. Include a return plan and symptoms that warrant stopping and seeking medical help.
 
 ### 954. Passenger Trust Through Punctuality
 
@@ -3852,7 +3874,7 @@ Steep winding roads in [hill town] feel different from city bike taxi rides. Cre
 
 ### 962. Documents Folder Missing
 
-Create a step list for this bike-taxi situation: a folder with office papers was left behind during a rushed drop. Contact the driver through the app quickly and describe the item without sharing passwords. Include [item description] and [drop point], keep it polite, and end with one clear request.
+Prepare a confidential-document incident checklist after leaving [document types] in a bike taxi. Use the platform's lost-item channel, notify the responsible workplace information-security contact if sensitive papers are involved, record the incident timeline, and assess whether access credentials or identifiers need protection. Avoid revealing document contents to strangers; distinguish confirmed recovery from suspected exposure.
 
 ### 963. Cab Versus Metro Interview Day
 
@@ -3876,7 +3898,7 @@ Draft a script because my folded umbrella was hooked near the seat during a rain
 
 ### 968. Bike Taxi Versus Walking Night Safety
 
-Help me decide: Compare walking and bike taxi at night from [station] to [home area], checking lighting, open shops, phone battery and trip sharing. Tell family your expected arrival time beforehand. Please output a minute-by-minute plan, safety notes, and what to confirm with the rider.
+Compare walking and a bike taxi for the nighttime journey from [station] to [home area]. Use a decision table covering staffed exits, illuminated routes, verified vehicle and rider, helmet availability, local restrictions and access to trusted contacts. If neither option is suitable, suggest waiting in a staffed public area for safer transport. Include a check-in plan and avoid assuming any route is risk-free.
 
 ### 969. Air Quality Bad Day Decisions
 
@@ -3916,7 +3938,7 @@ Please list checks for a bike-taxi issue where my phone charger was in the side 
 
 ### 978. Bike Taxi Versus Carpool Office Route
 
-Walk me through this: Compare office carpool and bike taxi to [office], covering pickup detours, social obligation, departure flexibility and late meeting days. Keep address screenshot ready for data drops. Please output a simple table, preparation steps, and a calm fallback for traffic surprises.
+Design a weekly office commute comparison between a colleague carpool and bike taxi to [office]. Use workdays, agreed cost sharing, pickup deviations, flexible departure needs and expected late meetings to estimate weekly cost and time. Identify which days suit a fixed shared schedule and which require independent transport. Draft a fair cancellation and contribution agreement with colleagues, including a backup for unexpected overtime.
 
 ### 979. Rider First Aid Basics Kit
 
@@ -3972,7 +3994,7 @@ A sudden dust storm reduced visibility near [highway junction] during my booking
 
 ### 992. Identity Card Lost
 
-Transform the following into a clear message: an identity card may have fallen from my wallet during the ride. Check the drop location and my own bag again before assuming the driver has it. Include [item description] and [drop point], keep it polite, and end with one clear request.
+My identity card may have fallen from my wallet during a bike-taxi trip at [ride time]. Build a loss-response checklist: retrace locations, contact platform support through its official channel, notify the issuing authority and check its replacement and misuse-reporting procedures. Draft a recovery request using only a non-sensitive card description; never include the full ID number or a scan.
 
 ### 993. Cab Versus Bike Taxi Medical Appointment
 
@@ -3986,9 +4008,10 @@ Construct a family earnings-review agenda for a rider in [city], sharing monthly
 
 Relatives arrive at a function hall in [area name] by bike taxi from across the city. Create a coordination plan with staggered booking, gate drop point that avoids the welcome crowd, and one contact tracking arrivals.
 
-### 996. Road Accident Witness Passenger
+### 996. Witness Statement Follow Up Visit
 
-If my rider and I witness an accident near [junction name], I want to help responsibly. Create guidance on stopping safely, calling emergency services, avoiding traffic danger, preserving trip details, and continuing travel afterwards. Include a short checklist.
+Days after witnessing a road accident near [junction name], the police have asked me to visit the station and give a statement. Plan the trip, notes and trip details to carry, answering only what I actually saw, and asking for a copy or reference number.
+
 
 ### 997. Shopping Bag Left Behind
 
@@ -4032,7 +4055,7 @@ Midway to [destination], a rider demanded extra cash beyond the app fare. Write 
 
 ### 1007. Gloves Forgotten After Ride
 
-Outline a script because my riding gloves were left near the seat after a cold morning trip. Thank the driver and agree any return trip cost clearly in advance. Mention [item description] with [drop point], stay courteous but firm, and flag anything to confirm in the app.
+Design a lost-gloves retrieval plan using the official ride-history contact channel. Describe [glove material], [size] and distinctive markings without sharing home address. Ask whether the rider found them, arrange a mutually convenient public handover or platform-approved return, and set a sensible cutoff for replacing the item.
 
 ### 1008. Monthly Commute Carbon Footprint Review
 
@@ -4042,9 +4065,10 @@ Make this trip predictable: Review monthly bike taxi, metro and walking mix to [
 
 Sketch a seat-comfort improvement plan for a [bike model] carrying passengers in [city], covering cushion condition, grab-rail reach, footrest position, vibration reduction, and testing changes with short trips before committing to expensive modifications or accessories.
 
-### 1010. Grandparents Temple Trip Coordination
+### 1010. Grandparents Anniversary Dinner Coordination
 
-I coordinate my grandparents temple trip to [temple name] booking their transport from home. Plan suitability checks for bike taxi versus car, gate pickup with a support person, and confirming their safe return.
+My grandparents celebrate their anniversary at [restaurant name] and I am coordinating transport for the whole family. Plan who rides with whom, booking a car for them while others take bike taxis, arrival timing so nobody waits outside, and a gentle return plan after dinner.
+
 
 ### 1011. Destination Gate Closed On Arrival
 
@@ -4056,7 +4080,7 @@ Provide a message for this ride problem: my cap blew into the driver's bag area 
 
 ### 1013. Rain Cover For Office Shoes Plan
 
-Design a calm solution: Protect office shoes during a rainy bike taxi ride to [office], covering spare socks, shoe covers, drying space and arrival appearance. Tuck bag straps away from moving parts. Please output the recommended option, reasons, and warning signs to switch plans quickly.
+I need dry office shoes after a wet commute to [office]. Compare slip-resistant waterproof footwear with changing into dry shoes at work. Specify how to pack spare socks and shoes in a sealed bag, avoid loose covers near wheels or footrests, and dry wet footwear without damaging it. Recommend postponing the motorcycle ride or choosing enclosed transport in unsafe rain.
 
 ### 1014. Weekly Rest And Earnings Balance
 
@@ -4072,11 +4096,11 @@ Security guards at [residential complex] question every bike taxi entering. Crea
 
 ### 1017. Medicine Pouch Missing
 
-Build a checklist around this situation: a small pouch with daily medicines was left behind after a clinic visit. Thank the driver and agree any return trip cost clearly in advance. Refer to [item colour] and [last seen place], keep sentences short, and make it usable at the pickup point.
+Make a time-sensitive recovery plan for a medicine pouch left in a bike taxi. Use [last known location], [next scheduled dose] and [official ride contact channel]. Contact platform support promptly and arrange a safe return; if recovery may be delayed, contact a pharmacist or prescribing clinician about replacement and missed-dose guidance. Do not recommend doubling doses or sharing medical details with the driver.
 
 ### 1018. Two Stop School And Pharmacy Morning
 
-Organise this request into a checklist: Sequence school drop at [school] and pharmacy pickup before office by bike taxi, checking prescription readiness and child handover timing. Keep emergency contact reachable throughout the trip. Please output a packing list, route notes, and an arrival buffer that feels realistic.
+Build a morning itinerary from [home] to [school], [pharmacy] and [office] using their opening and handover windows. Check whether the child can legally and safely travel on the proposed vehicle with appropriate protective equipment; if not, choose suitable family transport. Confirm authorized school handover and prescription availability, allow time for collection, and identify which stop can be deferred if late.
 
 ### 1019. App Trip History Review
 
@@ -4096,7 +4120,7 @@ Create a step list for this bike-taxi situation: I rushed for a train and left m
 
 ### 1023. Weekend Coaching Class Commute Routine
 
-Advise me like a friend: Design a weekend coaching commute to [coaching centre] by bike taxi, balancing revision time, meal breaks and a return plan after tests. Check helmet strap before the bike moves. Please output a timed checklist, key risks, and one backup move if the first rider cancels.
+My weekend coaching session at [coaching centre] starts at [class time] and ends after a test of uncertain duration. Build a study-first timetable with a protected revision block, meal break, booking cutoff and flexible return window. Compare prebooking against requesting a ride after the test; explain when public transport is preferable. Never recommend studying while riding.
 
 ### 1024. Year End Rider Record Summary
 
