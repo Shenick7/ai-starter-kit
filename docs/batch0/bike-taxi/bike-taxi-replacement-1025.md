@@ -1,6 +1,6 @@
 # Bike Taxi — replacement draft (1,025 prompts, offline)
 
-Status: OFFLINE DRAFT, consolidated 23 Dec 2026 from chatgpt/batch0-otp-repair @ e640b4f (blob 4c7605f) with Claude REJECT fixes (Issue #130 comment 7977164446): 22 same-intent groups rewritten one side, row 265 child seating and rows 527/532/537 wording fixed. All 1,025 prompts are free under the founder all-free decision of 21 Dec 2026 (100% free, CC BY 4.0); no free/paid split. No swap/unhide.
+Status: OFFLINE DRAFT, consolidated 23 Dec 2026 from chatgpt/batch0-otp-repair @ e640b4f (blob 4c7605f) with Claude REJECT fixes (Issue #130 comment 7977164446): 22 same-intent groups rewritten one side, row 265 child seating and rows 527/532/537 wording fixed. All 1,025 prompts are free under the founder all-free decision of 21 Dec 2026 (100% free, CC BY 4.0); no free/paid split. Row 427 also rewritten 23 Dec to clear the last title+body pair at 0.50 (367/427). No swap/unhide.
 
 ## Prompts (1-1025)
 
@@ -1712,9 +1712,9 @@ My interview at [office area] is at ten and I want to arrive calm, not sweaty. P
 
 Booking a bike taxi for my senior citizen neighbour to [bank branch] needs extra care. Write a plan for explaining the booking simply, writing rider details on paper, choosing a bench pickup point, and confirming arrival by phone.
 
-### 427. Parking Charge Refund
+### 427. Parking Fee At A Kerbside Drop
 
-Draft a checklist because parking was added at a drop point where the bike did not enter parking. Attach only the bill, payment status, and ride timeline that support actually needs. Include [payment method] and [ticket number if any], keep it polite, and end with one clear request.
+My receipt includes a parking fee even though the rider stopped at the kerb outside [building name] and never rode into a car park. Write a short support message that points to the route map and drop pin as proof, asks how the fee was triggered, and requests its removal from the final fare.
 
 ### 428. Heatwave School Pickup Timing Care
 

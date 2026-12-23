@@ -1,8 +1,8 @@
-# Cybersecurity — repair5 replacement draft (1,025 prompts, offline)
+# Cybersecurity — replacement draft (1,025 prompts, offline)
 
-Status: OFFLINE DRAFT, repair5 18 Dec 2026. QA 7835019640 row 990 replaced with sensitive-records access protection. No swap/unhide. First 25 = free, remaining 1,000 = paid.
+Status: OFFLINE DRAFT, finished 23 Dec 2026. All 1,025 prompts are free under CC BY 4.0 (founder decision 21 Dec 2026). No swap/unhide/merge. Same-intent duplicates rewritten offline; see EVIDENCE-finish-2026-12-23.md in this folder.
 
-## Free (1-25)
+## Prompts (1-1025)
 
 ### 1. Spot a Phishing Message Before Tapping
 
@@ -104,7 +104,6 @@ Explain voice-cloning scams where a call sounds exactly like a son, daughter or 
 
 Outline ransomware readiness for a home computer: offline backups, updated software, limited user accounts, cautious attachments, and a written recovery order. Explain why paying criminals is risky and when to report through cybercrime.gov.in.
 
-## Paid (26-1025)
 
 ### 26. Check a Suspicious Link Without Clicking
 
@@ -1734,9 +1733,9 @@ Write a no-jargon explanation for protecting RFID access cards from casual cloni
 
 Prepare careful steps for preventing relay theft of keyless entry cars. Deal with storing fobs away from doors and windows, using signal-blocking pouches at night and checking whether the fob sleeps when motionless one at a time. End by marking which steps need the account holder personally present.
 
-### 433. Car Infotainment Account and Phone Pairing
+### 433. Net Banking Beneficiary Name Mismatch Warnings
 
-Write short handbook notes for cleaning car infotainment data after phone pairing. Set out deleting paired phones before selling the vehicle, removing navigation history showing home addresses and signing out of streaming accounts on the dashboard as separate checks. Close with how to review this again after any big life change.
+Explain what to do when the beneficiary name shown during a net banking transfer does not match the intended recipient. Cover stopping the payment, rechecking account number and IFSC from original documents, calling the recipient on a known number, and never relying on screenshots sent by intermediaries.
 
 ### 434. OBD Dongle and Car Tracker Data
 
@@ -1810,9 +1809,9 @@ Prepare an ordered plan for understanding privacy in elevator intercom systems. 
 
 Prepare a careful review for handling records from building video entry systems. Explain asking societies how long visitor footage is retained first, followed by requesting deletion of outdated resident photographs and updating nameplates after flats change occupants. End with a calm recovery path if the worst has already happened.
 
-### 452. Smart Meter Data and Usage Pattern Privacy
+### 452. Property Encumbrance Certificate Verification
 
-Draft clear steps for reading smart meter data without oversharing patterns. Work through recognising half-hourly data reveals household routines, then granting app access only to account holders, and finally disputing consumption spikes with timestamped evidence. Add a final self-test of five questions with honest answers.
+Explain verifying a property encumbrance certificate obtained online before paying an advance. Cover applying only through the state registration portal, matching survey numbers and owner names, checking the certificate period covers recent transactions, and confirming details with the sub-registrar office when amounts are large.
 
 ### 453. Prepaid Electricity Meter Recharge Scams
 
@@ -2362,9 +2361,9 @@ Build a plain-English guide for booking sarai accommodation without impersonator
 
 Prepare an ordered plan for verifying religious donation appeals received online. Explain confirming appeals through the institution official office first, followed by checking bank account names match the trust and refusing urgent appeals pressuring instant transfers. Add a final self-test of five questions with honest answers.
 
-### 590. Astrology Remedy Upselling and Fear Tactics
+### 590. DigiLocker Licence Presentation at Traffic Stops
 
-Prepare a step-by-step summary for resisting fear-based upselling by astrologers. Take refusing remedies priced to exploit anxiety, seeking second opinions before expensive rituals and setting a firm budget before consultations begin in a sensible sequence. End with the records worth keeping and the ones safe to delete.
+Write guidance for presenting a driving licence or registration certificate from DigiLocker or mParivahan during traffic stops. Cover opening the document inside the official app rather than sharing screenshots, refusing to hand over an unlocked phone, and verifying any challan later through official portals.
 
 ### 591. Vastu Consultant Report Manipulation
 
@@ -2414,9 +2413,9 @@ Create a calm action plan for avoiding rental viewing fees demanded before visit
 
 Prepare careful steps for checking meter reading apps promoted by strangers. Cover installing only the distribution company official app, refusing to share bill copies with unknown numbers and verifying readings against the physical meter display. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 603. Mental Health Therapy Platform Privacy
+### 603. AIS and TIS Statement Review for Unknown Entries
 
-Write short handbook notes for choosing online therapy platforms with privacy care. Work through checking therapist licensing and session record policies, then understanding data sharing with advertisers, and finally verifying crisis support routes before starting therapy. Close with how to review this again after any big life change.
+Create a routine for reviewing Annual Information Statement and Taxpayer Information Summary entries before filing returns. Cover matching interest, salary, securities and high-value transactions to records, reporting unknown entries through the official feedback option, and downloading statements only inside the income-tax account.
 
 ### 604. Addiction Deaddiction Centre Admission Verification
 
@@ -2462,9 +2461,9 @@ Prepare careful steps for publishing missing person appeals safely online. Cover
 
 Write a practical guide for handling calls claiming to have found a lost pet. List asking for a photograph before paying any reward, meeting in public places for pet handover and refusing advance payments for transport of found pets as must-do items. Add the exact words to use when refusing a suspicious request.
 
-### 615. Pet Breeder Puppy Sale Verification
+### 615. Bank Locker Nominee and Access Register Checks
 
-Write a structured set of notes for buying puppies from breeders without fraud. Deal with visiting premises to see mother and litter conditions, verifying vaccination records with a veterinarian and refusing breeders demanding full payment before viewing one at a time. End with what to save as proof and where to keep it safely.
+Write a review routine for bank locker nominees and access records. Cover confirming nominee details after family changes, checking who the bank permits to operate the locker, keeping rent receipts and locker numbers private, and updating contact details so renewal notices are not missed.
 
 ### 616. Fake Credit Card Reward Expiry Calls
 
@@ -2522,9 +2521,9 @@ Create a clear checklist for avoiding agents offering provident fund withdrawal 
 
 Build a plain-English guide for buying stamp papers and using notary services. Take purchasing e-stamp certificates from authorised vendors, verifying notary registration seals on documents and refusing backdated affidavits offered by agents in a sensible sequence. End with the official route for complaints when support fails you.
 
-### 630. Voice Clone Grandparent Emergency Calls
+### 630. Voice OTP and IVR PIN Entry in Public
 
-Write short handbook notes for verifying emergency calls that sound like grandchildren. Go through using a family code word agreed in advance; next, calling the grandchild back on the saved number; last, refusing gift card or wire payment under time pressure. Finish by ranking the steps from most urgent to nice-to-have.
+Write habits for entering PINs and one-time codes during bank IVR calls in public places. Cover avoiding speakerphone, shielding the keypad, never speaking codes aloud to a caller, and calling the bank back on the printed number if the call was unexpected.
 
 ### 631. Property Title Search Lawyer Verification
 
@@ -2558,9 +2557,9 @@ Write calm, usable notes for buying plots in approved layouts safely. Deal with 
 
 Create a calm action plan for checking toll violation notices before paying penalties. Show verifying vehicle passages through the official toll portal, comparing plaza names and timestamps with your travel and disputing notices for journeys you never made in that order. End by separating safe shortcuts from risky ones people often take.
 
-### 639. Timeshare Membership Resale and Exit Scams
+### 639. EPFO Joint Declaration Document Sharing
 
-Make a one-page checklist for exiting timeshare memberships without resale scams. Explain refusing upfront fees to sell memberships first, followed by reading annual maintenance escalation clauses and complaining through consumer forums with contract copies. End with the records worth keeping and the ones safe to delete.
+Explain sharing documents for an EPFO joint declaration to correct name, date of birth or joining details. Cover submitting only through the employer and official EPFO route, masking unrelated details on supporting documents, tracking approval status in the member account, and refusing agents charging to expedite corrections.
 
 ### 640. PDF Redaction Failures Before Sharing
 
@@ -2582,9 +2581,9 @@ Write a no-jargon explanation for reviewing contact sync permissions in chat and
 
 Write a no-jargon explanation for buying movie tickets for fan screenings safely. List using authorised ticketing platforms only, refusing screenshots of tickets sold repeatedly and verifying theatre entry rules for special shows as must-do items. Finish with a tidy folder structure for the related documents.
 
-### 645. Concert Ticket Platinum Resale Verification
+### 645. Vehicle RC Transfer Online Fraud Checks
 
-Create a calm action plan for buying concert tickets from resale platforms. Work through checking transfer mechanisms inside official apps, then refusing PDF tickets that duplicate easily, and finally verifying venue entry identification requirements. End by separating safe shortcuts from risky ones people often take.
+Create checks for transferring a vehicle registration certificate after an online sale. Cover completing transfer through the official Parivahan services, verifying buyer identity and insurance transfer, retaining delivery proof until records change, and checking challans issued after the handover date.
 
 ### 646. Sports Match Ticket Hospitality Package Fraud
 
@@ -2790,9 +2789,9 @@ Create a simple review routine for using Samsung Secure Folder for account separ
 
 Prepare careful steps for understanding risks of cloned messaging apps. Explain recognising cloned apps bypass some security checks first, followed by avoiding banking inside cloned app environments and removing clones after second-number use ends. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 697. Call Recording Consent and Storage
+### 697. Fake Bank Statement Requests for Loan Applications
 
-Write a structured set of notes for handling call recordings legally and safely. Show informing participants where consent rules require, storing recordings away from shared cloud folders and deleting recordings after dispute purposes end in that order. Close by noting which details must never be shared with strangers.
+Write guidance for refusing requests to create or edit bank statements for loan, visa or rental applications. Cover downloading statements only from the bank, warning that altered PDFs can cause rejection and blacklisting, and reporting agents who offer to inflate balances for a fee.
 
 ### 698. Screenshot Detection and Disappearing Messages
 
@@ -2826,9 +2825,9 @@ Create a simple review routine for understanding data shared with AI companion a
 
 Write short handbook notes for questioning voice authentication for banking. Walk through knowing recordings can imitate voiceprints increasingly, preferring app-based approval for large transfers and asking banks about fallback verification options without skipping checks. Add what to do in the first hour if something still goes wrong.
 
-### 706. Face Recognition Attendance Consent at Work
+### 706. Workplace CCTV Monitoring Notice Checks
 
-Draft ordered steps for questioning face recognition attendance systems. Go through asking where facial templates are stored; next, requesting alternatives for employees uncomfortable with biometrics; last, checking deletion timelines after resignation. End with the official route for complaints when support fails you.
+Write questions employees can ask about workplace CCTV monitoring and footage access. Cover where cameras operate, who may view recordings, retention periods, and how footage is shared after incidents, while excluding private areas such as washrooms and changing rooms.
 
 ### 707. Liveness Check Video KYC Privacy
 
@@ -2922,9 +2921,9 @@ Write a no-jargon explanation for understanding market research panel data use. 
 
 Write practical tips for reviewing loyalty programme data sharing. Work through checking partner categories receiving purchase history, then opting out of third-party marketing where offered, and finally using separate email aliases for retail programmes. Close by noting which details must never be shared with strangers.
 
-### 730. Airline Frequent Flyer Account Audits
+### 730. Joint Account Alerts for Both Holders
 
-Write a practical guide for auditing frequent flyer accounts for theft. Go through reviewing mileage redemptions never requested; next, enabling alerts for profile changes; last, protecting accounts with unique passwords. Add what to do in the first hour if something still goes wrong.
+Write a setup guide so both joint account holders receive debit, credit and mandate alerts. Cover registering each holder's mobile number and email with the bank, testing alerts after changes, and agreeing how quickly either holder queries an unfamiliar transaction.
 
 ### 731. Hotel Loyalty Points Expiry and Theft
 
@@ -3202,9 +3201,9 @@ Prepare a plain-language plan for setting expiry on live location sharing in cha
 
 Build a decision guide for controlling voice profiles on shared smart speakers. Cover deleting voice recordings stored in the account history, disabling purchasing by voice for children and reviewing which skills can access calendars and contacts. Finish with a note on costs, so safety never needs paid shortcuts.
 
-### 800. Fitness Route Privacy Near Home Address
+### 800. UPI New-Payee Limits and Cooling Periods
 
-Make a one-page checklist for protecting fitness routes that reveal home addresses. Take setting privacy zones around home and workplace, delaying public posting of regular running routes and checking route maps shared to social feeds in a sensible sequence. End with a calm recovery path if the worst has already happened.
+Describe using bank limits and cooling periods when paying a new UPI beneficiary for the first time. Cover starting with a small test amount, confirming the displayed account name, waiting before large transfers, and treating pressure to bypass the waiting period as a fraud warning.
 
 ### 801. Health Record Sharing With Family Members
 
@@ -3314,9 +3313,9 @@ Build a decision guide for evaluating corporate bond platform claims. Take check
 
 Prepare an ordered plan for protecting personal data encoded in event badges. Walk through checking what details badge QR codes reveal to scanners, refusing badge scans by exhibitors you never visited and using a separate email for conference registrations without skipping checks. Finish with a tidy folder structure for the related documents.
 
-### 828. Vendor Bank Detail Change Callback Verification
+### 828. Credit Card Add-On Holder Spending Controls
 
-Build a decision guide for verifying vendor bank detail changes before paying invoices. List calling the vendor on the number already on file, requiring a cancelled cheque matching the company name and holding first payment until finance approves the change as must-do items. End by marking which steps need the account holder personally present.
+Explain setting controls for add-on credit cards given to a spouse, parent or adult child. Cover individual spending limits, transaction alerts to the primary holder, disabling online or international use where not needed, and reviewing add-on statements separately each month.
 
 ### 829. Digital Gold Platform Custody Questions
 
@@ -3438,9 +3437,9 @@ Make a one-page checklist for validating files uploaded through customer portals
 
 Prepare a careful review for preventing server-side request forgery in web apps. Take allowlisting external addresses the server may fetch, blocking requests to internal network ranges and validating redirect destinations before following them in a sensible sequence. Finish by ranking the steps from most urgent to nice-to-have.
 
-### 859. Personal Loan App Permission and Contact Access
+### 859. Aadhaar Face Authentication Consent Checks
 
-Write a no-jargon explanation for granting permissions to personal loan apps. Set out refusing contact and photo access demands, verifying lender registration before uploading documents and checking annual percentage rates including fees as separate checks. End by separating safe shortcuts from risky ones people often take.
+Explain consent checks before using Aadhaar face authentication for banking, SIM or government services. Cover confirming which organisation is requesting authentication, refusing face scans inside unknown apps, checking authentication history afterwards, and using official UIDAI channels for complaints.
 
 ### 860. Instant Loan Disbursal Without Consent Fraud
 
@@ -3518,9 +3517,9 @@ Make a careful checklist for managing wholesale credit and security cheques. Lis
 
 Write a no-jargon explanation for verifying export letters of credit safely. List confirming LC authenticity through advising banks, checking shipment deadlines against production capacity and refusing buyers demanding advance refunds via personal accounts as must-do items. End by separating safe shortcuts from risky ones people often take.
 
-### 879. Import Duty Payment and Clearing Agent Fraud
+### 879. Housing Society Share Certificate Transfer Checks
 
-Make a careful checklist for paying import duties without clearing agent fraud. Walk through verifying duty challans on customs portals, paying duties directly to government accounts and reconciling agent bills against official receipts without skipping checks. Close with how to review this again after any big life change.
+Create checks for transferring a cooperative housing society share certificate after buying a flat. Cover verifying the society's transfer forms and fees, matching seller names with the share certificate and agreement, obtaining the society no-dues certificate, and keeping stamped transfer receipts safely.
 
 ### 880. Tender Earnest Money Deposit Safety
 
@@ -3574,9 +3573,9 @@ Prepare a calm, ordered checklist for recalling a NEFT transfer to wrong benefic
 
 Create a clear checklist for responding to cloned card use abroad. Show blocking the card through banking channels immediately, disputing foreign transactions with travel proof and requesting replacement cards with new numbers in that order. Add what to do in the first hour if something still goes wrong.
 
-### 893. Phone Snatched While Unlocked Response
+### 893. Phone Insurance Claim Document Checks
 
-Write short handbook notes for responding when a snatched phone was unlocked. Set out blocking SIM and banking apps from another device, changing email and payment passwords urgently and reporting theft with IMEI details to police as separate checks. End with a calm recovery path if the worst has already happened.
+Write checks for filing a phone theft or damage insurance claim without exposing extra data. Cover reporting through the insurer's official channel, sharing the IMEI and police report only with the claim handler, refusing agents who ask for banking passwords to release settlement, and keeping claim reference numbers private.
 
 ### 894. Laptop Stolen From Car Data Exposure
 
@@ -3674,9 +3673,9 @@ Create a calm action plan for managing library card accounts for children. Go th
 
 Write short handbook notes for planning safe removal of stalkerware. Include seeking help from trusted people outside the home; also preserving evidence before removing applications; and changing passwords from a safe device afterwards. Close with how to review this again after any big life change.
 
-### 918. Doxxing of Home Address Response
+### 918. Courier Delivery OTP at the Doorstep
 
-Prepare a step-by-step summary for responding when home addresses get doxxed. Deal with reporting posts through platform privacy forms, alerting building security about unwanted visitors and documenting threats for police complaints one at a time. End with a calm recovery path if the worst has already happened.
+Explain safe use of delivery one-time codes when a courier arrives with a parcel. Cover sharing the code only after receiving the correct package, refusing codes requested by phone before delivery, checking sender details for unexpected parcels, and reporting couriers who demand payment beyond the order value.
 
 ### 919. Online Harassment Mob Targeting Response
 
@@ -3782,9 +3781,9 @@ Prepare a careful review for responding when a smart lock code leaks. Include de
 
 Create a clear checklist for responding when doorbell footage appears online. Walk through changing the camera account password and sessions, checking which family members had sharing access and reporting leaked footage to the platform hosting it without skipping checks. Close by noting which details must never be shared with strangers.
 
-### 945. Train Ticket Waitlist and Tatkal Agent Fraud
+### 945. FASTag Closure After Selling a Vehicle
 
-Prepare an ordered plan for avoiding tatkal ticket agent fraud. Show booking through authorised railway channels only, refusing agents using personal accounts for bookings and verifying PNR status through official enquiry in that order. Finish with a tidy folder structure for the related documents.
+Explain closing or transferring a FASTag account after selling a vehicle so tolls are not charged to the former owner. Cover informing the issuing bank, surrendering or deactivating the tag, checking the wallet balance and refund route, and keeping the sale and closure confirmations together.
 
 ### 946. Baby Monitor Intrusion Warning Signs
 
@@ -4050,9 +4049,9 @@ Draft a short script and checklist for subscribing to baby product deliveries sa
 
 Prepare a plain-language plan for verifying ride app PINs before starting trips. Describe matching vehicle number and driver photo before boarding, sharing the PIN only after sitting inside and checking route deviations against the app map with everyday examples. End by marking which steps need the account holder personally present.
 
-### 1012. International SIM Registration Document Safety
+### 1012. Bank OTP Access While Travelling Abroad
 
-Write a practical guide for protecting documents given for international SIM registration. Set out buying SIMs from operator stores with printed receipts, refusing passport copies to street vendors and checking connections issued against your passport later as separate checks. Finish with a note on costs, so safety never needs paid shortcuts.
+Prepare a plan for receiving bank one-time codes while travelling abroad without weakening account security. Cover checking international roaming on the registered SIM before departure, enabling app-based authentication where banks offer it, avoiding public computers for banking, and informing the bank about travel dates.
 
 ### 1013. Public Computer Logout Verification Routine
 
@@ -4078,13 +4077,13 @@ Prepare a careful review for reviewing code changes for security flaws. Include 
 
 Draft ordered steps for drilling restoration of accounting data backups. Show restoring to a spare computer without touching live data, verifying invoice totals after restoration completes and timing the drill to plan realistic downtime in that order. Add the exact words to use when refusing a suspicious request.
 
-### 1019. Email Forwarding Rule Attack Detection
+### 1019. Browser Password Export File Handling
 
-Prepare careful steps for detecting malicious email forwarding rules at work. Include auditing rules that forward mail outside the company; also alerting on new rules created after password resets; and reviewing delegate access alongside forwarding rules. End by marking which steps need the account holder personally present.
+Explain handling a password export file created while moving browsers or password managers. Cover exporting only on a private device, importing immediately, securely deleting the plain-text file from downloads and recycle bins, and never emailing or messaging the export to anyone.
 
-### 1020. Calendar Invitation Malware Attachment Checks
+### 1020. Telegram Bot and Mini-App Permission Checks
 
-Write practical tips for checking calendar invitations with suspicious attachments. Go through verifying unexpected meeting invites with the organiser; next, refusing to open invoice attachments in invitations; last, reporting invites impersonating executives or clients. Finish by naming the warning sign that means stop and seek help.
+Write guidance for checking Telegram bots and mini-apps before granting access or paying through them. Cover verifying the bot username character by character, refusing requests for phone numbers and one-time codes, reviewing wallet connections, and blocking bots that imitate banks, exchanges or delivery firms.
 
 ### 1021. QR Code Payment Amount Verification Habit
 

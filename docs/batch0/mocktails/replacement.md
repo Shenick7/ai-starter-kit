@@ -1,8 +1,8 @@
-# Mocktails — repair5 replacement draft (1,025 prompts, offline)
+# Mocktails — 1,025 alcohol-free prompts (100% free, CC BY 4.0)
 
-Status: OFFLINE DRAFT, repair5 18 Dec 2026. QA 7835019640 rows 373/613/990 fixed plus full scan: 248 rows changed, 0 truncated remaining. No swap/unhide. First 25 = free, remaining 1,000 = paid.
+Status: OFFLINE DRAFT, finished 23 Dec 2026. All 1,025 prompts are 100% free under CC BY 4.0; there is no free/paid split. Batch0 remains hidden: no swap, unhide, merge or publish has been done from this draft. 152 rows were rewritten on 23 Dec 2026 to break same-intent clusters (see EVIDENCE-finish-2026-12-23.md).
 
-## Free (1-25)
+## Prompts (1-1025)
 
 ### 1. Aam Panna with Roasted Cumin
 
@@ -103,8 +103,6 @@ Small batch of mint and raw mango jaljeera for four, from raw mango, mint, coria
 ### 25. Rose and Cardamom Sharbat
 
 Teach a teenager to make rose and cardamom sharbat with rose water, cardamom syrup, lemon and chilled water. Safe steps, using rose water lightly to avoid a soapy taste, and a cleanup-friendly method. Give a jug quantity alongside single glasses.
-
-## Paid (26-1025)
 
 ### 26. Khus and Coconut Cooler
 
@@ -598,13 +596,13 @@ Method for rose milk ice gola, please: rose syrup, chilled milk and shaved ice. 
 
 Beginner version of orange and carrot ice slush, please, using orange and carrot juices frozen into slush with ginger. Plain-language steps, freezing juice in trays for faster blending, and the mistake most people make here.
 
-### 149. Blue Pea and Lemon Granita
+### 149. Peruvian Chicha Morada, Unfermented
 
-Turn blue pea tea granita with lemon syrup into blue pea and lemon granita for family lunch. Add a shopping list, adding lemon at serving for colour change, and whether to serve now or chill ahead. Describe texture: fizzy, creamy or clear.
+Simmer purple corn with pineapple peel, cinnamon and clove, then strain and finish with lime for a deep magenta chicha morada that is never fermented. Give quantities for a litre, explain judging corn colour before sweetening, and note how long the strained base keeps chilled. Give quantities for two glasses and a twelve-glass batch, with the order of work.
 
-### 150. Strawberry and Mint Frozen Cooler
+### 150. Karnataka Majjige with Curry Leaf Crush
 
-Evening strawberry and mint frozen cooler using strawberries, mint, lemon and ice blended thick. Serving ritual, using frozen berries to reduce dilution, snack pairing alongside. Warn about the easiest mistake to avoid. Set out simple steps for my next attempt.
+Pound curry leaves, ginger and green chilli and whisk into salted buttermilk for Karnataka majjige. Show keeping the green flecks bright, salt balance, and a flask version for a bus journey. Add a tasting checkpoint before serving and the correction for too sour or too sweet.
 
 ### 151. Kiwi and Green Apple Slush
 
@@ -614,13 +612,13 @@ Teach a teenager to make kiwi and green apple slush with kiwi, green apple, mint
 
 Cafe-style peach and basil granita using peach puree and basil syrup frozen and scraped: one-line menu description, infusing basil into syrup before freezing, and consistency tips for every glass. Describe the colour and aroma to expect.
 
-### 153. Hibiscus Berry Slush
+### 153. Coconut Milk Emulsion, No Splitting
 
-Weekend project: hibiscus berry slush from hibiscus tea, berry juice, lime and ice, alcohol-free. Equipment needed, freezing hibiscus tea into cubes for blending, and how leftovers keep overnight. Give a jug quantity alongside single glasses. Format as simple steps to revisit each week.
+Warm coconut milk gently and whisk in kokum extract off the heat so the emulsion holds. Explain acid and temperature limits, reheating rules, and serving sol-style drinks without a greasy cap. Write the one-line menu description a cafe could print under the name.
 
-### 154. Cucumber and Mint Ice Cooler
+### 154. Stall Queue Throughput in Ten Minutes
 
-Teach a teenager to make cucumber and mint ice cooler with cucumber juice frozen into cubes, mint and soda. Safe steps, using cucumber ice cubes instead of plain ice, and a cleanup-friendly method.
+Design a drink stall workflow that serves thirty guests in ten minutes without pre-pouring soda flat. Cover station layout, pre-measured syrups, payment flow, and quality checks during rush. Add equipment alternatives for a small home kitchen with no special tools.
 
 ### 155. Coffee Granita with Milk
 
@@ -630,25 +628,25 @@ Make coffee granita with milk taste grown-up, not sweetened juice, using strong 
 
 Compose mango and coconut ice blend for hot weather from mango, coconut milk, lime and crushed ice. Two-glass and jug quantities, balancing creaminess with lime in frozen drinks, plus the aroma to aim for. Mention equipment alternatives for small kitchens. Lay out a short list that fits my routine.
 
-### 157. Lychee and Rose Slush
+### 157. Nannari Root Decoction Strength
 
-Recipe card please for lychee and rose slush: lychee, rose water, lemon and ice. Include mixing order, keeping lychee flavour clear when frozen, and a less-sweet adjustment to taste first. Add a seasonal ingredient swap.
+Boil nannari roots to a measured strength for sarbath that tastes earthy, not woody. Explain root quantity per litre, lemon timing, and chilling. Give a make-ahead timeline: what waits overnight and what must be last-minute.
 
-### 158. Pomegranate and Mint Granita
+### 158. Hyderabadi Doodh Soda with Rose
 
-House version of pomegranate and mint granita around pomegranate juice, mint syrup and lemon, frozen and scraped. One-sentence flavour goal, balancing pomegranate tannins in granita form, two sweetness variations at the end. Include preparation time and difficulty level. Turn into a short list for use in 10 minutes.
+Stir chilled milk into rose soda over ice for doodh soda, poured so it foams pink. Explain curdling risks with acidic sodas, order of pouring, and why it must be drunk immediately. Include a child-friendly mild glass and an adult version where heat or caffeine differs.
 
-### 159. Tamarind and Date Slush
+### 159. Nata de Coco Handling and Sweetness
 
-Method for tamarind and date slush, please: tamarind, date paste, cumin, mint and ice. Chilling time, blending date paste smooth in a frozen drink, leftover storage limits and refreshing it later. Warn about the easiest mistake to avoid. Give me a short list within one sitting.
+Rinse nata de coco cubes, judge their syrup sweetness and fold them into a pineapple cooler. Explain texture, portion per glass, storage after opening, and labelling coconut. State serving temperature and ice choice, and why they matter for this drink.
 
-### 160. Bel Sherbet Slush
+### 160. Diabetic Guest Choices Without Medical Claims
 
-Restaurant-quality bel sherbet slush at home from bel pulp, cardamom, lemon and crushed ice. Precise quantities, thinning bel pulp enough to blend frozen, plating-style presentation in the glass. Add a make-ahead option where possible. Shape as a short list with each stage brief.
+Offer unsweetened and lightly sweetened options with sugar grams stated, without claiming any drink treats diabetes. Cover sweetener labelling, portion sizes, and staff wording that respects guest choice. Warn about the single easiest mistake and how to rescue the glass if it happens.
 
-### 161. Aam Panna Ice Cubes in Soda
+### 161. Saffron Economy: Blooming Few Strands
 
-Budget aam panna ice cubes in soda from market ingredients: aam panna frozen into cubes, soda and mint. Cost-saving swaps, freezing concentrate cubes for instant coolers, without losing character. Explain scaling for a larger group.
+Bloom a few saffron strands in warm milk to colour a whole batch of badam milk. Explain strand quality, resting time, and honest menu wording about quantity. Flag allergens and caffeine clearly where they apply, in plain menu language.
 
 ### 162. Fruit Juice Ice Cubes for Lemonade
 
@@ -658,9 +656,9 @@ Festive fruit juice ice cubes for lemonade built on mixed fruit juices frozen in
 
 Design layered frozen sunset cooler around mango slush layered with kokum slush and mint as a zero-alcohol refresher. Give millilitre amounts, then explain layering two slushes without mixing before serving. Note cost per glass roughly. Organise into a short list for my household.
 
-### 164. Mint and Lime Ice Gola
+### 164. Andhra Majjiga with Asafoetida Tempering
 
-Put mint and lime ice gola on a dinner menu, alcohol-free, centred on mint syrup, lime, black salt and shaved ice. Presentation notes, making mint syrup bright green without colouring, and a matching food pairing. Note glass size and serving temperature too. Set out a short list for a beginner.
+Temper mustard, curry leaves and asafoetida in a little oil and stir into salted buttermilk for Andhra majjiga. Show cooling the tempering before it splits the buttermilk, and serving it in steel tumblers at lunch. Offer a Jain-friendly adaptation where relevant, without honey, and confirm guest practice.
 
 ### 165. Jain Jaljeera without Onion or Garlic
 
@@ -670,109 +668,109 @@ Quick ten-minute Jain jaljeera without onion or garlic with tamarind, mint, cori
 
 Evening Jain masala chaas using buttermilk, roasted cumin, black salt, mint and coriander. Serving ritual, seasoning chaas without garlic or onion powder, snack pairing alongside. Jain version explicit: exclude onion, garlic and honey throughout. Suggest ice-free serving for elders. Present as brief notes for my next attempt.
 
-### 167. Jain Sol Kadhi Style Cooler
+### 167. Sorbet Drink Brix and Softness
 
-Evening Jain sol kadhi style cooler using kokum, coconut milk, cumin and curry leaves. Serving ritual, tempering in a little oil or serving untempered for stricter practice, snack pairing alongside. Jain-safe preparation: no onion, garlic or honey anywhere. Add presentation tips for photographs.
+Use sugar concentration to keep a mango sorbet drink scoopable rather than icy, tasting at three sweetness levels. Explain fruit ripeness changing the needed sugar and a lower-sugar compromise. Describe colour, aroma and first-sip taste so a beginner knows it worked.
 
 ### 168. Jain Sattu Sharbat
 
 Festive Jain sattu sharbat built on roasted gram flour, lemon, cumin, black salt and water, zero alcohol. Colour and garnish ideas, whisking sattu smooth with no onion garnish, batching for twelve guests. Label Jain-friendly only with onion, garlic and honey fully excluded.
 
-### 169. Jain Neer Mor
+### 169. Fasting-Day Drinks Without Assumptions
 
-Method for Jain neer mor, please: thin buttermilk, curry leaves, mustard, asafoetida and coriander. Chilling time, checking asafoetida and tempering against guest practice, leftover storage limits and refreshing it later. Jain version explicit: exclude onion, garlic and honey throughout. Mention how long leftovers keep refrigerated. Lay out brief notes to revisit each week.
+Plan fasting-day drinks by first asking which ingredients each guest's fast allows, then offering fruit, milk and nut options. Cover labelling, separate preparation, and never assuming one rule fits all. Suggest a snack pairing and the glass size that suits the drink best.
 
-### 170. Jain Cucumber Cooler
+### 170. Amla Season Preservation as Juice Cubes
 
-Budget Jain cucumber cooler from market ingredients: cucumber, mint, lemon, black salt and soda. Cost-saving swaps, salting cucumber lightly and serving immediately, without losing character. Label Jain-friendly only with onion, garlic and honey fully excluded. Include a lower-sweetness version briefly.
+Freeze amla juice in cubes during season for year-round coolers. Cover juicing without bitterness, cube portioning, thawing, and labelling date and strength. Give quantities for two glasses and a twelve-glass batch, with the order of work.
 
 ### 171. Jain Raw Mango Panna
 
 Restaurant-quality Jain raw mango panna at home from raw mango, mint, roasted cumin, black salt and jaggery. Precise quantities, using jaggery instead of honey for sweetness, plating-style presentation in the glass. Jain-safe preparation: no onion, garlic or honey anywhere. Give storage advice for unused base. Turn into brief notes that fits my routine.
 
-### 172. Jain Kokum Sharbat
+### 172. Bangladeshi Borhani Spiced Yoghurt Drink
 
-Teach a teenager to make Jain kokum sharbat with kokum extract, cumin, black salt, mint and water. Safe steps, sweetening with sugar or jaggery, never honey, and a cleanup-friendly method. Jain version explicit: exclude onion, garlic and honey throughout. Include a child-friendly mild version.
+Whisk yoghurt with mint, coriander, green chilli, roasted cumin and black salt into borhani for rich meals. Explain thinning to a pourable consistency, chilling without splitting, and offering a chilli-free glass alongside. Include a lower-sugar version and say what changes in flavour when sugar drops.
 
-### 173. Jain Mint Lemonade
+### 173. Ice Dilution Curve for a 20-Minute Drink
 
-Design Jain mint lemonade around mint, lemon, black salt, roasted cumin and soda as a zero-alcohol refresher. Give millilitre amounts, then explain bruising mint gently for aroma without bitterness before serving. Jain-safe preparation: no onion, garlic or honey anywhere. Add presentation tips for photographs.
+Measure how a drink dilutes over twenty minutes with cubes, crushed ice and one large sphere. Present a simple tasting table and recommend ice per drink style and glass size. Add a cost-per-glass estimate and one cheaper substitution that keeps the character.
 
-### 174. Jain Watermelon Cooler
+### 174. Allergen Matrix for a Drink Counter
 
-Method for Jain watermelon cooler, please: watermelon, mint, lime and a pinch of black salt. Chilling time, serving watermelon drinks fresh, not stored long, leftover storage limits and refreshing it later. Jain-safe preparation: no onion, garlic or honey anywhere. Mention equipment alternatives for small kitchens. Give me brief notes for use in 10 minutes.
+Build a one-page allergen matrix for a mocktail counter covering milk, nuts, soy, sesame, gluten and coconut. Show how staff answer guest questions, where the matrix lives, and updating it when recipes change. Finish with cleanup and leftover use so nothing prepared goes to waste.
 
-### 175. Jain Pineapple Mint Cooler
+### 175. Chikoo Ripeness and Gritty Texture
 
-Quick ten-minute Jain pineapple mint cooler with pineapple, mint, lime and soda. Shortcut preparation, choosing ripe pineapple to limit added sugar, and what not to skip. Jain version explicit: exclude onion, garlic and honey throughout. Add a seasonal ingredient swap. Shape as brief notes within one sitting.
+Ripen chikoo until soft to avoid gritty, latex-like texture in shakes. Cover seed removal, milk pairing, nutmeg restraint, and labelling milk. Note seasonal substitutions when the main ingredient is costly or unavailable.
 
-### 176. Jain Orange and Mint Soda
+### 176. Russian Mors Berry Drink
 
-Evening Jain orange and mint soda using orange juice, mint, lemon and sparkling water. Serving ritual, tearing mint at serving for fragrance, snack pairing alongside. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice. Describe the colour and aroma to expect. Organise into brief notes with each stage brief.
+Crush cranberries or lingonberries, simmer briefly, strain and sweeten lightly for mors with a clean berry tang. Cover extracting colour without cooking away freshness, freezing leftovers as cubes, and a version using frozen Indian berries. Note preparation time, holding limit and how leftovers should be stored or discarded.
 
 ### 177. Jain Rose Sabja Sharbat
 
 Elder-friendly Jain rose sabja sharbat using rose syrup, sabja seeds, lemon and chilled water, gentle and alcohol-free. Mild seasoning, soaking sabja until fully swollen, small-glass serving suggestion. No onion, garlic or honey; keep garnishes separate for Jain guests. Explain serving order among other drinks. Set out brief notes for my household.
 
-### 178. Jain Bel Sherbet
+### 178. Tartaric Note in Grape Soda
 
-Picnic-flask Jain bel sherbet made with bel pulp, cardamom, lemon and chilled water. What mixes at home, what waits until arrival, straining bel pulp completely smooth, safe cooling. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice. Note cost per glass roughly. Format as brief notes for a beginner.
+Add a whisper of tartaric acid to grape soda to mimic fresh grape skin tang. Explain why grape juice tastes flat when sweetened, dosing limits, and a version for children with juice only. Describe presentation in the glass using only ingredients already in the recipe.
 
-### 179. Jain Jamun Cooler
+### 179. Kokum Extract Strength Between Brands
 
-Weekend project: Jain jamun cooler from jamun pulp, mint, lemon, black salt and soda, alcohol-free. Equipment needed, balancing jamun astringency with lemon, and how leftovers keep overnight. Keep it Jain-friendly: no onion, garlic or honey; confirm guest practice. Include preparation time and difficulty level. Present as a practical guide for a beginner.
+Taste two kokum extracts diluted equally and set a house dilution for consistent sharbat. Cover colour versus sourness, storage, and adjusting jaggery per brand. Give storage limits for any base or syrup and signs it should be thrown away.
 
-### 180. Jain Amla Cooler
+### 180. Muskmelon Ripeness for Shakes Without Sugar
 
-Recipe card please for Jain amla cooler: amla juice, mint, cumin, black salt and jaggery syrup. Include mixing order, softening amla sharpness without honey, and a less-sweet adjustment to taste first. Jain-safe preparation: no onion, garlic or honey anywhere. Give a jug quantity alongside single glasses.
+Pick muskmelon that smells fragrant at the stem so shakes need no added sugar. Explain chilling before blending, seed removal, and milk versus water bases. Explain scaling for a family jug without simply multiplying every seasoning.
 
-### 181. Jain Tender Coconut Cooler
+### 181. Chilean Mote con Huesillo
 
-Beginner version of Jain tender coconut cooler, please, using tender coconut water, lime, mint and malai. Plain-language steps, keeping the drink simple for fasting-day guests who accept it, and the mistake most people make here. Label Jain-friendly only with onion, garlic and honey fully excluded.
+Simmer dried peaches in spiced sweetened water, chill, and serve over cooked husked wheat for mote con huesillo. Explain wheat texture, cinnamon balance, and labelling wheat clearly for guests avoiding gluten. Add a tasting checkpoint before serving and the correction for too sour or too sweet.
 
 ### 182. Jain Guava Cooler without Chilli Rim
 
 Turn guava juice, mint, lemon and soda into Jain guava cooler without chilli rim for family lunch. Add a shopping list, offering chilli salt separately for non-Jain guests, and whether to serve now or chill ahead. Jain version explicit: exclude onion, garlic and honey throughout.
 
-### 183. Jain Mango Mint Cooler
+### 183. Citrus Oleo Saccharum from Orange Peel
 
-Evening Jain mango mint cooler using mango pulp, mint, lime and soda. Serving ritual, diluting mango pulp so mint stays noticeable, snack pairing alongside. Label Jain-friendly only with onion, garlic and honey fully excluded. Add ice guidance and a final taste adjustment. Lay out a practical guide for my next attempt.
+Rest orange peels in sugar until fragrant oil syrup forms, then build a soda around the oleo saccharum. Cover peel thickness without pith, resting time, and using the spent peels as garnish. Write the one-line menu description a cafe could print under the name.
 
-### 184. Jain Hibiscus Cooler
+### 184. Cold Brew Coffee Extraction Ratios
 
-Quick ten-minute Jain hibiscus cooler with hibiscus tea, mint, lemon and jaggery syrup. Shortcut preparation, using jaggery syrup instead of honey, and what not to skip. Omit onion, garlic and honey; ask about stricter Jain practice. Suggest ice-free serving for elders. Turn into a practical guide to revisit each week.
+Steep coffee at two ratios overnight and dilute to taste for cold coffee without bitterness. Cover grind size, filtering, caffeine labelling, and storage limits in the fridge. Add equipment alternatives for a small home kitchen with no special tools.
 
 ### 185. Jain Fennel Seed Cooler
 
 Cafe-style Jain fennel seed cooler using fennel water, lemon, mint and a little sugar: one-line menu description, soaking fennel overnight and straining well, and consistency tips for every glass. Omit onion, garlic and honey; ask about stricter Jain practice. Describe texture: fizzy, creamy or clear.
 
-### 186. Jain Coriander Seed Sharbat
+### 186. Phalsa Season Two-Week Menu Plan
 
-House version of Jain coriander seed sharbat around roasted coriander seed infusion, jaggery and lemon. One-sentence flavour goal, toasting seeds for a citrusy, cooling note, two sweetness variations at the end. Jain-safe preparation: no onion, garlic or honey anywhere. Suggest a garnish from ingredients already listed.
+Plan a two-week phalsa menu while the short season lasts: sharbat, soda and frozen cubes. Cover buying ripe berries, seed straining, and freezing pulp for later. Give a make-ahead timeline: what waits overnight and what must be last-minute.
 
-### 187. Jain Buttermilk with Cumin
+### 187. Egyptian Karkade Hibiscus, Served Cold
 
-Put Jain buttermilk with cumin on a dinner menu, alcohol-free, centred on buttermilk, roasted cumin, black salt and coriander. Presentation notes, whisking buttermilk frothy and thin, and a matching food pairing. Jain-safe preparation: no onion, garlic or honey anywhere. Include a child-friendly mild version.
+Steep hibiscus calyces Egyptian style for karkade, sweeten while warm and chill until ruby and tart. Compare hot-brewed depth with cold-brewed brightness in one tasting, and give a no-added-sugar version sharpened with orange peel. Include a child-friendly mild glass and an adult version where heat or caffeine differs.
 
-### 188. Jain Coconut Water and Lime Cooler
+### 188. Strawberry Shrub with Apple Cider Vinegar
 
-Teach a teenager to make Jain coconut water and lime cooler with coconut water, lime, mint and sabja. Safe steps, adding sabja for texture without heaviness, and a cleanup-friendly method. Jain-safe preparation: no onion, garlic or honey anywhere. Note glass size and serving temperature too.
+Macerate strawberries with sugar, add apple cider vinegar and rest the shrub before diluting with soda. Explain vinegar ratio so fruit leads, straining seeds, fridge life, and labelling it clearly as vinegar-based for guests who avoid it. State serving temperature and ice choice, and why they matter for this drink.
 
-### 189. Jain Phalsa Sharbat
+### 189. Cucumber Bitterness from the Ends
 
-Beginner version of Jain phalsa sharbat, please, using phalsa berries, black salt, mint, lemon and soda. Plain-language steps, crushing phalsa and straining seeds, and the mistake most people make here. Jain-safe preparation: no onion, garlic or honey anywhere. Add ice guidance and a final taste adjustment.
+Trim cucumber ends and salt slices briefly to avoid bitterness in cucumber soda. Explain cucurbitacin in plain language, peeling choices, and rescuing a bitter batch. Warn about the single easiest mistake and how to rescue the glass if it happens.
 
-### 190. Jain Tamarind Date Cooler
+### 190. Fig Season Milk Drink, Fresh Versus Dried
 
-Picnic-flask Jain tamarind date cooler made with tamarind, date paste, cumin and mint. What mixes at home, what waits until arrival, using dates as the only sweetener, safe cooling. Jain version explicit: exclude onion, garlic and honey throughout. Add a make-ahead option where possible. Give me a practical guide that fits my routine.
+Compare fresh fig milk with dried-fig milk for flavour, cost and texture. Cover seed crunch, soaking dried figs, labelling milk, and serving size after meals. Flag allergens and caffeine clearly where they apply, in plain menu language.
 
 ### 191. Jain Sugarcane and Lime Cooler
 
 Make Jain sugarcane and lime cooler taste grown-up, not sweetened juice, using fresh sugarcane juice, lime and mint. Balance acid, sweetness and dilution, and cover serving cane juice immediately after pressing. Jain-safe preparation: no onion, garlic or honey anywhere. Describe the colour and aroma to expect. Shape as a practical guide for use in 10 minutes.
 
-### 192. Jain Muskmelon Cooler
+### 192. Indonesian Es Cincau Grass Jelly Drink
 
-Elder-friendly Jain muskmelon cooler using muskmelon, mint, lime and a pinch of salt, gentle and alcohol-free. Mild seasoning, blending melon briefly to keep it light, small-glass serving suggestion. Omit onion, garlic and honey; ask about stricter Jain practice. Suggest a garnish from ingredients already listed. Organise into a practical guide within one sitting.
+Shred black grass jelly into coconut milk sweetened with palm sugar syrup and ice for es cincau. Explain rinsing canned jelly, balancing palm sugar smoke against coconut, and a vegan, dairy-free label that still warns about coconut. Offer a Jain-friendly adaptation where relevant, without honey, and confirm guest practice.
 
 ### 193. Diwali Evening Mocktail Menu
 
@@ -1998,9 +1996,9 @@ Serving dill celery cooler at a street-food stall with twelve glasses means solv
 
 Plan chicory root tea jasmine cooler for a train picnic: building this from leftover fruit and herbs at home, with a humid afternoon. Base: 120 ml chicory root infusion, 1 tsp dried jasmine flowers and 190 ml cold water plus 2 tsp jaggery. Track trimmings, leftovers and ice melt. List tips with quantities.
 
-### 499. Price Per Glass Costing: Chicory Root Tea Marigold Sharbat for Cafe Rush
+### 499. Indonesian Wedang Jahe Ginger Drink
 
-For a cafe lunch rush, tackle costing this drink per glass for a cafe menu using chicory root tea marigold sharbat, with twelve glasses. Base: 120 ml chicory root infusion, 1 tbsp marigold petals and 170 ml coconut water. Define a taste standard with checkpoints. Give a preparation plan; add Jain option, no honey, confirm practice.
+Simmer ginger, palm sugar, lemongrass and pandan into wedang jahe for a warming night drink. Explain bruising ginger for heat, palm sugar depth, and serving it unsweetened for guests who prefer. Describe colour, aroma and first-sip taste so a beginner knows it worked.
 
 ### 500. Clear Versus Cloudy: Jasmine Coriander Seed Tea Sharbat for Sangeet Night
 
@@ -2190,9 +2188,9 @@ Serving nannari tea coriander seed refresher at a picnic hamper with a humid aft
 
 Plan lavender nettle leaf tea sharbat for a school fete stall: writing a staff training card for consistent making, with limited counter space. Base: 130 ml nettle leaf infusion, 1/2 tsp lavender buds and 180 ml chilled water plus a few stevia drops. Map minute-by-minute timing from prep start to final pour. List tips with quantities.
 
-### 547. Jain Menu Section: Nettle Leaf Tea Rose Petals Sharbat for Market Tasting
+### 547. Salt Suppressing Bitterness in Grapefruit Soda
 
-For a market tasting counter, tackle listing this in a Jain section of the menu accurately using nettle leaf tea rose petals sharbat, with limited counter space. Base: 120 ml nettle leaf infusion, 1 tbsp dried rose petals, 190 ml cold water. Specify glass, fill level and garnish. Give a preparation plan.
+Taste grapefruit soda with and without a pinch of salt to show bitterness suppression. Give salt dose per glass, rim versus in-drink choices, and a no-added-salt version. Suggest a snack pairing and the glass size that suits the drink best.
 
 ### 548. Pairing With Spicy Noodles: Dry Ginger Oat Sharbat for Breakfast Buffet
 
@@ -2202,9 +2200,9 @@ At a hotel breakfast buffet (limited counter space), solve pairing this with chi
 
 Design tarragon oolong tea sharbat for a book club meeting: rescuing a batch that is cloyingly sweet, given just two glasses. Base: 140 ml oolong tea infusion, 1 tsp chopped tarragon and 170 ml coconut water plus 1 tsp palm sugar. Define a taste standard, checkpoint spoon routine and correction doses for flavour drift. Give step-by-step notes.
 
-### 550. Late Night Wind Down: Orange with Dill Cooler for Family Lunch
+### 550. Waste Audit: Peels, Pulp and Ice Melt
 
-With overripe fruit to use up at a family lunch after a temple visit, work out serving a late-night alcohol-free drink that feels like a nightcap ritual for orange with dill cooler. Base: 110 ml orange juice, 1 tsp chopped dill fronds and 190 ml cold water. Map minute-by-minute timing from prep start. Present as a checklist.
+Audit one day of drink-stall waste: peels, pulp, seeds and ice melt. Turn suitable trimmings into shrubs or garnish safely, compost the rest, and track savings. Give quantities for two glasses and a twelve-glass batch, with the order of work.
 
 ### 551. Combo Meal Design: Papaya with Makrut Lime Leaf Sharbat for Market Tasting
 
@@ -2238,9 +2236,9 @@ Serving almond gum quince refresher at a train picnic with a humid afternoon mea
 
 Plan quince with elderflower sharbat for a family lunch after a temple visit: making this with no blender, only a knife, sieve and whisk, with overripe fruit to use up. Base: 110 g cooked quince pulp, 1 tbsp dried elderflowers and 170 ml coconut water. Track trimmings, leftovers and ice melt. Present as a checklist.
 
-### 559. Jain Guest Adaptation: Long Pepper Rambutan Cooler for Elders Birthday
+### 559. Thai Nam Bai Toei Pandan Drink
 
-For a birthday with elders present, tackle adapting this for Jain guests with no honey, onion or garlic using long pepper rambutan cooler, with a humid afternoon. Base: 140 g peeled rambutan flesh, 1/4 tsp ground long pepper and 180 ml chilled water. Provide two fallback swaps for shortages. Give a recipe with timings.
+Boil pandan leaves in water until the kitchen smells grassy and sweet, strain, sweeten barely and serve over ice as nam bai toei. Cover leaf quantity per litre, avoiding a boiled-vegetable taste, and pairing it with spicy Thai salads. Include a lower-sugar version and say what changes in flavour when sugar drops.
 
 ### 560. Colour Contrast Serve: Coriander Seed Raspberry Leaf Tea Sharbat for Hostel Room
 
@@ -2274,9 +2272,9 @@ At an apartment society meet (15 minutes prep), solve removing seeds and stones 
 
 Design shiso tea sabja seeds sharbat for an apartment society meet: making this safe for a nut-allergic guest at a shared table, given 15 minutes prep. Base: 120 ml shiso leaf infusion, 1 tsp soaked sabja seeds and 180 ml chilled water. Cost each glass, identify the priciest element and protect quality. Give a recipe with timings.
 
-### 568. Foam Texture Life: Soursop with Almond Gum Refresher for Book Club
+### 568. Nepali Sarbat with Timur Pepper
 
-With just two glasses at a book club meeting, work out keeping foam texture alive until the last sip for soursop with almond gum refresher. Base: 130 g soursop pulp, 1 tsp soaked almond gum and 170 ml coconut water. Give single-glass and twelve-glass quantities side by side, with non-linear spice corrections. Write a recipe card.
+Season lemon sharbat with a whisper of timur pepper for its citrusy tingle, Nepali style. Explain dosing timur so it tingles without numbing, pairing with momos, and warning guests about the sensation. Add a cost-per-glass estimate and one cheaper substitution that keeps the character.
 
 ### 569. Mouthfeel For Elders: Asafoetida Spinach Sharbat for Street Stall
 
@@ -2302,9 +2300,9 @@ Design sweet lime lavender sharbat for a hotel breakfast buffet: presenting this
 
 With advance prep the night before at a farmhouse brunch, work out holding this at room temperature during an event safely for star anise tamarillo sharbat. Base: 100 g blanched tamarillo pulp, 1 whole star anise and 180 ml chilled water plus 1 tsp coconut sugar. Give single-glass and twelve-glass quantities together. Present as a checklist.
 
-### 575. Large Pot Batch Kit: Tamarind with Dry Ginger Cooler for Street Stall
+### 575. Mint Extraction at Three Temperatures
 
-Serving tamarind with dry ginger cooler at a street-food stall with limited counter space means solving scaling this in a large pot without scorching or uneven spice. Base: 30 ml tamarind extract with 1/2 tsp dry ginger powder, combined with 190 ml cold water. Set hygiene checkpoints for hands, ice and garnish. Give a recipe with timings.
+Steep mint in cold, warm and hot water and taste which extraction suits lemonade, tea and sharbat. Explain menthol harshness, leaf quantity, and storing mint syrup without browning. Finish with cleanup and leftover use so nothing prepared goes to waste.
 
 ### 576. Ice Cost Planning: Tender Coconut Coriander Leaf Sharbat for Cooking Class
 
@@ -2350,9 +2348,9 @@ Design yellow bell pepper mustard tempering refresher for an office pantry break
 
 With twelve glasses at an office farewell, work out how water taste and hardness change this drink for yerba mate grapefruit peel refresher. Base: 100 ml yerba mate infusion, 1 strip of grapefruit peel and 180 ml chilled water. Compare filtered, boiled-cooled and soda water, and adjust acid. List tips with quantities.
 
-### 587. Allergen Menu Footnotes: Yuzu with Marigold Refresher for Wedding Welcome
+### 587. Naming Drinks Without Spirit Mimicry
 
-Serving yuzu with marigold refresher at a wedding welcome counter with small 150 ml glasses means solving writing allergen footnotes for this drink. Base: 15 ml yuzu juice, 1 tbsp marigold petals, 170 ml coconut water. Cost each glass, identify the priciest element and protect quality without shrinking the serve. Give a preparation plan.
+Name alcohol-free drinks by flavour and place instead of copying cocktail names for children. Give ten naming patterns, menu descriptions that sound adult, and words to avoid. Note seasonal substitutions when the main ingredient is costly or unavailable.
 
 ### 588. Arrival After Travel: Roasted Cumin Yuzu Cooler for Society Meet
 
@@ -2366,9 +2364,9 @@ For a Christmas lunch, tackle fixing a thin, watery texture using acai pistachio
 
 At a farmhouse brunch (advance prep the night before), solve carrying this to a picnic and serving it outdoors hours later for this drink. Base: 150 g acerola cherry pulp, 1 tsp cocoa powder and 170 ml oat milk. Cost each glass fully. Layer acid over the cold base; serve at once, do not blend. Present as a checklist.
 
-### 591. Takeaway Menu Listing: Almond Poppy Seeds Milk Cooler for Sports Day
+### 591. Mexican Horchata de Arroz with Cinnamon
 
-Design almond poppy seeds milk cooler for a sports-day cooler station: listing this for takeaway and delivery apps, given small 150 ml glasses. Base: 180 ml soaked almond milk, 1 tsp soaked poppy seeds and 90 ml chilled water. Write guest-facing wording for ingredients, sweetness and allergens, plus a short offer script. Give a recipe with timings.
+Soak long-grain rice and a cinnamon stick, blend, strain through cloth and sweeten lightly for horchata de arroz. Cover gritty sediment, how fine to grind, serving over plenty of ice, and a dairy-free version that still tastes creamy without condensed milk. Note preparation time, holding limit and how leftovers should be stored or discarded.
 
 ### 592. Price Per Glass Costing: Almond with Rose Water Milk Cooler for Sports Day
 
@@ -2474,17 +2472,17 @@ With a possible power cut at a Diwali open house, work out serving warm and cold
 
 Serving custard apple with sesame seeds smoothie at a farmhouse brunch with a possible power cut means solving serving this with a fresh fruit platter. Base: 150 g custard apple pulp, 1 tsp toasted sesame seeds and 180 ml coconut milk. Write guest-facing wording for ingredients, sweetness and allergens. Give an outline with timings.
 
-### 618. Pulp Level Choice: Date Cardamom Shake for Dinner Party
+### 618. Chettinad Panakam with Sukku and Jaggery
 
-Plan date cardamom shake for a home dinner party: choosing pulp level for flavour, fibre and clarity, with a possible power cut. Base: 130 g soaked seedless dates, 1/4 tsp ground cardamom and 180 ml coconut milk. Give single-glass and twelve-glass quantities side by side, with non-linear spice corrections. List tips with quantities.
+Dissolve jaggery with dry ginger, cardamom and lemon Chettinad style, strain and serve panakam cool. Explain sukku heat versus fresh ginger, festival batching in earthen pots, and sweetness for elders. Describe presentation in the glass using only ingredients already in the recipe.
 
 ### 619. Free Sample Economics: Date with Rose Water Cream Blend for School Fete
 
 For a school fete stall, tackle offering free tasters that convert to sales without loss using date with rose water cream blend, with limited counter space. Base: 150 g soaked seedless dates, 1/2 tsp rose water, 180 ml pasteurised milk. Define a taste standard with checkpoints. Give a preparation plan.
 
-### 620. Large Pot Batch Kit: Rose Water Dragon Fruit Cream Blend for Sangeet Night
+### 620. Curd Splitting When Fruit Is Acidic
 
-At a wedding sangeet night (advance prep the night before), solve scaling this in a large pot without scorching or uneven spice for rose water dragon fruit cream blend. Base: 160 g magenta dragon fruit flesh, 1/2 tsp rose water and 180 ml coconut milk. Define a taste standard, checkpoint spoon routine. Write a serving guide.
+Fold acidic fruit into curd drinks at the last moment to stop splitting and bitterness. Cover pineapple and kiwi enzyme issues, chilling order, and rescuing a slightly split lassi. Give storage limits for any base or syrup and signs it should be thrown away.
 
 ### 621. No Ice Available: Durian Melon Seeds Cream Blend for Office Pantry
 
@@ -2494,9 +2492,9 @@ Design durian melon seeds cream blend for an office pantry break: serving this c
 
 With small 150 ml glasses at a cooking class, work out finishing service during a power cut with no fridge or blender for durian palm sugar cream blend. Base: 120 g durian pulp with 2 tsp palm sugar, plus 170 ml oat milk. Split work into night-before, morning and last-minute stages. Present as a checklist.
 
-### 623. Allergen Menu Footnotes: Pandan Feijoa Cream Blend for Street Stall
+### 623. Batch Scaling When Spice Does Not Scale
 
-Serving pandan feijoa cream blend at a street-food stall with no fridge for two hours means solving writing allergen footnotes for this drink. Base: 150 g scooped feijoa flesh, 1 knotted pandan leaf, 170 ml almond milk. Define a taste standard, checkpoint spoon routine and correction doses for flavour drift. Give a recipe with timings.
+Scale a jaljeera batch from two glasses to fifty and show why chilli, salt and acid need non-linear correction. Give a taste-check ladder and rescue doses for over-seasoned batches. Explain scaling for a family jug without simply multiplying every seasoning.
 
 ### 624. Cold Infusion Timing: Fig with Sage Milk Cooler for Family Lunch
 
@@ -2578,9 +2576,9 @@ Plan mangosteen coconut flakes cream blend for a market tasting counter: serving
 
 For an office pantry break, tackle making a concentrate that dilutes to order all week using cinnamon matcha shake, with about 60 rupees a glass. Base: 90 ml whisked matcha, 1/2 tsp ground cinnamon and 170 ml soy milk. Specify glass, fill level and garnish. Label caffeine clearly; offer a caffeine-free glass too. Give a preparation plan.
 
-### 644. Takeaway Cup Presentation: Melon Seed Pistachio Dust Shake for Street Stall
+### 644. Fennel Seed Cold Infusion Overnight
 
-At a street-food stall (limited counter space), solve presenting this in a takeaway cup that still looks branded for melon seed pistachio dust shake. Base: 160 ml melon seed milk, 1 tsp ground pistachio and 90 ml chilled water. Give single-glass and twelve-glass quantities side by side, with non-linear spice corrections. Write a serving guide.
+Cold-infuse fennel seeds overnight for a sweet, clear cooler without boiling. Cover seed crushing, straining, pairing with rose, and serving after meals. Offer a Jain-friendly adaptation where relevant, without honey, and confirm guest practice.
 
 ### 645. Packaging Cost Choices: Melon Seed Saffron Shake for Cafe Rush
 
@@ -2610,9 +2608,9 @@ At a street-food stall (limited counter space), solve deciding whether a stored 
 
 Design orange with cardamom smoothie for a wedding welcome counter: pairing this with delicate rice rolls and pickled ginger, given small 150 ml glasses. Base: 160 ml orange juice with 1/4 tsp ground cardamom, combined with 170 ml oat milk. Set hygiene checkpoints for hands, ice, garnish and holding time. Give a preparation plan.
 
-### 652. Fruit Ripeness Adaptation: Pandan Tea Jaggery Cream Blend for Cooking Class
+### 652. Bengali Lebu Sharbat with Gondhoraj Lime
 
-With small 150 ml glasses at a cooking class, work out adapting when fruit is tarter or sweeter than expected for pandan tea jaggery cream blend. Base: 140 ml pandan leaf infusion, 2 tsp grated jaggery and 170 ml oat milk. Track trimmings, leftovers and ice melt, assigning each a safe reuse. Write a serving guide.
+Use fragrant gondhoraj lime juice, sugar, salt and chilled water for Bengali lebu sharbat. Cover squeezing without bitter pith, why the zest aroma matters more than sourness, and a soda version for guests. Write the one-line menu description a cafe could print under the name.
 
 ### 653. No Added Salt Version: Papaya Mace Cream Blend for Cooking Class
 
@@ -2622,9 +2620,9 @@ Serving papaya mace cream blend at a cooking class with small 150 ml glasses mea
 
 Plan this drink for a train picnic: checking whether ground spices are fresh enough for this drink, with a humid afternoon. Base: 160 g passion fruit pulp, a pinch of ground mace and 170 ml oat milk. Give single-glass and twelve-glass quantities together. Layer acid over the cold base; serve at once, do not blend. Present as a checklist.
 
-### 655. Foam Texture Life: Peanut with Garam Masala Cream Blend for Market Tasting
+### 655. Chia Gel Ratios for Drinkable Texture
 
-For a market tasting counter, tackle keeping foam texture alive until the last sip using peanut with garam masala cream blend, with one flask to carry. Base: 200 ml roasted peanut milk, 1/4 tsp garam masala and 100 ml cold water, 4 ice cubes. Give single-glass and twelve-glass quantities together. Give a recipe with timings.
+Soak chia at three ratios and pick the one that suspends in juice without turning gluey. Cover clump prevention, resting time, and warning guests to sip slowly with the gel texture. Add equipment alternatives for a small home kitchen with no special tools.
 
 ### 656. Herb Substitute Sourcing: Pistachio Dust Peanut Cream Blend for Street Stall
 
@@ -2694,9 +2692,9 @@ Serving raspberry date syrup cream blend at a hotel breakfast buffet with about 
 
 Plan garam masala raw banana cream blend for a street-food stall: deciding how long the mixed drink should rest before serving, with limited counter space. Base: 160 g cooked raw banana pulp with 1/4 tsp garam masala, finished with 170 ml soy milk. Split work into night-before, morning and last-minute stages. Write a recipe card.
 
-### 673. Home Party Budget: Sesame Seeds Raw Banana Smoothie for Cooking Class
+### 673. Sports-Day Electrolyte Drink, Homemade
 
-For a cooking class, tackle serving twenty guests on a fixed drinks budget using sesame seeds raw banana smoothie, with about 60 rupees a glass. Base: 150 g cooked raw banana pulp, 1 tsp toasted sesame seeds and 170 ml oat milk. Define a taste standard, checkpoint spoon routine and correction doses. Give an outline with timings.
+Mix water, citrus, salt and a little sugar into a homemade sports-day drink and explain its limits honestly. Cover serving temperature, hygiene at outdoor stations, and when plain water is the right answer. Give a make-ahead timeline: what waits overnight and what must be last-minute.
 
 ### 674. Storage Before Use: Red Grape with Cashew Cream Smoothie for Farmhouse Brunch
 
@@ -2726,9 +2724,9 @@ For a hostel common room, tackle planning quantities and prep order for one hund
 
 At a children's party (a self-serve dispenser), solve washing garnish and fruit skins before they touch the drink for poppy seeds salak shake. Base: 130 g peeled salak flesh, 1 tsp soaked poppy seeds and 170 ml oat milk. Cost each glass, identify the priciest element and protect quality without shrinking the serve. Write a recipe card.
 
-### 681. Late Night Wind Down: Turmeric Salak Shake for Wedding Welcome
+### 681. Rose Petal Versus Rose Water Dosing
 
-Design turmeric salak shake for a wedding welcome counter: serving a late-night alcohol-free drink that feels like a nightcap ritual, given yesterday's leftover base. Base: 160 g peeled salak flesh, 1/4 tsp turmeric powder and 170 ml almond milk. Cost each glass, identify the priciest element and protect quality. Give an outline with timings.
+Compare fresh rose petals, dried petals and rose water in the same sharbat base. Cover soapy overdosing, colour, sourcing food-grade petals, and storage. Include a lower-sugar version and say what changes in flavour when sugar drops.
 
 ### 682. Energy Cost Choices: Sapota with Kewda Water Smoothie for Cooking Class
 
@@ -2754,9 +2752,9 @@ At a wedding welcome counter (twelve glasses), solve writing a one-line menu des
 
 Design coffee strawberry shake for an office pantry break: removing a bitter aftertaste from peel, seeds or over-steeping, given about 60 rupees a glass. Base: 150 g hulled strawberries, 30 ml strong cold coffee, 170 ml oat milk. Write guest-facing wording for ingredients and allergens. Label caffeine clearly; offer a caffeine-free glass too. Give a recipe with timings.
 
-### 688. Pregnancy Guest Caution: Almond Slivers Sunflower Seed Shake for Wedding Welcome
+### 688. Kashmiri Kahwa Served Iced
 
-With yesterday's leftover base at a wedding welcome counter, work out serving a pregnant guest with appropriate caution for almond slivers sunflower seed shake. Base: 160 ml sunflower seed milk, 1 tbsp almond slivers and 100 ml cold water, 4 ice cubes. Track trimmings, leftovers and ice melt, assigning each a safe reuse. Write a recipe card.
+Brew green tea with cinnamon, cardamom and saffron, chill it and pour over ice with slivered almonds as iced kahwa. Cover avoiding bitter over-steeping, saffron economy, and labelling caffeine and almond. State serving temperature and ice choice, and why they matter for this drink.
 
 ### 689. Foam Collapse Fix: Sunflower Seed Garam Masala Cream Blend for Cooking Class
 
@@ -2770,9 +2768,9 @@ Plan cardamom sweet corn smoothie for a children's party: softening acidity for 
 
 For a farmhouse brunch, tackle using ice shapes and frozen garnish as the decoration using sweet potato sesame seeds smoothie, with advance prep the night before. Base: 120 g cooked sweet potato puree, 1 tsp toasted sesame seeds and 170 ml soy milk. Set hygiene checkpoints for hands. Give a preparation plan.
 
-### 692. Overpowering Herb Fix: Tamarillo Kewda Water Milk Cooler for Market Tasting
+### 692. Aquafaba Foam on a Sour Cooler
 
-At a market tasting counter (one flask to carry), solve toning down an herb that took over the glass for tamarillo kewda water milk cooler. Base: 120 g blanched tamarillo pulp, 1/2 tsp kewda water and 170 ml oat milk. Split work into night-before, morning and last-minute stages, with storage for each part. Write a serving guide.
+Shake chickpea aquafaba into a stable foam cap for a tamarind sour cooler. Cover odour control, foam life, labelling legume allergy concerns, and a foam-free version for sceptical guests. Warn about the single easiest mistake and how to rescue the glass if it happens.
 
 ### 693. Pairing With Street Chaat: Tamarillo with Palm Sugar Cream Blend for Sangeet Night
 
@@ -2794,9 +2792,9 @@ Plan nutmeg walnut cream blend for a book club meeting: shrinking a party batch 
 
 For a sports-day cooler station, tackle working backwards from serving time to a prep start time using sage water chestnut shake, with no garnish shopping. Base: 120 g water chestnut pulp, 3 sage leaves, 170 ml oat milk. Write guest-facing wording for ingredients, sweetness and allergens, plus a short offer script. Give an outline with timings.
 
-### 698. Jain Menu Section: Water Chestnut with Sesame Seeds Milk Cooler for Cooking Class
+### 698. Children's Portions and Dilution Standards
 
-At a cooking class (frozen fruit instead of fresh), solve listing this in a Jain section of the menu accurately for water chestnut with sesame seeds milk cooler. Base: 140 g water chestnut pulp with 1 tsp toasted sesame seeds, finished with 170 ml oat milk. Write guest-facing wording for ingredients and allergens. List tips with quantities.
+Set 120 ml children's portions with diluted sweetness and no caffeine, chilli or spirit-like flavours. Explain straw and cup choices, allergy checks with parents, and pricing the smaller glass fairly. Flag allergens and caffeine clearly where they apply, in plain menu language.
 
 ### 699. Syrup From Scratch: Amla Black Salt Curd Cooler for Society Meet
 
@@ -2830,9 +2828,9 @@ Design banana chaat masala lassi for a birthday with elders present: scaling a s
 
 With one blender jar at a book club meeting, work out keeping ice safe from freezer to glass for beetroot with asafoetida chaas. Base: 90 ml cooked beetroot juice, a tiny pinch of asafoetida and 170 g curd, 80 ml cold water. Define a taste standard, checkpoint spoon routine and correction doses. List tips with quantities.
 
-### 707. Silky Strained Texture: Sorrel Black Grape Lassi for Office Farewell
+### 707. Tamarind Block Versus Paste in Batching
 
-Serving sorrel black grape lassi at an office farewell with no fridge for two hours means solving achieving a silky texture from fibrous fruit. Base: 120 ml black grape juice, 4 shredded sorrel leaves and 170 g curd, 80 ml cold water. Specify glass, fill level, garnish placement and the sentence used. Give a preparation plan.
+Compare tamarind block extract with ready paste for a fifty-glass jaljeera batch. Cover cost, consistency, added salt in pastes, and taste correction. Note preparation time, holding limit and how leftovers should be stored or discarded.
 
 ### 708. Ice Quantity Planning: Blackberry with Tarragon Lassi for Workshop Break
 
@@ -2890,13 +2888,13 @@ Plan coconut flesh celery salt curd cooler for a home dinner party: deciding how
 
 For a sports-day cooler station, tackle carrying this in bottles without leaks, fizz loss or flavour fade using cucumber red chilli chaas, with no garnish shopping. Base: 90 ml cucumber juice, a pinch of red chilli flakes and 180 g curd, 70 ml chilled water. Set hygiene checkpoints for hands, ice and garnish. Give an outline with timings.
 
-### 722. Foam Texture Life: Curry Leaf Lime Juice Curd Cooler for School Fete
+### 722. Kerala Kulukki Sarbath, Shaken Lemon
 
-At a school fete stall (a self-serve dispenser), solve keeping foam texture alive until the last sip for this drink. Base: 130 ml curry leaf infusion, 15 ml lime juice and 180 g curd, 70 ml chilled water. Give single-glass and twelve-glass quantities together. Layer acid over the cold base; serve at once, do not blend. List tips.
+Shake lemon juice, sugar syrup, sabja seeds and a slit green chilli hard with ice for Kerala kulukki sarbath. Cover the shaking order, chilli heat control, and serving it frothy before the seeds settle. Describe colour, aroma and first-sip taste so a beginner knows it worked.
 
-### 723. Festive Table Presentation: Fennel Bulb Dill Curd Cooler for Dinner Party
+### 723. Clear Ice by Directional Freezing, Tested
 
-Design fennel bulb dill curd cooler for a home dinner party: presenting this for a festive table with flowers and brassware, given a possible power cut. Base: 100 ml fennel bulb juice, 1 tsp chopped dill fronds and 170 g curd, 80 ml cold water. Define a taste standard, checkpoint spoon routine. Give a preparation plan.
+Freeze water directionally in an insulated box, cut clear blocks and compare melt and looks against tray ice. Cover knife safety, storage without freezer odours, and when clarity is worth the effort. Suggest a snack pairing and the glass size that suits the drink best.
 
 ### 724. Strainer Substitutes: Fig with Pink Salt Curd Cooler for Cafe Rush
 
@@ -2918,13 +2916,13 @@ For a farmhouse brunch, tackle removing seeds, skins and fibre without losing th
 
 At a cooking class (small 150 ml glasses), solve displaying this in a clear dispenser that invites guests for green grape with tarragon lassi. Base: 130 ml green grape juice, 1 tsp chopped tarragon and 180 g curd, 70 ml chilled water. Track trimmings, leftovers and ice melt, assigning each a safe reuse. Write a recipe card.
 
-### 729. Creamy Without Heaviness: Kokum Extract Guava Lassi for Book Club
+### 729. Caffeine Labelling That Guests Actually Read
 
-Design this drink for a book club meeting: making a creamy texture that does not feel heavy, given one blender jar. Base: 120 g ripe guava pulp, 20 ml kokum extract and 170 g curd, 80 ml cold water. Provide two fallback swaps for shortages. Layer acid over the cold base; serve at once, do not blend. Give an outline.
+Write menu labels for coffee, tea, matcha and cacao drinks stating caffeine plainly without medical claims. Include a decaf alternative for each, evening service guidance, and staff wording for children. Give quantities for two glasses and a twelve-glass batch, with the order of work.
 
-### 730. Fruit Ripeness Adaptation: Jackfruit Sesame Seeds Lassi for Office Farewell
+### 730. Custard Apple Seed Safety in Shakes
 
-With no fridge for two hours at an office farewell, work out adapting when fruit is tarter or sweeter than expected for jackfruit sesame seeds lassi. Base: 110 g ripe jackfruit pulp, 1 tsp toasted sesame seeds and 180 g curd, 70 ml chilled water. Define a taste standard, checkpoint spoon routine. List tips with quantities.
+Scoop custard apple pulp seed by seed for shakes, never blending seeds in. Explain pulp yield, chilling, milk alternatives, and serving immediately. Add a tasting checkpoint before serving and the correction for too sour or too sweet.
 
 ### 731. Imported Ingredient Swap: Jamun with Rosemary Lassi for Kids Party
 
@@ -2982,25 +2980,25 @@ Serving smoked salt nectarine curd cooler at a picnic hamper with minimal washin
 
 Plan orange pink salt curd cooler for a hotel breakfast buffet: ranking substitutes from cheapest to closest in flavour, with guests arriving in waves. Base: 90 ml orange juice, 1/4 tsp pink salt and 170 g curd, 80 ml cold water. Give single-glass and twelve-glass quantities side by side, with non-linear spice corrections. Write a recipe card.
 
-### 745. Ice Crusher Alternatives: Papaya with Green Chilli Curd Cooler for Terrace Gathering
+### 745. Ukrainian Uzvar Dried Fruit Compote
 
-For a summer terrace gathering, tackle getting crushed-ice texture without an ice crusher using papaya with green chilli curd cooler, with a strict serve-by time. Base: 90 g ripe papaya flesh, 1 slit green chilli and 170 g curd, 80 ml cold water. Set hygiene checkpoints for hands, ice and garnish. Give an outline with timings.
+Simmer dried apples, pears, prunes and raisins into uzvar, cool it and serve the fruit in the glass. Explain soaking times for hard dried fruit, spice restraint, and presenting it as a winter drink without added sugar. Add a cost-per-glass estimate and one cheaper substitution that keeps the character.
 
 ### 746. Colour Contrast Serve: Thai Basil Passion Fruit Curd Cooler for Hostel Room
 
 At a hostel common room (no fridge for two hours), solve using colour contrast between drink, garnish and glass for this drink. Base: 90 g passion fruit pulp, 5 thai basil leaves and 170 g curd, 80 ml cold water. Define a taste standard with checkpoints. Layer acid over the cold base; serve at once, do not blend. List tips.
 
-### 747. Iced But Not Numbing: Peach with Pink Salt Curd Cooler for Sports Day
+### 747. Carbonation Levels for Delicate Floral Drinks
 
-Design peach with pink salt curd cooler for a sports-day cooler station: serving iced without numbing the palate, given no garnish shopping. Base: 100 g ripe peach flesh, 1/4 tsp pink salt and 180 g curd, 70 ml chilled water. Cost each glass, identify the priciest element and protect quality. Give a preparation plan.
+Test gentle versus aggressive carbonation in a rose soda and describe how bubble size changes floral aroma. Cover chilling before carbonating, pouring technique, and choosing still service for elders. Finish with cleanup and leftover use so nothing prepared goes to waste.
 
 ### 748. Sixty Rupee Glass: Rosemary Pear Lassi for Wedding Welcome
 
 With twelve glasses at a wedding welcome counter, work out making this for about sixty rupees a glass at home for rosemary pear lassi. Base: 110 g ripe pear flesh, 1 short rosemary sprig and 180 g curd, 70 ml chilled water. Set hygiene checkpoints for hands, ice, garnish and holding time. Write a serving guide.
 
-### 749. Large Pot Batch Kit: Pineapple with Thyme Curd Cooler for Sangeet Night
+### 749. Jaggery Sediment Straining for Clear Sharbat
 
-Serving this drink at a wedding sangeet night, scaling it in one large pot batch. Base: 120 g ripe pineapple chunks, 4 thyme sprigs and 170 g curd, 80 ml cold water. Set hygiene checkpoints for hands. Fold fruit in last; serve at once before bitterness develops. Give step-by-step notes; add Jain option, no honey, confirm practice.
+Melt jaggery, rest and strain its sediment so sharbat stays clear without losing flavour. Explain cloth versus sieve, reheating limits, and using sediment in cooking instead of wasting it. Note seasonal substitutions when the main ingredient is costly or unavailable.
 
 ### 750. Clear Versus Cloudy: Plum Jaggery Lassi for Office Pantry
 
@@ -3034,9 +3032,9 @@ Plan raw mango tarragon lassi for a book club meeting: removing refined sugar wi
 
 For a monsoon balcony evening, tackle making a concentrate that dilutes to order all week using red bell pepper with green chilli chaas, with limited counter space. Base: 130 ml red pepper juice, 1 slit green chilli, 170 g curd, 80 ml cold water. Cost each glass, identify the priciest element and protect quality. Give step-by-step notes.
 
-### 758. Clear Versus Cloudy: Spinach Coriander Leaf Curd Cooler for Monsoon Balcony
+### 758. Guava Ripeness Stages for Different Drinks
 
-At a monsoon balcony evening (one flask to carry), solve choosing a clear strained serve or a cloudy pulp-rich serve on purpose for spinach coriander leaf curd cooler. Base: 120 ml blanched spinach juice, 2 tbsp chopped coriander leaves and 170 g curd, 80 ml cold water. Give single-glass and twelve-glass quantities together. Present as a checklist.
+Use firm guava for sharp coolers, ripe guava for shakes and overripe guava for syrup. Cover seed straining, pink versus white guava colour, and storage. Include a child-friendly mild glass and an adult version where heat or caffeine differs.
 
 ### 759. Gluten Free Check: Strawberry Orange Peel Lassi for Sports Day
 
@@ -3046,21 +3044,21 @@ Design strawberry orange peel lassi for a sports-day cooler station: checking ev
 
 With a self-serve dispenser at a children's party, work out building a stable frothy top on an alcohol-free drink for long pepper sweet corn curd cooler. Base: 110 ml cooked sweet corn milk, 1/4 tsp ground long pepper and 170 g curd, 80 ml cold water. Cost each glass, identify the priciest element. Write a recipe card.
 
-### 761. Spice Free Mild Version: Dill Sweet Lime Lassi for Cafe Rush
+### 761. Spanish Horchata de Chufa
 
-Serving this drink at a cafe lunch rush, offering a spice-free mild version. Base: 130 ml sweet lime juice, 1 tsp chopped dill fronds and 170 g curd, 80 ml cold water. Set hygiene checkpoints for hands. Layer acid over the cold base; serve at once, do not blend. Give an outline; add Jain option, no honey, confirm practice.
+Soak tiger nuts, blend with water, sugar and lemon zest, then strain hard for horchata de chufa. Cover squeezing the pulp dry, sediment settling, and how it differs in flavour and allergens from rice horchata. Describe presentation in the glass using only ingredients already in the recipe.
 
-### 762. Foam Texture Life: Sweet Potato with Ajwain Curd Cooler for Book Club
+### 762. Lemon Oleo for a Whole Lemonade Batch
 
-Plan sweet potato with ajwain curd cooler for a book club meeting: keeping foam texture alive until the last sip, with one blender jar. Base: 120 g cooked sweet potato puree, 1/4 tsp ajwain seeds and 170 g curd, 80 ml cold water. Write guest-facing wording for ingredients, sweetness and allergens. List tips with quantities.
+Make lemon oleo saccharum first, then add juice and water so a lemonade batch tastes of peel as well as juice. Give peel-to-sugar ratios, storage, and adjusting sweetness after the oleo melts. Give storage limits for any base or syrup and signs it should be thrown away.
 
 ### 763. Ice Cost Planning: Tamarind with Long Pepper Lassi for Cooking Class
 
 For a cooking class, tackle planning ice purchase so cost and quality both hold using this drink. Base: 30 ml tamarind extract, 1/4 tsp ground long pepper and 170 g curd, 80 ml cold water. Map minute-by-minute timing from prep start. Layer acid over the cold base; serve at once, do not blend. Give a preparation plan.
 
-### 764. Creamy Without Heaviness: Tender Coconut Celery Salt Curd Cooler for Christmas Lunch
+### 764. Hibiscus Tannin and Mouth Dryness
 
-At a Christmas lunch (guests arriving in waves), solve making a creamy texture that does not feel heavy for tender coconut celery salt curd cooler. Base: 130 ml tender coconut water, 1/4 tsp celery salt, 170 g curd, 80 ml cold water. Specify glass, fill level, garnish placement and the sentence used. Write a serving guide.
+Balance hibiscus tannin dryness with fruit pulp and a pinch of salt in a berry cooler. Explain steeping time, sweetener choice, and serving it with rich snacks. Explain scaling for a family jug without simply multiplying every seasoning.
 
 ### 765. Aroma First Sip: Tomato Raw Mango Powder Chaas for Wedding Welcome
 
@@ -3086,9 +3084,9 @@ For a children's party, tackle serving this in earthen cups for a rustic theme u
 
 At a cafe lunch rush, guests arriving in waves, solve brewing ajwain black pepper iced tea that stays clear and aromatic without turning harsh as it holds. Base: 210 ml ajwain seed infusion, 1/4 tsp cracked black pepper, 220 ml cold water, 2 tsp sugar syrup. Cover steep time, straining and chilled holding limits. List tips with quantities.
 
-### 771. Jain Menu Section: Assam Tea with Lemon Peel Cold Brew for Market Tasting
+### 771. Tender Coconut Jelly Drink with Rose
 
-Design this drink for a market tasting counter: listing this in a Jain section of the menu accurately, given just two glasses. Base: 200 ml assam tea infusion with 1 strip of lemon peel, combined with 230 ml chilled water. Specify glass, fill level and garnish. Label caffeine clearly; offer a caffeine-free glass too. Give a preparation plan.
+Spoon tender coconut jelly into rose-scented coconut water and serve chilled with a spoon. Explain jelly texture, rose restraint, and choosing coconuts at the right stage. Offer a Jain-friendly adaptation where relevant, without honey, and confirm guest practice.
 
 ### 772. Allergen Cross Contact: Assam Tea with Rosemary Infusion Cooler for Sports Day
 
@@ -3114,21 +3112,21 @@ At a beach-house weekend (one blender jar), solve swapping black, green, herbal 
 
 Design betel leaf with marigold cold brew for a cafe lunch rush: adapting this for monsoon humidity and appetite, given guests arriving in waves. Base: 240 ml betel leaf infusion, 1 tbsp marigold petals and 230 ml chilled water. Write guest-facing wording for ingredients, sweetness and allergens, plus a short offer script. Give an outline with timings.
 
-### 778. Late Night Wind Down: Betel Leaf Strawberry Pieces Cold Brew for Family Lunch
+### 778. Sudanese Aradeeb Tamarind Drink
 
-With no garnish shopping at a family lunch after a temple visit, work out serving a late-night alcohol-free drink that feels like a nightcap ritual for betel leaf strawberry pieces cold brew. Base: 200 ml betel leaf infusion, 40 g strawberry pieces and 230 ml chilled water. Cost each glass fully. List tips with quantities.
+Soak tamarind pulp Sudanese style for aradeeb, strain it thick, sweeten and serve over ice with a pinch of salt. Explain extracting pulp without seed bitterness, diluting to a sipping strength, and pairing it with fried snacks. Write the one-line menu description a cafe could print under the name.
 
 ### 779. Welcome Drink Service: Ajwain Buchu Tea Cold Brew for Elders Birthday
 
 Serving ajwain buchu tea cold brew at a birthday with elders present with twelve glasses means solving serving this as a welcome drink to guests arriving over one hour. Base: 230 ml buchu leaf infusion, 1/4 tsp ajwain seeds, 230 ml chilled water. Split work into night-before, morning and last-minute stages. Give a preparation plan.
 
-### 780. Iced But Not Numbing: Buchu Tea Lime Peel Cold Brew for Train Picnic
+### 780. Pineapple Shrub from Peel and Core
 
-Plan buchu tea lime peel cold brew for a train picnic: serving iced without numbing the palate, with twelve glasses. Base: 240 ml buchu leaf infusion, 1 strip of lime peel and 220 ml cold water. Map minute-by-minute timing from prep start to final pour, including holding limits. Write a serving guide.
+Use washed pineapple peel and core with sugar and vinegar to make a pineapple shrub from trimmings. Cover washing and trimming safety, fermentation-free storage, and diluting it into a sharp soda for fried snacks. Add equipment alternatives for a small home kitchen with no special tools.
 
-### 781. Dispenser Tap Service: Burdock Root Tea with Lavender Infusion Cooler for Farmhouse Brunch
+### 781. Citrus Limonin Bitterness After Juicing
 
-For a farmhouse brunch, tackle serving this from a tap dispenser without clogging or foam problems using burdock root tea with lavender infusion cooler, with just two glasses. Base: 240 ml burdock root infusion, 1/2 tsp lavender buds and 230 ml chilled water plus 3 soaked dates. Write guest-facing wording for ingredients and allergens. Give step-by-step notes.
+Juice oranges and taste at once, after an hour and next day to track limonin bitterness. Give service timing for fresh juice stalls, storage, and blending with sweeter fruit. Give a make-ahead timeline: what waits overnight and what must be last-minute.
 
 ### 782. Infusion Clarity And Colour: Pear Slices Burdock Root Iced Tea for Cafe Rush
 
@@ -3138,9 +3136,9 @@ At a cafe lunch rush, guests arriving in waves, solve keeping pear slices burdoc
 
 Design butterfly pea cardamom iced tea for an office farewell: writing a batch sheet another person can follow exactly, given 15 minutes prep. Base: 230 ml butterfly pea infusion, 1/4 tsp ground cardamom and 220 ml cold water plus 2 tsp date syrup. Map minute-by-minute timing from prep start to serving. Give a recipe with timings.
 
-### 784. Ice Cost Planning: Cucumber Ribbons Calendula Tea Cold Brew for Market Tasting
+### 784. Mulberry Harvest Drink Without Staining Everything
 
-With just two glasses at a market tasting counter, work out planning ice purchase so cost and quality both hold for cucumber ribbons calendula tea cold brew. Base: 220 ml calendula petal infusion, 4 cucumber ribbons and 230 ml chilled water. Cost each glass, identify the priciest element and protect quality. Write a recipe card.
+Crush mulberries gently into a cooler and manage purple stains on clothes, boards and glasses. Explain ripe versus tart berries, straining choices, and freezing surplus. Include a lower-sugar version and say what changes in flavour when sugar drops.
 
 ### 785. Hero Ingredient Swap: Cascara Curry Leaf Iced Tea for Elders Birthday
 
@@ -3158,17 +3156,17 @@ For a train picnic, tackle rescuing a batch with too much chilli or pepper using
 
 At a cafe lunch rush (guests arriving in waves), solve checking ingredients unsuitable for young children for chicory root tea rose water cold brew. Base: 230 ml chicory root infusion, 1/2 tsp rose water and 220 ml cold water. Track trimmings, leftovers and ice melt, assigning each a safe reuse or disposal. Write a serving guide.
 
-### 789. Large Pot Batch Kit: Coriander Seed with Apple Slices Iced Tea
+### 789. Persian Sekanjabin Mint Vinegar Sharbat
 
-Design coriander seed with apple slices iced tea for an office pantry break: scaling this in a large pot without scorching or uneven spice, given minimal washing up. Base: 220 ml coriander seed infusion, 40 g apple slices and 220 ml cold water. Give single-glass and twelve-glass quantities together. Give step-by-step notes.
+Make sekanjabin by simmering sugar, water, white vinegar and mint into a syrup, then diluting it sharp and cold. Show how to judge vinegar strength so it refreshes instead of pickling, and serving it with cucumber ribbons in summer. State serving temperature and ice choice, and why they matter for this drink.
 
 ### 790. Combo Meal Design: Coriander Seed Tea with Chamomile Cold Brew for Market Tasting
 
 With minimal washing up at a market tasting counter, work out designing a combo of this drink with a snack for coriander seed tea with chamomile cold brew. Base: 230 ml coriander seed infusion, 1 tbsp chamomile flowers and 220 ml cold water. Specify glass, fill level, garnish placement and the sentence used. Present as a checklist.
 
-### 791. Elders Friendly Serve: Cinnamon Corn Silk Tea Cold Brew for Cafe Rush
+### 791. Malaysian Teh Tarik, Pulled and Frothy
 
-Serving cinnamon corn silk tea cold brew at a cafe lunch rush with guests arriving in waves means solving serving elders a version that is easy to hold, sip and digest. Base: 200 ml corn silk infusion, 1/2 tsp ground cinnamon and 230 ml chilled water with no added sweetener. Write guest-facing wording for ingredients and allergens. Give a recipe.
+Pull sweetened milk tea between two vessels to froth and cool it, teh tarik style. Cover safe pulling height, tea strength, condensed milk sweetness, and labelling caffeine and milk. Warn about the single easiest mistake and how to rescue the glass if it happens.
 
 ### 792. Medicinal Flavour Fix: Corn Silk Tea with Pear Slices Infusion Cooler
 
@@ -3178,37 +3176,37 @@ Plan corn silk tea with pear slices infusion cooler for a summer terrace gatheri
 
 For a birthday with elders present, tackle storing the finished drink and base safely in the fridge using cumin seed tea cucumber ribbons infusion cooler, with twelve glasses. Base: 230 ml cumin seed infusion, 4 cucumber ribbons and 220 ml cold water with no added sweetener. Specify glass, fill level and garnish. Give an outline with timings.
 
-### 794. Foam Texture Life: Cumin Seed Tea with Orange Segments Infusion Cooler
+### 794. Sweetness Perception at Serving Temperature
 
-At a Christmas lunch (guests arriving in waves), solve keeping foam texture alive until the last sip for cumin seed tea with orange segments infusion cooler. Base: 210 ml cumin seed infusion, 40 g orange segments and 230 ml chilled water. Split work into night-before, morning and last-minute stages. List tips with quantities.
+Taste the same sharbat fridge-cold, cool and room temperature to show sweetness shifting with temperature. Use the result to sweeten batches meant for ice, and record a house standard. Flag allergens and caffeine clearly where they apply, in plain menu language.
 
-### 795. Takeaway Menu Listing: Curry Leaf with Rose Petals Infusion Cooler for Cafe Rush
+### 795. Seasonal Fruit Calendar for Tamil Nadu Markets
 
-Design curry leaf with rose petals infusion cooler for a cafe lunch rush: listing this for takeaway and delivery apps, given a humid afternoon. Base: 210 ml curry leaf infusion, 1 tbsp dried rose petals and 220 ml cold water. Give single-glass and twelve-glass quantities side by side, with non-linear spice corrections. Give a preparation plan.
+Build a month-by-month cooler calendar from Tamil Nadu market fruit: mango, jamun, palmyra, guava and citrus. Note peak flavour weeks, price swings, and preservation for lean months. Note preparation time, holding limit and how leftovers should be stored or discarded.
 
 ### 796. Pairing With Jain Thali: Dandelion Root Peach Slices Iced Tea
 
 With one blender jar at a Diwali open house, work out pairing this with a Jain thali without clashing flavours for dandelion root peach slices iced tea. Base: 230 ml roasted dandelion root infusion, 40 g peach slices and 220 ml cold water plus 2 tsp jaggery. Define a taste standard with checkpoints. Write a serving guide.
 
-### 797. Home Party Budget: Pear Slices Dandelion Root Infusion Cooler for Market Tasting
+### 797. Vietnamese Nuoc Sam Herbal Cooler
 
-Serving pear slices dandelion root infusion cooler at a market tasting counter with minimal washing up means solving serving twenty guests on a fixed drinks budget. Base: 240 ml roasted dandelion root infusion, 40 g pear slices and 230 ml chilled water plus 2 tsp sugar syrup. Map minute-by-minute timing from prep start. Give step-by-step notes.
+Combine sugarcane, corn silk, plantain and herbs into a light nuoc sam style cooler, strained and served very cold. Explain sourcing substitutes in an Indian market, keeping it refreshing rather than medicinal, and which ingredients to list for allergy-aware guests. Describe colour, aroma and first-sip taste so a beginner knows it worked.
 
 ### 798. Garnish Batch Prep: Darjeeling Tea Hibiscus Infusion Cooler for School Fete
 
 Plan this drink for a school fete stall: prepping garnish for fifty glasses without browning or wilting, with advance prep the night before. Base: 210 ml darjeeling tea infusion with 1 tbsp dried hibiscus calyces, plus 220 ml cold water. Set hygiene checkpoints for hands. Label caffeine clearly; offer a caffeine-free glass too. Present as a checklist.
 
-### 799. Jain Guest Adaptation: Lime Peel Darjeeling Tea Cold Brew for Elders Birthday
+### 799. Bhutanese Suja-Style Butter Tea, Light Version
 
-For a birthday with elders present, tackle adapting this for Jain guests with no honey, onion or garlic using this drink. Base: 220 ml darjeeling tea infusion, 1 strip of lime peel and 220 ml cold water plus a few stevia drops. Track trimmings, leftovers and ice melt. Label caffeine clearly; offer a caffeine-free glass too. Give a recipe.
+Whisk strong tea with butter and salt into a light suja-style warm drink for cold evenings. Cover emulsion so butter does not float, salt restraint for Indian palates, and labelling milk and caffeine. Suggest a snack pairing and the glass size that suits the drink best.
 
 ### 800. Pairing With Dessert Course: Ginger Elderflower Infusion Cooler for Picnic Hamper
 
 At a picnic hamper (no garnish shopping), solve serving this with dessert instead of after it for ginger elderflower infusion cooler. Base: 220 ml elderflower infusion, 1 tsp grated fresh ginger and 230 ml chilled water plus 2 tsp date syrup. Cost each glass, identify the priciest element and protect quality. Write a recipe card.
 
-### 801. Late Night Wind Down: Mint Elderflower Iced Tea for Elders Birthday
+### 801. Ginger Heat: Fresh, Dried and Cooked
 
-Design mint elderflower iced tea for a birthday with elders present: serving a late-night alcohol-free drink that feels like a nightcap ritual, given twelve glasses. Base: 230 ml elderflower infusion, 6 torn mint leaves and 230 ml chilled water plus a few stevia drops. Map minute-by-minute timing from prep start to serving. Give an outline with timings.
+Compare fresh ginger juice, dry ginger powder and simmered ginger in the same lemonade base. Describe heat shape and aroma, dosing each, and choosing for elders versus spice lovers. Give quantities for two glasses and a twelve-glass batch, with the order of work.
 
 ### 802. Tasting Flight Serve: Black Pepper Fennel Seed Infusion Cooler for Sangeet Night
 
@@ -3302,13 +3300,13 @@ For a summer terrace gathering, tackle chilling a warm base fast without dilutin
 
 At a farmhouse brunch (just two glasses), solve fixing a thin, watery texture for lemongrass tea with jaggery infusion cooler. Base: 210 ml lemongrass infusion, 2 tsp grated jaggery and 220 ml cold water; bruise stalks, simmer briefly. Write guest-facing wording for ingredients, sweetness and allergens, plus a short offer script. Write a recipe card.
 
-### 825. Allergen Menu Footnotes: Linden Orange Segments Iced Tea for Wedding Welcome
+### 825. Inclusive Menu Language for Non-Drinkers
 
-Design linden orange segments iced tea for a wedding welcome counter: writing allergen footnotes for this drink, given 15 minutes prep. Base: 240 ml linden flower infusion, 40 g orange segments, 230 ml chilled water. Give single-glass and twelve-glass quantities side by side, with non-linear spice corrections. Give an outline with timings.
+Write menu copy that treats alcohol-free drinks as first-class, not substitutes. Cover placement on the menu, glassware parity, staff suggestions, and pricing fairness. Add a tasting checkpoint before serving and the correction for too sour or too sweet.
 
-### 826. Elegant Dinner Presentation: Liquorice Root Tea with Strawberry Pieces Cold Brew
+### 826. Korean Sikhye Sweet Rice Drink
 
-With no garnish shopping at a sports-day cooler station, work out presenting this at a formal dinner beside wine glasses for this drink. Base: 230 ml liquorice root infusion, 40 g strawberry pieces and 230 ml chilled water plus 1 tsp coconut sugar. Split night-before and morning work. Flag liquorice for guests who avoid it. List tips.
+Make sikhye by steeping malted barley water with cooked rice grains until faintly sweet, then chill and float a few grains in each glass. Explain the warm holding stage safely, when to stop so it stays alcohol-free, and balancing ginger without heat. Add a cost-per-glass estimate and one cheaper substitution that keeps the character.
 
 ### 827. Menu Photo Styling: Mint Marigold Iced Tea for Cafe Rush
 
@@ -3326,9 +3324,9 @@ For a train picnic, tackle checking every ingredient and garnish for hidden glut
 
 At a picnic hamper (twelve glasses), solve serving this with dessert instead of after it for allspice mugicha barley infusion cooler. Base: 230 ml mugicha barley tea with 1/4 tsp ground allspice, plus 230 ml chilled water with no added sweetener. Specify glass, fill level and garnish. Label caffeine clearly; offer a caffeine-free glass too. Present as a checklist.
 
-### 831. Pairing With Salad Lunch: Mugicha Barley Galangal Iced Tea for Farmhouse Brunch
+### 831. Malabar Avil Milk with Banana and Peanuts
 
-Design mugicha barley galangal iced tea for a farmhouse brunch: pairing this with a grain salad lunch, given a strict serve-by time. Base: 200 ml mugicha barley tea, 1 tsp sliced galangal and 220 ml cold water. Write guest-facing wording for ingredients and allergens. Label caffeine clearly; offer a caffeine-free glass too. Give a recipe with timings.
+Layer beaten rice, banana, milk, sugar and crushed peanuts into avil milk eaten with a spoon. Cover soaking avil without mush, peanut allergy warning, and a nut-free version with roasted coconut. Finish with cleanup and leftover use so nothing prepared goes to waste.
 
 ### 832. Layered Glass Presentation: Lavender Nannari Iced Tea for Elders Birthday
 
@@ -3342,9 +3340,9 @@ Serving nannari with lemongrass iced tea at a farmhouse brunch with just two gla
 
 Plan nettle leaf with cardamom iced tea for a home dinner party: pairing this with chilli-garlic noodles, with just two glasses. Base: 240 ml nettle leaf infusion, 1/4 tsp ground cardamom, 220 ml cold water plus a few stevia drops. Write guest-facing wording for ingredients, sweetness and allergens, plus a short offer script. List tips with quantities.
 
-### 835. Takeaway Menu Listing: Bay Leaf Nilgiri Iced Tea for Sports Day
+### 835. Pineapple Bromelain and Dairy Timing
 
-For a sports-day cooler station, tackle listing this for takeaway and delivery apps using bay leaf nilgiri iced tea, with 15 minutes prep. Base: 240 ml nilgiri tea infusion, 1 bay leaf, 220 ml cold water. Write guest-facing wording for ingredients and allergens. Label caffeine clearly; offer a caffeine-free glass too. Give a preparation plan.
+Explain why fresh pineapple turns milk drinks bitter and how brief heating or canned pineapple avoids it. Give a tasting comparison, timing rules, and labelling milk clearly. Note seasonal substitutions when the main ingredient is costly or unavailable.
 
 ### 836. Picnic Flask Service: Nilgiri with Rosemary Iced Tea for Picnic Hamper
 
@@ -3354,37 +3352,37 @@ At a picnic hamper (minimal washing up), solve carrying this to a picnic and ser
 
 Design clove oolong infusion cooler for a summer terrace gathering: lightening calories while keeping volume and satisfaction, given a strict serve-by time. Base: 230 ml oolong tea infusion with 2 whole cloves, plus 230 ml chilled water. Cost each glass, identify the priciest element and protect quality without shrinking the serve. Give step-by-step notes.
 
-### 838. Jain Guest Adaptation: Coriander Seed Oolong Tea Cold Brew for Society Meet
+### 838. Dispenser Dilution Over a Long Evening
 
-With a strict serve-by time at an apartment society meet, work out adapting this for Jain guests with no honey, onion or garlic for coriander seed oolong tea cold brew. Base: 210 ml oolong tea infusion, 1/2 tsp crushed coriander seeds and 220 ml cold water plus 1 tsp coconut sugar. Cost each glass fully. Present as a checklist.
+Track how a dispenser drink dilutes as ice melts over four hours and design refills that restore flavour. Cover concentrate reserves, stirring, and temperature checks. Include a child-friendly mild glass and an adult version where heat or caffeine differs.
 
 ### 839. Hundred Guest Batch: Pandan Peach Slices Iced Tea for Breakfast Buffet
 
 Serving pandan peach slices iced tea at a hotel breakfast buffet with a possible power cut means solving planning quantities and prep order for one hundred guests. Base: 220 ml pandan leaf infusion, 40 g peach slices and 220 ml cold water. Split work into night-before, morning and last-minute stages. Give a recipe with timings.
 
-### 840. Elegant Dinner Presentation: Pandan Tea Rose Petals Infusion Cooler for Train Picnic
+### 840. Coriander Seed Sharbat, Roasted or Raw
 
-Plan pandan tea rose petals infusion cooler for a train picnic: presenting this at a formal dinner beside wine glasses, with twelve glasses. Base: 240 ml pandan leaf infusion, 1 tbsp dried rose petals, 230 ml chilled water. Define a taste standard, checkpoint spoon routine and correction doses for flavour drift. Write a recipe card.
+Compare roasted and raw coriander seed infusions in sharbat for nuttiness versus citrus notes. Explain grinding, resting, and jaggery pairing. State serving temperature and ice choice, and why they matter for this drink.
 
 ### 841. Pairing With Grilled Food: Raspberry Leaf Tea Apple Slices Infusion Cooler
 
 For a family lunch after a temple visit, tackle pairing this with grilled and tandoori food outdoors using raspberry leaf tea apple slices infusion cooler, with just two glasses. Base: 230 ml raspberry leaf infusion, 40 g apple slices and 220 ml cold water plus a few stevia drops. Give single-glass and twelve-glass quantities together. Give an outline.
 
-### 842. Iced But Not Numbing: Raspberry Leaf Tea with Orange Blossom Water Cold Brew
+### 842. Assamese Thekera Tenga Cooler
 
-At a summer terrace gathering (a strict serve-by time), solve serving iced without numbing the palate for raspberry leaf tea with orange blossom water cold brew. Base: 220 ml raspberry leaf infusion with 1/2 tsp orange blossom water, finished with 220 ml cold water plus 1 tsp coconut sugar. Set hygiene checkpoints for hands. List tips with quantities.
+Soak dried thekera fruit, strain its sour extract and sweeten lightly for a thekera tenga cooler. Explain the fruit's astringency, dilution to a gentle tang, and serving it after a rich Assamese lunch. Give storage limits for any base or syrup and signs it should be thrown away.
 
 ### 843. Home Garden Herbs: Rooibos with Butterfly Pea Iced Tea for Train Picnic
 
 Design rooibos with butterfly pea iced tea for a train picnic: using home-grown herbs and leaves at their best, given twelve glasses. Base: 220 ml rooibos infusion, 6 butterfly pea flowers and 220 ml cold water. Map minute-by-minute timing from prep start to final pour, including holding limits. Give a preparation plan.
 
-### 844. Herb Swap Guide: Rooibos Hibiscus Iced Tea for Monsoon Balcony
+### 844. Sabja Hydration Without Clumps
 
-With limited counter space at a monsoon balcony evening, work out swapping the herb for a different aroma direction for rooibos hibiscus iced tea. Base: 240 ml rooibos infusion, 1 tbsp dried hibiscus calyces, 230 ml chilled water plus a few stevia drops. Cost each glass, identify the priciest element and protect quality. Write a serving guide.
+Sprinkle sabja seeds into water while stirring so each seed gels separately for sharbat. Explain water ratio, soaking time, storage, and why dry seeds must never be served unsoaked. Explain scaling for a family jug without simply multiplying every seasoning.
 
-### 845. Price Per Glass Costing: Rose Petal Tea Cucumber Ribbons Infusion Cooler
+### 845. Heatwave Holding Times for Fresh Juice
 
-Serving rose petal tea cucumber ribbons infusion cooler at a sports-day cooler station with a possible power cut means solving costing this drink per glass for a cafe menu. Base: 210 ml rose petal infusion, 4 cucumber ribbons, 220 ml cold water. Set hygiene checkpoints for hands, ice, garnish and holding time. Give step-by-step notes.
+Set holding-time rules for fresh juice in 40-degree heat, with ice baths and discard times. Explain smell and taste checks, shade for dispensers, and backup bottled water. Offer a Jain-friendly adaptation where relevant, without honey, and confirm guest practice.
 
 ### 846. Pairing With Festive Sweets: Rose Petal Tea with Strawberry Pieces Infusion Cooler
 
@@ -3394,17 +3392,17 @@ Plan rose petal tea with strawberry pieces infusion cooler for a hotel breakfast
 
 For a summer terrace gathering, tackle checking whether ground spices are fresh enough for this drink using this drink. Base: 220 ml sencha green tea infusion, 1/2 tsp ground cinnamon and 230 ml chilled water plus a few stevia drops. Cost each glass fully. Label caffeine clearly; offer a caffeine-free glass too. Give a recipe.
 
-### 848. Nut Free Safe Serve: Sencha with Makrut Lime Leaf Cold Brew
+### 848. Kewda Water Drop Dosing for Large Batches
 
-At a home dinner party , solve making this safe for a nut-allergic guest at a shared table for this drink. Base: 210 ml sencha green tea infusion, 2 torn makrut lime leaves, 220 ml cold water plus 2 tsp sugar syrup. Give single-glass and twelve-glass quantities. Label caffeine clearly; offer a caffeine-free glass too. Write a recipe card.
+Dose kewda water by drops into a large batch, tasting between additions. Explain its perfume strength, pairing with coconut and rice drinks, and labelling for sensitive guests. Describe colour, aroma and first-sip taste so a beginner knows it worked.
 
 ### 849. Leftover Glass Policy: Jasmine Shiso Infusion Cooler for Terrace Gathering
 
 Design jasmine shiso infusion cooler for a summer terrace gathering: handling returned or unfinished glasses hygienically, given a strict serve-by time. Base: 240 ml shiso leaf infusion, 1 tsp dried jasmine flowers and 220 ml cold water. Split work into night-before, morning and last-minute stages, with storage for each part. Give an outline with timings.
 
-### 850. Fruit Ripeness Adaptation: Clove Silver Needle Infusion Cooler for Office Farewell
+### 850. Maharashtrian Taak with Roasted Jeera
 
-With 15 minutes prep at an office farewell, work out adapting when fruit is tarter or sweeter than expected for clove silver needle infusion cooler. Base: 200 ml silver needle tea infusion, 2 whole cloves, 230 ml chilled water. Split work into night-before, morning and last-minute stages, with storage for each part. List tips with quantities.
+Churn curd thin with water, salt and roasted jeera powder for taak that drinks like water, not lassi. Cover curd sourness choices, froth, and serving it with thalipeeth. Add equipment alternatives for a small home kitchen with no special tools.
 
 ### 851. Crunch Garnish Texture: Silver Needle Tea Elderflower Cold Brew for Picnic Hamper
 
@@ -3442,9 +3440,9 @@ Plan fennel seed yerba mate infusion cooler for a school fete stall: adapting th
 
 For a wedding sangeet night, tackle presenting this in a takeaway cup that still looks branded using acai coconut flakes sorbet drink, with just two glasses. Base: 150 g unsweetened acai puree, 1 tbsp toasted coconut flakes, 150 g ice cubes. Split night-before and morning work. Give a preparation plan.
 
-### 860. Garnish Batch Prep: Rosemary Acai Ice Gola for Book Club
+### 860. Agar Pearls for a Jelly Drink
 
-At a book club meeting (about 60 rupees a glass), solve prepping garnish for fifty glasses without browning or wilting for rosemary acai ice gola. Base: 160 g unsweetened acai puree, 1 short rosemary sprig and 150 g ice cubes. Map minute-by-minute timing from prep start to final pour, including holding limits. Write a serving guide.
+Drip warm agar juice into cold oil to form pearls for a jelly drink, then rinse and serve in coconut water. Explain agar setting temperature, pearl size, oil disposal, and texture for elders. Give a make-ahead timeline: what waits overnight and what must be last-minute.
 
 ### 861. Temperature Contrast Serve: Acerola with Black Salt Slush for Homestay Breakfast
 
@@ -3454,9 +3452,9 @@ Design acerola with black salt slush for a mountain homestay breakfast: serving 
 
 With a humid afternoon at a mountain homestay breakfast, work out demonstrating this drink to a class so students can repeat it at home for apricot lemon juice slush. Base: 160 g ripe apricot flesh, 15 ml lemon juice, 150 g ice cubes. Provide two fallback swaps if a key ingredient runs out. Present as a checklist.
 
-### 863. Home Party Budget: Asian Pear with Sage Slush for Cooking Class
+### 863. Elder-Friendly Texture and Temperature
 
-Serving asian pear with sage slush at a cooking class with limited counter space means solving serving twenty guests on a fixed drinks budget. Base: 150 g asian pear flesh, 3 sage leaves, 170 g shaved ice. Provide two fallback swaps if a key ingredient runs out mid-service, with dose changes. Give a recipe with timings.
+Serve elders drinks that are not numbingly cold, not overly thick and easy to sip without a straw. Cover portion size, sugar choices to discuss with the guest, and seating service. Include a lower-sugar version and say what changes in flavour when sugar drops.
 
 ### 864. Course Break Palate Cleanser: Assam Tea with Butterfly Pea Slush for Monsoon Balcony
 
@@ -3482,13 +3480,13 @@ With no fridge for two hours at a train picnic, work out working backwards from 
 
 Serving blackcurrant vanilla bean sorbet drink at a home dinner party with overripe fruit to use up means solving turning the main flavour into a make-ahead syrup instead of mixing fresh. Base: 180 g blackcurrants, seeds from 1/2 vanilla bean and 150 g ice cubes plus a few stevia drops. Split night-before and morning work. Give step-by-step notes.
 
-### 870. Festive Table Presentation: Cantaloupe Cinnamon Granita for Dinner Party
+### 870. Dry Ginger Versus Fresh in Panakam
 
-Plan cantaloupe cinnamon granita for a home dinner party: presenting this for a festive table with flowers and brassware, with overripe fruit to use up. Base: 170 g cantaloupe flesh, 1/2 tsp ground cinnamon and 160 g crushed ice with no added sweetener. Define a taste standard, checkpoint spoon routine and correction doses. Present as a checklist.
+Taste panakam made with sukku powder against fresh ginger juice and choose per season. Explain heat shape, sediment, and storage of the base. Add a cost-per-glass estimate and one cheaper substitution that keeps the character.
 
-### 871. Herb Swap Guide: Carrot Raw Mango Powder Ice Gola for Kids Party
+### 871. Kerala Sambaram Spiced Buttermilk
 
-For a children's party, tackle swapping the herb for a different aroma direction using carrot raw mango powder ice gola, with advance prep the night before. Base: 180 ml carrot juice, 1/2 tsp raw mango powder and 160 g crushed ice. Cost each glass fully. Give a recipe with timings.
+Crush ginger, green chilli and curry leaves into thin buttermilk with salt for sambaram. Explain tempering versus raw crushing, keeping it light after a heavy sadya meal, and a version without chilli for elders. Warn about the single easiest mistake and how to rescue the glass if it happens.
 
 ### 872. Base Swap Guide: Lychee Pieces Chamomile Tea Sorbet Drink for Beach Weekend
 
@@ -3498,9 +3496,9 @@ At a beach-house weekend (about 60 rupees a glass), solve swapping black, green,
 
 Design cherimoya lime peel sorbet drink for a home dinner party: removing seeds and stones that must not be blended or swallowed, given overripe fruit to use up. Base: 180 g cherimoya flesh, 1 strip of lime peel, 160 g crushed ice. Map minute-by-minute timing from prep start to final pour. Give an outline with timings.
 
-### 874. Office Break Service: Cherry with Star Anise Granita for Office Farewell
+### 874. Crushed Ice Without a Machine
 
-With 15 minutes prep at an office farewell, work out serving colleagues in a 15-minute break without a queue forming for cherry with star anise granita. Base: 160 g pitted cherries with 1 whole star anise, plus 160 g crushed ice. Cost each glass, identify the priciest element and protect quality. List tips with quantities.
+Crush ice in a cloth with a rolling pin for golas and slushes without splinters flying. Explain cube size, draining meltwater, and keeping crushed ice from clumping in a warm kitchen. Flag allergens and caffeine clearly where they apply, in plain menu language.
 
 ### 875. Straining Seeds Cleanly: Butterfly Pea Cranberry Sorbet Drink for Picnic Hamper
 
@@ -3522,9 +3520,9 @@ At a mountain homestay breakfast (a humid afternoon), solve rescuing glasses tha
 
 Design feijoa with matcha ice gola for a beach-house weekend: serving this with a fresh fruit platter, given a humid afternoon. Base: 180 g scooped feijoa flesh, 1 tsp sifted matcha and 170 g shaved ice. Split work into night-before, morning and last-minute stages. Label caffeine clearly; offer a caffeine-free glass too. Give a recipe with timings.
 
-### 880. Allergen Menu Footnotes: Fennel Seed Tea Pear Slices Granita for Street Stall
+### 880. Sugar Grams per Glass, Honest Menu
 
-With a possible power cut at a street-food stall, work out writing allergen footnotes for this drink for fennel seed tea pear slices granita. Base: 180 ml fennel seed infusion, 40 g pear slices and 150 g ice cubes plus 2 tsp sugar syrup. Split work into night-before, morning and last-minute stages. Write a recipe card.
+Calculate approximate sugar grams per glass for three house drinks and present them honestly on a menu. Explain syrup measurement, fruit sugar variability, and avoiding health claims you cannot prove. Note preparation time, holding limit and how leftovers should be stored or discarded.
 
 ### 881. Energy Cost Choices: Genmaicha Mango Cubes Sorbet Drink for Cooking Class
 
@@ -3542,9 +3540,9 @@ For a school fete stall, tackle running this from a stall with a cooler box and 
 
 At a school fete stall (advance prep the night before), solve running a cooler station for players coming off the field in waves for this drink. Base: 160 ml green grape juice, 1 tbsp dried rose petals, 150 g ice cubes plus 2 tsp date syrup. Write guest-facing wording for ingredients and allergens. Write a serving guide.
 
-### 885. Pairing With Cheese Board: Guava with Pink Salt Granita for Wedding Welcome
+### 885. Jackfruit Bulb Drink, Ripe and Fragrant
 
-Design guava with pink salt granita for a wedding welcome counter: pairing this with a cheese board for non-drinkers, given a humid afternoon. Base: 160 g ripe guava pulp, 1/4 tsp pink salt, 170 g shaved ice. Set hygiene checkpoints for hands, ice, garnish and holding time, with clear discard triggers. Give step-by-step notes.
+Blend ripe jackfruit bulbs with coconut milk into a fragrant drink, removing seeds and rag. Cover variety differences, sweetness without sugar, and labelling coconut. Describe presentation in the glass using only ingredients already in the recipe.
 
 ### 886. Ice Shape Presentation: Hibiscus Tea with Lychee Pieces Sorbet Drink for Picnic Hamper
 
@@ -3570,13 +3568,13 @@ At a street-food stall (small 150 ml glasses), solve listing this in an office c
 
 Design kokum lime juice slush for a mountain homestay breakfast: making a small portion look generous and complete, given a humid afternoon. Base: 25 ml kokum extract, 15 ml lime juice, 160 g crushed ice. Give single-glass and twelve-glass quantities side by side, with non-linear spice corrections. Give a preparation plan.
 
-### 892. Festive Table Presentation: Apple Slices Lemon Balm Tea Slush for Cooking Class
+### 892. Greek Soumada Almond Drink
 
-With a humid afternoon at a cooking class, work out presenting this for a festive table with flowers and brassware for apple slices lemon balm tea slush. Base: 170 ml lemon balm infusion, 40 g apple slices and 170 g shaved ice. Give single-glass and twelve-glass quantities together. Write a serving guide.
+Dilute almond syrup with cold water and a drop of rose or orange blossom water for soumada. Give a homemade almond syrup method, warn clearly about tree-nut allergy, and suggest a seed-based alternative for nut-free guests. Suggest a snack pairing and the glass size that suits the drink best.
 
-### 893. Toast Moment Drink: Lemon Verbena Tea Cucumber Ribbons Sorbet Drink for Breakfast Buffet
+### 893. Soda Syphon Charging and Safety Routine
 
-Serving lemon verbena tea cucumber ribbons sorbet drink at a hotel breakfast buffet with a possible power cut means solving making this feel like a toast drink without alcohol. Base: 190 ml lemon verbena infusion, 4 cucumber ribbons and 170 g shaved ice plus 1 tsp coconut sugar. Define a taste standard with checkpoints. Give step-by-step notes.
+Charge a soda syphon correctly, chill the water first and vent it safely for a home mocktail counter. Include cartridge storage, cleaning the nozzle, and what never to carbonate in a syphon. Give quantities for two glasses and a twelve-glass batch, with the order of work.
 
 ### 894. Storage Before Use: Pomegranate Arils Lemongrass Tea Ice Gola for Picnic Hamper
 
@@ -3586,21 +3584,21 @@ Plan pomegranate arils lemongrass tea ice gola for a picnic hamper: storing the 
 
 For a sports-day cooler station, tackle cutting cost by buying the main ingredient in bulk using shiso lime slush, with a possible power cut. Base: 20 ml lime juice, 3 shredded shiso leaves, 170 g shaved ice plus 1 tsp palm sugar. Track trimmings, leftovers and ice melt. Give a recipe with timings.
 
-### 896. Nut Free Safe Serve: Longan with Raw Mango Powder Sorbet Drink
+### 896. Date Paste Sweetening Without Grittiness
 
-At a cooking class (a humid afternoon), solve making this safe for a nut-allergic guest at a shared table for longan with raw mango powder sorbet drink. Base: 180 g peeled longan flesh, 1/2 tsp raw mango powder and 170 g shaved ice. Provide two fallback swaps if a key ingredient runs out. Write a recipe card.
+Blend soaked dates smooth and strain for a date paste that sweetens milk drinks without grit. Cover soaking time, storage, sugar-content honesty on menus, and pairing with coffee. Add a tasting checkpoint before serving and the correction for too sour or too sweet.
 
 ### 897. Zero Waste Cost Cut: Loquat with Pomegranate Arils Granita for School Fete
 
 Design loquat with pomegranate arils granita for a school fete stall: cutting cost by using peels, pulp and leftovers, given about 60 rupees a glass. Base: 170 g peeled loquat flesh, 2 tbsp pomegranate arils, 150 g ice cubes. Cost each glass, identify the priciest element and protect quality. Give an outline with timings.
 
-### 898. Clear Versus Cloudy: Loquat with Vanilla Bean Granita for Monsoon Balcony
+### 898. Papaya Ripeness and Milky Latex Safety
 
-With limited counter space at a monsoon balcony evening, work out choosing a clear strained serve or a cloudy pulp-rich serve on purpose for loquat with vanilla bean granita. Base: 170 g peeled loquat flesh, seeds from 1/2 vanilla bean and 170 g shaved ice. Write guest-facing wording for ingredients and allergens. List tips with quantities.
+Use fully ripe papaya for drinks and explain why unripe papaya latex must be avoided. Cover seed removal, pairing with lime, and texture without milk. Write the one-line menu description a cafe could print under the name.
 
-### 899. Pulp Level Choice: Lychee Cocoa Sorbet Drink for Cooking Class
+### 899. Italian Chinotto-Style Bitter Citrus Soda
 
-Serving lychee cocoa sorbet drink at a cooking class with a humid afternoon means solving choosing pulp level for flavour, fibre and clarity. Base: 170 g peeled lychee flesh, 1 tsp cocoa powder, 170 g shaved ice. Track trimmings, leftovers and ice melt, assigning each a safe reuse or disposal. Give a preparation plan.
+Build a chinotto-style soda from bitter orange peel, gentian-free botanicals, caramel colour from burnt sugar and sparkling water. Keep it alcohol-free and not spirit-like for children, balance bitterness for adult palates, and label caffeine if cola nut is used. Finish with cleanup and leftover use so nothing prepared goes to waste.
 
 ### 900. Colour That Holds: Roasted Cumin Lychee Ice Gola for Office Farewell
 
@@ -3634,13 +3632,13 @@ Plan blueberries nilgiri tea slush for a street-food stall: freezing base as cub
 
 For a mountain homestay breakfast, tackle serving safely in outdoor heat above 35 degrees using oolong tea orange segments ice gola, with a humid afternoon. Base: 150 ml oolong tea infusion, 40 g orange segments and 160 g crushed ice. Cost each glass fully. Give a preparation plan; add Jain option, no honey, confirm practice.
 
-### 908. Ice Shape Presentation: Orange Tarragon Granita for Market Tasting
+### 908. Malic Acid for Green Apple Sharpness
 
-At a market tasting counter (limited counter space), solve using ice shapes and frozen garnish as the decoration for orange tarragon granita. Base: 160 ml orange juice, 1 tsp chopped tarragon, 150 g ice cubes plus 3 soaked dates. Give single-glass and twelve-glass quantities side by side, with non-linear spice corrections. Write a serving guide.
+Use a pinch of food-grade malic acid to sharpen green apple soda when lemons would change the flavour. Explain dosing in tiny increments, safety and labelling, and tasting against a lemon version. Note seasonal substitutions when the main ingredient is costly or unavailable.
 
-### 909. Scale To Twelve Glasses: Fennel Seed Papaya Granita for Society Meet
+### 909. Tamarind Pulp Extraction, Seed-Free
 
-Design fennel seed papaya granita for an apartment society meet: scaling a single glass to twelve without flavour drift, given yesterday's leftover base. Base: 180 g ripe papaya flesh, 1/2 tsp crushed fennel seeds and 160 g crushed ice plus 1 tsp palm sugar. Provide two fallback swaps if a key ingredient runs out. Give step-by-step notes.
+Soak tamarind, squeeze pulp through a sieve and repeat with warm water for seed-free extract. Cover yield per 100 grams, storage as concentrate, and judging sourness between brands. Include a child-friendly mild glass and an adult version where heat or caffeine differs.
 
 ### 910. Foam Collapse Fix: Smoked Salt Peach Slush for Office Farewell
 
@@ -3650,21 +3648,21 @@ With 15 minutes prep at an office farewell, work out fixing foam that collapses 
 
 Serving persimmon with cocoa granita at a Diwali open house with advance prep the night before means solving matching this to sweet, smoky marinades. Base: 150 g ripe persimmon pulp, 1 tsp cocoa powder, 170 g shaved ice plus 2 tsp date syrup. Give single-glass and twelve-glass quantities side by side. Give a recipe with timings.
 
-### 912. Elders Friendly Serve: Coffee Phalsa Sorbet Drink for Beach Weekend
+### 912. Sugarcane Juice Hygiene at a Street Stall
 
-Plan this drink for a beach-house weekend: serving elders a version that is easy to hold, sip and digest, with about 60 rupees a glass. Base: 150 g phalsa berry pulp, 30 ml strong cold coffee and 170 g shaved ice. Set hygiene checkpoints for hands. Label caffeine clearly; offer a caffeine-free glass too. Write a recipe card.
+Set hygiene standards for sugarcane juice: washed cane, clean rollers, immediate serving and no stored juice. Explain oxidation colour change, ginger-lime dosing, and customer trust signals. State serving temperature and ice choice, and why they matter for this drink.
 
-### 913. Clear Versus Cloudy: Shiso Phalsa Slush for Kids Party
+### 913. West African Jus de Gingembre
 
-For a children's party, tackle choosing a clear strained serve or a cloudy pulp-rich serve on purpose using shiso phalsa slush, with advance prep the night before. Base: 170 g phalsa berry pulp, 3 shredded shiso leaves and 150 g ice cubes. Provide two fallback swaps if a key ingredient runs out. Give an outline with timings.
+Blend fresh ginger with pineapple juice, lime and a little sugar, strain and chill for jus de gingembre with real fire. Show diluting the concentrate for children separately from adults, and warning guests about the heat before they sip. Give storage limits for any base or syrup and signs it should be thrown away.
 
 ### 914. Sugar Level Menu Coding: Pineapple Rose Petals Slush for Cafe Rush
 
 At a cafe lunch rush (no fridge for two hours), solve coding sweetness levels on the menu so guests choose well for pineapple rose petals slush. Base: 170 g ripe pineapple chunks, 1 tbsp dried rose petals, 170 g shaved ice plus 2 tsp sugar syrup. Write guest-facing wording for ingredients and allergens. List tips with quantities.
 
-### 915. Silky Strained Texture: Pitanga with Coffee Ice Gola for Office Farewell
+### 915. Plum and Black Pepper Shrub
 
-Design pitanga with coffee ice gola for an office farewell: achieving a silky texture from fibrous fruit, given 15 minutes prep. Base: 160 g pitanga cherries, 30 ml strong cold coffee and 170 g shaved ice plus 2 tsp jaggery. Give single-glass and twelve-glass quantities together. Label caffeine clearly; offer a caffeine-free glass too. Give a preparation plan.
+Combine ripe plums, sugar, red wine vinegar substitute and cracked black pepper into a plum shrub. Show balancing plum skins' tannin, pepper dose, and serving it still over ice for guests who dislike fizz. Explain scaling for a family jug without simply multiplying every seasoning.
 
 ### 916. No Added Salt Version: Red Chilli Pomegranate Ice Gola for Office Farewell
 
@@ -3690,13 +3688,13 @@ At a monsoon balcony evening (limited counter space), solve reviving a dried for
 
 Design red grape with orange peel ice gola for a market tasting counter: costing this for cafe sale with a healthy margin, given one flask to carry. Base: 180 ml red grape juice, 1 strip of orange peel and 160 g crushed ice plus 2 tsp date syrup. Give single-glass and twelve-glass quantities together. Give an outline with timings.
 
-### 922. Foam Texture Life: Red Grape with Sage Sorbet Drink for School Fete
+### 922. Tea Cream-Down Cloudiness Explained
 
-With advance prep the night before at a school fete stall, work out keeping foam texture alive until the last sip for red grape with sage sorbet drink. Base: 150 ml red grape juice, 3 sage leaves and 170 g shaved ice. Specify glass, fill level, garnish placement and the sentence used. List tips with quantities.
+Chill strong black tea and watch it cloud, then fix clarity with dilution and temperature control. Explain tannin behaviour simply, lemon timing, and when cloudy tea is fine to serve. Offer a Jain-friendly adaptation where relevant, without honey, and confirm guest practice.
 
-### 923. Late Night Wind Down: Redcurrant with Mint Ice Gola for Family Lunch
+### 923. Ber Jujube Drink from Dried Fruit
 
-Serving redcurrant with mint ice gola at a family lunch after a temple visit with small 150 ml glasses means solving serving a late-night alcohol-free drink that feels like a nightcap ritual. Base: 190 g redcurrants, 6 torn mint leaves and 150 g ice cubes. Set hygiene checkpoints for hands, ice and garnish. Give a preparation plan.
+Soak dried ber, simmer and strain into a tangy drink when fresh fruit is unavailable. Cover sweetness of dried ber, spice pairing, and storage of the concentrate. Describe colour, aroma and first-sip taste so a beginner knows it worked.
 
 ### 924. Fasting Day Suitable: Rhubarb Thyme Granita for School Fete
 
@@ -3738,9 +3736,9 @@ At a hotel breakfast buffet (a possible power cut), solve keeping the body thin 
 
 Design thai basil soursop ice gola for a Christmas lunch: holding quality on a self-serve counter for two hours, given one flask to carry. Base: 170 g soursop pulp, 5 thai basil leaves, 170 g shaved ice. Specify glass, fill level, garnish placement and the sentence used when handing it over. Give step-by-step notes.
 
-### 934. Fruit Ripeness Adaptation: Sweet Lime with Hibiscus Ice Gola for Family Lunch
+### 934. Persian Khakshir Seed Sharbat
 
-With small 150 ml glasses at a family lunch after a temple visit, work out adapting when fruit is tarter or sweeter than expected for sweet lime with hibiscus ice gola. Base: 180 ml sweet lime juice, 1 tbsp dried hibiscus calyces and 150 g ice cubes. Define a taste standard with checkpoints. Present as a checklist.
+Soak khakshir seeds until they swell, rinse away grit and stir them into rose-scented sweetened water with ice. Cover cleaning the tiny seeds properly, how the texture should feel, and explaining the drink to guests who have never seen seed drinks. Add equipment alternatives for a small home kitchen with no special tools.
 
 ### 935. Seasonal Menu Rotation: Tangerine with Coffee Ice Gola for School Fete
 
@@ -3766,9 +3764,9 @@ Design turmeric almond spiced warmer for a summer terrace gathering: serving thi
 
 With a self-serve dispenser at a street-food stall, work out adapting this for monsoon humidity and appetite for poppy seeds apple hot infusion. Base: 210 g crisp apple flesh, 1 tsp soaked poppy seeds and 170 ml warm pasteurised milk plus 2 tsp jaggery. Specify glass, fill level, garnish placement. Write a serving guide.
 
-### 941. Colour Contrast Serve: Thyme Apricot Spiced Warmer for Breakfast Buffet
+### 941. Singapore Bandung Dinosaur Variation
 
-Serving thyme apricot spiced warmer at a hotel breakfast buffet with a possible power cut means solving using colour contrast between drink, garnish and glass. Base: 210 g ripe apricot flesh, 4 thyme sprigs and 180 ml warm oat milk plus 2 tsp jaggery. Write guest-facing wording for ingredients, sweetness and allergens. Give step-by-step notes.
+Top air bandung with a spoon of undissolved malt powder for a bandung dinosaur, and explain the texture contrast. Cover sugar load honestly, a smaller glass, and milk and gluten checks on the malt powder. Give a make-ahead timeline: what waits overnight and what must be last-minute.
 
 ### 942. Flask Cleaning Routine: Bajra Cocoa Warm Drink for Office Farewell
 
@@ -3786,21 +3784,21 @@ At a family lunch after a temple visit (small 150 ml glasses), solve making the 
 
 Design this drink for a family lunch after a temple visit: naming this drink and writing its table story card, given small 150 ml glasses. Base: 220 ml black grape juice, seeds from 1/2 vanilla bean and 190 ml hot water plus 1 tsp palm sugar. Track trimmings, leftovers and ice melt. Give an outline.
 
-### 946. Low Sugar Diabetic Friendly: Breadfruit with Mustard Tempering Spiced Warmer for Breakfast Buffet
+### 946. Anthocyanin Colour Change with Acid
 
-With a possible power cut at a hotel breakfast buffet, work out cutting sugar sharply while keeping the drink satisfying for breadfruit with mustard tempering spiced warmer. Base: 210 g cooked ripe breadfruit pulp, 1/2 tsp mustard-seed tempering and 190 ml hot water plus 2 tsp jaggery. Split night-before and morning work. List tips with quantities.
+Use butterfly pea and hibiscus to show colour shifting with lemon, then design a table-side pour. Explain pH in plain words, keeping colours vivid, and avoiding artificial colour claims. Include a lower-sugar version and say what changes in flavour when sugar drops.
 
-### 947. Menu Line Writing: Butternut Squash Mustard Tempering Spiced Warmer for Wedding Welcome
+### 947. Palmyra Fruit Nungu Cooler
 
-Serving butternut squash mustard tempering spiced warmer at a wedding welcome counter with yesterday's leftover base means solving writing a one-line menu description that sells honestly. Base: 220 g roasted butternut puree, 1/2 tsp mustard-seed tempering and 170 ml warm pasteurised milk plus 2 tsp jaggery. Specify glass, fill level, garnish placement. Give a preparation plan.
+Scoop tender nungu, chill it in its own water with a little palm sugar and serve as a summer cooler. Cover selecting soft fruit, storage limits, and eating texture with a spoon. Add a cost-per-glass estimate and one cheaper substitution that keeps the character.
 
 ### 948. Elder Guest Safety: Sesame Seeds Carrot Hot Infusion for School Fete
 
 Plan sesame seeds carrot hot infusion for a school fete stall: serving elders with attention to sugar, spice and temperature, with advance prep the night before. Base: 220 ml carrot juice, 1 tsp toasted sesame seeds and 190 ml hot water plus 2 tsp jaggery. Set hygiene checkpoints for hands, ice and garnish. Write a serving guide.
 
-### 949. Pairing With Jain Thali: Cashew Poppy Seeds Hot Infusion for Family Lunch
+### 949. Malaysian Air Bandung Rose Milk
 
-For a family lunch after a temple visit, tackle pairing this with a Jain thali without clashing flavours using cashew poppy seeds hot infusion, with one flask to carry. Base: 160 ml soaked cashew milk, 1 tsp soaked poppy seeds and 180 ml warm oat milk. Provide two fallback swaps for shortages. Give step-by-step notes.
+Stir rose syrup into evaporated milk and water over crushed ice for air bandung with its pink layers. Give ratios that avoid cloying sweetness, a lower-sugar glass, and note milk as an allergen on the menu board. Warn about the single easiest mistake and how to rescue the glass if it happens.
 
 ### 950. Imported Ingredient Swap: Chironji Mace Hot Infusion for Beach Weekend
 
@@ -3810,17 +3808,17 @@ At a beach-house weekend (about 60 rupees a glass), solve replacing an imported 
 
 Design cranberry cocoa warm drink for a Christmas lunch: designing a rim and garnish that add flavour, not just looks, given one flask to carry. Base: 200 g cooked cranberries, 1 tsp cocoa powder and 190 ml hot water. Set hygiene checkpoints for hands, ice, garnish and holding time. Give a recipe with timings.
 
-### 952. Elders Friendly Serve: Date Elderflower Warm Drink for Cafe Rush
+### 952. Tibetan Po Cha Churning Method
 
-With one flask to carry at a cafe lunch rush, work out serving elders a version that is easy to hold, sip and digest for date elderflower warm drink. Base: 240 g soaked seedless dates, 1 tbsp dried elderflowers and 170 ml warm pasteurised milk plus 2 tsp jaggery. Give single-glass and twelve-glass quantities together. Write a recipe card.
+Churn brewed tea, milk, butter and salt in a tall vessel until frothy for po cha. Explain tea strength needed, keeping it hot without boiling the milk, and small-cup refills as hospitality. Flag allergens and caffeine clearly where they apply, in plain menu language.
 
 ### 953. Fresh Juice Safety Window: Melon Seeds Fig Warm Drink for Breakfast Buffet
 
 Serving melon seeds fig warm drink at a hotel breakfast buffet with a possible power cut means solving serving fresh juice within its safe window. Base: 200 g ripe fig pulp, 1 tbsp soaked melon seeds, 180 ml warm oat milk plus 1 tsp palm sugar. Map minute-by-minute timing from prep start. Give an outline with timings.
 
-### 954. Silky Strained Texture: Coconut Sugar Hazelnut Hot Infusion for Wedding Welcome
+### 954. Chilli Heat Dilution for a Crowd
 
-Plan coconut sugar hazelnut hot infusion for a wedding welcome counter: achieving a silky texture from fibrous fruit, with a possible power cut. Base: 160 ml toasted hazelnut milk, 2 tsp coconut sugar and 170 ml warm pasteurised milk. Map minute-by-minute timing from prep start to final pour, including holding limits. List tips with quantities.
+Make a chilli concentrate and dose it per glass so one batch serves mild and fiery guests. Cover capsaicin on hands and eyes safety, labelling heat levels, and cooling a too-hot glass. Note preparation time, holding limit and how leftovers should be stored or discarded.
 
 ### 955. Flat And Dull Fix: Jowar Pandan Hot Infusion for Breakfast Buffet
 
@@ -3834,29 +3832,29 @@ At a Christmas lunch (one flask to carry), solve layering two densities so the g
 
 Design makhana saffron warm drink for a cafe lunch rush: handling seasonal price swings of the main ingredient, given no fridge for two hours. Base: 200 ml roasted makhana milk, 8 saffron strands, 190 ml hot water. Cost each glass, identify the priciest element and protect quality without shrinking the serve. Give step-by-step notes.
 
-### 958. Late Night Wind Down: Grapefruit Peel Matcha Spiced Warmer for Elders Birthday
+### 958. Photographing Drinks Without Fake Ingredients
 
-With no fridge for two hours at a birthday, work out serving a late-night alcohol-free drink that feels like a nightcap ritual for this drink. Base: 90 ml whisked matcha, 1 strip of grapefruit peel and 220 ml hot water. Define a taste standard with checkpoints. Label caffeine clearly; offer a caffeine-free glass too. Present as a checklist.
+Photograph mocktails honestly with the actual garnish and glass guests receive. Cover window light, condensation timing, background colours, and labelling edited images. Describe presentation in the glass using only ingredients already in the recipe.
 
-### 959. Welcome Drink Service: Sesame Seeds Melon Seed Spiced Warmer for Society Meet
+### 959. Korean Sujeonggwa Cinnamon Punch
 
-Serving this drink at an apartment society meet with yesterday's leftover base means solving serving this as a welcome drink to guests arriving over one hour. Base: 200 ml melon seed milk, 1 tsp toasted sesame seeds and 170 ml warm pasteurised milk plus 2 tsp date syrup. Provide two fallback swaps for shortages. Give a recipe.
+Brew sujeonggwa from cinnamon bark and dried persimmon, chill it thoroughly and garnish with pine nuts. Show how to keep the cinnamon clear rather than woody, sweeten after cooling, and flag the pine-nut garnish clearly for guests with nut allergy. Suggest a snack pairing and the glass size that suits the drink best.
 
-### 960. Hero Ingredient Swap: Turmeric Oat Spiced Warmer for Society Meet
+### 960. Mangalore Tender Coconut and Jaggery Drink
 
-Plan turmeric oat spiced warmer for an apartment society meet: swapping the hero ingredient when it is unavailable, with yesterday's leftover base. Base: 180 ml oat milk base, 1/4 tsp turmeric powder, 190 ml hot water. Map minute-by-minute timing from prep start to final pour, including holding limits. Write a recipe card.
+Stir jaggery and cardamom into tender coconut water with soft coconut flesh spooned in. Explain choosing coconuts with jelly flesh, chilling without ice dilution, and serving straight from the shell safely. Give quantities for two glasses and a twelve-glass batch, with the order of work.
 
 ### 961. Water Quality Effect: Vanilla Bean Peanut Warm Drink for Family Lunch
 
 For a family lunch after a temple visit, tackle how water taste and hardness change this drink using vanilla bean peanut warm drink, with small 150 ml glasses. Base: 160 ml roasted peanut milk, seeds from 1/2 vanilla bean and 170 ml warm pasteurised milk. Give single-glass and twelve-glass quantities together. Give an outline with timings.
 
-### 962. Pairing With Dessert Course: Pistachio with Nutmeg Hot Infusion for Farmhouse Brunch
+### 962. Kiwi Actinidin in Yoghurt Drinks
 
-At a farmhouse brunch (no fridge for two hours), solve serving this with dessert instead of after it for pistachio with nutmeg hot infusion. Base: 180 ml pistachio milk, a grating of nutmeg, 170 ml warm pasteurised milk. Track trimmings, leftovers and ice melt, assigning each a safe reuse or disposal. List tips with quantities.
+Show how raw kiwi makes yoghurt drinks bitter within minutes and how to serve them immediately or heat the fruit. Include seed texture, acidity balance, and a child-friendly mild version. Add a tasting checkpoint before serving and the correction for too sour or too sweet.
 
-### 963. Low Acid Gentle Version: Plum Pistachio Dust Hot Infusion for Beach Weekend
+### 963. Costing a Glass with Ice and Garnish Included
 
-Design plum pistachio dust hot infusion for a beach-house weekend: softening acidity for a guest with a sensitive stomach, given about 60 rupees a glass. Base: 210 g ripe plum flesh, 1 tsp ground pistachio and 190 ml hot water plus 2 tsp jaggery. Map minute-by-minute timing from prep start to serving. Give a preparation plan.
+Cost one mocktail fully: fruit, syrup, soda, ice, garnish, cup and wastage. Show margin at three price points and where quality cuts would be noticed by guests. Write the one-line menu description a cafe could print under the name.
 
 ### 964. Browning Colour Rescue: Poppy Seed with Almond Slivers Warm Drink for Beach Weekend
 
@@ -3878,37 +3876,37 @@ For a beach-house weekend, tackle washing garnish and fruit skins before they to
 
 At a family lunch after a temple visit (small 150 ml glasses), solve serving this well when only steel tumblers or paper cups are available for ragi with cashew cream warm drink. Base: 160 ml cooked ragi porridge base, 2 tbsp cashew cream, 170 ml warm pasteurised milk. Set hygiene checkpoints for hands. Write a recipe card.
 
-### 969. Foam Texture Life: Makrut Lime Leaf Rhubarb Hot Infusion for Book Club
+### 969. Cumin Water Jeera Pani, Hot or Cold
 
-Design makrut lime leaf rhubarb hot infusion for a book club meeting: keeping foam texture alive until the last sip, given about 60 rupees a glass. Base: 240 g cooked rhubarb pulp, 2 torn makrut lime leaves, 190 ml hot water plus 1 tsp coconut sugar. Specify glass, fill level and garnish. Give an outline with timings.
+Make jeera pani by simmering cumin seeds and serving it warm or chilled with lemon. Cover seed quantity, colour, and digestive-drink claims to avoid on menus. Add equipment alternatives for a small home kitchen with no special tools.
 
-### 970. Creamy Without Heaviness: Saffron Rice Hot Infusion for Christmas Lunch
+### 970. Odia Pana with Chhena and Banana
 
-With one flask to carry at a Christmas lunch, work out making a creamy texture that does not feel heavy for saffron rice hot infusion. Base: 160 ml cooked rice milk, 8 saffron strands, 170 ml warm pasteurised milk. Split work into night-before, morning and last-minute stages, with storage for each part. List tips with quantities.
+Mash ripe banana, chhena, coconut and jaggery water into Odia pana for Pana Sankranti. Cover texture that is spoonable yet drinkable, jaggery sediment, and labelling milk for guests. Note seasonal substitutions when the main ingredient is costly or unavailable.
 
-### 971. Iced But Not Numbing: Sesame Coconut Sugar Spiced Warmer for Train Picnic
+### 971. Almond Gum Soaking and Texture
 
-Serving sesame coconut sugar spiced warmer at a train picnic with no fridge for two hours means solving serving iced without numbing the palate. Base: 180 ml toasted sesame milk, 2 tsp coconut sugar, 170 ml warm pasteurised milk. Specify glass, fill level, garnish placement and the sentence used when handing it over. Give a preparation plan.
+Soak badam pisin until jelly-like, rinse and add it to rose milk for cooling texture. Cover soaking hours, portion size, storage, and explaining almond gum is not almond nut for allergy guests. Include a child-friendly mild glass and an adult version where heat or caffeine differs.
 
-### 972. Festival Open House: Mace Sunflower Seed Hot Infusion for Farmhouse Brunch
+### 972. Cold Chain for a Train Picnic Flask
 
-Plan mace sunflower seed hot infusion for a farmhouse brunch: serving a stream of festival visitors in small glasses all evening, with one blender jar. Base: 200 ml sunflower seed milk, a pinch of ground mace and 190 ml hot water. Track trimmings, leftovers and ice melt, assigning each a safe reuse. Write a serving guide.
+Pack chilled sharbat for a six-hour train journey with frozen bottles as ice packs. Cover flask pre-chilling, separation of soda, food-safety time limits, and serving without spilling. State serving temperature and ice choice, and why they matter for this drink.
 
 ### 973. Substitute Cost Ladder: Garam Masala Sweet Corn Hot Infusion for Breakfast Buffet
 
 For a hotel breakfast buffet, tackle ranking substitutes from cheapest to closest in flavour using garam masala sweet corn hot infusion, with a self-serve dispenser. Base: 220 ml cooked sweet corn milk, 1/4 tsp garam masala and 190 ml hot water. Map minute-by-minute timing from prep start to final pour, including holding limits. Give step-by-step notes.
 
-### 974. Elegant Dinner Presentation: Long Pepper Sweet Potato Spiced Warmer for Train Picnic
+### 974. Vetiver Khus Syrup from Roots
 
-At a train picnic (no fridge for two hours), solve presenting this at a formal dinner beside wine glasses for long pepper sweet potato spiced warmer. Base: 210 g cooked sweet potato puree, 1/4 tsp ground long pepper, 170 ml warm pasteurised milk plus 1 tsp palm sugar. Map minute-by-minute timing from prep start. Present as a checklist.
+Make khus syrup by steeping vetiver roots, then dilute into a cooler with lemon. Cover root washing, earthy flavour balance, storage, and colour expectations. Warn about the single easiest mistake and how to rescue the glass if it happens.
 
-### 975. Pairing With Festive Sweets: Tamarind with Cashew Cream Spiced Warmer for Dinner Party
+### 975. Rajasthani Rabdi-Style Milk Cooler, Lightened
 
-Design this drink for a home dinner party: serving this alongside festive sweets and dry fruits, given a self-serve dispenser. Base: 30 ml tamarind extract, 2 tbsp cashew cream, 180 ml warm oat milk plus 2 tsp sugar syrup. Set hygiene checkpoints for hands. Layer acid over the cold base; serve at once, do not blend. Give a recipe.
+Thin sweetened reduced milk with chilled milk, cardamom and rose water so rabdi flavour works as a cooler, not a dessert. Cover skin formation, sugar restraint, and small 100 ml servings after dinner. Explain scaling for a family jug without simply multiplying every seasoning.
 
-### 976. Home Garden Herbs: Tomato Roasted Cumin Hot Infusion for Train Picnic
+### 976. Falooda Sev Making from Cornflour
 
-With no fridge for two hours at a train picnic, work out using home-grown herbs and leaves at their best for tomato roasted cumin hot infusion. Base: 200 ml ripe tomato juice, 1/2 tsp roasted cumin powder and 180 ml warm oat milk. Split work into night-before, morning and last-minute stages. Write a recipe card.
+Cook cornflour batter, press it through a sev maker into iced water and use the strands in falooda. Cover batter thickness, strand length, storage in water, and colouring without artificial dyes. Offer a Jain-friendly adaptation where relevant, without honey, and confirm guest practice.
 
 ### 977. No Refined Sugar Version: Pistachio Dust Walnut Hot Infusion for Christmas Lunch
 
@@ -3938,25 +3936,25 @@ With small 150 ml glasses at a family lunch after a temple visit, work out diagn
 
 Serving this drink at a train picnic with no fridge for two hours means solving carrying this in bottles without leaks, fizz loss or flavour fade. Base: 130 g ber jujube pulp, 1 tbsp almond slivers, 170 ml coconut water, soaked sabja plus 2 tsp sugar syrup. Map minute-by-minute timing from prep start. Give a recipe.
 
-### 984. Ice Hygiene Routine: Chia Seeds Bergamot Falooda Drink for Christmas Lunch
+### 984. Pregnancy Guest Drink Guidance, Careful Wording
 
-Plan chia seeds bergamot falooda drink for a Christmas lunch: keeping ice safe from freezer to glass, with one flask to carry. Base: 130 ml bergamot juice, 1 tsp soaked chia seeds and 170 ml cold water. Cost each glass, identify the priciest element and protect quality without shrinking the serve. Write a recipe card.
+Write careful menu guidance for pregnant guests: no alcohol, caffeine labelled, herbs and unpasteurised juices flagged. Avoid medical advice, suggest checking with their doctor, and offer simple fruit options. Describe colour, aroma and first-sip taste so a beginner knows it worked.
 
-### 985. Too Sweet Rescue: Blackberry with Mint Chia Drink for Christmas Lunch
+### 985. Cardamom Pod Versus Powder in Milk Drinks
 
-For a Christmas lunch, tackle rescuing a batch that is cloyingly sweet using blackberry with mint chia drink, with one flask to carry. Base: 100 g blackberries, 6 torn mint leaves and 160 ml chilled milk, agar cubes. Set hygiene checkpoints for hands, ice, garnish and holding time, with clear discard triggers. Give an outline with timings.
+Infuse whole cardamom pods in warm milk versus stirring powder into cold shakes. Compare aroma, cost per glass, and straining for smooth texture. Suggest a snack pairing and the glass size that suits the drink best.
 
-### 986. Over Spiced Rescue: Blood Orange with Lemon Juice Chia Drink for Train Picnic
+### 986. Tamil Naruneendi Sarbath with Lemon
 
-At a train picnic (no fridge for two hours), solve rescuing a batch with too much chilli or pepper for blood orange with lemon juice chia drink. Base: 90 ml blood orange juice, 15 ml lemon juice and 170 ml coconut water, soaked sabja plus 2 tsp sugar syrup. Split night-before and morning work. List tips with quantities.
+Dilute naruneendi root syrup with chilled water and lemon for a pale, earthy sarbath. Cover judging syrup strength by colour, sourcing genuine root syrup, and pairing it with bajji on a rainy evening. Give a make-ahead timeline: what waits overnight and what must be last-minute.
 
 ### 987. Allergen Cross Contact: Coconut Flakes Blueberry Sabja Cooler for Train Picnic
 
 Design coconut flakes blueberry sabja cooler for a train picnic: preventing allergen cross-contact in a shared kitchen, given no fridge for two hours. Base: 120 g blueberries, 1 tbsp toasted coconut flakes and 160 ml chilled milk, agar cubes. Cost each glass, identify the priciest element and protect quality without shrinking the serve. Give a preparation plan.
 
-### 988. Strainer Substitutes: Cantaloupe with Shiso Falooda Drink for Street Stall
+### 988. Granita Crystal Size by Fork Scraping
 
-With a self-serve dispenser at a street-food stall, work out straining cleanly with only a tea strainer or cloth for cantaloupe with shiso falooda drink. Base: 120 g cantaloupe flesh, 3 shredded shiso leaves and 170 ml coconut water, soaked sabja with no added sweetener. Give single-glass and twelve-glass quantities side by side. Write a serving guide.
+Scrape a freezing hibiscus base with a fork at intervals to control granita crystal size. Compare hourly versus half-hourly scraping, sugar's effect on softness, and serving in chilled bowls. Include a lower-sugar version and say what changes in flavour when sugar drops.
 
 ### 989. Tartness And Gel Texture: Cape Gooseberry Nata de Coco Chia Drink for Train Picnic
 
@@ -3966,9 +3964,9 @@ Serving cape gooseberry nata de coco chia drink at a train picnic, no fridge for
 
 Plan ginger cherimoya sabja cooler for a street-food stall dispenser: fixing fruit pulp settling and soaked sabja clumping instead of staying evenly dispersed. Base: 100 g cherimoya flesh, 1 tsp grated ginger, 170 ml coconut water, soaked sabja. Cover pulp thickness, seed soaking ratio, gentle stirring before each pour and tap height. Present as a checklist.
 
-### 991. No Blender Method: Cucumber Thai Basil Sabja Cooler for Society Meet
+### 991. Jain Practice Variations: Ask, Don't Assume
 
-For an apartment society meet, tackle making this with no blender, only a knife, sieve and whisk using cucumber thai basil sabja cooler, with yesterday's leftover base. Base: 120 ml cucumber juice, 5 thai basil leaves, 170 ml coconut water, soaked sabja. Write guest-facing wording for ingredients and allergens. Give a recipe with timings.
+Prepare questions to ask Jain guests about onion, garlic, honey, root vegetables and fermented ingredients before serving. Give menu wording that confirms practice respectfully and a default safe glass. Add a cost-per-glass estimate and one cheaper substitution that keeps the character.
 
 ### 992. Too Sour Rescue: Custard Apple Almond Gum Chia Drink for Society Meet
 
@@ -3982,65 +3980,65 @@ Design dragon fruit thai basil jelly drink for a birthday with elders present: u
 
 With a self-serve dispenser at a street-food stall, work out choosing between homemade and bottled syrups or concentrates for feijoa with kokum extract jelly drink. Base: 120 g scooped feijoa flesh, 20 ml kokum extract and 170 ml coconut water, soaked sabja. Write guest-facing wording for ingredients, sweetness and allergens. List tips with quantities.
 
-### 995. Gluten Free Check: Coffee Golden Kiwi Sabja Cooler for Train Picnic
+### 995. Wood Apple Ripeness by Shell and Smell
 
-Serving this drink at a train picnic, checking every ingredient is gluten free. Base: 100 g golden kiwi flesh with 30 ml strong cold coffee, combined with 170 ml coconut water, soaked sabja. Set hygiene checkpoints for hands. Label caffeine clearly; offer a caffeine-free glass too. Give a preparation plan; add Jain option, no honey, confirm practice.
+Judge bel ripeness by shell colour and aroma before cracking it for sherbet. Explain pulp extraction, fibre straining, and jaggery matching to ripeness. Finish with cleanup and leftover use so nothing prepared goes to waste.
 
-### 996. Flask And Bottle Carry: Grapefruit with Shiso Sabja Cooler for Terrace Gathering
+### 996. Moroccan Avocado and Almond Juice
 
-Plan this drink for a summer terrace gathering: carrying this in bottles without leaks, fizz loss or flavour fade, with yesterday's leftover base. Base: 130 ml grapefruit juice, 3 shredded shiso leaves, 160 ml chilled milk, agar cubes. Split night-before and morning work. Layer acid over the cold base; serve at once, do not blend. Write a serving guide.
+Blend avocado with milk, almonds, sugar and orange blossom water into a thick Moroccan avocado juice. Cover ripeness, preventing browning, thinning to a drinkable pour, and labelling milk and almond allergens. Flag allergens and caffeine clearly where they apply, in plain menu language.
 
-### 997. Jain Menu Section: Pomegranate Arils Green Apple Jelly Drink for Cooking Class
+### 997. Carbonating Juice with a Countertop Machine
 
-For a cooking class, tackle listing this in a Jain section of the menu accurately using pomegranate arils green apple jelly drink, with one blender jar. Base: 130 g green apple flesh, 2 tbsp pomegranate arils and 170 ml coconut water, soaked sabja. Split night-before and morning work. Give step-by-step notes.
+Carbonate diluted juice safely in a countertop machine without foam-over or sticky valves. Explain dilution, temperature, pulpy juices to avoid, and cleaning after sugary drinks. Note preparation time, holding limit and how leftovers should be stored or discarded.
 
-### 998. Layered Glass Presentation: Agar Jelly Guava Chia Drink for Society Meet
+### 998. Stevia Aftertaste Masking with Citrus
 
-At an apartment society meet (yesterday's leftover base), solve presenting this in visible layers for a photo-worthy serve for agar jelly guava chia drink. Base: 90 g ripe guava pulp, 60 g agar jelly cubes and 160 ml chilled milk. Give single-glass and twelve-glass quantities side by side, with non-linear spice corrections. Present as a checklist.
+Use stevia in iced tea with lemon and mint to mask its aftertaste, tasting three doses. Explain brand differences, labelling sweeteners, and a half-sugar compromise for family drinks. Describe presentation in the glass using only ingredients already in the recipe.
 
-### 999. Ice Quantity Planning: Jaboticaba Basil Jelly Drink for Farmhouse Brunch
+### 999. Banana Ripeness for Shakes and Lassi
 
-Design jaboticaba basil jelly drink for a farmhouse brunch: calculating ice needed so the last glass is as cold as the first, given one blender jar. Base: 120 g jaboticaba pulp, 5 torn basil leaves, 170 ml coconut milk, soaked chia. Provide two fallback swaps if a key ingredient runs out mid-service. Give a recipe with timings.
+Choose speckled bananas for shakes, firmer ones for lassi with curd tang. Explain browning control with lemon, freezing ripe bananas, and portion sugar honesty. Give storage limits for any base or syrup and signs it should be thrown away.
 
-### 1000. Ice Crusher Alternatives: Jackfruit Date Syrup Falooda Drink for Diwali Open House
+### 1000. German Apfelschorle Apple Spritzer Ratios
 
-With no garnish shopping at a Diwali open house, work out getting crushed-ice texture without an ice crusher for jackfruit date syrup falooda drink. Base: 120 g ripe jackfruit pulp, 2 tsp date syrup, 170 ml coconut water, soaked sabja. Define a taste standard, checkpoint spoon routine and correction doses for flavour drift. Write a recipe card.
+Mix cloudy apple juice with sparkling mineral water as apfelschorle and test three ratios side by side. Explain why highly carbonated water lifts apple aroma, serving temperature, and a lower-sugar ratio for a school canteen. Give quantities for two glasses and a twelve-glass batch, with the order of work.
 
-### 1001. Acid Swap Guide: Jamun Sabja Seeds Jelly Drink for Farmhouse Brunch
+### 1001. Citric Acid Dilution for Consistent Tartness
 
-Serving jamun sabja seeds jelly drink at a farmhouse brunch with one blender jar means solving swapping lemon, lime, tamarind and kokum acidity. Base: 100 g jamun pulp, 1 tsp soaked sabja seeds and 160 ml chilled milk. Write guest-facing wording for ingredients, sweetness and allergens, plus a short offer script. Give an outline with timings.
+Prepare a measured citric acid solution so tartness stays consistent when citrus fruit varies. Cover concentration, drop-by-drop adjustment, storage labelling, and never serving undiluted acid. Add a tasting checkpoint before serving and the correction for too sour or too sweet.
 
-### 1002. Sixty Rupee Glass: Chia Seeds Karonda Sabja Cooler for Wedding Welcome
+### 1002. Raw Mango Pulp Freezing for Off-Season
 
-Plan chia seeds karonda sabja cooler for a wedding welcome counter: making this for about sixty rupees a glass at home, with yesterday's leftover base. Base: 110 g karonda berry pulp, 1 tsp soaked chia seeds and 160 ml chilled milk plus 2 tsp sugar syrup. Track trimmings, leftovers and ice melt. List tips with quantities.
+Freeze raw mango pulp in flat packs for aam panna after the season ends. Explain blanching choices, portion sizes, thawing, and flavour loss after three months. Write the one-line menu description a cafe could print under the name.
 
 ### 1003. Child Safe Ingredients: Kiwi with Date Syrup Jelly Drink for Street Stall
 
 For a street-food stall, tackle checking ingredients unsuitable for young children using kiwi with date syrup jelly drink, with a self-serve dispenser. Base: 100 g peeled kiwi flesh, 2 tsp date syrup and 170 ml coconut milk, soaked chia. Map minute-by-minute timing from prep start. Fold fruit in last; serve at once before bitterness develops. Give a preparation plan.
 
-### 1004. Pairing With Grilled Food: Kokum with Shiso Jelly Drink for Homestay Breakfast
+### 1004. Watermelon Buying by Sound and Weight
 
-At a mountain homestay breakfast (one blender jar), solve pairing this with grilled and tandoori food outdoors for kokum with shiso jelly drink. Base: 25 ml kokum extract, 3 shredded shiso leaves and 170 ml coconut milk, soaked chia. Cost each glass fully. Layer acid over the cold base; serve at once, do not blend. Write a serving guide.
+Choose watermelons for juice by weight, field spot and sound, then test yield per fruit. Cover seedless versus seeded, chilling whole fruit, and using rind safely in a cooler. Add equipment alternatives for a small home kitchen with no special tools.
 
 ### 1005. Emulsion Stability: Lemon with Coffee Sabja Cooler for Street Stall
 
 Design this drink for a street-food stall: keeping the creamy blend from splitting. Base: 20 ml lemon juice with 30 ml strong cold coffee, finished with 160 ml chilled milk, agar cubes plus 1 tsp palm sugar. Track trimmings, leftovers and ice melt. Layer acid over the cold base; serve at once, do not blend. Give step-by-step notes.
 
-### 1006. Creamy Without Heaviness: Longan Nata de Coco Chia Drink for Workshop Break
+### 1006. Colombian Lulada with Lime
 
-With a self-serve dispenser at a library workshop break, work out making a creamy texture that does not feel heavy for longan nata de coco chia drink. Base: 90 g peeled longan flesh, 60 g coconut jelly cubes, 170 ml coconut water plus 1 tsp coconut sugar. Set hygiene checkpoints for hands. Present as a checklist.
+Crush lulo fruit with lime juice, sugar and ice into a frothy lulada, leaving some pulp for texture. Cover substituting when lulo is unavailable in India, managing its tartness, and serving it immediately before the foam settles. Note seasonal substitutions when the main ingredient is costly or unavailable.
 
-### 1007. Ice Cost Planning: Mandarin with Nutmeg Falooda Drink for Cooking Class
+### 1007. Cucumber and Dill Shrub, Savoury
 
-Serving mandarin with nutmeg falooda drink at a cooking class with one blender jar means solving planning ice purchase so cost and quality both hold. Base: 110 ml mandarin juice, a grating of nutmeg and 160 ml chilled milk, agar cubes. Map minute-by-minute timing from prep start to final pour. Give a recipe with timings.
+Make a savoury cucumber-dill shrub with white vinegar and salt, diluted with sparkling water. Explain keeping cucumber green, dill timing, and pairing it with grilled sandwiches instead of sweet drinks. Include a child-friendly mild glass and an adult version where heat or caffeine differs.
 
-### 1008. Iced But Not Numbing: Lime Juice Mangosteen Sabja Cooler for Terrace Gathering
+### 1008. Matcha Whisking Without Lumps
 
-Plan lime juice mangosteen sabja cooler for a summer terrace gathering: serving iced without numbing the palate, with yesterday's leftover base. Base: 120 g mangosteen segments, 15 ml lime juice and 170 ml coconut water, soaked sabja. Specify glass, fill level, garnish placement and the sentence used when handing it over. Write a recipe card.
+Sift matcha, whisk with a little warm water into paste, then add cold milk for an iced matcha latte. Cover chasen alternatives, caffeine labelling, and sweetness that does not mask the tea. State serving temperature and ice choice, and why they matter for this drink.
 
-### 1009. Watery Texture Fix: Nectarine with Basil Falooda Drink for Farmhouse Brunch
+### 1009. Karonda Pickling-Brined Cooler, Rinsed
 
-For a farmhouse brunch, tackle fixing a thin, watery texture using nectarine with basil falooda drink, with one blender jar. Base: 120 g nectarine flesh, 5 torn basil leaves and 170 ml coconut milk, soaked chia. Provide two fallback swaps if a key ingredient runs out mid-service, with dose changes. Give an outline with timings.
+Rinse salted karonda briefly and crush it into a sharp cooler, tasting before adding salt. Explain brine strength, colour, and serving small glasses with fried snacks. Warn about the single easiest mistake and how to rescue the glass if it happens.
 
 ### 1010. Spice Free Mild Version: Passion Fruit Sabja Seeds Falooda Drink for Street Stall
 
@@ -4050,57 +4048,57 @@ At a street-food stall , solve removing chilli and pepper heat for guests who ca
 
 Design peach with almond gum falooda drink for an apartment society meet: storing the finished drink and base safely in the fridge, given yesterday's leftover base. Base: 90 g ripe peach flesh, 1 tsp soaked almond gum, 170 ml coconut water. Give single-glass and twelve-glass quantities side by side, with non-linear spice corrections. Give a preparation plan.
 
-### 1012. Market Selection Guide: Pear with Melon Seeds Sabja Cooler for Society Meet
+### 1012. Levantine Jallab Date and Carob Drink
 
-With yesterday's leftover base at an apartment society meet, work out choosing ripe, flavourful main ingredient at the market for pear with melon seeds sabja cooler. Base: 100 g ripe pear flesh, 1 tbsp soaked melon seeds, 170 ml coconut water, soaked sabja plus 2 tsp sugar syrup. Track trimmings, leftovers and ice melt. Write a serving guide.
+Dilute date molasses and carob syrup with cold water, add rose water and top with pine nuts and raisins for jallab. Balance molasses depth against floral notes, keep raisins plump, and flag pine nuts for allergy labelling. Explain scaling for a family jug without simply multiplying every seasoning.
 
-### 1013. Elegant Dinner Presentation: Persimmon Nutmeg Chia Drink for Terrace Gathering
+### 1013. Hong Kong Yuenyeung, Coffee-Tea Mix
 
-Serving persimmon nutmeg chia drink at a summer terrace gathering with yesterday's leftover base means solving presenting this at a formal dinner beside wine glasses. Base: 130 g ripe persimmon pulp, a grating of nutmeg, 170 ml coconut milk, soaked chia. Track trimmings, leftovers and ice melt, assigning each a safe reuse or disposal. Give step-by-step notes.
+Mix strong milk tea with coffee for yuenyeung, served iced with condensed milk. Explain ratio tasting, caffeine labelling in bold, and a decaf version that keeps the roasted edge. Offer a Jain-friendly adaptation where relevant, without honey, and confirm guest practice.
 
-### 1014. Jain Guest Adaptation: Pineapple Kewda Water Jelly Drink for Society Meet
+### 1014. Beetroot Earthiness and Geosmin Control
 
-Plan pineapple kewda water jelly drink for an apartment society meet: adapting this for Jain guests with no honey, onion or garlic, with yesterday's leftover base. Base: 110 g ripe pineapple chunks, 1/2 tsp kewda water and 170 ml coconut water, soaked sabja plus 2 tsp jaggery. Define a taste standard with checkpoints. Present as a checklist.
+Reduce beetroot's earthy geosmin note with acid, ginger and chilling in a beetroot cooler. Cover cooking versus raw juice, staining, and pairing it with apple for children. Describe colour, aroma and first-sip taste so a beginner knows it worked.
 
-### 1015. Gluten Free Check: Pitanga with Pomegranate Arils Falooda Drink for Terrace Gathering
+### 1015. Jamun Season: Salt, Not Sugar
 
-For a summer terrace gathering, tackle checking every ingredient and garnish for hidden gluten using this drink. Base: 90 g pitanga cherries, 2 tbsp pomegranate arils, 170 ml coconut milk, soaked chia plus 1 tsp coconut sugar. Give single-glass and twelve-glass quantities together. Layer acid over the cold base; serve at once, do not blend. Give a recipe.
+Serve jamun sharbat with black salt and mint instead of extra sugar to highlight its astringency. Explain seed removal, staining, short season storage as frozen pulp, and pairing with chaat. Suggest a snack pairing and the glass size that suits the drink best.
 
-### 1016. Low Calorie Light Serve: Basil Pomelo Falooda Drink for Diwali Open House
+### 1016. Filipino Sago at Gulaman
 
-At a Diwali open house (no garnish shopping), solve lightening calories while keeping volume and satisfaction for basil pomelo falooda drink. Base: 130 g pomelo sacs, 5 torn basil leaves and 170 ml coconut water, soaked sabja plus 1 tsp palm sugar. Split work into night-before, morning and last-minute stages. Write a recipe card.
+Serve sago pearls and cubed gulaman jelly in brown-sugar syrup diluted with cold water and ice, Filipino style. Cover cooking sago until translucent, preventing pearls clumping as they cool, and portioning jelly cubes so a wide straw is actually needed. Give a make-ahead timeline: what waits overnight and what must be last-minute.
 
-### 1017. Pairing With Salad Lunch: Redcurrant with Cinnamon Falooda Drink for Beach Weekend
+### 1017. Mongolian Suutei Tsai Milk Tea
 
-Design redcurrant with cinnamon falooda drink for a beach-house weekend: pairing this with a grain salad lunch, given no garnish shopping. Base: 120 g redcurrants, 1/2 tsp ground cinnamon, 160 ml chilled milk, agar cubes. Map minute-by-minute timing from prep start to final pour, including holding limits. Give an outline with timings.
+Simmer tea leaves in milk and water with salt for suutei tsai, strained and served warm. Cover leaf quantity, preventing milk scorching, and how its savoury profile pairs with fried snacks. Include a lower-sugar version and say what changes in flavour when sugar drops.
 
-### 1018. Medicinal Flavour Fix: Sago Pomegranate Arils Jelly Drink for Diwali Open House
+### 1018. Black Pepper Piperine in Sweet Drinks
 
-With no garnish shopping at a Diwali open house, work out fixing a medicinal taste from herbs or floral ingredients for sago pomegranate arils jelly drink. Base: 90 ml cooked sago pearl base, 2 tbsp pomegranate arils, 170 ml coconut milk, soaked chia. Give single-glass and twelve-glass quantities together. List tips with quantities.
+Add cracked black pepper to a pineapple cooler and explain how piperine lifts sweetness without chilli burn. Cover grind size, resting time, and straining for a clear glass. Add a cost-per-glass estimate and one cheaper substitution that keeps the character.
 
-### 1019. Cold Infusion Timing: Agar Jelly Salak Sabja Cooler for Society Meet
+### 1019. Guest Feedback Cards for Recipe Tweaks
 
-Serving agar jelly salak sabja cooler at an apartment society meet with yesterday's leftover base means solving extracting flavour by cold infusion without bitterness or a stewed taste. Base: 110 g peeled salak flesh, 60 g agar jelly cubes and 160 ml chilled milk plus 1 tsp palm sugar. Provide two fallback swaps for shortages. Give a preparation plan.
+Design a three-question feedback card that tells you whether to adjust sweetness, tartness or portion. Explain collecting cards without annoying guests and acting on patterns, not single opinions. Finish with cleanup and leftover use so nothing prepared goes to waste.
 
 ### 1020. Ice Dilution Control: Soursop with Kokum Extract Chia Drink for Farmhouse Brunch
 
 Plan this drink for a farmhouse brunch: stopping melting ice from watering the drink down by half. Base: 90 g soursop pulp, 20 ml kokum extract and 170 ml coconut milk, soaked chia plus 2 tsp jaggery. Specify glass, fill level and garnish. Layer acid over the cold base; serve at once, do not blend. Write a serving guide.
 
-### 1021. Bitter Gourd Safety Check: Strawberry Orange Blossom Water Chia Drink for Farmhouse Brunch
+### 1021. Japanese Amazake, Alcohol-Free Style
 
-For a farmhouse brunch, tackle checking bitter ingredients that signal the batch must be discarded using strawberry orange blossom water chia drink, with one blender jar. Base: 100 g hulled strawberries, 1/2 tsp orange blossom water and 170 ml coconut milk, soaked chia plus 3 soaked dates. Write guest-facing wording for ingredients and allergens. Give step-by-step notes.
+Blend cooked rice with rice koji and hold it warm to make sweet amazake, then serve it thinned and chilled with grated ginger. State how to verify the batch stays alcohol-free, storage limits in the fridge, and a label line explaining koji to first-time guests. Flag allergens and caffeine clearly where they apply, in plain menu language.
 
-### 1022. Double Batch Splitting: Lemon Juice Sugarcane Falooda Drink for Diwali Open House
+### 1022. Sri Lankan King Coconut with Lime
 
-At a Diwali open house, solve splitting one base into mild and sweeter halves. Base: 130 ml fresh sugarcane juice, 15 ml lemon juice and 170 ml coconut milk, soaked chia. Track trimmings, leftovers and ice melt. Layer acid over the cold base; serve at once, do not blend. Present as a checklist.
+Serve king coconut water with a squeeze of lime and a pinch of salt, Sri Lankan style. Cover opening coconuts safely for a stall, freshness checks, and why added sugar usually ruins it. Note preparation time, holding limit and how leftovers should be stored or discarded.
 
-### 1023. Late Night Wind Down: Tamarillo with Lime Juice Falooda Drink for Society Meet
+### 1023. Basil Blackening in Cold Drinks
 
-Design tamarillo with lime juice falooda drink for an apartment society meet: serving a late-night alcohol-free drink that feels like a nightcap ritual, given yesterday's leftover base. Base: 90 g blanched tamarillo pulp, 15 ml lime juice and 170 ml coconut water, soaked sabja. Write guest-facing wording for ingredients and allergens. Give a recipe with timings.
+Keep basil green in strawberry drinks by bruising lightly, adding acid late and serving fast. Compare torn, muddled and blended basil for colour and flavour, and a mint substitute. Describe presentation in the glass using only ingredients already in the recipe.
 
-### 1024. Temperature Shock Method: Kewda Water Tender Coconut Chia Drink for Diwali Open House
+### 1024. Menu Engineering: Three Drinks That Carry a Stall
 
-With no garnish shopping at a Diwali open house, work out chilling a warm base fast without diluting or clouding it for kewda water tender coconut chia drink. Base: 110 ml tender coconut water, 1/2 tsp kewda water and 170 ml coconut milk, soaked chia plus 1 tsp coconut sugar. Cost each glass fully. Write a recipe card.
+Choose a hero, a familiar and a low-cost drink to anchor a small stall menu. Explain pricing psychology without deception, seasonal rotation, and retiring slow sellers. Give storage limits for any base or syrup and signs it should be thrown away.
 
 ### 1025. Layering Yuzu Over Matcha Coconut Falooda
 
