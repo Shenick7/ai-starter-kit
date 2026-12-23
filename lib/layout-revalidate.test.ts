@@ -15,6 +15,13 @@ test("the root layout does not cut the category pages' hourly revalidate", () =>
   }
 });
 
+test("the sponsor bar's data cache does not cut it either", () => {
+  const db = read("./db.ts");
+  const block = db.slice(db.indexOf('["active-sponsor-v1"]'), db.indexOf('["active-sponsor-v1"]') + 600);
+  assert.equal(Number(block.match(/revalidate: (\d+)/)?.[1]), 3600);
+  assert.match(read("../app/api/admin/sponsors/route.ts"), /revalidateTag\("sponsor"/);
+});
+
 test("pages that refresh every 5 minutes still say so themselves", () => {
   for (const page of ["../app/page.tsx", "../app/tools/page.tsx", "../app/largest-ai-prompt-library/page.tsx"]) {
     assert.equal(revalidateOf(read(page)), 300, page);
