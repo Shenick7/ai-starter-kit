@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/sponsor" },
   openGraph: { url: `${SITE_URL}/sponsor`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" },
 };
-export const dynamic = "force-dynamic";
+export const revalidate = 86400;
 
 export default async function Sponsor() {
   const s = await getStats();

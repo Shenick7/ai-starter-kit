@@ -10,7 +10,7 @@ export const KAGGLE_DATASET_URL = "https://www.kaggle.com/datasets/shenickjain/a
 export const ATTRIBUTION = "AI Starter Kit (aikitstart.com)";
 
 export const PDF_CACHE_CONTROL = "public, s-maxage=86400, stale-while-revalidate=604800";
-export const JSON_CACHE_CONTROL = "public, s-maxage=3600, stale-while-revalidate=86400";
+export const JSON_CACHE_CONTROL = "public, s-maxage=86400, stale-while-revalidate=604800";
 export const SEARCH_CACHE_CONTROL = "public, s-maxage=300, stale-while-revalidate=3600";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

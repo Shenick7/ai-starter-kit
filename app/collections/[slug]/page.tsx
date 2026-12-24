@@ -12,7 +12,7 @@ import { collectionDescription, collectionTitle, floorFreeTotal, formatExact, is
 import { getSeoStats } from "@/lib/seo-stats";
 import { getPublishedCollections } from "@/lib/seo-queries";
 
-export const revalidate = 3600;
+export const revalidate = 604800;
 export const dynamicParams = true;
 export async function generateStaticParams() {
   return [];
@@ -21,7 +21,7 @@ export async function generateStaticParams() {
 const cachedSamples = unstable_cache(
   (slug: string) => categoryPreviewSamples(slug, 3),
   ["seo-collection-samples-v1"],
-  { revalidate: 3600 },
+  { revalidate: 604800 },
 );
 
 async function load(slug: string) {

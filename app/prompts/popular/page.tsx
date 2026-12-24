@@ -7,7 +7,7 @@ import { getPopularCategoryCards } from "@/lib/seo-queries";
 import { formatExact } from "@/lib/seo-counts";
 import { SITE_URL } from "@/lib/util";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const URL = `${SITE_URL}/prompts/popular`;
 

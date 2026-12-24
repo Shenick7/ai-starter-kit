@@ -70,7 +70,7 @@ async function indexableCategoryRows(): Promise<CategorySitemapRow[]> {
 }
 
 const cachedIndexableCategoryRows = unstable_cache(indexableCategoryRows, ["sitemap-category-file-v3"], {
-  revalidate: 3600,
+  revalidate: 86400,
   tags: ["prompt-sitemap"],
 });
 

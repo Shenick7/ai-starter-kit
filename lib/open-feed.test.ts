@@ -67,7 +67,7 @@ test("page and limit stay inside public bounds", () => {
 test("JSON responses allow any origin and cache on the CDN", () => {
   const headers = cachedJsonHeaders(JSON_CACHE_CONTROL);
   assert.equal(headers["Access-Control-Allow-Origin"], "*");
-  assert.equal(headers["Cache-Control"], "public, s-maxage=3600, stale-while-revalidate=86400");
+  assert.equal(headers["Cache-Control"], "public, s-maxage=86400, stale-while-revalidate=604800");
   assert.equal(headers["Vercel-CDN-Cache-Control"], headers["Cache-Control"]);
   const search = cachedJsonHeaders(SEARCH_CACHE_CONTROL);
   assert.match(search["Cache-Control"], /s-maxage=300/);

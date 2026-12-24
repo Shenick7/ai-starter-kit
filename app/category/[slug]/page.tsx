@@ -10,7 +10,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd } from "@/lib/jsonld";
 import { SITE_URL, SITE_NAME } from "@/lib/util";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 export function generateStaticParams() { return CATEGORIES.map((c) => ({ slug: c.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

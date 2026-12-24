@@ -24,11 +24,13 @@ import { FREE_TOOLS } from "@/lib/free-tools";
 // is a ceiling for every page on the site. At 300 it cut the category
 // pages' own 3600 down to 5 minutes (x-nextjs-stale-time: 300 on
 // /prompts/yoga, 23 Dec 2026): each ~200KB category page was rebuilt 12
-// times an hour, and ISR writes were the largest hosting cost. Pages that
-// need 5 minutes set it themselves (home, tools, compare, press, live
-// counts). Approving a sponsor revalidates this layout straight away
-// (app/api/admin/approve); an expired sponsor can stay up to an hour.
-export const revalidate = 3600;
+// times an hour, and ISR writes were the largest hosting cost. Detail and
+// guide pages cache for 7 days, so this ceiling is 7 days too. Home,
+// category, and sitemap routes set 24 hours themselves. Approving a
+// sponsor or a tool revalidates this layout straight away
+// (app/api/admin/approve, app/api/admin/sponsors); a sponsor week that
+// starts or ends on its own shows within 7 days.
+export const revalidate = 604800;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

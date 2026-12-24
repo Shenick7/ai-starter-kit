@@ -285,7 +285,7 @@ export async function listGroupSitemap(): Promise<{ slug: string; pages: number 
   }
 }
 
-export const getGroupSitemap = unstable_cache(listGroupSitemap, ["seo-group-sitemap-v1"], { revalidate: 3600 });
+export const getGroupSitemap = unstable_cache(listGroupSitemap, ["seo-group-sitemap-v1"], { revalidate: 86400 });
 
 export async function listGroupCategories(group: string, page: number): Promise<SeoCategoryCard[] | null> {
   if (!SLUG.test(group) || !Number.isInteger(page) || page < 1) return null;
@@ -433,7 +433,7 @@ async function loadPublishedCollections(): Promise<PublishedCollection[]> {
   }
 }
 
-export const getPublishedCollections = unstable_cache(loadPublishedCollections, ["seo-collections-v1"], { revalidate: 3600 });
+export const getPublishedCollections = unstable_cache(loadPublishedCollections, ["seo-collections-v1"], { revalidate: 86400 });
 
 export function collectionDef(slug: string): CollectionDef | undefined {
   return COLLECTIONS.find((c) => c.slug === slug);
@@ -442,7 +442,7 @@ export function collectionDef(slug: string): CollectionDef | undefined {
 const cachedPopularCards = unstable_cache(
   (slugs: string[]) => categoriesBySlugs(slugs),
   ["seo-popular-cards-v1"],
-  { revalidate: 3600 },
+  { revalidate: 86400 },
 );
 
 /**

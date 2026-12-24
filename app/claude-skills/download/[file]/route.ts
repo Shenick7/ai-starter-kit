@@ -35,7 +35,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
     headers: {
       "content-type": "application/zip",
       "content-disposition": `attachment; filename="${file}"`,
-      "cache-control": "public, max-age=3600",
+      "cache-control": "public, s-maxage=86400, stale-while-revalidate=604800",
     },
   });
 }

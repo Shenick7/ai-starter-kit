@@ -6,7 +6,7 @@ import { GROUP_PAGE_SIZE, listGroupCategories, readGroup } from "@/lib/seo-queri
 import { groupPageStatus } from "@/lib/seo-http";
 import { SITE_URL } from "@/lib/util";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 export async function generateStaticParams() {
   return [];

@@ -115,7 +115,7 @@ function isProductionBuild(): boolean {
 // Successful counts and timeouts are both cached. A timeout is null, not 0,
 // and must not be retried on every page view while the table is under load.
 const cachedRetiredCount = unstable_cache(() => countRetiredPrompts(db()), ["retired-count-v1"], {
-  revalidate: 3600,
+  revalidate: 86400,
   tags: ["retired-count"],
 });
 
