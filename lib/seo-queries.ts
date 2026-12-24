@@ -5,7 +5,7 @@ import { hasDb, sql } from "@/lib/db";
 import { isUndefinedColumn } from "@/lib/db-errors";
 import { COMPLETE_FREE_COUNT, COMPLETE_PROMPT_COUNT, hiddenColumnAvailable, visibleOnly } from "@/lib/prompt-db";
 import { COLLECTIONS, MIN_COLLECTION_CATEGORIES, type CollectionDef } from "@/lib/seo-collections";
-import { INDEX_GATE_MAX_SAME_OPENING_SHARE } from "@/lib/seo-index-gate";
+import { INDEX_GATE_MAX_SAME_OPENING_SHARE, handWrittenCategorySlugs } from "@/lib/seo-index-gate";
 
 type Sql = ReturnType<typeof postgres>;
 
@@ -140,9 +140,18 @@ export async function listCompleteCategorySlugs(): Promise<string[] | null> {
 // index lookup of the first 25 rows per category (prompts_category_sort_idx);
 // all-free keeps the same first-25 sample, legacy is_free is not consulted. No join
 // across the whole prompts table, and no new index. Cached by the caller.
-export async function listNoindexCategorySlugs(): Promise<string[] | null> {
+//
+// Only hand-written slugs are checked. The sitemap drops every other
+// category before it reads this list, so sampling all ~10,200 complete
+// categories read ~188,000 pages for nothing and ran 38.1s against the
+// 40s cap (24 Dec, production, read-only EXPLAIN ANALYZE). The 194
+// hand-written categories read ~3,700 pages in 0.84s and give the same
+// blocked list for every slug the sitemap can show.
+export async function listNoindexCategorySlugs(slugs: readonly string[] = handWrittenCategorySlugs()): Promise<string[] | null> {
   const q = db();
   if (!q) return null;
+  const checked = slugs.filter((s) => SLUG.test(s));
+  if (checked.length === 0) return [];
   const vis = (await hiddenColumnAvailable(q)) ? "and c.hidden_at is null" : "";
   try {
     const rows = await q.begin(async (tx) => {
@@ -165,13 +174,14 @@ export async function listNoindexCategorySlugs(): Promise<string[] | null> {
               where c.parent_slug is not null
                 and c.prompt_count >= ${Number(COMPLETE_PROMPT_COUNT)}
                 and c.free_count >= ${Number(COMPLETE_FREE_COUNT)} ${vis}
+                and c.slug = any($1::text[])
             ) openings
             where opening is not null and opening <> ''
           ) marked
           group by category
         ) shares
         where share > ${Number(INDEX_GATE_MAX_SAME_OPENING_SHARE)}
-      `) as unknown as { slug: string }[];
+      `, [checked as string[]]) as unknown as { slug: string }[];
     });
     return rows.map((r) => r.slug);
   } catch (e) {
@@ -187,7 +197,8 @@ async function loadNoindexCategorySlugs(): Promise<string[]> {
 }
 
 // Daily cache. A failure throws so it is not stored as "index everything".
-export const getNoindexCategorySlugs = unstable_cache(loadNoindexCategorySlugs, ["seo-noindex-v1"], { revalidate: 86400 });
+// v2: the list now covers hand-written slugs only.
+export const getNoindexCategorySlugs = unstable_cache(loadNoindexCategorySlugs, ["seo-noindex-v2"], { revalidate: 86400 });
 
 export async function categoryOpeningShare(slug: string): Promise<number | null> {
   if (!SLUG.test(slug)) return null;

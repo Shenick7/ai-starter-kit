@@ -4,7 +4,7 @@
 // covers that path end to end plus the trigram title-branch gate.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clampStatementTimeout, exactLexemeTsquery, formatSearchTiming, fullTextSearchPlan, FTS_FENCE_TIMEOUT_MS, FTS_WALK_TIMEOUT_MS, isCommonSearchWord, SEARCH_WORK_MEM, searchPasses, statementBudgetLeft, toPrefixTsquery, useTitleBranch } from "./prompt-db";
+import { clampStatementTimeout, exactLexemeTsquery, formatSearchTiming, fullTextSearchPlan, FTS_FENCE_TIMEOUT_MS, FTS_RETRY_TIMEOUT_MS, FTS_WALK_TIMEOUT_MS, isCommonSearchWord, SEARCH_WORK_MEM, searchPasses, statementBudgetLeft, toPrefixTsquery, useTitleBranch } from "./prompt-db";
 import { searchQueryForDb } from "./search-query";
 
 test("filler words are dropped before the tsquery (P0 query)", () => {
@@ -166,7 +166,7 @@ test("notes app is the production prefix on both passes, and a plural retry is n
   assert.equal(notes[0].ftsFence, true);
   assert.equal(notes[0].timeoutMs, 1600);
   assert.equal(notes[1].ftsFence, true);
-  assert.equal(notes[1].timeoutMs, 1200);
+  assert.equal(notes[1].timeoutMs, 2500);
   assert.equal(exactLexemeTsquery(searchQueryForDb("notes app")), null);
   assert.ok(notes.every((pass) => pass.tsquery.split(" & ").every((term) => term.endsWith(":*"))));
 
@@ -174,7 +174,7 @@ test("notes app is the production prefix on both passes, and a plural retry is n
   assert.deepEqual(deliveries.map((pass) => pass.tsquery), ["deliveries:*", "deliveries:*"]);
   assert.equal(deliveries[0].ftsFence, false);
   assert.equal(deliveries[0].timeoutMs, 1600);
-  assert.equal(deliveries[1].timeoutMs, 1200);
+  assert.equal(deliveries[1].timeoutMs, 2500);
   assert.equal(exactLexemeTsquery("deliveries"), "(deliveries:* | delivery)");
   assert.equal(queryHits("(deliveries:* | delivery)", ["deliveries"]), true);
   assert.equal(queryHits("(deliveries:* | delivery)", ["delivery"]), true);
@@ -190,10 +190,13 @@ test("notes app is the production prefix on both passes, and a plural retry is n
 
 test("every query walks ids first and the fence is only the timeout retry", () => {
   assert.deepEqual(fullTextSearchPlan(1), { ftsFence: false, timeoutMs: FTS_WALK_TIMEOUT_MS });
-  assert.deepEqual(fullTextSearchPlan(2), { ftsFence: true, timeoutMs: FTS_FENCE_TIMEOUT_MS });
+  assert.deepEqual(fullTextSearchPlan(2), { ftsFence: true, timeoutMs: FTS_RETRY_TIMEOUT_MS });
   assert.equal(FTS_WALK_TIMEOUT_MS, 1600);
   assert.equal(FTS_FENCE_TIMEOUT_MS, 1200);
-  assert.ok(FTS_WALK_TIMEOUT_MS + FTS_FENCE_TIMEOUT_MS <= 2800);
+  // 24 Dec: the retry gets the full statement cap. Worst case is 4.1s.
+  assert.equal(FTS_RETRY_TIMEOUT_MS, 2500);
+  assert.equal(clampStatementTimeout(FTS_RETRY_TIMEOUT_MS), 2500);
+  assert.ok(FTS_WALK_TIMEOUT_MS + FTS_RETRY_TIMEOUT_MS <= 4100);
   assert.equal(fullTextSearchPlan(1).ftsFence, false);
 });
 
@@ -230,11 +233,15 @@ test("a rare single word starts on the GIN lookup, a common one keeps the walk",
     assert.equal(passes[0].ftsFence, true, word);
     assert.equal(passes[0].timeoutMs, FTS_WALK_TIMEOUT_MS, word);
     assert.equal(passes[1].ftsFence, true, word);
-    assert.equal(passes[1].timeoutMs, FTS_FENCE_TIMEOUT_MS, word);
+    assert.equal(passes[1].timeoutMs, FTS_RETRY_TIMEOUT_MS, word);
     assert.equal(passes[0].tsquery, `${word}:*`);
   }
   for (const word of ["teachers", "travel", "email", "student", "app"]) {
     assert.equal(searchPasses(word, COMMON)[0].ftsFence, false, word);
+    // 24 Dec: a common word retries its walk. Its fence reads every match
+    // (teachers: 110,257 heap pages) and cannot finish.
+    assert.equal(searchPasses(word, COMMON)[1].ftsFence, false, word);
+    assert.equal(searchPasses(word, COMMON)[1].timeoutMs, FTS_RETRY_TIMEOUT_MS, word);
   }
   // Filler words are dropped first: this is the single word "teachers".
   assert.equal(searchPasses("ai prompts for teachers", COMMON)[0].ftsFence, false);
@@ -243,6 +250,8 @@ test("a rare single word starts on the GIN lookup, a common one keeps the walk",
 
 test("without statistics every single word keeps production's walk", () => {
   assert.equal(searchPasses("gardeners")[0].ftsFence, false);
+  // Unknown statistics keep the fence as the retry.
+  assert.equal(searchPasses("gardeners", null)[1].ftsFence, true);
   assert.equal(searchPasses("gardeners", null)[0].ftsFence, false);
   // Multi-word queries are unchanged either way.
   assert.equal(searchPasses("notes app", COMMON)[0].ftsFence, true);

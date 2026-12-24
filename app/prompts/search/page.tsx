@@ -32,8 +32,11 @@ const cachedPromptSearch = unstable_cache(
   // and renders the same "took too long" state.
   (q: string) => rejectFailedSearch(searchPrompts(q, null)),
   // v7 drops an empty farriers page cached when the other-number query timed out.
+  // An hour, not 5 minutes: every refresh of a stale term is a cold read
+  // of 12,000-26,000 heap pages, and a burst of them at 9 AM IST timed out
+  // together (24 Dec). New prompts reach search within the hour.
   ["prompt-search-v7"],
-  { revalidate: 300, tags: ["prompt-search"] },
+  { revalidate: 3600, tags: ["prompt-search"] },
 );
 
 export async function generateMetadata(): Promise<Metadata> {

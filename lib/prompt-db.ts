@@ -182,8 +182,19 @@ export const FTS_WALK_TIMEOUT_MS = 1600;
 // Id-only fence lookups on the previous preview were 15–180ms. An older
 // full-body fence for nurses was about 1.2s, and bakers was 1.38s, so
 // 900ms can cancel a lookup that would have returned. 1.2s covers those
-// measurements. 1.6s + 1.2s stays under 2.8s.
+// measurements. It still caps the single-word other-number addition.
 export const FTS_FENCE_TIMEOUT_MS = 1200;
+// The timeout retry runs the same plan again with the full 2.5s cap. It is
+// a continuation: the pages the first pass read are now cached, so it only
+// has to finish the rest. On 24 Dec (production, read-only) the first read
+// of each failing search's GIN matches took 1.0-1.5s even on a scaled-up
+// compute (interview questions 1.51s, gst invoice 1.35s, yoga 1.03s) and
+// 0.05-0.3s once read. A 1.2s retry cut those first reads off, and after
+// the night scale-down they take several seconds. A common word's retry
+// is the id walk again, not the fence: "teachers" has 136,566 matches on
+// 110,257 heap pages, so its fence can never finish, while its walk reads
+// about 9,000 pages to the 51st match.
+export const FTS_RETRY_TIMEOUT_MS = 2500;
 
 export function clampStatementTimeout(ms: number): number {
   if (!Number.isInteger(ms) || ms < 200 || ms > 2500) throw new Error("statement timeout out of range");
@@ -221,7 +232,7 @@ function statementTimeoutSql(ms: number): string {
 // what is left of that cap. The retry does not turn index scans off.
 export function fullTextSearchPlan(attempt: 1 | 2): { ftsFence: boolean; timeoutMs: number } {
   if (attempt === 1) return { ftsFence: false, timeoutMs: FTS_WALK_TIMEOUT_MS };
-  return { ftsFence: true, timeoutMs: FTS_FENCE_TIMEOUT_MS };
+  return { ftsFence: true, timeoutMs: FTS_RETRY_TIMEOUT_MS };
 }
 
 // The passes the public search runs, in order. Both send production's
@@ -288,10 +299,14 @@ export function searchPasses(query: string, commonElems: readonly string[] | nul
   const words = dbq.toLowerCase().match(/[a-z0-9]+/g) ?? [];
   // Unknown statistics keep production's order: walk first.
   const rareWord = words.length === 1 && commonElems != null && !isCommonSearchWord(words[0], commonElems);
+  const commonWord = words.length === 1 && commonElems != null && isCommonSearchWord(words[0], commonElems);
   const first = words.length >= 2 || rareWord
     ? { ftsFence: true, timeoutMs: FTS_WALK_TIMEOUT_MS }
     : fullTextSearchPlan(1);
-  const second = fullTextSearchPlan(2);
+  // A known common word retries its walk; everything else retries the fence.
+  const second = commonWord
+    ? { ftsFence: false, timeoutMs: FTS_RETRY_TIMEOUT_MS }
+    : fullTextSearchPlan(2);
   return [
     { attempt: 1, ftsFence: first.ftsFence, timeoutMs: first.timeoutMs, tsquery },
     { attempt: 2, ftsFence: second.ftsFence, timeoutMs: second.timeoutMs, tsquery },

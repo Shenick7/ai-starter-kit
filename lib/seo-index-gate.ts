@@ -44,6 +44,11 @@ export function isHandWrittenCategory(slug: string): boolean {
   return INDEXABLE_SLUGS.has(slug);
 }
 
+/** Every hand-written (indexable) slug. Only these can reach the sitemap. */
+export function handWrittenCategorySlugs(): string[] {
+  return [...INDEXABLE_SLUGS];
+}
+
 export function indexableSlugCount(): number {
   return INDEXABLE_SLUGS.size;
 }

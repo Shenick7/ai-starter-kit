@@ -41,7 +41,7 @@ export async function sitemapFileCount(): Promise<number> {
   return (await sitemapFiles()).length;
 }
 
-async function indexableCategoryRows(): Promise<CategorySitemapRow[]> {
+async function candidateCategoryRows(): Promise<CategorySitemapRow[]> {
   const rows = await listCategorySitemapRows();
   const base = rows ?? PROMPT_CATEGORIES.map((c) => ({ slug: c.slug, lastmod: null }));
   // Hand-written categories that ship only their free prompts are not in the
@@ -54,25 +54,35 @@ async function indexableCategoryRows(): Promise<CategorySitemapRow[]> {
     ? FREE_ONLY_CATEGORY_SLUGS.filter((slug) => !seen.has(slug) && !hidden.has(slug) && isHandWrittenCategory(slug)).map((slug) => ({ slug, lastmod: null }))
     : [];
   // Template-built categories never go in the sitemap (lib/seo-index-gate.ts).
-  const all = [...base, ...extras].filter((row) => isHandWrittenCategory(row.slug));
-  try {
-    const blocked = await getNoindexCategorySlugs();
-    console.log(`seo noindex ${blocked.length} of ${all.length} complete categories`);
-    const block = new Set(blocked);
-    return all.filter((row) => !block.has(row.slug));
-  } catch (e) {
-    // A failed gate must not fail the deploy. Category pages still noindex
-    // themselves from their own 25-row check. This response lists every
-    // complete category until the next revalidation retries the gate.
-    console.error("sitemap indexing gate unavailable", e);
-    return all;
-  }
+  return [...base, ...extras].filter((row) => isHandWrittenCategory(row.slug));
 }
 
-const cachedIndexableCategoryRows = unstable_cache(indexableCategoryRows, ["sitemap-category-file-v3"], {
+// Throws when the gate query fails, so a failure is not stored for a day.
+async function gatedCategoryRows(): Promise<CategorySitemapRow[]> {
+  const all = await candidateCategoryRows();
+  const blocked = await getNoindexCategorySlugs();
+  console.log(`seo noindex ${blocked.length} of ${all.length} complete categories`);
+  const block = new Set(blocked);
+  return all.filter((row) => !block.has(row.slug));
+}
+
+const cachedGatedCategoryRows = unstable_cache(gatedCategoryRows, ["sitemap-category-file-v4"], {
   revalidate: 86400,
   tags: ["prompt-sitemap"],
 });
+
+async function indexableCategoryRows(): Promise<CategorySitemapRow[]> {
+  try {
+    return await cachedGatedCategoryRows();
+  } catch (e) {
+    // A failed gate must not fail the deploy. Category pages still noindex
+    // themselves from their own 25-row check. This response lists every
+    // complete hand-written category; the data cache does not keep it, so
+    // the next request retries the gate instead of serving this for a day.
+    console.error("sitemap indexing gate unavailable", e);
+    return candidateCategoryRows();
+  }
+}
 
 export async function sitemapEntries(id: number): Promise<SitemapEntry[]> {
   if (id === 0) {
@@ -90,7 +100,7 @@ export async function sitemapEntries(id: number): Promise<SitemapEntry[]> {
     }
     return [...fixed, ...cats, ...guides, ...tools, ...compares, ...collections, ...groupUrls];
   }
-  const rows = await cachedIndexableCategoryRows();
+  const rows = await indexableCategoryRows();
   const offset = (id - 1) * SITEMAP_URL_LIMIT;
   return rows.slice(offset, offset + SITEMAP_URL_LIMIT).map((row) => ({ ...loc(`/prompts/${row.slug}`), ...(row.lastmod ? { lastmod: row.lastmod } : {}) }));
 }
