@@ -1,6 +1,6 @@
 # Mocktails — 1,025 alcohol-free prompts (100% free, CC BY 4.0)
 
-Status: OFFLINE DRAFT, finished 23 Dec 2026. All 1,025 prompts are 100% free under CC BY 4.0; there is no free/paid split. Batch0 remains hidden: no swap, unhide, merge or publish has been done from this draft. 152 rows were rewritten on 23 Dec 2026 to break same-intent clusters (see EVIDENCE-finish-2026-12-23.md).
+Status: OFFLINE DRAFT, finished 23 Dec 2026. All 1,025 prompts are 100% free under CC BY 4.0; there is no free/paid split. Batch0 remains hidden: no swap, unhide, merge or publish has been done from this draft. 152 rows were rewritten on 23 Dec 2026 to break same-intent clusters (see EVIDENCE-finish-2026-12-23.md). On 24 Dec 2026, Claude REJECT safety fixes were applied to 32 rows: curd/milk holding limits with ice/cooler or non-dairy options, and food-grade calendula specification for marigold rows (see EVIDENCE-claude-reject-fix-2026-12-24.md).
 
 ## Prompts (1-1025)
 
@@ -2006,7 +2006,7 @@ At a wedding sangeet night (a self-serve dispenser), solve choosing a clear stra
 
 ### 501. Low Sugar Diabetic Friendly: Corn Silk Tea with Marigold Refresher for Hostel Room
 
-Design corn silk tea with marigold refresher for a hostel common room: cutting sugar sharply while keeping the drink satisfying, given twelve glasses. Base: 140 ml corn silk infusion, 1 tbsp marigold petals, 190 ml cold water. Set hygiene checkpoints for hands, ice, garnish and holding time, with clear discard triggers. Give step-by-step notes.
+Design corn silk tea with marigold refresher for a hostel common room: cutting sugar sharply while keeping the drink satisfying, given twelve glasses. Base: 140 ml corn silk infusion, 1 tbsp marigold petals, 190 ml cold water. Set hygiene checkpoints for hands, ice, garnish and holding time, with clear discard triggers. Use only food-grade calendula (Calendula officinalis) petals sold for food, unsprayed and pesticide-free, never florist or puja Tagetes marigolds; rinse gently, and discard the batch if the source cannot be confirmed. Give step-by-step notes.
 
 ### 502. Weak Flavour Diagnosis: Cranberry Elderflower Sharbat for Office Farewell
 
@@ -2114,7 +2114,7 @@ Serving kukicha with clove sharbat at a book club meeting with just two glasses 
 
 ### 528. Jain Menu Section: Marigold Lavender Tea Refresher for Cooking Class
 
-Plan marigold lavender tea refresher for a cooking class: listing this in a Jain section of the menu accurately, with minimal washing up. Base: 100 ml lavender bud infusion, 1 tbsp marigold petals and 180 ml chilled water. Set hygiene checkpoints for hands. Write a recipe card; add a Jain option without honey and confirm guest practice.
+Plan marigold lavender tea refresher for a cooking class: listing this in a Jain section of the menu accurately, with minimal washing up. Base: 100 ml lavender bud infusion, 1 tbsp marigold petals and 180 ml chilled water. Set hygiene checkpoints for hands. On the Jain menu, name the flower precisely: food-grade calendula (Calendula officinalis), unsprayed and grown for food use, not ornamental Tagetes marigold from a florist; confirm the supplier before listing it. Write a recipe card; add a Jain option without honey and confirm guest practice.
 
 ### 529. Late Night Wind Down: Lavender Tea Sabja Seeds Sharbat for Wedding Welcome
 
@@ -2162,11 +2162,11 @@ Serving mandarin celery salt refresher at a family lunch after a temple visit wi
 
 ### 540. Silky Strained Texture: Marigold Tea Chamomile Sharbat for Wedding Welcome
 
-Plan marigold tea chamomile sharbat for a wedding welcome counter: achieving a silky texture from fibrous fruit, with a strict serve-by time. Base: 140 ml marigold petal infusion, 1 tbsp chamomile flowers, 170 ml coconut water. Cost each glass, identify the priciest element and protect quality without shrinking the serve. Write a serving guide.
+Plan marigold tea chamomile sharbat for a wedding welcome counter: achieving a silky texture from fibrous fruit, with a strict serve-by time. Base: 140 ml marigold petal infusion, 1 tbsp chamomile flowers, 170 ml coconut water. Cost each glass, identify the priciest element and protect quality without shrinking the serve. Strain only food-grade calendula (Calendula officinalis) petals that are unsprayed and pesticide-free, bought as a food ingredient rather than wedding-decoration Tagetes marigolds, and keep the supplier label with the batch. Write a serving guide.
 
 ### 541. Caffeine Free Evening: Sabja Seeds Marigold Tea Refresher for Christmas Lunch
 
-For a Christmas lunch, tackle removing caffeine so the drink works after dinner using sabja seeds marigold tea refresher, with minimal washing up. Base: 100 ml marigold petal infusion, 1 tsp soaked sabja seeds and 180 ml chilled water plus a few stevia drops. Set hygiene checkpoints for hands, ice, garnish and holding time. Give step-by-step notes.
+For a Christmas lunch, tackle removing caffeine so the drink works after dinner using sabja seeds marigold tea refresher, with minimal washing up. Base: 100 ml marigold petal infusion, 1 tsp soaked sabja seeds and 180 ml chilled water plus a few stevia drops. Set hygiene checkpoints for hands, ice, garnish and holding time. For the evening refresher use food-grade calendula (Calendula officinalis), unsprayed and sold for food, never sprayed ornamental Tagetes marigolds; rinse the petals and note the source on the prep sheet. Give step-by-step notes.
 
 ### 542. Festival Open House: Moringa Leaf Lemon Juice Cooler for Christmas Lunch
 
@@ -2370,7 +2370,7 @@ Soak long-grain rice and a cinnamon stick, blend, strain through cloth and sweet
 
 ### 592. Price Per Glass Costing: Almond with Rose Water Milk Cooler for Sports Day
 
-With no fridge for two hours at a sports-day cooler station, work out costing this drink per glass for a cafe menu for almond with rose water milk cooler. Base: 200 ml soaked almond milk with 1/2 tsp rose water, plus 100 ml cold water, 4 ice cubes. Provide two fallback swaps for shortages. Write a recipe card.
+With no fridge for two hours at a sports-day cooler station, work out costing this drink per glass for a cafe menu for almond with rose water milk cooler. Base: 200 ml soaked almond milk with 1/2 tsp rose water, plus 100 ml cold water, 4 ice cubes. Provide two fallback swaps for shortages. Count cooler ice in the per-glass cost: keep the almond milk sealed in an ice-packed cooler at or below 5°C, serve within 2 hours of opening (1 hour in sports-day heat above 32°C), then discard leftovers instead of topping up the station jug. Write a recipe card.
 
 ### 593. Ice Crusher Alternatives: Apple Melon Seeds Shake for Terrace Gathering
 
@@ -2418,7 +2418,7 @@ Design blood orange with matcha smoothie for a farmhouse brunch: adding a crunch
 
 ### 604. Allergen Labelled Serve: Blueberry Palm Sugar Milk Cooler for Diwali Open House
 
-With a possible power cut at a Diwali open house, work out serving this where guests must see every allergen clearly for blueberry palm sugar milk cooler. Base: 120 g blueberries, 2 tsp palm sugar and 170 ml oat milk. Give single-glass and twelve-glass quantities side by side, with non-linear spice corrections. Write a serving guide.
+With a possible power cut at a Diwali open house, work out serving this where guests must see every allergen clearly for blueberry palm sugar milk cooler. Base: 120 g blueberries, 2 tsp palm sugar and 170 ml oat milk. Give single-glass and twelve-glass quantities side by side, with non-linear spice corrections. If power fails, move the oat milk into a cooler packed with ice at or below 5°C, write the discard time beside the allergen label, use it within 2 hours (1 hour if the room is above 32°C), and throw away anything held longer. Write a serving guide.
 
 ### 605. Yield And Waste Audit: Mace Breadfruit Shake for Street Stall
 
@@ -2430,7 +2430,7 @@ Plan breadfruit with pandan shake for a beach-house weekend: choosing between ho
 
 ### 607. Cooking Class Demo: Ginger Butternut Squash Milk Cooler for Diwali Open House
 
-For a Diwali open house, tackle demonstrating this drink to a class so students can repeat it at home using ginger butternut squash milk cooler, with a possible power cut. Base: 130 g roasted butternut puree, 1 tsp grated fresh ginger, 180 ml pasteurised milk. Write guest-facing wording for ingredients and allergens. Give a recipe with timings.
+For a Diwali open house, tackle demonstrating this drink to a class so students can repeat it at home using ginger butternut squash milk cooler, with a possible power cut. Base: 130 g roasted butternut puree, 1 tsp grated fresh ginger, 180 ml pasteurised milk. Write guest-facing wording for ingredients and allergens. For the demo, keep pasteurised milk in a cooler with ice packs at or below 5°C during any power cut, serve within 2 hours of leaving refrigeration (1 hour above 32°C), discard the remainder, and offer oat milk as the non-dairy alternative. Give a recipe with timings.
 
 ### 608. Layering Without Mixing: Cape Gooseberry with Coconut Sugar Milk Cooler for School Fete
 
@@ -2438,7 +2438,7 @@ At a school fete stall (frozen fruit instead of fresh), solve layering two densi
 
 ### 609. Travel Friendly Adaptation: Cashew with Cocoa Milk Cooler for Diwali Open House
 
-Design cashew with cocoa milk cooler for a Diwali open house: adapting this for travel without fresh garnish or ice, given a possible power cut. Base: 180 ml soaked cashew milk, 1 tsp cocoa powder and 90 ml chilled water. Define a taste standard, checkpoint spoon routine and correction doses. Give an outline with timings.
+Design cashew with cocoa milk cooler for a Diwali open house: adapting this for travel without fresh garnish or ice, given a possible power cut. Base: 180 ml soaked cashew milk, 1 tsp cocoa powder and 90 ml chilled water. Define a taste standard, checkpoint spoon routine and correction doses. Do not carry homemade cashew milk unrefrigerated: travel with a sealed shelf-stable cashew or oat carton and open it only at serving, or use an ice-packed cooler at or below 5°C; either way consume within 2 hours of opening (1 hour above 32°C) and discard the rest. Give an outline with timings.
 
 ### 610. Syrup Batch Planning: Melon Seeds Cashew Cream Blend for Society Meet
 
@@ -2466,11 +2466,11 @@ Design coconut flesh orange blossom water shake for a farmhouse brunch: testing 
 
 ### 616. Temperature Contrast Serve: Coconut Flesh Turmeric Milk Cooler for Diwali Open House
 
-With a possible power cut at a Diwali open house, work out serving warm and cold elements in one glass for coconut flesh turmeric milk cooler. Base: 120 g tender coconut flesh, 1/4 tsp turmeric powder, 180 ml pasteurised milk. Map minute-by-minute timing from prep start to final pour, including holding limits. Write a recipe card.
+With a possible power cut at a Diwali open house, work out serving warm and cold elements in one glass for coconut flesh turmeric milk cooler. Base: 120 g tender coconut flesh, 1/4 tsp turmeric powder, 180 ml pasteurised milk. Map minute-by-minute timing from prep start to final pour, including holding limits. Hold the cold milk in an ice cooler at or below 5°C and any warm portion at or above 60°C, assemble each glass to order, and discard anything sitting between those temperatures for over 2 hours (1 hour above 32°C); coconut milk works as the non-dairy swap. Write a recipe card.
 
 ### 617. Pairing With Fruit Platter: Custard Apple with Sesame Seeds Smoothie for Farmhouse Brunch
 
-Serving custard apple with sesame seeds smoothie at a farmhouse brunch with a possible power cut means solving serving this with a fresh fruit platter. Base: 150 g custard apple pulp, 1 tsp toasted sesame seeds and 180 ml coconut milk. Write guest-facing wording for ingredients, sweetness and allergens. Give an outline with timings.
+Serving custard apple with sesame seeds smoothie at a farmhouse brunch with a possible power cut means solving serving this with a fresh fruit platter. Base: 150 g custard apple pulp, 1 tsp toasted sesame seeds and 180 ml coconut milk. Write guest-facing wording for ingredients, sweetness and allergens. Keep the coconut milk in a cooler with ice at or below 5°C if power goes, pour beside the fruit platter in small rounds, finish within 2 hours (1 hour above 32°C), and discard what remains rather than leaving it out for grazing. Give an outline with timings.
 
 ### 618. Chettinad Panakam with Sukku and Jaggery
 
@@ -2490,7 +2490,7 @@ Design durian melon seeds cream blend for an office pantry break: serving this c
 
 ### 622. Power Cut Backup: Durian Palm Sugar Cream Blend for Cooking Class
 
-With small 150 ml glasses at a cooking class, work out finishing service during a power cut with no fridge or blender for durian palm sugar cream blend. Base: 120 g durian pulp with 2 tsp palm sugar, plus 170 ml oat milk. Split work into night-before, morning and last-minute stages. Present as a checklist.
+With small 150 ml glasses at a cooking class, work out finishing service during a power cut with no fridge or blender for durian palm sugar cream blend. Base: 120 g durian pulp with 2 tsp palm sugar, plus 170 ml oat milk. Split work into night-before, morning and last-minute stages. Checklist safety step: pre-chill everything, hold the oat milk in an ice-packed cooler at or below 5°C, serve within 2 hours of opening (1 hour above 32°C), and if no cooler is available open a sealed shelf-stable oat carton at the last minute and discard leftovers. Present as a checklist.
 
 ### 623. Batch Scaling When Spice Does Not Scale
 
@@ -2542,15 +2542,15 @@ With 15 minutes prep at a street-food stall, work out keeping garnish cost from 
 
 ### 635. Pairing With Cheese Board: Lucuma with Coffee Smoothie for Terrace Gathering
 
-Serving lucuma with coffee smoothie at a summer terrace gathering with a possible power cut means solving pairing this with a cheese board for non-drinkers. Base: 130 g lucuma pulp, 30 ml strong cold coffee and 180 ml coconut milk. Track trimmings, leftovers and ice melt. Label caffeine clearly; offer a caffeine-free glass too. Give a preparation plan.
+Serving lucuma with coffee smoothie at a summer terrace gathering with a possible power cut means solving pairing this with a cheese board for non-drinkers. Base: 130 g lucuma pulp, 30 ml strong cold coffee and 180 ml coconut milk. Track trimmings, leftovers and ice melt. Label caffeine clearly; offer a caffeine-free glass too. On a hot terrace keep the coconut milk in a cooler buried in ice at or below 5°C, serve within 2 hours (only 1 hour above 32°C), and discard the rest; being non-dairy does not make an opened carton safe to leave beside the cheese board. Give a preparation plan.
 
 ### 636. Shopping List By Batch: Lucuma with Rose Water Milk Cooler
 
-Plan lucuma with rose water milk cooler for a Diwali open house: turning the recipe into a market shopping list with no shortages, with a possible power cut. Base: 150 g lucuma pulp with 1/2 tsp rose water, finished with 170 ml soy milk. Map minute-by-minute timing from prep start to serving. Write a serving guide.
+Plan lucuma with rose water milk cooler for a Diwali open house: turning the recipe into a market shopping list with no shortages, with a possible power cut. Base: 150 g lucuma pulp with 1/2 tsp rose water, finished with 170 ml soy milk. Map minute-by-minute timing from prep start to serving. Add ice packs and a cooler to the shopping list, plus shelf-stable soy milk as backup: hold opened soy milk at or below 5°C, label each jug with its opening time, use within 2 hours (1 hour above 32°C), then discard. Write a serving guide.
 
 ### 637. Hand Whisk Only: Lychee Turmeric Milk Cooler for Hostel Room
 
-For a hostel common room, tackle achieving the texture with a hand whisk instead of electric equipment using lychee turmeric milk cooler, with no fridge for two hours. Base: 130 g peeled lychee flesh, 1/4 tsp turmeric powder and 180 ml coconut milk. Write guest-facing wording for ingredients, sweetness and allergens. Give step-by-step notes.
+For a hostel common room, tackle achieving the texture with a hand whisk instead of electric equipment using lychee turmeric milk cooler, with no fridge for two hours. Base: 130 g peeled lychee flesh, 1/4 tsp turmeric powder and 180 ml coconut milk. Write guest-facing wording for ingredients, sweetness and allergens. Whisk small batches only: keep coconut milk in an ice-packed cooler at or below 5°C, serve within 2 hours of opening (1 hour in a room above 32°C), and discard leftovers instead of holding the full two hours at room temperature. Give step-by-step notes.
 
 ### 638. Elder Guest Safety: Makhana with Mace Cream Blend for Market Tasting
 
@@ -2582,7 +2582,7 @@ Cold-infuse fennel seeds overnight for a sweet, clear cooler without boiling. Co
 
 ### 645. Packaging Cost Choices: Melon Seed Saffron Shake for Cafe Rush
 
-Design melon seed saffron shake for a cafe lunch rush: choosing takeaway packaging that protects margin, given a possible power cut. Base: 160 ml melon seed milk, 8 saffron strands, 100 ml cold water, 4 ice cubes. Provide two fallback swaps if a key ingredient runs out mid-service, with dose changes. Give step-by-step notes.
+Design melon seed saffron shake for a cafe lunch rush: choosing takeaway packaging that protects margin, given a possible power cut. Base: 160 ml melon seed milk, 8 saffron strands, 100 ml cold water, 4 ice cubes. Provide two fallback swaps if a key ingredient runs out mid-service, with dose changes. Stamp takeaway cups with a drink-by time 2 hours from pouring (1 hour above 32°C), keep the melon seed milk base in an ice cooler at or below 5°C during a power cut, and discard unsold base rather than re-chilling it for later service. Give step-by-step notes.
 
 ### 646. Sports Day Cooler Station: Mulberry with Pandan Shake for Market Tasting
 
@@ -2638,7 +2638,7 @@ With a self-serve dispenser at a children's party, work out making this in a kit
 
 ### 659. Toast Moment Drink: Date Syrup Pistachio Shake for Hostel Room
 
-Serving date syrup pistachio shake at a hostel common room with no fridge for two hours means solving making this feel like a toast drink without alcohol. Base: 200 ml pistachio milk, 2 tsp date syrup and 100 ml cold water, 4 ice cubes. Split work into night-before, morning and last-minute stages. Give a preparation plan.
+Serving date syrup pistachio shake at a hostel common room with no fridge for two hours means solving making this feel like a toast drink without alcohol. Base: 200 ml pistachio milk, 2 tsp date syrup and 100 ml cold water, 4 ice cubes. Split work into night-before, morning and last-minute stages. Keep pistachio milk in a cooler with ice at or below 5°C, pour the toast round promptly, finish within 2 hours of opening (1 hour above 32°C), and throw away what is left instead of saving it in the hostel room. Give a preparation plan.
 
 ### 660. Winter Warm Adaptation: Kewda Water Pistachio Shake for Market Tasting
 
@@ -2654,11 +2654,11 @@ At an apartment society meet (15 minutes prep), solve sourcing this at the lowes
 
 ### 663. Milk Base Swap Guide: Pomegranate Almond Slivers Smoothie for Hostel Room
 
-Design pomegranate almond slivers smoothie for a hostel common room: swapping dairy, coconut, oat and nut milks, given no fridge for two hours. Base: 150 ml pomegranate juice, 1 tbsp almond slivers, 180 ml coconut milk. Match fat and flavour, fix splitting and label allergens. Give a recipe with timings.
+Design pomegranate almond slivers smoothie for a hostel common room: swapping dairy, coconut, oat and nut milks, given no fridge for two hours. Base: 150 ml pomegranate juice, 1 tbsp almond slivers, 180 ml coconut milk. Match fat and flavour, fix splitting and label allergens. Every swap here is perishable once opened, dairy or not: hold coconut, oat and nut milks in an ice-packed cooler at or below 5°C, use within 2 hours (1 hour above 32°C), prefer sealed shelf-stable cartons, and discard opened leftovers. Give a recipe with timings.
 
 ### 664. Low Sugar Diabetic Friendly: Cashew Cream Poppy Seed Milk Cooler for Hostel Room
 
-With no fridge for two hours at a hostel common room, work out cutting sugar sharply while keeping the drink satisfying for cashew cream poppy seed milk cooler. Base: 200 ml poppy seed milk, 2 tbsp cashew cream and 90 ml chilled water. Write guest-facing wording for ingredients, sweetness and allergens. Write a recipe card.
+With no fridge for two hours at a hostel common room, work out cutting sugar sharply while keeping the drink satisfying for cashew cream poppy seed milk cooler. Base: 200 ml poppy seed milk, 2 tbsp cashew cream and 90 ml chilled water. Write guest-facing wording for ingredients, sweetness and allergens. Cashew cream spoils quickly despite being non-dairy, so keep it and the poppy seed milk in a cooler with ice at or below 5°C, make only what will be drunk within 2 hours (1 hour above 32°C), and discard the remainder. Write a recipe card.
 
 ### 665. Separated Layers Fix: Coconut Sugar Poppy Seed Cream Blend for Society Meet
 
@@ -2718,7 +2718,7 @@ Plan sago with almond slivers smoothie for a beach-house weekend: serving this b
 
 ### 679. Hundred Guest Batch: Cashew Cream Sago Shake for Hostel Room
 
-For a hostel common room, tackle planning quantities and prep order for one hundred guests using cashew cream sago shake, with no fridge for two hours. Base: 200 ml cooked sago pearl base, 2 tbsp cashew cream and 100 ml cold water, 4 ice cubes. Define a taste standard with checkpoints. Give a recipe with timings.
+For a hostel common room, tackle planning quantities and prep order for one hundred guests using cashew cream sago shake, with no fridge for two hours. Base: 200 ml cooked sago pearl base, 2 tbsp cashew cream and 100 ml cold water, 4 ice cubes. Define a taste standard with checkpoints. For one hundred guests, work in waves from an ice-packed cooler at or below 5°C: each wave of cashew cream and sago is served within 2 hours of mixing (1 hour above 32°C), old and new batches are never combined, and leftovers are discarded. Give a recipe with timings.
 
 ### 680. Garnish Washing Routine: Poppy Seeds Salak Shake for Kids Party
 
@@ -2742,7 +2742,7 @@ Plan sesame with poppy seeds milk cooler for a children's party: using yesterday
 
 ### 685. Ice Melt Dilution Rescue: Sour Cherry with Cinnamon Milk Cooler
 
-For a Diwali open house, tackle rescuing glasses that sat too long and diluted using sour cherry with cinnamon milk cooler, with a possible power cut. Base: 150 g pitted sour cherries, 1/2 tsp ground cinnamon and 170 ml almond milk. Provide two fallback swaps if a key ingredient runs out mid-service. Give step-by-step notes.
+For a Diwali open house, tackle rescuing glasses that sat too long and diluted using sour cherry with cinnamon milk cooler, with a possible power cut. Base: 150 g pitted sour cherries, 1/2 tsp ground cinnamon and 170 ml almond milk. Provide two fallback swaps if a key ingredient runs out mid-service. Rescue flavour only if the almond milk stayed in an ice cooler at or below 5°C and within 2 hours of opening (1 hour above 32°C); glasses held warm or longer than that are discarded, not re-iced or taste-tested. Give step-by-step notes.
 
 ### 686. Menu Line Writing: Soursop with Coconut Flakes Smoothie for Wedding Welcome
 
@@ -2782,7 +2782,7 @@ With yesterday's leftover base at a wedding welcome counter, work out keeping a 
 
 ### 695. Flat And Dull Fix: Walnut Date Syrup Cream Blend for Hostel Room
 
-Serving walnut date syrup cream blend at a hostel common room with no fridge for two hours means solving fixing a drink that tastes flat despite correct ingredients. Base: 200 ml soaked walnut milk with 2 tsp date syrup, finished with 90 ml chilled water. Provide two fallback swaps for shortages. Give a recipe with timings.
+Serving walnut date syrup cream blend at a hostel common room with no fridge for two hours means solving fixing a drink that tastes flat despite correct ingredients. Base: 200 ml soaked walnut milk with 2 tsp date syrup, finished with 90 ml chilled water. Provide two fallback swaps for shortages. Fix flatness in a fresh small batch, not the old jug: keep walnut milk in a cooler with ice at or below 5°C, serve within 2 hours of blending (1 hour above 32°C), and discard leftovers rather than leaving them unrefrigerated. Give a recipe with timings.
 
 ### 696. Two Glass Small Batch: Nutmeg Walnut Cream Blend for Book Club
 
@@ -2866,15 +2866,15 @@ For a beach-house weekend, tackle serving elders a version that is easy to hold,
 
 ### 716. Frozen Versus Fresh: Carrot with Roasted Cumin Curd Cooler for Hostel Room
 
-At a hostel common room (no fridge for two hours), solve deciding between fresh and frozen main ingredient for carrot with roasted cumin curd cooler. Base: 100 ml carrot juice, 1/2 tsp roasted cumin powder, 170 g curd, 80 ml cold water. Map minute-by-minute timing from prep start to final pour. Write a serving guide.
+At a hostel common room (no fridge for two hours), solve deciding between fresh and frozen main ingredient for carrot with roasted cumin curd cooler. Base: 100 ml carrot juice, 1/2 tsp roasted cumin powder, 170 g curd, 80 ml cold water. Map minute-by-minute timing from prep start to final pour. Frozen carrot does not extend curd safety: keep curd in an ice-packed cooler at or below 5°C, serve within 2 hours of leaving refrigeration (1 hour above 32°C), discard leftovers, and note coconut curd as a non-dairy option that needs the same chilling. Write a serving guide.
 
 ### 717. Bulk Buying Savings: Red Chilli Celery Chaas for Sports Day
 
-Design red chilli celery chaas for a sports-day cooler station: cutting cost by buying the main ingredient in bulk, given no fridge for two hours. Base: 120 ml celery juice, a pinch of red chilli flakes and 180 g curd, 70 ml chilled water. Write guest-facing wording for ingredients, sweetness and allergens. Give step-by-step notes.
+Design red chilli celery chaas for a sports-day cooler station: cutting cost by buying the main ingredient in bulk, given no fridge for two hours. Base: 120 ml celery juice, a pinch of red chilli flakes and 180 g curd, 70 ml chilled water. Write guest-facing wording for ingredients, sweetness and allergens. Bulk buying stops at cold storage: keep curd in a cooler packed with ice at or below 5°C at the sports-day station, mix chaas in small batches, serve within 2 hours (1 hour in heat above 32°C), and discard what remains. Give step-by-step notes.
 
 ### 718. Portion Visual Balance: Lemon Juice Chamomile Tea Curd Cooler for Diwali Open House
 
-With a possible power cut at a Diwali open house, work out making a small portion look generous. Base: 130 ml chamomile flower infusion, 15 ml lemon juice, 170 g curd, 80 ml cold water. Track trimmings, leftovers and ice melt. Layer acid over the cold base; serve at once, do not blend. Present as a checklist.
+With a possible power cut at a Diwali open house, work out making a small portion look generous. Base: 130 ml chamomile flower infusion, 15 ml lemon juice, 170 g curd, 80 ml cold water. Track trimmings, leftovers and ice melt. Layer acid over the cold base; serve at once, do not blend. Keep the curd in an ice cooler at or below 5°C through any power cut, layer each portion to order, serve within 2 hours of the curd leaving refrigeration (1 hour above 32°C), and discard unused curd after that limit. Present as a checklist.
 
 ### 719. Yield And Waste Audit: Cherry with Smoked Salt Lassi for Sangeet Night
 
@@ -2966,7 +2966,7 @@ At a cafe lunch rush (no garnish shopping), solve handling seasonal price swings
 
 ### 741. Texture Without Gumminess: Mulberry Chaat Masala Lassi for Diwali Open House
 
-Design mulberry chaat masala lassi for a Diwali open house: getting body and mouthfeel without a slimy or gummy texture, given a possible power cut. Base: 110 g ripe mulberries, 1/2 tsp chaat masala and 170 g curd, 80 ml cold water. Set hygiene checkpoints for hands, ice, garnish and holding time. Give step-by-step notes.
+Design mulberry chaat masala lassi for a Diwali open house: getting body and mouthfeel without a slimy or gummy texture, given a possible power cut. Base: 110 g ripe mulberries, 1/2 tsp chaat masala and 170 g curd, 80 ml cold water. Set hygiene checkpoints for hands, ice, garnish and holding time. Set the holding checkpoint explicitly: curd stays in an ice-packed cooler at or below 5°C, lassi is served within 2 hours of mixing (1 hour above 32°C), and the discard trigger is time or temperature, whichever comes first. Give step-by-step notes.
 
 ### 742. Over Spiced Rescue: Sorrel Muskmelon Curd Cooler for Sports Day
 
@@ -2986,7 +2986,7 @@ Simmer dried apples, pears, prunes and raisins into uzvar, cool it and serve the
 
 ### 746. Colour Contrast Serve: Thai Basil Passion Fruit Curd Cooler for Hostel Room
 
-At a hostel common room (no fridge for two hours), solve using colour contrast between drink, garnish and glass for this drink. Base: 90 g passion fruit pulp, 5 thai basil leaves and 170 g curd, 80 ml cold water. Define a taste standard with checkpoints. Layer acid over the cold base; serve at once, do not blend. List tips.
+At a hostel common room (no fridge for two hours), solve using colour contrast between drink, garnish and glass for this drink. Base: 90 g passion fruit pulp, 5 thai basil leaves and 170 g curd, 80 ml cold water. Define a taste standard with checkpoints. Layer acid over the cold base; serve at once, do not blend. Keep curd in a cooler with ice at or below 5°C, build the colour contrast glass by glass, serve within 2 hours of opening the curd (1 hour above 32°C), and discard leftovers instead of holding them for late guests. List tips.
 
 ### 747. Carbonation Levels for Delicate Floral Drinks
 
@@ -3110,7 +3110,7 @@ At a beach-house weekend (one blender jar), solve swapping black, green, herbal 
 
 ### 777. Monsoon Adaptation: Betel Leaf with Marigold Cold Brew for Cafe Rush
 
-Design betel leaf with marigold cold brew for a cafe lunch rush: adapting this for monsoon humidity and appetite, given guests arriving in waves. Base: 240 ml betel leaf infusion, 1 tbsp marigold petals and 230 ml chilled water. Write guest-facing wording for ingredients, sweetness and allergens, plus a short offer script. Give an outline with timings.
+Design betel leaf with marigold cold brew for a cafe lunch rush: adapting this for monsoon humidity and appetite, given guests arriving in waves. Base: 240 ml betel leaf infusion, 1 tbsp marigold petals and 230 ml chilled water. Write guest-facing wording for ingredients, sweetness and allergens, plus a short offer script. In monsoon humidity, source food-grade calendula (Calendula officinalis) petals that are unsprayed and pesticide-free from a food supplier, not market garland Tagetes marigolds, and use them the same day. Give an outline with timings.
 
 ### 778. Sudanese Aradeeb Tamarind Drink
 
@@ -3310,7 +3310,7 @@ Make sikhye by steeping malted barley water with cooked rice grains until faintl
 
 ### 827. Menu Photo Styling: Mint Marigold Iced Tea for Cafe Rush
 
-Serving mint marigold iced tea at a cafe lunch rush with guests arriving in waves means solving styling this for a menu photograph in natural light. Base: 210 ml marigold petal infusion, 6 torn mint leaves, 220 ml cold water plus 1 tsp palm sugar. Write guest-facing wording for ingredients and allergens. Give a preparation plan.
+Serving mint marigold iced tea at a cafe lunch rush with guests arriving in waves means solving styling this for a menu photograph in natural light. Base: 210 ml marigold petal infusion, 6 torn mint leaves, 220 ml cold water plus 1 tsp palm sugar. Write guest-facing wording for ingredients and allergens. Style the photograph with the actual ingredient: food-grade calendula (Calendula officinalis), unsprayed and food-safe, not dyed or sprayed florist Tagetes marigolds substituted for colour. Give a preparation plan.
 
 ### 828. Market Selection Guide: Lychee Pieces Moringa Leaf Infusion Cooler for Elders Birthday
 
@@ -3414,7 +3414,7 @@ Plan blueberries tulsi tea cold brew for a picnic hamper: making the whole serve
 
 ### 853. Transport Cold Chain: Vetiver Marigold Iced Tea for Sangeet Night
 
-For a wedding sangeet night, tackle transporting bases across town without breaking the cold chain using vetiver marigold iced tea, with just two glasses. Base: 240 ml vetiver root infusion, 1 tbsp marigold petals and 230 ml chilled water plus 3 soaked dates. Map minute-by-minute timing from prep start to final pour. Give step-by-step notes.
+For a wedding sangeet night, tackle transporting bases across town without breaking the cold chain using vetiver marigold iced tea, with just two glasses. Base: 240 ml vetiver root infusion, 1 tbsp marigold petals and 230 ml chilled water plus 3 soaked dates. Map minute-by-minute timing from prep start to final pour. Transport only food-grade calendula (Calendula officinalis) petals, unsprayed and pesticide-free, sealed with their food-supplier label; do not substitute sangeet-decoration Tagetes marigolds at the venue. Give step-by-step notes.
 
 ### 854. Syrup Versus Fresh Cost: Rose Petals Vetiver Tea Cold Brew for Breakfast Buffet
 
@@ -3822,7 +3822,7 @@ Make a chilli concentrate and dose it per glass so one batch serves mild and fie
 
 ### 955. Flat And Dull Fix: Jowar Pandan Hot Infusion for Breakfast Buffet
 
-For a hotel breakfast buffet, tackle fixing a drink that tastes flat despite correct ingredients using jowar pandan hot infusion, with a possible power cut. Base: 180 ml cooked jowar porridge base with 1 knotted pandan leaf, finished with 170 ml warm pasteurised milk. Track trimmings, leftovers and ice melt. Give a preparation plan.
+For a hotel breakfast buffet, tackle fixing a drink that tastes flat despite correct ingredients using jowar pandan hot infusion, with a possible power cut. Base: 180 ml cooked jowar porridge base with 1 knotted pandan leaf, finished with 170 ml warm pasteurised milk. Track trimmings, leftovers and ice melt. Hot-hold the milk drink at or above 60°C for at most 2 hours, then discard it and do not repeatedly reheat; keep backup milk in an ice cooler at or below 5°C, and offer oat milk as the non-dairy version under the same time limit. Give a preparation plan.
 
 ### 956. Layering Without Mixing: Lucuma Orange Peel Spiced Warmer for Christmas Lunch
 
@@ -3830,7 +3830,7 @@ At a Christmas lunch (one flask to carry), solve layering two densities so the g
 
 ### 957. Seasonal Price Swings: Makhana Saffron Warm Drink for Cafe Rush
 
-Design makhana saffron warm drink for a cafe lunch rush: handling seasonal price swings of the main ingredient, given no fridge for two hours. Base: 200 ml roasted makhana milk, 8 saffron strands, 190 ml hot water. Cost each glass, identify the priciest element and protect quality without shrinking the serve. Give step-by-step notes.
+Design makhana saffron warm drink for a cafe lunch rush: handling seasonal price swings of the main ingredient, given no fridge for two hours. Base: 200 ml roasted makhana milk, 8 saffron strands, 190 ml hot water. Cost each glass, identify the priciest element and protect quality without shrinking the serve. Makhana milk is perishable without a fridge: either hot-hold the finished drink at or above 60°C and sell within 2 hours, or keep the base in an ice cooler at or below 5°C; discard after the limit and offer shelf-stable oat milk as the non-dairy swap. Give step-by-step notes.
 
 ### 958. Photographing Drinks Without Fake Ingredients
 
@@ -3950,7 +3950,7 @@ Dilute naruneendi root syrup with chilled water and lemon for a pale, earthy sar
 
 ### 987. Allergen Cross Contact: Coconut Flakes Blueberry Sabja Cooler for Train Picnic
 
-Design coconut flakes blueberry sabja cooler for a train picnic: preventing allergen cross-contact in a shared kitchen, given no fridge for two hours. Base: 120 g blueberries, 1 tbsp toasted coconut flakes and 160 ml chilled milk, agar cubes. Cost each glass, identify the priciest element and protect quality without shrinking the serve. Give a preparation plan.
+Design coconut flakes blueberry sabja cooler for a train picnic: preventing allergen cross-contact in a shared kitchen, given no fridge for two hours. Base: 120 g blueberries, 1 tbsp toasted coconut flakes and 160 ml chilled milk, agar cubes. Cost each glass, identify the priciest element and protect quality without shrinking the serve. For the train, pack chilled milk in a cooler with ice packs at or below 5°C, drink within 2 hours of leaving refrigeration (1 hour in a carriage above 32°C), discard leftovers, or open a sealed non-dairy carton on board instead. Give a preparation plan.
 
 ### 988. Granita Crystal Size by Fork Scraping
 
