@@ -9,7 +9,7 @@ import { getSeoStats } from "@/lib/seo-stats";
 import { getLiveCategoryCount, listBrowseGroups } from "@/lib/prompt-store";
 import { getPublishedCollections } from "@/lib/seo-queries";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
   const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);

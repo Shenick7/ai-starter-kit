@@ -8,7 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, methodologyJsonLd } from "@/lib/jsonld";
 import { OWNER_EMAIL, SITE_NAME, SITE_URL } from "@/lib/util";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 const PAGE_TITLE = "How the prompt count works and how we compare | AI Starter Kit";
 const PAGE_DESCRIPTION =

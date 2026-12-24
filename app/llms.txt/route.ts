@@ -4,7 +4,7 @@ import { promptsInCategories, seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
 import { SITE_URL } from "@/lib/util";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export async function GET() {
   const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);
@@ -47,6 +47,11 @@ export async function GET() {
     "",
   ].join("\n");
   return new Response(body, {
-    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=3600" },
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+      "CDN-Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+      "Vercel-CDN-Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+    },
   });
 }

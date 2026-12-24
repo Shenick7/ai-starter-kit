@@ -10,7 +10,7 @@ import { getSeoStats } from "@/lib/seo-stats";
 import { OWNER_EMAIL, SITE_NAME, SITE_URL } from "@/lib/util";
 import { NewsletterSignup } from "@/components/Forms";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 const PAGE_URL = `${SITE_URL}${LARGEST_PATH}`;
 

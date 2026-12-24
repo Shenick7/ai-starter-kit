@@ -7,7 +7,7 @@ import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
 import { SITE_URL, SITE_NAME } from "@/lib/util";
 import ToolsIndex from "@/components/ToolsIndex";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "All AI tools for beginners",

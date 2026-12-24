@@ -23,7 +23,7 @@ import { getPopularCategoryCards } from "@/lib/seo-queries";
 import { PROMPTS_REPO_URL } from "@/lib/open-license";
 import { FREE_TOOLS } from "@/lib/free-tools";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
   const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);

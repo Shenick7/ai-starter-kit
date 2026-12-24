@@ -7,7 +7,7 @@ import { getLiveCategoryCount } from "@/lib/prompt-store";
 import { categoryFigure, promptsInCategories, seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 const PAGE_TITLE = "Press and media";
 const PAGE_DESCRIPTION = "Press information for AI Starter Kit, one of the world's largest free AI prompt libraries: who runs the site, the live size of the library, and how to get in touch.";

@@ -15,7 +15,7 @@ import { SITE_URL, SITE_NAME, FREE_PLAN_LAST_CHECKED } from "@/lib/util";
 import { toolSeoTitle, toolSeoDescription } from "@/lib/tool-seo";
 import { listingLastChecked } from "@/lib/listing-corrections";
 
-export const revalidate = 300;
+export const revalidate = 604800;
 export async function generateStaticParams() { return (await getEntries()).map((e) => ({ slug: e.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

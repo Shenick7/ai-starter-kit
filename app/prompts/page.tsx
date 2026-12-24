@@ -11,9 +11,9 @@ import { categoryFigure, formatExact, ogAlt, OG_IMAGE, promptsDescription, promp
 import { promptsFaqs } from "@/lib/seo-copy";
 import { getSeoStats } from "@/lib/seo-stats";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
-const cachedGroups = unstable_cache(() => listBrowseGroups(), ["prompt-groups-v2"], { revalidate: 3600, tags: ["prompt-groups"] });
+const cachedGroups = unstable_cache(() => listBrowseGroups(), ["prompt-groups-v2"], { revalidate: 86400, tags: ["prompt-groups"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const [stats, liveCategories] = await Promise.all([getSeoStats(), getLiveCategoryCount()]);

@@ -1,9 +1,9 @@
 import { notFound, redirect } from "next/navigation";
 import CategoryPrompts, { categoryMetadata, parsedCategoryPage } from "@/components/CategoryPrompts";
 
-// Later pages of a category. Same one-hour cache as page 1, so a visit
+// Later pages of a category. Same one-day cache as page 1, so a visit
 // to page 2 does not make the category URL itself dynamic.
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 export async function generateStaticParams() {
   return [];

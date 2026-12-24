@@ -8,4 +8,4 @@ import { getPromptStats } from "@/lib/prompt-store";
 // cache serialiser — use seoCounts().asOf for the visible date.
 // v2 adds liveCategoryCount from the prompt_categories cache so a stale
 // v1 entry cannot omit the span.
-export const getSeoStats = unstable_cache(() => getPromptStats(), ["seo-stats-v2"], { revalidate: 3600, tags: ["prompt-stats"] });
+export const getSeoStats = unstable_cache(() => getPromptStats(), ["seo-stats-v2"], { revalidate: 86400, tags: ["prompt-stats"] });
