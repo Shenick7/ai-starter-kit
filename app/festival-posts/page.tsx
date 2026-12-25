@@ -11,7 +11,7 @@ import { SITE_URL } from "@/lib/util";
 // Festival posts for shops: a free post maker plus ready prompt packs for the
 // next festivals. Static page; the maker runs in the browser.
 const URL = `${SITE_URL}/festival-posts`;
-const TITLE = "Free Festival Post Maker for Shops: Pongal, New Year and Republic Day";
+const TITLE = "Free Festival Post Maker: Pongal, New Year";
 const DESCRIPTION =
   "Make a festival offer post for your shop in 30 seconds: WhatsApp status, Instagram or a poster, in Tamil, Hindi or English. Free ChatGPT prompts for Pongal, New Year and Republic Day. No sign-up.";
 const SHARE_TEXT = `Free festival post maker for shops: WhatsApp status, Instagram and posters in Tamil, Hindi or English. ${URL}`;

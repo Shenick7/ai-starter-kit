@@ -5,6 +5,7 @@ import PromptImprover from "@/components/PromptImprover";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
+import { ogBase } from "@/lib/og-defaults";
 
 const URL = "https://aikitstart.com/improve";
 const TITLE = "Instant Prompt Upgrader";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} | AI Starter Kit` },
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL },
+  openGraph: { ...ogBase(), title: TITLE, description: DESCRIPTION, url: URL },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 

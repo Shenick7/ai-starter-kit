@@ -4,8 +4,9 @@ import JsonLd from "@/components/JsonLd";
 import { popularCategoriesJsonLd } from "@/lib/jsonld";
 import { PRIORITY_SLUGS } from "@/lib/priority-categories";
 import { getPopularCategoryCards } from "@/lib/seo-queries";
-import { formatExact } from "@/lib/seo-counts";
+import { formatExact, OG_IMAGE } from "@/lib/seo-counts";
 import { SITE_URL } from "@/lib/util";
+import { ogBase } from "@/lib/og-defaults";
 
 export const revalidate = 86400;
 
@@ -14,7 +15,7 @@ const URL = `${SITE_URL}/prompts/popular`;
 export async function generateMetadata(): Promise<Metadata> {
   const cards = await getPopularCategoryCards(PRIORITY_SLUGS);
   const n = formatExact(cards.length);
-  const title = cards.length ? `Popular AI Prompt Categories: ${n} Topics With Free Prompts` : "Popular AI Prompt Categories";
+  const title = cards.length ? `Popular AI Prompt Categories: ${n} Free Topics` : "Popular AI Prompt Categories";
   const description = cards.length
     ? `${n} popular AI prompt categories, from cooking and exams to jobs and travel. Every prompt is free to copy into ChatGPT, Claude or Gemini.`
     : "Popular AI prompt categories with free prompts to copy into ChatGPT, Claude or Gemini.";
@@ -22,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { absolute: `${title} | AI Starter Kit` },
     description,
     alternates: { canonical: "/prompts/popular" },
-    openGraph: { title, description, url: URL },
+    openGraph: { ...ogBase(OG_IMAGE), title, description, url: URL },
     twitter: { card: "summary_large_image", title, description },
   };
 }

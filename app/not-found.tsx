@@ -3,7 +3,8 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Page not found",
-  robots: { index: false, follow: true },
+  // Next.js already adds <meta name="robots" content="noindex"> to 404s;
+  // a second robots tag here printed two conflicting robots metas.
 };
 
 const LINKS: [string, string][] = [

@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/util";
 
 // Google review reply maker for shop owners. Static; the maker runs in the browser.
 const URL = `${SITE_URL}/review-reply`;
-const TITLE = "Free Google Review Reply Maker for Shops (ChatGPT Prompt)";
+const TITLE = "Free Google Review Reply Maker for Shops";
 const DESCRIPTION =
   "Paste a Google review, pick the stars and get a ready ChatGPT prompt for a calm, honest owner reply, in English, Tamil, Hindi and more. Free, no sign-up, nothing saved.";
 const SHARE_TEXT = `Free Google review reply maker for shop owners: paste the review, get a polite reply. ${URL}`;

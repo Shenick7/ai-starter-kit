@@ -17,6 +17,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { SHOP_TOOLS, toolBySlug } from "@/lib/shop-tools";
 import { SITE_URL } from "@/lib/util";
+import { ogBase } from "@/lib/og-defaults";
 
 const WIDGETS: Record<string, () => React.ReactElement> = {
   "gst-calculator": GstCalculator,
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: { absolute: `${tool.title} | AI Starter Kit` },
     description: tool.description,
     alternates: { canonical: `/shop-tools/${tool.slug}` },
-    openGraph: { title: tool.title, description: tool.description, url },
+    openGraph: { ...ogBase({ url: "/shop-tools/opengraph-image", width: 1200, height: 630 }), title: tool.title, description: tool.description, url },
     twitter: { card: "summary_large_image", title: tool.title, description: tool.description },
   };
 }

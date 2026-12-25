@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { FREE_TOOLS } from "@/lib/free-tools";
 import { SITE_URL } from "@/lib/util";
+import { ogBase } from "@/lib/og-defaults";
 
 const URL = `${SITE_URL}/free-tools`;
 const TITLE = "Free AI Tools for Shops and Small Businesses";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/free-tools" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL },
+  openGraph: { ...ogBase(), title: TITLE, description: DESCRIPTION, url: URL },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 

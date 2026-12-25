@@ -11,7 +11,8 @@ function readRepo(path: string): string {
 test("open data is linked from the library, footer, sitemap, and llms.txt", () => {
   const paths: readonly string[] = STATIC_SITEMAP_PATHS;
   assert.equal(paths.includes("/open-source"), true);
-  assert.equal(paths.includes("/api/mcp"), true);
+  // /api/mcp answers GET with 405, so it stays out of the sitemap.
+  assert.equal(paths.includes("/api/mcp"), false);
 
   const category = readRepo("components/CategoryPrompts.tsx");
   assert.match(category, /Download All Prompts \(PDF\)/);
@@ -38,6 +39,8 @@ test("open data is linked from the library, footer, sitemap, and llms.txt", () =
   const robots = readRepo("app/robots.ts");
   assert.match(robots, /\/api\/mcp/);
   assert.match(robots, /\/api\/open\//);
+  // Later category pages are noindex; crawlers are kept off them.
+  assert.match(robots, /"\/prompts\/\*\/p\/"/);
 
   const pdf = readRepo("app/api/prompts/[category]/pdf/route.ts");
   assert.match(pdf, /status: loaded\.status/);

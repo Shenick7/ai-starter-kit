@@ -5,6 +5,7 @@ import { SignupForm } from "@/components/Forms";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { SHOP_TOOLS } from "@/lib/shop-tools";
 import { SITE_URL } from "@/lib/util";
+import { ogBase } from "@/lib/og-defaults";
 
 const URL = `${SITE_URL}/shop-tools`;
 const TITLE = "Free Calculators for Shops: GST, Profit Margin, Discount and WhatsApp Link";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} | AI Starter Kit` },
   description: DESCRIPTION,
   alternates: { canonical: "/shop-tools" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL },
+  openGraph: { ...ogBase(), title: TITLE, description: DESCRIPTION, url: URL },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 

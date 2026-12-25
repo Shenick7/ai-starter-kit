@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { getBrowseCategory, getLiveCategoryCount, listCategoryPrompts } from "@/lib/prompt-store";
 import JsonLd from "@/components/JsonLd";
 import { categoryCollectionJsonLd, faqJsonLd } from "@/lib/jsonld";
-import { SITE_URL } from "@/lib/util";
+import { SITE_NAME, SITE_URL } from "@/lib/util";
 import PromptCard from "@/components/PromptCard";
 import FaqBlock from "@/components/Faq";
 import { buildCategoryFaqs } from "@/lib/category-faq";
@@ -58,7 +58,7 @@ export async function categoryMetadata(category: string, page: number): Promise<
     description,
     alternates: { canonical },
     robots: indexable ? undefined : { index: false, follow: true },
-    openGraph: { title: ogTitle, description, url: `${SITE_URL}${canonical}`, images: [image] },
+    openGraph: { type: "website", siteName: SITE_NAME, title: ogTitle, description, url: `${SITE_URL}${canonical}`, images: [image] },
     twitter: { card: "summary_large_image", title: ogTitle, description, images: [image.url] },
   };
 }
@@ -127,7 +127,7 @@ export default async function CategoryPrompts({ category, page }: { category: st
         {c.blurb ? <p className="muted" style={{ fontSize: 19 }}>{c.blurb}</p> : null}
         {c.groupName ? (
           <p>
-            {counts.ok ? `As of ${counts.asOf}, ${c.name} is one of ${counts.exact.cats} categories` : `${c.name} is one of ${counts.cats} categories`} in the {c.groupName} group of the AI Starter Kit prompt library. This category has {formatExact(c.promptCount)} prompts, and every one of them is free to read and copy.
+            {counts.ok ? `As of ${counts.asOf}, ${c.name} is one of ${counts.exact.cats} categories` : `${c.name} is one of ${counts.cats} categories`} in the AI Starter Kit prompt library, filed under {c.groupName}. This category has {formatExact(c.promptCount)} prompts, and every one of them is free to read and copy.
           </p>
         ) : (
           <p>This category has {formatExact(c.promptCount)} prompts, and every one of them is free to read and copy.</p>
