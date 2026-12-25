@@ -14,7 +14,7 @@ import { SignupForm } from "@/components/Forms";
 import { categoryDescription, categoryOgTitle, categoryTitle, formatExact, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
 import { categoryStatus } from "@/lib/seo-http";
-import { isCategoryIndexable, isHandWrittenCategory } from "@/lib/seo-index-gate";
+import { isCategoryIndexable, needsOpeningShareCheck } from "@/lib/seo-index-gate";
 import { collectionsForCategory } from "@/lib/seo-collections";
 import { guidesForCategory } from "@/lib/category-guides";
 import { getCategoryOpeningShare, getPopularCategoryCards, getRelatedCategories } from "@/lib/seo-queries";
@@ -43,10 +43,11 @@ export async function categoryMetadata(category: string, page: number): Promise<
   const [stats, liveCategories, share] = await Promise.all([
     getSeoStats(),
     getLiveCategoryCount(),
-    page === 1 && isHandWrittenCategory(c.slug) ? getCategoryOpeningShare(c.slug) : Promise.resolve(null),
+    page === 1 && needsOpeningShareCheck(c.slug) ? getCategoryOpeningShare(c.slug) : Promise.resolve(null),
   ]);
   const counts = seoCounts(stats);
-  // All-free count; hand-checked + opening-share gate unchanged.
+  // Catalog pages index on prompt count. Hand-checked template pages still
+  // need the opening-share sample. Other template pages stay noindex.
   const indexable = page === 1 && isCategoryIndexable(c.slug, c.promptCount, share);
   const title = page > 1 ? `${c.name} AI prompts — page ${page}` : categoryTitle(c.name);
   const description = categoryDescription({ name: c.name, promptCount: c.promptCount, blurb: c.blurb, cats: counts.cats });

@@ -38,6 +38,14 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/search",
+        has: [{ type: "query", key: "q", value: "(?<q>.+)" }],
+        destination: "/prompts/search?q=:q",
+        permanent: true,
+      },
+      { source: "/search", destination: "/prompts/search", permanent: true },
+      { source: "/prompts/groups", destination: "/prompts", permanent: true },
+      {
         source: "/prompts",
         has: [{ type: "query", key: "q", value: "(?<q>.+)" }],
         destination: "/prompts/search?q=:q",

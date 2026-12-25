@@ -55,8 +55,14 @@ test("the More group page is not caught by the old category pagination redirects
   const rules = await redirects();
   assert.equal(firstMatch(rules, "/prompts/groups/more"), null);
   assert.equal(firstMatch(rules, "/prompts/groups/more/2"), null);
-  assert.equal(firstMatch(rules, "/prompts/groups", { page: "2" }), null);
-  assert.equal(firstMatch(rules, "/prompts/groups", { page: "1" }), null);
+  // The groups index itself canonicalises to /prompts with a 308.
+  const groupsIndex = firstMatch(rules, "/prompts/groups", { page: "2" });
+  assert.ok(groupsIndex);
+  assert.equal(groupsIndex.location, "/prompts");
+  assert.equal(getRedirectStatus(groupsIndex.rule), 308);
+  const groupsIndexPageOne = firstMatch(rules, "/prompts/groups", { page: "1" });
+  assert.ok(groupsIndexPageOne);
+  assert.equal(groupsIndexPageOne.location, "/prompts");
 
   const categoryPageOne = rules.find((rule) => rule.destination === "/prompts/:category" && rule.source.endsWith("/p/1"));
   assert.ok(categoryPageOne);
@@ -107,4 +113,17 @@ test("category more and page-1 URLs still redirect", async () => {
   const queryTen = firstMatch(rules, "/prompts/yoga", { page: "10" });
   assert.ok(queryTen);
   assert.equal(queryTen.location, "/prompts/yoga/p/10");
+});
+
+test("old /search URLs permanently land on /prompts/search", async () => {
+  const rules = await redirects();
+  const bare = firstMatch(rules, "/search");
+  assert.ok(bare);
+  assert.equal(bare.location, "/prompts/search");
+  assert.equal(getRedirectStatus(bare.rule), 308);
+
+  const withQuery = firstMatch(rules, "/search", { q: "email" });
+  assert.ok(withQuery);
+  assert.equal(withQuery.location, "/prompts/search?q=email");
+  assert.equal(getRedirectStatus(withQuery.rule), 308);
 });
