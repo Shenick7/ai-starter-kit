@@ -38,7 +38,9 @@ export const metadata: Metadata = {
   description: "One of the world's largest free AI prompt libraries, by our count. Free AI prompts to copy, plus beginner-friendly AI tools sorted by task.",
   authors: [{ name: "Shenick Jain", url: "https://x.com/Shenick_7" }],
   creator: "Shenick Jain",
-  openGraph: { type: "website", siteName: SITE_NAME, url: SITE_URL },
+  // No default og:url: pages that set no url of their own (search, saved)
+  // claimed to be the homepage when shared.
+  openGraph: { type: "website", siteName: SITE_NAME },
   twitter: { card: "summary_large_image", creator: "@Shenick_7" },
   verification: { google: "OMV1aayOgp3OCvpHgVD2pFS5mJdjJJ20srwvZbw_jTo", other: { "aiproducts-verification": "aip-775084cb028dad20052f059d" } },
 };
@@ -68,7 +70,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             const c = collectionBySlug(slug);
             return c ? <Link key={slug} href={`/collections/${slug}`}>{c.footerLabel}</Link> : null;
           })}</div>
-          <div style={{ flexBasis: "100%", fontSize: 13 }}>A <Link href="/about/shenick-jain">Shenick Jain</Link> product · <a href="https://x.com/Shenick_7" target="_blank" rel="noopener me">X</a> · <a href="https://instagram.com/shenick7" target="_blank" rel="noopener me">Instagram</a></div>
+          <div style={{ flexBasis: "100%", fontSize: 13 }}>A <Link href="/about/shenick-jain">Shenick Jain</Link> Product · <a href="https://x.com/Shenick_7" target="_blank" rel="noopener me">X</a> · <a href="https://instagram.com/shenick7" target="_blank" rel="noopener me">Instagram</a></div>
         </div></footer>
         <Pageview />
         <Analytics />

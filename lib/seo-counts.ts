@@ -212,8 +212,10 @@ export function collectionsHubDescription(c: SeoCounts): string {
   return `AI prompts for students, business, marketing, coding, resumes and writing. The whole library is free, across ${c.cats} categories.`;
 }
 
+// Not the homepage title: the two pages shared one title and description,
+// so they competed for the same searches. The h1 keeps the claim.
 export function largestTitle(): string {
-  return `${TITLE_CLAIM}${BRAND}`;
+  return `Live Prompt Count: How Big Is the Library?${BRAND}`;
 }
 
 export function largestH1(): string {
@@ -223,8 +225,8 @@ export function largestH1(): string {
 export function largestDescription(c: SeoCounts, liveCategories: number | null = null): string {
   const span = promptsInCategories(c, liveCategories, { ai: true });
   return fit160(
-    `${LARGEST_LINE}. ${span}. Counted live from our database.`,
-    `${LARGEST_LINE_SHORT}. ${span}.`,
+    `The live count behind ${LARGEST_LINE_SHORT.toLowerCase()}: ${span}, read from our database.`,
+    `Live count: ${span}. ${LARGEST_LINE_SHORT}.`,
   );
 }
 

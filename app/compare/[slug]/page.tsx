@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = getComparison((await params).slug);
   if (!c) return {};
   return {
-    title: `${c.title}: which is best for beginners?`,
+    title: `${c.title}: Best for Beginners?`,
     description: `${c.title}, compared side by side: free plans, what each is best for, and which one to start with.`,
     alternates: { canonical: `/compare/${c.slug}` },
     openGraph: { url: `${SITE_URL}/compare/${c.slug}`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" },

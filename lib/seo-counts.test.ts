@@ -105,6 +105,9 @@ test("titles and meta stay within length and state the collection claim directly
     assert.ok(title.length <= 62, `${title.length} ${title}`);
   }
   assert.equal(homeTitle(c), `${TITLE_CLAIM} | AI Starter Kit`);
+  // The live-count page must not compete with the homepage for one title.
+  assert.notEqual(largestTitle(), homeTitle(c));
+  assert.notEqual(largestDescription(c), homeDescription(c));
   assert.equal(largestH1(), LARGEST_CLAIM);
   assert.match(homeDescription(c), /one of the world's largest free AI prompt libraries/i);
   assert.match(promptsDescription(c), /one of the world's largest free AI prompt libraries/i);
@@ -246,5 +249,5 @@ test("sitemap file 0 keeps collections and drops the noindex search page", () =>
   assert.equal(paths.includes("/world-record/methodology"), false);
   assert.equal(paths.includes("/press"), true);
   assert.equal(paths.includes("/open-source"), true);
-  assert.equal(paths.includes("/api/mcp"), true);
+  assert.equal(paths.includes("/api/mcp"), false);
 });
