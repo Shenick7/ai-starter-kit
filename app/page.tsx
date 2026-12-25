@@ -12,7 +12,7 @@ import PromptWorkflowFinder from "@/components/PromptWorkflowFinder";
 import HomeTabHash from "@/components/HomeTabHash";
 import JsonLd from "@/components/JsonLd";
 import { itemListJsonLd, websiteJsonLd } from "@/lib/jsonld";
-import { FEATURED_PRICE_LABEL, SITE_URL } from "@/lib/util";
+import { FEATURED_PRICE_LABEL, SITE_NAME, SITE_URL } from "@/lib/util";
 import { getLiveCategoryCount, listBrowseGroups } from "@/lib/prompt-store";
 import { collectionBySlug, POPULAR_COLLECTION_SLUGS } from "@/lib/seo-collections";
 import { categoryFigure, formatExact, homeDescription, homeHeroSubline, homeTitle, libraryBlurb, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
@@ -35,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { absolute: title },
     description,
     alternates: { canonical: "/" },
-    openGraph: { title, description, url: SITE_URL, images: [image] },
+    openGraph: { type: "website", siteName: SITE_NAME, title, description, url: SITE_URL, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }

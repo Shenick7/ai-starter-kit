@@ -225,7 +225,7 @@ export function largestH1(): string {
 export function largestDescription(c: SeoCounts, liveCategories: number | null = null): string {
   const span = promptsInCategories(c, liveCategories, { ai: true });
   return fit160(
-    `The live count behind ${LARGEST_LINE_SHORT.toLowerCase()}: ${span}, read from our database.`,
+    `The live count behind one of the world's largest free AI prompt libraries: ${span}, read from our database.`,
     `Live count: ${span}. ${LARGEST_LINE_SHORT}.`,
   );
 }
