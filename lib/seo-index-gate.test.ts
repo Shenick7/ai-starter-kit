@@ -1,8 +1,8 @@
 // Regression tests for the category indexing gate (lib/seo-index-gate.ts).
 // The gate is intentional scaled-content protection: template-built
-// categories stay noindex,follow and out of the sitemap; only hand-written
-// or hand-checked categories may be indexed, and only when they pass the
-// free-count and same-opening-share checks.
+// categories stay noindex,follow and out of the sitemap. Catalog
+// categories index on prompt count. Hand-checked template categories
+// also have to pass the same-opening-share check.
 // Run with: npx tsx --test lib/seo-index-gate.test.ts
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -13,8 +13,10 @@ import {
   handWrittenCategorySlugs,
   INDEX_GATE_MAX_SAME_OPENING_SHARE,
   INDEX_GATE_MIN_FREE,
+  isCatalogCategory,
   isCategoryIndexable,
   isHandWrittenCategory,
+  needsOpeningShareCheck,
   passesIndexGate,
 } from "./seo-index-gate";
 
@@ -49,15 +51,25 @@ test("hand-checked slug fails at 0.51 share and below 20 free rows", () => {
   assert.equal(passesIndexGate({ freeCount: 19, sameOpeningShare: 0 }), false);
 });
 
-test("null share fails open only for hand-written slugs with enough free rows", () => {
+test("null share fails open only for hand-checked slugs with enough free rows", () => {
   // Documented behaviour: a failed opening-share query must not hide a
-  // hand-written page, but it never promotes an unchecked category.
+  // hand-checked page, but it never promotes an unchecked category.
   const slug = HAND_CHECKED_SLUGS[0];
   assert.equal(isCategoryIndexable(slug, 20, null), true);
   assert.equal(isCategoryIndexable(slug, 19, null), false);
   assert.equal(isCategoryIndexable(UNCHECKED_COMPLETE_SLUG, 25, null), false);
   // All-free counts do not promote an unchecked category either.
   assert.equal(isCategoryIndexable(UNCHECKED_COMPLETE_SLUG, 1025, 0), false);
+});
+
+test("catalog categories stay indexable even when openings repeat", () => {
+  assert.equal(isCatalogCategory("cooking"), true);
+  assert.equal(needsOpeningShareCheck("cooking"), false);
+  assert.equal(isCategoryIndexable("cooking", 1025, 0.88), true);
+  assert.equal(isCategoryIndexable("cooking", 19, 0.1), false);
+  assert.equal(isCategoryIndexable("aadhaar", 1025, 0.72), true);
+  assert.equal(needsOpeningShareCheck(HAND_CHECKED_SLUGS[0]), true);
+  assert.equal(isCatalogCategory(HAND_CHECKED_SLUGS[0]), false);
 });
 
 test("invalid gate inputs never pass", () => {
@@ -103,12 +115,13 @@ test("the opening sample reads the first 25 rows through the category index", ()
 });
 
 // 24 Dec 2026: the gate sampled all ~10,200 complete categories (38.1s,
-// 40s cap) though the sitemap keeps hand-written slugs only. It now reads
-// the hand-written slugs alone, bound as one text[] parameter.
-test("the sitemap gate samples hand-written categories only", () => {
+// 40s cap) though the sitemap keeps hand-written slugs only. Catalog
+// pages now index on prompt count, so the opening sample is the
+// hand-checked slugs alone, bound as one text[] parameter.
+test("the sitemap gate samples hand-checked categories only", () => {
   const src = readFileSync(fileURLToPath(new URL("./seo-queries.ts", import.meta.url)), "utf8");
   const fn = src.slice(src.indexOf("export async function listNoindexCategorySlugs"), src.indexOf("async function loadNoindexCategorySlugs"));
-  assert.match(fn, /slugs: readonly string\[\] = handWrittenCategorySlugs\(\)/);
+  assert.match(fn, /slugs: readonly string\[\] = HAND_CHECKED_SLUGS/);
   assert.match(fn, /and c\.slug = any\(\$1::text\[\]\)/);
   assert.match(fn, /\[checked as string\[\]\]\)/);
   const all = handWrittenCategorySlugs();

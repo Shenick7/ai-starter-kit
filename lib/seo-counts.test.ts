@@ -178,7 +178,9 @@ test("indexing gate is a single threshold", () => {
   assert.equal(passesIndexGate({ freeCount: 25, sameOpeningShare: Number.NaN }), false);
   assert.equal(isCategoryIndexable("business", 25, null), true);
   assert.equal(isCategoryIndexable("business", 10, null), false);
-  assert.equal(isCategoryIndexable("business", 25, 0.97), false);
+  // Catalog pages index on prompt count; repeated openings do not hide them.
+  assert.equal(isCategoryIndexable("business", 25, 0.97), true);
+  assert.equal(isCategoryIndexable("cooking", 1025, 0.88), true);
 });
 
 test("only hand-written categories can be indexed", () => {

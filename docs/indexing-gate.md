@@ -103,7 +103,22 @@ is hand-written (listed in `data/prompt-categories.json`, built from
 `lib/prompts.ts` and `lib/prompts-data/`) or its slug is in
 `HAND_CHECKED_SLUGS` in `lib/seo-index-gate.ts`. Every other category page
 stays live and linked from the group hubs, but is `noindex,follow` and left
-out of the sitemap. The opening-share check still applies on top.
+out of the sitemap.
 
 To bring a template-built category back into Google: read its prompts, fix
 the ones that read badly, then add its slug to `HAND_CHECKED_SLUGS`.
+
+## Update, 25 Dec 2026: catalog pages are not hidden by shared openings
+
+The first-25 same-opening check was written when a category had 25 free
+prompts. Catalog categories now hold 1,025 hand-written prompts, and many
+of those prompts start with the same instructional verbs ("Show me how
+to", "Help me plan a") even though the task in each prompt is different.
+On 25 Dec 2026 that check left 101 of 192 catalog pages `noindex` and
+out of the sitemap, including cooking, career, aadhaar, diwali and gst.
+Search Console impressions fell from about 300/day to under 10/day after
+Google recrawled noindex category URLs.
+
+Catalog pages now stay indexable when they have at least 20 prompts. The
+opening-share check still applies to `HAND_CHECKED_SLUGS`. Template-built
+categories that nobody has checked stay `noindex,follow`.
