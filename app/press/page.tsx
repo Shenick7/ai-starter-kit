@@ -6,6 +6,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/util";
 import { getLiveCategoryCount } from "@/lib/prompt-store";
 import { categoryFigure, promptsInCategories, seoCounts } from "@/lib/seo-counts";
 import { getSeoStats } from "@/lib/seo-stats";
+import { ogBase } from "@/lib/og-defaults";
 
 export const revalidate = 86400;
 
@@ -21,8 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: PAGE_TITLE,
       description: PAGE_DESCRIPTION,
       url: `${SITE_URL}/press`,
-      type: "website",
-      siteName: SITE_NAME,
+      ...ogBase(),
     },
     twitter: { card: "summary_large_image", title: PAGE_TITLE, description: PAGE_DESCRIPTION },
   };

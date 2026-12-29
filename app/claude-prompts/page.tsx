@@ -22,7 +22,7 @@ const BUSINESS_GUIDES = [
 
 // 100 Claude prompts for 2027, grouped by job. Static page, our own wording.
 const URL = `${SITE_URL}/claude-prompts`;
-const TITLE = `${CLAUDE_PROMPT_COUNT} Claude Prompts for 2027: Business, Jobs and Travel`;
+const TITLE = `${CLAUDE_PROMPT_COUNT} Claude Prompts for 2027: Work and Travel`;
 const DESCRIPTION = `${CLAUDE_PROMPT_COUNT} free Claude prompts for 2027, for shop owners, freelancers, job seekers and travel agents: customer replies, posts, Reels, pricing, staff, CVs and trip plans. Fill in the blanks and copy. No signup.`;
 const SHARE_TEXT = `${CLAUDE_PROMPT_COUNT} free Claude prompts for 2027: customers, posts, Reels, pricing, CVs and trip plans. Fill the blanks and copy: ${URL}`;
 

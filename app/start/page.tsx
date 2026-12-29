@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/util";
 // "Start here": one clean page for small business owners with the 50 best
 // hand-written prompts. Static: the prompts come from the business guides.
 const URL = `${SITE_URL}/start`;
-const TITLE = `${START_PROMPT_COUNT} Free ChatGPT Prompts for Small Business Owners`;
+const TITLE = `${START_PROMPT_COUNT} Free ChatGPT Prompts for Small Businesses`;
 const DESCRIPTION = `${START_PROMPT_COUNT} free, hand-written ChatGPT prompts for shops and small businesses: WhatsApp replies, reviews, Instagram posts, festival offers and listings. No sign-up.`;
 
 export const metadata: Metadata = {

@@ -23,7 +23,7 @@ const BUSINESS_GUIDES = [
 // Free Claude skills for shops: downloadable SKILL.md folders, grouped in
 // packs, each with a plain prompt version for any chat AI. Static page.
 const URL = `${SITE_URL}/claude-skills`;
-const TITLE = `${SKILL_COUNT} Free Claude Skills for Shops and Small Businesses`;
+const TITLE = `${SKILL_COUNT} Free Claude Skills for Small Businesses`;
 const DESCRIPTION = `${SKILL_COUNT} free Claude skills for Indian shops, travel agents and small businesses: WhatsApp orders, Google review replies, festival posts, quotations and more. Download the zip and add it to Claude, or copy the prompt into ChatGPT. No signup.`;
 const SHARE_TEXT = `${SKILL_COUNT} free Claude skills for shops: WhatsApp replies, review replies, festival posts, quotations. Add them to Claude or copy into ChatGPT: ${URL}`;
 const dl = (file: string) => `/claude-skills/download/${file}`;

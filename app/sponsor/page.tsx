@@ -5,7 +5,7 @@ import { BAR_PRICE_LABEL, FEATURED_PRICE_LABEL, NEWSLETTER_AD_MIN_SUBSCRIBERS, N
 import { SITE_URL, SITE_NAME } from "@/lib/util";
 
 export const metadata: Metadata = {
-  title: "Advertise on AI Starter Kit",
+  title: "Advertise Your AI Tool",
   description: `Put your AI tool in front of beginners choosing their first AI tool. Featured slot from ${FEATURED_PRICE_LABEL}.`,
   alternates: { canonical: "/sponsor" },
   openGraph: { url: `${SITE_URL}/sponsor`, type: "website", siteName: SITE_NAME, images: "/opengraph-image" },

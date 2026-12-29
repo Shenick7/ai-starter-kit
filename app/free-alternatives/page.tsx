@@ -6,6 +6,7 @@ import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { ALTERNATIVE_COUNT, LICENCE_NOTES, PAID_SWAPS, repoUrl } from "@/lib/free-alternatives";
 import { TOOLS } from "@/lib/tools";
 import { SITE_URL } from "@/lib/util";
+import { ogBase } from "@/lib/og-defaults";
 
 // Free, open-source alternatives to paid AI tools. Our own curation; facts from each GitHub repo.
 const URL = `${SITE_URL}/free-alternatives`;
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} | AI Starter Kit` },
   description: DESCRIPTION,
   alternates: { canonical: "/free-alternatives" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL },
+  openGraph: { ...ogBase(), title: TITLE, description: DESCRIPTION, url: URL },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 

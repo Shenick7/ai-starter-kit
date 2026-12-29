@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SITE_NAME } from "@/lib/util";
+import { ogBase } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "About",
   description: "One of the world's largest free AI prompt libraries, by our count, with free tools for shops and a beginner's guide to AI tools. Run by Shenick Jain from Ambur, Tamil Nadu.",
   alternates: { canonical: "/about" },
-  openGraph: { type: "website", siteName: SITE_NAME, url: "https://aikitstart.com/about" },
+  openGraph: { ...ogBase(), url: "https://aikitstart.com/about" },
 };
 
 export default function About() {

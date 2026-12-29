@@ -1,5 +1,8 @@
 // Fixed URLs for sitemap file 0. No lastmod here: a hard-coded date would
 // claim a page changed when it did not. /search is noindex, so it is absent.
+// /api/mcp is not listed: it answers GET with 405 (JSON-RPC over POST), which
+// Search Console reports as a broken sitemap URL. llms.txt and /open-source
+// link it for MCP clients.
 export const STATIC_SITEMAP_PATHS = [
   "",
   "/free-tools",
@@ -41,5 +44,4 @@ export const STATIC_SITEMAP_PATHS = [
   "/largest-ai-prompt-library",
   "/largest-ai-prompt-library/methodology",
   "/open-source",
-  "/api/mcp",
 ] as const;
