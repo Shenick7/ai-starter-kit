@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { serializeJsonLd } from "./json-ld";
-import { faqJsonLd, hubItemListJsonLd, websiteJsonLd } from "./jsonld";
+import { faqJsonLd, hubItemListJsonLd, listingPageJsonLd, softwareApplicationJsonLd, webApplicationJsonLd, websiteJsonLd } from "./jsonld";
 import { SITE_URL } from "./util";
 
 test("a title containing </script> cannot close the script tag", () => {
@@ -92,4 +92,55 @@ test("faqJsonLd emits valid FAQPage schema", () => {
   assert.equal(data["@type"], "FAQPage");
   assert.equal(data.mainEntity.length, 1);
   assert.equal(data.mainEntity[0].name, "Are prompts free?");
+});
+
+test("listingPageJsonLd lists every visible item and invents no ratings", () => {
+  const url = `${SITE_URL}/compare`;
+  const data = listingPageJsonLd({
+    url,
+    name: "Compare AI tools",
+    description: "Side-by-side comparisons",
+    crumbs: [
+      { name: "Home", url: SITE_URL },
+      { name: "Compare", url },
+    ],
+    items: [
+      { name: "ChatGPT vs Gemini vs Claude", url: `${url}/chatgpt-vs-gemini-vs-claude` },
+    ],
+  });
+  const graph = data["@graph"] as Array<Record<string, unknown>>;
+  assert.equal(graph[0]["@type"], "CollectionPage");
+  const list = graph[1];
+  assert.equal(list["@type"], "ItemList");
+  assert.equal(list.numberOfItems, 1);
+  const raw = JSON.stringify(data);
+  assert.equal(raw.includes("aggregateRating"), false);
+  assert.equal(raw.includes("reviewCount"), false);
+  assert.equal(raw.includes("priceCurrency"), false);
+});
+
+test("softwareApplicationJsonLd states free access without a made-up price", () => {
+  const data = softwareApplicationJsonLd({
+    slug: "chatgpt",
+    name: "ChatGPT",
+    tagline: "Ask anything",
+    url: "https://chatgpt.com",
+    categories: ["write"],
+    verdict: "yes",
+  }, "Write") as Record<string, unknown>;
+  assert.equal(data["@type"], "SoftwareApplication");
+  assert.equal(data.isAccessibleForFree, true);
+  assert.equal(data.offers, undefined);
+  assert.equal(data.aggregateRating, undefined);
+});
+
+test("webApplicationJsonLd describes a free shop calculator", () => {
+  const data = webApplicationJsonLd({
+    name: "GST calculator",
+    description: "Add or remove GST",
+    url: `${SITE_URL}/shop-tools/gst-calculator`,
+  }) as Record<string, unknown>;
+  assert.equal(data["@type"], "WebApplication");
+  assert.equal(data.isAccessibleForFree, true);
+  assert.equal(data.offers, undefined);
 });

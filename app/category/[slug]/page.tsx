@@ -7,7 +7,7 @@ import ToolCard from "@/components/ToolCard";
 import FaqBlock from "@/components/Faq";
 import { categoryFaqs } from "@/lib/faq";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd } from "@/lib/jsonld";
+import { faqJsonLd, listingPageJsonLd } from "@/lib/jsonld";
 import { SITE_URL, SITE_NAME } from "@/lib/util";
 
 export const revalidate = 86400;
@@ -28,8 +28,13 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const faqs = categoryFaqs(slug, list);
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: c.label, url: `${SITE_URL}/category/${c.slug}` }])} />
-      <JsonLd data={itemListJsonLd(list.map((t) => ({ name: t.name, url: `${SITE_URL}/tools/${t.slug}` })))} />
+      <JsonLd data={listingPageJsonLd({
+        url: `${SITE_URL}/category/${c.slug}`,
+        name: `AI tools to ${c.label.toLowerCase()}`,
+        description: `${c.blurb} Beginner-friendly AI tools, how to start, and whether the free plan is enough.`,
+        crumbs: [{ name: "Home", url: SITE_URL }, { name: c.label, url: `${SITE_URL}/category/${c.slug}` }],
+        items: list.map((t) => ({ name: t.name, url: `${SITE_URL}/tools/${t.slug}` })),
+      })} />
       <JsonLd data={faqJsonLd(faqs)} />
       <p className="crumbs"><Link href="/">Home</Link> / {c.label}</p>
       <div className="prose"><h1>{c.emoji} AI tools to {c.label.toLowerCase()}</h1><p className="muted">{c.blurb} Start with the first one: it's our top beginner pick.</p></div>

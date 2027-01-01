@@ -11,6 +11,7 @@ import FaqBlock from "@/components/Faq";
 import PromptWorkflowFinder from "@/components/PromptWorkflowFinder";
 import HomeTabHash from "@/components/HomeTabHash";
 import JsonLd from "@/components/JsonLd";
+import LastUpdated from "@/components/LastUpdated";
 import { itemListJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { FEATURED_PRICE_LABEL, SITE_NAME, SITE_URL } from "@/lib/util";
 import { getLiveCategoryCount, listBrowseGroups } from "@/lib/prompt-store";
@@ -59,6 +60,7 @@ export default async function Home() {
         <p className="claim-line">By our count · 100% Free</p>
         <h1>One of the World&apos;s Largest Free AI Prompt Libraries</h1>
         <p className="lede">{homeHeroSubline(counts, liveCategories)}</p>
+        <LastUpdated at={counts.updatedAt} />
         <form className="search" action="/prompts/search" role="search">
           <HomeSearchInput />
           <button className="btn">Search</button>

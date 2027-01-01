@@ -19,7 +19,13 @@ export default function PromptGroupPage({ group, page, categories }: { group: Se
   const next = page < pageCount ? `/prompts/groups/${group.slug}/${page + 1}` : null;
   return (
     <div>
-      <JsonLd data={groupCollectionJsonLd({ url, name: `${group.name} AI prompts`, description, crumbs })} />
+      <JsonLd data={groupCollectionJsonLd({
+        url,
+        name: `${group.name} AI prompts`,
+        description,
+        crumbs,
+        items: categories.map((c) => ({ name: `${c.name} AI prompts`, url: `${SITE_URL}/prompts/${c.slug}` })),
+      })} />
       <p className="crumbs"><Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link> / {group.name}</p>
       <div className="prose">
         <h1><span aria-hidden="true">{group.emoji} </span>{group.name} AI prompts</h1>

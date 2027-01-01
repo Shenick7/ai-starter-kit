@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { getLiveCategoryCount, listBrowseGroups } from "@/lib/prompt-store";
 import JsonLd from "@/components/JsonLd";
 import { promptsLibraryJsonLd } from "@/lib/jsonld";
+import LastUpdated from "@/components/LastUpdated";
 import { SITE_URL } from "@/lib/util";
 import CategorySearch from "@/components/CategorySearch";
 import { categoryFigure, formatExact, ogAlt, OG_IMAGE, promptsDescription, promptsInCategories, promptsTitle, seoCounts } from "@/lib/seo-counts";
@@ -45,6 +46,8 @@ export default async function PromptsPage() {
         total: counts.floored.total,
         free: counts.floored.total,
         datasetDescription: `One of the world's largest free AI prompt libraries, by our count. ${promptsInCategories(counts, liveCategories, { ai: true })}. The entire library is free to read and copy. Counted live from the site database.`,
+        dateModified: counts.updatedAt,
+        items: groups.map((g) => ({ name: `${g.name} AI prompts`, url: `${SITE_URL}/prompts/groups/${g.slug}` })),
       })} />
       <p className="crumbs"><Link href="/">Home</Link> / Prompts</p>
       <div className="prose">
@@ -60,6 +63,7 @@ export default async function PromptsPage() {
         <div className="stat"><b>100%</b><span>free to copy</span></div>
         <div className="stat"><b>No</b><span>sign-up needed</span></div>
       </div>
+      <LastUpdated at={counts.updatedAt} />
       <CategorySearch query="" />
       <div className="group-row" role="tablist" aria-label="Category groups">
         <Link href="/prompts" className="chip on">All groups</Link>

@@ -9,6 +9,7 @@ import { largestClaimAnswer, PROMPT_DEFINITION } from "@/lib/seo-copy";
 import { getSeoStats } from "@/lib/seo-stats";
 import { OWNER_EMAIL, SITE_NAME, SITE_URL } from "@/lib/util";
 import { NewsletterSignup } from "@/components/Forms";
+import LastUpdated from "@/components/LastUpdated";
 
 export const revalidate = 86400;
 
@@ -125,6 +126,7 @@ export default async function LargestPage() {
         <div className="stat"><b>No</b><span>sign-up needed</span></div>
       </div>
       {counts.ok ? <p className="muted">Live counts, as of {counts.asOf}. Other sites&apos; figures are their own published claims; no outside body has checked our count yet.</p> : null}
+      <LastUpdated at={counts.updatedAt} />
 
       <h2>How we count</h2>
       <p>{PROMPT_DEFINITION}</p>

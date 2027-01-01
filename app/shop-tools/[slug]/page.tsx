@@ -14,7 +14,7 @@ import {
   WhatsAppLinkMaker,
 } from "@/components/ShopToolWidgets";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { breadcrumbJsonLd, webApplicationJsonLd } from "@/lib/jsonld";
 import { SHOP_TOOLS, toolBySlug } from "@/lib/shop-tools";
 import { SITE_URL } from "@/lib/util";
 import { ogBase } from "@/lib/og-defaults";
@@ -59,6 +59,7 @@ export default async function ShopToolPage({ params }: { params: Promise<{ slug:
 
   return (
     <div>
+      <JsonLd data={webApplicationJsonLd({ name: tool.name, description: tool.description, url })} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Shop calculators", url: `${SITE_URL}/shop-tools` }, { name: tool.name, url }])} />
       <p className="crumbs"><Link href="/">Home</Link> / <Link href="/shop-tools">Shop calculators</Link> / {tool.name}</p>
       <div className="prose">

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getBrowseCategory, getLiveCategoryCount, listCategoryPrompts } from "@/lib/prompt-store";
 import JsonLd from "@/components/JsonLd";
+import LastUpdated from "@/components/LastUpdated";
 import { categoryCollectionJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { SITE_NAME, SITE_URL } from "@/lib/util";
 import PromptCard from "@/components/PromptCard";
@@ -115,7 +116,7 @@ export default async function CategoryPrompts({ category, page }: { category: st
   const to = shown === 0 ? 0 : from + shown - 1;
   return (
     <div>
-      <JsonLd data={categoryCollectionJsonLd({ url: canonical, name: `${c.name} AI prompts`, description, crumbs, items: result.failed ? [] : result.prompts.map((p) => p.title) })} />
+      <JsonLd data={categoryCollectionJsonLd({ url: canonical, name: `${c.name} AI prompts`, description, crumbs, items: result.failed ? [] : result.prompts.map((p) => p.title), dateModified: counts.updatedAt })} />
       {priority && priority.faqs.length > 0 ? <JsonLd data={faqJsonLd(priority.faqs)} /> : null}
       <p className="crumbs">
         <Link href="/">Home</Link> / <Link href="/prompts">Prompts</Link>
@@ -137,6 +138,7 @@ export default async function CategoryPrompts({ category, page }: { category: st
           These prompts work in ChatGPT, Claude, Gemini, Grok and other AI tools. Copy one, or open it in the tool with one click, and replace the [bracketed] parts with your own details. No sign-up.
         </p>
         {shown > 0 ? <p className="muted">Showing {formatExact(from)}–{formatExact(to)} of {formatExact(c.promptCount)}. 100% free.</p> : null}
+        <LastUpdated at={counts.updatedAt} />
         {CATEGORY_NOTES[c.slug] && <p className="note ok">{CATEGORY_NOTES[c.slug]}</p>}
         <p>
           <a className="btn" href={`/api/prompts/${c.slug}/pdf`} download={`aikitstart-${c.slug}-prompts.pdf`}>Download All Prompts (PDF)</a>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import { hubCollectionJsonLd } from "@/lib/jsonld";
+import { hubItemListJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
 import { collectionBySlug } from "@/lib/seo-collections";
 import { collectionsHubDescription, collectionsHubTitle, ogAlt, OG_IMAGE, seoCounts } from "@/lib/seo-counts";
@@ -39,7 +39,7 @@ export default async function CollectionsPage() {
   });
   return (
     <div>
-      <JsonLd data={hubCollectionJsonLd({
+      <JsonLd data={hubItemListJsonLd({
         url: `${SITE_URL}/collections`,
         name: "AI prompt collections by use case",
         description,

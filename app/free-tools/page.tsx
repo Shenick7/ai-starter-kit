@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { listingPageJsonLd } from "@/lib/jsonld";
 import { FREE_TOOLS } from "@/lib/free-tools";
 import { SITE_URL } from "@/lib/util";
 import { ogBase } from "@/lib/og-defaults";
@@ -21,7 +21,13 @@ export const metadata: Metadata = {
 export default function FreeToolsPage() {
   return (
     <div>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Free tools", url: URL }])} />
+      <JsonLd data={listingPageJsonLd({
+        url: URL,
+        name: TITLE,
+        description: DESCRIPTION,
+        crumbs: [{ name: "Home", url: SITE_URL }, { name: "Free tools", url: URL }],
+        items: FREE_TOOLS.map((t) => ({ name: t.name, url: `${SITE_URL}${t.href}` })),
+      })} />
       <p className="crumbs"><Link href="/">Home</Link> / Free tools</p>
       <div className="prose">
         <h1>Free tools for your shop</h1>

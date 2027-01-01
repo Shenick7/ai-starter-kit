@@ -5,6 +5,7 @@ import { ALL_GUIDES, guideBySlug } from "@/lib/all-guides";
 import PromptCard from "@/components/PromptCard";
 import { SignupForm } from "@/components/Forms";
 import JsonLd from "@/components/JsonLd";
+import LastUpdated from "@/components/LastUpdated";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
 
@@ -26,6 +27,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Learn", url: `${SITE_URL}/learn` }, { name: g.title, url: `${SITE_URL}/learn/${g.slug}` }])} />
       <p className="crumbs"><Link href="/">Home</Link> / <Link href="/learn">Learn</Link></p>
       <h1>{g.title}</h1><p className="muted">{g.minutes} min read</p>
+      <LastUpdated at={g.updated} />
       {g.body.map((b, i) => {
         if (b.h) return <h2 key={i}>{b.h}</h2>;
         if (b.list) return <ul key={i}>{b.list.map((l, j) => <li key={j}>{l}</li>)}</ul>;
