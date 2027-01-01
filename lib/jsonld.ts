@@ -63,7 +63,7 @@ export type MethodologyJsonLdInput = {
   title: string;
   description: string;
   freeLabel: string;
-  dateModified: string;
+  dateModified?: string | null;
 };
 
 /**
@@ -103,7 +103,7 @@ export function methodologyJsonLd(input: MethodologyJsonLdInput) {
           url: "https://aikitstart.com/terms#prompt-licence",
         },
         isAccessibleForFree: true,
-        dateModified: input.dateModified,
+        ...(input.dateModified ? { dateModified: input.dateModified } : {}),
       },
     ],
   });
@@ -155,9 +155,9 @@ export type ToolJsonLdInput = {
 };
 
 /**
- * SoftwareApplication for a tool page. A free-plan offer is only included
- * when the tool actually has a free plan (verdict "yes" or "mostly");
- * no price is ever invented.
+ * SoftwareApplication for a tool page. Free-plan access is stated only when
+ * the verdict on the page says the free plan is enough or mostly enough.
+ * No price, rating or review count is invented.
  */
 export function softwareApplicationJsonLd(
   t: ToolJsonLdInput,
@@ -173,9 +173,24 @@ export function softwareApplicationJsonLd(
     operatingSystem: "Web",
     sameAs: t.url,
     isAccessibleForFree: hasFreePlan,
-    ...(hasFreePlan
-      ? { offers: { "@type": "Offer", price: "0", priceCurrency: "INR" } }
-      : {}),
+  });
+}
+
+/** WebApplication for a free on-site calculator or maker. No price or rating. */
+export function webApplicationJsonLd(input: {
+  name: string;
+  description: string;
+  url: string;
+}) {
+  return context({
+    "@type": "WebApplication",
+    name: input.name,
+    description: input.description,
+    url: input.url,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    isAccessibleForFree: true,
+    browserRequirements: "Requires JavaScript",
   });
 }
 
@@ -252,11 +267,14 @@ export function promptsLibraryJsonLd(input: {
   total: number;
   free: number;
   datasetDescription: string;
+  dateModified?: string | null;
+  items?: { name: string; url: string }[];
 }) {
   const crumbs = [
     { name: "Home", url: SITE_URL },
     { name: "Prompts", url: `${SITE_URL}/prompts` },
   ];
+  const items = input.items ?? [];
   return context({
     "@graph": [
       {
@@ -268,6 +286,8 @@ export function promptsLibraryJsonLd(input: {
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/prompts#dataset` },
         breadcrumb: { "@id": `${SITE_URL}/prompts#crumbs` },
+        ...(input.dateModified ? { dateModified: input.dateModified } : {}),
+        ...(items.length > 0 ? { mainEntity: { "@id": `${SITE_URL}/prompts#list` } } : {}),
       },
       datasetNode({
         id: `${SITE_URL}/prompts#dataset`,
@@ -279,6 +299,19 @@ export function promptsLibraryJsonLd(input: {
         free: input.free,
       }),
       breadcrumbNode(crumbs, `${SITE_URL}/prompts#crumbs`),
+      ...(items.length > 0
+        ? [{
+            "@type": "ItemList",
+            "@id": `${SITE_URL}/prompts#list`,
+            numberOfItems: items.length,
+            itemListElement: items.map((it, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: it.name,
+              url: it.url,
+            })),
+          }]
+        : []),
       {
         "@type": "FAQPage",
         mainEntity: input.faqs.map((f) => ({
@@ -298,6 +331,7 @@ export function categoryCollectionJsonLd(input: {
   crumbs: BreadcrumbItem[];
   /** Titles of the free prompts rendered on this page, in page order. */
   items?: string[];
+  dateModified?: string | null;
 }) {
   const names = (input.items ?? []).map((n) => n.trim()).filter(Boolean);
   return context({
@@ -312,6 +346,7 @@ export function categoryCollectionJsonLd(input: {
         breadcrumb: { "@id": `${input.url}#crumbs` },
         inLanguage: "en",
         isAccessibleForFree: true,
+        ...(input.dateModified ? { dateModified: input.dateModified } : {}),
         ...(names.length > 0 ? { mainEntity: { "@id": `${input.url}#prompts` } } : {}),
       },
       breadcrumbNode(input.crumbs, `${input.url}#crumbs`),
@@ -334,7 +369,9 @@ export function groupCollectionJsonLd(input: {
   name: string;
   description: string;
   crumbs: BreadcrumbItem[];
+  items?: { name: string; url: string }[];
 }) {
+  const items = input.items ?? [];
   return context({
     "@graph": [
       {
@@ -345,7 +382,61 @@ export function groupCollectionJsonLd(input: {
         description: input.description,
         isPartOf: { "@id": `${SITE_URL}/prompts#page` },
         breadcrumb: { "@id": `${input.url}#crumbs` },
+        ...(items.length > 0 ? { mainEntity: { "@id": `${input.url}#list` } } : {}),
       },
+      ...(items.length > 0
+        ? [{
+            "@type": "ItemList",
+            "@id": `${input.url}#list`,
+            numberOfItems: items.length,
+            itemListElement: items.map((it, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: it.name,
+              url: it.url,
+            })),
+          }]
+        : []),
+      breadcrumbNode(input.crumbs, `${input.url}#crumbs`),
+    ],
+  });
+}
+
+/** CollectionPage + ItemList for a listing whose cards are already on the page. */
+export function listingPageJsonLd(input: {
+  url: string;
+  name: string;
+  description: string;
+  crumbs: BreadcrumbItem[];
+  items: { name: string; url: string }[];
+  dateModified?: string | null;
+}) {
+  return context({
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${input.url}#page`,
+        url: input.url,
+        name: input.name,
+        description: input.description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        breadcrumb: { "@id": `${input.url}#crumbs` },
+        ...(input.items.length > 0 ? { mainEntity: { "@id": `${input.url}#list` } } : {}),
+        ...(input.dateModified ? { dateModified: input.dateModified } : {}),
+      },
+      ...(input.items.length > 0
+        ? [{
+            "@type": "ItemList",
+            "@id": `${input.url}#list`,
+            numberOfItems: input.items.length,
+            itemListElement: input.items.map((it, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: it.name,
+              url: it.url,
+            })),
+          }]
+        : []),
       breadcrumbNode(input.crumbs, `${input.url}#crumbs`),
     ],
   });
@@ -423,8 +514,7 @@ export function articleJsonLd(g: Guide) {
     image: `${SITE_URL}/prompts/opengraph-image`,
     author: { "@id": "https://aikitstart.com/about/shenick-jain#person" },
     publisher: { "@id": "https://aikitstart.com/#organization" },
-    datePublished: g.updated ?? "2026-11-10",
-    ...(g.updated ? { dateModified: g.updated } : {}),
+    ...(g.updated ? { datePublished: g.updated, dateModified: g.updated } : {}),
     mainEntityOfPage: `${SITE_URL}/learn/${g.slug}`,
   });
 }

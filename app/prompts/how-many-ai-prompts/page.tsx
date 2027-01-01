@@ -7,6 +7,7 @@ import { getLiveCategoryCount } from "@/lib/prompt-store";
 import { categoryFigure, howManyDescription, howManyTitle, ogAlt, OG_IMAGE, promptsInCategories, seoCounts } from "@/lib/seo-counts";
 import { PROMPT_DEFINITION } from "@/lib/seo-copy";
 import { getSeoStats } from "@/lib/seo-stats";
+import LastUpdated from "@/components/LastUpdated";
 
 export const revalidate = 86400;
 
@@ -64,6 +65,7 @@ export default async function HowManyPage() {
         <div className="stat"><b>No</b><span>sign-up needed</span></div>
       </div>
       {counts.ok ? <p>As of {counts.asOf}. Every counted prompt is free to read and copy. The totals are counted live from the site database.</p> : null}
+      <LastUpdated at={counts.updatedAt} />
       <h2>What counts as one prompt</h2>
       <p>{PROMPT_DEFINITION}</p>
       <p>

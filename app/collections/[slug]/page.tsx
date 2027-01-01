@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
 import JsonLd from "@/components/JsonLd";
 import PromptCard from "@/components/PromptCard";
-import { hubCollectionJsonLd } from "@/lib/jsonld";
+import { hubItemListJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/util";
 import { categoryPreviewSamples, getLiveCategoryCount } from "@/lib/prompt-store";
 import { collectionBySlug } from "@/lib/seo-collections";
@@ -68,12 +68,12 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
   ];
   return (
     <div>
-      <JsonLd data={hubCollectionJsonLd({
+      <JsonLd data={hubItemListJsonLd({
         url,
         name: def.h1,
         description,
         crumbs,
-        items: mine.categories.slice(0, 50).map((c) => ({ name: c.name, url: `${SITE_URL}/prompts/${c.slug}` })),
+        items: mine.categories.map((c) => ({ name: c.name, url: `${SITE_URL}/prompts/${c.slug}` })),
       })} />
       <p className="crumbs"><Link href="/">Home</Link> / <Link href="/collections">Collections</Link> / {def.h1}</p>
       <div className="prose">

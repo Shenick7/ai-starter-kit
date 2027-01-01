@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { SignupForm } from "@/components/Forms";
-import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { listingPageJsonLd } from "@/lib/jsonld";
 import { SHOP_TOOLS } from "@/lib/shop-tools";
 import { SITE_URL } from "@/lib/util";
 import { ogBase } from "@/lib/og-defaults";
@@ -22,7 +22,13 @@ export const metadata: Metadata = {
 export default function ShopToolsPage() {
   return (
     <div>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Shop calculators", url: URL }])} />
+      <JsonLd data={listingPageJsonLd({
+        url: URL,
+        name: TITLE,
+        description: DESCRIPTION,
+        crumbs: [{ name: "Home", url: SITE_URL }, { name: "Shop calculators", url: URL }],
+        items: SHOP_TOOLS.map((t) => ({ name: t.name, url: `${SITE_URL}/shop-tools/${t.slug}` })),
+      })} />
       <p className="crumbs"><Link href="/">Home</Link> / <Link href="/free-tools">Free tools</Link> / Shop calculators</p>
       <div className="prose">
         <h1>Free calculators for your shop 🧮</h1>

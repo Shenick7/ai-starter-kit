@@ -87,9 +87,11 @@ async function indexableCategoryRows(): Promise<CategorySitemapRow[]> {
 
 export async function sitemapEntries(id: number): Promise<SitemapEntry[]> {
   if (id === 0) {
-    const fixed = STATIC_SITEMAP_PATHS.map((p) => loc(p));
+    const statsAt = await promptStatsUpdatedAt();
+    const libraryPaths = new Set(["", "/prompts", "/prompts/popular", "/prompts/how-many-ai-prompts", "/largest-ai-prompt-library", "/largest-ai-prompt-library/methodology", "/collections"]);
+    const fixed = STATIC_SITEMAP_PATHS.map((p) => ({ ...loc(p), ...(statsAt && libraryPaths.has(p) ? { lastmod: statsAt } : {}) }));
     const cats = CATEGORIES.map((c) => loc(`/category/${c.slug}`));
-    const guides = GUIDES.map((g) => loc(`/learn/${g.slug}`));
+    const guides = GUIDES.map((g) => ({ ...loc(`/learn/${g.slug}`), ...(g.updated ? { lastmod: new Date(`${g.updated}T00:00:00.000Z`).toISOString() } : {}) }));
     const tools = (await getEntries()).map((t) => loc(`/tools/${t.slug}`));
     const compares = COMPARISONS.map((c) => loc(`/compare/${c.slug}`));
     const collections = (await getPublishedCollections()).map((c) => loc(`/collections/${c.slug}`));

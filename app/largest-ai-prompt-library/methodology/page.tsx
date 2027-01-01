@@ -5,6 +5,7 @@ import { categoryFigure, COUNT_METHOD_PATH, formatExact, LARGEST_PATH, seoCounts
 import { getSeoStats } from "@/lib/seo-stats";
 import { COMPARED_ON, COMPARED_SITES } from "@/lib/prompt-site-comparison";
 import JsonLd from "@/components/JsonLd";
+import LastUpdated from "@/components/LastUpdated";
 import { breadcrumbJsonLd, methodologyJsonLd } from "@/lib/jsonld";
 import { OWNER_EMAIL, SITE_NAME, SITE_URL } from "@/lib/util";
 
@@ -51,8 +52,9 @@ export default async function MethodologyPage() {
   const [stats, retired, liveCategories] = await Promise.all([getSeoStats(), getRetiredCount(), getLiveCategoryCount()]);
   const counts = seoCounts(stats);
   const cats = categoryFigure(counts, liveCategories);
-  const readAt = stats.updatedAt ? new Date(stats.updatedAt) : new Date();
-  const readAtIST = readTimeIST(Number.isNaN(readAt.getTime()) ? new Date() : readAt);
+  const readAt = stats.updatedAt ? new Date(stats.updatedAt) : null;
+  const readAtValid = readAt && !Number.isNaN(readAt.getTime()) ? readAt : null;
+  const readAtIST = readAtValid ? readTimeIST(readAtValid) : null;
   const fmt = (n: number) => formatExact(n);
   return (
     <article className="prose">
@@ -68,11 +70,12 @@ export default async function MethodologyPage() {
           title: PAGE_TITLE,
           description: PAGE_DESCRIPTION,
           freeLabel: counts.ok ? counts.exact.total : counts.total,
-          dateModified: readAt.toISOString(),
+          dateModified: readAtValid ? readAtValid.toISOString() : null,
         })}
       />
       <p className="crumbs"><Link href="/">Home</Link> / <Link href={LARGEST_PATH}>Live counts</Link> / How the count works</p>
       <h1>How the prompt count works and how we compare</h1>
+      <LastUpdated at={readAtValid} />
       <p className="muted" style={{ fontSize: 19 }}>
         These figures are the live size of the AI Starter Kit prompt library, and the dated comparison below shows how it stands next to other prompt sites.
       </p>
@@ -145,7 +148,7 @@ export default async function MethodologyPage() {
       <p>
         <Link href={LARGEST_PATH}>Live counts →</Link> · <Link href="/about/shenick-jain">Shenick Jain</Link> · <Link href="/press">Press and media</Link>. For questions, email <a href={`mailto:${OWNER_EMAIL}`}>{OWNER_EMAIL}</a> or use the <Link href="/contact">contact page</Link>.
       </p>
-      <p className="muted">Counts read at {readAtIST}.</p>
+      {readAtIST ? <p className="muted">Counts read at {readAtIST}.</p> : null}
     </article>
   );
 }

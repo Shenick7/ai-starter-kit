@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getEntries } from "@/lib/db";
 import { CATEGORIES } from "@/lib/tools";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
+import { listingPageJsonLd } from "@/lib/jsonld";
 import { SITE_URL, SITE_NAME } from "@/lib/util";
 import ToolsIndex from "@/components/ToolsIndex";
 
@@ -24,8 +24,13 @@ export default async function ToolsPage() {
   ];
   return (
     <div>
-      <JsonLd data={itemListJsonLd(entries.map((e) => ({ name: e.name, url: `${SITE_URL}/tools/${e.slug}` })))} />
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd data={listingPageJsonLd({
+        url: `${SITE_URL}/tools`,
+        name: "All AI tools for beginners",
+        description: "Browse every AI tool on AI Starter Kit — filter by task or by free plan, and see whether the free plan is enough before you start.",
+        crumbs,
+        items: entries.map((e) => ({ name: e.name, url: `${SITE_URL}/tools/${e.slug}` })),
+      })} />
       <p className="crumbs"><Link href="/">Home</Link> / All tools</p>
       <div className="prose">
         <h1>All tools</h1>

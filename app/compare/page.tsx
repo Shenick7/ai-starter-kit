@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { COMPARISONS } from "@/lib/compare";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/jsonld";
+import { listingPageJsonLd } from "@/lib/jsonld";
 import { SITE_URL, SITE_NAME } from "@/lib/util";
 
 export const metadata: Metadata = {
@@ -15,7 +15,13 @@ export const metadata: Metadata = {
 export default function CompareIndex() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Home", url: SITE_URL }, { name: "Compare", url: `${SITE_URL}/compare` }])} />
+      <JsonLd data={listingPageJsonLd({
+        url: `${SITE_URL}/compare`,
+        name: "Compare AI tools for beginners",
+        description: "Side-by-side comparisons of the AI tools beginners ask about most — free plans, what each is best for, and which one to start with.",
+        crumbs: [{ name: "Home", url: SITE_URL }, { name: "Compare", url: `${SITE_URL}/compare` }],
+        items: COMPARISONS.map((c) => ({ name: c.title, url: `${SITE_URL}/compare/${c.slug}` })),
+      })} />
       <div className="prose">
         <p className="crumbs"><Link href="/">Home</Link> / Compare</p>
         <h1>Compare AI tools</h1>

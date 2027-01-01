@@ -7,6 +7,8 @@ export type SeoStatsInput = {
   totalCount: number;
   freeCount: number;
   source: string;
+  /** prompt_stats.updated_at, when the live count was last written. */
+  updatedAt?: Date | string | null;
 };
 
 export type SeoCounts = {
@@ -17,6 +19,8 @@ export type SeoCounts = {
   exact: { cats: string; free: string; total: string };
   floored: { cats: number; free: number; total: number };
   asOf: string;
+  /** ISO timestamp of the live count, or null when the stats row has none. */
+  updatedAt: string | null;
   ok: boolean;
 };
 
@@ -38,6 +42,12 @@ function step(n: number): number {
   return 10;
 }
 
+function statsUpdatedAt(value: Date | string | null | undefined): Date | null {
+  if (value == null || value === "") return null;
+  const date = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
 export function seoCounts(s: SeoStatsInput, now: Date = new Date()): SeoCounts {
   const ok = s.source === "database" && s.categoryCount > 0 && s.totalCount > 0;
   const catsN = ok ? floorTo(s.categoryCount, 100) : 1_000;
@@ -45,6 +55,8 @@ export function seoCounts(s: SeoStatsInput, now: Date = new Date()): SeoCounts {
   const millions = Math.floor((ok ? s.totalCount : 0) / 1_000_000);
   const totalN = ok ? (millions >= 1 ? millions * 1_000_000 : floorTo(s.totalCount, 10_000)) : 1_000_000;
   const total = ok ? (millions >= 1 ? `${millions} million+` : `${nf(totalN)}+`) : "1 million+";
+  const stamped = statsUpdatedAt(s.updatedAt);
+  const asOfDate = stamped ?? now;
   return {
     cats: `${nf(catsN)}+`,
     free: `${nf(freeN)}+`,
@@ -56,7 +68,8 @@ export function seoCounts(s: SeoStatsInput, now: Date = new Date()): SeoCounts {
       total: nf(s.totalCount),
     },
     floored: { cats: catsN, free: freeN, total: totalN },
-    asOf: now.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }),
+    asOf: asOfDate.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }),
+    updatedAt: stamped ? stamped.toISOString() : null,
     ok,
   };
 }
