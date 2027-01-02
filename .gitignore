@@ -6,3 +6,6 @@ node_modules
 *.tsbuildinfo
 next-env.d.ts
 dataset/out/
+
+# Cloudflare reproducible build output
+.cf-dist/
