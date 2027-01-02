@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "aikitstart-preview",
+  "account_id": "2c09708b315616e0b113846bc6242868",
+  "main": "./cloudflare/worker.ts",
+  // Match the live Worker's compatibility date unless a runtime change is reviewed.
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": true,
+  "keep_vars": true,
+  "upload_source_maps": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://aikitstart.com"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "aikitstart-preview"
+    },
+    {
+      "binding": "PDFS",
+      "service": "aikitstart-pdfs"
+    }
+  ],
+  "triggers": {
+    "crons": ["30 3 * * 1"]
+  }
+}

@@ -28,6 +28,10 @@ How to add prompts, including the JSONL format and the rule against committing m
 
 The prompts table is created on the existing Neon database. The website prefers a pooled URL (the host contains `pooler`) from `DATABASE_URL`, `POSTGRES_URL`, or `POSTGRES_PRISMA_URL`. The import command prefers the unpooled URL. No new database is required.
 
+## Cloudflare Workers
+
+Production is the Worker `aikitstart-preview`, not Vercel. Build, preview, parity-check, upload, promote, and rollback steps are in `DEPLOY.md`. Do not deploy from CI.
+
 ## Operations
 
 Figures below are from Neon and Vercel’s published prices as of November 2026. Check the current plan in the Neon and Vercel dashboards before relying on them.

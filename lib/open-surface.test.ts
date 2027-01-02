@@ -11,7 +11,7 @@ function readRepo(path: string): string {
 test("open data is linked from the library, footer, sitemap, and llms.txt", () => {
   const paths: readonly string[] = STATIC_SITEMAP_PATHS;
   assert.equal(paths.includes("/open-source"), true);
-  // /api/mcp answers GET with 405, so it stays out of the sitemap.
+  // /api/mcp is a JSON-RPC endpoint, so it stays out of the sitemap.
   assert.equal(paths.includes("/api/mcp"), false);
 
   const category = readRepo("components/CategoryPrompts.tsx");
