@@ -18,10 +18,12 @@
   },
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash"
   },
   "vars": {
-    "NEXT_PUBLIC_SITE_URL": "https://aikitstart.com"
+    "NEXT_PUBLIC_SITE_URL": "https://aikitstart.com",
+    "CF_WORKER": "1"
   },
   "services": [
     {

@@ -5,6 +5,8 @@ import { groupDescription, groupTitle } from "@/lib/seo-counts";
 import { GROUP_PAGE_SIZE, listGroupCategories, readGroup } from "@/lib/seo-queries";
 import { groupPageStatus } from "@/lib/seo-http";
 import { SITE_URL } from "@/lib/util";
+import { isDbUnavailable } from "@/lib/db-unavailable";
+import DatabaseUnavailable from "@/components/DatabaseUnavailable";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -37,7 +39,13 @@ export async function generateMetadata({ params }: { params: Promise<{ group: st
 
 export default async function GroupPage({ params }: { params: Promise<{ group: string }> }) {
   const { group: slug } = await params;
-  const loaded = await load(slug);
+  let loaded;
+  try {
+    loaded = await load(slug);
+  } catch (e) {
+    if (isDbUnavailable(e)) return <DatabaseUnavailable />;
+    throw e;
+  }
   if (!loaded) notFound();
   return <PromptGroupPage group={loaded.group} page={1} categories={loaded.categories} />;
 }

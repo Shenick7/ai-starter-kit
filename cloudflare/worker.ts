@@ -47,11 +47,43 @@ async function servePdf(request: Request, env: WorkerEnv, ctx: ExecutionContext)
       const pdf = await env.PDFS.fetch(request);
       const type = pdf.headers.get("content-type") || "";
       if (pdf.ok && type.includes("pdf")) return pdf;
+      if (pdf.status === 404) return pdf;
+      const host = new URL(request.url).hostname;
+      if (host === "localhost" || host === "127.0.0.1") {
+        return nextHandler.fetch(request, env, ctx);
+      }
     } catch {
-      // Local wrangler without a connected PDFS binding falls through.
+      const host = new URL(request.url).hostname;
+      if (host === "localhost" || host === "127.0.0.1") {
+        return nextHandler.fetch(request, env, ctx);
+      }
     }
+  } else {
+    return nextHandler.fetch(request, env, ctx);
   }
-  return nextHandler.fetch(request, env, ctx);
+  return new Response("PDF temporarily unavailable\n", {
+    status: 503,
+    headers: { "Retry-After": "60", "Cache-Control": "no-store", "Content-Type": "text/plain; charset=utf-8" },
+  });
+}
+
+async function htmlOrUnavailable(response: Response): Promise<Response> {
+  if (response.status < 500) return response;
+  const type = response.headers.get("content-type") || "";
+  if (!type.includes("text/html")) return response;
+  const body = await response.text();
+  if (!body.includes("data-aikit-unavailable")) {
+    return new Response(body, { status: response.status, headers: response.headers });
+  }
+  return new Response(body, {
+    status: 503,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Retry-After": "60",
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex",
+    },
+  });
 }
 
 export default {
@@ -63,7 +95,7 @@ export default {
     if (PDF_PATH.test(url.pathname)) {
       return servePdf(request, env, ctx);
     }
-    return nextHandler.fetch(request, env, ctx);
+    return htmlOrUnavailable(await nextHandler.fetch(request, env, ctx));
   },
 
   async scheduled(_event: ScheduledEvent, env: WorkerEnv, ctx: ExecutionContext): Promise<void> {

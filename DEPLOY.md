@@ -98,6 +98,47 @@ npx wrangler versions deploy 5b016f7b-abff-43a1-b8ea-f51803125dee@100% --name ai
 
 Rollback restores Worker code and assets for that version. It does not rewind Postgres, Resend, or the separate `aikitstart-pdfs` Worker.
 
+## Workers Free CPU
+
+Workers Free allows **10 ms CPU** per request. Static asset responses do not invoke the Worker and do not count against that limit.
+
+A staging run of the OpenNext build on Workers Free, against the real Neon database, measured:
+
+- median CPU about 74 ms, p90 about 344 ms, max about 1.2 s on on-demand PDF generation
+- category HTML often 2–10 s wall time
+- only a handful of requests under 10 ms (`/robots.txt`, redirects)
+
+**Fitting this Next.js SSR app into 10 ms CPU is not realistic.** Category pages render ~200 KB of HTML and run several Postgres reads. Paid Workers raise the CPU limit. The Free-plan architecture that can work is:
+
+1. At build time, with `DATABASE_URL`, render public HTML once.
+2. Upload those HTML files as Workers Static Assets.
+3. Keep the Worker for redirects, search, forms, and APIs only.
+4. Serve category PDFs from the existing `aikitstart-pdfs` Worker. Do not generate PDFs in `aikitstart-preview`.
+
+File-count check for a full static snapshot:
+
+- `data/category-groups.json` has **11,216** category slugs
+- group index/pages add on the order of 150 URLs
+- tools, learn, and other static pages add a few hundred more
+- plus ~40 JS/CSS asset files
+
+That is under the Free **20,000 files / 25 MiB per file** asset limits. Total HTML would be on the order of **2 GB** if every category page is ~200 KB. The blocker is build time and a reachable `DATABASE_URL`, not the file-count cap.
+
+KV is not a better Free store for this HTML: 11,216 × ~200 KB is about 2 GB, above the KV Free 1 GB storage cap, and KV Free allows 1,000 writes per day.
+
+Until a full snapshot exists, long-tail category URLs still SSR and can exceed 10 ms or return 503 `exceededCpu`.
+
+## Minimal path to ship PR #160 without this Next Worker
+
+Production today is a hand-built Worker plus a static HTML snapshot. The smallest way to publish PR #160 (JSON-LD, sitemap index, last-updated dates) is:
+
+1. Keep the live Worker code and `aikitstart-pdfs`.
+2. Render the changed public pages from this repo against the database.
+3. Replace only those snapshot assets on the existing Worker.
+4. Upload a new version, test the Version URL, then promote.
+
+That path keeps the current Free-plan request shape: HTML is an asset, so the Worker CPU limit is not spent rendering category pages.
+
 ## Risks before the first production promote
 
 - Production HTML is a snapshot (homepage copy still says 30 December 2026 counts). A repo build will publish current `main`, including PR #160 JSON-LD, sitemap index, and last-updated dates. Expect content diffs even when status codes match.
