@@ -6,6 +6,7 @@
 export const STATIC_SITEMAP_PATHS = [
   "",
   "/free-tools",
+  "/tool-finder",
   "/improve",
   "/start",
   "/gift",

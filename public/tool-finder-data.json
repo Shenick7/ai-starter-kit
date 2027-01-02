@@ -1,0 +1,263 @@
+{
+  "lastVerified": "2027-01-02",
+  "lastVerifiedLabel": "2 January 2027",
+  "tools": {
+    "chatgpt": {
+      "name": "ChatGPT",
+      "url": "https://chatgpt.com/",
+      "free": "Free plan at $0/month: unlimited text chats, with limited uploads, image creation and voice chats.",
+      "freeSource": "https://chatgpt.com/pricing"
+    },
+    "gemini": {
+      "name": "Google Gemini",
+      "url": "https://gemini.google.com/",
+      "free": "Free plan at $0/month with a Google Account, including image generation and editing, Gemini Live and Gemini Notebook.",
+      "freeSource": "https://gemini.google/subscriptions/"
+    },
+    "claude": {
+      "name": "Claude",
+      "url": "https://claude.ai/",
+      "free": "Free plan at $0: chat on web, desktop and mobile, with limited usage every 5 hours and every week.",
+      "freeSource": "https://claude.com/pricing"
+    },
+    "copilot": {
+      "name": "Microsoft Copilot",
+      "url": "https://copilot.microsoft.com/",
+      "free": "Free with a signed-in Microsoft account; some capabilities have usage limits.",
+      "freeSource": "https://copilot.microsoft.com/"
+    },
+    "perplexity": {
+      "name": "Perplexity",
+      "url": "https://www.perplexity.ai/",
+      "free": "Free plan available, check limits.",
+      "freeSource": "https://www.perplexity.ai/pro"
+    },
+    "canva": {
+      "name": "Canva",
+      "url": "https://www.canva.com/",
+      "free": "Free plan at ₹0/month for one person: drag-and-drop editor, 1.6M+ templates and a limited AI allowance.",
+      "freeSource": "https://www.canva.com/pricing/"
+    },
+    "leonardo": {
+      "name": "Leonardo.Ai",
+      "url": "https://leonardo.ai/",
+      "free": "Free plan at $0/month with 150 fast tokens per day for image generation.",
+      "freeSource": "https://leonardo.ai/pricing"
+    },
+    "grammarly": {
+      "name": "Grammarly",
+      "url": "https://www.grammarly.com/",
+      "free": "Free plan: spelling and grammar checks, writing tone, and text generation with 100 AI prompts.",
+      "freeSource": "https://www.grammarly.com/plans"
+    },
+    "copilotgh": {
+      "name": "GitHub Copilot",
+      "url": "https://github.com/features/copilot",
+      "free": "Free plan at $0: 2,000 completions per month, with limited chat and agent usage. No credit card required.",
+      "freeSource": "https://github.com/features/copilot/plans"
+    },
+    "capcut": {
+      "name": "CapCut",
+      "url": "https://www.capcut.com/",
+      "free": "Free plan at $0: free templates to start fast and basic editing tools.",
+      "freeSource": "https://www.capcut.com/pricing"
+    },
+    "elevenlabs": {
+      "name": "ElevenLabs",
+      "url": "https://elevenlabs.io/",
+      "free": "Free plan at $0/month: text to speech, speech to text, sound effects and more, with 10k credits per month.",
+      "freeSource": "https://elevenlabs.io/pricing"
+    },
+    "suno": {
+      "name": "Suno",
+      "url": "https://suno.com/",
+      "free": "Free plan at $0/month: 50 song credits per day on its free models. Commercial rights are not included.",
+      "freeSource": "https://suno.com/pricing"
+    }
+  },
+  "goals": {
+    "write": {
+      "label": "Write",
+      "category": {
+        "href": "/prompts/writing",
+        "label": "Writing prompts"
+      }
+    },
+    "images": {
+      "label": "Make images",
+      "category": {
+        "href": "/prompts/art",
+        "label": "Art prompts"
+      }
+    },
+    "study": {
+      "label": "Study or learn",
+      "category": {
+        "href": "/prompts/learning",
+        "label": "Learning prompts"
+      }
+    },
+    "work": {
+      "label": "Work or office",
+      "category": {
+        "href": "/prompts/business",
+        "label": "Business prompts"
+      }
+    },
+    "code": {
+      "label": "Code",
+      "category": {
+        "href": "/prompts/coding",
+        "label": "Coding for beginners prompts"
+      }
+    },
+    "video": {
+      "label": "Video or voice",
+      "category": {
+        "href": "/prompts/video-editing",
+        "label": "Video editing prompts"
+      }
+    },
+    "everyday": {
+      "label": "Everyday life",
+      "category": {
+        "href": "/prompts/productivity",
+        "label": "Productivity prompts"
+      }
+    }
+  },
+  "skills": {
+    "new": "New to AI",
+    "some": "Some use",
+    "comfortable": "Comfortable"
+  },
+  "devices": {
+    "phone": "Phone only",
+    "computer": "Computer"
+  },
+  "langs": {
+    "english": "English",
+    "indian": "Hindi or another Indian language"
+  },
+  "picks": {
+    "write": {
+      "best": "chatgpt",
+      "alternates": [
+        "claude",
+        "grammarly"
+      ],
+      "why": {
+        "chatgpt": "A simple chat box for emails, posts, rewrites and ideas. The free plan includes unlimited text chats, and it works in a phone browser or app.",
+        "claude": "Good for longer drafts and careful rewrites. The free plan includes chat on web, desktop and mobile.",
+        "grammarly": "Best when the words are already written and you want spelling, grammar and tone fixed."
+      },
+      "prompts": {
+        "chatgpt": "Rewrite this message so it is clear, polite and short. Keep my meaning. Text: [paste your text]",
+        "claude": "Help me write a short, friendly message about [topic]. Ask me two questions first if anything is unclear.",
+        "grammarly": "Paste your draft into Grammarly and review the spelling, grammar and tone suggestions one by one."
+      }
+    },
+    "images": {
+      "best": "gemini",
+      "alternates": [
+        "canva",
+        "leonardo"
+      ],
+      "why": {
+        "gemini": "Image generation and editing are listed on the free Gemini plan, and it works on a phone with a Google Account.",
+        "canva": "Good when you want a poster, invitation or social post from a template, not only a generated picture.",
+        "leonardo": "A dedicated image tool with a free daily token allowance, handy if you want to try more image styles."
+      },
+      "prompts": {
+        "gemini": "Create a bright, simple illustration of [subject] for [use, for example a WhatsApp greeting]. Leave space at the top for a short title.",
+        "canva": "Start from a free template for [poster / Instagram post], replace the text with [your words], and keep the design uncluttered.",
+        "leonardo": "A clean digital illustration of [subject], soft daylight, simple background, no text."
+      }
+    },
+    "study": {
+      "best": "gemini",
+      "alternates": [
+        "chatgpt",
+        "perplexity"
+      ],
+      "why": {
+        "gemini": "The free Gemini plan includes Gemini Notebook, a study helper that answers from notes and sources you add.",
+        "chatgpt": "Useful for explanations, practice questions and step-by-step revision in plain language.",
+        "perplexity": "Useful when you want an answer that points to sources you can open and check."
+      },
+      "prompts": {
+        "gemini": "Explain [topic] like I am a beginner. Then give me 5 practice questions, and show the answers only after the questions.",
+        "chatgpt": "I am studying [topic]. Teach it in short steps, use one everyday example, and quiz me with 3 questions.",
+        "perplexity": "Explain [topic] for a student and cite the sources you used."
+      }
+    },
+    "work": {
+      "best": "chatgpt",
+      "alternates": [
+        "copilot",
+        "canva"
+      ],
+      "why": {
+        "chatgpt": "Handles office writing such as emails, summaries, checklists and drafts, with unlimited text chats on the free plan.",
+        "copilot": "A free chat assistant with a Microsoft account, useful for everyday work questions and drafts.",
+        "canva": "Useful for office slides, posters and simple documents from templates. The free plan has a limited AI allowance."
+      },
+      "prompts": {
+        "chatgpt": "Turn these rough notes into a short professional email. Keep it polite and under 120 words. Notes: [paste notes]",
+        "copilot": "Summarise this text into 5 bullet points and list any action items. Text: [paste text]",
+        "canva": "Make a simple presentation outline of 6 slides about [topic], with a short title and 3 bullets per slide."
+      }
+    },
+    "code": {
+      "best": "chatgpt",
+      "alternates": [
+        "claude",
+        "copilotgh"
+      ],
+      "why": {
+        "chatgpt": "You can paste code or describe a problem in chat, on a phone or a computer, and ask for a plain explanation.",
+        "claude": "The free plan can run code and create files, which helps when you want to test a small example.",
+        "copilotgh": "Best on a computer, inside a code editor. The free plan includes 2,000 completions per month."
+      },
+      "prompts": {
+        "chatgpt": "Explain this code line by line in simple words, then suggest one small improvement. Code: [paste code]",
+        "claude": "I am a beginner. Write a small [language] program that [task], and explain each part.",
+        "copilotgh": "In your editor, ask Copilot: Explain what this function does and point out any bug."
+      }
+    },
+    "video": {
+      "best": "capcut",
+      "alternates": [
+        "elevenlabs",
+        "suno"
+      ],
+      "why": {
+        "capcut": "A free video editor with templates and basic editing tools, widely used for phone videos.",
+        "elevenlabs": "Best for turning a script into a voiceover. The free plan includes text to speech.",
+        "suno": "Best if you want a song or background music from a short description."
+      },
+      "prompts": {
+        "capcut": "Plan a 30-second video about [topic]: list 5 shots, the on-screen text for each, and a caption.",
+        "elevenlabs": "Write a friendly 60-word voiceover script about [topic], in short sentences that are easy to read aloud.",
+        "suno": "An upbeat, simple song about [topic], with a short chorus that is easy to remember."
+      }
+    },
+    "everyday": {
+      "best": "gemini",
+      "alternates": [
+        "chatgpt",
+        "copilot"
+      ],
+      "why": {
+        "gemini": "A free everyday assistant with a Google Account, including Gemini Live for talking instead of typing.",
+        "chatgpt": "Good for plans, lists, explanations and everyday questions, with unlimited text chats on the free plan.",
+        "copilot": "A free chat assistant with a Microsoft account for everyday questions and ideas."
+      },
+      "prompts": {
+        "gemini": "Help me plan [task, for example a weekly meal plan or a trip]. Ask me what you need to know, then give a simple checklist.",
+        "chatgpt": "Give me a simple step-by-step plan for [everyday task]. Keep each step short.",
+        "copilot": "Explain [question] in simple words, then give me 3 practical tips."
+      }
+    }
+  }
+}
