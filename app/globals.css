@@ -92,6 +92,13 @@ form.f input,form.f select,form.f textarea{font:inherit;font-size:16px;padding:1
 .stat{background:#fff;border:2px solid var(--hard);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}.stat b{display:block;font-size:26px}.stat span{color:var(--muted);font-size:13px}
 footer.ft{background:var(--dark-bar);color:var(--on-dark-muted);border-top:0;margin-top:56px;padding:36px 0 48px;font-size:14px}footer.ft .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 footer.ft a{color:#fafafa}
+/* Closed-by-default sister-site list. Full width so the footer wrap does not reflow; native <details> keeps the links in HTML. */
+footer.ft details.more-free-tools{flex-basis:100%;width:100%;margin:0}
+footer.ft details.more-free-tools summary{cursor:pointer;font-weight:600;color:#fafafa;line-height:1.45}
+footer.ft details.more-free-tools[open] summary{margin-bottom:8px}
+footer.ft details.more-free-tools ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:10px}
+footer.ft details.more-free-tools li{margin:0;font-size:13px;line-height:1.45}
+@media(min-width:700px){footer.ft details.more-free-tools ul{grid-template-columns:1fr 1fr}}
 .crumbs{font-size:14px;color:var(--muted);margin-top:18px}
 /* Compact mobile navigation: one-row header, links behind a Menu button. */
 .menuBtn{display:none}

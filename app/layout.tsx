@@ -7,11 +7,10 @@ import "./globals.css";
 // reference site's type pairing (our own text and content, new look).
 const displayFont = Calistoga({ weight: "400", subsets: ["latin"], variable: "--font-display" });
 const sansFont = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import SponsorBar from "@/components/SponsorBar";
 import CookieNotice from "@/components/CookieNotice";
 import MainNav from "@/components/MainNav";
+import MoreFreeTools from "@/components/MoreFreeTools";
 import Pageview from "@/components/Pageview";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { activeSponsor } from "@/lib/db";
@@ -70,12 +69,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             const c = collectionBySlug(slug);
             return c ? <Link key={slug} href={`/collections/${slug}`}>{c.footerLabel}</Link> : null;
           })}</div>
+          <MoreFreeTools />
           <div style={{ flexBasis: "100%", fontSize: 13 }}>A <Link href="/about/shenick-jain">Shenick Jain</Link> Product · <a href="https://x.com/Shenick_7" target="_blank" rel="noopener me">X</a> · <a href="https://instagram.com/shenick7" target="_blank" rel="noopener me">Instagram</a></div>
         </div></footer>
         <Pageview />
-        <Analytics />
         <GoogleAnalytics />
-        <SpeedInsights />
         <CookieNotice />
       </body>
     </html>

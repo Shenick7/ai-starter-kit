@@ -30,9 +30,7 @@ export default function Privacy() {
         We use Google Analytics to count page visits and see how people find the site. It sets
         cookies in your browser and sends Google your pageviews and general device and location
         details; Google handles that data under its own privacy policy, and you can block it
-        with Google&apos;s opt-out browser add-on or your browser&apos;s cookie settings. We also
-        use Vercel Analytics and Vercel Speed Insights to count page visits and measure how fast
-        pages load; they do not use cookies and do not track you across other websites. Our forms use Cloudflare Turnstile to block spam,
+        with Google&apos;s opt-out browser add-on or your browser&apos;s cookie settings. Our forms use Cloudflare Turnstile to block spam,
         which may set a cookie in your browser. Apart from Google Analytics as described above, we do not collect your
         name, location, or device details beyond what is listed above. We do not sell your data
         to anyone, and we do not share it with advertisers.
