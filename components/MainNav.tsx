@@ -27,6 +27,7 @@ export default function MainNav() {
         <Link href="/tools">AI tools</Link>
         <Link href="/learn">Learn</Link>
         <Link href="/prompts/saved">Saved</Link>
+        <Link href="/tool-finder">Tool finder</Link>
       </nav>
     </>
   );
