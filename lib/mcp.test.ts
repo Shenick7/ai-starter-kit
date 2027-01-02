@@ -4,6 +4,7 @@ import {
   dispatchMcp,
   encodeSse,
   handleMcpMessage,
+  mcpDiscovery,
   mcpHeaders,
   mcpToolNames,
   parseMcpJson,
@@ -147,4 +148,7 @@ test("unknown methods, bad params, and notifications stay within JSON-RPC", asyn
   assert.equal(prefersEventStream("application/json, text/event-stream"), false);
   assert.match(encodeSse({ ok: true }), /^event: message\ndata: /);
   assert.equal(mcpHeaders("application/json")["Access-Control-Allow-Origin"], "*");
+  const discovery = mcpDiscovery();
+  assert.equal(discovery.endpoint, "https://aikitstart.com/api/mcp");
+  assert.deepEqual(discovery.tools.map((tool) => tool.name), mcpToolNames());
 });

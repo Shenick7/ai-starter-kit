@@ -75,6 +75,19 @@ export function mcpToolNames(): string[] {
   return TOOLS.map((tool) => tool.name);
 }
 
+/** Browser/discovery document for GET /api/mcp. JSON-RPC stays on POST. */
+export function mcpDiscovery() {
+  return {
+    name: MCP_SERVER_INFO.name,
+    version: MCP_SERVER_INFO.version,
+    protocolVersion: MCP_PROTOCOL_VERSIONS[0],
+    license: "CC BY 4.0",
+    source: PUBLIC_ORIGIN,
+    endpoint: `${PUBLIC_ORIGIN}/api/mcp`,
+    tools: TOOLS.map((tool) => ({ name: tool.name, description: tool.description })),
+  };
+}
+
 export function rpcError(id: JsonRpcId, code: number, message: string) {
   return { jsonrpc: "2.0" as const, id, error: { code, message } };
 }

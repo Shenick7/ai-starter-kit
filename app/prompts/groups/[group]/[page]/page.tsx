@@ -5,6 +5,8 @@ import { groupDescription, groupTitle } from "@/lib/seo-counts";
 import { GROUP_PAGE_SIZE, listGroupCategories, readGroup } from "@/lib/seo-queries";
 import { groupPageStatus } from "@/lib/seo-http";
 import { SITE_URL } from "@/lib/util";
+import { isDbUnavailable } from "@/lib/db-unavailable";
+import DatabaseUnavailable from "@/components/DatabaseUnavailable";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -50,7 +52,13 @@ export default async function GroupPageN({ params }: { params: Promise<{ group: 
   const page = pageNumber(raw);
   if (page == null) notFound();
   if (page === 1) redirect(`/prompts/groups/${slug}`);
-  const loaded = await load(slug, page);
+  let loaded;
+  try {
+    loaded = await load(slug, page);
+  } catch (e) {
+    if (isDbUnavailable(e)) return <DatabaseUnavailable />;
+    throw e;
+  }
   if (!loaded) notFound();
   return <PromptGroupPage group={loaded.group} page={page} categories={loaded.categories} />;
 }

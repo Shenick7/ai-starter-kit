@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import {
   dispatchMcp,
   encodeSse,
+  mcpDiscovery,
   mcpHeaders,
   parseMcpJson,
   prefersEventStream,
@@ -31,9 +32,9 @@ export function OPTIONS() {
 }
 
 export function GET() {
-  return new NextResponse(JSON.stringify(rpcError(null, -32000, "Use POST for JSON-RPC.")), {
-    status: 405,
-    headers: { ...mcpHeaders("application/json; charset=utf-8"), Allow: "POST, OPTIONS" },
+  return new NextResponse(JSON.stringify(mcpDiscovery()), {
+    status: 200,
+    headers: { ...mcpHeaders("application/json; charset=utf-8"), "Cache-Control": "no-store" },
   });
 }
 

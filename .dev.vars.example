@@ -1,0 +1,11 @@
+# Copy to .dev.vars for local `wrangler dev`. Never commit real values.
+# Production secrets already live on the aikitstart-preview Worker:
+# DATABASE_URL, ADMIN_TOKEN, IP_HASH_SALT, RESEND_API_KEY, TURNSTILE_SECRET_KEY
+NEXTJS_ENV=development
+NEXT_PUBLIC_SITE_URL=https://aikitstart.com
+# DATABASE_URL=
+# ADMIN_TOKEN=
+# IP_HASH_SALT=
+# RESEND_API_KEY=
+# TURNSTILE_SECRET_KEY=
+# CRON_SECRET=

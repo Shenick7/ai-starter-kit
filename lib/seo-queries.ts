@@ -268,7 +268,7 @@ export async function readGroup(slug: string): Promise<SeoGroup | null> {
     return row;
   } catch (e) {
     console.error("seo group", e);
-    return null;
+    throw e;
   }
 }
 
@@ -319,7 +319,7 @@ export async function listGroupCategories(group: string, page: number): Promise<
     `;
   } catch (e) {
     console.error("seo group page", e);
-    return null;
+    throw e;
   }
 }
 

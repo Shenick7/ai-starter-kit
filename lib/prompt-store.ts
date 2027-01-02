@@ -2,7 +2,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { hasDb, sql as db } from "./db";
 import { isConnectionFailure, isStatementTimeout, isUndefinedColumn } from "./db-errors";
-import { applyPromptSchema, refreshPromptStats } from "./prompt-schema";
+import { DbUnavailableError } from "./db-unavailable";
 import { listCategoryPage, listChildCategories, listGroups, listPublicCategories, previewSamples as dbPreviewSamples, previewTitles as dbPreviewTitles, readCategory, readPromptStats, readStoredCategoryPreview, countCategoriesWithLivePrompts, countRetiredPrompts, searchCategories, searchPromptPage, searchPasses, searchHasSupplements, mergePromptPages, exactLexemeTsquery, finishWithAlternate, FTS_FENCE_TIMEOUT_MS, clampStatementTimeout, commonSearchElems, SEARCH_WORK_MEM, formatSearchTiming, countChildCategories, countCompleteChildCategories, isCompleteCategory, readHiddenCategoryStats, type DbCategory, type DbGroup, type PromptPage } from "./prompt-db";
 import { previewSamplesFor } from "./pack-previews";
 import { fallbackCategoryPage, fallbackCategoryPrompts, fallbackIsFreeOnly, fallbackListedCount, fallbackPreviewTitles, fallbackSearchPage, fallbackStats } from "./prompt-fallback";
@@ -34,21 +34,15 @@ export type PromptStats = {
   updatedAt: Date | null;
 };
 
-let schemaPromise: Promise<{ ok: boolean; trigram: boolean }> | null = null;
-
-function schema(): Promise<{ ok: boolean; trigram: boolean }> {
-  if (!hasDb()) return Promise.resolve({ ok: false, trigram: false });
-  if (!schemaPromise) {
-    schemaPromise = (async () => {
-      const trigram = (await applyPromptSchema(db())).trigram;
-      return { ok: true, trigram };
-    })().catch((e) => {
-      schemaPromise = null;
-      console.error("prompt schema", e);
-      return { ok: false, trigram: false };
-    });
+async function schema(): Promise<{ ok: boolean; trigram: boolean }> {
+  if (!hasDb()) return { ok: false, trigram: false };
+  try {
+    const rows = await db()`select 1 as ok from pg_extension where extname = 'pg_trgm'`;
+    return { ok: true, trigram: rows.length > 0 };
+  } catch (e) {
+    console.error("prompt schema", e);
+    throw new DbUnavailableError("prompt schema read failed");
   }
-  return schemaPromise;
 }
 
 let statsMemo: { at: number; value: PromptStats } | null = null;
@@ -61,11 +55,10 @@ async function databaseIsLoaded(): Promise<{ loaded: boolean; trigram: boolean }
     if (stats && stats.total > 0) return { loaded: true, trigram: ready.trigram };
     const [row] = await db()`select id from prompts limit 1`;
     if (!row) return { loaded: false, trigram: ready.trigram };
-    await refreshPromptStats(db());
     return { loaded: true, trigram: ready.trigram };
   } catch (e) {
     console.error("prompt stats", e);
-    return { loaded: false, trigram: false };
+    throw new DbUnavailableError("prompt stats read failed");
   }
 }
 
@@ -75,6 +68,7 @@ export async function getPromptStats(): Promise<PromptStats> {
   const fallback = fallbackStats();
   let value: PromptStats;
   if (!dbState.loaded) {
+    if (hasDb()) throw new DbUnavailableError("prompt library is not readable");
     value = { totalCount: fallback.total, freeCount: fallback.total, categoryCount: PROMPT_CATEGORIES.length, hiddenCategoryCount: 0, hiddenPromptCount: 0, libraryTotalCount: fallback.total, liveCategoryCount: null, source: "fallback", updatedAt: null };
   } else {
     const stats = await readPromptStats(db());
@@ -191,7 +185,10 @@ async function indexedRead<T>(run: (tx: ReturnType<typeof db>) => Promise<T>): P
 
 export async function listCategoryPrompts(category: string, page: number | null = 1): Promise<PromptPage> {
   const state = await databaseIsLoaded();
-  if (!state.loaded) return fallbackCategoryPage(category, page);
+  if (!state.loaded) {
+    if (hasDb()) throw new DbUnavailableError("category prompts unavailable");
+    return fallbackCategoryPage(category, page);
+  }
   try {
     const result = await indexedRead((tx) => listCategoryPage(tx, category, page));
     const onFirst = page == null || page === 1;
@@ -203,6 +200,7 @@ export async function listCategoryPrompts(category: string, page: number | null 
   } catch (e) {
     if (isTimeout(e)) return failedPage();
     console.error("listCategoryPrompts", e);
+    if (hasDb()) throw new DbUnavailableError("category prompts unavailable");
     return fallbackCategoryPage(category, page);
   }
 }
@@ -456,8 +454,10 @@ export async function getBrowseCategory(slug: string): Promise<BrowseCategory | 
       if (row || !fallbackIsFreeOnly(slug)) return row;
     } catch (e) {
       console.error("getBrowseCategory", e);
+      throw new DbUnavailableError("category lookup failed");
     }
   }
+  if (hasDb() && state.loaded) return null;
   return fallbackCategoryCards().find((c) => c.slug === slug && (isCompleteCategory(c) || fallbackIsFreeOnly(slug))) || null;
 }
 

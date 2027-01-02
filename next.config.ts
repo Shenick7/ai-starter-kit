@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // postgres ships a workerd export; keep it external so OpenNext can load it.
+  serverExternalPackages: ["postgres"],
   async headers() {
     return [
       { source: "/:path*", headers: [
@@ -101,3 +104,5 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+initOpenNextCloudflareForDev();

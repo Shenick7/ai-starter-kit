@@ -14,6 +14,8 @@ import { breadcrumbJsonLd, faqJsonLd, softwareApplicationJsonLd } from "@/lib/js
 import { SITE_URL, SITE_NAME, FREE_PLAN_LAST_CHECKED } from "@/lib/util";
 import { toolSeoTitle, toolSeoDescription } from "@/lib/tool-seo";
 import { listingLastChecked } from "@/lib/listing-corrections";
+import { isDbUnavailable } from "@/lib/db-unavailable";
+import DatabaseUnavailable from "@/components/DatabaseUnavailable";
 
 export const revalidate = 604800;
 export async function generateStaticParams() { return (await getEntries()).map((e) => ({ slug: e.slug })); }
@@ -26,7 +28,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ToolPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const t = await getEntry(slug);
+  let t;
+  try {
+    t = await getEntry(slug);
+  } catch (e) {
+    if (isDbUnavailable(e)) return <DatabaseUnavailable />;
+    throw e;
+  }
   if (!t) notFound();
   const cat = CATEGORIES.find((c) => c.slug === t.categories[0]);
   const related = (await getEntries()).filter((e) => e.slug !== t.slug && e.categories.includes(t.categories[0])).slice(0, 3);

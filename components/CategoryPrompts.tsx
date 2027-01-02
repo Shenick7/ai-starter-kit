@@ -23,6 +23,8 @@ import { PRIORITY_CATEGORIES, PRIORITY_SLUGS, isPriorityCategory, priorityCatego
 import { buildPriorityContent } from "@/lib/priority-content";
 import { PriorityFooter, PriorityIntro } from "@/components/PriorityCategoryContent";
 import { PROMPT_PAGE_SIZE, categoryPromptHref, parsePromptPage, visiblePageCount } from "@/lib/prompt-paging";
+import { isDbUnavailable } from "@/lib/db-unavailable";
+import DatabaseUnavailable from "@/components/DatabaseUnavailable";
 
 const CATEGORY_NOTES: Record<string, string> = {
   legal: "These are starting drafts for everyday letters and documents, not legal advice. For anything important, check with a lawyer.",
@@ -70,7 +72,13 @@ export function parsedCategoryPage(raw: string | undefined): number | null {
 }
 
 export default async function CategoryPrompts({ category, page }: { category: string; page: number }) {
-  const c = await load(category);
+  let c;
+  try {
+    c = await load(category);
+  } catch (e) {
+    if (isDbUnavailable(e)) return <DatabaseUnavailable />;
+    throw e;
+  }
   if (!c) notFound();
   if (!Number.isInteger(page) || page < 1) notFound();
   const counts = seoCounts(await getSeoStats());

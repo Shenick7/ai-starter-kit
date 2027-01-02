@@ -4,6 +4,7 @@
 // client component fails this check.
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
+import vm from "node:vm";
 
 const root = path.join(process.cwd(), ".next");
 const cap = 32_000;
@@ -11,11 +12,22 @@ const marker = "Continuous line drawing challenge";
 
 const manifestPath = path.join(root, "server/app/prompts/[category]/page_client-reference-manifest.js");
 const text = await readFile(manifestPath, "utf8");
-const key = 'globalThis.__RSC_MANIFEST["/prompts/[category]/page"] = ';
-const start = text.indexOf(key);
-if (start < 0) throw new Error("category page client manifest is missing the page entry");
-const assigned = text.slice(start + key.length).trim().replace(/;$/, "");
-const manifest = JSON.parse(assigned);
+const manifest = readCategoryManifest(text);
+
+function readCategoryManifest(source) {
+  const page = "/prompts/[category]/page";
+  const legacy = `globalThis.__RSC_MANIFEST["${page}"] = `;
+  const start = source.indexOf(legacy);
+  if (start >= 0) {
+    const assigned = source.slice(start + legacy.length).trim().replace(/;$/, "");
+    return JSON.parse(assigned);
+  }
+  const sandbox = { globalThis: {} };
+  vm.runInNewContext(source, sandbox, { timeout: 1000 });
+  const loaded = sandbox.globalThis.__RSC_MANIFEST?.[page];
+  if (!loaded) throw new Error("category page client manifest is missing the page entry");
+  return loaded;
+}
 const entry = manifest.entryJSFiles?.["[project]/app/prompts/[category]/page"];
 const layout = new Set(manifest.entryJSFiles?.["[project]/app/layout"] || []);
 if (!Array.isArray(entry) || entry.length === 0) {
